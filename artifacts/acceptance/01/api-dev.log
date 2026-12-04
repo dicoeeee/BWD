@@ -1,0 +1,23 @@
+cd backend && uv run --locked python -m bwd.apps.api.main
+{"time": "2026-12-04T07:12:31.901964+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Started server process [98281]", "request_id": "-"}
+{"time": "2026-12-04T07:12:31.902252+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Waiting for application startup.", "request_id": "-"}
+{"time": "2026-12-04T07:12:31.902574+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Application startup complete.", "request_id": "-"}
+{"time": "2026-12-04T07:12:31.902748+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Uvicorn running on http://127.0.0.1:18080 (Press CTRL+C to quit)", "request_id": "-"}
+{"time": "2026-12-04T07:12:32.011541+00:00", "level": "INFO", "logger": "__main__", "message": "GET /healthz 200", "request_id": "a9f11226bc7642ed8aeee6c80eaa125c"}
+{"time": "2026-12-04T07:12:32.027964+00:00", "level": "INFO", "logger": "__main__", "message": "GET /readyz 200", "request_id": "990987ab156041db8c1a0a0b6f657f09"}
+{"time": "2026-12-04T07:12:32.167332+00:00", "level": "WARNING", "logger": "__main__", "message": "Readiness check failed for pg (OperationalError)", "request_id": "97dd15d4727f4f41a33d5fe1a194f6f0"}
+{"time": "2026-12-04T07:12:32.168521+00:00", "level": "INFO", "logger": "__main__", "message": "GET /readyz 503", "request_id": "97dd15d4727f4f41a33d5fe1a194f6f0"}
+{"time": "2026-12-04T07:12:32.169386+00:00", "level": "INFO", "logger": "__main__", "message": "GET /healthz 200", "request_id": "36df09e243534a51abf8aaedb52c44c9"}
+{"time": "2026-12-04T07:12:34.812325+00:00", "level": "INFO", "logger": "__main__", "message": "GET /readyz 200", "request_id": "338d96fd471b42d0b2d83957db29a98a"}
+{"time": "2026-12-04T07:12:34.958452+00:00", "level": "WARNING", "logger": "__main__", "message": "Readiness check failed for redis (ConnectionError)", "request_id": "b73d70c83bbb4b61a67c107d4de5b42e"}
+{"time": "2026-12-04T07:12:34.962277+00:00", "level": "INFO", "logger": "__main__", "message": "GET /readyz 503", "request_id": "b73d70c83bbb4b61a67c107d4de5b42e"}
+{"time": "2026-12-04T07:12:34.963355+00:00", "level": "INFO", "logger": "__main__", "message": "GET /healthz 200", "request_id": "4b5225b99d3e497c80f1fbd450f311e8"}
+{"time": "2026-12-04T07:12:37.614409+00:00", "level": "INFO", "logger": "__main__", "message": "GET /readyz 200", "request_id": "ef51196f409b48cfbc2300c05cc6b036"}
+{"time": "2026-12-04T07:12:37.790428+00:00", "level": "WARNING", "logger": "__main__", "message": "Readiness check failed for storage (NewConnectionError)", "request_id": "77c4b1b42c05457781a65f844eff4727"}
+{"time": "2026-12-04T07:12:37.794635+00:00", "level": "INFO", "logger": "__main__", "message": "GET /readyz 503", "request_id": "77c4b1b42c05457781a65f844eff4727"}
+{"time": "2026-12-04T07:12:37.795765+00:00", "level": "INFO", "logger": "__main__", "message": "GET /healthz 200", "request_id": "05ae06538d70438b9de038c24d7acd56"}
+{"time": "2026-12-04T07:12:40.452566+00:00", "level": "INFO", "logger": "__main__", "message": "GET /readyz 200", "request_id": "5fd3904ec9094e01a156fda3e8775ef5"}
+{"time": "2026-12-04T07:12:40.490214+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Shutting down", "request_id": "-"}
+{"time": "2026-12-04T07:12:40.590865+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Waiting for application shutdown.", "request_id": "-"}
+{"time": "2026-12-04T07:12:40.591102+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Application shutdown complete.", "request_id": "-"}
+{"time": "2026-12-04T07:12:40.591159+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Finished server process [98281]", "request_id": "-"}

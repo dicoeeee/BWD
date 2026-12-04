@@ -1,0 +1,98 @@
+from pathlib import Path
+from typing import Literal
+from urllib.parse import quote
+
+from pydantic import AnyHttpUrl, Field, SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+ROOT = Path(__file__).resolve().parents[4]
+AdapterMode = Literal["mock", "enterprise"]
+
+# Values follow the mock / enterprise columns of docs/architecture.md §4.
+ADAPTER_DEFAULTS = {
+    "ba": ("mock", "enterprise"),
+    "code_host": ("mock", "enterprise"),
+    "platform_a": ("mock", "enterprise"),
+    "eval_service": ("mock", "enterprise"),
+    "corp_wiki": ("mock", "enterprise"),
+    "agent_runtime": ("stub", "enterprise_acp"),
+    "skill_harness": ("mini_fixture", "real_repo"),
+    "storage": ("minio", "s3"),
+    "kb_git": ("local_bare", "enterprise_git"),
+    "auth": ("mock_header", "enterprise_sso"),
+}
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_prefix="BWD_",
+        env_file=ROOT / ".env",
+        env_file_encoding="utf-8",
+        env_ignore_empty=True,
+        extra="ignore",
+    )
+
+    adapter_mode: AdapterMode = "mock"
+    ba_adapter: AdapterMode | None = None
+    code_host_adapter: AdapterMode | None = None
+    platform_a_adapter: AdapterMode | None = None
+    eval_service_adapter: Literal["mock", "enterprise", "internal"] | None = None
+    corp_wiki_adapter: AdapterMode | None = None
+    agent_runtime_adapter: Literal["stub", "enterprise_acp", "icode"] | None = None
+    skill_harness_adapter: Literal["mini_fixture", "real_repo"] | None = None
+    storage_adapter: Literal["minio", "s3"] | None = None
+    kb_git_adapter: Literal["local_bare", "enterprise_git"] | None = None
+    auth_adapter: Literal["mock_header", "enterprise_sso"] | None = None
+
+    pg_host: str = "127.0.0.1"
+    pg_port: int = 5432
+    pg_database: str = "bwd"
+    pg_user: str = "bwd"
+    pg_password: SecretStr = SecretStr("bwd-local")
+    database_url: SecretStr | None = None
+    redis_port: int = 6379
+    redis_url: SecretStr | None = None
+    storage_port: int = 9000
+    storage_endpoint: AnyHttpUrl | None = None
+    storage_access_key: SecretStr = SecretStr("bwd-local")
+    storage_secret_key: SecretStr = SecretStr("bwd-local-secret")
+    storage_bucket: str = "bwd-artifacts"
+    storage_region: str = "us-east-1"
+    probe_timeout_seconds: int = Field(default=2, ge=2, le=30)
+    api_host: str = "127.0.0.1"
+    api_port: int = Field(default=8000, gt=0, le=65535)
+    log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
+    kb_model_mode: Literal["stub", "local"] = "stub"
+    kb_model_dir: Path = ROOT / ".local_runtime/models"
+    kb_model_sha256: str | None = None
+    kb_reranker_sha256: str | None = None
+    demo_git_dir: Path = ROOT / ".local_runtime/kb-repos"
+
+    @property
+    def adapter_modes(self) -> dict[str, str]:
+        column = 0 if self.adapter_mode == "mock" else 1
+        return {
+            name: getattr(self, f"{name}_adapter") or defaults[column]
+            for name, defaults in ADAPTER_DEFAULTS.items()
+        }
+
+    @property
+    def postgres_dsn(self) -> str:
+        if self.database_url:
+            return self.database_url.get_secret_value().replace(
+                "postgresql+psycopg://", "postgresql://", 1
+            )
+        user = quote(self.pg_user, safe="")
+        password = quote(self.pg_password.get_secret_value(), safe="")
+        host = f"[{self.pg_host}]" if ":" in self.pg_host else self.pg_host
+        return f"postgresql://{user}:{password}@{host}:{self.pg_port}/{quote(self.pg_database, '')}"
+
+    @property
+    def redis_dsn(self) -> str:
+        if self.redis_url:
+            return self.redis_url.get_secret_value()
+        return f"redis://127.0.0.1:{self.redis_port}/0"
+
+    @property
+    def storage_url(self) -> str:
+        return str(self.storage_endpoint or f"http://127.0.0.1:{self.storage_port}")

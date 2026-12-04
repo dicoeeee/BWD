@@ -1,0 +1,22 @@
+sh scripts/prepare_minio.sh docker compose
+docker compose up -d --wait pg redis minio
+ Container bwd-minio-1 Running
+ Container bwd-redis-1 Recreate
+ Container bwd-pg-1 Recreate
+ Container bwd-pg-1 Recreated
+ Container bwd-redis-1 Recreated
+ Container bwd-redis-1 Starting
+ Container bwd-pg-1 Starting
+ Container bwd-redis-1 Started
+ Container bwd-pg-1 Started
+ Container bwd-pg-1 Waiting
+ Container bwd-redis-1 Waiting
+ Container bwd-minio-1 Waiting
+ Container bwd-minio-1 Healthy
+ Container bwd-redis-1 Healthy
+ Container bwd-pg-1 Healthy
+docker compose run --rm --no-deps minio-init
+ Container bwd-minio-init-run-b535ea33df2b Creating
+ Container bwd-minio-init-run-b535ea33df2b Created
+Added `bwd` successfully.
+Bucket created successfully `bwd/bwd-artifacts`.

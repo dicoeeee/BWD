@@ -1,0 +1,56 @@
+$ docker compose ps
+NAME          IMAGE                                                                                                  COMMAND                  SERVICE   CREATED          STATUS                   PORTS
+bwd-minio-1   minio/minio:RELEASE.2025-09-07T16-13-09Z                                                               "/usr/bin/minio serv…"   minio     10 minutes ago   Up 8 minutes (healthy)   127.0.0.1:9000-9001->9000-9001/tcp
+bwd-pg-1      pgvector/pgvector:0.8.0-pg16@sha256:a132765ec351c65111b5b675928a3a0515a466a40f97277329db8b8209ad8bc9   "docker-entrypoint.s…"   pg        3 seconds ago    Up 2 seconds (healthy)   127.0.0.1:5432->5432/tcp
+bwd-redis-1   redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe               "docker-entrypoint.s…"   redis     3 seconds ago    Up 2 seconds (healthy)   127.0.0.1:6379->6379/tcp
+$ docker compose exec -T pg psql -U bwd -d bwd -Atc SELECT current_setting('server_version'), default_version FROM pg_available_extensions WHERE name='vector'
+16.10 (Debian 16.10-1.pgdg12+1)|0.8.0
+$ docker compose exec -T redis redis-cli PING
+PONG
+$ docker compose exec -T minio minio --version
+minio version RELEASE.2025-09-07T16-13-09Z (commit-id=07c3a429bfed433e49018cb0f78a52145d4bedeb)
+Runtime: go1.24.6 linux/arm64
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Copyright: 2015-2025 MinIO, Inc.
+$ docker compose exec -T minio mc --version
+mc version RELEASE.2025-08-13T08-35-41Z (commit-id=7394ce0dd2a80935aded936b09fa12cbb3cb8096)
+Runtime: go1.24.6 linux/arm64
+Copyright (c) 2015-2025 MinIO, Inc.
+License GNU AGPLv3 <https://www.gnu.org/licenses/agpl-3.0.html>
+$ BWD_API_PORT=18080 make api-dev
+GET http://127.0.0.1:18080/healthz -> 200 {"status": "ok"}
+GET http://127.0.0.1:18080/readyz -> 200 {"adapter_modes": {"agent_runtime": "stub", "auth": "mock_header", "ba": "mock", "code_host": "mock", "corp_wiki": "mock", "eval_service": "mock", "kb_git": "local_bare", "platform_a": "mock", "skill_harness": "mini_fixture", "storage": "minio"}, "pg": true, "redis": true, "status": "ready", "storage": true}
+$ docker compose stop pg
+ Container bwd-pg-1 Stopping
+ Container bwd-pg-1 Stopped
+GET http://127.0.0.1:18080/readyz -> 503 {"adapter_modes": {"agent_runtime": "stub", "auth": "mock_header", "ba": "mock", "code_host": "mock", "corp_wiki": "mock", "eval_service": "mock", "kb_git": "local_bare", "platform_a": "mock", "skill_harness": "mini_fixture", "storage": "minio"}, "pg": false, "redis": true, "status": "degraded", "storage": true}
+GET http://127.0.0.1:18080/healthz -> 200 {"status": "ok"}
+$ docker compose up -d --wait pg
+ Container bwd-pg-1 Starting
+ Container bwd-pg-1 Started
+ Container bwd-pg-1 Waiting
+ Container bwd-pg-1 Healthy
+GET http://127.0.0.1:18080/readyz -> 200 {"adapter_modes": {"agent_runtime": "stub", "auth": "mock_header", "ba": "mock", "code_host": "mock", "corp_wiki": "mock", "eval_service": "mock", "kb_git": "local_bare", "platform_a": "mock", "skill_harness": "mini_fixture", "storage": "minio"}, "pg": true, "redis": true, "status": "ready", "storage": true}
+$ docker compose stop redis
+ Container bwd-redis-1 Stopping
+ Container bwd-redis-1 Stopped
+GET http://127.0.0.1:18080/readyz -> 503 {"adapter_modes": {"agent_runtime": "stub", "auth": "mock_header", "ba": "mock", "code_host": "mock", "corp_wiki": "mock", "eval_service": "mock", "kb_git": "local_bare", "platform_a": "mock", "skill_harness": "mini_fixture", "storage": "minio"}, "pg": true, "redis": false, "status": "degraded", "storage": true}
+GET http://127.0.0.1:18080/healthz -> 200 {"status": "ok"}
+$ docker compose up -d --wait redis
+ Container bwd-redis-1 Starting
+ Container bwd-redis-1 Started
+ Container bwd-redis-1 Waiting
+ Container bwd-redis-1 Healthy
+GET http://127.0.0.1:18080/readyz -> 200 {"adapter_modes": {"agent_runtime": "stub", "auth": "mock_header", "ba": "mock", "code_host": "mock", "corp_wiki": "mock", "eval_service": "mock", "kb_git": "local_bare", "platform_a": "mock", "skill_harness": "mini_fixture", "storage": "minio"}, "pg": true, "redis": true, "status": "ready", "storage": true}
+$ docker compose stop minio
+ Container bwd-minio-1 Stopping
+ Container bwd-minio-1 Stopped
+GET http://127.0.0.1:18080/readyz -> 503 {"adapter_modes": {"agent_runtime": "stub", "auth": "mock_header", "ba": "mock", "code_host": "mock", "corp_wiki": "mock", "eval_service": "mock", "kb_git": "local_bare", "platform_a": "mock", "skill_harness": "mini_fixture", "storage": "minio"}, "pg": true, "redis": true, "status": "degraded", "storage": false}
+GET http://127.0.0.1:18080/healthz -> 200 {"status": "ok"}
+$ docker compose up -d --wait minio
+ Container bwd-minio-1 Starting
+ Container bwd-minio-1 Started
+ Container bwd-minio-1 Waiting
+ Container bwd-minio-1 Healthy
+GET http://127.0.0.1:18080/readyz -> 200 {"adapter_modes": {"agent_runtime": "stub", "auth": "mock_header", "ba": "mock", "code_host": "mock", "corp_wiki": "mock", "eval_service": "mock", "kb_git": "local_bare", "platform_a": "mock", "skill_harness": "mini_fixture", "storage": "minio"}, "pg": true, "redis": true, "status": "ready", "storage": true}
+11/11 live HTTP assertions passed (4 liveness, 4 ready, 3 degraded).

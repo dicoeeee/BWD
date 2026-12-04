@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BWD 全景能力地图 — 企业软件研发与交付工程</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4f9;
+      --border: #d8e1ec;
+      --border-strong: #b8c7da;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-border: #93c5fd;
+      --accent-left: #0d9488;
+      --accent-left-soft: #f0fdfa;
+      --accent-right: #7c3aed;
+      --accent-right-soft: #f5f3ff;
+      --accent-warn: #d97706;
+      --accent-warn-soft: #fffbeb;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --radius: 10px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #263449;
+      --border-strong: #3b4f6b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
+      --primary: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --primary-border: #3b82f6;
+      --accent-left: #2dd4bf;
+      --accent-left-soft: rgba(20, 184, 166, 0.14);
+      --accent-right: #a78bfa;
+      --accent-right-soft: rgba(139, 92, 246, 0.14);
+      --accent-warn: #fbbf24;
+      --accent-warn-soft: rgba(245, 158, 11, 0.14);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 14px;
+      padding: 20px 24px 48px;
+    }
+    .container { max-width: 1440px; margin: 0 auto; }
+
+    /* Header */
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .title-group h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+    .badge.left { background: var(--accent-left-soft); color: var(--accent-left); border-color: var(--accent-left); }
+    .badge.right { background: var(--accent-right-soft); color: var(--accent-right); border-color: var(--accent-right); }
+    .header-actions { display: flex; gap: 8px; }
+    .btn {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .positioning {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border-left: 3px solid var(--primary);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .positioning strong { color: var(--text); }
+
+    /* Filter Toolbar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .filter-label { font-size: 12px; font-weight: 600; color: var(--text-muted); min-width: 84px; }
+    .pill {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--primary); color: var(--primary); }
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .pill.pain.active {
+      background: var(--accent-warn);
+      border-color: var(--accent-warn);
+      color: #ffffff;
+    }
+    .pill.muted { color: var(--text-subtle); border-style: dashed; }
+
+    /* Consumer Top Strip */
+    .consumer-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .consumer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+    }
+    .consumer-title { font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .consumer-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Main Architecture Grid: Left Axis (220px) + Center 4 Layers (1fr) + Right Axis (220px) */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr 220px;
+      gap: 12px;
+      align-items: stretch;
+      margin-bottom: 14px;
+    }
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pillar.left { border-top: 3px solid var(--accent-left); }
+    .pillar.right { border-top: 3px solid var(--accent-right); }
+    .pillar-header {
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pillar-title { font-size: 13px; font-weight: 700; }
+    .pillar.left .pillar-title { color: var(--accent-left); }
+    .pillar.right .pillar-title { color: var(--accent-right); }
+    .pillar-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .center-layers { display: flex; flex-direction: column; gap: 10px; }
+    .layer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .layer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .layer-title { font-size: 13px; font-weight: 700; color: var(--text); }
+    .layer-sub { font-size: 11px; color: var(--text-muted); }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    /* Capability Node */
+    .cap-node {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cap-node:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
+    .cap-code {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .pillar.left .cap-code { color: var(--accent-left); }
+    .pillar.right .cap-code { color: var(--accent-right); }
+    .cap-name { font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .cap-items { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+    .cap-node.dimmed { opacity: 0.24; filter: grayscale(45%); }
+    .cap-node.highlighted {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .pillar.left .cap-node.highlighted {
+      background: var(--accent-left-soft);
+      border-color: var(--accent-left);
+      box-shadow: 0 0 0 1px var(--accent-left);
+    }
+    .pillar.right .cap-node.highlighted {
+      background: var(--accent-right-soft);
+      border-color: var(--accent-right);
+      box-shadow: 0 0 0 1px var(--accent-right);
+    }
+    .cap-node.selected {
+      outline: 2px solid var(--accent-warn);
+      outline-offset: 1px;
+    }
+
+    /* Live Inspector Panel */
+    .inspector {
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+    }
+    .inspector-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .inspector-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+    .inspector-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .inspector-desc { font-size: 13px; color: var(--text); margin-bottom: 8px; }
+    .inspector-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .inspector-meta strong { color: var(--text); }
+
+    /* Bottom Reference Tabs */
+    .tabs-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      padding: 6px 10px 0;
+      gap: 4px;
+    }
+    .tab-btn {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      border-color: var(--border);
+      margin-bottom: -1px;
+      padding-bottom: 10px;
+    }
+    .tab-panel { display: none; padding: 18px 20px; }
+    .tab-panel.active { display: block; }
+
+    /* Tables & Cards inside Tabs */
+    .search-box {
+      width: 100%;
+      max-width: 360px;
+      padding: 7px 12px;
+      font-size: 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td {
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    tr:hover td { background: var(--primary-soft); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+    .four-col { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .info-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+    }
+    .info-box h3 { font-size: 13.5px; margin-bottom: 6px; color: var(--text); }
+    .info-box p, .info-box li { font-size: 12.5px; color: var(--text-muted); }
+    .info-box ul { padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+
+    @media (max-width: 1180px) {
+      .arch-grid { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .consumer-strip, .two-col, .four-col { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { padding: 0; background: #fff; }
+      .header-actions, .toolbar, .search-box { display: none !important; }
+      .tab-panel { display: block !important; page-break-before: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <div class="title-group">
+          <h1>BWD 全景能力地图 · 企业软件研发与交付工程</h1>
+          <div class="badge-row">
+            <span class="badge">切入锚点：CI/CD 与构建工程</span>
+            <span class="badge">四元资产：关系 + 规则 + 经验 + Skill</span>
+            <span class="badge left">左纵：实践回流与黄金语料飞轮</span>
+            <span class="badge right">右纵：工程智能评测与质量治理</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="resetBtn" class="btn">重置视角</button>
+          <button id="themeBtn" class="btn">切换深色/浅色</button>
+          <button onclick="window.print()" class="btn">打印 / 导出 PDF</button>
+        </div>
+      </div>
+      <div class="positioning">
+        <strong>产品核心定位：</strong>BWD 面向<strong>企业软件研发与交付工程</strong>，关注软件如何组织、验证、构建、集成和交付，以及过程中问题如何被发现、理解、处置与确认。它不是泛化的静态文档检索库，而是为<strong>工程人员与 AI Agent</strong> 提供“任务级工程上下文、跨工程适用性判定、可共用处理能力（Skill）与结果核查依据”的协同底座，并通过评测与真实实践回流持续自演进。
+      </div>
+    </header>
+
+    <!-- Dual Filter Bar -->
+    <section class="toolbar">
+      <div class="filter-row">
+        <span class="filter-label">业务场景透视</span>
+        <button class="pill active" data-lens="scene" data-key="all">全景总览</button>
+        <button class="pill" data-lens="scene" data-key="design">1. 设计看护</button>
+        <button class="pill" data-lens="scene" data-key="local">2. 本地编码验证</button>
+        <button class="pill" data-lens="scene" data-key="heal">3. 流水线自愈</button>
+        <button class="pill" data-lens="scene" data-key="cie">4. CIE 数字人</button>
+        <button class="pill muted" data-lens="scene" data-key="vuln">5. 开源漏洞管理（待展开）</button>
+        <button class="pill" data-lens="scene" data-key="corpus">6. 模型训练与优化（黄金语料）</button>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">核心痛点破局</span>
+        <button class="pill pain" data-lens="pain" data-key="p1">工程依据分散</button>
+        <button class="pill pain" data-lens="pain" data-key="p2">相似问题重复探索</button>
+        <button class="pill pain" data-lens="pain" data-key="p3">已有能力难以共用</button>
+        <button class="pill pain" data-lens="pain" data-key="p4">能力改善缺少依据</button>
+        <button class="pill pain" data-lens="pain" data-key="p5">真实实践未被充分利用</button>
+      </div>
+    </section>
+
+    <!-- Top Consumers -->
+    <section class="consumer-strip">
+      <div class="consumer-card">
+        <div class="consumer-title">工程人员消费端（人工理解、协同与结果核查）</div>
+        <div class="consumer-tags">
+          <span class="tag">开发人员</span>
+          <span class="tag">构建与 CI/CD 工程师</span>
+          <span class="tag">知识 / 能力 / 评测维护人员</span>
+        </div>
+      </div>
+      <div class="consumer-card">
+        <div class="consumer-title">研发与交付智能应用端（共享底座与能力调用）</div>
+        <div class="consumer-tags">
+          <span class="tag">设计看护</span>
+          <span class="tag">本地编码验证 Agent</span>
+          <span class="tag">流水线自愈 Agent</span>
+          <span class="tag">CIE 数字人</span>
+        </div>
+      </div>
+      <div class="consumer-card">
+        <div class="consumer-title">扩展支撑与数据外溢端（能力复用与黄金语料）</div>
+        <div class="consumer-tags">
+          <span class="tag">开源漏洞管理（预留方向）</span>
+          <span class="tag">模型训练与优化（评测与语料团队）</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Architecture: Left Axis + 4 Horizontal Layers + Right Axis -->
+    <section class="arch-grid">
+      <!-- Left Vertical Axis -->
+      <aside class="pillar left">
+        <div class="pillar-header">
+          <div class="pillar-title">左纵轴：真实实践回流与自演进飞轮</div>
+          <div class="pillar-sub">让成功修复、失败尝试与人工纠错持续产生复利</div>
+        </div>
+        <div class="cap-node" data-id="F1">
+          <span class="cap-code">F1 · 轨迹采集</span>
+          <div class="cap-name">实战轨迹与完整证据采集</div>
+          <div class="cap-items">现场快照 / 检索命中 / 尝试动作 / 客观验证结果 / 人工纠错 Diff</div>
+        </div>
+        <div class="cap-node" data-id="F2">
+          <span class="cap-code">F2 · 正向提炼</span>
+          <div class="cap-name">有效修复经验与 Skill 提炼</div>
+          <div class="cap-items">成功闭环抽象问题签名、适用前置条件与自动化处置 Skill</div>
+        </div>
+        <div class="cap-node" data-id="F3">
+          <span class="cap-code">F3 · 负向纠偏</span>
+          <div class="cap-name">带证据失败尝试与人工纠错转化</div>
+          <div class="cap-items">沉淀负向避坑库，人工接管高优触发规则与适用边界修正</div>
+        </div>
+        <div class="cap-node" data-id="F4">
+          <span class="cap-code">F4 · 防腐治理</span>
+          <div class="cap-name">资产鲜活度与生命周期治理</div>
+          <div class="cap-items">跟踪线上采纳率与验证通过率，工程演进触发旧资产降权复核</div>
+        </div>
+        <div class="cap-node" data-id="F5">
+          <span class="cap-code">F5 · 语料工厂</span>
+          <div class="cap-name">可信工程黄金语料生产流水线</div>
+          <div class="cap-items">客观构建信号背书，产出领域知识、多步 SFT 轨迹与 DPO 正负偏好对</div>
+        </div>
+      </aside>
+
+      <!-- Center Four Horizontal Layers -->
+      <div class="center-layers">
+        <!-- Layer 4 -->
+        <div class="layer">
+          <div class="layer-head">
+            <span class="layer-title">横层四：工程上下文与能力服务层（人机双模供给网关）</span>
+            <span class="layer-sub">解决“背景不足、盲目复用、重复适配与结果难核查”</span>
+          </div>
+          <div class="grid-4">
+            <div class="cap-node" data-id="S1">
+              <span class="cap-code">4.1 上下文组装</span>
+              <div class="cap-name">任务态工程上下文动态组装</div>
+              <div class="cap-items">按任务与工程现场裁剪注入拓扑、强约束与相似正负经验，降噪省 Token</div>
+            </div>
+            <div class="cap-node" data-id="S2">
+              <span class="cap-code">4.2 适用判定</span>
+              <div class="cap-name">跨工程适用性前置判定器</div>
+              <div class="cap-items">比对源/目标工程差异画像：直接适用 / 差异提示 / 不适用拦截</div>
+            </div>
+            <div class="cap-node" data-id="S3">
+              <span class="cap-code">4.3 能力网关</span>
+              <div class="cap-name">统一能力注册与标准协议网关</div>
+              <div class="cap-items">知识、拓扑、诊断、自愈 Skill、核查算子统一封装（MCP/API/SDK）</div>
+            </div>
+            <div class="cap-node" data-id="S4">
+              <span class="cap-code">4.4 证据核查</span>
+              <div class="cap-name">可解释核查与证据链服务</div>
+              <div class="cap-items">强制附带规则/案例/验证日志溯源，支持人工核查与 Agent 自检闭环</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Layer 3 -->
+        <div class="layer">
+          <div class="layer-head">
+            <span class="layer-title">横层三：研发与交付核心工程领域层（四大核心工程业务域）</span>
+            <span class="layer-sub">覆盖设计依赖 → 开发验证 → 构建集成 → 版本交付与排障经验</span>
+          </div>
+          <div class="grid-4">
+            <div class="cap-node" data-id="D1">
+              <span class="cap-code">领域 A · 结构与约束</span>
+              <div class="cap-name">软件结构、依赖与工程约束</div>
+              <div class="cap-items">A1 模块拓扑与产物映射<br/>A2 依赖合理性与冲突判定<br/>A3 架构/构建约束看护<br/>A4 变更波及与影响面分析</div>
+            </div>
+            <div class="cap-node" data-id="D2">
+              <span class="cap-code">领域 B · 验证与构建</span>
+              <div class="cap-name">开发验证与构建集成</div>
+              <div class="cap-items">B1 本地/MR/版本分级验证策略<br/>B2 长日志异常降噪与首错提取<br/>B3 日志+工具链+配置+变更联合根因<br/>B4 修复生成与重跑有效性确认</div>
+            </div>
+            <div class="cap-node" data-id="D3">
+              <span class="cap-code">领域 C · 交付与操作</span>
+              <div class="cap-name">版本交付与工程操作</div>
+              <div class="cap-items">C1 出版本与发布规程依据<br/>C2 工程状态与产物血缘查询<br/>C3 标准工程操作引导编排<br/>C4 交付结果达标核查引擎</div>
+            </div>
+            <div class="cap-node" data-id="D4">
+              <span class="cap-code">领域 D · 问题与经验</span>
+              <div class="cap-name">工程问题与处置经验</div>
+              <div class="cap-items">D1 问题指纹与同类模式聚类<br/>D2 诊断排障剧本（Playbook）<br/>D3 正向有效修复案例库<br/>D4 带证据失败尝试避坑库 / D5 适用条件</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Layer 2 -->
+        <div class="layer">
+          <div class="layer-head">
+            <span class="layer-title">横层二：跨工程资产表征与差异建模层（求同存异底座）</span>
+            <span class="layer-sub">既支持跨工程共性复用，也显式保留工程差异</span>
+          </div>
+          <div class="grid-3">
+            <div class="cap-node" data-id="M1">
+              <span class="cap-code">2.1 四元统一建模</span>
+              <div class="cap-name">四元工程资产表征与语义关联</div>
+              <div class="cap-items">工程关系图谱 + 可执行规则判据 + 五元组结构化经验 + 原子 Skill 契约，全链路双向索引</div>
+            </div>
+            <div class="cap-node" data-id="M2">
+              <span class="cap-code">2.2 分层作用域</span>
+              <div class="cap-name">跨产品/跨工程三层作用域治理</div>
+              <div class="cap-items">企业通用层 → 构建框架与技术栈层 → 产品/工程/分支专属层，共性共享且私有约束隔离</div>
+            </div>
+            <div class="cap-node" data-id="M3">
+              <span class="cap-code">2.3 差异画像</span>
+              <div class="cap-name">工程差异画像（Engineering Profile）</div>
+              <div class="cap-items">显式刻画构建框架、内部工具链、编译/运行环境、依赖机制与发布制度差异，使差异可计算</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Layer 1 -->
+        <div class="layer">
+          <div class="layer-head">
+            <span class="layer-title">横层一：多源工程现场感知与接入层</span>
+            <span class="layer-sub">打通分散的代码仓、流水线、交付平台与人机交互现场</span>
+          </div>
+          <div class="grid-4">
+            <div class="cap-node" data-id="C1">
+              <span class="cap-code">1.1 代码与构建源</span>
+              <div class="cap-name">代码仓、构建脚本与依赖感知</div>
+              <div class="cap-items">目录拓扑、CMake/Bazel/Maven/自研构建配置与 MR 增量变更</div>
+            </div>
+            <div class="cap-node" data-id="C2">
+              <span class="cap-code">1.2 验证与流水线源</span>
+              <div class="cap-name">本地验证与流水线现场接入</div>
+              <div class="cap-items">本地验证回执、MR/版本级流水线日志、构建参数与环境快照</div>
+            </div>
+            <div class="cap-node" data-id="C3">
+              <span class="cap-code">1.3 版本与平台源</span>
+              <div class="cap-name">版本交付与工程平台数据连接</div>
+              <div class="cap-items">出版本单、发布记录、构建产物元数据与门禁检查项证据</div>
+            </div>
+            <div class="cap-node" data-id="C4">
+              <span class="cap-code">1.4 文档与轨迹源</span>
+              <div class="cap-name">存量文档与人机排障轨迹接入</div>
+              <div class="cap-items">工程规范、构建 FAQ、历史问题单、Agent 轨迹与人工纠错记录</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Vertical Axis -->
+      <aside class="pillar right">
+        <div class="pillar-header">
+          <div class="pillar-title">右纵轴：工程智能评测与质量治理</div>
+          <div class="pillar-sub">贯通使用与维护，让每次更新可验证改善</div>
+        </div>
+        <div class="cap-node" data-id="E1">
+          <span class="cap-code">E1 · 评测基准</span>
+          <div class="cap-name">真实工程基准评测集管理</div>
+          <div class="cap-items">覆盖依赖判定、本地验证、构建排障、跨工程适用性与发版核查</div>
+        </div>
+        <div class="cap-node" data-id="E2">
+          <span class="cap-code">E2 · 效果度量</span>
+          <div class="cap-name">多维效果与适用准确度量</div>
+          <div class="cap-items">依据召回、适用误判率、根因准确率、端到端解决率、核查准确率</div>
+        </div>
+        <div class="cap-node" data-id="E3">
+          <span class="cap-code">E3 · 代价治理</span>
+          <div class="cap-name">探索轮次、Token 成本与时延</div>
+          <div class="cap-items">监控单任务探索步数、工具调用数、Token 消耗与端到端响应时延</div>
+        </div>
+        <div class="cap-node" data-id="E4">
+          <span class="cap-code">E4 · 回归门禁</span>
+          <div class="cap-name">能力更新防退化回归门禁</div>
+          <div class="cap-items">规则/经验/Skill/模型变更前自动对比改善与退化及多次运行稳定性</div>
+        </div>
+        <div class="cap-node" data-id="E5">
+          <span class="cap-code">E5 · 盲区洞察</span>
+          <div class="cap-name">处理薄弱点与能力盲区诊断</div>
+          <div class="cap-items">定位高频失败工程与长尾异常，反向驱动资产补齐与 Skill 迭代</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Dynamic Inspector Bar -->
+    <section class="inspector" id="inspector">
+      <div class="inspector-top">
+        <div class="inspector-title" id="ins-title">全景总览：四横分层解耦 + 两纵闭环演进</div>
+        <span class="inspector-tag" id="ins-tag">点击上方场景/痛点按钮或任意能力卡片查看详情</span>
+      </div>
+      <div class="inspector-desc" id="ins-desc">
+        BWD 从企业软件研发与交付工程（特别是 CI/CD 与构建工程）中的真实卡点出发，将分散的工程事实关系、规则约束、正负向处置经验与可执行 Skill 统一建模，在显式保留跨工程差异的前提下为人与 AI Agent 提供任务级上下文与能力支撑，并以评测和实战回流驱动持续自演进。
+      </div>
+      <div class="inspector-meta" id="ins-meta">
+        <div><strong>对工程人员：</strong>可查、可懂、可追溯证据、可核查交付与修复结果</div>
+        <div><strong>对 AI Agent：</strong>可按需组装背景、可判跨工程适用性、可共用 Skill、可减少重复探索与 Token 消耗</div>
+        <div><strong>演进闭环：</strong>真实构建/核查客观结果反哺经验库、评测基准集与高可信黄金语料</div>
+      </div>
+    </section>
+
+    <!-- Bottom Detailed Reference Tabs -->
+    <section class="tabs-card">
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="t1">一、产品边界与四元资产模型</button>
+        <button class="tab-btn" data-tab="t2">二、L1–L3 全量能力清单</button>
+        <button class="tab-btn" data-tab="t3">三、六大业务场景映射矩阵</button>
+        <button class="tab-btn" data-tab="t4">四、五大痛点闭环与度量指标</button>
+      </div>
+
+      <!-- Tab 1 -->
+      <div class="tab-panel active" id="t1">
+        <div class="two-col">
+          <div class="info-box">
+            <h3>In-Scope（BWD 核心覆盖边界）</h3>
+            <ul>
+              <li><strong>工程阶段：</strong>模块设计与依赖引入、本地开发验证、MR/版本级构建集成、出版本与发布工程操作、开源组件依赖治理基础支撑。</li>
+              <li><strong>核心对象：</strong>软件拓扑与依赖关系、工程约束规范、构建框架与工具链配置、流水线日志与验证策略、正负处置经验与自愈 Skill、交付核查判据。</li>
+              <li><strong>智能职责：</strong>任务级工程上下文组装、跨工程适用性判定、标准化能力网关、结果核查证据链，以及能力评测与实践回流自演进。</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h3>Out-of-Scope（协同外部边界，不重复建设）</h3>
+            <ul>
+              <li><strong>非核心工程阶段：</strong>纯业务需求管理、UI/交互设计、与工程约束无关的纯业务功能算法逻辑。</li>
+              <li><strong>底层基础设施：</strong>底层计算资源调度器、通用流水线容器执行引擎本身、源码托管底层存储。</li>
+              <li><strong>上层交互外壳：</strong>各独立 Agent（本地编码插件、流水线机器人、CIE 数字人）自身的对话交互界面与独立业务状态机。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="four-col">
+          <div class="info-box">
+            <h3>1. 工程事实与关系</h3>
+            <p>工程、代码仓、模块、依赖、构建 Target、工具链版本、流水线与产物的动态客观拓扑。回答“当前工程长什么样、变更影响谁”。</p>
+          </div>
+          <div class="info-box">
+            <h3>2. 工程规则与约束</h3>
+            <p>架构依赖红线、编译构建规范、各级验证准入标准、出版本与发布操作规程及结果达标判据。回答“什么允许做、做到什么算达标”。</p>
+          </div>
+          <div class="info-box">
+            <h3>3. 工程问题与经验</h3>
+            <p>问题特征签名、排障剧本、有效修复方案、<strong>带证据的失败尝试（避坑负样本）</strong>、人工纠错与显式适用条件。回答“怎么修与别踩什么坑”。</p>
+          </div>
+          <div class="info-box">
+            <h3>4. 可执行处理能力</h3>
+            <p>标准化的信息查询器、日志降噪诊断器、代码/配置修复 Skill、验证触发器与结果核查算子。回答“如何直接动手查、修、验”。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2 -->
+      <div class="tab-panel" id="t2">
+        <input type="text" id="capSearch" class="search-box" placeholder="输入关键词检索 L1–L3 能力项（如：避坑、Token、依赖、出版本、差异）..." />
+        <table id="capTable">
+          <thead>
+            <tr>
+              <th>所属分层 / 纵轴</th>
+              <th>L2 能力模块</th>
+              <th>L3 核心能力项</th>
+              <th>解决的核心工程问题 / 价值</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>横层一：现场感知</td><td>1.1 代码与构建定义感知</td><td>目录与模块清单解析、构建脚本与依赖配置解析、MR/Commit 变更增量提取</td><td>持续获取鲜活静态与增量结构事实，避免仅靠过时文档判断依赖</td></tr>
+            <tr><td>横层一：现场感知</td><td>1.2 验证与流水线现场接入</td><td>本地验证回执、MR/版本流水线拓扑与失败日志流、工具链与环境参数快照接入</td><td>完整还原问题发生时的工程现场（环境+命令+配置+报错）</td></tr>
+            <tr><td>横层一：现场感知</td><td>1.3 版本交付与平台连接</td><td>版本构建单、转测试/发布状态、构建产物元数据与包血缘、门禁通过证据接入</td><td>为出版本查询、操作确认与结果达标核查提供客观平台事实</td></tr>
+            <tr><td>横层一：现场感知</td><td>1.4 文档与实战交互采集</td><td>工程规范/构建 FAQ 导入、历史问题单、Agent 任务轨迹与人工纠错 Diff 捕获</td><td>连接存量静态资料与增量真实工程实践，形成演进原料</td></tr>
+            <tr><td>横层二：资产建模</td><td>2.1 四元资产统一建模</td><td>关系图谱建模、可执行规则判据建模、五元组经验建模、Skill 标准契约与跨域全链路关联</td><td>打破知识、案例、Skill 孤立割裂局面，实现人机结构化共消费</td></tr>
+            <tr><td>横层二：资产建模</td><td>2.2 跨工程分层作用域</td><td>企业公共通用层 → 技术栈与构建框架层 → 产品/工程/分支专属层三层继承模型</td><td>兼顾跨工程共性高复用与工程私有约束隔离</td></tr>
+            <tr><td>横层二：资产建模</td><td>2.3 工程差异画像</td><td>显式刻画构建框架版本、编译器/工具链、内部依赖机制、OS/环境、验证与发版制度差异</td><td>让“工程之间的差异本身”成为可查询、可计算的适用性判定依据</td></tr>
+            <tr><td>横层三：领域 A</td><td>A1–A4 结构、依赖与约束</td><td>模块拓扑映射、依赖合理性判定（循环/跨层/冲突）、工程约束看护、变更波及影响面分析</td><td>回答模块间有何关系、依赖是否合理、需守哪些约束及变更影响谁</td></tr>
+            <tr><td>横层三：领域 B</td><td>B1–B4 开发验证与构建集成</td><td>分级验证策略指引、长日志降噪与首错提取、日志+工具链+配置+变更联合诊断、重跑有效性确认</td><td>明确代码如何验证、定位真实根因并闭环确认修复确实有效</td></tr>
+            <tr><td>横层三：领域 C</td><td>C1–C4 版本交付与工程操作</td><td>发版与发布规程依据、工程状态与产物血缘查询、标准操作引导编排、交付结果达标核查</td><td>保障出版本与发布按章执行，并依据判据确认结果符合预期</td></tr>
+            <tr><td>横层三：领域 D</td><td>D1–D5 工程问题与处置经验</td><td>问题指纹聚类、排障剧本、正向有效方案、带证据失败尝试避坑库、适用条件边界治理</td><td>沉淀“有效办法+无效避坑+适用前提”，阻断相似问题重复探索</td></tr>
+            <tr><td>横层四：服务网关</td><td>4.1 任务态上下文组装</td><td>按当前工程与任务现场裁剪注入画像、拓扑、强约束、相似正负经验与可用 Skill</td><td>解决单看日志/代码背景不足，同时控制上下文噪音与 Token 成本</td></tr>
+            <tr><td>横层四：服务网关</td><td>4.2 跨工程适用性判定器</td><td>自动比对源/目标工程差异画像，输出直接适用 / 差异提示 / 不适用拦截</td><td>让跨工程借鉴可信可控，避免生搬硬套破坏目标工程构建</td></tr>
+            <tr><td>横层四：服务网关</td><td>4.3 统一能力注册与协议网关</td><td>统一封装知识检索、关系查询、诊断推理、自愈 Skill、核查算子（MCP/API/SDK）</td><td>让本地编码、流水线自愈、CIE 数字人共同使用同一套底座能力</td></tr>
+            <tr><td>横层四：服务网关</td><td>4.4 可解释核查与证据链</td><td>所有判断与核查结论附带规则、历史案例及验证日志溯源引用</td><td>满足人工理解核查诉求，同时支撑 Agent 自检避免假修好</td></tr>
+            <tr><td>右纵轴：评测治理</td><td>E1–E5 评测与质量治理体系</td><td>真实工程基准集、效果/适用准确率度量、探索轮次/Token/时延治理、防退化回归门禁、薄弱盲区洞察</td><td>让每次知识/Skill/模型更新都有客观效果、成本与稳定性验证依据</td></tr>
+            <tr><td>左纵轴：实践演进</td><td>F1–F5 实践回流与黄金语料</td><td>全链路轨迹采集、正负经验与人工纠错蒸馏、资产防腐化治理、可信 SFT/DPO 黄金语料工厂</td><td>把真实修复、失败尝试与人工纠错转化为长期资产、评测集与黄金语料</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tab 3 -->
+      <div class="tab-panel" id="t3">
+        <table>
+          <thead>
+            <tr>
+              <th>场景分类</th>
+              <th>具体场景</th>
+              <th>研发交付环节</th>
+              <th>核心消费的 BWD 能力</th>
+              <th>向 BWD 回流的实践资产</th>
+              <th>阶段边界说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>核心使用场景</td><td><strong>1. 设计看护</strong></td><td>架构设计与依赖引入</td><td>模块拓扑(D1) + 依赖合理性(D1) + 工程约束(D1) + 变更影响面(D1) + 跨工程适用判定(S2)</td><td>架构评审人工裁决、约束特例与模块演进事实</td><td>聚焦工程组织、依赖与构建约束看护</td></tr>
+            <tr><td>核心使用场景</td><td><strong>2. 本地编码验证</strong></td><td>本地编码与自验</td><td>分级验证策略(D2) + 工程约束(D1) + 本地报错诊断(D2) + 避坑库(D4) + 上下文组装(S1)</td><td>本地高频构建/环境报错、开发者采纳与手改 Diff</td><td>辅助本地编码 Agent 守约束并快速通过本地验证</td></tr>
+            <tr><td>核心使用场景</td><td><strong>3. 流水线自愈</strong></td><td>MR / 版本级构建集成</td><td>异常降噪(D2) + 多维联合诊断(D2) + 排障剧本与正负经验(D4) + 统一 Skill(S3) + 重跑确认(S4)</td><td>成功自愈案例、带证据失败尝试、长尾未决构建故障</td><td>最高频闭环验证场，直接检验自愈率与降本提效</td></tr>
+            <tr><td>核心使用场景</td><td><strong>4. CIE 数字人</strong></td><td>排障协同与版本发布</td><td>发版规程(D3) + 状态与产物血缘(D3) + 操作引导(D3) + 结果核查(S4) + 差异对比(M3/S2)</td><td>复杂工程问询意图、发版处置记录、人工核查修正</td><td>同时服务开发人员工程求助与构建/CI 工程师交付作业</td></tr>
+            <tr><td>扩展支撑方向</td><td><strong>5. 开源漏洞管理</strong></td><td>组件安全与版本演进</td><td>外部组件拓扑(D1) + 依赖冲突判定(D1) + 影响面分析(D1) + 构建验证(D2) + 发版核查(D3)</td><td>组件升级引发的构建兼容性经验与工程适配约束</td><td>已提出的相关支撑方向，具体业务任务待展开</td></tr>
+            <tr><td>数据外溢场景</td><td><strong>6. 模型训练与优化</strong></td><td>工程模型与 Agent 迭代</td><td>黄金语料流水线(F5) + 真实工程基准集(E1/E2) + 工程差异与适用条件标注(M3/D4)</td><td>模型升级后的评测表现，驱动高价值缺口语料采集</td><td>核心职责是供给经工程客观验证的可信、适用材料</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tab 4 -->
+      <div class="tab-panel" id="t4">
+        <table>
+          <thead>
+            <tr>
+              <th>现存核心痛点</th>
+              <th>BWD 关键破局能力设计</th>
+              <th>可验证的产品价值与核心度量指标</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. 工程依据分散</strong></td><td>多源现场接入(C1–C4) + 四元资产统一建模(M1) + 任务态上下文动态组装(S1)</td><td>跨平台人工查找频次下降；任务级关键工程依据召回率、上下文信噪比</td></tr>
+            <tr><td><strong>2. 相似问题重复探索</strong></td><td>问题指纹聚类(D4) + 排障剧本(D4) + <strong>带证据失败尝试避坑库(D4)</strong> + 跨工程适用判定(S2)</td><td>同类问题平均定位时长缩短；Agent 工具调用轮次下降；<strong>单任务 Token 消耗降低比例</strong></td></tr>
+            <tr><td><strong>3. 已有能力难以共同使用</strong></td><td>跨工程三层作用域与差异画像(M2/M3) + 统一能力注册与标准协议网关(S3)</td><td>跨 Agent 共用知识与 Skill 占比；跨工程经验安全复用命中率；新应用接入适配周期</td></tr>
+            <tr><td><strong>4. 能力改善缺少充分依据</strong></td><td>真实工程基准集(E1) + 效果/成本/时延/稳定性多维评测(E2/E3) + 更新防退化门禁(E4)</td><td>基准集覆盖度；每次知识/Skill 更新前后的改善率 vs 退化率；长尾薄弱问题识别率</td></tr>
+            <tr><td><strong>5. 真实实践未被充分利用</strong></td><td>全链路实战轨迹捕获(F1) + 正负经验与人工纠错蒸馏(F2/F3) + 黄金语料流水线(F5)</td><td>有效修复与人工纠错转化为正式资产/评测集的比例；黄金语料经构建验证的可信率</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SCENES = {
+      all: {
+        title: "全景总览：四横分层解耦 + 两纵闭环演进",
+        tag: "全景模式",
+        desc: "BWD 从企业软件研发与交付工程（特别是 CI/CD 与构建工程）中的真实卡点出发，将分散的工程事实关系、规则约束、正负向处置经验与可执行 Skill 统一建模，在显式保留跨工程差异的前提下为人与 AI Agent 提供任务级上下文与能力支撑，并以评测和实战回流驱动持续自演进。",
+        meta: [
+          "<strong>对工程人员：</strong>可查、可懂、可追溯证据、可核查交付与修复结果",
+          "<strong>对 AI Agent：</strong>按需组装背景、判定跨工程适用性、共用 Skill、减少重复探索与 Token 消耗",
+          "<strong>演进闭环：</strong>真实构建/核查客观结果反哺经验库、评测基准集与高可信黄金语料"
+        ],
+        nodes: []
+      },
+      design: {
+        title: "场景链路：1. 设计看护（事前依赖合理性与工程约束把关）",
+        tag: "设计阶段 · 研发核心场景",
+        desc: "基于代码仓与构建定义感知，结合当前工程差异画像与架构/编译约束，判断新增或变更依赖是否合理、是否触发循环/跨层违规，并精准评估变更波及的上下游模块与构建影响面。",
+        meta: [
+          "<strong>核心调用：</strong>代码/构建感知(C1) → 四元建模与差异画像(M1–M3) → 结构依赖与约束域(D1) → 上下文组装/适用判定/证据核查(S1/S2/S4)",
+          "<strong>反向回流：</strong>架构评审人工裁决与约束特例沉淀(F1/F3)，用于持续校准依赖判定准确率(E2)"
+        ],
+        nodes: ["C1", "M1", "M2", "M3", "D1", "S1", "S2", "S4", "F1", "F3", "E2"]
+      },
+      local: {
+        title: "场景链路：2. 本地编码验证（开发态守约束、准验证、少踩坑）",
+        tag: "开发阶段 · 研发核心场景",
+        desc: "在开发者本地编码与自验时，按工程画像推荐最小充分验证命令，校验工程约束，并在本地构建报错时结合相似案例与「带证据失败尝试避坑库」快速定位，缩小本地与流水线环境认知差。",
+        meta: [
+          "<strong>核心调用：</strong>代码与本地验证感知(C1/C2) → 结构约束(D1) + 开发验证与构建(D2) + 问题经验避坑(D4) → 上下文/适用判定/Skill网关(S1–S3)",
+          "<strong>价值衡量：</strong>降低本地无效试错与 Token 消耗(E3)，回流本地高频环境报错与开发者手动修复 Diff(F1/F2)"
+        ],
+        nodes: ["C1", "C2", "M1", "M3", "D1", "D2", "D4", "S1", "S2", "S3", "F1", "F2", "E3"]
+      },
+      heal: {
+        title: "场景链路：3. 流水线自愈（MR 门禁与版本级构建故障闭环修复）",
+        tag: "构建集成阶段 · 高频闭环主战场",
+        desc: "从海量流水线日志中降噪提取首错点，融合工具链、构建配置与近期变更联合定位根因，先判跨工程适用性再调用排障剧本与自愈 Skill（主动规避历史已证实无效的尝试），并通过重跑构建确认修复真有效。",
+        meta: [
+          "<strong>核心调用：</strong>代码/流水线感知(C1/C2) → 验证构建(D2) + 问题经验(D4) → 完整服务网关与结果核查(S1–S4)",
+          "<strong>双纵闭环：</strong>全面接入基准评测、Token/时延治理与防退化门禁(E1–E5)，成功修复与失败尝试全量回流(F1–F4)"
+        ],
+        nodes: ["C1", "C2", "M1", "M2", "M3", "D2", "D4", "S1", "S2", "S3", "S4", "F1", "F2", "F3", "F4", "E1", "E2", "E3", "E4", "E5"]
+      },
+      cie: {
+        title: "场景链路：4. CIE 数字人（复杂工程问询、排障协同与版本交付核查）",
+        tag: "构建与交付阶段 · 研发核心场景",
+        desc: "同时服务开发人员与构建/CI 工程师：聚合工程状态与产物血缘，依据当前工程专属发版规程引导标准操作，辅助跨工程复杂排障，并在任务结束后依据预期判据完成可追溯的结果核查。",
+        meta: [
+          "<strong>核心调用：</strong>流水线/发版/文档感知(C2–C4) → 差异画像(M3) → 构建(D2) + 版本交付操作(D3) + 经验(D4) → 完整服务与证据核查(S1–S4)",
+          "<strong>反向回流：</strong>沉淀发版异常处置经验与人工核查修正判据(F1/F3)，持续验证操作合规与核查准确率(E2/E4)"
+        ],
+        nodes: ["C2", "C3", "C4", "M1", "M3", "D2", "D3", "D4", "S1", "S2", "S3", "S4", "F1", "F3", "E2", "E4"]
+      },
+      vuln: {
+        title: "扩展支撑方向：5. 开源漏洞管理（具体业务任务待展开，复用共性底座）",
+        tag: "已提出方向 · 预留复用",
+        desc: "当前阶段不做过度展开，但在能力架构上天然复用 BWD 的外部开源组件引入拓扑、版本冲突与兼容性判定、组件升级波及影响面分析、构建集成验证与版本交付达标核查底座。",
+        meta: [
+          "<strong>天然复用底座：</strong>代码/依赖感知(C1) + 差异画像(M3) + 结构依赖(D1) + 构建验证(D2) + 版本交付核查(D3/S4)",
+          "<strong>演进定位：</strong>待具体业务任务明确后，通过统一协议网关(S3)低成本装配上层场景"
+        ],
+        nodes: ["C1", "M1", "M3", "D1", "D2", "D3", "S2", "S3", "S4"]
+      },
+      corpus: {
+        title: "外溢供给场景：6. 模型训练与优化（可信、适用的工程黄金语料工厂）",
+        tag: "数据与模型演进 · 黄金语料供给",
+        desc: "依托编译通过、门禁绿灯、发布达标等客观工程强验证信号，将真实排障轨迹、有效修复方案、带证据的失败尝试与人工纠错清洗转化为高可信领域知识语料、SFT 推理轨迹与 DPO 正负偏好对齐样本。",
+        meta: [
+          "<strong>核心供给链路：</strong>现场与轨迹采集(C2/C4/F1) → 正负经验与人工纠错蒸馏(F2/F3) → 资产防腐过滤(F4) → 黄金语料流水线(F5)",
+          "<strong>质量标尺：</strong>以真实工程基准评测集(E1/E2)检验模型迭代带来的实际工程收益"
+        ],
+        nodes: ["C2", "C4", "M1", "M3", "D4", "F1", "F2", "F3", "F4", "F5", "E1", "E2"]
+      }
+    };
+
+    const PAINS = {
+      p1: {
+        title: "痛点破局：工程依据分散 → 多源感知 + 四元统一建模 + 任务态上下文组装",
+        tag: "痛点 1 破局链路",
+        desc: "把散落在代码仓、构建脚本、流水线平台、发版单和静态文档中的规则、依赖、工具知识与历史经验统一接入并关联建模，按单次任务现场动态组装，免去人工和 Agent 反复跨平台查找。",
+        meta: ["<strong>核心指标：</strong>跨平台人工查找频次下降；任务级关键工程依据召回率与上下文信噪比提升"],
+        nodes: ["C1", "C2", "C3", "C4", "M1", "M3", "D1", "D3", "S1"]
+      },
+      p2: {
+        title: "痛点破局：相似问题重复探索 → 指纹聚类 + 排障剧本 + 带证据失败避坑 + 适用判定",
+        tag: "痛点 2 破局链路",
+        desc: "通过归一化问题指纹识别历史同类故障，复用资深专家排障剧本与有效修复方案，并利用「带证据失败尝试避坑库」直接拦截已知无效路径，显著压缩定位时间、工具调用与 Token 消耗。",
+        meta: ["<strong>核心指标：</strong>同类问题平均定位时长缩短；Agent 平均探索轮次与单任务 Token 消耗下降"],
+        nodes: ["C2", "M3", "D2", "D4", "S1", "S2", "E3"]
+      },
+      p3: {
+        title: "痛点破局：已有能力难以共同使用 → 跨工程三层作用域 + 差异画像 + 统一协议网关",
+        tag: "痛点 3 破局链路",
+        desc: "以三层作用域解耦共性与专属规则，以工程差异画像支撑跨工程安全借鉴，并通过统一能力注册与标准协议网关，让本地编码、流水线自愈、CIE 数字人共用一套知识、经验与 Skill。",
+        meta: ["<strong>核心指标：</strong>跨 Agent 共用资产与 Skill 占比；跨工程经验安全复用命中率；新应用适配周期缩短"],
+        nodes: ["M1", "M2", "M3", "S2", "S3", "S4"]
+      },
+      p4: {
+        title: "痛点破局：能力改善缺少充分依据 → 真实工程基准集 + 多维效果/代价度量 + 防退化门禁",
+        tag: "痛点 4 破局链路",
+        desc: "改变“靠单次成功拍脑袋”的现状，建立真实工程基准集，从效果、适用准确性、稳定性、Token 成本与时延多维评估，在知识/Skill/模型每次更新前自动回归对比并拦截退化。",
+        meta: ["<strong>核心指标：</strong>基准集场景覆盖度；更新前后净胜率（改善率 vs 退化率）；长尾薄弱盲区识别率"],
+        nodes: ["E1", "E2", "E3", "E4", "E5", "S4"]
+      },
+      p5: {
+        title: "痛点破局：真实实践未被充分利用 → 全链路证据采集 + 正负经验/纠错蒸馏 + 黄金语料工厂",
+        tag: "痛点 5 破局链路",
+        desc: "系统化捕获真实任务中的成功修复、带证据失败尝试与人工纠错，分别转化为复用经验/Skill、负向避坑警示、回归评测样本以及经工程客观校验的高可信黄金语料。",
+        meta: ["<strong>核心指标：</strong>线上有效修复与人工纠错转化为正式资产/评测集的比例；黄金语料工程校验通过率"],
+        nodes: ["C4", "F1", "F2", "F3", "F4", "F5", "E1"]
+      }
+    };
+
+    const NODE_DETAILS = {
+      S1: { title: "4.1 任务态工程上下文动态组装", tag: "横层四 · 服务网关", desc: "根据当前任务意图与工程现场标识，按需裁剪并拼装工程画像、相关模块拓扑、强约束规则、相似正负经验与可用 Skill。", meta: ["<strong>对人价值：</strong>一屏聚合处理任务所需的全部依据", "<strong>对 Agent 价值：</strong>消除仅看日志/代码导致的背景缺失与上下文过载"] },
+      S2: { title: "4.2 跨工程适用性前置判定器", tag: "横层四 · 服务网关", desc: "当跨产品或跨工程检索到历史经验与 Skill 时，自动比对双方工程差异画像，给出“直接适用 / 提示工具链或规则差异 / 不适用拦截”。", meta: ["<strong>核心突破：</strong>防止把 A 工程构建修复生搬硬套到 B 工程引发破坏"] },
+      S3: { title: "4.3 统一能力注册与标准协议网关", tag: "横层四 · 服务网关", desc: "统一注册知识检索、拓扑查询、诊断推理、自愈 Skill 与核查算子，以标准协议（MCP/OpenAPI/SDK）供多应用共同调用。", meta: ["<strong>核心价值：</strong>一次建设、多应用共用，消除各 Agent 重复适配与维护成本"] },
+      S4: { title: "4.4 可解释核查与证据链服务", tag: "横层四 · 服务网关", desc: "所有工程判断、修复建议与任务完成确认均附带溯源引用（依据哪条规则、哪次案例、哪段验证日志）。", meta: ["<strong>对人价值：</strong>满足人工理解、信任建立与结果核查", "<strong>对 Agent 价值：</strong>支持自检闭环，避免假修好或误报成功"] },
+      D1: { title: "领域 A：软件结构、依赖与工程约束", tag: "横层三 · 核心工程域", desc: "覆盖模块与工程拓扑映射、新增/变更依赖合理性判定（循环/跨层/版本冲突）、架构与编译构建约束看护、变更波及影响面分析。", meta: ["<strong>主要赋能：</strong>设计看护、本地编码验证、开源漏洞管理（预留）"] },
+      D2: { title: "领域 B：开发验证与构建集成", tag: "横层三 · 核心工程域", desc: "覆盖本地与 MR/版本级分级验证策略、超长构建日志降噪与首错提取、日志+工具链+配置+变更联合根因诊断、修复生成与重跑有效性确认。", meta: ["<strong>主要赋能：</strong>本地编码验证、流水线自愈、CIE 数字人"] },
+      D3: { title: "领域 C：版本交付与工程操作", tag: "横层三 · 核心工程域", desc: "覆盖出版本与发布操作规程依据、版本产物与门禁状态血缘查询、标准工程操作引导编排、交付任务结果达标核查。", meta: ["<strong>主要赋能：</strong>CIE 数字人、构建与 CI/CD 工程师交付作业"] },
+      D4: { title: "领域 D：工程问题与处置经验", tag: "横层三 · 核心工程域", desc: "覆盖问题特征指纹聚类、结构化诊断剧本（Playbook）、正向有效修复库、带证据失败尝试避坑库，以及显式适用前置条件边界。", meta: ["<strong>关键创新：</strong>把“带证据的失败尝试”作为一等公民经验管理，直接阻断重复踩坑"] },
+      M1: { title: "2.1 四元工程资产统一表征与语义关联", tag: "横层二 · 资产建模", desc: "将客观关系图谱、可执行规则判据、五元组结构化经验与原子 Skill 契约统一表征，打通从模块到报错、经验与验证判据的双向索引。", meta: ["<strong>核心价值：</strong>突破传统纯文档知识库局限，适配人机双模消费"] },
+      M2: { title: "2.2 跨产品/跨工程三层作用域治理", tag: "横层二 · 资产建模", desc: "划分企业通用层 → 构建框架与技术栈层 → 产品/工程/分支专属层，实现共性知识高复用与工程私有规则严格隔离。", meta: ["<strong>核心价值：</strong>解决跨产品共享与私有约束冲突的治理难题"] },
+      M3: { title: "2.3 工程差异画像（Engineering Profile）", tag: "横层二 · 资产建模", desc: "显式记录各工程在构建框架、内部工具链、编译/运行环境、依赖机制与发布制度上的差异元数据。", meta: ["<strong>设计原则：</strong>工程之间的差异本身，也是需要被理解和保留的核心知识"] },
+      C1: { title: "1.1 代码仓、构建脚本与依赖感知", tag: "横层一 · 现场接入", desc: "持续解析源码目录、CMake/Bazel/Maven/自研构建配置、依赖清单与 MR 变更增量，同步客观工程结构事实。", meta: ["<strong>输出对象：</strong>工程事实与关系图谱底表"] },
+      C2: { title: "1.2 本地验证与流水线现场接入", tag: "横层一 · 现场接入", desc: "采集本地验证回执及 MR/版本级流水线运行状态、失败原始日志流、构建参数与环境快照。", meta: ["<strong>输出对象：</strong>构建诊断与自愈的完整问题现场"] },
+      C3: { title: "1.3 版本交付与工程平台数据连接", tag: "横层一 · 现场接入", desc: "接入版本构建任务单、转测试/发布状态、构建产物血缘与门禁检查项通过记录。", meta: ["<strong>输出对象：</strong>交付查询与达标核查的客观平台事实"] },
+      C4: { title: "1.4 存量文档与人机排障轨迹接入", tag: "横层一 · 现场接入", desc: "导入工程规范、构建 FAQ、历史问题单，并捕获 Agent 执行轨迹与人工接管纠错记录。", meta: ["<strong>输出对象：</strong>存量规则底座与增量实践自演进原料"] },
+      F1: { title: "F1 · 实战轨迹与完整证据采集", tag: "左纵轴 · 实践自演进", desc: "完整捕获单次工程任务的现场快照、命中依据、尝试动作、验证客观结果及人工采纳/纠错 Diff。", meta: ["<strong>核心作用：</strong>为经验提炼、评测集扩充与黄金语料提供完整证据链"] },
+      F2: { title: "F2 · 正向修复经验与 Skill 提炼", tag: "左纵轴 · 实践自演进", desc: "从已验证成功的闭环修复轨迹中抽象问题指纹、适用前置条件与处置步骤，升级为可复用经验或自动化 Skill。", meta: ["<strong>核心作用：</strong>让一次成功排障持续服务后续所有相似任务"] },
+      F3: { title: "F3 · 带证据失败尝试与人工纠错转化", tag: "左纵轴 · 实践自演进", desc: "将有客观失败证据的尝试沉淀为负向避坑经验；人工纠错高优先级触发存量规则与适用边界修正。", meta: ["<strong>核心作用：</strong>避免失败经验白白流失，快速收紧错用边界"] },
+      F4: { title: "F4 · 资产鲜活度与生命周期治理", tag: "左纵轴 · 实践自演进", desc: "持续监控知识、经验与 Skill 的线上采纳率与调用后验证通过率，随构建框架或工程重构自动识别失效资产并触发复核。", meta: ["<strong>核心作用：</strong>防止知识库随工程演进腐化失真"] },
+      F5: { title: "F5 · 可信工程黄金语料生产流水线", tag: "左纵轴 · 实践自演进", desc: "依托编译通过、门禁绿灯、核查达标等客观工程信号清洗过滤，产出领域知识、多步 SFT 轨迹与 DPO 正负偏好对齐样本。", meta: ["<strong>核心作用：</strong>直接支撑“模型训练与优化”场景的可信语料需求"] },
+      E1: { title: "E1 · 真实工程基准评测集管理", tag: "右纵轴 · 评测与治理", desc: "按设计依赖、本地验证、构建排障、跨工程适用判定与交付核查分层构建真实基准集，并持续吸收线上长尾样本。", meta: ["<strong>核心作用：</strong>建立贴合真实工程复杂度的统一能力标尺"] },
+      E2: { title: "E2 · 多维效果与适用准确度量", tag: "右纵轴 · 评测与治理", desc: "量化评测依据召回率、跨工程适用误判率、根因定位准确率、端到端任务解决率与结果核查准确率。", meta: ["<strong>核心作用：</strong>客观衡量能力到底准不准、能不能真解决工程问题"] },
+      E3: { title: "E3 · 探索轮次、Token 成本与时延治理", tag: "右纵轴 · 评测与治理", desc: "持续追踪单任务平均探索步数、工具调用次数、Token 消耗量与端到端响应时延。", meta: ["<strong>核心作用：</strong>验证经验与能力复用是否真正带来工程降本提效"] },
+      E4: { title: "E4 · 能力更新防退化回归门禁", tag: "右纵轴 · 评测与治理", desc: "在规则、经验、Skill 或模型变更前自动运行基准回归，输出改善项、退化项与多次运行稳定性对比。", meta: ["<strong>核心作用：</strong>确保每次迭代都是可验证的正向演进，不引入隐性退化"] },
+      E5: { title: "E5 · 处理薄弱点与能力盲区诊断", tag: "右纵轴 · 评测与治理", desc: "按产品线、构建框架与错误类型聚合低成功率象限，定位仍处理不好的问题究竟缺工程事实、缺经验还是缺 Skill。", meta: ["<strong>核心作用：</strong>驱动资产补齐与能力建设的精准投入"] }
+    };
+
+    const allPills = document.querySelectorAll('.pill');
+    const allNodes = document.querySelectorAll('.cap-node');
+    const insTitle = document.getElementById('ins-title');
+    const insTag = document.getElementById('ins-tag');
+    const insDesc = document.getElementById('ins-desc');
+    const insMeta = document.getElementById('ins-meta');
+
+    function renderInspector(obj) {
+      insTitle.textContent = obj.title;
+      insTag.textContent = obj.tag;
+      insDesc.textContent = obj.desc;
+      insMeta.innerHTML = (obj.meta || []).map(m => `<div>${m}</div>`).join('');
+    }
+
+    function applyLens(lens, key) {
+      allPills.forEach(p => {
+        p.classList.toggle('active', p.dataset.lens === lens && p.dataset.key === key);
+      });
+      const cfg = lens === 'scene' ? SCENES[key] : PAINS[key];
+      allNodes.forEach(n => {
+        n.classList.remove('selected');
+        if (lens === 'scene' && key === 'all') {
+          n.classList.remove('dimmed', 'highlighted');
+        } else if (cfg.nodes.includes(n.dataset.id)) {
+          n.classList.remove('dimmed');
+          n.classList.add('highlighted');
+        } else {
+          n.classList.remove('highlighted');
+          n.classList.add('dimmed');
+        }
+      });
+      renderInspector(cfg);
+    }
+
+    allPills.forEach(p => {
+      p.addEventListener('click', () => applyLens(p.dataset.lens, p.dataset.key));
+    });
+
+    allNodes.forEach(node => {
+      node.addEventListener('click', () => {
+        allNodes.forEach(n => n.classList.remove('selected'));
+        node.classList.add('selected');
+        const info = NODE_DETAILS[node.dataset.id];
+        if (info) renderInspector(info);
+      });
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => applyLens('scene', 'all'));
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const html = document.documentElement;
+      html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Search L1-L3 table
+    const searchInput = document.getElementById('capSearch');
+    const rows = document.querySelectorAll('#capTable tbody tr');
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      rows.forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

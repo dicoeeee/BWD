@@ -1,0 +1,48 @@
+$ make db-upgrade
+cd backend && uv run --locked alembic upgrade head
+$ docker compose exec -T pg psql -U bwd -d bwd -Atc select table_schema, table_name from information_schema.tables where table_schema = 'public' order by 2
+$ make db-migrate
+cd backend && uv run --locked python ../scripts/migrate_scratch.py
+bwd_migrate_test: upgrade head OK
+bwd_migrate_test: downgrade base OK
+bwd_migrate_test: upgrade head OK
+$ docker compose exec -T pg psql -U bwd -d bwd -Atc select table_schema, table_name from information_schema.tables where table_schema = 'public' order by 2
+Working database kept the same table list: public|alembic_version
+$ BWD_PG_DATABASE=bwd_migrate_test make db-migrate -> rejected reserved working database
+$ make seed
+cd backend && uv run --locked python ../scripts/seed_demo.py
+Prepared 3 local bare repositories in /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/ticket-01/demo-repos. Ticket 01 has no business fixtures.
+$ make demo-reset
+cd backend && uv run --locked python ../scripts/seed_demo.py --check-config
+/Applications/Xcode.app/Contents/Developer/usr/bin/make up
+sh scripts/prepare_minio.sh docker compose
+docker compose up -d --wait pg redis minio
+ Container bwd-pg-1 Running
+ Container bwd-redis-1 Running
+ Container bwd-minio-1 Running
+ Container bwd-redis-1 Waiting
+ Container bwd-minio-1 Waiting
+ Container bwd-pg-1 Waiting
+ Container bwd-minio-1 Healthy
+ Container bwd-pg-1 Healthy
+ Container bwd-redis-1 Healthy
+docker compose run --rm --no-deps minio-init
+ Container bwd-minio-init-run-3990e9863319 Creating
+ Container bwd-minio-init-run-3990e9863319 Created
+Added `bwd` successfully.
+Bucket created successfully `bwd/bwd-artifacts`.
+/Applications/Xcode.app/Contents/Developer/usr/bin/make db-upgrade
+cd backend && uv run --locked alembic upgrade head
+cd backend && uv run --locked python ../scripts/seed_demo.py --reset
+Prepared 3 local bare repositories in /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/ticket-01/demo-repos. Ticket 01 has no business fixtures.
+$ make demo
+API /readyz -> 200 ready; Vite :5173 -> 200
+$ uv run --directory backend --locked celery -A bwd.apps.worker.main:app inspect ping --timeout 3
+->  celery@zhujiayideMacBook-Pro.local: OK
+        pong
+
+1 node online.
+
+3/3 demo processes responsive.
+Demo shutdown: TCP 8000 released
+Demo shutdown: TCP 5173 released

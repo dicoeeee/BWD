@@ -1,0 +1,4 @@
+pgvector/pgvector:0.8.0-pg16 application/vnd.oci.image.index.v1+json sha256:a132765ec351c65111b5b675928a3a0515a466a40f97277329db8b8209ad8bc9
+redis:7.4-alpine application/vnd.oci.image.index.v1+json sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+minio/minio:RELEASE.2025-09-07T16-13-09Z application/vnd.oci.image.index.v1+json sha256:7a7b9db73c066ff5ac37c815336859e68f6768b1e99ff2fa9626da1f7ee91ede
+minio/mc:RELEASE.2025-08-13T08-35-41Z application/vnd.oci.image.index.v1+json sha256:bd9517063d30e036f77284710bc1cd7bc58a29d8b944bb9dc473d32df5f60d51

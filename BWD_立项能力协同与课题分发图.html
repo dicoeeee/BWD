@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5f9">
+<title>BWD 工程智能能力平台 · 立项能力全景与技术方案</title>
+<style>
+:root{
+  --bg:#f6f5f9;
+  --paper:#ffffff;
+  --ink:#201f2e;
+  --muted:#646376;
+  --line:#dcdbe6;
+  --line-strong:#bfb9d5;
+  --purple:#6b4cc4;
+  --purple-dark:#5032a4;
+  --purple-soft:#f3eefd;
+  --purple-border:#cabbe9;
+  --blue:#295ea8;
+  --blue-soft:#eef4fc;
+  --blue-border:#bdd4f2;
+  --green:#217353;
+  --green-soft:#ecf7f1;
+  --green-border:#b4dbc8;
+  --amber:#95631e;
+  --amber-soft:#fbf5e8;
+  --amber-border:#e4ce9e;
+  --shadow:0 8px 28px rgba(34,26,66,.048);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+svg.icon{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Top Navigation */
+.topbar{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:blur(8px)}
+.topbar-inner{max-width:1460px;margin:auto;min-height:60px;padding:8px 28px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand-badge{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#6b4cc4,#5032a4);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;letter-spacing:.3px}
+.brand-title{font-size:16px;font-weight:760}
+.brand-sub{font-size:12.5px;color:var(--muted);padding-left:10px;border-left:1px solid var(--line)}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;padding:3px;border-radius:10px;background:#f1eff7;border:1px solid #e5e2ef}
+.tabs button{border:0;background:transparent;border-radius:7px;padding:6px 13px;font-size:13px;font-weight:550;color:var(--muted);transition:.15s;white-space:nowrap}
+.tabs button:hover{color:var(--purple-dark)}
+.tabs button.active{background:#fff;color:var(--purple-dark);font-weight:700;box-shadow:0 1px 4px rgba(34,26,66,.08)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;font-size:12.5px;color:#4a465c;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+.btn:hover{border-color:var(--purple);color:var(--purple-dark);background:#faf8fe}
+.btn.active{border-color:var(--purple);background:var(--purple-soft);color:var(--purple-dark);font-weight:650}
+
+body.ppt-mode .topbar{display:none}
+body.ppt-mode main{padding:10px 16px}
+.ppt-exit{display:none;position:fixed;right:16px;bottom:16px;z-index:50;border:0;background:var(--purple);color:#fff;padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:650;box-shadow:0 6px 18px rgba(80,50,164,.28)}
+body.ppt-mode .ppt-exit{display:inline-flex;align-items:center;gap:6px}
+
+main{max-width:1460px;margin:auto;padding:18px 28px 26px}
+.view[hidden]{display:none!important}
+
+/* Slide Sheet */
+.canvas{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 26px;box-shadow:var(--shadow)}
+
+/* Slide Header */
+.slide-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #ece9f4}
+.slide-head h1{font-size:22.5px;font-weight:780;letter-spacing:-.3px;line-height:1.3}
+.slide-head p{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}
+.slide-head p strong{color:var(--ink);font-weight:660}
+.stage-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;color:#555168;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.pill:hover{border-color:var(--purple)}
+.pill.active{border-color:var(--purple);background:var(--purple-soft);color:var(--purple-dark)}
+.pill.p2.active{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.pill.p3.active{border-color:var(--amber);background:var(--amber-soft);color:var(--amber)}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.dot.p1{background:var(--purple)}
+.dot.p2{background:var(--green)}
+.dot.p3{background:var(--amber)}
+
+/* External Applications Strip */
+.apps-strip{display:grid;grid-template-columns:152px 1fr;align-items:center;gap:14px;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:#faf9fc}
+.apps-label{font-size:13px;font-weight:750;color:var(--ink);line-height:1.35}
+.apps-label span{display:block;font-size:11.2px;font-weight:500;color:var(--muted)}
+.apps-chips{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.app-chip{padding:4.5px 10px;border-radius:8px;font-size:12.2px;font-weight:650;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+.app-chip.p1{border-color:var(--purple-border);background:var(--purple-soft);color:var(--purple-dark)}
+.app-chip.p2{border-color:var(--green-border);background:var(--green-soft);color:var(--green)}
+.app-chip.p3{border-style:dashed;border-color:var(--amber-border);background:var(--amber-soft);color:var(--amber)}
+.app-chip.eng{border-color:#c9c4db;background:#f4f2f8;color:#3d3852}
+.app-chip small{font-size:10.5px;font-weight:700;opacity:.85}
+
+/* Channel Bridge aligned strictly with the 4 pillars below */
+.channel-bridge{display:grid;grid-template-columns:2fr 1.06fr 42px 1.12fr;gap:12px;padding:7px 16px;align-items:center}
+.ch-pill{display:flex;align-items:center;justify-content:center;gap:6px;padding:4.5px 10px;border-radius:999px;font-size:11.6px;font-weight:680;text-align:center;line-height:1.3}
+.ch-pill.query{background:var(--blue-soft);color:var(--blue);border:1px solid var(--blue-border)}
+.ch-pill.install{background:var(--purple-soft);color:var(--purple-dark);border:1px solid var(--purple-border)}
+.ch-right{display:grid;grid-template-columns:1.3fr .8fr;gap:6px}
+.ch-pill.back{background:var(--green-soft);color:var(--green);border:1px solid var(--green-border);padding:4.5px 6px;font-size:11.2px}
+.ch-pill.corpus{background:var(--amber-soft);color:var(--amber);border:1px dashed var(--amber-border);padding:4.5px 6px;font-size:11.2px}
+
+/* BWD PLATFORM OUTER FRAME */
+.bwd-frame{border:2px solid #b3a2db;border-radius:18px;padding:15px 16px 14px;background:linear-gradient(180deg,#fcfbff 0%,#ffffff 45%,#faf9fd 100%);display:flex;flex-direction:column;gap:0}
+.frame-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.frame-title{display:flex;align-items:center;gap:9px}
+.frame-title strong{font-size:15.5px;font-weight:780;color:var(--purple-dark)}
+.frame-badge{font-size:11.2px;font-weight:680;padding:2.5px 9px;border-radius:999px;background:linear-gradient(90deg,#6b4cc4,#4f35a3);color:#fff}
+.frame-boundary{font-size:12px;color:var(--muted)}
+.frame-boundary strong{color:var(--ink);font-weight:650}
+
+/* 4 Main Pillars Row + Feedback Arrow */
+.pillars-grid{display:grid;grid-template-columns:1fr 1fr 1.06fr 42px 1.12fr;gap:12px;align-items:stretch}
+
+.pillar{border:1.5px solid #d1c9e6;border-radius:14px;padding:13px 13px 12px;background:#fff;display:flex;flex-direction:column;gap:8px;transition:.15s}
+.pillar:hover{box-shadow:0 6px 18px rgba(80,50,164,.07)}
+.pillar.p-graph{border-color:#c6d5ec;background:linear-gradient(180deg,#f7faff 0%,#ffffff 40%)}
+.pillar.p-mem{border-color:#cabbe9;background:linear-gradient(180deg,#faf7ff 0%,#ffffff 42%)}
+.pillar.p-skill{border-color:#bda8e5;background:linear-gradient(180deg,#f6f1fe 0%,#ffffff 42%)}
+.pillar.p-eval{border-color:var(--green-border);background:linear-gradient(180deg,#f3fbf7 0%,#ffffff 42%)}
+
+.p-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.p-num{font-size:11px;font-weight:780;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.p-graph .p-num{background:var(--blue-soft);color:var(--blue)}
+.p-mem .p-num,.p-skill .p-num{background:var(--purple-soft);color:var(--purple-dark)}
+.p-eval .p-num{background:var(--green-soft);color:var(--green)}
+.wp-tag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:5px;background:#f3f1f8;color:#5a5470;border:1px solid #e3dff0;white-space:nowrap}
+.p-eval .wp-tag{background:var(--green-soft);color:var(--green);border-color:var(--green-border)}
+
+.pillar h2{font-size:16px;font-weight:790;color:var(--ink);line-height:1.28}
+.p-desc{font-size:11.6px;color:var(--muted);line-height:1.4;margin-top:-3px}
+
+/* Offline Internal Agent Highlight Pill */
+.ai-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700;width:fit-content}
+.ai-pill.purple{background:linear-gradient(90deg,#f0e8fd,#e8dcfa);color:var(--purple-dark);border:1px solid #d4c3f2}
+.ai-pill.green{background:linear-gradient(90deg,#e6f6ee,#d9f1e5);color:var(--green);border:1px solid #b0dac5}
+.ai-pill.blue{background:var(--blue-soft);color:var(--blue);border:1px solid var(--blue-border)}
+
+.l2-stack{display:flex;flex-direction:column;gap:7px;flex:1}
+.l2-card{border:1px solid #e6e2f0;border-radius:9px;padding:7.5px 9.5px;background:#fcfbfd;display:flex;flex-direction:column;gap:3px;transition:.15s}
+.l2-card:hover{border-color:var(--purple);background:#fff}
+.l2-top{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.l2-name{font-size:12.6px;font-weight:720;color:var(--ink);line-height:1.3}
+.st{font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px;white-space:nowrap;flex:none}
+.st.s1{background:var(--purple-soft);color:var(--purple-dark)}
+.st.s12{background:var(--blue-soft);color:var(--blue)}
+.st.s23{background:var(--green-soft);color:var(--green)}
+.st.s3{background:var(--amber-soft);color:var(--amber)}
+.l2-sub{font-size:11.3px;color:var(--muted);line-height:1.4}
+
+.output-box{margin-top:auto;padding:7.5px 9px;border-radius:9px;background:var(--amber-soft);border:1px dashed var(--amber-border);font-size:11.2px;color:#734b14;line-height:1.42}
+.output-box strong{font-weight:750}
+
+/* Feedback Column */
+.fb-arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--green);text-align:center}
+.fb-arrow span{font-size:10.5px;font-weight:740;line-height:1.3;background:var(--green-soft);border:1px solid var(--green-border);padding:4px 3px;border-radius:6px}
+.fb-arrow svg{width:34px;height:18px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+
+/* Linkage Bar */
+.supply-link{display:grid;grid-template-columns:3.06fr 42px 1.12fr;gap:12px;margin-top:8px;align-items:center}
+.link-bar{padding:5px 12px;border-radius:8px;background:#f6f3fc;border:1px dashed #d3c5ee;font-size:11.5px;color:var(--purple-dark);font-weight:620;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.link-bar span.note{color:var(--muted);font-weight:500}
+.link-eval-note{padding:5px 10px;border-radius:8px;background:#edf7f2;border:1px dashed #b2d9c6;font-size:11.2px;color:var(--green);font-weight:650;text-align:center}
+
+/* Base Support Arrows */
+.base-arrows{display:grid;grid-template-columns:1fr 1fr 1.06fr 42px 1.12fr;gap:12px;height:22px;align-items:center;text-align:center;font-size:11.2px;font-weight:680;color:#8a7eb5}
+.base-arrows .g{color:#509876}
+
+/* Bottom Base: Capability 5 */
+.base-box{border:1.5px solid #cbc4dc;border-radius:14px;padding:12px 14px;background:linear-gradient(90deg,#f3f1f8 0%,#faf9fc 100%);display:grid;grid-template-columns:208px 1fr;gap:14px;align-items:center}
+.base-head{display:flex;flex-direction:column;gap:4px}
+.base-head .p-num{background:#e7e3f2;color:#413c57;width:fit-content}
+.base-head h2{font-size:15.5px;font-weight:780}
+.base-head p{font-size:11.4px;color:var(--muted);line-height:1.4}
+.base-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.base-box .l2-card{background:#fff;padding:8px 9.5px}
+.tech-hl{display:inline-block;margin-top:3px;font-size:10.5px;font-weight:680;color:var(--blue);background:var(--blue-soft);padding:1.5px 6px;border-radius:4px}
+
+.canvas-foot{margin-top:11px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11.8px;color:var(--muted)}
+.canvas-foot strong{color:var(--ink);font-weight:660}
+.foot-link{border:0;background:transparent;color:var(--purple-dark);font-weight:680;padding:0;text-decoration:underline;text-underline-offset:3px}
+
+.dimmed{opacity:.23;filter:grayscale(.35)}
+
+/* ==================== VIEW 2: TECHNICAL SOLUTION ==================== */
+.tech-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;margin-bottom:15px;align-items:stretch}
+.tech-panel{border:1.5px solid var(--line-strong);border-radius:14px;padding:16px 18px;background:#fff;display:flex;flex-direction:column;gap:12px}
+.tech-panel.storage{border-color:#c6d5ec;background:linear-gradient(180deg,#f8fbff 0%,#fff 35%)}
+.tech-panel.retrieval{border-color:#cabbe9;background:linear-gradient(180deg,#faf7ff 0%,#fff 35%)}
+.tp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:9px;border-bottom:1px solid #ece9f4}
+.tp-head h2{font-size:17px;font-weight:780}
+.tp-tag{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--purple-soft);color:var(--purple-dark)}
+.storage .tp-tag{background:var(--blue-soft);color:var(--blue)}
+
+.db-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.db-card{border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;display:flex;flex-direction:column;gap:5px}
+.db-card.graph-db{border:1.5px solid #96b8e8;background:#f7faff}
+.db-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.db-card h3{font-size:14px;font-weight:760;color:var(--ink)}
+.db-tech{font-size:10.8px;font-weight:700;padding:2px 6px;border-radius:5px;background:#f1eff7;color:#544e6b;white-space:nowrap}
+.graph-db .db-tech{background:var(--blue-soft);color:var(--blue)}
+.db-card p{font-size:12px;color:#4a465c;line-height:1.45}
+.db-why{font-size:11.3px;color:var(--muted);padding-top:5px;border-top:1px dashed #e6e3f0;line-height:1.4}
+.db-why strong{color:var(--blue);font-weight:680}
+
+.graph-visual{border:1px dashed #b9cde9;border-radius:11px;padding:11px 13px;background:#fafcff;margin-top:auto}
+.gv-title{font-size:12px;font-weight:740;color:var(--blue);margin-bottom:7px;display:flex;align-items:center;justify-content:space-between}
+.gv-nodes{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:11.6px}
+.gn{padding:3.5px 8px;border-radius:6px;font-weight:680;border:1px solid #c6d6ee;background:#fff;color:#274a7a}
+.gn.purple{border-color:var(--purple-border);color:var(--purple-dark);background:var(--purple-soft)}
+.gn.green{border-color:var(--green-border);color:var(--green);background:var(--green-soft)}
+.ge{color:#8f9bb3;font-size:11px;font-weight:700}
+.gv-key{margin-top:7px;font-size:11.3px;color:var(--muted)}
+.gv-key code{background:#eef3fa;color:#284d82;padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+
+.ret-steps{display:flex;flex-direction:column;gap:8px;flex:1}
+.ret-row{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:flex-start;border:1px solid #e5e0f0;border-radius:10px;padding:9px 11px;background:#fcfbfd}
+.ret-num{width:26px;height:26px;border-radius:8px;background:var(--purple-soft);color:var(--purple-dark);font-weight:800;font-size:12.5px;display:grid;place-items:center;margin-top:1px}
+.ret-row.step-filter .ret-num{background:var(--blue-soft);color:var(--blue)}
+.ret-row.step-rank .ret-num{background:var(--green-soft);color:var(--green)}
+.ret-body h3{font-size:13.5px;font-weight:740;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ret-mech{font-size:10.8px;font-weight:680;color:var(--purple-dark);background:var(--purple-soft);padding:1.5px 7px;border-radius:5px;white-space:nowrap}
+.step-filter .ret-mech{background:var(--blue-soft);color:var(--blue)}
+.step-rank .ret-mech{background:var(--green-soft);color:var(--green)}
+.ret-body p{font-size:11.8px;color:var(--muted);margin-top:3px;line-height:1.42}
+
+.tech-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tp-card{border:1px solid var(--line);border-radius:11px;padding:11px 14px;background:#faf9fc}
+.tp-card h4{font-size:13.4px;font-weight:750;color:var(--purple-dark);margin-bottom:4px}
+.tp-card p{font-size:12px;color:#4f4b61;line-height:1.48}
+
+/* ==================== VIEW 3: WORK PACKAGES MATRIX ==================== */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:15px}
+table.wp-table{width:100%;border-collapse:collapse;font-size:12.6px;background:#fff}
+table.wp-table th{padding:10px 12px;text-align:left;font-weight:730;border-bottom:1px solid #dfd8ee;background:#f5f2fb;color:var(--purple-dark);white-space:nowrap}
+table.wp-table th.p1-h{background:#efe8fc;color:var(--purple-dark)}
+table.wp-table th.p2-h{background:#e9f6ef;color:var(--green)}
+table.wp-table th.p3-h{background:#faf2e1;color:var(--amber)}
+table.wp-table td{padding:9px 12px;border-bottom:1px solid #eeeaf5;vertical-align:top;line-height:1.5;color:#363348}
+table.wp-table tr:last-child td{border-bottom:0}
+table.wp-table tr.ext td{background:#faf9fc}
+.wp-name{font-weight:750;color:var(--ink);font-size:13.2px;margin-bottom:3px}
+.wp-team{display:inline-block;font-size:11px;font-weight:660;color:var(--purple-dark);background:var(--purple-soft);padding:1px 7px;border-radius:5px;margin-bottom:3px}
+.ext .wp-team{background:#eceaf3;color:#4f4a63}
+.wp-map{font-size:11.2px;color:var(--muted)}
+.wp-ul{margin:0;padding-left:15px;display:grid;gap:3px}
+
+.v3-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:14px}
+.ms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ms-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.ms-card.p1{border-color:var(--purple-border);background:linear-gradient(180deg,#faf7ff 0%,#fff 70%)}
+.ms-card.p2{border-color:var(--green-border);background:linear-gradient(180deg,#f5fbf8 0%,#fff 70%)}
+.ms-card.p3{border-style:dashed;border-color:var(--amber-border);background:#fffdf9}
+.ms-card h4{font-size:13.8px;font-weight:740}
+.ms-card p{font-size:11.8px;color:var(--muted);line-height:1.45}
+.ms-kpi{margin-top:auto;padding-top:6px;border-top:1px dashed var(--line);font-size:11.4px;color:#4a455d;line-height:1.45}
+.ms-kpi strong{color:var(--purple-dark)}
+.gov-panel{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#faf9fc;display:flex;flex-direction:column;gap:8px}
+.gov-panel h4{font-size:13.8px;font-weight:740}
+.gov-item{background:#fff;border:1px solid #e7e4f1;border-radius:8px;padding:8px 10px;font-size:11.8px;line-height:1.45;color:#4c485e}
+.gov-item strong{display:block;font-size:12.4px;color:var(--purple-dark);margin-bottom:2px}
+
+@media(max-width:1240px){
+  .pillars-grid,.channel-bridge,.supply-link,.base-arrows{grid-template-columns:1fr;height:auto;gap:8px}
+  .fb-arrow{flex-direction:row;padding:2px 0}
+  .fb-arrow svg{transform:rotate(-90deg)}
+  .base-box{grid-template-columns:1fr}
+  .base-grid{grid-template-columns:repeat(2,1fr)}
+  .tech-grid,.v3-grid{grid-template-columns:1fr}
+}
+@media(max-width:780px){
+  .apps-strip,.db-grid,.tech-pillars,.ms-grid,.base-grid{grid-template-columns:1fr}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.ppt-exit,.stage-bar{display:none!important}
+  main{max-width:none;padding:0}
+  .canvas{border:0;box-shadow:none;padding:8px 12px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">BWD</div>
+      <div class="brand-title">BWD 工程智能能力平台</div>
+      <span class="brand-sub">五大前沿核心能力 · 多类型存储与组合检索 · 多阶段立项课题</span>
+    </div>
+    <div class="controls">
+      <div class="tabs" role="tablist">
+        <button type="button" class="active" data-view="v-cap" role="tab" aria-selected="true">页 1 · 五大前沿能力全景</button>
+        <button type="button" data-view="v-tech" role="tab" aria-selected="false">页 2 · 存储与组合检索方案</button>
+        <button type="button" data-view="v-wp" role="tab" aria-selected="false">页 3 · 多阶段课题分发</button>
+      </div>
+      <button type="button" class="btn" id="btnPpt">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+        PPT 纯净展示
+      </button>
+      <button type="button" class="btn" onclick="window.print()">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
+        导出 PDF
+      </button>
+    </div>
+  </div>
+</header>
+
+<button type="button" class="ppt-exit" id="btnExit">退出纯净展示 (ESC)</button>
+
+<main>
+  <!-- ==================== VIEW 1: FIVE FRONTIER CAPABILITIES ==================== -->
+  <section id="v-cap" class="view">
+    <div class="canvas">
+      <div class="slide-head">
+        <div>
+          <h1>BWD 工程智能能力全景：图谱分析、组织级记忆、可进化 Skill 工厂与自动评测</h1>
+          <p><strong>核心定位：</strong>不提供在线实时业务 Agent 本体，但在平台后台建设<strong>离线内部 Agent</strong> 自动提炼案例、优化 Skill 和分析失败原因；在线任务中保持确定性、毫秒级快速查询与检查。</p>
+        </div>
+        <div class="stage-bar" aria-label="阶段聚焦">
+          <button type="button" class="pill active" data-stage="all">全部阶段</button>
+          <button type="button" class="pill p1" data-stage="p1"><span class="dot p1"></span>一期 · 流水线自愈</button>
+          <button type="button" class="pill p2" data-stage="p2"><span class="dot p2"></span>二期 · 编码与设计</button>
+          <button type="button" class="pill p3" data-stage="p3"><span class="dot p3"></span>三期 · 语料与扩展</button>
+        </div>
+      </div>
+
+      <!-- 外部业务应用与使用者 -->
+      <div class="apps-strip">
+        <div class="apps-label">
+          外部业务应用与用户
+          <span>不提供在线业务 Agent</span>
+        </div>
+        <div class="apps-chips">
+          <span class="app-chip p1" data-stages="p1">流水线自愈 Agent <small>一期主攻</small></span>
+          <span class="app-chip p2" data-stages="p2">本地编码 Agent <small>二期</small></span>
+          <span class="app-chip p2" data-stages="p2">设计看护 <small>二期</small></span>
+          <span class="app-chip p3" data-stages="p3">模型训练优化 <small>三期语料</small></span>
+          <span class="app-chip p3" data-stages="p3">CIE 数字人 <small>三期</small></span>
+          <span class="app-chip p3" data-stages="p3">开源漏洞管理 <small>三期预留</small></span>
+          <span class="app-chip eng" data-stages="p1 p2 p3">工程人员直查 <small>架构·开发·构建CI·产品</small></span>
+        </div>
+      </div>
+
+      <!-- 严格对齐下方四根支柱的三条真实交付通道 -->
+      <div class="channel-bridge">
+        <div class="ch-pill query">▲ ① 任务中按需查询（关键词/语义/图谱组合检索 · 按环境过滤并标出差异 · 先返摘要省 Token）</div>
+        <div class="ch-pill install">▲ ② 任务前预装分发（评测通过后提前预装到 Agent）</div>
+        <div></div>
+        <div class="ch-right">
+          <div class="ch-pill back">▼ ③ 执行记录与代码修改回流</div>
+          <div class="ch-pill corpus" data-stages="p3">▲ ④ 三期语料</div>
+        </div>
+      </div>
+
+      <!-- ==================== BWD 平台大框 ==================== -->
+      <div class="bwd-frame">
+        <div class="frame-head">
+          <div class="frame-title">
+            <strong>BWD 工程智能能力平台（五大核心能力 · 1 对 1 对应五大立项课题）</strong>
+            <span class="frame-badge">在线确定性快查询 + 后台离线 Agent 自动进化</span>
+          </div>
+          <span class="frame-boundary"><strong>责任分工：</strong>BWD 负责单个 Skill 与检索结果的准确率，业务 Agent 负责端到端流程编排与改码重跑</span>
+        </div>
+
+        <!-- 四根前沿核心支柱 -->
+        <div class="pillars-grid">
+          <!-- 能力一 -->
+          <article class="pillar p-graph">
+            <div class="p-head">
+              <span class="p-num">能力一</span>
+              <span class="wp-tag">课题 1</span>
+            </div>
+            <h2>工程图谱与影响分析</h2>
+            <p class="p-desc">把代码模块、依赖、编译产物与环境建成可计算的关系图谱</p>
+            <span class="ai-pill blue">图数据库 + 构建脚本自动解析</span>
+            <div class="l2-stack">
+              <div class="l2-card" data-stages="p1 p2 p3">
+                <div class="l2-top"><span class="l2-name">1.1 工程关系图谱构建</span><span class="st s1">一期起</span></div>
+                <div class="l2-sub">自动解析代码模块、编译产物、三方组件和工具链关系，建成可查询的关系图谱</div>
+              </div>
+              <div class="l2-card" data-stages="p1 p2 p3">
+                <div class="l2-top"><span class="l2-name">1.2 依赖与变更影响分析</span><span class="st s12">一/二期</span></div>
+                <div class="l2-sub">查清模块与组件依赖；改一处代码，直接算出波及哪些下游模块和构建任务</div>
+              </div>
+              <div class="l2-card" data-stages="p1 p2 p3">
+                <div class="l2-top"><span class="l2-name">1.3 工程环境识别与对比</span><span class="st s1">一期起</span></div>
+                <div class="l2-sub">自动记录各工程用的构建框架、编译器版本和运行环境，并排对比工程间差异</div>
+              </div>
+              <div class="l2-card" data-stages="p1 p2 p3">
+                <div class="l2-top"><span class="l2-name">1.4 架构与构建约束检查</span><span class="st s12">一/二期</span></div>
+                <div class="l2-sub">管理禁止跨层依赖、禁止跳过检查等硬性规则，以及特殊情况的豁免审批</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 能力二 -->
+          <article class="pillar p-mem">
+            <div class="p-head">
+              <span class="p-num">能力二 · 核心亮点</span>
+              <span class="wp-tag">课题 2</span>
+            </div>
+            <h2>组织级工程记忆</h2>
+            <p class="p-desc">打破单次对话失忆，把历史排障经验沉淀为跨工程可复用的长期记忆</p>
+            <span class="ai-pill purple">✦ 离线案例提炼 Agent</span>
+            <div class="l2-stack">
+              <div class="l2-card" data-stages="p1 p2 p3">
+                <div class="l2-top"><span class="l2-name">2.1 工具链与排障知识库</span><span class="st s1">一期起</span></div>
+                <div class="l2-sub">整理内部构建工具用法、配置规范、常见错误码说明和标准排查步骤</div>
+              </div>
+              <div class="l2-card" data-stages="p1 p2 p3">
+                <div class="l2-top"><span class="l2-name">2.2 故障案例自动提炼</span><span class="st s1">一期起</span></div>
+                <div class="l2-sub">后台自动从构建日志、历史文档和人工修改中，提炼成功案例与已证实无效的尝试</div>
+              </div>
+              <div class="l2-card" data-stages="p1 p2 p3">
+                <div class="l2-top"><span class="l2-name">2.3 跨工程经验适用比对</span><span class="st s1">一期起</span></div>
+                <div class="l2-sub">复用其他工程案例前，自动对比两边环境条件，标清哪些相同、哪些有差异、哪些不适用</div>
+              </div>
+              <div class="l2-card" data-stages="p1 p2 p3">
+                <div class="l2-top"><span class="l2-name">2.4 知识冲突处理与更新</span><span class="st s1">一期起</span></div>
+                <div class="l2-sub">不同层级经验冲突时按工程优先裁决；工具链升级后，自动提醒复核过期案例</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 能力三 -->
+          <article class="pillar p-skill">
+            <div class="p-head">
+              <span class="p-num">能力三 · 核心亮点</span>
+              <span class="wp-tag">课题 3</span>
+            </div>
+            <h2>可进化工程 Skill 工厂</h2>
+            <p class="p-desc">不止托管脚本，而是自动生成新 Skill、自动产出改进版并预装分发</p>
+            <span class="ai-pill purple">✦ 离线 Skill 优化 Agent</span>
+            <div class="l2-stack">
+              <div class="l2-card" data-stages="p1 p2 p3">
+                <div class="l2-top"><span class="l2-name">3.1 Skill 准入与版本管理</span><span class="st s1">一期起</span></div>
+                <div class="l2-sub">检查是否属研发交付领域且可评测，统一登记参数说明，支持在线修改、发布与回滚</div>
+              </div>
+              <div class="l2-card" data-stages="p1 p2 p3">
+                <div class="l2-top"><span class="l2-name">3.2 问题分类与自愈 Skill</span><span class="st s1">一期核心</span></div>
+                <div class="l2-sub">提供构建日志故障分类 Skill，以及针对依赖冲突、配置缺失等高频问题的专项修复 Skill</div>
+              </div>
+              <div class="l2-card" data-stages="p1 p2 p3">
+                <div class="l2-top"><span class="l2-name">3.3 工程操作与自检 Skill</span><span class="st s12">一/二三期</span></div>
+                <div class="l2-sub">提供修复后自检 Skill（查是否跳过测试）；二三期扩展本地检查、架构核查与版本发布操作</div>
+              </div>
+              <div class="l2-card" data-stages="p1 p2 p3">
+                <div class="l2-top"><span class="l2-name">3.4 Skill 自动生成与优化</span><span class="st s1">一期起</span></div>
+                <div class="l2-sub">后台从成功的复杂排障过程中自动生成新 Skill；根据线上失败案例自动产出 Skill 改进版</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 门禁把关与离线进化回环箭头 -->
+          <div class="fb-arrow">
+            <span>门禁<br>把关<br>与<br>驱动<br>优化</span>
+            <svg viewBox="0 0 36 18"><path d="M34 9H5M11 3L5 9l6 6"/></svg>
+          </div>
+
+          <!-- 能力四 -->
+          <article class="pillar p-eval">
+            <div class="p-head">
+              <span class="p-num">能力四 · 核心亮点</span>
+              <span class="wp-tag">课题 4</span>
+            </div>
+            <h2>自动化工程评测体系</h2>
+            <p class="p-desc">基于编译和构建客观结果的统一标尺，既测知识与 Skill，也测 Agent 和大模型</p>
+            <span class="ai-pill green">✦ 离线失败分析与语料 Agent</span>
+            <div class="l2-stack">
+              <div class="l2-card" data-stages="p1 p2 p3">
+                <div class="l2-top"><span class="l2-name">4.1 防假修复合规检查</span><span class="st s1">一期起</span></div>
+                <div class="l2-sub">强制扫描改动代码是否删测试、跳检查，核对原失败项是否真的重跑，防止表面变绿的假修复</div>
+              </div>
+              <div class="l2-card" data-stages="p1 p2 p3">
+                <div class="l2-top"><span class="l2-name">4.2 故障复现与自动评测集</span><span class="st s1">一期起</span></div>
+                <div class="l2-sub">留存历史构建失败现场并调用 CI 环境复跑验证；从日常任务自动沉淀评测题库，无需手写</div>
+              </div>
+              <div class="l2-card" data-stages="p1 p2 p3">
+                <div class="l2-top"><span class="l2-name">4.3 回归门禁与成本监控</span><span class="st s1">一期起</span></div>
+                <div class="l2-sub">更新前自动对比成功率、耗时和 Token，有退化拦截并由产品负责人审批；同步监控平台开销</div>
+              </div>
+              <div class="l2-card" data-stages="p1 p2 p3">
+                <div class="l2-top"><span class="l2-name">4.4 失败原因分析与纠偏</span><span class="st s1">一期起</span></div>
+                <div class="l2-sub">自动归类失败原因（缺知识、判错条件、Skill 缺陷或模型问题），触发对应更新并剔除假修复</div>
+              </div>
+              <div class="output-box" data-stages="p3">
+                <strong>下游产出：</strong>企业统一工程评测集（一期起，可测 Skill / Agent / 模型） ｜ 高质量模型训练语料（三期，带构建验证结果）
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 协同关系简洁标注条 -->
+        <div class="supply-link">
+          <div class="link-bar">
+            <span>能力一（工程图谱、环境与硬规则）+ 能力二（组织级工程记忆）──► 支撑能力三（Skill 自动生成、优化与运行）</span>
+            <span class="note">硬性拦截规则归约束 · 排查说明归知识 · 离线 Agent 仅在后台异步运行</span>
+          </div>
+          <div></div>
+          <div class="link-eval-note">质量裁判 + 纠偏触发（反哺 1 / 2 / 3）</div>
+        </div>
+
+        <!-- 底座向上支撑箭头 -->
+        <div class="base-arrows">
+          <span>▲ 图数据库与脚本解析</span>
+          <span>▲ 向量与关键词组合检索</span>
+          <span>▲ Skill 仓库与预装分发</span>
+          <span></span>
+          <span class="g">▲ 日志/改动汇聚与审批界面</span>
+        </div>
+
+        <!-- 底部通栏：能力五（平台底座与运营管理） -->
+        <section class="base-box">
+          <div class="base-head">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+              <span class="p-num">能力五</span>
+              <span class="wp-tag">课题 5</span>
+            </div>
+            <h2>平台底座与运营管理</h2>
+            <p>多类型混合存储、组合检索、存量能力接入、对外接口与平台管理界面</p>
+          </div>
+          <div class="base-grid">
+            <div class="l2-card" data-stages="p1 p2 p3">
+              <div class="l2-top"><span class="l2-name">5.1 多类型存储与数据采集</span><span class="st s1">一期起</span></div>
+              <div class="l2-sub">自动采集代码、构建日志与修改差异，按图数据库、关系库、向量索引与文件库分类存储并关联</div>
+              <span class="tech-hl">图库 + 关系库 + 向量/全文 + Git/文件库</span>
+            </div>
+            <div class="l2-card" data-stages="p1 p2 p3">
+              <div class="l2-top"><span class="l2-name">5.2 存量文档与能力接入</span><span class="st s1">一期起</span></div>
+              <div class="l2-sub">批量导入历史文档，把各团队已有的自愈 Skill、评测集和案例库统一接进平台</div>
+              <span class="tech-hl">汇聚已有积累 · 避免重复建设</span>
+            </div>
+            <div class="l2-card" data-stages="p1 p2 p3">
+              <div class="l2-top"><span class="l2-name">5.3 多维检索与开放接口</span><span class="st s1">一期起</span></div>
+              <div class="l2-sub">提供关键词、语义、关系图谱和环境条件组合检索（先返摘要、按需展开）；提供 CLI/API/MCP 与 Skill 预装分发</div>
+              <span class="tech-hl">关键词 + 语义 + 图谱 + 环境过滤</span>
+            </div>
+            <div class="l2-card" data-stages="p1 p2 p3">
+              <div class="l2-top"><span class="l2-name">5.4 平台可视化管理界面</span><span class="st s1">一期起</span></div>
+              <div class="l2-sub">提供成效与跨工程复用看板、工程师查依赖查案例、Skill 在线修改、评测审批和任务记录追溯</div>
+              <span class="tech-hl">管理看成效 · 负责人做审批</span>
+            </div>
+            <div class="l2-card" data-stages="p1 p2 p3">
+              <div class="l2-top"><span class="l2-name">5.5 工程接入与分级权限</span><span class="st s1">一期起</span></div>
+              <div class="l2-sub">新工程两步快速接入；公共内容由 BWD 维护，各产品内容与发布审批由对应产品负责人管理</div>
+              <span class="tech-hl">两步接入 · 公共层/产品层分工</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="canvas-foot">
+        <span><strong>分工原则：</strong>通用/技术栈公共层由 BWD 团队维护；产品/工程层内容、评测抽检与发布审批由各产品负责人管理。</span>
+        <span>查看技术方案与分工：<button type="button" class="foot-link" onclick="switchView('v-tech')">页 2 · 存储与组合检索方案</button> ｜ <button type="button" class="foot-link" onclick="switchView('v-wp')">页 3 · 多阶段课题分发</button></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: TECHNICAL SOLUTION ==================== -->
+  <section id="v-tech" class="view" hidden>
+    <div class="canvas">
+      <div class="slide-head">
+        <div>
+          <h1>核心技术支撑：多类型混合存储（含图数据库）与五维组合检索方案</h1>
+          <p><strong>技术选型原则：</strong>不同数据存进最合适的数据库——图库存依赖关系、关系库存环境配置和审批记录、全文与向量库存日志知识、文件库与 Git 存原始大文件；在线查询零大模型毫秒级返回。</p>
+        </div>
+        <button type="button" class="btn" onclick="switchView('v-cap')">返回五大能力全景</button>
+      </div>
+
+      <div class="tech-grid">
+        <!-- 左：多类型混合存储与实体关联 -->
+        <section class="tech-panel storage">
+          <div class="tp-head">
+            <h2>一、多类型混合存储与跨库关联</h2>
+            <span class="tp-tag">统一编号贯通 4 类存储引擎</span>
+          </div>
+
+          <div class="db-grid">
+            <div class="db-card graph-db">
+              <div class="db-top">
+                <h3>1. 图数据库</h3>
+                <span class="db-tech">Neo4j / NebulaGraph</span>
+              </div>
+              <p>存所有“谁依赖谁、谁关联谁”的关系：工程、模块、编译产物、三方依赖与架构规则，以及报错、案例、环境、Skill 和评测样本之间的关联边。</p>
+              <div class="db-why"><strong>为什么用图库：</strong>秒级算出“改一处代码波及哪些下游模块”、查出循环/跨层违规路径，一个报错顺藤摸瓜找到所有相关经验。</div>
+            </div>
+
+            <div class="db-card">
+              <div class="db-top">
+                <h3>2. 关系型数据库</h3>
+                <span class="db-tech">PostgreSQL</span>
+              </div>
+              <p>存结构严谨的配置和状态记录：各工程的框架/工具链/环境参数、规则豁免审批、Skill 版本信息、评测门禁记录和权限清单。</p>
+              <div class="db-why"><strong>为什么用关系库：</strong>强事务不出错，按构建框架和版本号做精确条件筛选（如 Bazel ≥ 7.0）速度极快。</div>
+            </div>
+
+            <div class="db-card">
+              <div class="db-top">
+                <h3>3. 向量 + 全文检索引擎</h3>
+                <span class="db-tech">ES / OpenSearch / pgvector</span>
+              </div>
+              <p>存提炼后的文本和语义向量：报错摘要、错误码和符号名、工具链排障文档、成功修复案例和失败尝试描述。</p>
+              <div class="db-why"><strong>为什么混用全文与向量：</strong>全文索引精准搜错误码和代码符号，向量检索帮不同工程搜出措辞不同但根因相似的案例。</div>
+            </div>
+
+            <div class="db-card">
+              <div class="db-top">
+                <h3>4. 对象存储 + Git 仓库</h3>
+                <span class="db-tech">OSS + Git</span>
+              </div>
+              <p>存大体积原始材料和可执行代码：完整原始构建日志、失败现场快照、代码修改 Diff 原文、Skill 脚本包和三期训练语料。</p>
+              <div class="db-why"><strong>为什么单独存：</strong>成本低、天然支持版本管理和审计追溯，前三种库只存索引和指向这里的链接。</div>
+            </div>
+          </div>
+
+          <div class="graph-visual">
+            <div class="gv-title">
+              <span>图数据库里的核心关系骨架示意</span>
+              <span>多跳查询 · 全链路可追溯</span>
+            </div>
+            <div class="gv-nodes">
+              <span class="gn">产品 / 工程</span><span class="ge">──包含──►</span>
+              <span class="gn">代码模块 / 编译产物</span><span class="ge">──依赖──►</span>
+              <span class="gn">下游模块 / 三方组件</span><span class="ge">──命中──►</span>
+              <span class="gn purple">架构与构建约束</span>
+            </div>
+            <div class="gv-nodes" style="margin-top:6px">
+              <span class="gn">构建报错</span><span class="ge">──归类──►</span>
+              <span class="gn purple">成功案例与失败记录</span><span class="ge">──比对──►</span>
+              <span class="gn">工程环境配置</span><span class="ge">──佐证──►</span>
+              <span class="gn green">核查结果 &amp; 评测题库</span>
+            </div>
+            <div class="gv-key">
+              跨库统一编号：<code>project_id</code> · <code>module_id</code> · <code>pattern_id</code> · <code>case_id</code> · <code>skill_id@ver</code> · <code>evidence_id</code>
+            </div>
+          </div>
+        </section>
+
+        <!-- 右：五维组合检索 -->
+        <section class="tech-panel retrieval">
+          <div class="tp-head">
+            <h2>二、五维组合工程检索（区别于普通文档搜索）</h2>
+            <span class="tp-tag">在线不调大模型 · 毫秒级返回</span>
+          </div>
+
+          <div class="ret-steps">
+            <div class="ret-row">
+              <div class="ret-num">1</div>
+              <div class="ret-body">
+                <h3>报错码与关键词精确搜索 <span class="ret-mech">报错指纹 + 全文匹配</span></h3>
+                <p>精确匹配错误码、编译器符号、构建参数和文件路径，解决纯语义搜索搜不准代码和错误码的老大难问题。</p>
+              </div>
+            </div>
+
+            <div class="ret-row">
+              <div class="ret-num">2</div>
+              <div class="ret-body">
+                <h3>相似问题语义搜索 <span class="ret-mech">向量相似度检索</span></h3>
+                <p>基于后台提炼好的“报错现象和根因摘要”做语义搜索，即使两个工程的报错措辞不一样，也能把根因相似的案例找出来。</p>
+              </div>
+            </div>
+
+            <div class="ret-row">
+              <div class="ret-num">3</div>
+              <div class="ret-body">
+                <h3>关系图谱多跳查询 <span class="ret-mech">图数据库子图遍历</span></h3>
+                <p>顺着图数据库的依赖边往下查：直接查清“改公共模块 A 会波及哪些下游构建任务”“这条依赖路径触发了哪条架构限制”。</p>
+              </div>
+            </div>
+
+            <div class="ret-row step-filter">
+              <div class="ret-num">4</div>
+              <div class="ret-body">
+                <h3>按工程环境过滤并标出差异 <span class="ret-mech">结构化条件过滤 + 差异对比</span></h3>
+                <p>先自动筛掉环境明确不匹配的案例，再给候选案例附上一张<strong>相同项 / 差异项 / 待核实项</strong>对照表，让 Agent 或工程师清楚判断能不能复用。</p>
+              </div>
+            </div>
+
+            <div class="ret-row step-rank">
+              <div class="ret-num">5</div>
+              <div class="ret-body">
+                <h3>按优先级排序与“先摘要后详情”返回 <span class="ret-mech">工程优先重排 + 按需展开</span></h3>
+                <p>按本工程 &gt; 本产品 &gt; 同技术栈 &gt; 通用的顺序和历史有效率排序；默认先返回精简摘要，需要具体步骤再按编号拉详情，大幅省 Token。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 底部三大技术要点 -->
+      <div class="tech-pillars">
+        <div class="tp-card">
+          <h4>1. 在线快服务与后台离线 Agent 分离</h4>
+          <p>案例提炼、Skill 自动优化、失败原因分析全部放在后台离线异步运行，和在线毫秒级查询服务彻底隔离——既具备 AI 自动进化的前沿能力，又不拖慢线上流水线。</p>
+        </div>
+        <div class="tp-card">
+          <h4>2. 构建脚本与代码改动精确解析</h4>
+          <p>对接主流构建系统（CMake / Bazel / Maven / Gradle 等）自动解析依赖关系，结合代码改动（Diff）语法级扫描，保证依赖图谱准确、防假修复检查低误报。</p>
+        </div>
+        <div class="tp-card">
+          <h4>3. 用构建通过与否做客观裁判</h4>
+          <p>依靠编译通过、测试覆盖未缩水、MR 是否被打回等客观工程信号做评测裁判，既作为 Skill 优化和发布门禁的硬依据，也为三期模型训练提供高质量语料。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: 5 WORK PACKAGES MATRIX ==================== -->
+  <section id="v-wp" class="view" hidden>
+    <div class="canvas">
+      <div class="slide-head">
+        <div>
+          <h1>BWD 多阶段立项课题拆解、任务分发与阶段验收基线</h1>
+          <p>与页 1 五大前沿能力严格 <strong>1 对 1 对应</strong>（课题 1–5 + 外部协同工作包），覆盖一期至三期完整交付与验收卡点。</p>
+        </div>
+        <button type="button" class="btn" onclick="switchView('v-cap')">返回五大能力全景</button>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="wp-table">
+          <thead>
+            <tr>
+              <th style="width:19%">立项课题与承接团队</th>
+              <th class="p1-h" style="width:29%">第一阶段 · 流水线自愈闭环</th>
+              <th class="p2-h" style="width:26%">第二阶段 · 编码验证 / 设计看护</th>
+              <th class="p3-h" style="width:26%">第三阶段 · 语料 / 数字人 / 漏洞</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="wp-name">课题 1：工程图谱与影响分析</div>
+                <span class="wp-team">工程图谱与分析组</span>
+                <div class="wp-map">对应能力一（1.1–1.4）</div>
+              </td>
+              <td>
+                <ul class="wp-ul">
+                  <li>主流构建脚本自动解析，建设图数据库工程关系图谱 v1</li>
+                  <li>构建与模块依赖查询、工程环境自动识别与两两差异对比</li>
+                  <li>禁止跳过检查/删测试等构建硬规则与豁免审批</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="wp-ul">
+                  <li>全量模块依赖图谱、循环/跨层违规检查与变更影响范围计算</li>
+                  <li>本地开发验证工具链环境识别</li>
+                  <li>架构分层约束与豁免到期复核</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="wp-ul">
+                  <li>版本与制品对应图谱、开源三方组件漏洞影响分析</li>
+                  <li>发布环境差异识别与发布硬性规程</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="wp-name">课题 2：组织级工程记忆建设</div>
+                <span class="wp-team">知识与记忆工程组</span>
+                <div class="wp-map">对应能力二（2.1–2.4）</div>
+              </td>
+              <td>
+                <ul class="wp-ul">
+                  <li>工具链与排障知识库、成功修复案例与已证实无效尝试库</li>
+                  <li><strong>离线案例提炼 Agent</strong>：自动从日志、文档与人工修改中提炼结构化案例与适用条件</li>
+                  <li>跨工程经验适用比对、工程优先冲突裁决与工具链升级过期提醒</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="wp-ul">
+                  <li>扩展本地验证指引、编译快修案例与设计评审典型案例</li>
+                  <li>增强本地与集成环境对比、跨应用知识冲突检查</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="wp-ul">
+                  <li>沉淀版本发布规程、交付异常纠偏与组件升级兼容案例</li>
+                  <li>全流程自动化过期清理与健康更新</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="wp-name">课题 3：可进化工程 Skill 工厂</div>
+                <span class="wp-team">Skill 工程组</span>
+                <div class="wp-map">对应能力三（3.1–3.4）</div>
+              </td>
+              <td>
+                <ul class="wp-ul">
+                  <li>研发交付领域与可评测准入检查、参数说明登记与版本回滚</li>
+                  <li>建设<strong>问题分类与自愈 Skill</strong>及预装<strong>修复后自检 Skill</strong></li>
+                  <li><strong>离线 Skill 优化 Agent</strong>：从成功排障过程自动生成新 Skill，按失败案例产出改进版</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="wp-ul">
+                  <li>按准入标准扩展管理本地检查与架构核查操作 Skill</li>
+                  <li>跨应用 Skill 自动优化与复用适配</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="wp-ul">
+                  <li>扩展版本状态查询、发布引导及漏洞升级验证操作 Skill</li>
+                  <li>扩展制品一致性核查 Skill</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="wp-name">课题 4：自动化工程评测体系</div>
+                <span class="wp-team">评测与演进工程组</span>
+                <div class="wp-map">对应能力四（4.1–4.4 及下游产出）</div>
+              </td>
+              <td>
+                <ul class="wp-ul">
+                  <li><strong>防假修复合规检查</strong>（强制扫代码改动是否删测试/跳检查 + 核对原失败项重跑）</li>
+                  <li>留存失败现场并调用 CI 环境复跑；日常任务自动沉淀评测题库</li>
+                  <li>回归门禁审批防退化 + <strong>任务节省与平台自身开销双监控</strong></li>
+                  <li><strong>离线失败分析 Agent</strong>：自动归类失败原因并触发对应更新，剔除漏网假修复</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="wp-ul">
+                  <li>扩展本地漏检与设计误报/漏报自动评测题库</li>
+                  <li>支持横向对比不同业务 Agent 与底层大模型效果</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="wp-ul">
+                  <li>明确训练语料验收标准与出域审批，规模化产出金/银/铜分级<strong>工程训练语料</strong></li>
+                  <li>支撑企业工程大模型微调与强化学习评测</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="wp-name">课题 5：平台底座与运营管理</div>
+                <span class="wp-team">数据与平台组（可细分为 5A 存储检索 / 5B 平台接口）</span>
+                <div class="wp-map">对应能力五（5.1–5.5）</div>
+              </td>
+              <td>
+                <ul class="wp-ul">
+                  <li>建设<strong>四类混合存储</strong>（图库/关系库/向量全文/Git+文件库）与多源数据自动采集</li>
+                  <li><strong>存量文档与能力接入</strong>（批量导入历史文档，接入已有自愈 Skill、评测集与案例库）</li>
+                  <li>建成<strong>五维组合检索</strong>、CLI/API/MCP 与 Skill 预装分发；上线 Web 管理界面 v1 与两步接入分级权限</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="wp-ul">
+                  <li>接入本地验证与架构数据源；统一多 Agent 调用规范</li>
+                  <li>扩展工程图谱可视化、规则豁免管理与多应用成效看板</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="wp-ul">
+                  <li>接入版本制品与开源组件数据源</li>
+                  <li>上线模型训练语料管理与出域审批界面、交付核查看板</li>
+                </ul>
+              </td>
+            </tr>
+            <tr class="ext">
+              <td>
+                <div class="wp-name">外部协同包：试点接入与业务 Agent 对接</div>
+                <span class="wp-team">试点产品负责人 + 业务 Agent 方</span>
+                <div class="wp-map">端到端场景收益验证</div>
+              </td>
+              <td>
+                <ul class="wp-ul">
+                  <li>选定首批 2 个有差异的同族高频构建工程完成冷启动接入</li>
+                  <li>自愈 Agent 预装 BWD Skill、对接查询接口并产出对照评测报告</li>
+                  <li>产品负责人承担建议审核、异常抽检与发布门禁审批</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="wp-ul">
+                  <li>接入本地编码 Agent 与设计看护应用</li>
+                  <li>向更多产品线与工程团队推广复用</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="wp-ul">
+                  <li>对接模型训练团队消费分级训练语料</li>
+                  <li>按任务定义对接 CIE 数字人与漏洞管理团队</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="v3-grid">
+        <div class="ms-grid">
+          <div class="ms-card p1">
+            <h4>一期 · 打通自愈闭环</h4>
+            <p>图库+混合存储与组合检索上线；试点冷启动完成；自愈 Agent 预装 Skill 并跑通闭环；产出“接入前后”对照评测（含假修复拦截与离线自动优化验证）；Web v1 上线。</p>
+            <div class="ms-kpi"><strong>双账指标：</strong>合规自愈率↑、Token/耗时↓、跨工程复用↑、假修复零放行；平台查询耗时与复跑开销可控</div>
+          </div>
+          <div class="ms-card p2">
+            <h4>二期 · 多应用共享</h4>
+            <p>同一平台稳定服务自愈、本地编码验证与设计看护三类应用及工程人员；全量模块依赖图谱与架构约束上线；形成跨产品稳定复用。</p>
+            <div class="ms-kpi"><strong>核心指标：</strong>接入工程与应用数、跨应用共用案例/Skill 占比、本地前移拦截率、违规检出准确率</div>
+          </div>
+          <div class="ms-card p3">
+            <h4>三期 · 语料与全景</h4>
+            <p>定标训练语料验收规范与出域审批并实现金/银级语料按版本分发；离线自动优化与过期复核成熟；CIE 数字人与漏洞管理按任务复用接入。</p>
+            <div class="ms-kpi"><strong>核心指标：</strong>金/银级语料产出与可信率、下游模型评测提升、实践自动转化率、过期内容占比</div>
+          </div>
+        </div>
+        <div class="gov-panel">
+          <h4>边界与分工权责（质量责任明确）</h4>
+          <div class="gov-item">
+            <strong>BWD 平台团队</strong>
+            负责平台底座、多维检索、后台离线 Agent 与公共层（通用/技术栈族）维护；对单个 Skill 与检索结果的准确率及平台查询耗时负责。
+          </div>
+          <div class="gov-item">
+            <strong>各产品负责人</strong>
+            负责本产品/工程层环境核验、约束豁免与知识案例维护；承担评测集异常抽检、发布门禁审批与线上回滚决策。
+          </div>
+          <div class="gov-item">
+            <strong>各业务 Agent 团队</strong>
+            负责在线实时 Agent 本体编排、推理决策、改码与重跑，预装 BWD Skill、调用查询接口并回传执行记录，对线上端到端解决率负责。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  const tabBtns = document.querySelectorAll('.tabs button');
+  const views = document.querySelectorAll('.view');
+  window.switchView = function(id){
+    views.forEach(v => v.hidden = (v.id !== id));
+    tabBtns.forEach(b => {
+      const on = b.dataset.view === id;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  };
+  tabBtns.forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+
+  const pills = document.querySelectorAll('.stage-bar .pill');
+  const targets = document.querySelectorAll('[data-stages]');
+  pills.forEach(p => {
+    p.addEventListener('click', () => {
+      const s = p.dataset.stage;
+      pills.forEach(x => x.classList.toggle('active', x === p));
+      targets.forEach(el => {
+        if(s === 'all'){ el.classList.remove('dimmed'); return; }
+        const list = (el.dataset.stages || '').split(/\s+/);
+        el.classList.toggle('dimmed', !list.includes(s));
+      });
+    });
+  });
+
+  const btnPpt = document.getElementById('btnPpt');
+  const btnExit = document.getElementById('btnExit');
+  function setPpt(on){
+    document.body.classList.toggle('ppt-mode', on);
+    btnPpt.classList.toggle('active', on);
+  }
+  btnPpt.addEventListener('click', () => setPpt(!document.body.classList.contains('ppt-mode')));
+  btnExit.addEventListener('click', () => setPpt(false));
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && document.body.classList.contains('ppt-mode')) setPpt(false);
+  });
+})();
+</script>
+</body>
+</html>

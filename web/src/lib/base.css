@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC",
+    "Microsoft YaHei", system-ui, sans-serif;
+}

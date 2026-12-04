@@ -1,0 +1,3 @@
+cd backend && uv run --locked pytest -q
+.....................                                                    [100%]
+21 passed in 1.05s

@@ -1,0 +1,101 @@
+[project]
+name = "bwd"
+version = "0.1.0"
+description = "Build Weakness Dictionary"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.14,<2",
+    "celery[redis]>=5.4,<6",
+    "fastapi>=0.115,<1",
+    "minio>=7.2.15,<8",
+    "psycopg[binary]>=3.2,<4",
+    "pydantic-settings>=2.7,<3",
+    "pydantic>=2.10,<3",
+    "redis>=5.2,<7",
+    "sqlalchemy>=2.0,<3",
+    "urllib3>=2.3,<3",
+    "uvicorn>=0.34,<1",
+]
+
+[dependency-groups]
+dev = [
+    "grimp>=3.8,<4",
+    "httpx>=0.28,<1",
+    "import-linter>=2.5,<3",
+    "mypy>=1.15,<2",
+    "pytest>=8.3,<10",
+    "ruff>=0.11,<1",
+]
+
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bwd"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["bwd"]
+known-third-party = ["alembic"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["celery", "celery.*"]
+ignore_missing_imports = true
+
+[tool.importlinter]
+root_package = "bwd"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Application, domain, port and kernel layers"
+type = "layers"
+layers = ["bwd.apps", "bwd.domains | bwd.adapters", "bwd.ports", "bwd.kernel"]
+
+[[tool.importlinter.contracts]]
+name = "Domain hierarchy and independent peer domains"
+type = "layers"
+containers = ["bwd.domains"]
+layers = ["release | workbench", "evaluation", "kb | collector"]
+
+[[tool.importlinter.contracts]]
+name = "Only domain facades expose domain internals"
+type = "protected"
+protected_modules = ["bwd.domains.*._internal"]
+allowed_importers = ["bwd.domains.*.facade"]
+
+[[tool.importlinter.contracts]]
+name = "Apps may reach private domain code via a facade"
+type = "forbidden"
+source_modules = ["bwd.apps"]
+forbidden_modules = ["bwd.domains.*._internal"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Only bootstrap wires adapters"
+type = "protected"
+protected_modules = ["bwd.adapters"]
+allowed_importers = ["bwd.apps.bootstrap"]
+
+[[tool.importlinter.contracts]]
+name = "CLI uses HTTP or MCP"
+type = "forbidden"
+source_modules = ["bwd.apps.cli"]
+forbidden_modules = [
+    "bwd.apps.bootstrap", "bwd.domains", "bwd.adapters",
+    "sqlalchemy", "onnx", "onnxruntime", "torch", "transformers", "sentence_transformers",
+]

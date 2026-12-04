@@ -1,0 +1,89 @@
+# BWD Phase 1 Codex Execution Tracker (`tasks/STATUS.md`)
+
+> **Single-Ticket 3-Way Acceptance Gate**: Work strictly **one ticket at a time** whose `Blocked by` tickets are all `done`. After completing implementation and all local checks, set the ticket status below to **`in_review`** (NOT `done`) and **STOP** for 3-way acceptance (Architect Agent + Independent Review Agent + Human). Only after explicit sign-off is the ticket marked `done`, committed as a clean Git checkpoint, and the next ticket unlocked.
+
+## Status Lifecycle
+`ready-for-agent` → `in_progress` → `in_review` *(Codex stops here for 3-way acceptance)* → `done` *(signed off & committed)*
+
+## Dependency Flow
+
+```mermaid
+flowchart LR
+  T01["01 Scaffold & Guardrails"] --> T02["02 Kernel, DDL & Fixtures"]
+  T02 --> T03["03 Ports, Mocks & icode"]
+  T03 --> T04["04 Collector T+0 BA & Parser"]
+  T04 --> T05["05 MR Diff Backfill & ANTI-02"]
+  T03 --> T06["06 KB Git Indexer & Graph"]
+  T06 --> T07["07 KB 5-Filter CLI/MCP & ANTI-03"]
+  T05 --> T08["08 Eval Tags & Batch Manifest"]
+  T07 --> T08
+  T08 --> T09["09 Verifiers, Gate & ANTI-01"]
+  T05 --> T10["10 Attribution & Pattern Lib"]
+  T07 --> T10
+  T09 --> T11["11 Proposals & S8a/S8b"]
+  T10 --> T11
+  T09 --> T12["12 Release Orchestrator & ANTI-04"]
+  T11 --> T12
+  T05 --> T13["13 Web Shell, ① Overview, ⑤ Audit"]
+  T10 --> T13
+  T12 --> T13
+  T07 --> T14["14 Web ② KB, G6 Graph & Wiki"]
+  T13 --> T14
+  T11 --> T15["15 Web ③ Workbench & Diff"]
+  T13 --> T15
+  T09 --> T16["16 Web ④ Eval & Release Center"]
+  T12 --> T16
+  T13 --> T16
+```
+
+## Ticket Status Board
+
+| ID | Milestone | Ticket | Blocked By | Hard Gate / Red-Line | Status | Verification & Artifacts |
+|---|---|---|---|---|---|---|
+| `01` | M0 | [01-repo-scaffold-and-local-infra.md](./01-repo-scaffold-and-local-infra.md) | None | `make up`, `make api-dev`, `/readyz` (`200` & `503`), `grimp` 6 rules + 5 negative tests, `make test`, `make openapi` | `in_review` | 双端骨架、Compose/Makefile、探针、架构守卫及生成契约。`make up` 3/3。`BWD_API_PORT=18080 make api-dev` HTTP 11/11。`make arch-check` 合约 6/6、grimp 6/6，反向验证 5/5。`make test` 21 passed。`make openapi` 两份产物复现。`make web-verify` 2/2。`make db-migrate` 3/3。`make demo` 3/3。[验收包及命令日志](../artifacts/acceptance/01/README.md) · [逐文件清单](../artifacts/acceptance/01/files.txt) |
+| `02` | M0 | [02-kernel-db-schema-and-seed.md](./02-kernel-db-schema-and-seed.md) | `01` | 27 tables (`23 public + 4 legacy_eval`, 0 cross-schema FKs), `vector(512)`, `kernel/digests.py`, all `CHECK`s, plain non-`.git` fixtures | `ready-for-agent` | — |
+| `03` | M0 | [03-ports-mocks-and-contract-tests.md](./03-ports-mocks-and-contract-tests.md) | `02` | Sub-step A/B: all Port contracts, 7 Platform A fault modes, `legacy_eval` EvalMock, `icode` subprocess guard | `ready-for-agent` | — |
+| `04` | M1 | [04-collector-t0-ba-ingestion-and-parser.md](./04-collector-t0-ba-ingestion-and-parser.md) | `03` | BA keyset cursor persisted in `sync_cursors` (201 same-ts & delayed report), `compute_lineage_id`, Celery beat sync, scoped `/audit` | `ready-for-agent` | — |
+| `05` | M1 | [05-collector-mr-diff-backfill-and-s2-signals.md](./05-collector-mr-diff-backfill-and-s2-signals.md) | `04` | CodeHost per-repo `repo_ranges[]` (0 target-branch pollution), Celery beat backfill, **`ANTI-02`** (4-tag set) | `ready-for-agent` | — |
+| `06` | M2 | [06-kb-git-indexer-and-snapshot-graph.md](./06-kb-git-indexer-and-snapshot-graph.md) | `03` | Static Git CI (8-edge matrix + mandatory `access_scope`), declaring-file permission check, `PAT-*` anchor, 7 index scenarios | `ready-for-agent` | — |
+| `07` | M2 | [07-kb-retrieval-pipeline-and-cli-mcp.md](./07-kb-retrieval-pipeline-and-cli-mcp.md) | `06` | Sub-step A/B: 5 filters, 512d + `bge-reranker-base`, `wiki_search` shared budget, human `/kb/search`, pure HTTP CLI, multi-batch Wiki, **`ANTI-03`** | `ready-for-agent` | — |
+| `08` | M3 | [08-eval-samples-tags-and-batch-manifest.md](./08-eval-samples-tags-and-batch-manifest.md) | `05, 07` | Separate `legacy_eval` schema test, auto-include full MustPass, API 3 `paired_runs/total_executions/2.5h`, legacy `{eval_id}` | `ready-for-agent` | — |
+| `09` | M3 | [09-eval-verifiers-and-paired-gate.md](./09-eval-verifiers-and-paired-gate.md) | `08` | Sub-step A/B: real temp Git `HostVerificationReceipt`, `evidence_digest` no-diff violation, `BLOCK>INCONCLUSIVE>PENDING_REVIEW>PASS`, **`ANTI-01`** | `ready-for-agent` | — |
+| `10` | M4 | [10-workbench-attribution-and-patterns.md](./10-workbench-attribution-and-patterns.md) | `05, 07` | Fingerprint reuse, 15–20 cap + `POST audit-sample/{card_id}`, `mark_released`, soft-merge + cross-domain **`ANTI-03`** | `ready-for-agent` | — |
+| `11` | M4 | [11-workbench-diff-proposals-and-s8.md](./11-workbench-diff-proposals-and-s8.md) | `09, 10` | S8 clean checkout, `NEEDS_SPEC_REVIEW` vs error, `.DS_Store` immunity, S8b→Gate e2e, idempotent weekly Celery beat | `ready-for-agent` | — |
+| `12` | M4 | [12-release-orchestrator-and-live-observation.md](./12-release-orchestrator-and-live-observation.md) | `09, 11` | 4 `release_kind`s (pure-KB finish, rollback lock, emergency diff guard), `pending_operation` + `/resume`, `mark_released`, **`ANTI-04`** | `ready-for-agent` | — |
+| `13` | M5 | [13-web-shell-design-system-and-overview.md](./13-web-shell-design-system-and-overview.md) | `05, 10, 12` | 5-menu Shell, shared `GitDiffPanel` (bundled Shiki), `?embed=1`, Menu ① & ⑤, **Playwright screenshots (6)** | `ready-for-agent` | — |
+| `14` | M5 | [14-web-kb-explorer-graph-and-wiki-migration.md](./14-web-kb-explorer-graph-and-wiki-migration.md) | `07, 13` | Sub-step A/B: AntV G6 v5 (`node_ref` IDs + type-dispatched drawer + StrictMode safe) + human `/kb/search` + Wiki 3-col, **Playwright screenshots (6)** | `ready-for-agent` | — |
+| `15` | M5 | [15-web-workbench-patterns-and-diff-review.md](./15-web-workbench-patterns-and-diff-review.md) | `11, 13` | Pattern library + shared `GitDiffPanel` + audit queue grading, **Playwright screenshots (6)** | `ready-for-agent` | — |
+| `16` | M5 | [16-web-eval-and-release-center.md](./16-web-eval-and-release-center.md) | `09, 12, 13` | E2E Submit Batch → Gate → Approve Release + Heatmap + `PENDING_MANUAL_CONFIRM` modal, **Playwright screenshots (6)** | `ready-for-agent` | — |
+
+---
+
+## Enterprise Rollout & Absorption Sign-Off Checklist (After Ticket `16` Local Mock Sign-Off)
+
+Completing Tickets `01`–`16` finishes the full local/mock Phase 1 platform. Before flipping production traffic, record the 3 enterprise rollout checkpoints below:
+
+| Rollout Gate | Target Scope | Mandatory Evidence Before Proceeding | Status |
+|---|---|---|---|
+| **E1 · Stage 1 Enterprise Shadow Run** | Replace `adapters/enterprise/{ba,code_host,eval_service,corp_wiki,kb_git,s3,auth}` + real `CI-selfhealing` repo & local offline `bge-small-zh-v1.5` ONNX | All Port Contract Tests green against staging; real 80–150 sample `ds-v1.0` frozen; shadow run reconciles trial-by-trial verdicts & container-hours; offline KB benchmark (20–30 real queries) passes; `ANTI-01`–`ANTI-04` green | `pending` |
+| **E2 · Stage 2a Gate & Release Cutover** | Enable `PlatformAPort` + BWD orchestration/gate while Existing Eval Service retains single Celery queue & sample/run DB write ownership | Live rehearsal of `standard`, `kb_cold_start`, `kb_emergency_disable`, `PENDING_MANUAL_CONFIRM` recovery, and coordinated rollback; fake-fix hit & miss sampling FP/FN report signed off | `pending` |
+| **E3 · Stage 2b Eval Queue & DB Ownership Migration** | Migrate Existing Eval Service Celery queue & sample/run DB tables into BWD PG (upgrade-only migration) | Incremental migration of existing eval rows verified; legacy `{eval_id}` API compatibility & idempotency regression green; rollback-to-legacy-service runbook rehearsed | `pending` |
+
+## Quick Prompts (Copy-Paste Per Ticket Cycle)
+
+### 1. Codex Development Prompt (Single Ticket Only — Hard Stop at `in_review`)
+
+```text
+请先阅读 AGENTS.md 与 tasks/STATUS.md，认领当前所有前置依赖均为 done 的最靠前 1 张任务单（本次只做这 1 张，完成后立刻停止，严禁自动开启下一张任务单）。优先阅读该任务单列出的 Context to Read 文档，并按 AGENTS.md 第 1 节指针按需查阅相关契约，严格遵守单向依赖架构红线与一期范围边界。自测全部通过后，请将 tasks/STATUS.md 中该票状态更新为 in_review（不要改为 done），并输出结构化验收交付包：改动文件清单、实跑命令与通过数、关键测试/截图路径及任何已知风险，然后停下等待三方验收。
+```
+
+### 2. Independent Reviewer Agent Prompt (Read-Only Per-Ticket Audit)
+
+```text
+请对本仓库刚提交待验收的任务单 <填写票号，如 tasks/01> 做一次只读验收审核（不要修改任何代码）。
+对照以下材料核查：
+1. 本票要求：tasks/<对应文件> 及其中引用的契约（contracts/*、docs/architecture.md、web/DESIGN_SYSTEM.md）
+2. 本次实际改动：git status 与 git diff（以及前端票对应的 artifacts/acceptance/ 截图）
+
+请直接给出结论（通过 / 需返工），若需返工仅列出真正违反契约、架构红线、验收条件或存在明显假实现/隐患的问题（按 P0/P1 分级，用大白话写清精确位置、问题场景与最小修法）。
+```

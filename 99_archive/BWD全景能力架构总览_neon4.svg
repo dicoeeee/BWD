@@ -1,0 +1,479 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 924" width="1440" height="924" role="img" aria-label="BWD 全景能力架构总览（四横两纵）">
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="65%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#1E3A5F"/>
+    </linearGradient>
+    <linearGradient id="v1HeadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="v2HeadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrowSlateEnd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrowSlateStart" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 9 1.5 L 1.5 5 L 9 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrowBlueEnd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowBlueStart" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 9 1.5 L 1.5 5 L 9 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowGreenEnd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"/>
+    </marker>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+      }
+      .title { font-size: 22px; font-weight: 700; fill: #FFFFFF; letter-spacing: 0.5px; }
+      .subtitle { font-size: 12.5px; font-weight: 400; fill: #CBD5E1; }
+      .legend-txt { font-size: 11.5px; font-weight: 600; fill: #E2E8F0; }
+      .layer-badge { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+      .layer-title { font-size: 14px; font-weight: 700; }
+      .layer-sub { font-size: 11px; font-weight: 500; }
+      .pillar-kicker { font-size: 11px; font-weight: 700; fill: #DBEAFE; letter-spacing: 0.6px; }
+      .pillar-kicker-v2 { font-size: 11px; font-weight: 700; fill: #D1FAE5; letter-spacing: 0.6px; }
+      .pillar-title { font-size: 14.5px; font-weight: 700; fill: #FFFFFF; }
+      .pillar-sub { font-size: 11px; font-weight: 600; }
+      .card-title { font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .card-body { font-size: 11px; font-weight: 400; fill: #334155; }
+      .card-body-sm { font-size: 10.5px; font-weight: 400; fill: #475569; }
+      .card-tag { font-size: 10px; font-weight: 600; }
+      .group-label { font-size: 11px; font-weight: 700; }
+      .flow-label { font-size: 10.5px; font-weight: 600; fill: #475569; }
+      .footer-txt { font-size: 11.5px; font-weight: 600; fill: #334155; }
+    </style>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1440" height="924" rx="14" fill="#F8FAFC"/>
+  <rect x="1" y="1" width="1438" height="922" rx="13" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- ================= HEADER BANNER ================= -->
+  <rect x="24" y="18" width="1392" height="78" rx="12" fill="url(#headerGrad)"/>
+  <text x="48" y="51" class="title">BWD 全景能力架构总览（四横两纵）</text>
+  <text x="48" y="77" class="subtitle">领域定位：企业软件研发与交付工程（从 CI/CD 与构建工程出发 · 人机共用 · 跨工程共性复用与差异保留 · 评测与自演进贯穿始终）</text>
+
+  <!-- Header Legend Pills -->
+  <g transform="translate(1078, 38)">
+    <rect x="0" y="0" width="148" height="36" rx="8" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <circle cx="16" cy="18" r="4.5" fill="#F97316"/>
+    <circle cx="29" cy="18" r="4.5" fill="#8B5CF6"/>
+    <circle cx="42" cy="18" r="4.5" fill="#0EA5E9"/>
+    <text x="56" y="22" class="legend-txt">四横：能力分层</text>
+
+    <rect x="158" y="0" width="156" height="36" rx="8" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <circle cx="174" cy="18" r="4.5" fill="#3B82F6"/>
+    <circle cx="187" cy="18" r="4.5" fill="#10B981"/>
+    <text x="201" y="22" class="legend-txt">两纵：评测与演进</text>
+  </g>
+
+  <!-- ================= LEFT VERTICAL PILLAR: V1 ================= -->
+  <g id="pillar-v1">
+    <rect x="24" y="112" width="232" height="752" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+    <path d="M 36 112 L 244 112 Q 256 112 256 124 L 256 168 L 24 168 L 24 124 Q 24 112 36 112 Z" fill="url(#v1HeadGrad)"/>
+    <text x="40" y="133" class="pillar-kicker">左纵 V1 · 贯穿能力使用与维护</text>
+    <text x="40" y="155" class="pillar-title">全链路评测与质量改进</text>
+
+    <text x="140" y="187" text-anchor="middle" class="pillar-sub" fill="#1D4ED8">让每一次能力迭代可量化、防退化</text>
+
+    <!-- V1 Card 1 -->
+    <g filter="url(#cardShadow)">
+      <rect x="36" y="198" width="208" height="140" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
+      <rect x="36" y="198" width="4.5" height="140" rx="2" fill="#2563EB"/>
+      <text x="50" y="221" class="card-title">分层工程评测基准</text>
+      <text x="50" y="246" class="card-body">• 覆盖设计 / 验证 / 自愈 / 交付</text>
+      <text x="50" y="268" class="card-body">• 按工程类型与故障难度分层</text>
+      <text x="50" y="290" class="card-body">• 标准化评测环境与预期判定</text>
+      <rect x="50" y="305" width="180" height="22" rx="4" fill="#EFF6FF"/>
+      <text x="140" y="320" text-anchor="middle" class="card-tag" fill="#1D4ED8">建立多工程权威衡量尺子</text>
+    </g>
+
+    <!-- V1 Card 2 -->
+    <g filter="url(#cardShadow)">
+      <rect x="36" y="352" width="208" height="140" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
+      <rect x="36" y="352" width="4.5" height="140" rx="2" fill="#2563EB"/>
+      <text x="50" y="375" class="card-title">多维质量与成本度量</text>
+      <text x="50" y="400" class="card-body">• 有效性：解决率 / 诊断准确率</text>
+      <text x="50" y="422" class="card-body">• 泛化性：跨工程迁移与稳定性</text>
+      <text x="50" y="444" class="card-body">• 效率成本：Token / 调用 / 时延</text>
+      <rect x="50" y="459" width="180" height="22" rx="4" fill="#EFF6FF"/>
+      <text x="140" y="474" text-anchor="middle" class="card-tag" fill="#1D4ED8">准不准 · 稳不稳 · 贵不贵 · 快不快</text>
+    </g>
+
+    <!-- V1 Card 3 -->
+    <g filter="url(#cardShadow)">
+      <rect x="36" y="506" width="208" height="140" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
+      <rect x="36" y="506" width="4.5" height="140" rx="2" fill="#2563EB"/>
+      <text x="50" y="529" class="card-title">变更对比与防退化门禁</text>
+      <text x="50" y="554" class="card-body">• 知识/Skill/策略更新 A/B 对比</text>
+      <text x="50" y="576" class="card-body">• 跨工程回归测试与退化拦截</text>
+      <text x="50" y="598" class="card-body">• 量化证明单次更新真实收益</text>
+      <rect x="50" y="613" width="180" height="22" rx="4" fill="#EFF6FF"/>
+      <text x="140" y="628" text-anchor="middle" class="card-tag" fill="#1D4ED8">防止“修好一处、退化一片”</text>
+    </g>
+
+    <!-- V1 Card 4 -->
+    <g filter="url(#cardShadow)">
+      <rect x="36" y="660" width="208" height="140" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
+      <rect x="36" y="660" width="4.5" height="140" rx="2" fill="#2563EB"/>
+      <text x="50" y="683" class="card-title">失败归因与短板洞察</text>
+      <text x="50" y="708" class="card-body">• 定位知识/适用/Skill/模型瓶颈</text>
+      <text x="50" y="730" class="card-body">• 高频长尾难例与薄弱点看板</text>
+      <text x="50" y="752" class="card-body">• 精准驱动定向补齐与优化</text>
+      <rect x="50" y="767" width="180" height="22" rx="4" fill="#EFF6FF"/>
+      <text x="140" y="782" text-anchor="middle" class="card-tag" fill="#1D4ED8">让能力改进有据可依</text>
+    </g>
+
+    <!-- V1 Bottom Pill -->
+    <rect x="36" y="816" width="208" height="32" rx="8" fill="#1D4ED8"/>
+    <text x="140" y="836" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">目标：更准 · 更稳 · 更省 · 防退化</text>
+  </g>
+
+  <!-- ================= RIGHT VERTICAL PILLAR: V2 ================= -->
+  <g id="pillar-v2">
+    <rect x="1184" y="112" width="232" height="752" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+    <path d="M 1196 112 L 1404 112 Q 1416 112 1416 124 L 1416 168 L 1184 168 L 1184 124 Q 1184 112 1196 112 Z" fill="url(#v2HeadGrad)"/>
+    <text x="1200" y="133" class="pillar-kicker-v2">右纵 V2 · 贯穿实践沉淀闭环</text>
+    <text x="1200" y="155" class="pillar-title">实践回流、自演进与语料</text>
+
+    <text x="1300" y="187" text-anchor="middle" class="pillar-sub" fill="#047857">把真实工程实践转化为复利资产</text>
+
+    <!-- V2 Stage 1 -->
+    <g filter="url(#cardShadow)">
+      <rect x="1196" y="198" width="208" height="134" rx="8" fill="#FFFFFF" stroke="#A7F3D0"/>
+      <rect x="1196" y="198" width="4.5" height="134" rx="2" fill="#059669"/>
+      <text x="1210" y="221" class="card-title">① 全链路执行证据采集</text>
+      <text x="1210" y="245" class="card-body">• 记录输入上下文与调用轨迹</text>
+      <text x="1210" y="267" class="card-body">• 留存构建/验证/发布核查证据</text>
+      <text x="1210" y="289" class="card-body">• 确保后续沉淀有据可查可溯源</text>
+      <rect x="1210" y="302" width="180" height="21" rx="4" fill="#ECFDF5"/>
+      <text x="1300" y="316" text-anchor="middle" class="card-tag" fill="#047857">杜绝无依据经验污染底座</text>
+    </g>
+
+    <!-- Down Arrow 1 -> 2 -->
+    <line x1="1300" y1="334" x2="1300" y2="350" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreenEnd)"/>
+
+    <!-- V2 Stage 2 -->
+    <g filter="url(#cardShadow)">
+      <rect x="1196" y="354" width="208" height="164" rx="8" fill="#FFFFFF" stroke="#A7F3D0"/>
+      <rect x="1196" y="354" width="4.5" height="164" rx="2" fill="#059669"/>
+      <text x="1210" y="377" class="card-title">② 三类高价值信号识别</text>
+
+      <rect x="1210" y="390" width="180" height="34" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/>
+      <text x="1220" y="405" font-size="11" font-weight="700" fill="#047857">✓ 成功修复实践</text>
+      <text x="1220" y="419" font-size="10" fill="#065F46">经构建 / 验证 / 发布核查通过</text>
+
+      <rect x="1210" y="431" width="180" height="34" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>
+      <text x="1220" y="446" font-size="11" font-weight="700" fill="#B45309">✕ 有证据的失败尝试</text>
+      <text x="1220" y="460" font-size="10" fill="#92400E">明确无效路径与报错避坑依据</text>
+
+      <rect x="1210" y="472" width="180" height="34" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+      <text x="1220" y="487" font-size="11" font-weight="700" fill="#1D4ED8">✎ 人工介入与纠错</text>
+      <text x="1220" y="501" font-size="10" fill="#1E40AF">工程师否决 / 修正与手动收尾</text>
+    </g>
+
+    <!-- Down Arrow 2 -> 3 -->
+    <line x1="1300" y1="520" x2="1300" y2="540" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreenEnd)"/>
+
+    <!-- V2 Stage 3 -->
+    <g filter="url(#cardShadow)">
+      <rect x="1196" y="546" width="208" height="254" rx="8" fill="#FFFFFF" stroke="#A7F3D0"/>
+      <rect x="1196" y="546" width="4.5" height="254" rx="2" fill="#059669"/>
+      <text x="1210" y="569" class="card-title">③ 三路转化与自演进闭环</text>
+
+      <rect x="1210" y="582" width="180" height="62" rx="6" fill="#F0F9FF" stroke="#BAE6FD"/>
+      <text x="1220" y="601" font-size="11.5" font-weight="700" fill="#0369A1">路一 → 反哺 L2 工程资产</text>
+      <text x="1220" y="618" class="card-body-sm">提炼候选经验、避坑规则与</text>
+      <text x="1220" y="633" class="card-body-sm">约束补充，经审核沉淀复用</text>
+
+      <rect x="1210" y="654" width="180" height="62" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+      <text x="1220" y="673" font-size="11.5" font-weight="700" fill="#1D4ED8">路二 → 扩充 V1 评测基准</text>
+      <text x="1220" y="690" class="card-body-sm">高频新问题与人工纠错难例</text>
+      <text x="1220" y="705" class="card-body-sm">自动转化为新增回归评测集</text>
+
+      <rect x="1210" y="726" width="180" height="62" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/>
+      <text x="1220" y="745" font-size="11.5" font-weight="700" fill="#047857">路三 → 生产黄金语料</text>
+      <text x="1220" y="762" class="card-body-sm">去重脱敏 + 证据完整性校验</text>
+      <text x="1220" y="777" class="card-body-sm">+ 适用标注 → 供给模型优化</text>
+    </g>
+
+    <!-- V2 Bottom Pill -->
+    <rect x="1196" y="816" width="208" height="32" rx="8" fill="#047857"/>
+    <text x="1300" y="836" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">目标：用得越多 → 底座越强</text>
+  </g>
+
+  <!-- ================= CENTER STACK: FOUR HORIZONTAL LAYERS ================= -->
+
+  <!-- ========== L4: 场景承接与人机双端消费层 ========== -->
+  <g id="layer-l4">
+    <rect x="288" y="112" width="864" height="206" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+    <!-- L4 Header -->
+    <path d="M 300 112 L 1140 112 Q 1152 112 1152 124 L 1152 144 L 288 144 L 288 124 Q 288 112 300 112 Z" fill="#FFEDD5"/>
+    <rect x="300" y="118" width="32" height="20" rx="5" fill="#EA580C"/>
+    <text x="316" y="132" text-anchor="middle" class="layer-badge">L4</text>
+    <text x="342" y="133" class="layer-title" fill="#9A3412">场景承接与人机双端消费层</text>
+    <text x="1138" y="132" text-anchor="end" class="layer-sub" fill="#C2410C">六类场景清晰定位 · 工程人员与 AI Agent 双端共用</text>
+
+    <!-- Core 4 Scenarios Box -->
+    <rect x="300" y="152" width="546" height="110" rx="8" fill="#FFFFFF" fill-opacity="0.7" stroke="#FED7AA"/>
+    <text x="312" y="168" class="group-label" fill="#C2410C">核心研发与交付应用场景（深度支撑）</text>
+
+    <g filter="url(#cardShadow)">
+      <!-- Scenario 1 -->
+      <rect x="310" y="176" width="124" height="78" rx="7" fill="#FFFFFF" stroke="#FDBA74"/>
+      <rect x="310" y="176" width="124" height="4" rx="2" fill="#EA580C"/>
+      <text x="372" y="198" text-anchor="middle" class="card-title">设计看护</text>
+      <text x="372" y="218" text-anchor="middle" class="card-body-sm">依赖合规 · 约束校验</text>
+      <text x="372" y="236" text-anchor="middle" class="card-body-sm">变更影响面评估</text>
+
+      <!-- Scenario 2 -->
+      <rect x="444" y="176" width="124" height="78" rx="7" fill="#FFFFFF" stroke="#FDBA74"/>
+      <rect x="444" y="176" width="124" height="4" rx="2" fill="#EA580C"/>
+      <text x="506" y="198" text-anchor="middle" class="card-title">本地编码验证</text>
+      <text x="506" y="218" text-anchor="middle" class="card-body-sm">本地验证规则指引</text>
+      <text x="506" y="236" text-anchor="middle" class="card-body-sm">环境适配 · 报错快修</text>
+
+      <!-- Scenario 3 -->
+      <rect x="578" y="176" width="124" height="78" rx="7" fill="#FFFFFF" stroke="#FDBA74"/>
+      <rect x="578" y="176" width="124" height="4" rx="2" fill="#EA580C"/>
+      <text x="640" y="198" text-anchor="middle" class="card-title">流水线自愈</text>
+      <text x="640" y="218" text-anchor="middle" class="card-body-sm">MR / 版本级 CI 故障</text>
+      <text x="640" y="236" text-anchor="middle" class="card-body-sm">根因定位 · 修复闭环</text>
+
+      <!-- Scenario 4 -->
+      <rect x="712" y="176" width="124" height="78" rx="7" fill="#FFFFFF" stroke="#FDBA74"/>
+      <rect x="712" y="176" width="124" height="4" rx="2" fill="#EA580C"/>
+      <text x="774" y="198" text-anchor="middle" class="card-title">CIE 数字人</text>
+      <text x="774" y="218" text-anchor="middle" class="card-body-sm">出版本 / 发布规则</text>
+      <text x="774" y="236" text-anchor="middle" class="card-body-sm">交互查询 · 结果核查</text>
+    </g>
+
+    <!-- Extension & Downstream Scenarios Box -->
+    <rect x="856" y="152" width="284" height="110" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-dasharray="5 3"/>
+    <text x="868" y="168" class="group-label" fill="#475569">延伸方向与下游供给（边界清晰）</text>
+
+    <g filter="url(#cardShadow)">
+      <!-- Scenario 5 -->
+      <rect x="866" y="176" width="128" height="78" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-dasharray="4 2"/>
+      <rect x="899" y="182" width="62" height="16" rx="8" fill="#FEF3C7"/>
+      <text x="930" y="194" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">规划预留</text>
+      <text x="930" y="213" text-anchor="middle" class="card-title">开源漏洞管理</text>
+      <text x="930" y="230" text-anchor="middle" class="card-body-sm">复用依赖与修复验证</text>
+      <text x="930" y="245" text-anchor="middle" font-size="9.5" fill="#94A3B8">（具体任务待展开）</text>
+
+      <!-- Scenario 6 -->
+      <rect x="1002" y="176" width="128" height="78" rx="7" fill="#FFFFFF" stroke="#6EE7B7"/>
+      <rect x="1035" y="182" width="62" height="16" rx="8" fill="#D1FAE5"/>
+      <text x="1066" y="194" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">语料消费</text>
+      <text x="1066" y="213" text-anchor="middle" class="card-title">模型训练与优化</text>
+      <text x="1066" y="230" text-anchor="middle" class="card-body-sm">消费可信黄金语料</text>
+      <text x="1066" y="245" text-anchor="middle" class="card-body-sm">与工程评测样本</text>
+    </g>
+
+    <!-- Dual Consumer Strip -->
+    <rect x="300" y="270" width="415" height="38" rx="7" fill="#FFFFFF" stroke="#FDBA74"/>
+    <rect x="308" y="278" width="84" height="22" rx="4" fill="#FFEDD5"/>
+    <text x="350" y="293" text-anchor="middle" font-size="11" font-weight="700" fill="#9A3412">工程人员端</text>
+    <text x="402" y="293" class="card-body-sm">研发 / 构建CI / 维护与评测人员：查询 · 核查 · 纠错工作台</text>
+
+    <rect x="725" y="270" width="415" height="38" rx="7" fill="#FFFFFF" stroke="#FDBA74"/>
+    <rect x="733" y="278" width="90" height="22" rx="4" fill="#FFEDD5"/>
+    <text x="778" y="293" text-anchor="middle" font-size="11" font-weight="700" fill="#9A3412">AI Agent 端</text>
+    <text x="833" y="293" class="card-body-sm">本地编码 / 自愈 / 数字人等：标准协议 · 上下文与 Skill 调用</text>
+  </g>
+
+  <!-- Vertical Flow L4 <-> L3 -->
+  <line x1="620" y1="321" x2="620" y2="341" stroke="#64748B" stroke-width="1.8" marker-start="url(#arrowSlateStart)" marker-end="url(#arrowSlateEnd)"/>
+  <line x1="820" y1="321" x2="820" y2="341" stroke="#64748B" stroke-width="1.8" marker-start="url(#arrowSlateStart)" marker-end="url(#arrowSlateEnd)"/>
+  <rect x="640" y="322" width="160" height="18" rx="9" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="720" y="335" text-anchor="middle" class="flow-label">统一能力供给 / 任务反馈</text>
+
+  <!-- ========== L3: 统一能力供给与工程上下文编排层 ========== -->
+  <g id="layer-l3">
+    <rect x="288" y="344" width="864" height="148" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+    <path d="M 300 344 L 1140 344 Q 1152 344 1152 356 L 1152 376 L 288 376 L 288 356 Q 288 344 300 344 Z" fill="#EDE9FE"/>
+    <rect x="300" y="350" width="32" height="20" rx="5" fill="#7C3AED"/>
+    <text x="316" y="364" text-anchor="middle" class="layer-badge">L3</text>
+    <text x="342" y="365" class="layer-title" fill="#5B21B6">统一能力供给与工程上下文编排层</text>
+    <text x="1138" y="364" text-anchor="end" class="layer-sub" fill="#6D28D9">解决“找得准 · 判适用 · 能共用 · 验做对”</text>
+
+    <g filter="url(#cardShadow)">
+      <!-- L3 Card 1 -->
+      <rect x="300" y="385" width="201" height="96" rx="8" fill="#FFFFFF" stroke="#DDD6FE"/>
+      <rect x="300" y="385" width="4" height="96" rx="2" fill="#7C3AED"/>
+      <text x="313" y="407" class="card-title">上下文装配与适用性判定</text>
+      <text x="313" y="429" class="card-body-sm">• 结合工程画像装配最小上下文</text>
+      <text x="313" y="448" class="card-body-sm">• 跨工程判定：适用/适配/不适用</text>
+      <text x="313" y="467" class="card-body-sm">• 显式差异提示，防盲目套用</text>
+
+      <!-- L3 Card 2 -->
+      <rect x="513" y="385" width="201" height="96" rx="8" fill="#FFFFFF" stroke="#DDD6FE"/>
+      <rect x="513" y="385" width="4" height="96" rx="2" fill="#7C3AED"/>
+      <text x="526" y="407" class="card-title">多能力协同诊断与编排</text>
+      <text x="526" y="429" class="card-body-sm">• 组合事实+规则+避坑+Skill链路</text>
+      <text x="526" y="448" class="card-body-sm">• 试错预算控制，降低Token消耗</text>
+      <text x="526" y="467" class="card-body-sm">• 一次编排，多上层应用复用</text>
+
+      <!-- L3 Card 3 -->
+      <rect x="726" y="385" width="201" height="96" rx="8" fill="#FFFFFF" stroke="#DDD6FE"/>
+      <rect x="726" y="385" width="4" height="96" rx="2" fill="#7C3AED"/>
+      <text x="739" y="407" class="card-title">执行依据与结果核查服务</text>
+      <text x="739" y="429" class="card-body-sm">• 执行前：规则与前置条件确认</text>
+      <text x="739" y="448" class="card-body-sm">• 执行后：构建/修复/发布核验</text>
+      <text x="739" y="467" class="card-body-sm">• 留存可审计证据，确认真做对</text>
+
+      <!-- L3 Card 4 -->
+      <rect x="939" y="385" width="201" height="96" rx="8" fill="#FFFFFF" stroke="#DDD6FE"/>
+      <rect x="939" y="385" width="4" height="96" rx="2" fill="#7C3AED"/>
+      <text x="952" y="407" class="card-title">人机同源双态服务网关</text>
+      <text x="952" y="429" class="card-body-sm">• 对人：带证据溯源的可解释视图</text>
+      <text x="952" y="448" class="card-body-sm">• 对Agent：结构化协议与执行护栏</text>
+      <text x="952" y="467" class="card-body-sm">• 消除人机两套依据的割裂</text>
+    </g>
+  </g>
+
+  <!-- Vertical Flow L3 <-> L2 -->
+  <line x1="620" y1="495" x2="620" y2="515" stroke="#64748B" stroke-width="1.8" marker-start="url(#arrowSlateStart)" marker-end="url(#arrowSlateEnd)"/>
+  <line x1="820" y1="495" x2="820" y2="515" stroke="#64748B" stroke-width="1.8" marker-start="url(#arrowSlateStart)" marker-end="url(#arrowSlateEnd)"/>
+  <rect x="640" y="496" width="160" height="18" rx="9" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="720" y="509" text-anchor="middle" class="flow-label">标准化资产检索与契约调用</text>
+
+  <!-- ========== L2: 核心工程知识与能力资产层 ========== -->
+  <g id="layer-l2">
+    <rect x="288" y="518" width="864" height="174" rx="12" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1.5"/>
+    <path d="M 300 518 L 1140 518 Q 1152 518 1152 530 L 1152 550 L 288 550 L 288 530 Q 288 518 300 518 Z" fill="#E0F2FE"/>
+    <rect x="300" y="524" width="32" height="20" rx="5" fill="#0284C7"/>
+    <text x="316" y="538" text-anchor="middle" class="layer-badge">L2</text>
+    <text x="342" y="539" class="layer-title" fill="#075985">核心工程知识与能力资产层</text>
+    <text x="1138" y="538" text-anchor="end" class="layer-sub" fill="#0369A1">结构化 · 带适用边界 · 一次建设多应用共享</text>
+
+    <g filter="url(#cardShadow)">
+      <!-- L2 Card 1 -->
+      <rect x="300" y="559" width="201" height="122" rx="8" fill="#FFFFFF" stroke="#BAE6FD"/>
+      <rect x="300" y="559" width="201" height="4" rx="2" fill="#0284C7"/>
+      <text x="312" y="582" class="card-title">2.1 结构、依赖与工程约束</text>
+      <text x="312" y="604" class="card-body-sm">• 工程与模块拓扑依赖视图</text>
+      <text x="312" y="623" class="card-body-sm">• 依赖合理性与设计/构建约束</text>
+      <text x="312" y="642" class="card-body-sm">• 代码/依赖变更影响面分析</text>
+      <rect x="312" y="652" width="177" height="20" rx="4" fill="#F0F9FF"/>
+      <text x="400" y="666" text-anchor="middle" class="card-tag" fill="#0369A1">支撑设计看护与影响评估</text>
+
+      <!-- L2 Card 2 -->
+      <rect x="513" y="559" width="201" height="122" rx="8" fill="#FFFFFF" stroke="#BAE6FD"/>
+      <rect x="513" y="559" width="201" height="4" rx="2" fill="#0284C7"/>
+      <text x="525" y="582" class="card-title">2.2 构建验证与交付知识</text>
+      <text x="525" y="604" class="card-body-sm">• 构建框架、工具链与验证指引</text>
+      <text x="525" y="623" class="card-body-sm">• 出版本/发布规程与核查依据</text>
+      <text x="525" y="642" class="card-body-sm">• 跨工程共性与差异对照知识</text>
+      <rect x="525" y="652" width="177" height="20" rx="4" fill="#F0F9FF"/>
+      <text x="613" y="666" text-anchor="middle" class="card-tag" fill="#0369A1">显性化验证与交付规程</text>
+
+      <!-- L2 Card 3 -->
+      <rect x="726" y="559" width="201" height="122" rx="8" fill="#FFFFFF" stroke="#BAE6FD"/>
+      <rect x="726" y="559" width="201" height="4" rx="2" fill="#0284C7"/>
+      <text x="738" y="582" class="card-title">2.3 问题诊断与处置经验</text>
+      <text x="738" y="604" class="card-body-sm">• 报错指纹、根因与有效方案</text>
+      <text x="738" y="623" class="card-body-sm">• 有证据的失败尝试（避坑库）</text>
+      <text x="738" y="642" class="card-body-sm">• 显式适用条件（框架/版本/环境）</text>
+      <rect x="738" y="652" width="177" height="20" rx="4" fill="#F0F9FF"/>
+      <text x="826" y="666" text-anchor="middle" class="card-tag" fill="#0369A1">减少重复试错与Token浪费</text>
+
+      <!-- L2 Card 4 -->
+      <rect x="939" y="559" width="201" height="122" rx="8" fill="#FFFFFF" stroke="#BAE6FD"/>
+      <rect x="939" y="559" width="201" height="4" rx="2" fill="#0284C7"/>
+      <text x="951" y="582" class="card-title">2.4 可复用工程 Skill 资产</text>
+      <text x="951" y="604" class="card-body-sm">• 诊断/修复/验证/发布原子Skill</text>
+      <text x="951" y="623" class="card-body-sm">• 标准契约（Schema/范围/风险）</text>
+      <text x="951" y="642" class="card-body-sm">• 统一版本注册与多应用共享</text>
+      <rect x="951" y="652" width="177" height="20" rx="4" fill="#F0F9FF"/>
+      <text x="1039" y="666" text-anchor="middle" class="card-tag" fill="#0369A1">消除各应用重复适配维护</text>
+    </g>
+  </g>
+
+  <!-- Vertical Flow L2 <-> L1 -->
+  <line x1="620" y1="695" x2="620" y2="715" stroke="#64748B" stroke-width="1.8" marker-start="url(#arrowSlateStart)" marker-end="url(#arrowSlateEnd)"/>
+  <line x1="820" y1="695" x2="820" y2="715" stroke="#64748B" stroke-width="1.8" marker-start="url(#arrowSlateStart)" marker-end="url(#arrowSlateEnd)"/>
+  <rect x="640" y="696" width="160" height="18" rx="9" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="720" y="709" text-anchor="middle" class="flow-label">事实建模与工程差异映射</text>
+
+  <!-- ========== L1: 工程事实接入与跨工程画像底座 ========== -->
+  <g id="layer-l1">
+    <rect x="288" y="718" width="864" height="146" rx="12" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+    <path d="M 300 718 L 1140 718 Q 1152 718 1152 730 L 1152 750 L 288 750 L 288 730 Q 288 718 300 718 Z" fill="#E2E8F0"/>
+    <rect x="300" y="724" width="32" height="20" rx="5" fill="#334155"/>
+    <text x="316" y="738" text-anchor="middle" class="layer-badge">L1</text>
+    <text x="342" y="739" class="layer-title" fill="#1E293B">工程事实接入与跨工程画像底座</text>
+    <text x="1138" y="738" text-anchor="end" class="layer-sub" fill="#475569">工程上下文单一事实源 · 显式保留跨产品/跨工程差异</text>
+
+    <g filter="url(#cardShadow)">
+      <!-- L1 Card 1 -->
+      <rect x="300" y="759" width="201" height="94" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <rect x="300" y="759" width="4" height="94" rx="2" fill="#475569"/>
+      <text x="313" y="781" class="card-title">多源工程事实接入</text>
+      <text x="313" y="803" class="card-body-sm">• 代码仓与模块依赖配置解析</text>
+      <text x="313" y="821" class="card-body-sm">• 本地 / MR / 版本级 CI 元数据</text>
+      <text x="313" y="839" class="card-body-sm">• 发布平台 / 历史工单 / 文档</text>
+
+      <!-- L1 Card 2 -->
+      <rect x="513" y="759" width="201" height="94" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <rect x="513" y="759" width="4" height="94" rx="2" fill="#475569"/>
+      <text x="526" y="781" class="card-title">跨工程画像建模</text>
+      <text x="526" y="803" class="card-body-sm">• 构建框架与工具链版本特征</text>
+      <text x="526" y="821" class="card-body-sm">• 运行环境与流水线门禁形态</text>
+      <text x="526" y="839" class="card-body-sm">• 工程特有约束与例外配置</text>
+
+      <!-- L1 Card 3 -->
+      <rect x="726" y="759" width="201" height="94" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <rect x="726" y="759" width="4" height="94" rx="2" fill="#475569"/>
+      <text x="739" y="781" class="card-title">工程实体关系图谱</text>
+      <text x="739" y="803" class="card-body-sm">• 工程-模块-依赖-工具链关联</text>
+      <text x="739" y="821" class="card-body-sm">• 流水线-问题-经验-Skill血缘</text>
+      <text x="739" y="839" class="card-body-sm">• 支撑多跳归因与证据溯源</text>
+
+      <!-- L1 Card 4 -->
+      <rect x="939" y="759" width="201" height="94" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <rect x="939" y="759" width="4" height="94" rx="2" fill="#475569"/>
+      <text x="952" y="781" class="card-title">资产全生命周期治理</text>
+      <text x="952" y="803" class="card-body-sm">• 作用域分层继承（通用→单工程）</text>
+      <text x="952" y="821" class="card-body-sm">• 版本审计与过期有效性巡检</text>
+      <text x="952" y="839" class="card-body-sm">• 权限协同与置信度治理</text>
+    </g>
+  </g>
+
+  <!-- ================= CROSS-PILLAR CONNECTORS ================= -->
+  <!-- V1 <-> Center Stack (Evaluation & Quality Gating) -->
+  <g stroke="#2563EB" stroke-width="1.8" fill="none">
+    <line x1="259" y1="215" x2="285" y2="215" marker-start="url(#arrowBlueStart)" marker-end="url(#arrowBlueEnd)"/>
+    <line x1="259" y1="418" x2="285" y2="418" marker-start="url(#arrowBlueStart)" marker-end="url(#arrowBlueEnd)"/>
+    <line x1="259" y1="605" x2="285" y2="605" marker-start="url(#arrowBlueStart)" marker-end="url(#arrowBlueEnd)"/>
+    <line x1="259" y1="790" x2="285" y2="790" marker-start="url(#arrowBlueStart)" marker-end="url(#arrowBlueEnd)"/>
+  </g>
+
+  <!-- Center Stack <-> V2 (Evidence Capture & Evolution Feedback) -->
+  <g stroke="#059669" stroke-width="1.8" fill="none">
+    <!-- L4 <-> V2: Golden Corpus return (dashed top) & Execution Capture (solid bottom) -->
+    <line x1="1181" y1="205" x2="1155" y2="205" stroke-dasharray="3.5 2.5" marker-end="url(#arrowGreenEnd)"/>
+    <line x1="1155" y1="238" x2="1181" y2="238" marker-end="url(#arrowGreenEnd)"/>
+    <!-- L3 -> V2: Orchestration & Verification Evidence -->
+    <line x1="1155" y1="418" x2="1181" y2="418" marker-end="url(#arrowGreenEnd)"/>
+    <!-- V2 -> L2: Asset & Experience Feedback -->
+    <line x1="1181" y1="613" x2="1155" y2="613" marker-end="url(#arrowGreenEnd)"/>
+  </g>
+
+  <!-- ================= BOTTOM CORE MECHANISMS BAR ================= -->
+  <rect x="24" y="876" width="1392" height="32" rx="8" fill="#E2E8F0" fill-opacity="0.7" stroke="#CBD5E1"/>
+  <text x="720" y="896" text-anchor="middle" class="footer-txt">
+    三大运转机制：  ① 跨工程「共性复用 + 差异保留」（画像 × 作用域 × 适用性校验）    ｜    ②「人机同源、双态消费」（统一事实底座 + 双态输出）    ｜    ③「实践 → 经验 / 评测 / 语料」持续自演进飞轮
+  </text>
+</svg>

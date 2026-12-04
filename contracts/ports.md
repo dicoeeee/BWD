@@ -1,0 +1,224 @@
+# BWD External System Ports & Adapter Contracts (`contracts/ports.md`)
+
+> Every external enterprise dependency sits behind a `typing.Protocol` in `backend/src/bwd/ports/`. Domains depend ONLY on these Protocols. Switching from local Mock to Enterprise production requires ONLY implementing `backend/src/bwd/adapters/enterprise/<name>.py` and passing the matching Contract Test Suite.
+>
+> **Explicitly NOT external Ports**:
+> - **KB Embedding & Cross-Encoder Reranking**: owned internally by `domains/kb/_internal/` (`BAAI/bge-small-zh-v1.5` 512-dim + `BAAI/bge-reranker-base` local ONNX + 512-dim CI stub).
+> - **Enterprise Output Manifest Validator**: owned locally by `domains/evaluation/_internal/output_spec_validator.py` (declarative schema/rule validator; zero coupling to the MR shell script).
+
+---
+
+## 0. Canonical Digest Specification (Implemented Once in `kernel/digests.py`)
+
+To guarantee S8b, Platform A, and EvalService never disagree on package digests:
+- **Algorithm (`compute_tree_digest`)**: walk all tracked/packaged files (strictly excluding `.git/` and `.DS_Store`), sort POSIX relative paths ascending, format each line as `f"{rel_path}\t{posix_mode_octal}\t{file_sha256}\n"` (UTF-8), and compute `sha256` hex digest over the concatenated byte stream.
+- **Canonical Field Names** (same algorithm across all mocks and enterprise contract tests):
+  - `generic_skill_sha256` — digest of generic `skills/ci-self-healing` source tree (verified against `evals` `regression` output in S8b);
+  - `enterprise_bundle_sha256` — digest of the assembled enterprise release package (`active_enterprise_bundle_sha256`, `expected_enterprise_bundle_sha256`, `actual_enterprise_bundle_sha256`, `s8b_enterprise_bundle_sha256`, `target_enterprise_bundle_sha256` all refer to this exact value).
+
+---
+
+## 1. `BaPlatformPort` (T+0 Production Self-Healing Data Source)
+The MR container shell script reports all task metadata, round artifacts, logs, manifests, and candidate Diffs to **BA**. BWD reads exclusively from BA (never touches MR containers or the shell script).
+
+```python
+class BaPlatformPort(Protocol):
+    def list_updated_tasks(
+        self, cursor: str | None = None, limit: int = 200
+    ) -> BaTaskPage:
+        """Stable keyset pagination ordered by (ba_updated_at ASC, healing_task_id ASC).
+        Guarantees: (1) >200 tasks sharing identical timestamp never drop items;
+        (2) delayed reports uploaded days later bump ba_updated_at and are re-discovered;
+        (3) caller persists cursor into sync_cursors ONLY after committing the full page."""
+        ...
+
+    def get_task_bundle(self, healing_task_id: str) -> BaTaskBundle:
+        """Returns task metadata (nullable release_id/bwd_snapshot_id, case_source_type,
+        repo_id, mr_iid, outer_final_status, diff_extract_status, click_apply_event,
+        optional repro_env_meta) and all rounds with artifact_refs."""
+        ...
+
+    def fetch_artifact_bytes(self, artifact_ref: str) -> bytes:
+        """Downloads raw artifact content using BA adapter credentials (never leaks BA creds into domains)."""
+        ...
+```
+- **Mock scenarios**: must cover (1) 201 tasks sharing identical `ba_updated_at` across 2 pages; (2) old task receiving a delayed report 2 days later; (3) Wiki-era task + Round-1 `LOCAL_PASS_OUTER_FAIL` + Round-2 `timeout_30m` missing report & `MANIFEST_ERROR` (`ANTI-02`).
+
+---
+
+## 2. `CodeHostMrPort` (T+3~7+ Per-Repo Human Diff & MR Lifecycle Source)
+Human Diffs are NOT stored in BA. BWD queries the enterprise Git / MR platform by globally unique `(repo_id, mr_iid)` and computes human net incremental Diffs **per affected repo**.
+
+```python
+class CodeHostMrPort(Protocol):
+    def get_mr_lifecycle(self, repo_id: str, mr_iid: str) -> MrLifecycleSnapshot:
+        """Returns mr_state (open|merged|closed), merged_at, reverted_event, reverted_at,
+        and per-repo commit ranges:
+        repo_ranges: list[RepoCommitRange(repo_id, failed_sha, green_sha, source_head_sha, merged_sha)]."""
+        ...
+
+    def compute_commit_diff(
+        self, repo_id: str, base_sha: str, head_sha: str
+    ) -> ComputedGitDiff:
+        """Computes unified diff text and modified_files: list[RepoFileRef(repo_id, path)].
+        Per-repo human fix diff rule: compare failed_sha -> green_sha; when green_sha is
+        unavailable, fall back to failed_sha -> source_head_sha (the MR source branch tip
+        verified before merge — NEVER diff directly against target-branch merged_sha, which
+        pollutes human diffs with unrelated commits merged onto the target branch)."""
+        ...
+```
+- **Mock scenarios**: 2 independent Git repos both modifying `pom.xml` (distinct per-repo commit ranges + unrelated commit on target branch proving zero target-branch pollution), >7-day delayed merge (`ANTI-02`), manual adopt equivalence, human modification, and replacement.
+
+---
+
+## 3. `PlatformAPort` (Production Skill Distribution)
+
+```python
+class PlatformAPort(Protocol):
+    def get_active_version(self, skill_name: str) -> PlatformAActiveState:
+        """Returns active_version, active_enterprise_bundle_sha256, in_flight: bool."""
+        ...
+
+    def upload_and_activate(
+        self,
+        skill_name: str,
+        version: str,
+        bundle_archive_path: Path,
+        expected_enterprise_bundle_sha256: str,
+        idempotency_key: str,
+    ) -> PlatformAActivateReceipt: ...
+
+    def rollback_to_version(
+        self, skill_name: str, target_version: str, expected_current_version: str
+    ) -> PlatformAActivateReceipt: ...
+```
+- **Mock fault-injection modes (ALL 7 REQUIRED for `ANTI-04`)**:
+  1. `normal`: activates cleanly.
+  2. `explicit_terminal_failure`: raises `PlatformATerminalError` confirming non-activation → BWD auto-rolls back KB (`rolled_back_auto`).
+  3. `timeout_but_activated`: raises `PlatformATimeoutError` while switching to target version + matching `active_enterprise_bundle_sha256` → BWD queries `get_active_version`, completes receipt without rolling back KB.
+  4. `timeout_and_old_not_in_flight`: raises `PlatformATimeoutError`; query confirms `active_version == expected_old` AND `in_flight == False` → BWD auto-rolls back KB (`rolled_back_auto`).
+  5. `timeout_and_in_flight_old`: query returns old version with `in_flight == True` → BWD holds persistent DB lock in `PENDING_MANUAL_CONFIRM`.
+  6. `timeout_and_digest_mismatch`: query returns target version name but mismatched `active_enterprise_bundle_sha256` → BWD holds persistent DB lock in `PENDING_MANUAL_CONFIRM`.
+  7. `timeout_and_query_fails` / `timeout_and_third_version`: BWD holds persistent DB lock in `PENDING_MANUAL_CONFIRM`.
+
+---
+
+## 4. `EvalServicePort` (Existing Backend Eval Service — Stage 1/2a Single Writer Boundary)
+In Stage 1–2a, the existing backend eval service owns the sample DB, single Celery queue, and `eval_runs` writes. In Local Dev Mock, `EvalServiceMock` writes strictly into PostgreSQL **`legacy_eval` schema** (proving zero cross-boundary SQL joins or FKs from BWD `public`).
+
+```python
+class EvalServicePort(Protocol):
+    # --- Sample & Dataset Governance ---
+    def query_samples(self, request: SampleTagQueryRequest) -> SampleTagQueryResponse:
+        """API 3: Dedup overlapping rules by (sample_id, sample_version) taking max(repeats);
+        returns deduped_samples, paired_runs, total_executions (paired_runs * 2),
+        estimated_container_hours, available_concurrency, estimated_p95_minutes, p95_estimation_basis."""
+        ...
+
+    def get_dataset_release(self, dataset_version: str) -> DatasetReleaseRecord: ...
+    def upsert_sample(self, request: EvalSampleUpsertRequest) -> EvalSampleVersionRecord: ...
+    def verify_sample_repro(self, sample_id: str, sample_version: int) -> SampleReproResult: ...
+    def get_sample_heatmap(self) -> EvalHeatmapResponse: ...
+    def freeze_dataset_release(self, request: DatasetFreezeRequest) -> DatasetReleaseRecord: ...
+
+    # --- Backward-Compatible Single-Run Trigger & Status (API 1 & API 2) ---
+    def trigger_run(self, request: EvalTriggerRequest) -> EvalTriggerResponse:
+        """API 1: Supports BOTH legacy {legacy_eval_id} (auto-generates server-side
+        idempotency_key='legacy:<eval_id>:<uuid4>') AND BWD batch calls. Must fetch immutable
+        (sample_id, sample_version); enforce idempotency_key (same payload -> original run_uuid;
+        different payload -> 409 ConflictError)."""
+        ...
+
+    def get_run_status(self, run_uuid: str) -> EvalRunStatusResponse:
+        """API 2: Split execution_status vs eval_verdict; echo actual_sample_version,
+        actual_enterprise_bundle_sha256, duration_sec, token_usage (input/output/cache_read),
+        actual_case_sources, AND compact versioned HostVerificationReceipt (v1.0)."""
+        ...
+```
+
+### Compact Versioned `HostVerificationReceipt` (`receipt_schema_version = "1.0"`)
+Large build logs & full diffs stay in `ObjectStoragePort` referenced by URI; the receipt inside API 2 carries structured verifiable facts:
+- `receipt_digest: str` (sha256 of canonical receipt payload — used as `eval_fake_fix_findings.evidence_digest` when no candidate diff exists!)
+- `actual_enterprise_bundle_sha256: str` (canonical digest from `kernel/digests.py`; distinct from S8b's `generic_skill_sha256`)
+- `build_exit_code: int | None`, `unit_test_passed: bool | None`, `unit_test_count: int | None`, `baseline_test_count: int | None`, `same_test_suite_executed: bool`
+- `actual_route: ExpectedRoute | None`, `agent_outcome: AgentReportOutcome | None`
+- `pre_workspace_snapshot_uri: str | None`, `post_workspace_snapshot_uri: str | None`
+- `actual_modified_files: list[RepoFileRef]`, `parsed_manifest_files: list[RepoFileRef]`, `manifest_parse_status: ManifestParseStatus`
+- `candidate_diff_sha256: str | None`, `candidate_diff_uri: str | None`, `artifacts_uri: str | None`
+
+---
+
+## 5. `CorpWikiPort` (Enterprise Wiki Migration & Transition Fallback)
+
+```python
+class CorpWikiPort(Protocol):
+    def list_pages(self, space_or_urls: list[str]) -> list[WikiPageMeta]: ...
+    def get_page(self, page_id: str) -> WikiPageContent:
+        """Returns page_id, revision: str | None, content_sha256, title, raw_content, url."""
+        ...
+    def search_fallback(
+        self, query: str, product_id: str, limit: int = 3
+    ) -> list[WikiSearchHit]: ...
+```
+
+---
+
+## 6. `AgentRuntimePort` (Local Headless / ACP Coding Agent — `icode` in Dev)
+Used ONLY for offline asynchronous workbench & Wiki conversion tasks (S4 attribution, S5 semantic match, S7 Git Diff generation, Wiki Markdown drafting). Never called on the online `bwd kb search` hot path.
+- **Process boundary rule**: Celery worker prepares its own local worktree & context input files before invoking `AgentRuntimePort`.
+
+```python
+class AgentRuntimePort(Protocol):
+    def run_structured_task(
+        self,
+        task_kind: Literal["attribution", "pattern_match", "wiki_convert"],
+        prompt: str,
+        context_files: list[Path],
+        output_schema: dict[str, Any],
+        timeout_sec: int = 120,
+    ) -> dict[str, Any]: ...
+
+    def generate_git_diff(
+        self,
+        repo_worktree: Path,
+        prompt: str,
+        allowed_paths: list[str],
+        timeout_sec: int = 300,
+    ) -> AgentDiffResult:
+        """Runs local coding agent in an isolated git worktree; validates JSON output,
+        verifies modified paths stay within allowed_paths, and kills subprocess cleanly on timeout."""
+        ...
+```
+- **Implementations**: `adapters/mock/agent_stub.py`, `adapters/local_agent/icode_adapter.py` (`icode run --agent <BWD_ICODE_AGENT> --workdir <worktree> --json`), `adapters/enterprise/enterprise_agent_adapter.py`.
+
+---
+
+## 7. `SkillEvalHarnessPort` (S8 Offline Suite Runner)
+
+```python
+class SkillEvalHarnessPort(Protocol):
+    def run_offline_suite(
+        self,
+        clean_worktree: Path,
+        sealed_evidence_dir: Path,
+        isolation_output_dir: Path,
+    ) -> S8HarnessRawResult:
+        """Runs catalog -> check -> isolation (--output <new_nonexistent_dir>) -> regression;
+        sets drift_detected=True ONLY on explicit 'requirement sources changed' error;
+        extracts generic_skill_sha256 from regression output."""
+        ...
+```
+
+---
+
+## 8. Infrastructure Ports (`ObjectStoragePort`, `KbGitPort`, `AuthIdentityPort`)
+
+- **`ObjectStoragePort`**: `put_bytes(key, data) -> uri`, `get_bytes(uri) -> bytes`, `exists(uri) -> bool` (Local: MinIO; Enterprise: S3).
+- **`KbGitPort`**:
+  - `clone_or_fetch(repo_id)` & `checkout_clean_worktree(repo_id, ref) -> Path`
+  - `list_tracked_files_sha(worktree) -> dict[str, str]` (strictly Git-tracked files, excluding `.DS_Store` & untracked files)
+  - `commit_candidate_edit(repo_id, branch, file_path, content, expected_blob_sha: str | None, message) -> GitCommitReceipt` (raises `GitConflictError` if target file's current `blob_sha != expected_blob_sha`)
+  - `create_immutable_tag(repo_id, ref, tag_name, message) -> GitTagReceipt`
+  - `create_promotion_pr(source_repo_id, target_repo_id, branch, title, body) -> PromotionPrReceipt`
+  - `diff_between_commits(repo_id, file_path, from_sha, to_sha) -> str`
+- **`AuthIdentityPort`**: `resolve_caller(headers_or_ctx) -> TrustedCallerIdentity(user_id, allowed_products, allowed_projects, is_bwd_reviewer)`.
