@@ -1,0 +1,7 @@
+status: published
+ai_access: true
+access_scope: product:beta
+edges:
+- src_ref: KNW-0001
+  edge_type: SUPERSEDES
+  dst_ref: KNW-0006

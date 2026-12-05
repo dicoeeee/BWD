@@ -8,6 +8,7 @@ dependencies = [
     "celery[redis]>=5.4,<6",
     "fastapi>=0.115,<1",
     "minio>=7.2.15,<8",
+    "pgvector>=0.4,<0.5",
     "psycopg[binary]>=3.2,<4",
     "pydantic-settings>=2.7,<3",
     "pydantic>=2.10,<3",
@@ -24,6 +25,7 @@ dev = [
     "import-linter>=2.5,<3",
     "mypy>=1.15,<2",
     "pytest>=8.3,<10",
+    "pyyaml>=6.0,<7",
     "ruff>=0.11,<1",
 ]
 
@@ -55,6 +57,10 @@ strict = true
 
 [[tool.mypy.overrides]]
 module = ["celery", "celery.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["pgvector.sqlalchemy"]
 ignore_missing_imports = true
 
 [tool.importlinter]

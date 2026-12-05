@@ -1,6 +1,12 @@
 UV ?= uv
 PNPM ?= pnpm
 COMPOSE ?= docker compose
+# Optional per-checkout daemon, without changing the user's global Docker context.
+ifeq ($(strip $(DOCKER_HOST)$(DOCKER_CONTEXT)),)
+ifneq ($(wildcard .local_runtime/docker-context),)
+export DOCKER_CONTEXT := $(strip $(shell cat .local_runtime/docker-context))
+endif
+endif
 PY = cd backend && $(UV) run --locked
 WEB = $(PNPM) --dir web
 NODE_VERSION := v$(strip $(shell cat web/.node-version))
@@ -34,6 +40,7 @@ web-dev: web-deps
 
 db-upgrade:
 	$(PY) alembic upgrade head
+	$(PY) alembic current
 
 db-migrate:
 	$(PY) python ../scripts/migrate_scratch.py
@@ -69,7 +76,7 @@ arch-check: web-deps
 	$(PY) lint-imports
 	$(PY) pytest -q tests/arch
 	$(PY) ruff check src tests alembic ../scripts
-	$(PY) mypy src alembic/env.py ../scripts/*.py
+	$(PY) mypy src alembic/env.py alembic/versions/*.py ../scripts/*.py
 	$(WEB) lint
 
 test:

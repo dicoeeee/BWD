@@ -1,0 +1,26 @@
+[
+  {
+    "pattern_id": "PAT-DEMO-001",
+    "title": "旧仓库被 Maven 的 HTTP 镜像拦截",
+    "primary_category": "build/dependency-resolution",
+    "representative_fingerprint": "Blocked mirror for repositories",
+    "attribution_type": "knowledge_gap",
+    "improvement_layer": "bwd_knowledge"
+  },
+  {
+    "pattern_id": "PAT-DEMO-002",
+    "title": "兼容模块误继承 Java 17 编译目标",
+    "primary_category": "build/toolchain",
+    "representative_fingerprint": "release version 17 not supported",
+    "attribution_type": "knowledge_gap",
+    "improvement_layer": "bwd_knowledge"
+  },
+  {
+    "pattern_id": "PAT-DEMO-003",
+    "title": "门户流水线沿用 pnpm 8 读取新版锁文件",
+    "primary_category": "build/dependency-resolution",
+    "representative_fingerprint": "ERR_PNPM_LOCKFILE_BREAKING_CHANGE",
+    "attribution_type": "knowledge_gap",
+    "improvement_layer": "bwd_knowledge"
+  }
+]

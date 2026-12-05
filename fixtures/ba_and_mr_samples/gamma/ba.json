@@ -1,0 +1,64 @@
+{
+  "task": {
+    "healing_task_id": "demo-gamma",
+    "product_id": "gamma",
+    "project_id": "gateway",
+    "entry_scenario": "mr_pipeline",
+    "log_source": "ba",
+    "skill_runtime_context": "inline_ci_job",
+    "repo_id": "gamma-gateway",
+    "mr_iid": "42",
+    "mr_ref": "gamma-gateway!42",
+    "repo_baselines": [
+      {
+        "repo_id": "gamma-gateway",
+        "repo_url": "https://git.example.invalid/gamma-gateway",
+        "baseline_sha": "7f5b61f682de9b8b31aa1305ce8e1264d75b7499"
+      }
+    ],
+    "skill_version": "demo-1",
+    "release_id": null,
+    "case_source_type": "corp_wiki",
+    "bwd_snapshot_id": null,
+    "outer_final_status": "skip",
+    "diff_extract_status": "not_applicable_skip",
+    "candidate_diff_uri": null,
+    "ba_source_id": "ba-demo-gamma",
+    "ba_updated_at": "2026-11-13T11:00:00Z",
+    "task_started_at": "2026-11-13T10:00:00Z",
+    "task_finished_at": "2026-11-13T10:02:00Z",
+    "repro_env_meta": {
+      "container_image_ref": "demo-gamma:1",
+      "repro_build_cmd": "mvn verify",
+      "expected_failure_fingerprint": "Blocked mirror for repositories",
+      "preexisting_dirty_files": []
+    }
+  },
+  "rounds": [
+    {
+      "round_no": 1,
+      "invocation_id": "demo-gamma-1",
+      "scheduler_exit_reason": "completed",
+      "agent_report_outcome": "repair_advised",
+      "report_missing": false,
+      "outer_verify_run_id": "demo-gamma-outer",
+      "outer_verify_status": "skip",
+      "artifacts_uris": {
+        "report": "analysis-fix.md",
+        "failure_log": "failure.log",
+        "manifest": "manifest.json",
+        "outer_verify_log": "outer.log"
+      },
+      "candidate_fingerprint": null,
+      "duration_sec": 120,
+      "case_access_records": [
+        {
+          "case_source_id": "corp-wiki",
+          "page_id": "wiki-gamma",
+          "revision": "r1"
+        }
+      ]
+    }
+  ],
+  "click_apply_event": false
+}

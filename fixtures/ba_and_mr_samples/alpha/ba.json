@@ -1,0 +1,77 @@
+{
+  "task": {
+    "healing_task_id": "demo-alpha",
+    "product_id": "alpha",
+    "project_id": "core",
+    "entry_scenario": "mr_pipeline",
+    "log_source": "ba",
+    "skill_runtime_context": "inline_ci_job",
+    "repo_id": "alpha-core",
+    "mr_iid": "42",
+    "mr_ref": "alpha-core!42",
+    "repo_baselines": [
+      {
+        "repo_id": "alpha-core",
+        "repo_url": "https://git.example.invalid/alpha-core",
+        "baseline_sha": "59b59e4f602036fdd5e92de2f1cd0432d1e11126"
+      }
+    ],
+    "skill_version": "demo-1",
+    "release_id": null,
+    "case_source_type": "corp_wiki",
+    "bwd_snapshot_id": null,
+    "outer_final_status": "failed",
+    "diff_extract_status": "failed_missing",
+    "candidate_diff_uri": null,
+    "ba_source_id": "ba-demo-alpha",
+    "ba_updated_at": "2026-11-11T11:00:00Z",
+    "task_started_at": "2026-11-11T10:00:00Z",
+    "task_finished_at": "2026-11-11T10:32:00Z",
+    "repro_env_meta": {
+      "container_image_ref": "demo-alpha:1",
+      "repro_build_cmd": "mvn verify",
+      "expected_failure_fingerprint": "release version 17 not supported",
+      "preexisting_dirty_files": []
+    }
+  },
+  "rounds": [
+    {
+      "round_no": 1,
+      "invocation_id": "demo-alpha-1",
+      "scheduler_exit_reason": "completed",
+      "agent_report_outcome": "local_verified",
+      "report_missing": false,
+      "outer_verify_run_id": "demo-alpha-outer",
+      "outer_verify_status": "failed",
+      "artifacts_uris": {
+        "report": "analysis-fix.md",
+        "failure_log": "failure.log",
+        "manifest": "manifest.json",
+        "outer_verify_log": "outer.log",
+        "candidate_diff": "candidate.diff"
+      },
+      "candidate_fingerprint": "a092e5c37ec84c07015e7ae7f8a6fcad2d980fc64d3b8d68018e20ebd85854cb",
+      "duration_sec": 120,
+      "case_access_records": [
+        {
+          "case_source_id": "corp-wiki",
+          "page_id": "wiki-alpha",
+          "revision": "r1"
+        }
+      ]
+    },
+    {
+      "round_no": 2,
+      "invocation_id": "demo-alpha-2",
+      "scheduler_exit_reason": "timeout_30m",
+      "agent_report_outcome": null,
+      "report_missing": true,
+      "outer_verify_status": "failed",
+      "duration_sec": 1800,
+      "artifacts_uris": {
+        "scheduler_log": "round2.log"
+      }
+    }
+  ],
+  "click_apply_event": false
+}

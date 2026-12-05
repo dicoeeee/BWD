@@ -1,0 +1,6 @@
+diff --git a/pom.xml b/pom.xml
+--- a/pom.xml
++++ b/pom.xml
+@@ -1 +1 @@
+-<maven.compiler.release>17</maven.compiler.release>
++<maven.compiler.release>11</maven.compiler.release>

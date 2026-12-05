@@ -1,0 +1,3 @@
+cd backend && uv run --locked alembic upgrade head
+cd backend && uv run --locked alembic current
+0001_phase1_initial (head)

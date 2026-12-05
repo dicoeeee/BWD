@@ -1,0 +1,36 @@
+{
+  "repo_id": "alpha-core",
+  "mr_iid": "42",
+  "mr_ref": "alpha-core!42",
+  "healing_task_id": "demo-alpha",
+  "mr_state": "merged",
+  "merged_at": "2026-11-20T10:00:00Z",
+  "failed_commit_sha": "59b59e4f602036fdd5e92de2f1cd0432d1e11126",
+  "green_commit_sha": "c8a697bf305ba12e68b6ad8a65cc92c0dea7f160",
+  "merged_commit_sha": "ae7ce93e19debb0251b464bee77f51496e045b80",
+  "repo_diff_ranges": [
+    {
+      "repo_id": "alpha-core",
+      "failed_sha": "59b59e4f602036fdd5e92de2f1cd0432d1e11126",
+      "green_sha": "c8a697bf305ba12e68b6ad8a65cc92c0dea7f160",
+      "source_head_sha": "c8a697bf305ba12e68b6ad8a65cc92c0dea7f160",
+      "merged_sha": "ae7ce93e19debb0251b464bee77f51496e045b80",
+      "diff_base_sha": "59b59e4f602036fdd5e92de2f1cd0432d1e11126",
+      "diff_head_sha": "c8a697bf305ba12e68b6ad8a65cc92c0dea7f160",
+      "diff_uri": "human.diff"
+    }
+  ],
+  "human_net_diff_uri": "human.diff",
+  "human_modified_files": [
+    {
+      "repo_id": "alpha-core",
+      "path": "pom.xml"
+    }
+  ],
+  "candidate_modified_files": [
+    {
+      "repo_id": "alpha-core",
+      "path": "pom.xml"
+    }
+  ]
+}

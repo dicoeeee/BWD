@@ -1,0 +1,36 @@
+{
+  "repo_id": "beta-web",
+  "mr_iid": "42",
+  "mr_ref": "beta-web!42",
+  "healing_task_id": "demo-beta",
+  "mr_state": "merged",
+  "merged_at": "2026-11-21T10:00:00Z",
+  "failed_commit_sha": "01f7190c1652a1ff058def540143c58076091dea",
+  "green_commit_sha": "683fb2a2fe4f900570683b007245c6f64e2d2fa7",
+  "merged_commit_sha": "e66869f44392ea9af25199b9c2039b328141da8c",
+  "repo_diff_ranges": [
+    {
+      "repo_id": "beta-web",
+      "failed_sha": "01f7190c1652a1ff058def540143c58076091dea",
+      "green_sha": "683fb2a2fe4f900570683b007245c6f64e2d2fa7",
+      "source_head_sha": "683fb2a2fe4f900570683b007245c6f64e2d2fa7",
+      "merged_sha": "e66869f44392ea9af25199b9c2039b328141da8c",
+      "diff_base_sha": "01f7190c1652a1ff058def540143c58076091dea",
+      "diff_head_sha": "683fb2a2fe4f900570683b007245c6f64e2d2fa7",
+      "diff_uri": "human.diff"
+    }
+  ],
+  "human_net_diff_uri": "human.diff",
+  "human_modified_files": [
+    {
+      "repo_id": "beta-web",
+      "path": "package.json"
+    }
+  ],
+  "candidate_modified_files": [
+    {
+      "repo_id": "beta-web",
+      "path": "package.json"
+    }
+  ]
+}

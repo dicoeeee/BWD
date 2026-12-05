@@ -1,0 +1,3 @@
+$ mvn verify
+Blocked mirror for repositories
+exit=1

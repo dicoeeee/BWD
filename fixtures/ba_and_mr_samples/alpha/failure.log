@@ -1,0 +1,3 @@
+$ mvn verify
+release version 17 not supported
+exit=1

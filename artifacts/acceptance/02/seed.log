@@ -1,0 +1,2 @@
+cd backend && uv run --locked python ../scripts/seed_demo.py
+Seed OK: 4 bare repos, 3 tasks, 4 rounds, 3 MRs, 3 patterns, 27 MinIO objects

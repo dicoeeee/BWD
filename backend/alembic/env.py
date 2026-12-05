@@ -1,13 +1,17 @@
 from alembic import context
-from sqlalchemy import create_engine
-from sqlalchemy.engine import Connection, make_url
-from sqlalchemy.pool import NullPool
+from sqlalchemy.engine import Connection
 
+from bwd.kernel.db import Base, create_db_engine
 from bwd.kernel.settings import Settings
 
 
 def migrate(connection: Connection) -> None:
-    context.configure(connection=connection)
+    context.configure(
+        connection=connection,
+        target_metadata=Base.metadata,
+        include_schemas=True,
+        version_table_schema="public",
+    )
     with context.begin_transaction():
         context.run_migrations()
 
@@ -19,7 +23,9 @@ if context.is_offline_mode():
 elif (supplied := context.config.attributes.get("connection")) is not None:
     migrate(supplied)
 else:
-    url = make_url(Settings().postgres_dsn).set(drivername="postgresql+psycopg")
-    engine = create_engine(url, poolclass=NullPool)
-    with engine.connect() as connection:
-        migrate(connection)
+    engine = create_db_engine(Settings())
+    try:
+        with engine.connect() as connection:
+            migrate(connection)
+    finally:
+        engine.dispose()

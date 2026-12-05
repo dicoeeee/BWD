@@ -1,0 +1,152 @@
+cd backend && uv run --locked pytest -q
+........................................................................ [ 54%]
+...........................................................              [100%]
+==================================== PASSES ====================================
+___________________ test_negative_cases_cover_entire_catalog ___________________
+----------------------------- Captured stdout call -----------------------------
+Negative cases: 46 CHECK, 11 RESTRICT, 5 partial unique indexes
+___________________ test_migration_matches_27_table_contract ___________________
+----------------------------- Captured stdout call -----------------------------
+Catalog matches: 23 public + 4 legacy_eval, 0 cross-schema FKs, vector(512), {'columns': 399, 'constraints': 102, 'indexes': 63}
+______________________ test_orm_matches_27_table_contract ______________________
+----------------------------- Captured stdout call -----------------------------
+Catalog matches: 23 public + 4 legacy_eval, 0 cross-schema FKs, vector(512), {'columns': 399, 'constraints': 102, 'indexes': 63}
+_________ test_all_enums_match_contract_including_case_and_no_aliases __________
+----------------------------- Captured stdout call -----------------------------
+Enum contract: 56 types, 239 values
+___________ test_catalog_check_isolation_regression_under_one_second ___________
+----------------------------- Captured stdout call -----------------------------
+mini_skill_repo: catalog + check + isolation + regression = 0.092s
+=========================== short test summary info ============================
+PASSED tests/db/test_constraints.py::test_negative_cases_cover_entire_catalog
+PASSED tests/db/test_constraints.py::test_check_constraint[chk_bwd_snapshot_not_wiki]
+PASSED tests/db/test_constraints.py::test_check_constraint[chk_unqueried_or_wiki_has_no_bwd_snapshot]
+PASSED tests/db/test_constraints.py::test_check_constraint[chk_diff_uri_matches_extract_status]
+PASSED tests/db/test_constraints.py::test_check_constraint[chk_active_snapshot_must_be_ready]
+PASSED tests/db/test_constraints.py::test_check_constraint[chk_kb_usage_snapshot_required_for_bwd]
+PASSED tests/db/test_constraints.py::test_check_constraint[chk_eval_run_batch_or_legacy]
+PASSED tests/db/test_constraints.py::test_check_constraint[healing_rounds_round_no_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[round_attempts_attempt_idx_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[mr_backfill_events_mr_state_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[kb_blobs_node_type_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[kb_blobs_status_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[kb_blob_edges_dst_node_type_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[kb_blob_edges_edge_type_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[kb_snapshots_snapshot_type_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[kb_snapshots_build_status_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[kb_snapshot_blobs_node_type_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[kb_snapshot_blobs_status_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[kb_vocab_snapshots_node_type_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[kb_usage_logs_case_source_id_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[kb_usage_logs_action_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[kb_wiki_migration_batches_status_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[kb_wiki_migrations_review_status_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[eval_samples_difficulty_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[eval_samples_expected_disposition_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[eval_samples_status_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[eval_runs_arm_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[eval_runs_repeat_idx_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[eval_runs_attempt_seq_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[eval_runs_execution_status_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[eval_runs_eval_verdict_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[eval_runs_failure_class_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[eval_batch_manifests_optimization_goal_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[eval_batch_manifests_p95_estimation_basis_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[eval_batch_manifests_gate_status_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[eval_fake_fix_findings_source_type_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[eval_fake_fix_findings_rule_code_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[eval_fake_fix_findings_state_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[problem_patterns_status_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[attribution_cards_confidence_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[improvement_proposals_risk_level_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[improvement_proposals_status_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[s8_check_receipts_stage_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[releases_release_kind_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[releases_status_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[releases_pending_operation_check]
+PASSED tests/db/test_constraints.py::test_check_constraint[releases_manual_decision_action_check]
+PASSED tests/db/test_constraints.py::test_delete_restrict[kb_snapshots_parent_snapshot_id_fkey]
+PASSED tests/db/test_constraints.py::test_delete_restrict[kb_snapshot_blobs_blob_sha_indexer_version_fkey]
+PASSED tests/db/test_constraints.py::test_delete_restrict[kb_wiki_migrations_batch_id_fkey]
+PASSED tests/db/test_constraints.py::test_delete_restrict[eval_sample_versions_sample_id_fkey]
+PASSED tests/db/test_constraints.py::test_delete_restrict[eval_runs_sample_id_sample_version_fkey]
+PASSED tests/db/test_constraints.py::test_delete_restrict[eval_runs_retry_of_uuid_fkey]
+PASSED tests/db/test_constraints.py::test_delete_restrict[problem_patterns_merged_into_pattern_id_fkey]
+PASSED tests/db/test_constraints.py::test_delete_restrict[releases_batch_run_id_fkey]
+PASSED tests/db/test_constraints.py::test_delete_restrict[releases_target_snapshot_id_fkey]
+PASSED tests/db/test_constraints.py::test_delete_restrict[releases_rolled_back_to_release_id_fkey]
+PASSED tests/db/test_constraints.py::test_delete_restrict[release_audit_events_release_id_fkey]
+PASSED tests/db/test_constraints.py::test_partial_unique[idx_kb_snapshots_single_active]
+PASSED tests/db/test_constraints.py::test_partial_unique[idx_eval_runs_single_effective]
+PASSED tests/db/test_constraints.py::test_partial_unique[idx_eval_runs_attempt_seq]
+PASSED tests/db/test_constraints.py::test_partial_unique[idx_proposals_unique_active_week]
+PASSED tests/db/test_constraints.py::test_partial_unique[idx_releases_single_open]
+PASSED tests/db/test_constraints.py::test_healing_cross_field_variants[bwd_snapshot_id='WiKi'-chk_bwd_snapshot_not_wiki]
+PASSED tests/db/test_constraints.py::test_healing_cross_field_variants[case_source_type='corp_wiki', bwd_snapshot_id='s'-chk_unqueried_or_wiki_has_no_bwd_snapshot]
+PASSED tests/db/test_constraints.py::test_healing_cross_field_variants[candidate_diff_uri='s3://diff'-chk_diff_uri_matches_extract_status]
+PASSED tests/db/test_constraints.py::test_legacy_eval_and_no_diff_evidence
+PASSED tests/db/test_constraints.py::test_vector_orm_round_trip_and_reject_wrong_dimension
+PASSED tests/db/test_isolation.py::test_scratch_refuses_unsafe_target_before_connecting[postgresql://127.0.0.1/bwd_migrate_test]
+PASSED tests/db/test_isolation.py::test_scratch_refuses_unsafe_target_before_connecting[postgresql://127.0.0.1/bwd?dbname=bwd_migrate_test]
+PASSED tests/db/test_isolation.py::test_scratch_refuses_unsafe_target_before_connecting[postgresql://example.invalid/bwd]
+PASSED tests/db/test_isolation.py::test_sessions_roll_back_failed_transaction
+PASSED tests/db/test_isolation.py::test_repeat_upgrade_keeps_existing_data
+PASSED tests/db/test_schema.py::test_migration_matches_27_table_contract
+PASSED tests/db/test_schema.py::test_orm_matches_27_table_contract
+PASSED tests/kernel/test_digests.py::test_tree_order_bytes_modes_and_exclusions
+PASSED tests/kernel/test_digests.py::test_tracked_subtree_ignores_untracked_files
+PASSED tests/kernel/test_digests.py::test_no_symlink_escape
+PASSED tests/kernel/test_digests.py::test_untracked_package_inside_checkout
+PASSED tests/kernel/test_digests.py::test_lineage_priority
+PASSED tests/kernel/test_digests.py::test_anchor_prefix_is_never_a_product_repo[pat]
+PASSED tests/kernel/test_digests.py::test_anchor_prefix_is_never_a_product_repo[vocab]
+PASSED tests/kernel/test_digests.py::test_anchor_prefix_is_never_a_product_repo[shared]
+PASSED tests/kernel/test_digests.py::test_qualified_node_refs
+PASSED tests/kernel/test_digests.py::test_invalid_node_ref[]
+PASSED tests/kernel/test_digests.py::test_invalid_node_ref[CASE-01]
+PASSED tests/kernel/test_digests.py::test_invalid_node_ref[:id]
+PASSED tests/kernel/test_digests.py::test_invalid_node_ref[shared:]
+PASSED tests/kernel/test_digests.py::test_invalid_node_ref[ :id]
+PASSED tests/kernel/test_digests.py::test_valid_scope[internal-public]
+PASSED tests/kernel/test_digests.py::test_valid_scope[product:alpha]
+PASSED tests/kernel/test_digests.py::test_valid_scope[project:beta/shop-2]
+PASSED tests/kernel/test_digests.py::test_scope_fails_closed[None]
+PASSED tests/kernel/test_digests.py::test_scope_fails_closed[]
+PASSED tests/kernel/test_digests.py::test_scope_fails_closed[public]
+PASSED tests/kernel/test_digests.py::test_scope_fails_closed[product:]
+PASSED tests/kernel/test_digests.py::test_scope_fails_closed[product:a/b]
+PASSED tests/kernel/test_digests.py::test_scope_fails_closed[project:a]
+PASSED tests/kernel/test_digests.py::test_scope_fails_closed[project:/b]
+PASSED tests/kernel/test_digests.py::test_scope_fails_closed[project:a/]
+PASSED tests/kernel/test_digests.py::test_scope_fails_closed[project:a/b/c]
+PASSED tests/kernel/test_digests.py::test_scope_fails_closed[project:a/b:c]
+PASSED tests/kernel/test_digests.py::test_scope_fails_closed[product:*]
+PASSED tests/kernel/test_digests.py::test_scope_fails_closed[product:a\n]
+PASSED tests/kernel/test_enums.py::test_all_enums_match_contract_including_case_and_no_aliases
+PASSED tests/kernel/test_shared_types.py::test_trusted_identity_requires_both_grants_for_project
+PASSED tests/kernel/test_shared_types.py::test_receipt_round_trip_digest_and_nested_immutability
+PASSED tests/kernel/test_shared_types.py::test_other_evidence_is_frozen_and_file_identity_includes_repo
+PASSED tests/kernel/test_shared_types.py::test_file_ref_is_repo_relative[]
+PASSED tests/kernel/test_shared_types.py::test_file_ref_is_repo_relative[../x]
+PASSED tests/kernel/test_shared_types.py::test_file_ref_is_repo_relative[a/../b]
+PASSED tests/kernel/test_shared_types.py::test_file_ref_is_repo_relative[/etc/a]
+PASSED tests/kernel/test_shared_types.py::test_file_ref_is_repo_relative[a//b]
+PASSED tests/kernel/test_shared_types.py::test_file_ref_is_repo_relative[C:\\x]
+PASSED tests/fixtures/test_mini_skill.py::test_catalog_check_isolation_regression_under_one_second
+PASSED tests/fixtures/test_mini_skill.py::test_distinguish_drift_from_errors[catalog-drift-True]
+PASSED tests/fixtures/test_mini_skill.py::test_distinguish_drift_from_errors[catalog-catalog_error-False]
+PASSED tests/fixtures/test_mini_skill.py::test_distinguish_drift_from_errors[check-check_fail-False]
+PASSED tests/fixtures/test_mini_skill.py::test_catalog_detects_real_requirement_edits
+PASSED tests/fixtures/test_sources.py::test_plain_sources_and_no_gitlinks
+PASSED tests/fixtures/test_sources.py::test_kb_examples_have_real_targets_and_private_cases
+PASSED tests/fixtures/test_sources.py::test_three_products_have_separate_ba_and_mr_evidence
+PASSED tests/test_demo_seed.py::test_repeat_seed_and_reset_touch_only_managed_main
+PASSED tests/test_demo_seed.py::test_reset_refuses_unmanaged_repo
+PASSED tests/test_demo_seed.py::test_seed_refuses_redirected_main
+PASSED tests/test_demo_seed.py::test_demo_config_rejects_enterprise_before_writes
+PASSED tests/test_demo_seed.py::test_no_init_under_fixtures_even_through_a_symlink
+PASSED tests/test_demo_seed.py::test_seed_rejects_non_demo_targets[BWD_STORAGE_ADAPTER-s3]
+PASSED tests/test_demo_seed.py::test_seed_rejects_non_demo_targets[BWD_STORAGE_ENDPOINT-https://s3.example.invalid]
+PASSED tests/test_demo_seed.py::test_seed_rejects_non_demo_targets[BWD_DATABASE_URL-postgresql://pg.example.invalid/bwd]
+PASSED tests/test_demo_seed.py::test_seed_rejects_non_demo_targets[BWD_DATABASE_URL-postgresql://127.0.0.1/bwd_migrate_test]
+131 passed in 5.42s

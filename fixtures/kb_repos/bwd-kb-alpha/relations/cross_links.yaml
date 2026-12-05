@@ -1,0 +1,7 @@
+status: published
+ai_access: true
+access_scope: project:alpha/core
+edges:
+- src_ref: KNW-0001
+  edge_type: CONFLICTS_WITH
+  dst_ref: KNW-0002

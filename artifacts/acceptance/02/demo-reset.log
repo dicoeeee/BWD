@@ -1,0 +1,24 @@
+cd backend && uv run --locked python ../scripts/seed_demo.py --check-config
+/Applications/Xcode.app/Contents/Developer/usr/bin/make up
+sh scripts/prepare_minio.sh docker compose
+docker compose up -d --wait pg redis minio
+ Container bwd-redis-1 Running
+ Container bwd-minio-1 Running
+ Container bwd-pg-1 Running
+ Container bwd-redis-1 Waiting
+ Container bwd-minio-1 Waiting
+ Container bwd-pg-1 Waiting
+ Container bwd-minio-1 Healthy
+ Container bwd-pg-1 Healthy
+ Container bwd-redis-1 Healthy
+docker compose run --rm --no-deps minio-init
+ Container bwd-minio-init-run-6f398b317aaa Creating
+ Container bwd-minio-init-run-6f398b317aaa Created
+Added `bwd` successfully.
+Bucket created successfully `bwd/bwd-artifacts`.
+/Applications/Xcode.app/Contents/Developer/usr/bin/make db-upgrade
+cd backend && uv run --locked alembic upgrade head
+cd backend && uv run --locked alembic current
+0001_phase1_initial (head)
+cd backend && uv run --locked python ../scripts/seed_demo.py --reset
+Reset OK: 4 bare repos, 3 tasks, 4 rounds, 3 MRs, 3 patterns, 27 MinIO objects

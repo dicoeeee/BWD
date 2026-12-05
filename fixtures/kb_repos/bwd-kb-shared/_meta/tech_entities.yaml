@@ -1,0 +1,36 @@
+- id: tech:maven:3.8+
+  name: Maven 3.8+
+  aliases:
+  - mvn
+- id: tech:gradle:8
+  name: Gradle 8
+  aliases:
+  - gradlew
+- id: tech:cmake:3
+  name: CMake 3
+  aliases: []
+- id: tech:npm:10
+  name: npm 10
+  aliases: []
+- id: tech:jdk:17
+  name: Java 17
+  aliases:
+  - jdk17
+- id: tech:junit:5
+  name: JUnit 5
+  aliases:
+  - Jupiter
+- id: tech:pnpm:9
+  name: pnpm 9
+  aliases: []
+- id: tech:ts:5
+  name: TypeScript 5
+  aliases:
+  - tsc
+- id: tech:python:3.12
+  name: Python 3.12
+  aliases:
+  - cp312
+- id: tech:protoc:25
+  name: protoc 25
+  aliases: []

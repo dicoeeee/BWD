@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 from typing import Literal, cast
-from urllib.parse import quote
+from urllib.parse import quote, unquote, urlsplit
 
 from pydantic import AnyHttpUrl, Field, SecretStr
 from pydantic_settings import (
@@ -78,6 +78,7 @@ class Settings(BaseSettings):
     kb_model_sha256: str | None = None
     kb_reranker_sha256: str | None = None
     demo_git_dir: Path = ROOT / ".local_runtime/kb-repos"
+    fixtures_dir: Path = ROOT / "fixtures"
 
     @classmethod
     def settings_customise_sources(
@@ -124,6 +125,18 @@ class Settings(BaseSettings):
         password = quote(self.pg_password.get_secret_value(), safe="")
         host = f"[{self.pg_host}]" if ":" in self.pg_host else self.pg_host
         return f"postgresql://{user}:{password}@{host}:{self.pg_port}/{quote(self.pg_database, '')}"
+
+    def local_database(self) -> str:
+        """Require an explicit local database for demo writes and disposable databases."""
+        url = urlsplit(self.postgres_dsn)
+        if (
+            self.adapter_mode != "mock"
+            or url.hostname not in ("127.0.0.1", "localhost", "::1")
+            or url.query
+            or not url.path.strip("/")
+        ):
+            raise ValueError("Expected an explicit local mock PostgreSQL database")
+        return unquote(url.path.removeprefix("/"))
 
     @property
     def redis_dsn(self) -> str:

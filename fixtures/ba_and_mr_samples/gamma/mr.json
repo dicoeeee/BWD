@@ -1,0 +1,31 @@
+{
+  "repo_id": "gamma-gateway",
+  "mr_iid": "42",
+  "mr_ref": "gamma-gateway!42",
+  "healing_task_id": "demo-gamma",
+  "mr_state": "merged",
+  "merged_at": "2026-11-22T10:00:00Z",
+  "failed_commit_sha": "7f5b61f682de9b8b31aa1305ce8e1264d75b7499",
+  "green_commit_sha": "a0f78870759be92243bcdf55ad762d0540ea3731",
+  "merged_commit_sha": "d2396f7872aa5ad118754604eceb6b02480b238a",
+  "repo_diff_ranges": [
+    {
+      "repo_id": "gamma-gateway",
+      "failed_sha": "7f5b61f682de9b8b31aa1305ce8e1264d75b7499",
+      "green_sha": "a0f78870759be92243bcdf55ad762d0540ea3731",
+      "source_head_sha": "a0f78870759be92243bcdf55ad762d0540ea3731",
+      "merged_sha": "d2396f7872aa5ad118754604eceb6b02480b238a",
+      "diff_base_sha": "7f5b61f682de9b8b31aa1305ce8e1264d75b7499",
+      "diff_head_sha": "a0f78870759be92243bcdf55ad762d0540ea3731",
+      "diff_uri": "human.diff"
+    }
+  ],
+  "human_net_diff_uri": "human.diff",
+  "human_modified_files": [
+    {
+      "repo_id": "gamma-gateway",
+      "path": "pom.xml"
+    }
+  ],
+  "candidate_modified_files": []
+}

@@ -1,0 +1,6 @@
+diff --git a/pom.xml b/pom.xml
+--- a/pom.xml
++++ b/pom.xml
+@@ -1 +1 @@
+-<url>http://repo.example.invalid/releases</url>
++<url>https://repo.example.invalid/releases</url>

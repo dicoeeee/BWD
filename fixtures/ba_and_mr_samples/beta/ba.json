@@ -1,0 +1,59 @@
+{
+  "task": {
+    "healing_task_id": "demo-beta",
+    "product_id": "beta",
+    "project_id": "web",
+    "entry_scenario": "mr_pipeline",
+    "log_source": "ba",
+    "skill_runtime_context": "inline_ci_job",
+    "repo_id": "beta-web",
+    "mr_iid": "42",
+    "mr_ref": "beta-web!42",
+    "repo_baselines": [
+      {
+        "repo_id": "beta-web",
+        "repo_url": "https://git.example.invalid/beta-web",
+        "baseline_sha": "01f7190c1652a1ff058def540143c58076091dea"
+      }
+    ],
+    "skill_version": "demo-1",
+    "release_id": null,
+    "case_source_type": "unqueried",
+    "bwd_snapshot_id": null,
+    "outer_final_status": "success",
+    "diff_extract_status": "extracted",
+    "candidate_diff_uri": "candidate.diff",
+    "ba_source_id": "ba-demo-beta",
+    "ba_updated_at": "2026-11-12T11:00:00Z",
+    "task_started_at": "2026-11-12T10:00:00Z",
+    "task_finished_at": "2026-11-12T10:02:00Z",
+    "repro_env_meta": {
+      "container_image_ref": "demo-beta:1",
+      "repro_build_cmd": "pnpm install --frozen-lockfile && pnpm test && pnpm build",
+      "expected_failure_fingerprint": "ERR_PNPM_LOCKFILE_BREAKING_CHANGE",
+      "preexisting_dirty_files": []
+    }
+  },
+  "rounds": [
+    {
+      "round_no": 1,
+      "invocation_id": "demo-beta-1",
+      "scheduler_exit_reason": "completed",
+      "agent_report_outcome": "local_verified",
+      "report_missing": false,
+      "outer_verify_run_id": "demo-beta-outer",
+      "outer_verify_status": "success",
+      "artifacts_uris": {
+        "report": "analysis-fix.md",
+        "failure_log": "failure.log",
+        "manifest": "manifest.json",
+        "outer_verify_log": "outer.log",
+        "candidate_diff": "candidate.diff"
+      },
+      "candidate_fingerprint": "a4351aa36d845a3e815328669bdd2a7c7de85b4d0f84b174767ae1764261e849",
+      "duration_sec": 120,
+      "case_access_records": []
+    }
+  ],
+  "click_apply_event": true
+}

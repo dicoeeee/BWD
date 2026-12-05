@@ -1,0 +1,7 @@
+[
+  {
+    "id": "VERIFY-001",
+    "source": "skills/ci-self-healing/references/verification.md",
+    "sha256": "5b3e8b6e5366709300095230151ffca92e9fcaa717803f0b50fff84b142d424c"
+  }
+]
