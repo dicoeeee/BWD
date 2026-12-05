@@ -79,6 +79,11 @@ class Settings(BaseSettings):
     kb_reranker_sha256: str | None = None
     demo_git_dir: Path = ROOT / ".local_runtime/kb-repos"
     fixtures_dir: Path = ROOT / "fixtures"
+    eval_bundle_dir: Path = ROOT / ".local_runtime/bundles"
+    eval_concurrency: int = Field(default=4, ge=1)
+    icode_bin: str = "icode"
+    icode_agent: str = Field(default="default", min_length=1)
+    run_live_icode_smoke: bool = False
 
     @classmethod
     def settings_customise_sources(

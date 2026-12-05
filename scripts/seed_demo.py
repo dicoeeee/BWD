@@ -8,16 +8,16 @@ import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory, gettempdir
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 from sqlalchemy import Connection
 from sqlalchemy.dialects.postgresql import insert
 
-from bwd.apps.bootstrap import build_demo_artifacts
+from bwd.apps.bootstrap import build_storage
 from bwd.kernel.db import Base, create_db_engine
 from bwd.kernel.digests import compute_lineage_id
 from bwd.kernel.settings import ROOT, Settings
-from bwd.ports.demo import DemoArtifactWriter
+from bwd.ports.storage import ObjectStoragePort
 
 REPOSITORIES = {
     "bwd-kb-shared": "kb_repos/bwd-kb-shared",
@@ -146,7 +146,7 @@ def write_row(conn: Connection, name: str, values: dict[str, Any], reset: bool) 
 
 
 def seed_product(
-    conn: Connection, storage: DemoArtifactWriter, source: Path, reset: bool
+    conn: Connection, storage: ObjectStoragePort, bucket: str, source: Path, reset: bool
 ) -> tuple[int, int]:
     product = source.name
     ba = json.loads((source / "ba.json").read_bytes())
@@ -155,11 +155,16 @@ def seed_product(
     task_id = f"demo-{product}"
     if task["healing_task_id"] != task_id or mr["healing_task_id"] != task_id:
         raise ValueError("Expected fixture task and MR to share a demo ID")
-    uris = {
-        p.name: storage.store(f"{product}/{p.name}", p.read_bytes(), reset=reset)
-        for p in sorted(source.iterdir())
-        if p.is_file() and p.name != ".DS_Store"
-    }
+    uris = {}
+    for file in sorted(source.iterdir()):
+        if not file.is_file() or file.name == ".DS_Store":
+            continue
+        key = f"demo/{product}/{file.name}"
+        uri = f"s3://{bucket}/{quote(key)}"
+        data = file.read_bytes()
+        if not storage.exists(uri) or (reset and storage.get_bytes(uri) != data):
+            uri = storage.put_bytes(key, data)
+        uris[file.name] = uri
     task["lineage_id"] = compute_lineage_id(product, task_id, task["repo_id"], task["mr_iid"])
     if task["candidate_diff_uri"]:
         task["candidate_diff_uri"] = uris[task["candidate_diff_uri"]]
@@ -180,7 +185,7 @@ def seed(settings: Settings, reset: bool) -> None:
     check_config(settings)
     root = settings.demo_git_dir.resolve()
     samples = settings.fixtures_dir / "ba_and_mr_samples"
-    storage = build_demo_artifacts(settings)
+    storage = build_storage(settings)
     patterns = json.loads((samples / "patterns.json").read_bytes())
     engine = create_db_engine(settings)
     rounds = objects = 0
@@ -193,7 +198,9 @@ def seed(settings: Settings, reset: bool) -> None:
                     raise ValueError("Expected a demo pattern ID")
                 write_row(conn, "problem_patterns", row, reset)
             for product in PRODUCTS:
-                nr, no = seed_product(conn, storage, samples / product, reset)
+                nr, no = seed_product(
+                    conn, storage, settings.storage_bucket, samples / product, reset
+                )
                 rounds += nr
                 objects += no
             root.mkdir(parents=True, exist_ok=True)

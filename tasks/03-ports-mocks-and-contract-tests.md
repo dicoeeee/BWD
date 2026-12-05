@@ -2,7 +2,7 @@
 
 - **Milestone**: M0 · Foundation
 - **Blocked by**: `02: Kernel Enums, Canonical DB Schema Migration & Demo Fixtures`
-- **Status**: `ready-for-agent`
+- **Status**: `done`
 - **Context to Read**: `AGENTS.md`, `docs/architecture.md`, `contracts/ports.md`
 
 ## What to Build

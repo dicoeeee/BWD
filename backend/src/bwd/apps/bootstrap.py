@@ -1,13 +1,106 @@
-from bwd.adapters.mock.demo import MinioDemoArtifacts
+from dataclasses import dataclass
+
+from sqlalchemy import Engine
+
+from bwd.adapters.enterprise.auth import EnterpriseSso
+from bwd.adapters.enterprise.ba import EnterpriseBa
+from bwd.adapters.enterprise.code_host import EnterpriseCodeHost
+from bwd.adapters.enterprise.corp_wiki import EnterpriseCorpWiki
+from bwd.adapters.enterprise.enterprise_agent_adapter import EnterpriseAgentAdapter
+from bwd.adapters.enterprise.eval_service import EnterpriseEvalService, InternalEvalService
+from bwd.adapters.enterprise.kb_git import EnterpriseGit
+from bwd.adapters.enterprise.platform_a import EnterprisePlatformA
+from bwd.adapters.enterprise.s3 import S3Storage
+from bwd.adapters.enterprise.skill_harness import RealRepoHarness
+from bwd.adapters.local_agent.icode_adapter import IcodeAdapter
+from bwd.adapters.mock.agent_stub import AgentStub
+from bwd.adapters.mock.auth import MockHeaderAuth
+from bwd.adapters.mock.ba import BaPlatformMock
+from bwd.adapters.mock.code_host import CodeHostMrMock
+from bwd.adapters.mock.corp_wiki import CorpWikiMock
+from bwd.adapters.mock.eval_service_mock import EvalServiceMock
+from bwd.adapters.mock.kb_git import LocalBareGit
+from bwd.adapters.mock.platform_a import PlatformAMock
+from bwd.adapters.mock.skill_harness import MiniFixtureHarness
+from bwd.adapters.mock.storage import MinioStorage
 from bwd.adapters.readiness import InfrastructureProbes
+from bwd.kernel.db import create_db_engine
 from bwd.kernel.settings import Settings
-from bwd.ports.demo import DemoArtifactWriter
+from bwd.ports.agent_runtime import AgentRuntimePort
+from bwd.ports.auth import AuthIdentityPort
+from bwd.ports.ba import BaPlatformPort
+from bwd.ports.code_host import CodeHostMrPort
+from bwd.ports.corp_wiki import CorpWikiPort
+from bwd.ports.eval_service import EvalServicePort
+from bwd.ports.kb_git import KbGitPort
+from bwd.ports.platform_a import PlatformAPort
 from bwd.ports.readiness import ReadinessProbes
+from bwd.ports.skill_harness import SkillEvalHarnessPort
+from bwd.ports.storage import ObjectStoragePort
 
 
 def build_probes(settings: Settings) -> ReadinessProbes:
     return InfrastructureProbes(settings)
 
 
-def build_demo_artifacts(settings: Settings) -> DemoArtifactWriter:
-    return MinioDemoArtifacts(settings)
+def build_storage(settings: Settings) -> ObjectStoragePort:
+    return MinioStorage(settings) if settings.adapter_modes["storage"] == "minio" else S3Storage()
+
+
+@dataclass(frozen=True)
+class Ports:
+    ba: BaPlatformPort
+    code_host: CodeHostMrPort
+    platform_a: PlatformAPort
+    corp_wiki: CorpWikiPort
+    eval_service: EvalServicePort
+    agent_runtime: AgentRuntimePort
+    skill_harness: SkillEvalHarnessPort
+    storage: ObjectStoragePort
+    kb_git: KbGitPort
+    auth: AuthIdentityPort
+
+
+def build_ports(settings: Settings, *, engine: Engine | None = None) -> Ports:
+    modes = settings.adapter_modes
+    samples = settings.fixtures_dir / "ba_and_mr_samples"
+    package = settings.fixtures_dir / "mini_skill_repo"
+    storage = build_storage(settings)
+    evaluation: EvalServicePort
+    if modes["eval_service"] == "mock":
+        evaluation = EvalServiceMock(
+            engine or create_db_engine(settings),
+            storage,
+            package,
+            settings.eval_bundle_dir,
+            settings.eval_concurrency,
+        )
+    elif modes["eval_service"] == "internal":
+        evaluation = InternalEvalService()
+    else:
+        evaluation = EnterpriseEvalService()
+    agent: AgentRuntimePort
+    if modes["agent_runtime"] == "icode":
+        agent = IcodeAdapter(settings.icode_bin, settings.icode_agent)
+    elif modes["agent_runtime"] == "stub":
+        agent = AgentStub()
+    else:
+        agent = EnterpriseAgentAdapter()
+    return Ports(
+        ba=BaPlatformMock(samples) if modes["ba"] == "mock" else EnterpriseBa(),
+        code_host=CodeHostMrMock(samples) if modes["code_host"] == "mock" else EnterpriseCodeHost(),
+        platform_a=PlatformAMock(package)
+        if modes["platform_a"] == "mock"
+        else EnterprisePlatformA(),
+        corp_wiki=CorpWikiMock(samples) if modes["corp_wiki"] == "mock" else EnterpriseCorpWiki(),
+        storage=storage,
+        eval_service=evaluation,
+        agent_runtime=agent,
+        skill_harness=MiniFixtureHarness()
+        if modes["skill_harness"] == "mini_fixture"
+        else RealRepoHarness(),
+        kb_git=LocalBareGit(settings.demo_git_dir)
+        if modes["kb_git"] == "local_bare"
+        else EnterpriseGit(),
+        auth=MockHeaderAuth() if modes["auth"] == "mock_header" else EnterpriseSso(),
+    )

@@ -1,0 +1,56 @@
+$ PATH="$PWD/backend/.venv/bin:$PATH" PYTEST_ADDOPTS="-v -rs" pytest backend/tests/contracts/test_agent_runtime.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 42 items
+
+backend/tests/contracts/test_agent_runtime.py::test_stub_and_icode_structured_schema[attribution] PASSED [  2%]
+backend/tests/contracts/test_agent_runtime.py::test_stub_and_icode_structured_schema[pattern_match] PASSED [  4%]
+backend/tests/contracts/test_agent_runtime.py::test_stub_and_icode_structured_schema[wiki_convert] PASSED [  7%]
+backend/tests/contracts/test_agent_runtime.py::test_git_diff_from_real_changes_including_untracked PASSED [  9%]
+backend/tests/contracts/test_agent_runtime.py::test_disposable_git_metadata_hides_source[ordinary] PASSED [ 11%]
+backend/tests/contracts/test_agent_runtime.py::test_disposable_git_metadata_hides_source[kb-linked] PASSED [ 14%]
+backend/tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[ordinary-tracked] PASSED [ 16%]
+backend/tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[ordinary-new-untracked] PASSED [ 19%]
+backend/tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[ordinary-existing-untracked] PASSED [ 21%]
+backend/tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[ordinary-private-head] PASSED [ 23%]
+backend/tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[ordinary-shared-ref] PASSED [ 26%]
+backend/tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[kb-linked-tracked] PASSED [ 28%]
+backend/tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[kb-linked-new-untracked] PASSED [ 30%]
+backend/tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[kb-linked-existing-untracked] PASSED [ 33%]
+backend/tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[kb-linked-private-head] PASSED [ 35%]
+backend/tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[kb-linked-shared-ref] PASSED [ 38%]
+backend/tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[not json] PASSED [ 40%]
+backend/tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[[]] PASSED [ 42%]
+backend/tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[{"result":"ok"} trailing] PASSED [ 45%]
+backend/tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[{"result":"bad"}] PASSED [ 47%]
+backend/tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[{"result":"ok","other":"no"}] PASSED [ 50%]
+backend/tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[{"result":NaN}] PASSED [ 52%]
+backend/tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[{"result":"bad","result":"ok"}] PASSED [ 54%]
+backend/tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[{"session_id":"id","result":"not JSON","duration":1}] PASSED [ 57%]
+backend/tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path("extra").touch()] PASSED [ 59%]
+backend/tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path("ignored").touch()] PASSED [ 61%]
+backend/tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path(".git/unauthorized").touch()] PASSED [ 64%]
+backend/tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path("../outside").touch()] PASSED [ 66%]
+backend/tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path(".gitignore").chmod(0o600)] PASSED [ 69%]
+backend/tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path("extra").touch()\nsubprocess.run(["git","add","extra"], check=True)\nPath("extra").unlink()] PASSED [ 71%]
+backend/tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path("doc.md").unlink(); Path("doc.md").symlink_to("/etc/passwd")] PASSED [ 73%]
+backend/tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[change7] PASSED [ 76%]
+backend/tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path("doc.md").write_text("unreported")] PASSED [ 78%]
+backend/tests/contracts/test_agent_runtime.py::test_invalid_allowlist_rejected_before_spawn[../x] PASSED [ 80%]
+backend/tests/contracts/test_agent_runtime.py::test_invalid_allowlist_rejected_before_spawn[/tmp/x] PASSED [ 83%]
+backend/tests/contracts/test_agent_runtime.py::test_invalid_allowlist_rejected_before_spawn[.git/config] PASSED [ 85%]
+backend/tests/contracts/test_agent_runtime.py::test_invalid_allowlist_rejected_before_spawn[a/../b] PASSED [ 88%]
+backend/tests/contracts/test_agent_runtime.py::test_invalid_allowlist_rejected_before_spawn[C:\\x] PASSED [ 90%]
+backend/tests/contracts/test_agent_runtime.py::test_timeout_kills_child_process_group PASSED [ 92%]
+backend/tests/contracts/test_agent_runtime.py::test_cli_error_is_sanitized PASSED [ 95%]
+backend/tests/contracts/test_agent_runtime.py::test_staged_allowed_edit_and_false_declaration PASSED [ 97%]
+backend/tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data SKIPPED [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] backend/tests/contracts/test_agent_runtime.py:243: BWD_RUN_LIVE_ICODE_SMOKE=1
+======================== 41 passed, 1 skipped in 11.32s ========================
+Exit code 0

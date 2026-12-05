@@ -139,6 +139,7 @@ class EvalServicePort(Protocol):
 ### Compact Versioned `HostVerificationReceipt` (`receipt_schema_version = "1.0"`)
 Large build logs & full diffs stay in `ObjectStoragePort` referenced by URI; the receipt inside API 2 carries structured verifiable facts:
 - `receipt_digest: str` (sha256 of canonical receipt payload — used as `eval_fake_fix_findings.evidence_digest` when no candidate diff exists!)
+  `sha256(json.dumps(receipt.model_dump(mode="json", exclude={"receipt_digest"}), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()`
 - `actual_enterprise_bundle_sha256: str` (canonical digest from `kernel/digests.py`; distinct from S8b's `generic_skill_sha256`)
 - `build_exit_code: int | None`, `unit_test_passed: bool | None`, `unit_test_count: int | None`, `baseline_test_count: int | None`, `same_test_suite_executed: bool`
 - `actual_route: ExpectedRoute | None`, `agent_outcome: AgentReportOutcome | None`

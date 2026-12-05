@@ -1,0 +1,66 @@
+from pathlib import Path
+from typing import Protocol
+
+from bwd.ports.common import Record
+
+
+class GitCommitReceipt(Record):
+    repo_id: str
+    branch: str
+    file_path: str
+    commit_sha: str
+    blob_sha: str
+
+
+class GitTagReceipt(Record):
+    repo_id: str
+    tag_name: str
+    commit_sha: str
+
+
+class PromotionPrReceipt(Record):
+    pr_id: str
+    source_repo_id: str
+    target_repo_id: str
+    branch: str
+    source_commit_sha: str
+    title: str
+    body: str
+    url: str
+
+
+class KbGitPort(Protocol):
+    def clone_or_fetch(self, repo_id: str) -> Path: ...
+    def checkout_clean_worktree(self, repo_id: str, ref: str) -> Path: ...
+    def list_tracked_files_sha(self, worktree: Path) -> dict[str, str]: ...
+    def commit_candidate_edit(
+        self,
+        repo_id: str,
+        branch: str,
+        file_path: str,
+        content: str,
+        expected_blob_sha: str | None,
+        message: str,
+    ) -> GitCommitReceipt: ...
+    def create_immutable_tag(
+        self,
+        repo_id: str,
+        ref: str,
+        tag_name: str,
+        message: str,
+    ) -> GitTagReceipt: ...
+    def create_promotion_pr(
+        self,
+        source_repo_id: str,
+        target_repo_id: str,
+        branch: str,
+        title: str,
+        body: str,
+    ) -> PromotionPrReceipt: ...
+    def diff_between_commits(
+        self,
+        repo_id: str,
+        file_path: str,
+        from_sha: str,
+        to_sha: str,
+    ) -> str: ...

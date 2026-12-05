@@ -1,0 +1,81 @@
+"""Local offline harness CLI shared by mini_fixture and real_repo."""
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+from bwd.adapters.git import git
+from bwd.kernel.digests import compute_tree_digest
+from bwd.ports.skill_harness import S8HarnessRawResult
+
+
+def run_suite(
+    worktree: Path, sealed: Path, output: Path, args: tuple[str, ...] = ()
+) -> S8HarnessRawResult:
+    root = worktree.resolve(strict=True)
+    if output.exists() or output.is_symlink():
+        raise FileExistsError("Isolation requires a new output directory")
+    if (root / ".git").exists() and git(root, "status", "--porcelain", "--untracked-files=no"):
+        raise ValueError("Expected a clean Skill checkout")
+    skill = root / "skills/ci-self-healing"
+    expected = compute_tree_digest(skill)
+    stages = {
+        "catalog": ["catalog"],
+        "check": ["check"],
+        "isolation": ["check", "--suite", "isolation", "--output", str(output.resolve())],
+        "regression": ["regression", "--source", str(sealed.resolve())],
+    }
+    summary: dict[str, Any] = {}
+    catalog_code = 0
+
+    def failure(error: str, *, drift: bool = False) -> S8HarnessRawResult:
+        return S8HarnessRawResult(
+            passed=False,
+            generic_skill_sha256=expected,
+            catalog_exit_code=catalog_code,
+            drift_detected=drift,
+            blocking_error=error,
+            check_summary_json=summary,
+        )
+
+    for stage, command in stages.items():
+        proc = subprocess.run(
+            [sys.executable, "evals/ci-self-healing/eval.py", *command, *args],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if stage == "catalog":
+            catalog_code = proc.returncode
+        if proc.returncode:
+            message = proc.stderr.strip() or proc.stdout.strip()
+            drift = stage == "catalog" and "requirement sources changed" in message.lower()
+            return failure(f"{stage}: {message or proc.returncode}", drift=drift)
+        try:
+            result = json.loads(proc.stdout)
+        except ValueError:
+            return failure(f"{stage}: invalid JSON")
+        if not isinstance(result, dict) or not result:
+            return failure(f"{stage}: missing result")
+        summary[stage] = result
+        if result.get("status") in ("failed", "incomplete") or result.get("failed"):
+            return failure(f"{stage}: reported failure")
+        if stage == "isolation":
+            runtime = output / "runtime-identity.json"
+            if "live_agent" not in result and runtime.is_file():
+                result["live_agent"] = json.loads(runtime.read_bytes()).get("live_agent")
+            if not output.is_dir() or result.get("live_agent") != "not_run":
+                return failure("isolation: missing offline evidence")
+
+    generic_skill_sha256 = summary["regression"].get("skill_sha256")
+    if generic_skill_sha256 != expected or compute_tree_digest(skill) != expected:
+        return failure("regression: Skill digest mismatch")
+    return S8HarnessRawResult(
+        passed=True,
+        generic_skill_sha256=generic_skill_sha256,
+        catalog_exit_code=catalog_code,
+        check_summary_json=summary,
+    )

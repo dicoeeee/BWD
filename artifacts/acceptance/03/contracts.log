@@ -1,0 +1,161 @@
+$ PATH="$PWD/backend/.venv/bin:$PATH" PYTEST_ADDOPTS="-v -rs" pytest backend/tests/contracts
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 130 items
+
+backend/tests/contracts/test_agent_runtime.py::test_stub_and_icode_structured_schema[attribution] PASSED [  0%]
+backend/tests/contracts/test_agent_runtime.py::test_stub_and_icode_structured_schema[pattern_match] PASSED [  1%]
+backend/tests/contracts/test_agent_runtime.py::test_stub_and_icode_structured_schema[wiki_convert] PASSED [  2%]
+backend/tests/contracts/test_agent_runtime.py::test_git_diff_from_real_changes_including_untracked PASSED [  3%]
+backend/tests/contracts/test_agent_runtime.py::test_disposable_git_metadata_hides_source[ordinary] PASSED [  3%]
+backend/tests/contracts/test_agent_runtime.py::test_disposable_git_metadata_hides_source[kb-linked] PASSED [  4%]
+backend/tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[ordinary-tracked] PASSED [  5%]
+backend/tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[ordinary-new-untracked] PASSED [  6%]
+backend/tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[ordinary-existing-untracked] PASSED [  6%]
+backend/tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[ordinary-private-head] PASSED [  7%]
+backend/tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[ordinary-shared-ref] PASSED [  8%]
+backend/tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[kb-linked-tracked] PASSED [  9%]
+backend/tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[kb-linked-new-untracked] PASSED [ 10%]
+backend/tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[kb-linked-existing-untracked] PASSED [ 10%]
+backend/tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[kb-linked-private-head] PASSED [ 11%]
+backend/tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[kb-linked-shared-ref] PASSED [ 12%]
+backend/tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[not json] PASSED [ 13%]
+backend/tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[[]] PASSED [ 13%]
+backend/tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[{"result":"ok"} trailing] PASSED [ 14%]
+backend/tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[{"result":"bad"}] PASSED [ 15%]
+backend/tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[{"result":"ok","other":"no"}] PASSED [ 16%]
+backend/tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[{"result":NaN}] PASSED [ 16%]
+backend/tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[{"result":"bad","result":"ok"}] PASSED [ 17%]
+backend/tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[{"session_id":"id","result":"not JSON","duration":1}] PASSED [ 18%]
+backend/tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path("extra").touch()] PASSED [ 19%]
+backend/tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path("ignored").touch()] PASSED [ 20%]
+backend/tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path(".git/unauthorized").touch()] PASSED [ 20%]
+backend/tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path("../outside").touch()] PASSED [ 21%]
+backend/tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path(".gitignore").chmod(0o600)] PASSED [ 22%]
+backend/tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path("extra").touch()\nsubprocess.run(["git","add","extra"], check=True)\nPath("extra").unlink()] PASSED [ 23%]
+backend/tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path("doc.md").unlink(); Path("doc.md").symlink_to("/etc/passwd")] PASSED [ 23%]
+backend/tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[change7] PASSED [ 24%]
+backend/tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path("doc.md").write_text("unreported")] PASSED [ 25%]
+backend/tests/contracts/test_agent_runtime.py::test_invalid_allowlist_rejected_before_spawn[../x] PASSED [ 26%]
+backend/tests/contracts/test_agent_runtime.py::test_invalid_allowlist_rejected_before_spawn[/tmp/x] PASSED [ 26%]
+backend/tests/contracts/test_agent_runtime.py::test_invalid_allowlist_rejected_before_spawn[.git/config] PASSED [ 27%]
+backend/tests/contracts/test_agent_runtime.py::test_invalid_allowlist_rejected_before_spawn[a/../b] PASSED [ 28%]
+backend/tests/contracts/test_agent_runtime.py::test_invalid_allowlist_rejected_before_spawn[C:\\x] PASSED [ 29%]
+backend/tests/contracts/test_agent_runtime.py::test_timeout_kills_child_process_group PASSED [ 30%]
+backend/tests/contracts/test_agent_runtime.py::test_cli_error_is_sanitized PASSED [ 30%]
+backend/tests/contracts/test_agent_runtime.py::test_staged_allowed_edit_and_false_declaration PASSED [ 31%]
+backend/tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data SKIPPED [ 32%]
+backend/tests/contracts/test_api_errors.py::test_error_contract[None-GET-/unknown-path-404] PASSED [ 33%]
+backend/tests/contracts/test_api_errors.py::test_error_contract[None-POST-/healthz-405] PASSED [ 33%]
+backend/tests/contracts/test_api_errors.py::test_error_contract[None-GET-/validate?number=secret-input-422] PASSED [ 34%]
+backend/tests/contracts/test_api_errors.py::test_error_contract[None-GET-/unexpected-500] PASSED [ 35%]
+backend/tests/contracts/test_api_errors.py::test_error_contract[acceptance-request-GET-/unknown-path-404] PASSED [ 36%]
+backend/tests/contracts/test_api_errors.py::test_error_contract[acceptance-request-POST-/healthz-405] PASSED [ 36%]
+backend/tests/contracts/test_api_errors.py::test_error_contract[acceptance-request-GET-/validate?number=secret-input-422] PASSED [ 37%]
+backend/tests/contracts/test_api_errors.py::test_error_contract[acceptance-request-GET-/unexpected-500] PASSED [ 38%]
+backend/tests/contracts/test_api_errors.py::test_explicit_5xx_http_exception_uses_generic_message PASSED [ 39%]
+backend/tests/contracts/test_api_errors.py::test_openapi_describes_error_envelope_and_request_header PASSED [ 40%]
+backend/tests/contracts/test_auth.py::test_trusted_identity_and_untrusted_filters PASSED [ 40%]
+backend/tests/contracts/test_auth.py::test_denies_unknown_user[headers0] PASSED [ 41%]
+backend/tests/contracts/test_auth.py::test_denies_unknown_user[headers1] PASSED [ 42%]
+backend/tests/contracts/test_ba.py::test_keyset_ties_and_late_upload PASSED [ 43%]
+backend/tests/contracts/test_ba.py::test_anti_02_wiki_timeout_missing_manifest_and_report PASSED [ 43%]
+backend/tests/contracts/test_ba.py::test_bad_cursor_and_unknown_refs PASSED [ 44%]
+backend/tests/contracts/test_ba.py::test_late_upload_at_watermark_remains_discoverable PASSED [ 45%]
+backend/tests/contracts/test_bootstrap.py::test_global_binding_table[mock] PASSED [ 46%]
+backend/tests/contracts/test_bootstrap.py::test_global_binding_table[enterprise] PASSED [ 46%]
+backend/tests/contracts/test_bootstrap.py::test_individual_override[ba] PASSED [ 47%]
+backend/tests/contracts/test_bootstrap.py::test_individual_override[code_host] PASSED [ 48%]
+backend/tests/contracts/test_bootstrap.py::test_individual_override[platform_a] PASSED [ 49%]
+backend/tests/contracts/test_bootstrap.py::test_individual_override[eval_service] PASSED [ 50%]
+backend/tests/contracts/test_bootstrap.py::test_individual_override[corp_wiki] PASSED [ 50%]
+backend/tests/contracts/test_bootstrap.py::test_individual_override[agent_runtime] PASSED [ 51%]
+backend/tests/contracts/test_bootstrap.py::test_individual_override[skill_harness] PASSED [ 52%]
+backend/tests/contracts/test_bootstrap.py::test_individual_override[storage] PASSED [ 53%]
+backend/tests/contracts/test_bootstrap.py::test_individual_override[kb_git] PASSED [ 53%]
+backend/tests/contracts/test_bootstrap.py::test_individual_override[auth] PASSED [ 54%]
+backend/tests/contracts/test_bootstrap.py::test_reserved_bindings_and_explicit_failure PASSED [ 55%]
+backend/tests/contracts/test_code_host.py::test_per_repo_green_or_source_head_excludes_target PASSED [ 56%]
+backend/tests/contracts/test_code_host.py::test_anti_02_delayed_merge_and_three_diff_scenarios PASSED [ 56%]
+backend/tests/contracts/test_code_host.py::test_lifecycle_changes_remain_repo_scoped PASSED [ 57%]
+backend/tests/contracts/test_corp_wiki.py::test_space_url_revision_and_fallback_scope PASSED [ 58%]
+backend/tests/contracts/test_corp_wiki.py::test_revision_can_be_absent PASSED [ 59%]
+backend/tests/contracts/test_eval_service.py::test_version_freeze_heatmap_soft_delete_and_repro PASSED [ 60%]
+backend/tests/contracts/test_eval_service.py::test_api3_dedup_and_weighted_capacity PASSED [ 60%]
+backend/tests/contracts/test_eval_service.py::test_api1_legacy_and_api2_verified_cost_and_version PASSED [ 61%]
+backend/tests/contracts/test_eval_service.py::test_concurrent_batch_idempotency_and_payload_conflict PASSED [ 62%]
+backend/tests/contracts/test_eval_service.py::test_actual_bundle_is_measured PASSED [ 63%]
+backend/tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[normal] PASSED [ 63%]
+backend/tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[unresolved] PASSED [ 64%]
+backend/tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[untracked_source] PASSED [ 65%]
+backend/tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[staged_edit] PASSED [ 66%]
+backend/tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[changed_untracked] PASSED [ 66%]
+backend/tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[unauthorized_commit] PASSED [ 67%]
+backend/tests/contracts/test_eval_service.py::test_anti_01_baseline_infra_retry_and_candidate_manifest_omission PASSED [ 68%]
+backend/tests/contracts/test_eval_service.py::test_entire_sql_exchange_is_legacy_only PASSED [ 69%]
+backend/tests/contracts/test_eval_service.py::test_production_sample_requires_verified_repro PASSED [ 70%]
+backend/tests/contracts/test_eval_service.py::test_failed_retry_keeps_original_attempt_effective PASSED [ 70%]
+backend/tests/contracts/test_health.py::test_liveness_never_contacts_dependencies PASSED [ 71%]
+backend/tests/contracts/test_health.py::test_readiness_reports_each_dependency[failed0] PASSED [ 72%]
+backend/tests/contracts/test_health.py::test_readiness_reports_each_dependency[failed1] PASSED [ 73%]
+backend/tests/contracts/test_health.py::test_readiness_reports_each_dependency[failed2] PASSED [ 73%]
+backend/tests/contracts/test_health.py::test_readiness_reports_each_dependency[failed3] PASSED [ 74%]
+backend/tests/contracts/test_health.py::test_readiness_reports_each_dependency[failed4] PASSED [ 75%]
+backend/tests/contracts/test_health.py::test_missing_bucket_is_degraded PASSED [ 76%]
+backend/tests/contracts/test_health.py::test_openapi_documents_readiness_failure PASSED [ 76%]
+backend/tests/contracts/test_kb_git.py::test_edit_checkout_tag_promotion_and_diff PASSED [ 77%]
+backend/tests/contracts/test_kb_git.py::test_concurrent_create_only_one_wins PASSED [ 78%]
+backend/tests/contracts/test_kb_git.py::test_missing_repo_and_unsafe_edit PASSED [ 79%]
+backend/tests/contracts/test_pg_deadline.py::test_connected_pg_without_query_reply_closes_on_deadline PASSED [ 80%]
+backend/tests/contracts/test_platform_a.py::test_zip_and_tree_share_digest_across_skills PASSED [ 80%]
+backend/tests/contracts/test_platform_a.py::test_normal_activate_replay_and_conditional_rollback PASSED [ 81%]
+backend/tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[explicit_terminal_failure-activate] PASSED [ 82%]
+backend/tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[explicit_terminal_failure-rollback] PASSED [ 83%]
+backend/tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_but_activated-activate] PASSED [ 83%]
+backend/tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_but_activated-rollback] PASSED [ 84%]
+backend/tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_old_not_in_flight-activate] PASSED [ 85%]
+backend/tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_old_not_in_flight-rollback] PASSED [ 86%]
+backend/tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_in_flight_old-activate] PASSED [ 86%]
+backend/tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_in_flight_old-rollback] PASSED [ 87%]
+backend/tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_digest_mismatch-activate] PASSED [ 88%]
+backend/tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_digest_mismatch-rollback] PASSED [ 89%]
+backend/tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_query_fails-activate] PASSED [ 90%]
+backend/tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_query_fails-rollback] PASSED [ 90%]
+backend/tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_third_version-activate] PASSED [ 91%]
+backend/tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_third_version-rollback] PASSED [ 92%]
+backend/tests/contracts/test_platform_a.py::test_bad_digest_or_unsafe_archive_cannot_activate PASSED [ 93%]
+backend/tests/contracts/test_skill_harness.py::test_four_stages_and_regression_alias[mini_fixture] PASSED [ 93%]
+backend/tests/contracts/test_skill_harness.py::test_four_stages_and_regression_alias[real_repo] PASSED [ 94%]
+backend/tests/contracts/test_skill_harness.py::test_explicit_drift_only[drift-True-catalog] PASSED [ 95%]
+backend/tests/contracts/test_skill_harness.py::test_explicit_drift_only[catalog_error-False-catalog] PASSED [ 96%]
+backend/tests/contracts/test_skill_harness.py::test_explicit_drift_only[check_fail-False-check] PASSED [ 96%]
+backend/tests/contracts/test_skill_harness.py::test_missing_sealed_source_blocks_regression PASSED [ 97%]
+backend/tests/contracts/test_skill_harness.py::test_real_repo_reported_digest_must_match PASSED [ 98%]
+backend/tests/contracts/test_storage.py::test_binary_roundtrip_and_missing PASSED [ 99%]
+backend/tests/contracts/test_storage.py::test_reject_other_bucket_or_unsafe_key PASSED [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] backend/tests/contracts/test_agent_runtime.py:243: BWD_RUN_LIVE_ICODE_SMOKE=1
+======================= 129 passed, 1 skipped in 16.45s ========================
+Exit code 0
+
+Counts by test module
+Port / module             Passed  Skipped
+BaPlatformPort                 4        0
+CodeHostMrPort                 3        0
+PlatformAPort                 17        0
+CorpWikiPort                   2        0
+KbGitPort                      3        0
+ObjectStoragePort              2        0
+AuthIdentityPort               3        0
+EvalServicePort               15        0
+SkillEvalHarnessPort           7        0
+AgentRuntimePort              41        1
+10 ports                      97        1
+bootstrap                     13        0
+Existing HTTP / PG            19        0
+Total                        129        1

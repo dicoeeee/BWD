@@ -1,0 +1,80 @@
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
+
+import pytest
+
+from bwd.kernel.errors import GitConflictError, NotFoundError
+
+
+@pytest.fixture
+def repo(tmp_path, ports):
+    tree = tmp_path / "source"
+    tree.mkdir()
+    (tree / "doc.md").write_text("old\n")
+    (tree / ".DS_Store").touch()
+
+    def git(*args):
+        return subprocess.check_output(["git", "-C", tree, *args], text=True).strip()
+
+    git("init", "-q", "-b", "main")
+    git("add", "-f", ".")
+    git(
+        "-c",
+        "user.name=test",
+        "-c",
+        "user.email=test@localhost",
+        "commit",
+        "--no-gpg-sign",
+        "-qm",
+        "initial",
+    )
+    for name in ("one", "two"):
+        git("clone", "--bare", tree, tmp_path / f"{name}.git")
+    return ports.kb_git, git("rev-parse", "HEAD")
+
+
+def test_edit_checkout_tag_promotion_and_diff(repo):
+    api, base = repo
+    assert api.clone_or_fetch("one").is_dir()
+    tree = api.checkout_clean_worktree("one", "main")
+    (tree / "other").touch()
+    files = api.list_tracked_files_sha(tree)
+    assert set(files) == {"doc.md"}
+    edit = api.commit_candidate_edit("one", "topic/fix", "doc.md", "new\n", files["doc.md"], "edit")
+    clean = api.checkout_clean_worktree("one", edit.commit_sha)
+    assert not (clean / "other").exists()
+    assert api.list_tracked_files_sha(clean)["doc.md"] == edit.blob_sha
+    assert (tree / "doc.md").read_text() == "old\n"
+    with pytest.raises(GitConflictError):
+        api.commit_candidate_edit("one", "topic/fix", "doc.md", "stale", files["doc.md"], "edit")
+    assert "+new" in api.diff_between_commits("one", "doc.md", base, edit.commit_sha)
+    tag = api.create_immutable_tag("one", "topic/fix", "v1", "tested")
+    assert tag.commit_sha == edit.commit_sha
+    with pytest.raises(GitConflictError):
+        api.create_immutable_tag("one", "main", "v1", "moved")
+    assert (api.checkout_clean_worktree("one", "v1") / "doc.md").read_text() == "new\n"
+    pr = api.create_promotion_pr("one", "two", "topic/fix", "Promote", "review")
+    assert pr.pr_id and pr.source_commit_sha == edit.commit_sha
+    assert (api.checkout_clean_worktree("two", "main") / "doc.md").read_text() == "old\n"
+
+
+def test_concurrent_create_only_one_wins(repo):
+    api, _ = repo
+
+    def create(content):
+        try:
+            return api.commit_candidate_edit("one", "new", "sub/file", content, None, "add")
+        except GitConflictError:
+            return None
+
+    with ThreadPoolExecutor(2) as pool:
+        assert sum(result is not None for result in pool.map(create, ["a", "b"])) == 1
+
+
+def test_missing_repo_and_unsafe_edit(repo):
+    api, _ = repo
+    with pytest.raises(NotFoundError):
+        api.clone_or_fetch("missing")
+    for path in ["../escape", ".git/config", "/etc/file"]:
+        with pytest.raises(ValueError):
+            api.commit_candidate_edit("one", "new", path, "x", None, "add")
