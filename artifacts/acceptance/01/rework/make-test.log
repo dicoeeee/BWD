@@ -1,0 +1,6 @@
+Fresh terminal: test
+/opt/homebrew/bin/node
+v25.7.0
+cd backend && uv run --locked pytest -q
+.....................................                                    [100%]
+37 passed in 9.28s

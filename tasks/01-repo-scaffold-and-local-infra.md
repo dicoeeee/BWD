@@ -2,7 +2,7 @@
 
 - **Milestone**: M0 · Foundation
 - **Blocked by**: None (can start immediately)
-- **Status**: `ready-for-agent`
+- **Status**: `done`
 - **Context to Read**: `AGENTS.md`, `docs/architecture.md`, `contracts/api.md` (§1)
 
 ## What to Build

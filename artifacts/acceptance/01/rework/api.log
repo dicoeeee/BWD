@@ -1,0 +1,14 @@
+cd backend && uv run --locked python -m bwd.apps.api.main
+{"time": "2026-12-04T08:39:56.686949+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Started server process [10957]", "request_id": "-", "pid": 10957}
+{"time": "2026-12-04T08:39:56.687126+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Waiting for application startup.", "request_id": "-", "pid": 10957}
+{"time": "2026-12-04T08:39:56.687538+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Application startup complete.", "request_id": "-", "pid": 10957}
+{"time": "2026-12-04T08:39:56.687686+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Uvicorn running on http://127.0.0.1:18081 (Press CTRL+C to quit)", "request_id": "-", "pid": 10957}
+{"time": "2026-12-04T08:39:56.826098+00:00", "level": "INFO", "logger": "__main__", "message": "GET /healthz 200", "request_id": "75582fb0737640429169bc6872241029", "pid": 10957}
+{"time": "2026-12-04T08:39:56.857647+00:00", "level": "INFO", "logger": "__main__", "message": "GET /readyz 200", "request_id": "6d15625ebfbe4eabb06dfa4332c7ba08", "pid": 10957}
+{"time": "2026-12-04T08:39:56.858628+00:00", "level": "INFO", "logger": "__main__", "message": "POST /healthz 405", "request_id": "ticket-01-review", "pid": 10957}
+{"time": "2026-12-04T08:39:56.859284+00:00", "level": "INFO", "logger": "__main__", "message": "GET /review-missing 404", "request_id": "ticket-01-review", "pid": 10957}
+make: *** [api-dev] Terminated: 15
+{"time": "2026-12-04T08:39:56.891938+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Shutting down", "request_id": "-", "pid": 10957}
+{"time": "2026-12-04T08:39:56.993979+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Waiting for application shutdown.", "request_id": "-", "pid": 10957}
+{"time": "2026-12-04T08:39:56.994139+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Application shutdown complete.", "request_id": "-", "pid": 10957}
+{"time": "2026-12-04T08:39:56.994187+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Finished server process [10957]", "request_id": "-", "pid": 10957}

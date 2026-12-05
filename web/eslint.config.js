@@ -13,6 +13,10 @@ export default [
     settings: {
       "boundaries/root-path": projectRoot,
       "boundaries/dependency-nodes": ["import", "export", "dynamic-import", "require"],
+      "boundaries/additional-dependency-nodes": [
+        { selector: "TSImportType > Literal.source", kind: "type" },
+        { selector: "TSExternalModuleReference > Literal.expression", kind: "type" },
+      ],
       "boundaries/elements": [
         { type: "app", pattern: "src/app" },
         { type: "feature", pattern: "src/features/*" },

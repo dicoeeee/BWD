@@ -5,6 +5,7 @@ import pytest
 
 DOMAINS = ("collector", "kb", "evaluation", "workbench", "release")
 DOMAIN_TIERS = (("release", "workbench"), ("evaluation",), ("kb", "collector"))
+DOMAIN_FORBIDDEN = ("minio", "boto3", "botocore", "celery", "kombu", "redis")
 CLI_FORBIDDEN = (
     "bwd.apps.bootstrap",
     "bwd.apps.api",
@@ -19,6 +20,9 @@ CLI_FORBIDDEN = (
     "torch",
     "transformers",
     "sentence_transformers",
+    *DOMAIN_FORBIDDEN,
+    "fastapi",
+    "uvicorn",
 )
 
 
@@ -56,7 +60,14 @@ def test_only_bootstrap_imports_adapters(graph: grimp.ImportGraph) -> None:
     for target in sorted(graph.modules):
         if in_package(target, "bwd.adapters"):
             for source in graph.find_modules_that_directly_import(target):
-                assert source == "bwd.apps.bootstrap", f"{source} -> {target}"
+                assert source == "bwd.apps.bootstrap" or in_package(source, "bwd.adapters"), (
+                    f"{source} -> {target}"
+                )
+
+
+def test_domains_use_ports_for_external_infrastructure(graph: grimp.ImportGraph) -> None:
+    for target in DOMAIN_FORBIDDEN:
+        forbid_chain(graph, "bwd.domains", target)
 
 
 def test_domains_expose_only_their_facade(graph: grimp.ImportGraph) -> None:

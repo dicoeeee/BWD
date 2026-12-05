@@ -25,7 +25,7 @@ class Probes:
             raise ConnectionError("private connection information")
         return True
 
-    def pg(self) -> bool:
+    async def pg(self) -> bool:
         return self.check("pg")
 
     def redis(self) -> bool:

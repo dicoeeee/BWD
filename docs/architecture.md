@@ -35,7 +35,7 @@ BWD/
 │       │   ├── workbench/           #    facade.py + _internal/ (S3 bucketing, S4 attribution + fingerprint reuse, S5-S6 Pattern Library, S7 Diffs, S8a/S8b)
 │       │   └── release/             #    facade.py + _internal/ (release_id pre-persist, DB lock, BWD->Platform A switch, PENDING_MANUAL_CONFIRM, rollback, live stats)
 │       └── apps/                    # L4 Thin Presentation & Composition Roots
-│           ├── bootstrap.py         #    THE ONLY non-test file allowed to directly import `bwd.adapters.*`
+│           ├── bootstrap.py         #    Sole production entry into adapters from another package
 │           ├── api/                 #    FastAPI routers (thin HTTP translation + OpenAPI export)
 │           ├── worker/              #    Celery app & periodic/async task entrypoints
 │           └── cli/                 #    Pure lightweight HTTP/MCP client (`bwd kb`) — zero ORM/ONNX/bootstrap imports!
@@ -82,13 +82,13 @@ flowchart TB
 ```
 
 ### Hard Executable Architecture Contracts (`import-linter` + `grimp` pytest guard in `backend/tests/arch/test_layer_boundaries.py`)
-All 6 invariants below are enforced automatically on every `make arch-check`:
+The invariants below are enforced automatically on every `make arch-check`:
 1. **Strict top-down layers**: `bwd.apps` → `bwd.domains` → `bwd.ports` → `bwd.kernel`. No upward imports.
 2. **Port & Adapter isolation**:
    - `bwd.adapters.*` **MUST NOT** import `bwd.domains.*` or `bwd.apps.*`;
    - `bwd.ports.*` **MUST NOT** import `bwd.adapters.*`, `bwd.domains.*`, or `bwd.apps.*`;
-   - `bwd.domains.*` **MUST NOT** import `bwd.adapters.*` (neither directly nor transitively);
-   - **Direct-adapter sole-entrypoint rule**: across all production modules under `bwd.*`, **ONLY `bwd.apps.bootstrap`** may have a direct import edge into `bwd.adapters.*` (so `apps.api → apps.bootstrap → adapters` passes, while both direct `apps.api → adapters` AND bypass chains like `apps.api → apps.helpers → adapters` immediately FAIL!).
+   - Domains reach infrastructure through ports. Direct and transitive dependencies on `bwd.adapters`, `minio`, `boto3`, `botocore`, `celery`, and `redis` are forbidden.
+   - **Direct-adapter sole-entrypoint rule**: outside the adapter package, **ONLY `bwd.apps.bootstrap`** may have a direct import edge into `bwd.adapters.*` (so `apps.api → apps.bootstrap → adapters` passes, while both direct `apps.api → adapters` AND bypass chains like `apps.api → apps.helpers → adapters` immediately FAIL!).
 3. **Domain encapsulation (`_internal/` isolation)**:
    - Every domain splits into `bwd.domains.<X>.facade` (public) and `bwd.domains.<X>._internal.*` (private);
    - No module outside `bwd.domains.<X>` may directly import `bwd.domains.<X>._internal.*` (verified by `grimp` direct-import check + `import-linter` with `allow_indirect_imports = True`).
@@ -96,7 +96,7 @@ All 6 invariants below are enforced automatically on every `make arch-check`:
    - Tier 3 (top): `bwd.domains.release` & `bwd.domains.workbench` (independent peers — neither imports the other; post-release workbench state updates are coordinated by `apps/worker`)
    - Tier 2: `bwd.domains.evaluation` (may import `collector.facade` and `kb.facade`; NEVER `workbench` — S8b evidence travels via `kernel` DTO / `eval_batch_manifests` populated by `apps/`)
    - Tier 1 (bottom): `bwd.domains.kb` & `bwd.domains.collector` (zero dependencies on other domains; `PAT-*` graph anchors preserve snapshot original `pattern_id`s, and `apps/api` enriches live titles via `workbench.facade`).
-5. **Lightweight pure CLI boundary**: `bwd.apps.cli` (`bwd kb` installed into remote MR containers) **MUST NOT** import `bwd.apps.bootstrap`, `bwd.domains.*`, `sqlalchemy`, or ONNX/ML libraries — it talks to BWD strictly over HTTP/MCP.
+5. **Lightweight pure CLI boundary**: `bwd.apps.cli` (`bwd kb` installed into remote MR containers) **MUST NOT** import `bwd.apps.bootstrap`, `bwd.domains.*`, ORM, ONNX/ML, object storage, Redis, Celery, FastAPI or Uvicorn libraries. It talks to BWD over HTTP/MCP.
 
 ### Internal Seams (Deliberately Kept Inside Domains, NOT External Adapters)
 Per deep-module design (`One adapter = internal seam; two real external environments = top-level Port`):

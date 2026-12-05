@@ -92,10 +92,17 @@ protected_modules = ["bwd.adapters"]
 allowed_importers = ["bwd.apps.bootstrap"]
 
 [[tool.importlinter.contracts]]
+name = "Domains use ports for external infrastructure"
+type = "forbidden"
+source_modules = ["bwd.domains"]
+forbidden_modules = ["minio", "boto3", "botocore", "celery", "kombu", "redis"]
+
+[[tool.importlinter.contracts]]
 name = "CLI uses HTTP or MCP"
 type = "forbidden"
 source_modules = ["bwd.apps.cli"]
 forbidden_modules = [
-    "bwd.apps.bootstrap", "bwd.domains", "bwd.adapters",
-    "sqlalchemy", "onnx", "onnxruntime", "torch", "transformers", "sentence_transformers",
+    "bwd.apps.bootstrap", "bwd.apps.api", "bwd.apps.worker", "bwd.domains", "bwd.adapters",
+    "sqlalchemy", "alembic", "psycopg", "onnx", "onnxruntime", "torch", "transformers", "sentence_transformers",
+    "minio", "boto3", "botocore", "celery", "kombu", "redis", "fastapi", "uvicorn",
 ]

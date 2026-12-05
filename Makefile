@@ -3,6 +3,12 @@ PNPM ?= pnpm
 COMPOSE ?= docker compose
 PY = cd backend && $(UV) run --locked
 WEB = $(PNPM) --dir web
+NODE_VERSION := v$(strip $(shell cat web/.node-version))
+LOCAL_NODE_BIN := $(CURDIR)/.local_runtime/node/bin
+ifeq ($(shell "$(LOCAL_NODE_BIN)/node" --version 2>/dev/null),$(NODE_VERSION))
+export PATH := $(LOCAL_NODE_BIN):$(PATH)
+endif
+export UV_CACHE_DIR ?= $(CURDIR)/.local_runtime/uv-cache
 
 .PHONY: up down docker-ready api-dev worker-dev web-dev db-upgrade db-migrate seed demo demo-prepare demo-reset arch-check test openapi web-deps web-verify
 
@@ -48,7 +54,15 @@ demo: demo-prepare
 demo-reset: demo-prepare
 	$(PY) python ../scripts/seed_demo.py --reset
 
-web-deps:
+.PHONY: node-ready
+node-ready:
+	@actual=$$(node --version 2>/dev/null || echo missing); \
+	if [ "$$actual" != "$(NODE_VERSION)" ]; then \
+		echo "BWD requires Node $(NODE_VERSION) (current: $$actual). Select it in your shell or install the matching distribution at .local_runtime/node/bin/node." >&2; \
+		exit 1; \
+	fi
+
+web-deps: node-ready
 	$(WEB) install --frozen-lockfile
 
 arch-check: web-deps

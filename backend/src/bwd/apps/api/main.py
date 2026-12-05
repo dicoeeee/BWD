@@ -1,13 +1,17 @@
 import asyncio
 import logging
-from collections.abc import AsyncIterator, Callable
+from collections.abc import AsyncIterator, Awaitable, Mapping
 from contextlib import asynccontextmanager
+from http import HTTPStatus
 from typing import Literal
 from uuid import uuid4
 
 import uvicorn
 from fastapi import FastAPI, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
+from starlette.exceptions import HTTPException
 from starlette.middleware.base import RequestResponseEndpoint
 
 from bwd.apps.bootstrap import build_probes
@@ -30,9 +34,41 @@ class Readiness(BaseModel):
     adapter_modes: dict[str, str]
 
 
-def checked(name: str, probe: Callable[[], bool]) -> bool:
+class ApiError(BaseModel):
+    code: str
+    message: str
+    detail: dict[str, object]
+    request_id: str
+
+
+def identify_request(request: Request) -> str:
+    identifier: str = (
+        getattr(request.state, "request_id", None)
+        or request.headers.get("x-request-id")
+        or uuid4().hex
+    )
+    request.state.request_id = identifier
+    return identifier
+
+
+def error_response(
+    request: Request,
+    status: int,
+    code: str,
+    message: str,
+    detail: dict[str, object],
+    headers: Mapping[str, str] | None = None,
+) -> JSONResponse:
+    identifier = identify_request(request)
+    body = ApiError(code=code, message=message, detail=detail, request_id=identifier)
+    response = JSONResponse(body.model_dump(mode="json"), status_code=status, headers=headers)
+    response.headers["X-Request-ID"] = identifier
+    return response
+
+
+async def checked(name: str, probe: Awaitable[bool]) -> bool:
     try:
-        return probe()
+        return await probe
     except Exception as error:
         # Driver exception text may contain credentials or internal endpoints.
         log.warning("Readiness check failed for %s (%s)", name, type(error).__name__)
@@ -54,11 +90,18 @@ def create_app(settings: Settings | None = None, probes: ReadinessProbes | None 
         lifespan=lifespan,
         docs_url=None,
         redoc_url=None,
+        responses={
+            status: {
+                "model": ApiError,
+                "headers": {"X-Request-ID": {"required": True, "schema": {"type": "string"}}},
+            }
+            for status in (404, 405, 422, 500)
+        },
     )
 
     @api.middleware("http")
     async def identify(request: Request, call_next: RequestResponseEndpoint) -> Response:
-        token = request_id.set(request.headers.get("x-request-id") or uuid4().hex)
+        token = request_id.set(identify_request(request))
         try:
             response = await call_next(request)
             response.headers["X-Request-ID"] = request_id.get()
@@ -67,6 +110,32 @@ def create_app(settings: Settings | None = None, probes: ReadinessProbes | None 
         finally:
             request_id.reset(token)
 
+    @api.exception_handler(HTTPException)
+    async def http_error(request: Request, exc: HTTPException) -> JSONResponse:
+        phrase = (
+            HTTPStatus(exc.status_code).phrase if exc.status_code in HTTPStatus else "HTTP error"
+        )
+        if exc.status_code >= 500:
+            message = phrase
+            detail: dict[str, object] = {}
+        else:
+            message = exc.detail if isinstance(exc.detail, str) else phrase
+            detail = exc.detail if isinstance(exc.detail, dict) else {}
+        return error_response(
+            request, exc.status_code, f"HTTP_{exc.status_code}", message, detail, exc.headers
+        )
+
+    @api.exception_handler(RequestValidationError)
+    async def validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
+        errors = [{key: error[key] for key in ("loc", "msg", "type")} for error in exc.errors()]
+        return error_response(
+            request, 422, "VALIDATION_ERROR", "Request validation failed", {"errors": errors}
+        )
+
+    @api.exception_handler(Exception)
+    async def unexpected_error(request: Request, exc: Exception) -> JSONResponse:
+        return error_response(request, 500, "INTERNAL_SERVER_ERROR", "Internal server error", {})
+
     @api.get("/healthz")
     def healthz() -> Liveness:
         return Liveness()
@@ -74,9 +143,9 @@ def create_app(settings: Settings | None = None, probes: ReadinessProbes | None 
     @api.get("/readyz", responses={503: {"model": Readiness, "description": "Dependency degraded"}})
     async def readyz(response: Response) -> Readiness:
         pg, redis, storage = await asyncio.gather(
-            asyncio.to_thread(checked, "pg", checks.pg),
-            asyncio.to_thread(checked, "redis", checks.redis),
-            asyncio.to_thread(checked, "storage", checks.storage),
+            checked("pg", checks.pg()),
+            checked("redis", asyncio.to_thread(checks.redis)),
+            checked("storage", asyncio.to_thread(checks.storage)),
         )
         ready = pg and redis and storage
         response.status_code = 200 if ready else 503

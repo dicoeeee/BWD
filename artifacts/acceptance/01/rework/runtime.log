@@ -1,0 +1,8 @@
+BWD_API_PORT=18081 make api-dev
+GET /readyz 200 {"status":"ready","pg":true,"redis":true,"storage":true,"adapter_modes":{"ba":"mock","code_host":"mock","platform_a":"mock","eval_service":"mock","corp_wiki":"mock","agent_runtime":"stub","skill_harness":"mini_fixture","storage":"minio","kb_git":"local_bare","auth":"mock_header"}}
+POST /healthz 405 {"code":"HTTP_405","message":"Method Not Allowed","detail":{},"request_id":"ticket-01-review"}
+GET /review-missing 404 {"code":"HTTP_404","message":"Not Found","detail":{},"request_id":"ticket-01-review"}
+Readiness check failed for pg (TimeoutError)
+Established PG -> SELECT 1 response withheld. /healthz 200 while waiting. /readyz 503 in 2.009s (deadline 2s); peer observed TCP EOF. {"status":"degraded","pg":false,"redis":true,"storage":true,"adapter_modes":{"ba":"mock","code_host":"mock","platform_a":"mock","eval_service":"mock","corp_wiki":"mock","agent_runtime":"stub","skill_harness":"mini_fixture","storage":"minio","kb_git":"local_bare","auth":"mock_header"}}
+-m celery -A bwd.apps.worker.main:app worker --pool=prefork --pool-start-method=spawn --concurrency=2 --loglevel=INFO --hostname=ticket01-review@%h -Q bwd-ticket01-review --include=review_logging_task
+Redis worker output: 14/14 JSON lines, 0 plaintext. Parent PID 10983; 2 spawned PIDs [10985, 10986]. Task context, redirected stdout and shutdown verified.

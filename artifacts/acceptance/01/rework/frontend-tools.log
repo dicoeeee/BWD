@@ -1,0 +1,10 @@
+Fresh shell's system Node: v25.7.0
+Make shell: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/node/bin/node v22.23.3
+pnpm --dir web exec node -p 'process.execPath + " " + process.version'
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/node/bin/node v22.23.3
+Without a pinned local or system Node: BWD requires Node v22.23.3 (current: v25.7.0). Select it in your shell or install the matching distribution at .local_runtime/node/bin/node.
+pnpm --dir web exec playwright test --list
+Listing tests:
+  ticket01-discovery.spec.ts:2:1 › 01 discovery under v22.23.3
+Total: 1 test in 1 file
+Temporary e2e spec reverted.

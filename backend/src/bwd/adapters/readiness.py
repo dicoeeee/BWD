@@ -1,7 +1,10 @@
+import asyncio
 from urllib.parse import urlsplit
 
 import psycopg
 from minio import Minio
+from psycopg import generators, pq, waiting
+from psycopg.pq.abc import PGresult
 from redis import Redis
 from redis.backoff import NoBackoff
 from redis.retry import Retry
@@ -14,14 +17,27 @@ class InfrastructureProbes:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
 
-    def pg(self) -> bool:
+    async def pg(self) -> bool:
         timeout = self.settings.probe_timeout_seconds
-        with psycopg.connect(
-            self.settings.postgres_dsn,
-            connect_timeout=timeout,
-            options=f"-c statement_timeout={timeout * 1000}",
-        ) as connection:
-            return connection.execute("SELECT 1").fetchone() == (1,)
+        async with asyncio.timeout(timeout):
+            connection = await psycopg.AsyncConnection.connect(
+                self.settings.postgres_dsn,
+                autocommit=True,
+                connect_timeout=timeout,
+                options=f"-c statement_timeout={timeout * 1000}",
+            )
+            try:
+                # A disposable connection can close immediately. High-level cursor cancellation
+                # would first wait for an acknowledgement from the unresponsive server.
+                pg = connection.pgconn
+                pg.send_query(b"SELECT 1")
+                result: PGresult
+                (result,) = await waiting.wait_async(
+                    generators.execute(pg), pg.socket, interval=timeout
+                )
+                return result.status == pq.ExecStatus.TUPLES_OK and result.get_value(0, 0) == b"1"
+            finally:
+                await connection.close()
 
     def redis(self) -> bool:
         timeout = self.settings.probe_timeout_seconds

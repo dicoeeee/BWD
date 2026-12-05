@@ -1,9 +1,16 @@
+import os
 from pathlib import Path
-from typing import Literal
+from typing import Literal, cast
 from urllib.parse import quote
 
 from pydantic import AnyHttpUrl, Field, SecretStr
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import (
+    BaseSettings,
+    EnvSettingsSource,
+    InitSettingsSource,
+    PydanticBaseSettingsSource,
+    SettingsConfigDict,
+)
 
 ROOT = Path(__file__).resolve().parents[4]
 AdapterMode = Literal["mock", "enterprise"]
@@ -21,6 +28,10 @@ ADAPTER_DEFAULTS = {
     "kb_git": ("local_bare", "enterprise_git"),
     "auth": ("mock_header", "enterprise_sso"),
 }
+
+
+class EmptyAdapterEnvSettingsSource(InitSettingsSource):
+    """Named source so process-empty adapter resets stay distinct in diagnostics."""
 
 
 class Settings(BaseSettings):
@@ -62,11 +73,38 @@ class Settings(BaseSettings):
     api_host: str = "127.0.0.1"
     api_port: int = Field(default=8000, gt=0, le=65535)
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
-    kb_model_mode: Literal["stub", "local"] = "stub"
+    kb_model_mode: Literal["stub", "local_onnx"] = "stub"
     kb_model_dir: Path = ROOT / ".local_runtime/models"
     kb_model_sha256: str | None = None
     kb_reranker_sha256: str | None = None
     demo_git_dir: Path = ROOT / ".local_runtime/kb-repos"
+
+    @classmethod
+    def settings_customise_sources(
+        cls,
+        settings_cls: type[BaseSettings],
+        init_settings: PydanticBaseSettingsSource,
+        env_settings: PydanticBaseSettingsSource,
+        dotenv_settings: PydanticBaseSettingsSource,
+        file_secret_settings: PydanticBaseSettingsSource,
+    ) -> tuple[PydanticBaseSettingsSource, ...]:
+        # env_ignore_empty handles blank paths/DSNs. Preserve explicit per-adapter resets
+        # above dotenv and secrets, while keeping constructor values at highest priority.
+        env = cast(EnvSettingsSource, env_settings)
+        normalize = str if env.case_sensitive else str.lower
+        raw = {normalize(key): value for key, value in os.environ.items()}
+        cleared = {
+            field: None
+            for field in cls.model_fields
+            if field.endswith("_adapter") and raw.get(normalize(f"{env.env_prefix}{field}")) == ""
+        }
+        return (
+            init_settings,
+            EmptyAdapterEnvSettingsSource(settings_cls, cleared),
+            env_settings,
+            dotenv_settings,
+            file_secret_settings,
+        )
 
     @property
     def adapter_modes(self) -> dict[str, str]:

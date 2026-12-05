@@ -1,0 +1,139 @@
+Legal adapter-internal and same-feature type imports
+  backend/src/bwd/adapters/mock/review_fixture.py: from bwd.adapters.readiness import InfrastructureProbes as InfrastructureProbes
+  web/src/features/kb/review_target.ts: export type T = string;
+export const value = "fixture";
+  web/src/features/kb/review_fixture.ts: export type Allowed = import("./review_target").T;
+$ make arch-check
+Contracts: 7 kept, 0 broken.
+7 passed in 0.01s
+Success: no issues found in 40 source files
+exit 0
+  Reverted all temporary files.
+
+1. API directly imports an adapter
+  backend/src/bwd/apps/api/review_fixture.py: from bwd.adapters.readiness import InfrastructureProbes as InfrastructureProbes
+$ make arch-check
+Only bootstrap wires adapters BROKEN
+Contracts: 6 kept, 1 broken.
+exit 2
+  Reverted all temporary files.
+
+2. API imports an adapter via a helper
+  backend/src/bwd/apps/api/review_fixture.py: from bwd.apps import review_fixture as review_fixture
+  backend/src/bwd/apps/review_fixture.py: from bwd.adapters.readiness import InfrastructureProbes as InfrastructureProbes
+$ make arch-check
+Only bootstrap wires adapters BROKEN
+Contracts: 6 kept, 1 broken.
+- bwd.apps.review_fixture -> bwd.adapters.readiness (l.1)
+exit 2
+  Reverted all temporary files.
+
+3. Cross-domain private import
+  backend/src/bwd/domains/evaluation/review_fixture.py: from bwd.domains.kb import _internal as _internal
+$ make arch-check
+Only domain facades expose domain internals BROKEN
+Contracts: 6 kept, 1 broken.
+exit 2
+  Reverted all temporary files.
+
+4. Reverse domain order
+  backend/src/bwd/domains/evaluation/review_fixture.py: from bwd.domains.workbench import facade as facade
+$ make arch-check
+Domain hierarchy and independent peer domains BROKEN
+Contracts: 6 kept, 1 broken.
+exit 2
+  Reverted all temporary files.
+
+5. Cross-feature static import, re-export and dynamic import
+  web/src/features/workbench/review_target.ts: export type T = string;
+export const value = "fixture";
+  web/src/features/kb/review_fixture.ts: import { value } from "@/features/workbench/review_target";
+export { value };
+export { value as other } from "../workbench/review_target";
+export const load = () => import("../workbench/review_target");
+$ make arch-check
+Contracts: 7 kept, 0 broken.
+  1:23  error  No rule allowing this dependency was found. File is of type 'feature'. Dependency is of type 'feature'  boundaries/element-types
+  3:32  error  No rule allowing this dependency was found. File is of type 'feature'. Dependency is of type 'feature'  boundaries/element-types
+  4:34  error  No rule allowing this dependency was found. File is of type 'feature'. Dependency is of type 'feature'  boundaries/element-types
+✖ 3 problems (3 errors, 0 warnings)
+exit 2
+  Reverted all temporary files.
+
+6. Domain imports minio
+  backend/src/bwd/domains/kb/_internal/review_fixture.py: import minio as minio
+$ make arch-check
+Domains use ports for external infrastructure BROKEN
+Contracts: 6 kept, 1 broken.
+-   bwd.domains.kb._internal.review_fixture -> minio (l.1)
+exit 2
+PYTEST_ADDOPTS=tests/arch/test_layer_boundaries.py::test_domains_use_ports_for_external_infrastructure
+$ make test
+______________ test_domains_use_ports_for_external_infrastructure ______________
+    def test_domains_use_ports_for_external_infrastructure(graph: grimp.ImportGraph) -> None:
+FAILED tests/arch/test_layer_boundaries.py::test_domains_use_ports_for_external_infrastructure
+1 failed in 0.02s
+exit 2
+  Reverted all temporary files.
+
+7. Domain indirectly imports Redis
+  backend/src/bwd/domains/kb/_internal/review_fixture.py: from bwd.kernel import review_fixture as review_fixture
+  backend/src/bwd/kernel/review_fixture.py: import redis as redis
+$ make arch-check
+Domains use ports for external infrastructure BROKEN
+Contracts: 6 kept, 1 broken.
+    bwd.kernel.review_fixture -> redis (l.1)
+exit 2
+PYTEST_ADDOPTS=tests/arch/test_layer_boundaries.py::test_domains_use_ports_for_external_infrastructure
+$ make test
+______________ test_domains_use_ports_for_external_infrastructure ______________
+    def test_domains_use_ports_for_external_infrastructure(graph: grimp.ImportGraph) -> None:
+FAILED tests/arch/test_layer_boundaries.py::test_domains_use_ports_for_external_infrastructure
+1 failed in 0.02s
+exit 2
+  Reverted all temporary files.
+
+8. CLI imports Celery
+  backend/src/bwd/apps/cli/review_fixture.py: import celery as celery
+$ make arch-check
+CLI uses HTTP or MCP BROKEN
+Contracts: 6 kept, 1 broken.
+-   bwd.apps.cli.review_fixture -> celery (l.1)
+exit 2
+PYTEST_ADDOPTS=tests/arch/test_layer_boundaries.py::test_cli_is_lightweight_even_through_helpers
+$ make test
+_________________ test_cli_is_lightweight_even_through_helpers _________________
+    def test_cli_is_lightweight_even_through_helpers(graph: grimp.ImportGraph) -> None:
+FAILED tests/arch/test_layer_boundaries.py::test_cli_is_lightweight_even_through_helpers
+1 failed in 0.02s
+exit 2
+  Reverted all temporary files.
+
+9. CLI imports Redis
+  backend/src/bwd/apps/cli/review_fixture.py: import redis as redis
+$ make arch-check
+CLI uses HTTP or MCP BROKEN
+Contracts: 6 kept, 1 broken.
+-   bwd.apps.cli.review_fixture -> redis (l.1)
+exit 2
+PYTEST_ADDOPTS=tests/arch/test_layer_boundaries.py::test_cli_is_lightweight_even_through_helpers
+$ make test
+_________________ test_cli_is_lightweight_even_through_helpers _________________
+    def test_cli_is_lightweight_even_through_helpers(graph: grimp.ImportGraph) -> None:
+FAILED tests/arch/test_layer_boundaries.py::test_cli_is_lightweight_even_through_helpers
+1 failed in 0.02s
+exit 2
+  Reverted all temporary files.
+
+10. Cross-feature TSImportType
+  web/src/features/workbench/review_target.ts: export type T = string;
+export const value = "fixture";
+  web/src/features/kb/review_fixture.ts: export type Forbidden = import("../workbench/review_target").T;
+$ make arch-check
+Contracts: 7 kept, 0 broken.
+  1:32  error  No rule allowing this dependency was found. File is of type 'feature'. Dependency is of type 'feature'  boundaries/element-types
+✖ 1 problem (1 error, 0 warnings)
+exit 2
+  Reverted all temporary files.
+
+10/10 violations rejected, including all four independent grimp checks. Fixtures reverted.

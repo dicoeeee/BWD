@@ -7,7 +7,7 @@ const baseURL = `http://${env.BWD_WEB_HOST || "127.0.0.1"}:${env.BWD_WEB_PORT ||
 // Image prerequisites: matching offline Chromium, its Linux shared libraries,
 // and Noto Sans CJK SC or WenQuanYi Micro Hei. Visual specs begin at Ticket 13.
 export default defineConfig({
-  testDir: "./tests",
+  testDir: "./e2e",
   webServer: { command: "pnpm dev", url: baseURL, reuseExistingServer: !process.env.CI },
   use: {
     ...devices["Desktop Chrome"],

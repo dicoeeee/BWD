@@ -1,0 +1,14 @@
+{"time": "2026-12-04T08:39:59.099321+00:00", "level": "INFO", "logger": "multiprocessing", "message": "allocating a new mmap of length 16384", "request_id": "-", "pid": 10983}
+{"time": "2026-12-04T08:39:59.125753+00:00", "level": "INFO", "logger": "celery.worker.consumer.connection", "message": "Connected to redis://:**@127.0.0.1:26379/0", "request_id": "-", "pid": 10983}
+{"time": "2026-12-04T08:39:59.128274+00:00", "level": "INFO", "logger": "celery.worker.consumer.mingle", "message": "mingle: searching for neighbors", "request_id": "-", "pid": 10983}
+{"time": "2026-12-04T08:39:59.206445+00:00", "level": "INFO", "logger": "multiprocessing", "message": "child process 10985 calling self.run()", "request_id": "-", "pid": 10985}
+{"time": "2026-12-04T08:39:59.208901+00:00", "level": "INFO", "logger": "bwd.apps.worker.main", "message": "SpawnPoolWorker-1 initialized", "request_id": "-", "pid": 10985}
+{"time": "2026-12-04T08:39:59.215371+00:00", "level": "INFO", "logger": "multiprocessing", "message": "child process 10986 calling self.run()", "request_id": "-", "pid": 10986}
+{"time": "2026-12-04T08:39:59.217519+00:00", "level": "INFO", "logger": "bwd.apps.worker.main", "message": "SpawnPoolWorker-2 initialized", "request_id": "-", "pid": 10986}
+{"time": "2026-12-04T08:40:00.140178+00:00", "level": "INFO", "logger": "celery.worker.consumer.mingle", "message": "mingle: all alone", "request_id": "-", "pid": 10983}
+{"time": "2026-12-04T08:40:00.169494+00:00", "level": "INFO", "logger": "celery.apps.worker", "message": "ticket01-review@zhujiayideMacBook-Pro.local ready.", "request_id": "-", "pid": 10983}
+{"time": "2026-12-04T08:40:00.353771+00:00", "level": "INFO", "logger": "celery.worker.strategy", "message": "Task ticket01.acceptance.log[0d27d67f-d42f-4169-93d6-f8e9b0cecdcf] received", "request_id": "-", "pid": 10983}
+{"time": "2026-12-04T08:40:00.354150+00:00", "level": "INFO", "logger": "review_logging_task", "message": "fixture message", "request_id": "-", "pid": 10986, "healing_task_id": "ticket-01-fixture"}
+{"time": "2026-12-04T08:40:00.354216+00:00", "level": "WARNING", "logger": "celery.redirected", "message": "pool stdout with a \"quote\"", "request_id": "-", "pid": 10986}
+{"time": "2026-12-04T08:40:00.355691+00:00", "level": "INFO", "logger": "celery.app.trace", "message": "Task ticket01.acceptance.log[0d27d67f-d42f-4169-93d6-f8e9b0cecdcf] succeeded in 0.0015822079731151462s: None", "request_id": "-", "pid": 10986}
+{"time": "2026-12-04T08:40:00.563599+00:00", "level": "INFO", "logger": "celery.worker", "message": "worker: Warm shutdown (MainProcess)", "request_id": "-", "pid": 10983}
