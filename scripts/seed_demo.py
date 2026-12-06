@@ -10,12 +10,14 @@ from tempfile import TemporaryDirectory, gettempdir
 from typing import Any
 from urllib.parse import quote, urlsplit
 
-from sqlalchemy import Connection
+from sqlalchemy import Connection, delete, func, select, update
 from sqlalchemy.dialects.postgresql import insert
 
 from bwd.apps.bootstrap import build_storage
+from bwd.domains.collector.facade import SYNC_BA_JOB
 from bwd.kernel.db import Base, create_db_engine
 from bwd.kernel.digests import compute_lineage_id
+from bwd.kernel.models.collector import RoundAttempt, RoundClassification, SyncCursor
 from bwd.kernel.settings import ROOT, Settings
 from bwd.ports.storage import ObjectStoragePort
 
@@ -173,6 +175,16 @@ def seed_product(
         item["healing_task_id"] = task_id
         item["artifacts_uris"] = {k: uris[v] for k, v in item["artifacts_uris"].items()}
         write_row(conn, "healing_rounds", item, reset)
+        if reset:
+            conn.execute(
+                delete(RoundClassification).where(
+                    RoundClassification.healing_task_id == task_id,
+                    RoundClassification.round_no == item["round_no"],
+                )
+            )
+            conn.execute(
+                delete(RoundAttempt).where(RoundAttempt.invocation_id == item["invocation_id"])
+            )
     mr["click_apply_event"] = ba["click_apply_event"]
     mr["human_net_diff_uri"] = uris[mr["human_net_diff_uri"]]
     for entry in mr["repo_diff_ranges"]:
@@ -193,6 +205,14 @@ def seed(settings: Settings, reset: bool) -> None:
         with engine.begin() as conn:
             conn.exec_driver_sql("SET LOCAL search_path = public")
             conn.exec_driver_sql("SELECT pg_advisory_xact_lock(hashtext('bwd:seed'))")
+            if reset and settings.adapter_modes["ba"] == "mock":
+                # Fixture timestamps stay fixed. Replay BA after resetting the demo rows.
+                conn.execute(select(func.pg_advisory_xact_lock(func.hashtext(SYNC_BA_JOB))))
+                conn.execute(
+                    update(SyncCursor)
+                    .where(SyncCursor.job_name == SYNC_BA_JOB)
+                    .values(cursor=None, updated_at=func.now())
+                )
             for row in patterns:
                 if not row["pattern_id"].startswith("PAT-DEMO-"):
                     raise ValueError("Expected a demo pattern ID")

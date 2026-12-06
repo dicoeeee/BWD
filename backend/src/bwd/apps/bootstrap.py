@@ -24,6 +24,7 @@ from bwd.adapters.mock.platform_a import PlatformAMock
 from bwd.adapters.mock.skill_harness import MiniFixtureHarness
 from bwd.adapters.mock.storage import MinioStorage
 from bwd.adapters.readiness import InfrastructureProbes
+from bwd.domains.collector.facade import Collector
 from bwd.kernel.db import create_db_engine
 from bwd.kernel.settings import Settings
 from bwd.ports.agent_runtime import AgentRuntimePort
@@ -45,6 +46,22 @@ def build_probes(settings: Settings) -> ReadinessProbes:
 
 def build_storage(settings: Settings) -> ObjectStoragePort:
     return MinioStorage(settings) if settings.adapter_modes["storage"] == "minio" else S3Storage()
+
+
+def build_auth(settings: Settings) -> AuthIdentityPort:
+    return MockHeaderAuth() if settings.adapter_modes["auth"] == "mock_header" else EnterpriseSso()
+
+
+def build_ba(settings: Settings) -> BaPlatformPort:
+    if settings.adapter_modes["ba"] == "mock":
+        return BaPlatformMock(settings.fixtures_dir / "ba_and_mr_samples")
+    return EnterpriseBa()
+
+
+def build_collector(settings: Settings, *, engine: Engine | None = None) -> Collector:
+    return Collector(
+        engine or create_db_engine(settings), build_ba(settings), build_storage(settings)
+    )
 
 
 @dataclass(frozen=True)
@@ -87,7 +104,7 @@ def build_ports(settings: Settings, *, engine: Engine | None = None) -> Ports:
     else:
         agent = EnterpriseAgentAdapter()
     return Ports(
-        ba=BaPlatformMock(samples) if modes["ba"] == "mock" else EnterpriseBa(),
+        ba=build_ba(settings),
         code_host=CodeHostMrMock(samples) if modes["code_host"] == "mock" else EnterpriseCodeHost(),
         platform_a=PlatformAMock(package)
         if modes["platform_a"] == "mock"
@@ -102,5 +119,5 @@ def build_ports(settings: Settings, *, engine: Engine | None = None) -> Ports:
         kb_git=LocalBareGit(settings.demo_git_dir)
         if modes["kb_git"] == "local_bare"
         else EnterpriseGit(),
-        auth=MockHeaderAuth() if modes["auth"] == "mock_header" else EnterpriseSso(),
+        auth=build_auth(settings),
     )

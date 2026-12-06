@@ -1,0 +1,62 @@
+from functools import cache
+from typing import Annotated, Literal
+
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from pydantic import BaseModel, ConfigDict
+
+from bwd.apps import bootstrap
+from bwd.domains.collector.facade import Collector, DetailFilter, TaskDetail, TaskFilter, TaskPage
+from bwd.kernel.auth import TrustedCallerIdentity
+from bwd.kernel.errors import ForbiddenError
+from bwd.kernel.settings import Settings
+
+
+class SyncRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class SyncAccepted(BaseModel):
+    status: Literal["accepted"] = "accepted"
+
+
+def collector_routes(settings: Settings) -> APIRouter:
+    router = APIRouter(prefix="/api/v1")
+    auth = bootstrap.build_auth(settings)
+
+    def caller(request: Request) -> TrustedCallerIdentity:
+        return auth.resolve_caller(request.headers)
+
+    def reviewer(identity: Annotated[TrustedCallerIdentity, Depends(caller)]) -> None:
+        if not identity.is_bwd_reviewer:
+            raise ForbiddenError("Reviewer required")
+
+    @cache
+    def collector() -> Collector:
+        return bootstrap.build_collector(settings)
+
+    @router.post("/collector/sync/ba", status_code=202, dependencies=[Depends(reviewer)])
+    def trigger_sync(request: Request, body: SyncRequest | None = None) -> SyncAccepted:
+        """Queue the global BA sync. Only BWD reviewers can trigger it."""
+        if request.query_params:
+            raise HTTPException(422, "BA sync accepts no parameters")
+        from bwd.apps.worker.main import sync_ba
+
+        sync_ba.delay()
+        return SyncAccepted()
+
+    @router.get("/audit/tasks")
+    def list_tasks(
+        identity: Annotated[TrustedCallerIdentity, Depends(caller)],
+        query: Annotated[TaskFilter, Query()],
+    ) -> TaskPage:
+        return collector().list_tasks(identity, query)
+
+    @router.get("/audit/tasks/{healing_task_id}")
+    def get_task(
+        healing_task_id: str,
+        identity: Annotated[TrustedCallerIdentity, Depends(caller)],
+        query: Annotated[DetailFilter, Query()],
+    ) -> TaskDetail:
+        return collector().get_task(identity, healing_task_id, query)
+
+    return router

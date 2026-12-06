@@ -1,0 +1,191 @@
+"""Reconcile one BA bundle. The caller owns the page transaction."""
+
+import hashlib
+import json
+from datetime import UTC, datetime
+from typing import Any
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from bwd.kernel.digests import compute_lineage_id
+from bwd.kernel.enums import SchedulerExitReason
+from bwd.kernel.errors import ConflictError, NotFoundError
+from bwd.kernel.models.collector import HealingRound, HealingTask, RoundAttempt, RoundClassification
+from bwd.ports.ba import BaPlatformPort, BaRound, BaTaskBundle
+from bwd.ports.storage import ObjectStoragePort
+
+from .report import parse_report
+from .views import Attempt, Classification
+
+
+class Archive:
+    """Content-addressed writes cannot damage an earlier page on rollback or replay."""
+
+    def __init__(self, ba: BaPlatformPort, storage: ObjectStoragePort, task_id: str):
+        self.ba = ba
+        self.storage = storage
+        self.prefix = "collector/ba/" + hashlib.sha256(task_id.encode()).hexdigest()
+        self.uris: dict[str, str] = {}
+
+    def save(self, ref: str, data: bytes) -> str:
+        if ref not in self.uris:
+            key = f"{self.prefix}/{hashlib.sha256(data).hexdigest()}"
+            self.uris[ref] = self.storage.put_bytes(key, data)
+        return self.uris[ref]
+
+    def uri(self, ref: str) -> str:
+        if ref not in self.uris:
+            self.save(ref, self.ba.fetch_artifact_bytes(ref))
+        return self.uris[ref]
+
+
+def _assign(
+    row: HealingTask | HealingRound | RoundAttempt | RoundClassification,
+    fields: dict[str, Any],
+) -> None:
+    changes = {k: v for k, v in fields.items() if getattr(row, k) != v}
+    for name, value in changes.items():
+        setattr(row, name, value)
+    if changes and isinstance(row, (HealingTask, HealingRound)):
+        row.updated_at = datetime.now(UTC)
+
+
+def _host_attempts(data: bytes, invocation_id: str) -> list[Attempt]:
+    records = json.loads(data)
+    if isinstance(records, dict):
+        records = records["attempts"]
+    if not isinstance(records, list):
+        raise ValueError("Expected a list of BA attempts")
+    attempts = []
+    for record in records:
+        if record.get("invocation_id", invocation_id) != invocation_id:
+            raise ConflictError("BA attempt belongs to another invocation")
+        attempts.append(Attempt.model_validate(record))
+    if len({a.attempt_idx for a in attempts}) != len(attempts):
+        raise ConflictError("Duplicate BA attempt index")
+    return attempts
+
+
+def _save_attempts(db: Session, invocation_id: str, attempts: list[Attempt]) -> None:
+    query = select(RoundAttempt).filter_by(invocation_id=invocation_id)
+    existing = {row.attempt_idx: row for row in db.scalars(query)}
+    for attempt in attempts:
+        values = attempt.model_dump(mode="json")
+        row = existing.pop(attempt.attempt_idx, None)
+        if row is None:
+            db.add(RoundAttempt(invocation_id=invocation_id, **values))
+        else:
+            _assign(row, values)
+    for obsolete in existing.values():
+        db.delete(obsolete)
+
+
+def _save_classifications(
+    db: Session, task_id: str, round_no: int, classifications: list[Classification]
+) -> None:
+    query = select(RoundClassification).filter_by(healing_task_id=task_id, round_no=round_no)
+    existing = {row.failure_object_idx: row for row in db.scalars(query)}
+    for obj in classifications:
+        values = obj.model_dump(mode="json")
+        row = existing.pop(obj.failure_object_idx, None)
+        if row is None:
+            db.add(RoundClassification(healing_task_id=task_id, round_no=round_no, **values))
+        else:
+            _assign(row, values)
+    for obsolete in existing.values():
+        db.delete(obsolete)
+
+
+def _save_round(db: Session, archive: Archive, task_id: str, item: BaRound) -> None:
+    row = db.get(HealingRound, (task_id, item.round_no))
+    if row and row.invocation_id != item.invocation_id:
+        raise ConflictError("BA changed the invocation of an archived round")
+
+    uris = dict(row.artifacts_uris) if row else {}
+    report = None
+    attempts = None
+    for name, ref in item.artifact_refs.items():
+        if name == "report":
+            try:
+                data = archive.ba.fetch_artifact_bytes(ref)
+            except NotFoundError:
+                if item.scheduler_exit_reason == SchedulerExitReason.TIMEOUT_30M:
+                    continue
+                raise
+            archived = archive.save(ref, data)
+            parsed = parse_report(data)
+            if parsed.invocation_id is not None and parsed.invocation_id != item.invocation_id:
+                uris["mismatched_report"] = archived
+                continue
+            uris[name] = archived
+            report = parsed
+        elif name == "attempts":
+            data = archive.ba.fetch_artifact_bytes(ref)
+            uris[name] = archive.save(ref, data)
+            attempts = _host_attempts(data, item.invocation_id)
+        else:
+            uris[name] = archive.uri(ref)
+
+    values = item.model_dump(
+        mode="json", exclude_unset=True, exclude={"artifact_refs", "agent_report_outcome"}
+    )
+    values.update(artifacts_uris=uris, report_missing="report" not in uris)
+    if report is not None:
+        values.update(
+            agent_report_outcome=report.outcome.value if report.outcome else None,
+            parsed_report_sections=report.sections,
+        )
+    elif "report" not in uris:
+        values["agent_report_outcome"] = None
+
+    if row is None:
+        row = HealingRound(healing_task_id=task_id, **values)
+        db.add(row)
+    else:
+        _assign(row, values)
+    db.flush()
+
+    if report is not None:
+        _save_classifications(db, task_id, item.round_no, report.classifications)
+        if "attempts" not in uris:
+            attempts = report.attempts(row.candidate_fingerprint, uris["report"])
+    if attempts is not None:
+        _save_attempts(db, item.invocation_id, attempts)
+
+
+def save_bundle(
+    db: Session, ba: BaPlatformPort, storage: ObjectStoragePort, bundle: BaTaskBundle
+) -> None:
+    task = bundle.task
+    key = task.healing_task_id
+    row = db.get(HealingTask, key)
+    if row:
+        if (row.product_id, row.project_id) != (task.product_id, task.project_id):
+            raise ConflictError("BA changed the scope of an archived task")
+        # Reconcile equal timestamps too: seed data may predate BA's corrections.
+        if row.ba_updated_at and row.ba_updated_at > task.ba_updated_at:
+            return
+
+    archive = Archive(ba, storage, key)
+    fp = task.repro_env_meta.expected_failure_fingerprint if task.repro_env_meta else ""
+    values = task.model_dump(mode="json")
+    values.update(
+        lineage_id=compute_lineage_id(
+            task.product_id, key, task.repo_id, task.mr_iid, " ".join(fp.split())
+        ),
+        ba_updated_at=task.ba_updated_at,
+        task_started_at=task.task_started_at,
+        task_finished_at=task.task_finished_at,
+    )
+    if task.repo_id and task.mr_iid:
+        values["mr_ref"] = f"{task.repo_id}!{task.mr_iid}"
+    if task.candidate_diff_uri is not None:
+        values["candidate_diff_uri"] = archive.uri(task.candidate_diff_uri)
+    if row is None:
+        db.add(HealingTask(**values))
+    else:
+        _assign(row, values)
+    db.flush()
+    for item in bundle.rounds:
+        _save_round(db, archive, key, item)

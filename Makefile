@@ -33,7 +33,7 @@ api-dev:
 	$(PY) python -m bwd.apps.api.main
 
 worker-dev:
-	$(PY) celery -A bwd.apps.worker.main:app worker --loglevel=INFO
+	$(PY) celery -A bwd.apps.worker.main:app worker --beat --scheduler=celery.beat:Scheduler --loglevel=INFO
 
 web-dev: web-deps
 	$(WEB) dev

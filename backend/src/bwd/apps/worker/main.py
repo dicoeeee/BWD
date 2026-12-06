@@ -1,6 +1,7 @@
 import logging
 import os
 import sys
+from functools import cache
 from typing import TextIO
 
 from celery import Celery, signals
@@ -8,7 +9,9 @@ from celery.apps import worker as celery_worker
 from celery.platforms import current_process
 from celery.utils.log import get_multiprocessing_logger
 
-from bwd.kernel.logging import JsonFormatter, configure_logging, json_handler
+from bwd.apps.bootstrap import build_collector
+from bwd.domains.collector.facade import SYNC_BA_JOB, Collector
+from bwd.kernel.logging import JsonFormatter, configure_logging, json_handler, request_id
 from bwd.kernel.settings import Settings
 
 settings = Settings()
@@ -28,6 +31,34 @@ def configure_pool_logging(_: Celery) -> None:
 app = Celery(
     "bwd", broker=settings.redis_dsn, fixups=[*Celery.builtin_fixups, configure_pool_logging]
 )
+app.conf.beat_schedule = {SYNC_BA_JOB: {"task": SYNC_BA_JOB, "schedule": 300.0}}
+
+
+@cache
+def get_collector() -> Collector:
+    # Construct DB pools and storage clients in the worker child.
+    return build_collector(settings)
+
+
+def _sync_ba() -> int:
+    token = request_id.set(sync_ba.request.id or "-")
+    try:
+        return get_collector().sync_ba()
+    except Exception as exc:
+        # Celery serializes and logs exceptions, including SQL parameters and private refs.
+        raise RuntimeError(f"BA sync failed ({type(exc).__name__})") from None
+    finally:
+        request_id.reset(token)
+
+
+sync_ba = app.task(
+    name=SYNC_BA_JOB,
+    acks_late=True,
+    ignore_result=True,
+    autoretry_for=(RuntimeError,),
+    retry_backoff=True,
+    max_retries=3,
+)(_sync_ba)
 
 
 def write_worker_notice(message: str, f: TextIO | None = None) -> None:

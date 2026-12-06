@@ -2,7 +2,7 @@
 
 - **Milestone**: M1 · Shared Engineering Data Collector
 - **Blocked by**: `03: External Ports, Fault-Injectable Mocks, icode Bridge & Contract Tests`
-- **Status**: `ready-for-agent`
+- **Status**: `done`
 - **Context to Read**: `AGENTS.md`, `contracts/db/schema.sql` (§0, §1), `contracts/enums.md` (§0, §1), `contracts/ports.md` (§1, §8), `contracts/api.md` (§2), `01_phase1_design/BWD_评测工程与既有评测服务收编改造方案.md` (§2)
 
 ## What to Build

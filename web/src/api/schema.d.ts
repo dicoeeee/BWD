@@ -4,6 +4,60 @@
  */
 
 export interface paths {
+    "/api/v1/audit/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Tasks */
+        get: operations["list_tasks_api_v1_audit_tasks_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audit/tasks/{healing_task_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Task */
+        get: operations["get_task_api_v1_audit_tasks__healing_task_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/collector/sync/ba": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Trigger Sync
+         * @description Queue the global BA sync. Only BWD reviewers can trigger it.
+         */
+        post: operations["trigger_sync_api_v1_collector_sync_ba_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/healthz": {
         parameters: {
             query?: never;
@@ -42,6 +96,11 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * AgentReportOutcome
+         * @enum {string}
+         */
+        AgentReportOutcome: "local_verified" | "repair_advised" | "unresolved";
         /** ApiError */
         ApiError: {
             /** Code */
@@ -55,6 +114,138 @@ export interface components {
             /** Request Id */
             request_id: string;
         };
+        /** ArtifactPreview */
+        ArtifactPreview: {
+            /** Text */
+            text: string;
+            /** Truncated */
+            truncated: boolean;
+            /** Uri */
+            uri: string;
+        };
+        /** AttemptView */
+        AttemptView: {
+            /** Attempt Idx */
+            attempt_idx: number;
+            /** Candidate Fingerprint */
+            candidate_fingerprint?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Decision Control */
+            decision_control?: string | null;
+            /** Evidence Ref */
+            evidence_ref?: string | null;
+            /** Invocation Id */
+            invocation_id: string;
+            /** Local Verify Result */
+            local_verify_result?: string | null;
+        };
+        /** AttributionView */
+        AttributionView: {
+            /** Attribution Type */
+            attribution_type: string;
+            /** Card Id */
+            card_id: string;
+            /** Classification Issue */
+            classification_issue: boolean;
+            /** Confidence */
+            confidence: string;
+            /** Correct Approach */
+            correct_approach: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Disposition Verdict */
+            disposition_verdict: string;
+            /** Error Fingerprint */
+            error_fingerprint: string;
+            /** Evidence Refs */
+            evidence_refs: {
+                [key: string]: unknown;
+            }[];
+            /** Failed Step */
+            failed_step: string | null;
+            /** Healing Task Id */
+            healing_task_id: string;
+            /** Human Audit Accurate */
+            human_audit_accurate: boolean | null;
+            /** Human Audit Note */
+            human_audit_note: string | null;
+            /** Improvement Target */
+            improvement_target: {
+                [key: string]: unknown;
+            } | null;
+            /** Outer Verify Gap */
+            outer_verify_gap: string | null;
+            /** Pattern Id */
+            pattern_id: string | null;
+            /** Primary Category */
+            primary_category: string;
+            /** Reused From Card Id */
+            reused_from_card_id: string | null;
+            /** Reviewed Category */
+            reviewed_category: string | null;
+            /** Root Cause */
+            root_cause: string;
+            /** Sampled For Audit Week */
+            sampled_for_audit_week: string | null;
+        };
+        /**
+         * CaseSourceType
+         * @enum {string}
+         */
+        CaseSourceType: "corp_wiki" | "bwd_kb" | "dual" | "unqueried";
+        /**
+         * ClassificationDisposition
+         * @enum {string}
+         */
+        ClassificationDisposition: "standard_flow" | "case_lookup_only" | "diagnose_then_handoff" | "diagnose_then_handoff_with_cases";
+        /** ClassificationView */
+        ClassificationView: {
+            /** All Categories */
+            all_categories: string[];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Failure Object Idx */
+            failure_object_idx: number;
+            /** Final Path */
+            final_path: string;
+            /** Healing Task Id */
+            healing_task_id: string;
+            /** Id */
+            id: number;
+            /** Initial Path */
+            initial_path: string | null;
+            /** Policy Banned */
+            policy_banned: boolean;
+            /** Primary Category */
+            primary_category: string;
+            /** Profile Id */
+            profile_id: string;
+            /** Profile Version */
+            profile_version: string;
+            /** Round No */
+            round_no: number;
+            selected_disposition: components["schemas"]["ClassificationDisposition"];
+        };
+        /**
+         * DiffExtractStatus
+         * @enum {string}
+         */
+        DiffExtractStatus: "extracted" | "not_applicable_skip" | "failed_missing";
+        /**
+         * EntryScenario
+         * @enum {string}
+         */
+        EntryScenario: "mr_pipeline" | "local_compile" | "local_log_download";
         /** Liveness */
         Liveness: {
             /**
@@ -64,6 +255,72 @@ export interface components {
              */
             status: "ok";
         };
+        /** MrBackfillView */
+        MrBackfillView: {
+            /** Candidate Fingerprint */
+            candidate_fingerprint: string | null;
+            /** Candidate Modified Files */
+            candidate_modified_files: {
+                [key: string]: unknown;
+            }[];
+            /** Click Apply At */
+            click_apply_at: string | null;
+            /** Click Apply Event */
+            click_apply_event: boolean;
+            /** Diff Similarity Score */
+            diff_similarity_score: number | null;
+            /** Failed Commit Sha */
+            failed_commit_sha: string | null;
+            /** Green Commit Sha */
+            green_commit_sha: string | null;
+            /** Healing Task Id */
+            healing_task_id: string;
+            /** Human Modified Files */
+            human_modified_files: {
+                [key: string]: unknown;
+            }[];
+            /** Human Net Diff Uri */
+            human_net_diff_uri: string | null;
+            /**
+             * Last Synced At
+             * Format: date-time
+             */
+            last_synced_at: string;
+            /** Merged At */
+            merged_at: string | null;
+            /** Merged Commit Sha */
+            merged_commit_sha: string | null;
+            /** Mr Iid */
+            mr_iid: string;
+            /** Mr Ref */
+            mr_ref: string;
+            mr_state: components["schemas"]["MrLifecycleState"];
+            /** Repo Diff Ranges */
+            repo_diff_ranges: {
+                [key: string]: unknown;
+            }[];
+            /** Repo Id */
+            repo_id: string;
+            /** Reverted At */
+            reverted_at: string | null;
+            /** Reverted Event */
+            reverted_event: boolean;
+        };
+        /**
+         * MrLifecycleState
+         * @enum {string}
+         */
+        MrLifecycleState: "open" | "merged" | "closed";
+        /**
+         * OuterFinalStatus
+         * @enum {string}
+         */
+        OuterFinalStatus: "success" | "failed" | "skip" | "no_receipt" | "not_applicable";
+        /**
+         * PostAdoptionLabel
+         * @enum {string}
+         */
+        PostAdoptionLabel: "ACCEPTED_CLICK" | "SUSPECTED_MANUAL_ADOPT" | "SUSPECTED_HUMAN_MODIFIED" | "SUSPECTED_REPLACED" | "NO_FOLLOWUP" | "N/A";
         /** Readiness */
         Readiness: {
             /** Adapter Modes */
@@ -82,6 +339,191 @@ export interface components {
             /** Storage */
             storage: boolean;
         };
+        /** RepoBaseline */
+        RepoBaseline: {
+            /** Baseline Sha */
+            baseline_sha: string;
+            /** Repo Id */
+            repo_id: string;
+            /** Repo Url */
+            repo_url: string;
+        };
+        /** RepoFileRef */
+        RepoFileRef: {
+            /** Path */
+            path: string;
+            /** Repo Id */
+            repo_id: string;
+        };
+        /** ReproEnvMeta */
+        ReproEnvMeta: {
+            /** Container Image Ref */
+            container_image_ref: string;
+            /** Expected Failure Fingerprint */
+            expected_failure_fingerprint: string;
+            /** Preexisting Dirty Files */
+            preexisting_dirty_files: (components["schemas"]["RepoFileRef"] | string)[];
+            /** Repro Build Cmd */
+            repro_build_cmd: string;
+        };
+        /** RoundView */
+        RoundView: {
+            agent_report_outcome: components["schemas"]["AgentReportOutcome"] | null;
+            /** Artifacts Uris */
+            artifacts_uris: {
+                [key: string]: string;
+            };
+            /** Candidate Fingerprint */
+            candidate_fingerprint: string | null;
+            /** Case Access Records */
+            case_access_records: {
+                [key: string]: unknown;
+            }[];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Duration Sec */
+            duration_sec: number | null;
+            /** Healing Task Id */
+            healing_task_id: string;
+            /** Invocation Id */
+            invocation_id: string;
+            /** Outer Verify Run Id */
+            outer_verify_run_id: string | null;
+            outer_verify_status: components["schemas"]["OuterFinalStatus"] | null;
+            /** Parsed Report Sections */
+            parsed_report_sections: {
+                [key: string]: string;
+            } | null;
+            /** Prev Round Memory Summary */
+            prev_round_memory_summary: string | null;
+            /** Report Missing */
+            report_missing: boolean;
+            /** Round No */
+            round_no: number;
+            scheduler_exit_reason: components["schemas"]["SchedulerExitReason"];
+            token_usage: components["schemas"]["TokenUsage"] | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /**
+         * SchedulerExitReason
+         * @enum {string}
+         */
+        SchedulerExitReason: "completed" | "timeout_30m" | "infra_error";
+        /**
+         * SkillRuntimeContext
+         * @enum {string}
+         */
+        SkillRuntimeContext: "inline_ci_job" | "local_checkout" | "terminal_repair";
+        /** SyncAccepted */
+        SyncAccepted: {
+            /**
+             * Status
+             * @default accepted
+             * @constant
+             */
+            status: "accepted";
+        };
+        /** SyncRequest */
+        SyncRequest: Record<string, never>;
+        /** TaskDetail */
+        TaskDetail: {
+            artifact_preview: components["schemas"]["ArtifactPreview"] | null;
+            /** Attempts */
+            attempts: components["schemas"]["AttemptView"][];
+            attribution_card: components["schemas"]["AttributionView"] | null;
+            /** Classifications */
+            classifications: components["schemas"]["ClassificationView"][];
+            mr_backfill: components["schemas"]["MrBackfillView"] | null;
+            /** Rounds */
+            rounds: components["schemas"]["RoundView"][];
+            task: components["schemas"]["TaskView"];
+        };
+        /** TaskPage */
+        TaskPage: {
+            /** Items */
+            items: components["schemas"]["TaskView"][];
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+            /** Total */
+            total: number;
+        };
+        /** TaskView */
+        TaskView: {
+            /** Ba Source Id */
+            ba_source_id: string | null;
+            /** Ba Updated At */
+            ba_updated_at: string | null;
+            /** Bwd Snapshot Id */
+            bwd_snapshot_id: string | null;
+            /** Candidate Diff Uri */
+            candidate_diff_uri: string | null;
+            case_source_type: components["schemas"]["CaseSourceType"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            diff_extract_status: components["schemas"]["DiffExtractStatus"];
+            entry_scenario: components["schemas"]["EntryScenario"];
+            /** Healing Task Id */
+            healing_task_id: string;
+            /** Lineage Id */
+            lineage_id: string;
+            /** Log Source */
+            log_source: string;
+            /** Mr Iid */
+            mr_iid: string | null;
+            /** Mr Ref */
+            mr_ref: string | null;
+            outer_final_status: components["schemas"]["OuterFinalStatus"];
+            post_adoption_label: components["schemas"]["PostAdoptionLabel"];
+            /** Product Id */
+            product_id: string;
+            /** Project Id */
+            project_id: string;
+            /** Release Id */
+            release_id: string | null;
+            /** Repo Baselines */
+            repo_baselines: components["schemas"]["RepoBaseline"][];
+            /** Repo Id */
+            repo_id: string | null;
+            repro_env_meta: components["schemas"]["ReproEnvMeta"] | null;
+            /** Signal Tags */
+            signal_tags: string[];
+            skill_runtime_context: components["schemas"]["SkillRuntimeContext"];
+            /** Skill Version */
+            skill_version: string;
+            /** Task Finished At */
+            task_finished_at: string | null;
+            /**
+             * Task Started At
+             * Format: date-time
+             */
+            task_started_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** TokenUsage */
+        TokenUsage: {
+            /** Cache Read Tokens */
+            cache_read_tokens: number;
+            /** Input Tokens */
+            input_tokens: number;
+            /** Output Tokens */
+            output_tokens: number;
+        };
     };
     responses: never;
     parameters: never;
@@ -91,6 +533,240 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    list_tasks_api_v1_audit_tasks_get: {
+        parameters: {
+            query?: {
+                product_id?: string | null;
+                project_id?: string | null;
+                limit?: number;
+                offset?: number;
+                release_id?: string | null;
+                case_source_type?: components["schemas"]["CaseSourceType"] | null;
+                outer_final_status?: components["schemas"]["OuterFinalStatus"] | null;
+                signal_tag?: string | null;
+                primary_category?: string | null;
+                date_from?: string | null;
+                date_to?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskPage"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    get_task_api_v1_audit_tasks__healing_task_id__get: {
+        parameters: {
+            query?: {
+                product_id?: string | null;
+                project_id?: string | null;
+                round_no?: number | null;
+                /** @description Preview a named round artifact, or task candidate_diff / human_net_diff. */
+                artifact?: string | null;
+            };
+            header?: never;
+            path: {
+                healing_task_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskDetail"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    trigger_sync_api_v1_collector_sync_ba_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SyncRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SyncAccepted"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
     healthz_healthz_get: {
         parameters: {
             query?: never;

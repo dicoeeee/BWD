@@ -25,6 +25,8 @@ def main() -> int:
                 "-A",
                 "bwd.apps.worker.main:app",
                 "worker",
+                "--beat",
+                "--scheduler=celery.beat:Scheduler",
                 "--concurrency=2",
                 "--loglevel=INFO",
             ],

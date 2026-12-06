@@ -1,0 +1,57 @@
+$ make test PYTEST_ADDOPTS="-vv tests/collector tests/test_demo_seed.py::test_sync_after_seed_uses_ba_even_at_identical_timestamp"
+cd backend && uv run --locked pytest -q
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 28 items
+
+tests/collector/test_entries.py::test_scoping_applies_before_pagination_detail_and_preview PASSED [  3%]
+tests/collector/test_entries.py::test_scoped_list_filters_and_stable_order PASSED [  7%]
+tests/collector/test_entries.py::test_global_trigger_is_reviewer_only_with_no_caller_control PASSED [ 10%]
+tests/collector/test_entries.py::test_celery_periodic_task_serializes_overlapping_triggers PASSED [ 14%]
+tests/collector/test_entries.py::test_celery_retries_a_transient_fetch_failure PASSED [ 17%]
+tests/collector/test_ingestion.py::test_two_pages_restart_and_late_report[continuous] PASSED [ 21%]
+tests/collector/test_ingestion.py::test_two_pages_restart_and_late_report[restart] PASSED [ 25%]
+tests/collector/test_ingestion.py::test_rollback_preserves_previous_page_and_artifact_bytes PASSED [ 28%]
+tests/collector/test_ingestion.py::test_checkpoint_failure_replays_committed_facts_without_churn PASSED [ 32%]
+tests/collector/test_ingestion.py::test_delayed_multi_object_report_and_correction_are_round_local PASSED [ 35%]
+tests/collector/test_ingestion.py::test_invalid_snapshot_rolls_back_whole_page[bwd_kb-Wiki-chk_bwd_snapshot_not_wiki] PASSED [ 39%]
+tests/collector/test_ingestion.py::test_invalid_snapshot_rolls_back_whole_page[unqueried-kb-1-chk_unqueried_or_wiki_has_no_bwd_snapshot] PASSED [ 42%]
+tests/collector/test_ingestion.py::test_invalid_snapshot_rolls_back_whole_page[corp_wiki-kb-1-chk_unqueried_or_wiki_has_no_bwd_snapshot] PASSED [ 46%]
+tests/collector/test_ingestion.py::test_wiki_release_and_lineage_priority PASSED [ 50%]
+tests/collector/test_ingestion.py::test_host_attempts_override_fallback_and_partial_bundle_keeps_history PASSED [ 53%]
+tests/collector/test_report.py::test_six_chapters_from_ba[alpha-local_verified-build/toolchain-False] PASSED [ 57%]
+tests/collector/test_report.py::test_six_chapters_from_ba[beta-local_verified-build/dependency-resolution-False] PASSED [ 60%]
+tests/collector/test_report.py::test_six_chapters_from_ba[gamma-repair_advised-build/dependency-resolution-True] PASSED [ 64%]
+tests/collector/test_report.py::test_independent_objects_and_coexisting_categories PASSED [ 67%]
+tests/collector/test_report.py::test_partial_report_ignores_quoted_results_and_fenced_chapters[] PASSED [ 71%]
+tests/collector/test_report.py::test_partial_report_ignores_quoted_results_and_fenced_chapters[success] PASSED [ 75%]
+tests/collector/test_report.py::test_partial_report_ignores_quoted_results_and_fenced_chapters[local_verified \u6216 unresolved] PASSED [ 78%]
+tests/collector/test_report.py::test_unbound_profile_and_ambiguous_disposition_preserve_raw_sections PASSED [ 82%]
+tests/collector/test_report.py::test_profile_version_in_chinese_and_english[upload\uff08\u7248\u672c 1\uff09] PASSED [ 85%]
+tests/collector/test_report.py::test_profile_version_in_chinese_and_english[upload\uff0cVersion 1] PASSED [ 89%]
+tests/collector/test_report.py::test_profile_version_in_chinese_and_english[upload \u7248\u672c 1] PASSED [ 92%]
+tests/collector/test_report.py::test_routes_in_chapter_three_follow_the_named_object_even_when_reordered PASSED [ 96%]
+tests/test_demo_seed.py::test_sync_after_seed_uses_ba_even_at_identical_timestamp PASSED [100%]
+
+============================== 28 passed in 4.70s ==============================
+Exit code 0
+
+工单 04 · report.py 两项 P1 返工复验
+$ source backend/.venv/bin/activate && pytest backend/tests/collector
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 35 items
+
+backend/tests/collector/test_entries.py .....                            [ 14%]
+backend/tests/collector/test_ingestion.py ..........                     [ 42%]
+backend/tests/collector/test_report.py ....................              [100%]
+
+============================== 35 passed in 2.87s ==============================
+Exit code 0

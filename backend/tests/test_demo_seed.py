@@ -10,7 +10,11 @@ import pytest
 from alembic import command
 from alembic.config import Config
 from minio import Minio
+from sqlalchemy.orm import Session
 
+from bwd.apps.bootstrap import build_auth, build_collector
+from bwd.domains.collector.facade import DetailFilter
+from bwd.kernel.models.collector import HealingRound, HealingTask, MrBackfillEvent
 from bwd.kernel.settings import ROOT, Settings
 
 
@@ -145,6 +149,62 @@ def test_reset_refuses_unmanaged_repo(tmp_path: Path) -> None:
     assert result.returncode != 0
     assert "Expected a BWD-managed bare demo repository" in result.stderr
     assert (unmanaged / "HEAD").is_file()
+
+
+def test_sync_after_seed_uses_ba_even_at_identical_timestamp(tmp_path, demo_targets):
+    engine, _, bucket = demo_targets
+    run_seed(tmp_path).check_returncode()
+    with Session(engine) as db:
+        seed = db.get(HealingTask, "demo-alpha")
+        stamp = seed.ba_updated_at
+        assert seed.outer_final_status == "failed"
+        assert db.get(HealingRound, ("demo-alpha", 2)).outer_verify_status == "failed"
+        seed.signal_tags = ["LOCAL_PASS_OUTER_FAIL"]
+        db.commit()
+    collector = build_collector(Settings(), engine=engine)
+    assert collector.sync_ba() == 5
+    assert collector.sync_ba() == 0
+    with Session(engine) as db:
+        task = db.get(HealingTask, "demo-alpha")
+        assert task.ba_updated_at == stamp and task.outer_final_status == "success"
+        assert task.signal_tags == ["LOCAL_PASS_OUTER_FAIL"]
+        first = db.get(HealingRound, ("demo-alpha", 1))
+        second = db.get(HealingRound, ("demo-alpha", 2))
+        assert first.agent_report_outcome == "local_verified"
+        assert first.outer_verify_status == "failed"
+        assert second.outer_verify_status == "success" and second.report_missing
+        assert second.agent_report_outcome is None
+        assert task.diff_extract_status == "failed_missing"
+        assert db.get(MrBackfillEvent, "demo-alpha").human_net_diff_uri.endswith("human.diff")
+        beta = db.get(HealingTask, "demo-beta")
+        assert beta.candidate_diff_uri.startswith(f"s3://{bucket}/collector/")
+    caller = build_auth(Settings()).resolve_caller({"X-BWD-User": "beta"})
+    detail = collector.get_task(caller, "demo-beta", DetailFilter(artifact="candidate_diff"))
+    assert detail.mr_backfill.mr_ref == "beta-web!42"
+    assert detail.artifact_preview.text == (
+        ROOT / "fixtures/ba_and_mr_samples/beta/candidate.diff"
+    ).read_text()
+    run_seed(tmp_path, "--reset").check_returncode()
+    with engine.connect() as conn:
+        assert (
+            conn.exec_driver_sql(
+                "SELECT count(*) FROM round_classifications "
+                "WHERE healing_task_id IN ('demo-alpha', 'demo-beta', 'demo-gamma')"
+            ).scalar_one()
+            == 0
+        )
+        assert (
+            conn.exec_driver_sql(
+                "SELECT count(*) FROM round_attempts "
+                "WHERE invocation_id IN ('demo-alpha-1', 'demo-alpha-2', 'demo-beta-1', "
+                "'demo-gamma-1')"
+            ).scalar_one()
+            == 0
+        )
+    assert collector.sync_ba() == 5
+    with Session(engine) as db:
+        assert db.get(HealingTask, "demo-alpha").outer_final_status == "success"
+        assert db.get(HealingRound, ("demo-alpha", 1)).parsed_report_sections["5"]
 
 
 def test_seed_refuses_redirected_main(tmp_path: Path) -> None:

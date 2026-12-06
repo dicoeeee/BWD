@@ -14,7 +14,9 @@ from pydantic import BaseModel
 from starlette.exceptions import HTTPException
 from starlette.middleware.base import RequestResponseEndpoint
 
+from bwd.apps.api.collector import collector_routes
 from bwd.apps.bootstrap import build_probes
+from bwd.kernel.errors import ForbiddenError, NotFoundError
 from bwd.kernel.logging import configure_logging, request_id
 from bwd.kernel.settings import Settings
 from bwd.ports.readiness import ReadinessProbes
@@ -84,20 +86,19 @@ def create_app(settings: Settings | None = None, probes: ReadinessProbes | None 
         configure_logging(config.log_level)
         yield
 
+    error_schema = {
+        "model": ApiError,
+        "headers": {"X-Request-ID": {"required": True, "schema": {"type": "string"}}},
+    }
     api = FastAPI(
         title="Build Weakness Dictionary",
         version="0.1.0",
         lifespan=lifespan,
         docs_url=None,
         redoc_url=None,
-        responses={
-            status: {
-                "model": ApiError,
-                "headers": {"X-Request-ID": {"required": True, "schema": {"type": "string"}}},
-            }
-            for status in (404, 405, 422, 500)
-        },
+        responses={status: error_schema for status in (404, 405, 422, 500)},
     )
+    api.include_router(collector_routes(config), responses={403: error_schema})
 
     @api.middleware("http")
     async def identify(request: Request, call_next: RequestResponseEndpoint) -> Response:
@@ -124,6 +125,12 @@ def create_app(settings: Settings | None = None, probes: ReadinessProbes | None 
         return error_response(
             request, exc.status_code, f"HTTP_{exc.status_code}", message, detail, exc.headers
         )
+
+    @api.exception_handler(ForbiddenError)
+    @api.exception_handler(NotFoundError)
+    async def access_error(request: Request, exc: ForbiddenError | NotFoundError) -> JSONResponse:
+        status = HTTPStatus.FORBIDDEN if isinstance(exc, ForbiddenError) else HTTPStatus.NOT_FOUND
+        return error_response(request, status, exc.code, status.phrase, {})
 
     @api.exception_handler(RequestValidationError)
     async def validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:

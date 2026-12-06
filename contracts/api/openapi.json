@@ -1,6 +1,15 @@
 {
   "components": {
     "schemas": {
+      "AgentReportOutcome": {
+        "enum": [
+          "local_verified",
+          "repair_advised",
+          "unresolved"
+        ],
+        "title": "AgentReportOutcome",
+        "type": "string"
+      },
       "ApiError": {
         "properties": {
           "code": {
@@ -30,6 +39,408 @@
         "title": "ApiError",
         "type": "object"
       },
+      "ArtifactPreview": {
+        "properties": {
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "truncated": {
+            "title": "Truncated",
+            "type": "boolean"
+          },
+          "uri": {
+            "title": "Uri",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uri",
+          "text",
+          "truncated"
+        ],
+        "title": "ArtifactPreview",
+        "type": "object"
+      },
+      "AttemptView": {
+        "properties": {
+          "attempt_idx": {
+            "minimum": 1.0,
+            "title": "Attempt Idx",
+            "type": "integer"
+          },
+          "candidate_fingerprint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Fingerprint"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "decision_control": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Control"
+          },
+          "evidence_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Ref"
+          },
+          "invocation_id": {
+            "title": "Invocation Id",
+            "type": "string"
+          },
+          "local_verify_result": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Local Verify Result"
+          }
+        },
+        "required": [
+          "attempt_idx",
+          "invocation_id",
+          "created_at"
+        ],
+        "title": "AttemptView",
+        "type": "object"
+      },
+      "AttributionView": {
+        "properties": {
+          "attribution_type": {
+            "title": "Attribution Type",
+            "type": "string"
+          },
+          "card_id": {
+            "title": "Card Id",
+            "type": "string"
+          },
+          "classification_issue": {
+            "title": "Classification Issue",
+            "type": "boolean"
+          },
+          "confidence": {
+            "title": "Confidence",
+            "type": "string"
+          },
+          "correct_approach": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correct Approach"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "disposition_verdict": {
+            "title": "Disposition Verdict",
+            "type": "string"
+          },
+          "error_fingerprint": {
+            "title": "Error Fingerprint",
+            "type": "string"
+          },
+          "evidence_refs": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Evidence Refs",
+            "type": "array"
+          },
+          "failed_step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failed Step"
+          },
+          "healing_task_id": {
+            "title": "Healing Task Id",
+            "type": "string"
+          },
+          "human_audit_accurate": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Human Audit Accurate"
+          },
+          "human_audit_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Human Audit Note"
+          },
+          "improvement_target": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Improvement Target"
+          },
+          "outer_verify_gap": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outer Verify Gap"
+          },
+          "pattern_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pattern Id"
+          },
+          "primary_category": {
+            "title": "Primary Category",
+            "type": "string"
+          },
+          "reused_from_card_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reused From Card Id"
+          },
+          "reviewed_category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed Category"
+          },
+          "root_cause": {
+            "title": "Root Cause",
+            "type": "string"
+          },
+          "sampled_for_audit_week": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sampled For Audit Week"
+          }
+        },
+        "required": [
+          "card_id",
+          "healing_task_id",
+          "pattern_id",
+          "primary_category",
+          "reviewed_category",
+          "classification_issue",
+          "disposition_verdict",
+          "failed_step",
+          "attribution_type",
+          "root_cause",
+          "outer_verify_gap",
+          "correct_approach",
+          "improvement_target",
+          "error_fingerprint",
+          "evidence_refs",
+          "confidence",
+          "reused_from_card_id",
+          "sampled_for_audit_week",
+          "human_audit_accurate",
+          "human_audit_note",
+          "created_at"
+        ],
+        "title": "AttributionView",
+        "type": "object"
+      },
+      "CaseSourceType": {
+        "enum": [
+          "corp_wiki",
+          "bwd_kb",
+          "dual",
+          "unqueried"
+        ],
+        "title": "CaseSourceType",
+        "type": "string"
+      },
+      "ClassificationDisposition": {
+        "enum": [
+          "standard_flow",
+          "case_lookup_only",
+          "diagnose_then_handoff",
+          "diagnose_then_handoff_with_cases"
+        ],
+        "title": "ClassificationDisposition",
+        "type": "string"
+      },
+      "ClassificationView": {
+        "properties": {
+          "all_categories": {
+            "items": {
+              "type": "string"
+            },
+            "title": "All Categories",
+            "type": "array"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "failure_object_idx": {
+            "title": "Failure Object Idx",
+            "type": "integer"
+          },
+          "final_path": {
+            "title": "Final Path",
+            "type": "string"
+          },
+          "healing_task_id": {
+            "title": "Healing Task Id",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "initial_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Initial Path"
+          },
+          "policy_banned": {
+            "title": "Policy Banned",
+            "type": "boolean"
+          },
+          "primary_category": {
+            "title": "Primary Category",
+            "type": "string"
+          },
+          "profile_id": {
+            "title": "Profile Id",
+            "type": "string"
+          },
+          "profile_version": {
+            "title": "Profile Version",
+            "type": "string"
+          },
+          "round_no": {
+            "title": "Round No",
+            "type": "integer"
+          },
+          "selected_disposition": {
+            "$ref": "#/components/schemas/ClassificationDisposition"
+          }
+        },
+        "required": [
+          "failure_object_idx",
+          "profile_id",
+          "profile_version",
+          "initial_path",
+          "final_path",
+          "primary_category",
+          "all_categories",
+          "selected_disposition",
+          "policy_banned",
+          "id",
+          "healing_task_id",
+          "round_no",
+          "created_at"
+        ],
+        "title": "ClassificationView",
+        "type": "object"
+      },
+      "DiffExtractStatus": {
+        "enum": [
+          "extracted",
+          "not_applicable_skip",
+          "failed_missing"
+        ],
+        "title": "DiffExtractStatus",
+        "type": "string"
+      },
+      "EntryScenario": {
+        "enum": [
+          "mr_pipeline",
+          "local_compile",
+          "local_log_download"
+        ],
+        "title": "EntryScenario",
+        "type": "string"
+      },
       "Liveness": {
         "properties": {
           "status": {
@@ -41,6 +452,224 @@
         },
         "title": "Liveness",
         "type": "object"
+      },
+      "MrBackfillView": {
+        "properties": {
+          "candidate_fingerprint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Fingerprint"
+          },
+          "candidate_modified_files": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Candidate Modified Files",
+            "type": "array"
+          },
+          "click_apply_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Click Apply At"
+          },
+          "click_apply_event": {
+            "title": "Click Apply Event",
+            "type": "boolean"
+          },
+          "diff_similarity_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diff Similarity Score"
+          },
+          "failed_commit_sha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failed Commit Sha"
+          },
+          "green_commit_sha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Green Commit Sha"
+          },
+          "healing_task_id": {
+            "title": "Healing Task Id",
+            "type": "string"
+          },
+          "human_modified_files": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Human Modified Files",
+            "type": "array"
+          },
+          "human_net_diff_uri": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Human Net Diff Uri"
+          },
+          "last_synced_at": {
+            "format": "date-time",
+            "title": "Last Synced At",
+            "type": "string"
+          },
+          "merged_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merged At"
+          },
+          "merged_commit_sha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merged Commit Sha"
+          },
+          "mr_iid": {
+            "title": "Mr Iid",
+            "type": "string"
+          },
+          "mr_ref": {
+            "title": "Mr Ref",
+            "type": "string"
+          },
+          "mr_state": {
+            "$ref": "#/components/schemas/MrLifecycleState"
+          },
+          "repo_diff_ranges": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Repo Diff Ranges",
+            "type": "array"
+          },
+          "repo_id": {
+            "title": "Repo Id",
+            "type": "string"
+          },
+          "reverted_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reverted At"
+          },
+          "reverted_event": {
+            "title": "Reverted Event",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "healing_task_id",
+          "repo_id",
+          "mr_iid",
+          "mr_ref",
+          "mr_state",
+          "click_apply_event",
+          "click_apply_at",
+          "candidate_fingerprint",
+          "failed_commit_sha",
+          "green_commit_sha",
+          "merged_commit_sha",
+          "merged_at",
+          "reverted_event",
+          "reverted_at",
+          "repo_diff_ranges",
+          "human_net_diff_uri",
+          "human_modified_files",
+          "candidate_modified_files",
+          "diff_similarity_score",
+          "last_synced_at"
+        ],
+        "title": "MrBackfillView",
+        "type": "object"
+      },
+      "MrLifecycleState": {
+        "enum": [
+          "open",
+          "merged",
+          "closed"
+        ],
+        "title": "MrLifecycleState",
+        "type": "string"
+      },
+      "OuterFinalStatus": {
+        "enum": [
+          "success",
+          "failed",
+          "skip",
+          "no_receipt",
+          "not_applicable"
+        ],
+        "title": "OuterFinalStatus",
+        "type": "string"
+      },
+      "PostAdoptionLabel": {
+        "enum": [
+          "ACCEPTED_CLICK",
+          "SUSPECTED_MANUAL_ADOPT",
+          "SUSPECTED_HUMAN_MODIFIED",
+          "SUSPECTED_REPLACED",
+          "NO_FOLLOWUP",
+          "N/A"
+        ],
+        "title": "PostAdoptionLabel",
+        "type": "string"
       },
       "Readiness": {
         "properties": {
@@ -81,6 +710,632 @@
         ],
         "title": "Readiness",
         "type": "object"
+      },
+      "RepoBaseline": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline_sha": {
+            "title": "Baseline Sha",
+            "type": "string"
+          },
+          "repo_id": {
+            "title": "Repo Id",
+            "type": "string"
+          },
+          "repo_url": {
+            "title": "Repo Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo_id",
+          "repo_url",
+          "baseline_sha"
+        ],
+        "title": "RepoBaseline",
+        "type": "object"
+      },
+      "RepoFileRef": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "repo_id": {
+            "minLength": 1,
+            "title": "Repo Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo_id",
+          "path"
+        ],
+        "title": "RepoFileRef",
+        "type": "object"
+      },
+      "ReproEnvMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "container_image_ref": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Container Image Ref",
+            "type": "string"
+          },
+          "expected_failure_fingerprint": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Expected Failure Fingerprint",
+            "type": "string"
+          },
+          "preexisting_dirty_files": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/RepoFileRef"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "title": "Preexisting Dirty Files",
+            "type": "array"
+          },
+          "repro_build_cmd": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Repro Build Cmd",
+            "type": "string"
+          }
+        },
+        "required": [
+          "container_image_ref",
+          "repro_build_cmd",
+          "expected_failure_fingerprint",
+          "preexisting_dirty_files"
+        ],
+        "title": "ReproEnvMeta",
+        "type": "object"
+      },
+      "RoundView": {
+        "properties": {
+          "agent_report_outcome": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AgentReportOutcome"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "artifacts_uris": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Artifacts Uris",
+            "type": "object"
+          },
+          "candidate_fingerprint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Fingerprint"
+          },
+          "case_access_records": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Case Access Records",
+            "type": "array"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "duration_sec": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Sec"
+          },
+          "healing_task_id": {
+            "title": "Healing Task Id",
+            "type": "string"
+          },
+          "invocation_id": {
+            "title": "Invocation Id",
+            "type": "string"
+          },
+          "outer_verify_run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outer Verify Run Id"
+          },
+          "outer_verify_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OuterFinalStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parsed_report_sections": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parsed Report Sections"
+          },
+          "prev_round_memory_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prev Round Memory Summary"
+          },
+          "report_missing": {
+            "title": "Report Missing",
+            "type": "boolean"
+          },
+          "round_no": {
+            "title": "Round No",
+            "type": "integer"
+          },
+          "scheduler_exit_reason": {
+            "$ref": "#/components/schemas/SchedulerExitReason"
+          },
+          "token_usage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TokenUsage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "healing_task_id",
+          "round_no",
+          "invocation_id",
+          "scheduler_exit_reason",
+          "agent_report_outcome",
+          "report_missing",
+          "outer_verify_run_id",
+          "outer_verify_status",
+          "candidate_fingerprint",
+          "artifacts_uris",
+          "parsed_report_sections",
+          "prev_round_memory_summary",
+          "case_access_records",
+          "duration_sec",
+          "token_usage",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "RoundView",
+        "type": "object"
+      },
+      "SchedulerExitReason": {
+        "enum": [
+          "completed",
+          "timeout_30m",
+          "infra_error"
+        ],
+        "title": "SchedulerExitReason",
+        "type": "string"
+      },
+      "SkillRuntimeContext": {
+        "enum": [
+          "inline_ci_job",
+          "local_checkout",
+          "terminal_repair"
+        ],
+        "title": "SkillRuntimeContext",
+        "type": "string"
+      },
+      "SyncAccepted": {
+        "properties": {
+          "status": {
+            "const": "accepted",
+            "default": "accepted",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "title": "SyncAccepted",
+        "type": "object"
+      },
+      "SyncRequest": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "SyncRequest",
+        "type": "object"
+      },
+      "TaskDetail": {
+        "properties": {
+          "artifact_preview": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ArtifactPreview"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "attempts": {
+            "items": {
+              "$ref": "#/components/schemas/AttemptView"
+            },
+            "title": "Attempts",
+            "type": "array"
+          },
+          "attribution_card": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AttributionView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "classifications": {
+            "items": {
+              "$ref": "#/components/schemas/ClassificationView"
+            },
+            "title": "Classifications",
+            "type": "array"
+          },
+          "mr_backfill": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MrBackfillView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rounds": {
+            "items": {
+              "$ref": "#/components/schemas/RoundView"
+            },
+            "title": "Rounds",
+            "type": "array"
+          },
+          "task": {
+            "$ref": "#/components/schemas/TaskView"
+          }
+        },
+        "required": [
+          "task",
+          "rounds",
+          "attempts",
+          "classifications",
+          "mr_backfill",
+          "attribution_card",
+          "artifact_preview"
+        ],
+        "title": "TaskDetail",
+        "type": "object"
+      },
+      "TaskPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TaskView"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "TaskPage",
+        "type": "object"
+      },
+      "TaskView": {
+        "properties": {
+          "ba_source_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ba Source Id"
+          },
+          "ba_updated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ba Updated At"
+          },
+          "bwd_snapshot_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bwd Snapshot Id"
+          },
+          "candidate_diff_uri": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Diff Uri"
+          },
+          "case_source_type": {
+            "$ref": "#/components/schemas/CaseSourceType"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "diff_extract_status": {
+            "$ref": "#/components/schemas/DiffExtractStatus"
+          },
+          "entry_scenario": {
+            "$ref": "#/components/schemas/EntryScenario"
+          },
+          "healing_task_id": {
+            "title": "Healing Task Id",
+            "type": "string"
+          },
+          "lineage_id": {
+            "title": "Lineage Id",
+            "type": "string"
+          },
+          "log_source": {
+            "title": "Log Source",
+            "type": "string"
+          },
+          "mr_iid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mr Iid"
+          },
+          "mr_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mr Ref"
+          },
+          "outer_final_status": {
+            "$ref": "#/components/schemas/OuterFinalStatus"
+          },
+          "post_adoption_label": {
+            "$ref": "#/components/schemas/PostAdoptionLabel"
+          },
+          "product_id": {
+            "title": "Product Id",
+            "type": "string"
+          },
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          },
+          "release_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Id"
+          },
+          "repo_baselines": {
+            "items": {
+              "$ref": "#/components/schemas/RepoBaseline"
+            },
+            "title": "Repo Baselines",
+            "type": "array"
+          },
+          "repo_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repo Id"
+          },
+          "repro_env_meta": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReproEnvMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "signal_tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Signal Tags",
+            "type": "array"
+          },
+          "skill_runtime_context": {
+            "$ref": "#/components/schemas/SkillRuntimeContext"
+          },
+          "skill_version": {
+            "title": "Skill Version",
+            "type": "string"
+          },
+          "task_finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Finished At"
+          },
+          "task_started_at": {
+            "format": "date-time",
+            "title": "Task Started At",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "healing_task_id",
+          "product_id",
+          "project_id",
+          "lineage_id",
+          "entry_scenario",
+          "log_source",
+          "skill_runtime_context",
+          "repo_id",
+          "mr_iid",
+          "mr_ref",
+          "repo_baselines",
+          "skill_version",
+          "release_id",
+          "case_source_type",
+          "bwd_snapshot_id",
+          "outer_final_status",
+          "diff_extract_status",
+          "candidate_diff_uri",
+          "repro_env_meta",
+          "ba_source_id",
+          "ba_updated_at",
+          "signal_tags",
+          "post_adoption_label",
+          "task_started_at",
+          "task_finished_at",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "TaskView",
+        "type": "object"
+      },
+      "TokenUsage": {
+        "additionalProperties": false,
+        "properties": {
+          "cache_read_tokens": {
+            "minimum": 0.0,
+            "title": "Cache Read Tokens",
+            "type": "integer"
+          },
+          "input_tokens": {
+            "minimum": 0.0,
+            "title": "Input Tokens",
+            "type": "integer"
+          },
+          "output_tokens": {
+            "minimum": 0.0,
+            "title": "Output Tokens",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "input_tokens",
+          "output_tokens",
+          "cache_read_tokens"
+        ],
+        "title": "TokenUsage",
+        "type": "object"
       }
     }
   },
@@ -90,6 +1345,606 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/audit/tasks": {
+      "get": {
+        "operationId": "list_tasks_api_v1_audit_tasks_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "product_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Product Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "project_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Project Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "release_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Release Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "case_source_type",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/CaseSourceType"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Case Source Type"
+            }
+          },
+          {
+            "in": "query",
+            "name": "outer_final_status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/OuterFinalStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Outer Final Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "signal_tag",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Signal Tag"
+            }
+          },
+          {
+            "in": "query",
+            "name": "primary_category",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Primary Category"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date_from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date From"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date_to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date To"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List Tasks"
+      }
+    },
+    "/api/v1/audit/tasks/{healing_task_id}": {
+      "get": {
+        "operationId": "get_task_api_v1_audit_tasks__healing_task_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "healing_task_id",
+            "required": true,
+            "schema": {
+              "title": "Healing Task Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "product_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Product Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "project_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Project Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "round_no",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Round No"
+            }
+          },
+          {
+            "description": "Preview a named round artifact, or task candidate_diff / human_net_diff.",
+            "in": "query",
+            "name": "artifact",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Preview a named round artifact, or task candidate_diff / human_net_diff.",
+              "title": "Artifact"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get Task"
+      }
+    },
+    "/api/v1/collector/sync/ba": {
+      "post": {
+        "description": "Queue the global BA sync. Only BWD reviewers can trigger it.",
+        "operationId": "trigger_sync_api_v1_collector_sync_ba_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/SyncRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyncAccepted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Trigger Sync"
+      }
+    },
     "/healthz": {
       "get": {
         "operationId": "healthz_healthz_get",
