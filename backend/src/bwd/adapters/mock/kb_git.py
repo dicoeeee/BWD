@@ -10,7 +10,13 @@ from bwd.adapters.git import commit_sha, git, git_bytes
 from bwd.kernel.digests import validate_repo_id
 from bwd.kernel.dtos import RepoFileRef
 from bwd.kernel.errors import GitConflictError, NotFoundError
-from bwd.ports.kb_git import GitBlob, GitCommitReceipt, GitTagReceipt, PromotionPrReceipt
+from bwd.ports.kb_git import (
+    GitBlob,
+    GitCommitReceipt,
+    GitFileChange,
+    GitTagReceipt,
+    PromotionPrReceipt,
+)
 
 
 def _check_path(repo_id: str, path: str) -> None:
@@ -78,6 +84,19 @@ class LocalBareGit:
             if stream.read(1) != b"\n":
                 raise ValueError("Incomplete Git blob")
         return {path: blobs[oid] for path, oid in paths.items()}
+
+    def last_file_change(
+        self, repo_id: str, commit_sha: str, file_path: str
+    ) -> GitFileChange | None:
+        _check_path(repo_id, file_path)
+        repo = self.clone_or_fetch(repo_id)
+        if _resolve(repo, commit_sha) != commit_sha:
+            raise NotFoundError("Expected an exact Git commit object ID")
+        entry = git(repo, "log", "-1", "--format=%H%x00%B", commit_sha, "--", file_path)
+        if not entry:
+            return None
+        sha, message = entry.split("\0", 1)
+        return GitFileChange(commit_sha=sha, message=message.rstrip("\n"))
 
     def checkout_clean_worktree(self, repo_id: str, ref: str) -> Path:
         repo = self.clone_or_fetch(repo_id)

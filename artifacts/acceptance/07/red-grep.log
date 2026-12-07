@@ -1,0 +1,28 @@
+cd backend && uv run --locked pytest -q tests/kb/test_tool_budget.py -k "body_heavy or hidden_frontmatter" --tb=short
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+__________ test_body_heavy_grep_consumes_doc_budget_and_keeps_offsets __________
+tests/kb/test_tool_budget.py:77: in test_body_heavy_grep_consumes_doc_budget_and_keeps_offsets
+    assert res.status_code==200 and len(res.content)<=1500 and data["next_offset"]==1
+E   assert (200 == 200 and 112 <= 1500 and 0 == 1)
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +  and   112 = len(b'{"snapshot_id":"kb-af686aeebb2676a082d7efa5c4b2ea092f902f149620d5fd4b2f8a9276575f97","items":[],"next_offset":0}')
+E    +    where b'{"snapshot_id":"kb-af686aeebb2676a082d7efa5c4b2ea092f902f149620d5fd4b2f8a9276575f97","items":[],"next_offset":0}' = <Response [200 OK]>.content
+__________ test_hidden_frontmatter_ref_is_not_a_grep_or_read_backdoor __________
+tests/kb/test_tool_budget.py:89: in test_hidden_frontmatter_ref_is_not_a_grep_or_read_backdoor
+    assert "PIT-0001" not in read.json()["rendered_markdown"]
+E   AssertionError: assert 'PIT-0001' not in '---\nid: CA...sion 为 55。\n'
+E
+E     'PIT-0001' is contained here:
+E       tfalls:
+E       - PIT-0001
+E       pattern_id: PAT-DEMO-002
+E       source_lineage_id: lin_a1822957864d
+E       evidence_refs:...
+E
+E     ...Full output truncated, use '-vv' to show
+=========================== short test summary info ============================
+FAILED tests/kb/test_tool_budget.py::test_body_heavy_grep_consumes_doc_budget_and_keeps_offsets
+FAILED tests/kb/test_tool_budget.py::test_hidden_frontmatter_ref_is_not_a_grep_or_read_backdoor
+2 failed, 2 deselected in 2.22s
+make: *** [test] Error 1

@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
 
 from bwd.apps import bootstrap
+from bwd.apps.api.kb_tools import tools_router
 from bwd.domains.kb.facade import Item, KnowledgeBase, Snapshot, narrow
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.settings import Settings
@@ -135,4 +136,5 @@ def kb_routes(settings: Settings) -> APIRouter:
             ),
         )
 
+    router.include_router(tools_router(settings, kb, caller))
     return router

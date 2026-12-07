@@ -1,0 +1,70 @@
+cd backend && uv run --locked pytest -q -vv tests/kb/test_tool_budget.py::test_over_deadline_read_rolls_back_usage tests/kb/test_wiki_migrations.py::test_recover_wiki_target_writer tests/kb/test_wiki_migrations.py::test_identical_reimport_keeps_actual_target_commit --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+tests/kb/test_tool_budget.py::test_over_deadline_read_rolls_back_usage[first-wiki-read] FAILED [ 20%]
+tests/kb/test_tool_budget.py::test_over_deadline_read_rolls_back_usage[later-bwd-read] FAILED [ 40%]
+tests/kb/test_wiki_migrations.py::test_recover_wiki_target_writer[lost-own-receipt] FAILED [ 60%]
+tests/kb/test_wiki_migrations.py::test_recover_wiki_target_writer[foreign-writer] FAILED [ 80%]
+tests/kb/test_wiki_migrations.py::test_identical_reimport_keeps_actual_target_commit FAILED [100%]
+
+=================================== FAILURES ===================================
+__________ test_over_deadline_read_rolls_back_usage[first-wiki-read] ___________
+tests/kb/test_tool_budget.py:155: in test_over_deadline_read_rolls_back_usage
+    assert reads() == ([] if first_call else [(start, ["wiki-alpha"], True)])
+E   AssertionError: assert [(datetime.da...lpha'], True)] == []
+E
+E     Left contains one more item: (datetime.datetime(2026, 12, 7, 0, 0, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), ['wiki-alpha'], True)
+E
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     (datetime.datetime(2026, 12, 7, 0, 0, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), ['wiki-alpha'], True),
+E     + ]
+___________ test_over_deadline_read_rolls_back_usage[later-bwd-read] ___________
+tests/kb/test_tool_budget.py:155: in test_over_deadline_read_rolls_back_usage
+    assert reads() == ([] if first_call else [(start, ["wiki-alpha"], True)])
+E   AssertionError: assert [(datetime.da...0001'], True)] == [(datetime.da...lpha'], True)]
+E
+E     Left contains one more item: (datetime.datetime(2026, 12, 7, 0, 0, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), ['bwd-kb-shared:CASE-0001'], True)
+E
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E     +     (datetime.datetime(2026, 12, 7, 0, 0, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), ['wiki-alpha'], True),
+E     +     (datetime.datetime(2026, 12, 7, 0, 0, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), ['bwd-kb-shared:CASE-0001'], True),...
+E
+E     ...Full output truncated, use '-vv' to show
+______________ test_recover_wiki_target_writer[lost-own-receipt] _______________
+tests/kb/test_wiki_migrations.py:171: in test_recover_wiki_target_writer
+    assert result["last_applied_commit"] == writer.commit_sha
+E   AssertionError: assert '00b85d4716ba...5aa7b7b60cf00' == '8fb15bda7382...53ac4e07ed0e6'
+E
+E     - 8fb15bda73820d7ac15b5c9dae553ac4e07ed0e6
+E     + 00b85d4716baf6ed71102263fba5aa7b7b60cf00
+_______________ test_recover_wiki_target_writer[foreign-writer] ________________
+tests/kb/test_wiki_migrations.py:174: in test_recover_wiki_target_writer
+    assert result["review_status"] == "conflict"
+E   AssertionError: assert 'approved' == 'conflict'
+E
+E     - conflict
+E     + approved
+______________ test_identical_reimport_keeps_actual_target_commit ______________
+tests/kb/test_wiki_migrations.py:201: in test_identical_reimport_keeps_actual_target_commit
+    assert second["last_applied_commit"] == first["last_applied_commit"]
+E   AssertionError: assert '7bc243dcf8c8...40da006ee4cd3' == '2d19e40a7925...a1c21fb1c68a6'
+E
+E     - 2d19e40a7925d9d1f4c8a9054afa1c21fb1c68a6
+E     + 7bc243dcf8c88efb8b33472808540da006ee4cd3
+=========================== short test summary info ============================
+FAILED tests/kb/test_tool_budget.py::test_over_deadline_read_rolls_back_usage[first-wiki-read]
+FAILED tests/kb/test_tool_budget.py::test_over_deadline_read_rolls_back_usage[later-bwd-read]
+FAILED tests/kb/test_wiki_migrations.py::test_recover_wiki_target_writer[lost-own-receipt]
+FAILED tests/kb/test_wiki_migrations.py::test_recover_wiki_target_writer[foreign-writer]
+FAILED tests/kb/test_wiki_migrations.py::test_identical_reimport_keeps_actual_target_commit
+============================== 5 failed in 5.98s ===============================
+make: *** [test] Error 1

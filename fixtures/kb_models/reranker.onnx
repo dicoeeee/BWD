@@ -1,0 +1,15 @@
+bwd-fixture:œ
+$
+	input_idsfloats"Cast*	
+to 
+'
+floatsscore"	ReduceSum*
+axes@ rerankerZ#
+	input_ids
+
+batch
+seqb
+score
+
+batch
+B

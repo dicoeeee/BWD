@@ -1,0 +1,28 @@
+cd backend && uv run --locked pytest -q -vv tests/kb/test_wiki_migrations.py tests/kb/test_tool_budget.py tests/contracts/test_kb_git.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 17 items
+
+tests/kb/test_wiki_migrations.py::test_wiki_multibatch_frozen_history_and_conflict PASSED [  5%]
+tests/kb/test_wiki_migrations.py::test_missing_revision_sampling_threshold_and_worker_retry PASSED [ 11%]
+tests/kb/test_wiki_migrations.py::test_git_edit_between_vote_and_compare_and_swap PASSED [ 17%]
+tests/kb/test_wiki_migrations.py::test_recover_wiki_target_writer[lost-own-receipt] PASSED [ 23%]
+tests/kb/test_wiki_migrations.py::test_recover_wiki_target_writer[foreign-writer] PASSED [ 29%]
+tests/kb/test_wiki_migrations.py::test_identical_reimport_keeps_actual_target_commit PASSED [ 35%]
+tests/kb/test_tool_budget.py::test_shared_budget_and_page_accounting PASSED [ 41%]
+tests/kb/test_tool_budget.py::test_wiki_only_without_snapshot PASSED     [ 47%]
+tests/kb/test_tool_budget.py::test_body_heavy_grep_consumes_doc_budget_and_keeps_offsets PASSED [ 52%]
+tests/kb/test_tool_budget.py::test_hidden_frontmatter_ref_is_not_a_grep_or_read_backdoor PASSED [ 58%]
+tests/kb/test_tool_budget.py::test_over_deadline_read_rolls_back_usage[first-wiki-read] PASSED [ 64%]
+tests/kb/test_tool_budget.py::test_over_deadline_read_rolls_back_usage[later-bwd-read] PASSED [ 70%]
+tests/contracts/test_kb_git.py::test_edit_checkout_tag_promotion_and_diff PASSED [ 76%]
+tests/contracts/test_kb_git.py::test_concurrent_create_only_one_wins PASSED [ 82%]
+tests/contracts/test_kb_git.py::test_missing_repo_and_unsafe_edit PASSED [ 88%]
+tests/contracts/test_kb_git.py::test_pinned_tree_and_validated_candidate_base PASSED [ 94%]
+tests/contracts/test_kb_git.py::test_last_file_change_uses_pinned_history_and_literal_path PASSED [100%]
+
+============================= 17 passed in 18.49s ==============================

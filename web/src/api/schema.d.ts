@@ -130,6 +130,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/kb/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Human Search */
+        post: operations["human_search_api_v1_kb_search_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/kb/snapshots": {
         parameters: {
             query?: never;
@@ -158,6 +175,176 @@ export interface paths {
         put?: never;
         /** Build */
         post: operations["build_api_v1_kb_snapshots_build_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/kb/tools/graph": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Graph */
+        post: operations["graph_api_v1_kb_tools_graph_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/kb/tools/grep": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Grep */
+        post: operations["grep_api_v1_kb_tools_grep_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/kb/tools/ls": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ls */
+        post: operations["ls_api_v1_kb_tools_ls_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/kb/tools/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Read */
+        post: operations["read_api_v1_kb_tools_read_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/kb/tools/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Search */
+        post: operations["search_api_v1_kb_tools_search_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/kb/tools/wiki_search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Wiki Search */
+        post: operations["wiki_search_api_v1_kb_tools_wiki_search_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/kb/wiki-migrations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Migrations */
+        get: operations["migrations_api_v1_kb_wiki_migrations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/kb/wiki-migrations/batches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Batch */
+        post: operations["create_batch_api_v1_kb_wiki_migrations_batches_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/kb/wiki-migrations/batches/{batch_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Batch */
+        get: operations["batch_api_v1_kb_wiki_migrations_batches__batch_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/kb/wiki-migrations/{migration_id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decide */
+        post: operations["decide_api_v1_kb_wiki_migrations__migration_id__decision_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -301,6 +488,88 @@ export interface components {
             /** Sampled For Audit Week */
             sampled_for_audit_week: string | null;
         };
+        /** BatchRequest */
+        BatchRequest: {
+            /** Product */
+            product: string;
+            /**
+             * Reject Threshold
+             * @default 0.85
+             */
+            reject_threshold: number;
+            /**
+             * Sample Size
+             * @default 1
+             */
+            sample_size: number;
+        };
+        /** BatchView */
+        BatchView: {
+            /** Batch Id */
+            batch_id: string;
+            /** Product Id */
+            product_id: string;
+            /** Reject Threshold */
+            reject_threshold: number;
+            /** Sample Size */
+            sample_size: number;
+            /** Sampled Checked */
+            sampled_checked: number;
+            /** Sampled Passed */
+            sampled_passed: number;
+            status: components["schemas"]["WikiMigrationBatchStatus"];
+            /** Total Pages */
+            total_pages: number;
+        };
+        /** Card */
+        Card: {
+            /** Access Scope */
+            access_scope: string;
+            /** Ai Access */
+            ai_access: boolean;
+            /** Applicability Hint */
+            applicability_hint: string;
+            /**
+             * Conflict Warnings
+             * @default []
+             */
+            conflict_warnings: string[];
+            /** File Path */
+            file_path: string;
+            /**
+             * Kind
+             * @default file
+             * @constant
+             */
+            kind: "file";
+            /** Match Reason */
+            match_reason: string;
+            /** Node Ref */
+            node_ref: string;
+            node_type: components["schemas"]["KbDocType"];
+            /**
+             * Pitfall Count
+             * @default 0
+             */
+            pitfall_count: number;
+            /**
+             * Related Playbooks
+             * @default []
+             */
+            related_playbooks: string[];
+            scope: components["schemas"]["Scope"];
+            /** Snapshot Id */
+            snapshot_id: string;
+            /** Source Url */
+            source_url: string;
+            status: components["schemas"]["KbItemStatus"];
+            /** Summary */
+            summary: string;
+            /** Title */
+            title: string;
+            /** Version */
+            version: string;
+        };
         /**
          * CaseSourceType
          * @enum {string}
@@ -342,11 +611,32 @@ export interface components {
             round_no: number;
             selected_disposition: components["schemas"]["ClassificationDisposition"];
         };
+        /** Decision */
+        Decision: {
+            /**
+             * Decision
+             * @enum {string}
+             */
+            decision: "approve" | "reject";
+            /** Expected Blob Sha */
+            expected_blob_sha: string | null;
+        };
         /**
          * DiffExtractStatus
          * @enum {string}
          */
         DiffExtractStatus: "extracted" | "not_applicable_skip" | "failed_missing";
+        /** DirectoryEntry */
+        DirectoryEntry: {
+            /** File Path */
+            file_path: string;
+            /**
+             * Kind
+             * @default directory
+             * @constant
+             */
+            kind: "directory";
+        };
         /** Edit */
         Edit: {
             /**
@@ -366,6 +656,24 @@ export interface components {
          * @enum {string}
          */
         EntryScenario: "mr_pipeline" | "local_compile" | "local_log_download";
+        /** FileEntry */
+        FileEntry: {
+            /** File Path */
+            file_path: string;
+            /**
+             * Kind
+             * @default file
+             * @constant
+             */
+            kind: "file";
+            /** Node Ref */
+            node_ref: string;
+            node_type: components["schemas"]["KbDocType"];
+            /** Summary */
+            summary: string;
+            /** Title */
+            title: string;
+        };
         /** GitCommitReceipt */
         GitCommitReceipt: {
             /** Blob Sha */
@@ -409,6 +717,71 @@ export interface components {
             node_type: components["schemas"]["KbGraphNodeType"];
             /** Title */
             title: string;
+        };
+        /** GrepQuery */
+        GrepQuery: {
+            /**
+             * Dir
+             * @default
+             */
+            dir: string;
+            /** Failure Object Key */
+            failure_object_key: string;
+            /**
+             * Limit
+             * @default 20
+             */
+            limit: number;
+            /**
+             * Offset
+             * @default 0
+             */
+            offset: number;
+            /** Pattern */
+            pattern: string;
+            /** Product */
+            product?: string | null;
+            /** Project */
+            project?: string | null;
+            /**
+             * Regex
+             * @default false
+             */
+            regex: boolean;
+            /** Run Id */
+            run_id: string;
+            /** Snapshot Id */
+            snapshot_id?: string | null;
+        };
+        /** HumanSearch */
+        HumanSearch: {
+            /** Ai Access */
+            ai_access?: boolean | null;
+            /** Category */
+            category?: string | null;
+            /**
+             * Hops
+             * @default 1
+             * @enum {integer}
+             */
+            hops: 1 | 2;
+            /**
+             * Limit
+             * @default 5
+             */
+            limit: number;
+            node_type?: components["schemas"]["KbDocType"] | null;
+            /** Product */
+            product?: string | null;
+            /** Project */
+            project?: string | null;
+            /** Query */
+            query: string;
+            /** Snapshot Id */
+            snapshot_id?: string | null;
+            status?: components["schemas"]["KbItemStatus"] | null;
+            /** Tech */
+            tech?: string | null;
         };
         /** Item */
         Item: {
@@ -466,6 +839,16 @@ export interface components {
          */
         KbGraphNodeType: "case" | "knowledge" | "pitfall" | "problem_pattern" | "category" | "tech_entity" | "scope";
         /**
+         * KbItemStatus
+         * @enum {string}
+         */
+        KbItemStatus: "draft" | "published" | "needs_review" | "deprecated";
+        /**
+         * KbScopeLevel
+         * @enum {string}
+         */
+        KbScopeLevel: "global" | "stack_family" | "product" | "project";
+        /**
          * KbSnapshotBuildStatus
          * @enum {string}
          */
@@ -475,6 +858,31 @@ export interface components {
          * @enum {string}
          */
         KbSnapshotType: "candidate" | "released" | "archived";
+        /** ListQuery */
+        ListQuery: {
+            /**
+             * Dir
+             * @default
+             */
+            dir: string;
+            /** Failure Object Key */
+            failure_object_key: string;
+            /** Product */
+            product?: string | null;
+            /** Project */
+            project?: string | null;
+            /** Run Id */
+            run_id: string;
+            /** Snapshot Id */
+            snapshot_id?: string | null;
+        };
+        /** Listing */
+        Listing: {
+            /** Items */
+            items: (components["schemas"]["DirectoryEntry"] | components["schemas"]["FileEntry"])[];
+            /** Snapshot Id */
+            snapshot_id: string;
+        };
         /** Liveness */
         Liveness: {
             /**
@@ -483,6 +891,81 @@ export interface components {
              * @constant
              */
             status: "ok";
+        };
+        /** Match */
+        Match: {
+            /** After */
+            after: string | null;
+            /** Before */
+            before: string | null;
+            /** File Path */
+            file_path: string;
+            /** Line */
+            line: string;
+            /** Line Number */
+            line_number: number;
+            /** Node Ref */
+            node_ref: string;
+            node_type: components["schemas"]["KbDocType"];
+            /** Title */
+            title: string;
+        };
+        /** Matches */
+        Matches: {
+            /** Items */
+            items: components["schemas"]["Match"][];
+            /** Next Offset */
+            next_offset?: number | null;
+            /** Snapshot Id */
+            snapshot_id: string;
+        };
+        /** MigrationView */
+        MigrationView: {
+            /** Batch Id */
+            batch_id: string;
+            /** Confidence */
+            confidence: number;
+            /** Draft Markdown */
+            draft_markdown: string;
+            /** Expected Blob Sha */
+            expected_blob_sha: string | null;
+            /** Extracted Edges */
+            extracted_edges: {
+                [key: string]: unknown;
+            }[];
+            /** Last Applied Blob Sha */
+            last_applied_blob_sha: string | null;
+            /** Last Applied Commit */
+            last_applied_commit: string | null;
+            /** Migration Id */
+            migration_id: string;
+            /** Product Id */
+            product_id: string;
+            review_status: components["schemas"]["WikiMigrationReviewStatus"];
+            /** Sampled */
+            sampled: boolean;
+            /** Source Anchor */
+            source_anchor: string | null;
+            /** Source Content */
+            source_content: string;
+            /** Source Content Sha256 */
+            source_content_sha256: string;
+            /** Source Content Uri */
+            source_content_uri: string | null;
+            /** Source Url */
+            source_url: string;
+            /** Target Branch */
+            target_branch: string | null;
+            /** Target File Path */
+            target_file_path: string;
+            /** Target Node Id */
+            target_node_id: string;
+            /** Target Repo Id */
+            target_repo_id: string;
+            /** Wiki Page Id */
+            wiki_page_id: string;
+            /** Wiki Revision */
+            wiki_revision: string | null;
         };
         /** MrBackfillView */
         MrBackfillView: {
@@ -540,6 +1023,44 @@ export interface components {
          * @enum {string}
          */
         MrLifecycleState: "open" | "merged" | "closed";
+        /** Neighbors */
+        Neighbors: {
+            /** Edge Types */
+            edge_types?: components["schemas"]["KbEdgeType"][] | null;
+            /** Failure Object Key */
+            failure_object_key: string;
+            /**
+             * Hops
+             * @default 1
+             * @enum {integer}
+             */
+            hops: 1 | 2;
+            /** Node Ref */
+            node_ref: string;
+            /** Product */
+            product?: string | null;
+            /** Project */
+            project?: string | null;
+            /** Run Id */
+            run_id: string;
+            /** Snapshot Id */
+            snapshot_id?: string | null;
+        };
+        /** NodeRead */
+        NodeRead: {
+            /** Failure Object Key */
+            failure_object_key: string;
+            /** Node Ref */
+            node_ref: string;
+            /** Product */
+            product?: string | null;
+            /** Project */
+            project?: string | null;
+            /** Run Id */
+            run_id: string;
+            /** Snapshot Id */
+            snapshot_id?: string | null;
+        };
         /**
          * OuterFinalStatus
          * @enum {string}
@@ -575,6 +1096,37 @@ export interface components {
             title: string;
             /** Url */
             url: string;
+        };
+        /** ReadResult */
+        ReadResult: {
+            /**
+             * Case Source Id
+             * @enum {string}
+             */
+            case_source_id: "bwd-kb" | "corp-wiki";
+            /**
+             * Inline Refs
+             * @default []
+             */
+            inline_refs: string[];
+            /** Node Ref */
+            node_ref?: string | null;
+            node_type?: components["schemas"]["KbDocType"] | null;
+            /**
+             * Read At
+             * Format: date-time
+             */
+            read_at: string;
+            /** Rendered Markdown */
+            rendered_markdown: string;
+            /** Snapshot Id */
+            snapshot_id: string | null;
+            /** Source Url */
+            source_url: string;
+            /** Version */
+            version: string | null;
+            /** Wiki Page Id */
+            wiki_page_id?: string | null;
         };
         /** Readiness */
         Readiness: {
@@ -678,6 +1230,52 @@ export interface components {
          * @enum {string}
          */
         SchedulerExitReason: "completed" | "timeout_30m" | "infra_error";
+        /** Scope */
+        Scope: {
+            level: components["schemas"]["KbScopeLevel"];
+            /** Ref */
+            ref: string;
+        };
+        /** SearchQuery */
+        SearchQuery: {
+            /** Category */
+            category?: string | null;
+            /** Failure Object Key */
+            failure_object_key: string;
+            /**
+             * Hops
+             * @default 1
+             * @enum {integer}
+             */
+            hops: 1 | 2;
+            /**
+             * Limit
+             * @default 5
+             */
+            limit: number;
+            node_type?: components["schemas"]["KbDocType"] | null;
+            /** Product */
+            product?: string | null;
+            /** Project */
+            project?: string | null;
+            /** Query */
+            query: string;
+            /** Run Id */
+            run_id: string;
+            /** Snapshot Id */
+            snapshot_id?: string | null;
+            /** Tech */
+            tech?: string | null;
+        };
+        /** SearchResults */
+        SearchResults: {
+            /** Expanded Node Refs */
+            expanded_node_refs: string[];
+            /** Items */
+            items: components["schemas"]["Card"][];
+            /** Snapshot Id */
+            snapshot_id: string;
+        };
         /**
          * SkillRuntimeContext
          * @enum {string}
@@ -814,6 +1412,77 @@ export interface components {
             input_tokens: number;
             /** Output Tokens */
             output_tokens: number;
+        };
+        /**
+         * WikiMigrationBatchStatus
+         * @enum {string}
+         */
+        WikiMigrationBatchStatus: "importing" | "pending_sampling" | "approved" | "rejected_below_threshold";
+        /**
+         * WikiMigrationReviewStatus
+         * @enum {string}
+         */
+        WikiMigrationReviewStatus: "pending" | "approved" | "conflict" | "rejected";
+        /** WikiQuery */
+        WikiQuery: {
+            /** Failure Object Key */
+            failure_object_key: string;
+            /**
+             * Limit
+             * @default 3
+             */
+            limit: number;
+            /** Product */
+            product: string;
+            /** Project */
+            project?: string | null;
+            /** Query */
+            query: string;
+            /** Run Id */
+            run_id: string;
+            /** Snapshot Id */
+            snapshot_id?: string | null;
+        };
+        /** WikiRead */
+        WikiRead: {
+            /** Failure Object Key */
+            failure_object_key: string;
+            /** Product */
+            product: string;
+            /** Project */
+            project?: string | null;
+            /** Run Id */
+            run_id: string;
+            /** Snapshot Id */
+            snapshot_id?: string | null;
+            /** Wiki Page Id */
+            wiki_page_id: string;
+        };
+        /** WikiResults */
+        WikiResults: {
+            /**
+             * Case Source Id
+             * @default corp-wiki
+             * @constant
+             */
+            case_source_id: "corp-wiki";
+            /** Items */
+            items: components["schemas"]["WikiSearchHit"][];
+            /** Snapshot Id */
+            snapshot_id?: null;
+        };
+        /** WikiSearchHit */
+        WikiSearchHit: {
+            /** Page Id */
+            page_id: string;
+            /** Revision */
+            revision: string | null;
+            /** Snippet */
+            snippet: string;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
         };
     };
     responses: never;
@@ -1187,6 +1856,16 @@ export interface operations {
                     "application/json": components["schemas"]["ApiError"];
                 };
             };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
             /** @description Conflict */
             409: {
                 headers: {
@@ -1199,6 +1878,16 @@ export interface operations {
             };
             /** @description Unprocessable Entity */
             422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
                 headers: {
                     "X-Request-ID": string;
                     [name: string]: unknown;
@@ -1274,6 +1963,16 @@ export interface operations {
                     "application/json": components["schemas"]["ApiError"];
                 };
             };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
             /** @description Conflict */
             409: {
                 headers: {
@@ -1286,6 +1985,16 @@ export interface operations {
             };
             /** @description Unprocessable Entity */
             422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
                 headers: {
                     "X-Request-ID": string;
                     [name: string]: unknown;
@@ -1362,6 +2071,16 @@ export interface operations {
                     "application/json": components["schemas"]["ApiError"];
                 };
             };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
             /** @description Conflict */
             409: {
                 headers: {
@@ -1374,6 +2093,16 @@ export interface operations {
             };
             /** @description Unprocessable Entity */
             422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
                 headers: {
                     "X-Request-ID": string;
                     [name: string]: unknown;
@@ -1449,6 +2178,16 @@ export interface operations {
                     "application/json": components["schemas"]["ApiError"];
                 };
             };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
             /** @description Conflict */
             409: {
                 headers: {
@@ -1461,6 +2200,120 @@ export interface operations {
             };
             /** @description Unprocessable Entity */
             422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    human_search_api_v1_kb_search_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HumanSearch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchResults"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
                 headers: {
                     "X-Request-ID": string;
                     [name: string]: unknown;
@@ -1532,6 +2385,16 @@ export interface operations {
                     "application/json": components["schemas"]["ApiError"];
                 };
             };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
             /** @description Conflict */
             409: {
                 headers: {
@@ -1544,6 +2407,16 @@ export interface operations {
             };
             /** @description Unprocessable Entity */
             422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
                 headers: {
                     "X-Request-ID": string;
                     [name: string]: unknown;
@@ -1616,6 +2489,16 @@ export interface operations {
                     "application/json": components["schemas"]["ApiError"];
                 };
             };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
             /** @description Conflict */
             409: {
                 headers: {
@@ -1628,6 +2511,1055 @@ export interface operations {
             };
             /** @description Unprocessable Entity */
             422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    graph_api_v1_kb_tools_graph_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Neighbors"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Graph"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    grep_api_v1_kb_tools_grep_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GrepQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Matches"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    ls_api_v1_kb_tools_ls_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ListQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Listing"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    read_api_v1_kb_tools_read_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NodeRead"] | components["schemas"]["WikiRead"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadResult"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    search_api_v1_kb_tools_search_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SearchQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchResults"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    wiki_search_api_v1_kb_tools_wiki_search_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WikiQuery"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WikiResults"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    migrations_api_v1_kb_wiki_migrations_get: {
+        parameters: {
+            query?: {
+                batch_id?: string | null;
+                product?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MigrationView"][];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    create_batch_api_v1_kb_wiki_migrations_batches_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BatchRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BatchView"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    batch_api_v1_kb_wiki_migrations_batches__batch_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                batch_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BatchView"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    decide_api_v1_kb_wiki_migrations__migration_id__decision_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                migration_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Decision"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MigrationView"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
                 headers: {
                     "X-Request-ID": string;
                     [name: string]: unknown;

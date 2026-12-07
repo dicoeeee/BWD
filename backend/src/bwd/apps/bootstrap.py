@@ -26,7 +26,7 @@ from bwd.adapters.mock.skill_harness import MiniFixtureHarness
 from bwd.adapters.mock.storage import MinioStorage
 from bwd.adapters.readiness import InfrastructureProbes
 from bwd.domains.collector.facade import Collector
-from bwd.domains.kb.facade import KnowledgeBase
+from bwd.domains.kb.facade import KnowledgeBase, Retrieval, WikiMigrations
 from bwd.kernel.db import create_db_engine
 from bwd.kernel.settings import Settings
 from bwd.ports.agent_runtime import AgentRuntimePort
@@ -66,6 +66,9 @@ def build_kb(settings: Settings, *, engine: Engine | None = None) -> KnowledgeBa
         build_kb_git(settings),
         settings.kb_repo_ids,
         settings.kb_model_mode,
+        model_dir=settings.kb_model_dir,
+        encoder_pin=settings.kb_model_sha256,
+        reranker_pin=settings.kb_reranker_sha256,
     )
 
 
@@ -109,9 +112,36 @@ class Ports:
     auth: AuthIdentityPort
 
 
+def build_wiki(settings: Settings) -> CorpWikiPort:
+    if settings.adapter_modes["corp_wiki"] == "mock":
+        return CorpWikiMock(settings.fixtures_dir / "ba_and_mr_samples")
+    return EnterpriseCorpWiki()
+
+
+def build_agent(settings: Settings) -> AgentRuntimePort:
+    mode = settings.adapter_modes["agent_runtime"]
+    if mode == "icode":
+        return IcodeAdapter(settings.icode_bin, settings.icode_agent)
+    return AgentStub() if mode == "stub" else EnterpriseAgentAdapter()
+
+
+def build_retrieval(settings: Settings, kb: KnowledgeBase) -> Retrieval:
+    return Retrieval(kb.engine, kb.models, build_wiki(settings), settings.snapshot_id)
+
+
+def build_migrations(settings: Settings, kb: KnowledgeBase) -> WikiMigrations:
+    return WikiMigrations(
+        kb.engine,
+        kb.git,
+        build_wiki(settings),
+        build_agent(settings),
+        build_storage(settings),
+        kb.repo_ids,
+    )
+
+
 def build_ports(settings: Settings, *, engine: Engine | None = None) -> Ports:
     modes = settings.adapter_modes
-    samples = settings.fixtures_dir / "ba_and_mr_samples"
     package = settings.fixtures_dir / "mini_skill_repo"
     storage = build_storage(settings)
     evaluation: EvalServicePort
@@ -127,23 +157,16 @@ def build_ports(settings: Settings, *, engine: Engine | None = None) -> Ports:
         evaluation = InternalEvalService()
     else:
         evaluation = EnterpriseEvalService()
-    agent: AgentRuntimePort
-    if modes["agent_runtime"] == "icode":
-        agent = IcodeAdapter(settings.icode_bin, settings.icode_agent)
-    elif modes["agent_runtime"] == "stub":
-        agent = AgentStub()
-    else:
-        agent = EnterpriseAgentAdapter()
     return Ports(
         ba=build_ba(settings),
         code_host=build_code_host(settings),
         platform_a=PlatformAMock(package)
         if modes["platform_a"] == "mock"
         else EnterprisePlatformA(),
-        corp_wiki=CorpWikiMock(samples) if modes["corp_wiki"] == "mock" else EnterpriseCorpWiki(),
+        corp_wiki=build_wiki(settings),
         storage=storage,
         eval_service=evaluation,
-        agent_runtime=agent,
+        agent_runtime=build_agent(settings),
         skill_harness=MiniFixtureHarness()
         if modes["skill_harness"] == "mini_fixture"
         else RealRepoHarness(),

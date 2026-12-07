@@ -73,6 +73,7 @@ class Settings(BaseSettings):
     api_host: str = "127.0.0.1"
     api_port: int = Field(default=8000, gt=0, le=65535)
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
+    snapshot_id: str | None = None
     kb_model_mode: Literal["stub", "local_onnx"] = "stub"
     kb_model_dir: Path = ROOT / ".local_runtime/models"
     kb_model_sha256: str | None = None

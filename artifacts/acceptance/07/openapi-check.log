@@ -1,0 +1,12 @@
+POST /api/v1/kb/tools/ls {"$ref": "#/components/schemas/Listing"}
+POST /api/v1/kb/tools/grep {"$ref": "#/components/schemas/Matches"}
+POST /api/v1/kb/tools/read {"$ref": "#/components/schemas/ReadResult"}
+POST /api/v1/kb/tools/search {"$ref": "#/components/schemas/SearchResults"}
+POST /api/v1/kb/tools/graph {"$ref": "#/components/schemas/Graph"}
+POST /api/v1/kb/tools/wiki_search {"$ref": "#/components/schemas/WikiResults"}
+POST /api/v1/kb/search {"$ref": "#/components/schemas/SearchResults"}
+POST /api/v1/kb/wiki-migrations/batches {"$ref": "#/components/schemas/BatchView"}
+GET /api/v1/kb/wiki-migrations/batches/{batch_id} {"$ref": "#/components/schemas/BatchView"}
+GET /api/v1/kb/wiki-migrations {"items": {"$ref": "#/components/schemas/MigrationView"}, "title": "Response Migrations Api V1 Kb Wiki Migrations Get", "type": "array"}
+POST /api/v1/kb/wiki-migrations/{migration_id}/decision {"$ref": "#/components/schemas/MigrationView"}
+11 operations verified.

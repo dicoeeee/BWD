@@ -9,8 +9,9 @@ from celery.apps import worker as celery_worker
 from celery.platforms import current_process
 from celery.utils.log import get_multiprocessing_logger
 
-from bwd.apps.bootstrap import build_collector
+from bwd.apps.bootstrap import build_collector, build_kb, build_migrations
 from bwd.domains.collector.facade import SYNC_BA_JOB, SYNC_MR_JOB, Collector
+from bwd.domains.kb.facade import WikiMigrations
 from bwd.kernel.logging import JsonFormatter, configure_logging, json_handler, request_id
 from bwd.kernel.settings import Settings
 
@@ -32,6 +33,7 @@ app = Celery(
     "bwd", broker=settings.redis_dsn, fixups=[*Celery.builtin_fixups, configure_pool_logging]
 )
 app.conf.beat_schedule = {
+    "kb.wiki.scan": {"task": "kb.wiki.scan", "schedule": 10.0},
     SYNC_BA_JOB: {"task": SYNC_BA_JOB, "schedule": 300.0},
     SYNC_MR_JOB: {"task": SYNC_MR_JOB, "schedule": 86400.0},
 }
@@ -68,6 +70,29 @@ _TASK_OPTIONS = dict(
 
 sync_ba = app.task(name=SYNC_BA_JOB, **_TASK_OPTIONS)(_run_sync)
 sync_mr_backfill = app.task(name=SYNC_MR_JOB, **_TASK_OPTIONS)(_run_sync)
+
+
+@cache
+def wiki_service() -> WikiMigrations:
+    return build_migrations(settings, build_kb(settings))
+
+
+def _scan_wiki_batches() -> None:
+    service = wiki_service()
+    for batch_id in service.pending_batches():
+        import_wiki_batch.delay(batch_id)
+
+
+def _import_wiki_batch(batch_id: str) -> None:
+    service = wiki_service()
+    service.populate(batch_id)
+    service.apply_approved(batch_id)
+
+
+import_wiki_batch = app.task(name="kb.wiki.import", ignore_result=True, acks_late=True)(
+    _import_wiki_batch
+)
+scan_wiki_batches = app.task(name="kb.wiki.scan", ignore_result=True)(_scan_wiki_batches)
 
 
 def write_worker_notice(message: str, f: TextIO | None = None) -> None:

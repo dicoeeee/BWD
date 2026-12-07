@@ -2,7 +2,6 @@
 
 import hashlib
 import json
-import math
 from collections.abc import Mapping
 
 from sqlalchemy import Engine, delete, exists, func, select, update
@@ -22,9 +21,11 @@ from bwd.ports.kb_git import KbGitPort
 
 from .ci_validator import Corpus, check_commits, validate_commits
 from .documents import SHARED, AdmissionError, Document, Member
+from .embedding import STUB_VERSION, Models
 from .views import Snapshot
 
-INDEXER_VERSION = "v1-stub512"
+INDEXER_VERSION = STUB_VERSION
+STUB_MODELS = Models()
 COMPOSITION_CURSOR = "kb.compose"
 
 
@@ -33,14 +34,7 @@ def commits_digest(commits: Mapping[str, str], version: str) -> str:
     return hashlib.sha256(json.dumps(rows, separators=(",", ":")).encode()).hexdigest()
 
 
-def _stub_vector(summary: str) -> list[float]:
-    raw = hashlib.shake_256(summary.encode()).digest(512)
-    values = [byte - 127.5 for byte in raw]
-    norm = math.sqrt(sum(v * v for v in values))
-    return [v / norm for v in values]
-
-
-def _store_blob(db: Session, member: Member, corpus: Corpus, version: str) -> None:
+def _store_blob(db: Session, member: Member, corpus: Corpus, version: str, models: Models) -> None:
     fields = member.fields
     doc = fields if isinstance(fields, Document) else None
     fingerprints = doc.error_fingerprints if doc else []
@@ -64,7 +58,7 @@ def _store_blob(db: Session, member: Member, corpus: Corpus, version: str) -> No
         error_fingerprints=fingerprints,
         fingerprint_text="\n".join(fingerprints),
         fts_tsv=func.to_tsvector("simple", source) if doc else None,
-        summary_embedding=_stub_vector(doc.summary) if doc else None,
+        summary_embedding=models.embed(doc.summary) if doc else None,
     )
     inserted = db.scalar(statement.on_conflict_do_nothing().returning(KbBlob.blob_sha))
     if inserted is not None:
@@ -80,7 +74,9 @@ def _store_blob(db: Session, member: Member, corpus: Corpus, version: str) -> No
             )
 
 
-def _populate(db: Session, snapshot: KbSnapshot, corpus: Corpus, version: str) -> None:
+def _populate(
+    db: Session, snapshot: KbSnapshot, corpus: Corpus, version: str, models: Models
+) -> None:
     for kind, entry in corpus.vocab.values():
         db.execute(
             insert(KbVocabSnapshot)
@@ -108,7 +104,7 @@ def _populate(db: Session, snapshot: KbSnapshot, corpus: Corpus, version: str) -
     )
     for sha, member in blobs.items():
         if sha not in existing:
-            _store_blob(db, member, corpus, version)
+            _store_blob(db, member, corpus, version, models)
     db.add_all(
         [
             KbSnapshotBlob(
@@ -239,6 +235,7 @@ def build(
     version: str = INDEXER_VERSION,
     *,
     preserve_confirmed_base: bool = False,
+    models: Models = STUB_MODELS,
 ) -> Snapshot:
     check_commits(changes)
     if not changes.keys() <= set(registry):
@@ -263,7 +260,7 @@ def build(
                     # requested trees even when reusing their materialized snapshot.
                     corpus = validate_commits(git, commits)
                     if needs_index:
-                        _populate(db, snapshot, corpus, version)
+                        _populate(db, snapshot, corpus, version, models)
                         snapshot.build_status = "ready"
                     if preserve_confirmed_base:
                         _initialize_seed_base(db, git, parent, snapshot_id)

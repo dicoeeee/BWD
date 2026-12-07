@@ -1,6 +1,7 @@
 """Public interface for KB Git admission, candidate builds and versioned graph reads."""
 
 from collections.abc import Mapping
+from pathlib import Path
 
 from sqlalchemy import Engine, select
 from sqlalchemy.orm import Session
@@ -12,12 +13,53 @@ from bwd.kernel.models.kb import KbSnapshot
 from bwd.ports.kb_git import GitCommitReceipt, KbGitPort, PromotionPrReceipt
 
 from ._internal import graph_query, indexer, items
+from ._internal.budget import BudgetExhausted, DeadlineExceeded
 from ._internal.ci_validator import validate_commits
 from ._internal.documents import SHARED, AdmissionError
+from ._internal.embedding import Models
 from ._internal.graph_query import allowed_repos, narrow, ready_snapshot
+from ._internal.migration_types import BatchRequest, BatchView, Decision, MigrationView
+from ._internal.migrations import WikiMigrations
+from ._internal.tool_types import (
+    GrepQuery,
+    HumanSearch,
+    Listing,
+    ListQuery,
+    Matches,
+    Neighbors,
+    NodeRead,
+    ReadResult,
+    SearchQuery,
+    SearchResults,
+    WikiQuery,
+    WikiRead,
+    WikiResults,
+)
+from ._internal.tools import Retrieval
 from ._internal.views import Graph, Item, Snapshot
 
 __all__ = [
+    "BudgetExhausted",
+    "DeadlineExceeded",
+    "BatchRequest",
+    "BatchView",
+    "Decision",
+    "MigrationView",
+    "WikiMigrations",
+    "GrepQuery",
+    "HumanSearch",
+    "Listing",
+    "ListQuery",
+    "Matches",
+    "Neighbors",
+    "NodeRead",
+    "ReadResult",
+    "SearchQuery",
+    "SearchResults",
+    "WikiQuery",
+    "WikiRead",
+    "WikiResults",
+    "Retrieval",
     "AdmissionError",
     "Graph",
     "Item",
@@ -30,25 +72,33 @@ __all__ = [
 
 class KnowledgeBase:
     def __init__(
-        self, engine: Engine, git: KbGitPort, repo_ids: tuple[str, ...], model_mode: str = "stub"
+        self,
+        engine: Engine,
+        git: KbGitPort,
+        repo_ids: tuple[str, ...],
+        model_mode: str = "stub",
+        *,
+        model_dir: Path | None = None,
+        encoder_pin: str | None = None,
+        reranker_pin: str | None = None,
     ) -> None:
         self.engine = engine
         self.git = git
         self.repo_ids = tuple(validate_repo_id(r) for r in repo_ids)
         if SHARED not in repo_ids or len(set(repo_ids)) != len(repo_ids):
             raise ValueError("Expected unique registered KB repositories including bwd-kb-shared")
-        self.model_mode = model_mode
+        self.models = Models(model_mode, model_dir, encoder_pin, reranker_pin)
 
     def build(
         self, repo_commits: Mapping[str, str], *, preserve_confirmed_base: bool = False
     ) -> Snapshot:
-        if self.model_mode != "stub":
-            raise AdmissionError("The 06 indexer requires the configured 512-dimensional stub")
         return indexer.build(
             self.engine,
             self.git,
             self.repo_ids,
             repo_commits,
+            version=self.models.indexer_version,
+            models=self.models,
             preserve_confirmed_base=preserve_confirmed_base,
         )
 

@@ -1,0 +1,24 @@
+cd backend && uv run --locked pytest -q -vv tests/integration/test_anti_03.py tests/kb/test_tool_budget.py tests/kb/test_lifecycle_search.py tests/kb/test_wiki_migrations.py tests/kb/test_offline_models.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 13 items
+
+tests/integration/test_anti_03.py::test_anti_03 PASSED                   [  7%]
+tests/kb/test_tool_budget.py::test_shared_budget_and_page_accounting PASSED [ 15%]
+tests/kb/test_tool_budget.py::test_wiki_only_without_snapshot PASSED     [ 23%]
+tests/kb/test_tool_budget.py::test_body_heavy_grep_consumes_doc_budget_and_keeps_offsets PASSED [ 30%]
+tests/kb/test_tool_budget.py::test_hidden_frontmatter_ref_is_not_a_grep_or_read_backdoor PASSED [ 38%]
+tests/kb/test_lifecycle_search.py::test_active_switch_removes_from_all_tools_and_inline[flag0] PASSED [ 46%]
+tests/kb/test_lifecycle_search.py::test_active_switch_removes_from_all_tools_and_inline[flag1] PASSED [ 53%]
+tests/kb/test_lifecycle_search.py::test_human_reviewer_lifecycle_scoped_and_uncapped PASSED [ 61%]
+tests/kb/test_wiki_migrations.py::test_wiki_multibatch_frozen_history_and_conflict PASSED [ 69%]
+tests/kb/test_wiki_migrations.py::test_missing_revision_sampling_threshold_and_worker_retry PASSED [ 76%]
+tests/kb/test_wiki_migrations.py::test_git_edit_between_vote_and_compare_and_swap PASSED [ 84%]
+tests/kb/test_offline_models.py::test_offline_cpu_graphs_use_pins_512d_and_true_pairs PASSED [ 92%]
+tests/kb/test_offline_models.py::test_pinned_local_index_and_online_search_replay PASSED [100%]
+
+============================= 13 passed in 17.86s ==============================

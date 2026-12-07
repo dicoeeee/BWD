@@ -93,3 +93,7 @@ openapi: web-deps
 web-verify: web-deps
 	$(WEB) typecheck
 	$(WEB) build
+
+.PHONY: kb-benchmark
+kb-benchmark:
+	$(PY) python ../scripts/benchmark_kb.py

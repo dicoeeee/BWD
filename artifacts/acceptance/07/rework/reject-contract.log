@@ -1,0 +1,9 @@
+POST /api/v1/kb/wiki-migrations/{migration_id}/decision — reject request
+explicit null: OpenAPI=True, server request model=True
+40 lowercase hex characters: OpenAPI=True, server request model=True
+64 lowercase hex characters: OpenAPI=True, server request model=True
+omitted expected_blob_sha: OpenAPI=False, server request model=False
+39 characters: OpenAPI=False, server request model=False
+uppercase hex: OpenAPI=False, server request model=False
+unknown extra field: OpenAPI=False, server request model=False
+7/7 cases matched; HTTP validation of missing/malformed and explicit null covered in targeted.log.

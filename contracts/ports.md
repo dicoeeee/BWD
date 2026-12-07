@@ -218,6 +218,7 @@ class SkillEvalHarnessPort(Protocol):
 - **`KbGitPort`**:
   - `clone_or_fetch(repo_id)` & `checkout_clean_worktree(repo_id, ref) -> Path`
   - `resolve_commit(repo_id, ref) -> commit_sha` (missing revision raises `NotFoundError`); `read_tree(repo_id, commit_sha) -> dict[path, GitBlob]` returns exact regular tracked blob bytes and object IDs, excluding `.DS_Store`.
+  - `last_file_change(repo_id, commit_sha, file_path) -> GitFileChange | None` returns the commit SHA and message of the latest change to that literal path in the pinned commit’s history. A path with no history returns `None`.
   - `list_tracked_files_sha(worktree) -> dict[str, str]` (strictly Git-tracked files, excluding `.DS_Store` & untracked files)
   - `commit_candidate_edit(repo_id, branch, file_path, content, expected_blob_sha: str | None, message, *, expected_base_commit=None, base_repo_id=None) -> GitCommitReceipt` (raises `GitConflictError` on a changed blob, branch head, or supplied CI-validated base). A new product promotion branch can start from the pinned shared repository base so the proposed commit includes only public history.
   - `create_immutable_tag(repo_id, ref, tag_name, message) -> GitTagReceipt`

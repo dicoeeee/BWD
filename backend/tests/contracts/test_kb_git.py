@@ -106,3 +106,18 @@ def test_pinned_tree_and_validated_candidate_base(repo):
         )
     assert api.resolve_commit("one", "candidate/ci") == edit.commit_sha
     assert api.read_tree("one", base) == tree
+
+
+def test_last_file_change_uses_pinned_history_and_literal_path(repo):
+    api, base = repo
+    path = "notes/file[1].md"
+    message = "Review 42\n\nSource revision 3"
+    writer = api.commit_candidate_edit("one", "candidate/wiki", path, "draft", None, message)
+    other = api.commit_candidate_edit("one", writer.branch, "notes/file1.md", "other", None, "note")
+    new = api.commit_candidate_edit("one", writer.branch, path, "update", writer.blob_sha, "next")
+    assert api.last_file_change("one", base, path) is None
+    change = api.last_file_change("one", other.commit_sha, path)
+    assert (change.commit_sha, change.message) == (writer.commit_sha, message)
+    assert api.last_file_change("one", new.commit_sha, path).commit_sha == new.commit_sha
+    with pytest.raises(NotFoundError):
+        api.last_file_change("one", writer.branch, path)

@@ -160,6 +160,7 @@ def expand(
     who: TrustedCallerIdentity,
     seeds: Iterable[str],
     hops: int,
+    edge_types: set[KbEdgeType] | None = None,
 ) -> Graph:
     if hops not in (1, 2):
         raise AdmissionError("Expected one or two graph hops")
@@ -178,6 +179,8 @@ def expand(
         if not frontier:
             break
         declarations = _adjacent(db, snap, who, frontier)
+        if edge_types is not None:
+            declarations = [d for d in declarations if d.raw.edge_type in edge_types]
         endpoints = _nodes(db, snap, who, {r for d in declarations for r in (d.src, d.dst)})
         visited.update(frontier)
         frontier = set()

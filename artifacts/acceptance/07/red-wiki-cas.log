@@ -1,0 +1,12 @@
+cd backend && uv run --locked pytest -q tests/kb/test_wiki_migrations.py -k compare_and_swap --tb=short
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_git_edit_between_vote_and_compare_and_swap ________________
+tests/kb/test_wiki_migrations.py:113: in test_git_edit_between_vote_and_compare_and_swap
+    assert res.status_code==409 and res.json()["code"]=="GIT_CONFLICT"
+E   assert (200 == 409)
+E    +  where 200 = <Response [200 OK]>.status_code
+=========================== short test summary info ============================
+FAILED tests/kb/test_wiki_migrations.py::test_git_edit_between_vote_and_compare_and_swap
+1 failed, 2 deselected in 2.36s
+make: *** [test] Error 1

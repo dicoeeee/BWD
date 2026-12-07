@@ -1,6 +1,12 @@
 from pathlib import Path
 
-from bwd.ports.kb_git import GitBlob, GitCommitReceipt, GitTagReceipt, PromotionPrReceipt
+from bwd.ports.kb_git import (
+    GitBlob,
+    GitCommitReceipt,
+    GitFileChange,
+    GitTagReceipt,
+    PromotionPrReceipt,
+)
 
 
 class EnterpriseGit:
@@ -11,6 +17,11 @@ class EnterpriseGit:
         raise NotImplementedError("EnterpriseGit is not configured")
 
     def clone_or_fetch(self, repo_id: str) -> Path:
+        raise NotImplementedError("EnterpriseGit is not configured")
+
+    def last_file_change(
+        self, repo_id: str, commit_sha: str, file_path: str
+    ) -> GitFileChange | None:
         raise NotImplementedError("EnterpriseGit is not configured")
 
     def checkout_clean_worktree(self, repo_id: str, ref: str) -> Path:
