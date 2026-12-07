@@ -1,0 +1,33 @@
+cd backend && uv run --locked pytest -q -v -s --tb=short tests/kb/test_composition.py::test_legacy_ready_replays_but_current_admission_controls_reconfirmation tests/kb/test_seed_baseline.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 2 items
+
+tests/kb/test_composition.py F
+tests/kb/test_seed_baseline.py cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py
+Seed OK: 4 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 3 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py
+Seed OK: 4 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 3 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}
+F
+
+=================================== FAILURES ===================================
+___ test_legacy_ready_replays_but_current_admission_controls_reconfirmation ____
+tests/kb/test_composition.py:145: in test_legacy_ready_replays_but_current_admission_controls_reconfirmation
+    assert response.status_code == 422 and response.json()["code"] == "KB_ADMISSION_FAILED"
+E   assert (200 == 422)
+E    +  where 200 = <Response [200 OK]>.status_code
+____ test_make_seed_preserves_confirmed_pins_and_active_release_until_reset ____
+tests/kb/test_seed_baseline.py:89: in test_make_seed_preserves_confirmed_pins_and_active_release_until_reset
+    assert combined["repo_commits"][ALPHA]["commit_sha"] == alpha
+E   AssertionError: assert 'acf210e88cd5...efb23d87c7c0e' == '959e3eb44c89...e2d1a8a6356a9'
+E     
+E     - 959e3eb44c89206364b2e6332cde2d1a8a6356a9
+E     + acf210e88cd5634713ad4451b88efb23d87c7c0e
+=========================== short test summary info ============================
+FAILED tests/kb/test_composition.py::test_legacy_ready_replays_but_current_admission_controls_reconfirmation
+FAILED tests/kb/test_seed_baseline.py::test_make_seed_preserves_confirmed_pins_and_active_release_until_reset
+============================== 2 failed in 24.04s ==============================
+make: *** [test] Error 1

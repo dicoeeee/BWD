@@ -1,0 +1,5 @@
+cd backend && uv run --locked python ../scripts/validate_kb.py 
+bwd-kb-alpha acf210e88cd5634713ad4451b88efb23d87c7c0e
+bwd-kb-beta aa97a0575da0a29c972971b76dff935a37b17a13
+bwd-kb-shared 822c7bfde4dc394992a9644a71b82c05c25646e6
+KB CI passed: 49 members, 30 vocabulary entries

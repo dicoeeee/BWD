@@ -77,7 +77,8 @@ class Settings(BaseSettings):
     kb_model_dir: Path = ROOT / ".local_runtime/models"
     kb_model_sha256: str | None = None
     kb_reranker_sha256: str | None = None
-    demo_git_dir: Path = ROOT / ".local_runtime/kb-repos"
+    demo_git_dir: Path = ROOT / ".local_runtime/kb_repos"
+    kb_repo_ids: tuple[str, ...] = ("bwd-kb-shared", "bwd-kb-alpha", "bwd-kb-beta")
     fixtures_dir: Path = ROOT / "fixtures"
     eval_bundle_dir: Path = ROOT / ".local_runtime/bundles"
     eval_concurrency: int = Field(default=4, ge=1)

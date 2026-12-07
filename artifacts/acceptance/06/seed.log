@@ -1,0 +1,2 @@
+cd backend && uv run --locked python ../scripts/seed_demo.py
+Seed OK: 4 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 3 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members

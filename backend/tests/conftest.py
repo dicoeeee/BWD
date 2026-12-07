@@ -2,12 +2,14 @@
 
 from collections.abc import Iterator
 from contextlib import contextmanager
+from urllib.parse import urlsplit
 from uuid import uuid4
 
 import psycopg
 import pytest
 from alembic import command
 from alembic.config import Config
+from minio import Minio
 from psycopg import sql
 from sqlalchemy import Engine, create_engine, make_url
 
@@ -81,6 +83,30 @@ def engine(db_factory):
             config.attributes["connection"] = conn
             command.upgrade(config, "head")
         yield engine
+
+
+@pytest.fixture
+def demo_targets(engine, monkeypatch):
+    settings = Settings()
+    endpoint = urlsplit(settings.storage_url)
+    assert endpoint.hostname in ("localhost", "127.0.0.1", "::1")
+    client = Minio(
+        endpoint.netloc,
+        access_key=settings.storage_access_key.get_secret_value(),
+        secret_key=settings.storage_secret_key.get_secret_value(),
+        secure=endpoint.scheme == "https",
+        region=settings.storage_region,
+    )
+    bucket = f"bwd-test-{uuid4().hex}"
+    monkeypatch.setenv("BWD_DATABASE_URL", engine.url.render_as_string(hide_password=False))
+    monkeypatch.setenv("BWD_STORAGE_BUCKET", bucket)
+    client.make_bucket(bucket)
+    try:
+        yield engine, client, bucket
+    finally:
+        for item in client.list_objects(bucket, recursive=True):
+            client.remove_object(bucket, item.object_name)
+        client.remove_bucket(bucket)
 
 
 @pytest.fixture

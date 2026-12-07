@@ -1,0 +1,11 @@
+GET /healthz as alpha -> 200
+make api-dev on loopback; readback of make seed
+GET /api/v1/kb/snapshots as reviewer -> 200
+{"build_status": "ready", "created_at": "2026-12-07T03:22:06.861802Z", "is_active_release": true, "parent_snapshot_id": null, "repo_commits": {"bwd-kb-alpha": {"commit_sha": "acf210e88cd5634713ad4451b88efb23d87c7c0e", "indexer_version": "v1-stub512"}, "bwd-kb-beta": {"commit_sha": "aa97a0575da0a29c972971b76dff935a37b17a13", "indexer_version": "v1-stub512"}, "bwd-kb-shared": {"commit_sha": "822c7bfde4dc394992a9644a71b82c05c25646e6", "indexer_version": "v1-stub512"}}, "shared_commit_sha": "822c7bfde4dc394992a9644a71b82c05c25646e6", "snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8", "snapshot_type": "released"}
+GET /api/v1/kb/snapshots as alpha -> 200
+GET /api/v1/kb/items/bwd-kb-alpha/CASE-0001?snapshot_id=kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8 as alpha -> 200
+{"node_ref": "bwd-kb-alpha:CASE-0001", "blob_sha": "62b57eab82f168fce93fa7336f1b854beb2977d6", "title": "兼容模块误继承 Java 17 编译目标", "pattern_anchors": ["pat:PAT-DEMO-002"]}
+GET /api/v1/kb/items/bwd-kb-alpha/CASE-0001 as alpha -> 200
+GET /api/v1/kb/items/bwd-kb-alpha/CASE-0001?snapshot_id=kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8 as gamma -> 404
+GET /api/v1/kb/items/bwd-kb-alpha/CASE-0001?snapshot_id=kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8&project=payments as alpha -> 403
+Seeded HTTP readback passed

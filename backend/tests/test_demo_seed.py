@@ -4,13 +4,8 @@ import subprocess
 import sys
 from io import BytesIO
 from pathlib import Path
-from urllib.parse import urlsplit
-from uuid import uuid4
 
 import pytest
-from alembic import command
-from alembic.config import Config
-from minio import Minio
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -18,6 +13,7 @@ from bwd.apps.bootstrap import (
     build_auth,
     build_code_host,
     build_collector,
+    build_kb,
     build_storage,
     demo_history_tasks,
 )
@@ -26,35 +22,6 @@ from bwd.kernel.enums import PostAdoptionLabel, SignalTagBase
 from bwd.kernel.models.collector import HealingRound, HealingTask, MrBackfillEvent
 from bwd.kernel.settings import ROOT, Settings
 from bwd.ports.code_host import MrLifecycleSnapshot
-
-
-@pytest.fixture
-def demo_targets(db_factory, monkeypatch):
-    settings = Settings()
-    endpoint = urlsplit(settings.storage_url)
-    assert endpoint.hostname in ("localhost", "127.0.0.1", "::1")
-    client = Minio(
-        endpoint.netloc,
-        access_key=settings.storage_access_key.get_secret_value(),
-        secret_key=settings.storage_secret_key.get_secret_value(),
-        secure=endpoint.scheme == "https",
-        region=settings.storage_region,
-    )
-    bucket = f"bwd-test-{uuid4().hex}"
-    with db_factory() as engine:
-        with engine.connect() as conn:
-            config = Config(ROOT / "backend/alembic.ini")
-            config.attributes["connection"] = conn
-            command.upgrade(config, "head")
-        monkeypatch.setenv("BWD_DATABASE_URL", engine.url.render_as_string(hide_password=False))
-        monkeypatch.setenv("BWD_STORAGE_BUCKET", bucket)
-        client.make_bucket(bucket)
-        try:
-            yield engine, client, bucket
-        finally:
-            for item in client.list_objects(bucket, recursive=True):
-                client.remove_object(bucket, item.object_name)
-            client.remove_bucket(bucket)
 
 
 def run_seed(tmp_path: Path, *args: str, mode: str = "mock") -> subprocess.CompletedProcess[str]:
@@ -86,6 +53,16 @@ def test_repeat_seed_and_reset_touch_only_managed_main(tmp_path: Path, demo_targ
         return subprocess.check_output([*git, *args], input=data, text=True).strip()
 
     original = call("rev-parse", "main")
+    with engine.connect() as conn:
+        snapshot = conn.exec_driver_sql(
+            "SELECT snapshot_id FROM kb_snapshots WHERE is_active_release AND build_status='ready'"
+        ).scalar_one()
+        assert conn.exec_driver_sql("SELECT count(*) FROM kb_snapshot_blobs").scalar_one() == 49
+    settings = Settings(demo_git_dir=tmp_path)
+    caller = build_auth(settings).resolve_caller({"x-bwd-user": "alpha"})
+    item = build_kb(settings, engine=engine).item(caller, "bwd-kb-shared", "CASE-0001", None)
+    assert item.snapshot_id == snapshot
+    assert any(edge.dst_ref == "pat:PAT-DEMO-001" for edge in item.graph.edges)
     assert "relations/cross_links.yaml" in call("ls-tree", "-r", "--name-only", "main")
     assert (
         call("show", "main:relations/cross_links.yaml")
@@ -115,7 +92,9 @@ def test_repeat_seed_and_reset_touch_only_managed_main(tmp_path: Path, demo_targ
     client.put_object(bucket, key, BytesIO(b"edit"), 4)
     run_seed(tmp_path).check_returncode()
     assert call("rev-parse", "main") == commit
+    assert call("rev-parse", "refs/bwd/seed") == original
     with engine.connect() as conn:
+        assert conn.exec_driver_sql("SELECT snapshot_id FROM kb_snapshots").scalar_one() == snapshot
         assert (
             conn.exec_driver_sql("SELECT DISTINCT skill_version FROM healing_tasks").scalar_one()
             == "custom"
@@ -125,7 +104,10 @@ def test_repeat_seed_and_reset_touch_only_managed_main(tmp_path: Path, demo_targ
     assert call("rev-parse", "keep") == commit
     assert call("rev-parse", "main") == original
     with engine.connect() as conn:
-        assert conn.exec_driver_sql("SELECT cursor FROM sync_cursors").scalar_one() == "v1"
+        assert dict(conn.exec_driver_sql("SELECT job_name, cursor FROM sync_cursors").all()) == {
+            "keep": "v1",
+            "kb.compose": snapshot,
+        }
         roots = conn.exec_driver_sql(
             "SELECT product_id,skill_version FROM healing_tasks WHERE healing_task_id "
             "IN ('demo-alpha','demo-beta','demo-gamma')"

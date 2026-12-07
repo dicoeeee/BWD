@@ -1,0 +1,57 @@
+cd backend && uv run --locked pytest -q -vv tests/kb tests/contracts/test_kb_git.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 46 items
+
+tests/kb/test_admission.py::test_07_commit_ci_rejects_invalid_frontmatter_or_plaintext[access_scope: internal-public\n-] PASSED [  2%]
+tests/kb/test_admission.py::test_07_commit_ci_rejects_invalid_frontmatter_or_plaintext[access_scope: internal-public-access_scope: project:alpha] PASSED [  4%]
+tests/kb/test_admission.py::test_07_commit_ci_rejects_invalid_frontmatter_or_plaintext[category: build/dependency-resolution-category: missing] PASSED [  6%]
+tests/kb/test_admission.py::test_07_commit_ci_rejects_invalid_frontmatter_or_plaintext[tech:maven:3.8+-tech:missing] PASSED [  8%]
+tests/kb/test_admission.py::test_07_commit_ci_rejects_invalid_frontmatter_or_plaintext[ref: java-maven-ref: missing] PASSED [ 10%]
+tests/kb/test_admission.py::test_07_commit_ci_rejects_invalid_frontmatter_or_plaintext[level: stack_family-level: project] PASSED [ 13%]
+tests/kb/test_admission.py::test_07_commit_ci_rejects_invalid_frontmatter_or_plaintext[- KNW-0001-- bwd-kb-alpha:KNW-0001] PASSED [ 15%]
+tests/kb/test_admission.py::test_07_commit_ci_rejects_invalid_frontmatter_or_plaintext[- KNW-0001-- KNW-MISSING] PASSED [ 17%]
+tests/kb/test_admission.py::test_07_commit_ci_rejects_invalid_frontmatter_or_plaintext[- KNW-0001-- PIT-0001] PASSED [ 19%]
+tests/kb/test_admission.py::test_07_commit_ci_rejects_invalid_frontmatter_or_plaintext[pattern_id: PAT-DEMO-001-pattern_id: unsupported] PASSED [ 21%]
+tests/kb/test_admission.py::test_07_commit_ci_rejects_invalid_frontmatter_or_plaintext[type: case-type: case\nedges: [{edge_type: DERIVED_FROM}]] PASSED [ 23%]
+tests/kb/test_admission.py::test_07_commit_ci_rejects_invalid_frontmatter_or_plaintext[## \u6839\u56e0\u673a\u5236-password: unredacted-demo-value] PASSED [ 26%]
+tests/kb/test_admission.py::test_07_commit_ci_rejects_invalid_frontmatter_or_plaintext[## \u6839\u56e0\u673a\u5236-Authorization: Bearer demo.test.credential] PASSED [ 28%]
+tests/kb/test_admission.py::test_07_cross_links_accept_only_declared_matrix[DERIVED_FROM] PASSED [ 30%]
+tests/kb/test_admission.py::test_07_cross_links_accept_only_declared_matrix[OPEN_EDGE] PASSED [ 32%]
+tests/kb/test_admission.py::test_07_cross_links_accept_only_declared_matrix[INSTANCE_OF] PASSED [ 34%]
+tests/kb/test_admission.py::test_07_cross_links_accept_only_declared_matrix[GUIDED_BY] PASSED [ 36%]
+tests/kb/test_admission.py::test_07_both_cross_link_endpoints_follow_matrix_and_direction[PIT-0001-CASE-0002] PASSED [ 39%]
+tests/kb/test_admission.py::test_07_both_cross_link_endpoints_follow_matrix_and_direction[CASE-0001-PIT-0001] PASSED [ 41%]
+tests/kb/test_admission.py::test_07_both_cross_link_endpoints_follow_matrix_and_direction[bwd-kb-beta:CASE-0001-shared:CASE-0001] PASSED [ 43%]
+tests/kb/test_admission.py::test_07_both_cross_link_endpoints_follow_matrix_and_direction[CASE-0001-bwd-kb-beta:CASE-0001] PASSED [ 45%]
+tests/kb/test_admission.py::test_07_reserved_repository_alias_rejected_before_git[pat] PASSED [ 47%]
+tests/kb/test_admission.py::test_07_reserved_repository_alias_rejected_before_git[vocab] PASSED [ 50%]
+tests/kb/test_admission.py::test_07_reserved_repository_alias_rejected_before_git[shared] PASSED [ 52%]
+tests/kb/test_admission.py::test_07_product_admission_uses_exact_supplied_shared_commit PASSED [ 54%]
+tests/kb/test_admission.py::test_07_cross_links_also_requires_explicit_access_scope PASSED [ 56%]
+tests/kb/test_http.py::test_07_scoped_http_build_detail_edit_diff_and_stale_conflict PASSED [ 58%]
+tests/kb/test_http.py::test_scoped_sanitized_promotion_stages_only_public_document PASSED [ 60%]
+tests/kb/test_http.py::test_candidate_disable_rechecks_visibility_without_switching_a_release PASSED [ 63%]
+tests/kb/test_snapshots.py::test_01_shared_blob_resolves_relative_edges_per_declaring_repository PASSED [ 65%]
+tests/kb/test_snapshots.py::test_02_rename_and_delete_are_snapshot_local PASSED [ 67%]
+tests/kb/test_snapshots.py::test_03_removed_declaration_and_vocab_replay_pinned_commits PASSED [ 69%]
+tests/kb/test_snapshots.py::test_04_same_local_id_keeps_distinct_node_refs_and_bodies PASSED [ 71%]
+tests/kb/test_snapshots.py::test_05_concurrent_builds_partial_commits_and_pattern_siblings PASSED [ 73%]
+tests/kb/test_snapshots.py::test_05_failed_build_rolls_back_members_and_retries_same_digest PASSED [ 76%]
+tests/kb/test_snapshots.py::test_05_indexer_upgrade_keeps_blob_edges_and_digest_versioned PASSED [ 78%]
+tests/kb/test_snapshots.py::test_06_private_declaration_filtered_for_graph_search_expansion_and_read PASSED [ 80%]
+tests/kb/test_snapshots.py::test_06_declaring_status_and_ai_access_hide_public_endpoints[flags0] PASSED [ 82%]
+tests/kb/test_snapshots.py::test_06_declaring_status_and_ai_access_hide_public_endpoints[flags1] PASSED [ 84%]
+tests/kb/test_snapshots.py::test_06_public_declaration_in_untrusted_repo_cannot_link_two_shared_cases PASSED [ 86%]
+tests/kb/test_snapshots.py::test_06_source_and_destination_permissions_apply_in_both_directions PASSED [ 89%]
+tests/kb/test_snapshots.py::test_07_provenance_is_metadata_and_ontology_is_closed PASSED [ 91%]
+tests/contracts/test_kb_git.py::test_edit_checkout_tag_promotion_and_diff PASSED [ 93%]
+tests/contracts/test_kb_git.py::test_concurrent_create_only_one_wins PASSED [ 95%]
+tests/contracts/test_kb_git.py::test_missing_repo_and_unsafe_edit PASSED [ 97%]
+tests/contracts/test_kb_git.py::test_pinned_tree_and_validated_candidate_base PASSED [100%]
+
+============================= 46 passed in 36.97s ==============================

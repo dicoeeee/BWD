@@ -217,9 +217,10 @@ class SkillEvalHarnessPort(Protocol):
 - **`ObjectStoragePort`**: `put_bytes(key, data) -> uri`, `get_bytes(uri) -> bytes`, `exists(uri) -> bool` (Local: MinIO; Enterprise: S3).
 - **`KbGitPort`**:
   - `clone_or_fetch(repo_id)` & `checkout_clean_worktree(repo_id, ref) -> Path`
+  - `resolve_commit(repo_id, ref) -> commit_sha` (missing revision raises `NotFoundError`); `read_tree(repo_id, commit_sha) -> dict[path, GitBlob]` returns exact regular tracked blob bytes and object IDs, excluding `.DS_Store`.
   - `list_tracked_files_sha(worktree) -> dict[str, str]` (strictly Git-tracked files, excluding `.DS_Store` & untracked files)
-  - `commit_candidate_edit(repo_id, branch, file_path, content, expected_blob_sha: str | None, message) -> GitCommitReceipt` (raises `GitConflictError` if target file's current `blob_sha != expected_blob_sha`)
+  - `commit_candidate_edit(repo_id, branch, file_path, content, expected_blob_sha: str | None, message, *, expected_base_commit=None, base_repo_id=None) -> GitCommitReceipt` (raises `GitConflictError` on a changed blob, branch head, or supplied CI-validated base). A new product promotion branch can start from the pinned shared repository base so the proposed commit includes only public history.
   - `create_immutable_tag(repo_id, ref, tag_name, message) -> GitTagReceipt`
-  - `create_promotion_pr(source_repo_id, target_repo_id, branch, title, body) -> PromotionPrReceipt`
+  - `create_promotion_pr(source_repo_id, target_repo_id, branch, title, body, *, expected_head_sha=None) -> PromotionPrReceipt` (when provided, the PR must reference that exact sanitized head).
   - `diff_between_commits(repo_id, file_path, from_sha, to_sha) -> str`
 - **`AuthIdentityPort`**: `resolve_caller(headers_or_ctx) -> TrustedCallerIdentity(user_id, allowed_products, allowed_projects, is_bwd_reviewer)`.

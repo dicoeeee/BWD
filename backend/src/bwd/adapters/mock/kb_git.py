@@ -1,15 +1,16 @@
 """Local bare repositories; each candidate edit uses a private index and ref CAS."""
 
 import subprocess
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
-from bwd.adapters.git import commit_sha, git
+from bwd.adapters.git import commit_sha, git, git_bytes
 from bwd.kernel.digests import validate_repo_id
 from bwd.kernel.dtos import RepoFileRef
 from bwd.kernel.errors import GitConflictError, NotFoundError
-from bwd.ports.kb_git import GitCommitReceipt, GitTagReceipt, PromotionPrReceipt
+from bwd.ports.kb_git import GitBlob, GitCommitReceipt, GitTagReceipt, PromotionPrReceipt
 
 
 def _check_path(repo_id: str, path: str) -> None:
@@ -24,6 +25,13 @@ def _branch(repo: Path, branch: str) -> str:
     return ref
 
 
+def _resolve(repo: Path, ref: str) -> str:
+    try:
+        return commit_sha(repo, ref)
+    except subprocess.CalledProcessError as error:
+        raise NotFoundError("Unknown Git revision") from error
+
+
 class LocalBareGit:
     def __init__(self, directory: Path) -> None:
         self.directory = directory.resolve()
@@ -36,6 +44,40 @@ class LocalBareGit:
         if git(repo, "rev-parse", "--is-bare-repository").strip() != "true":
             raise ValueError("Expected a bare repository")
         return repo
+
+    def resolve_commit(self, repo_id: str, ref: str) -> str:
+        return _resolve(self.clone_or_fetch(repo_id), ref)
+
+    def read_tree(self, repo_id: str, commit_sha: str) -> dict[str, GitBlob]:
+        """Read the pinned objects without checkout filters or per-file Git processes."""
+        repo = self.clone_or_fetch(repo_id)
+        sha = _resolve(repo, commit_sha)
+        if sha != commit_sha:
+            raise NotFoundError("Expected an exact Git commit object ID")
+        paths = {}
+        for entry in git(repo, "ls-tree", "-rz", "--full-tree", sha).split("\0"):
+            if not entry:
+                continue
+            header, path = entry.split("\t", 1)
+            mode, kind, oid = header.split()
+            if ".DS_Store" in Path(path).parts:
+                continue
+            if kind != "blob" or mode not in ("100644", "100755"):
+                raise ValueError("Expected a regular tracked KB file")
+            paths[path] = oid
+        ids = list(dict.fromkeys(paths.values()))
+        stream = BytesIO(
+            git_bytes(repo, "cat-file", "--batch", data="".join(f"{oid}\n" for oid in ids).encode())
+        )
+        blobs = {}
+        for oid in ids:
+            found, kind_bytes, size = stream.readline().split()
+            if found.decode() != oid or kind_bytes != b"blob":
+                raise ValueError("Unexpected object in pinned Git tree")
+            blobs[oid] = GitBlob(oid, stream.read(int(size)))
+            if stream.read(1) != b"\n":
+                raise ValueError("Incomplete Git blob")
+        return {path: blobs[oid] for path, oid in paths.items()}
 
     def checkout_clean_worktree(self, repo_id: str, ref: str) -> Path:
         repo = self.clone_or_fetch(repo_id)
@@ -65,6 +107,9 @@ class LocalBareGit:
         content: str,
         expected_blob_sha: str | None,
         message: str,
+        *,
+        expected_base_commit: str | None = None,
+        base_repo_id: str | None = None,
     ) -> GitCommitReceipt:
         _check_path(repo_id, file_path)
         repo = self.clone_or_fetch(repo_id)
@@ -73,7 +118,18 @@ class LocalBareGit:
             previous = commit_sha(repo, ref)
         except subprocess.CalledProcessError:
             previous = ""
-        base = previous or commit_sha(repo, "refs/heads/main")
+        if base_repo_id is not None:
+            # A product promotion branch imports only the shared base and the public edit.
+            if previous or expected_base_commit is None:
+                raise GitConflictError("Promotion requires a new branch and a pinned public base")
+            public = self.clone_or_fetch(base_repo_id)
+            base = commit_sha(public, "refs/heads/main")
+            if base == expected_base_commit:
+                git(repo, "fetch", "--no-tags", "--no-write-fetch-head", str(public), base)
+        else:
+            base = previous or commit_sha(repo, "refs/heads/main")
+        if expected_base_commit is not None and base != expected_base_commit:
+            raise GitConflictError("Candidate base changed after validation")
         existing = git(repo, "ls-tree", "-z", base, "--", file_path)
         mode, current = "100644", None
         if existing:
@@ -118,10 +174,14 @@ class LocalBareGit:
         branch: str,
         title: str,
         body: str,
+        *,
+        expected_head_sha: str | None = None,
     ) -> PromotionPrReceipt:
         source = self.clone_or_fetch(source_repo_id)
         target = self.clone_or_fetch(target_repo_id)
         head = commit_sha(source, _branch(source, branch))
+        if expected_head_sha is not None and head != expected_head_sha:
+            raise GitConflictError("Promotion head changed after validation")
         pr_id = uuid4().hex
         path = target / "bwd-pr" / f"{pr_id}.json"
         path.parent.mkdir(exist_ok=True)

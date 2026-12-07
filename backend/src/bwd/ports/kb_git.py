@@ -1,3 +1,4 @@
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
@@ -29,7 +30,15 @@ class PromotionPrReceipt(Record):
     url: str
 
 
+@dataclass(frozen=True)
+class GitBlob:
+    blob_sha: str
+    content: bytes
+
+
 class KbGitPort(Protocol):
+    def resolve_commit(self, repo_id: str, ref: str) -> str: ...
+    def read_tree(self, repo_id: str, commit_sha: str) -> dict[str, GitBlob]: ...
     def clone_or_fetch(self, repo_id: str) -> Path: ...
     def checkout_clean_worktree(self, repo_id: str, ref: str) -> Path: ...
     def list_tracked_files_sha(self, worktree: Path) -> dict[str, str]: ...
@@ -41,6 +50,9 @@ class KbGitPort(Protocol):
         content: str,
         expected_blob_sha: str | None,
         message: str,
+        *,
+        expected_base_commit: str | None = None,
+        base_repo_id: str | None = None,
     ) -> GitCommitReceipt: ...
     def create_immutable_tag(
         self,
@@ -56,6 +68,8 @@ class KbGitPort(Protocol):
         branch: str,
         title: str,
         body: str,
+        *,
+        expected_head_sha: str | None = None,
     ) -> PromotionPrReceipt: ...
     def diff_between_commits(
         self,

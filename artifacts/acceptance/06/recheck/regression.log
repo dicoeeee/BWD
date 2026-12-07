@@ -1,0 +1,23 @@
+cd backend && uv run --locked pytest -q -vv -s --tb=short tests/kb/test_seed_baseline.py tests/kb/test_composition.py::test_legacy_ready_replays_but_current_admission_controls_reconfirmation tests/kb/test_composition.py::test_seed_bootstraps_missing_cursor_from_admissible_history tests/kb/test_composition.py::test_concurrent_seed_and_partial_build_preserve_the_confirmed_candidate
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+tests/kb/test_seed_baseline.py::test_make_seed_preserves_confirmed_pins_and_active_release_until_reset cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py
+Seed OK: 4 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 3 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py
+Seed OK: 4 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 3 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py
+Seed OK: 4 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 3 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-ff824816b31d2f4021ea6ad86b0e924aa92532cd30bf521690a43eafb03b94ba, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}
+Reset OK: 4 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 3 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-ff824816b31d2f4021ea6ad86b0e924aa92532cd30bf521690a43eafb03b94ba, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}
+PASSED
+tests/kb/test_composition.py::test_legacy_ready_replays_but_current_admission_controls_reconfirmation PASSED
+tests/kb/test_composition.py::test_seed_bootstraps_missing_cursor_from_admissible_history[valid-tip] PASSED
+tests/kb/test_composition.py::test_seed_bootstraps_missing_cursor_from_admissible_history[invalid-tip] PASSED
+tests/kb/test_composition.py::test_concurrent_seed_and_partial_build_preserve_the_confirmed_candidate PASSED
+
+============================== 5 passed in 39.47s ==============================

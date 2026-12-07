@@ -26,6 +26,7 @@ from bwd.adapters.mock.skill_harness import MiniFixtureHarness
 from bwd.adapters.mock.storage import MinioStorage
 from bwd.adapters.readiness import InfrastructureProbes
 from bwd.domains.collector.facade import Collector
+from bwd.domains.kb.facade import KnowledgeBase
 from bwd.kernel.db import create_db_engine
 from bwd.kernel.settings import Settings
 from bwd.ports.agent_runtime import AgentRuntimePort
@@ -51,6 +52,21 @@ def build_storage(settings: Settings) -> ObjectStoragePort:
 
 def build_auth(settings: Settings) -> AuthIdentityPort:
     return MockHeaderAuth() if settings.adapter_modes["auth"] == "mock_header" else EnterpriseSso()
+
+
+def build_kb_git(settings: Settings) -> KbGitPort:
+    if settings.adapter_modes["kb_git"] == "local_bare":
+        return LocalBareGit(settings.demo_git_dir)
+    return EnterpriseGit()
+
+
+def build_kb(settings: Settings, *, engine: Engine | None = None) -> KnowledgeBase:
+    return KnowledgeBase(
+        engine or create_db_engine(settings),
+        build_kb_git(settings),
+        settings.kb_repo_ids,
+        settings.kb_model_mode,
+    )
 
 
 def build_ba(settings: Settings) -> BaPlatformPort:
@@ -131,8 +147,6 @@ def build_ports(settings: Settings, *, engine: Engine | None = None) -> Ports:
         skill_harness=MiniFixtureHarness()
         if modes["skill_harness"] == "mini_fixture"
         else RealRepoHarness(),
-        kb_git=LocalBareGit(settings.demo_git_dir)
-        if modes["kb_git"] == "local_bare"
-        else EnterpriseGit(),
+        kb_git=build_kb_git(settings),
         auth=build_auth(settings),
     )

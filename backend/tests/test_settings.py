@@ -73,7 +73,7 @@ def test_empty_process_override_masks_dotenv(
 
 def test_blank_dotenv_fields_keep_defaults() -> None:
     config = Settings(_env_file=ROOT / ".env.example")
-    assert config.demo_git_dir == ROOT / ".local_runtime/kb-repos"
+    assert config.demo_git_dir == ROOT / ".local_runtime/kb_repos"
     assert config.kb_model_dir == ROOT / ".local_runtime/models"
     assert config.database_url is None
     assert config.kb_model_sha256 is None

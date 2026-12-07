@@ -78,3 +78,31 @@ def test_missing_repo_and_unsafe_edit(repo):
     for path in ["../escape", ".git/config", "/etc/file"]:
         with pytest.raises(ValueError):
             api.commit_candidate_edit("one", "new", path, "x", None, "add")
+
+
+def test_pinned_tree_and_validated_candidate_base(repo):
+    api, base = repo
+    tree = api.read_tree("one", base)
+    assert set(tree) == {"doc.md"}
+    assert tree["doc.md"].content == b"old\n"
+    assert api.resolve_commit("one", "main") == base
+    with pytest.raises(NotFoundError):
+        api.read_tree("one", "main")
+    # The target file is untouched, but another edit invalidated the admitted tree.
+    edit = api.commit_candidate_edit("one", "candidate/ci", "other.md", "other", None, "other")
+    with pytest.raises(GitConflictError):
+        api.commit_candidate_edit(
+            "one",
+            "candidate/ci",
+            "doc.md",
+            "new",
+            tree["doc.md"].blob_sha,
+            "edit",
+            expected_base_commit=base,
+        )
+    with pytest.raises(GitConflictError):
+        api.create_promotion_pr(
+            "one", "two", "candidate/ci", "review", "review", expected_head_sha=base
+        )
+    assert api.resolve_commit("one", "candidate/ci") == edit.commit_sha
+    assert api.read_tree("one", base) == tree

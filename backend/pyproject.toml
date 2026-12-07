@@ -13,6 +13,7 @@ dependencies = [
     "psycopg[binary]>=3.2,<4",
     "pydantic-settings>=2.7,<3",
     "pydantic>=2.10,<3",
+    "pyyaml>=6.0,<7",
     "redis>=5.2,<7",
     "sqlalchemy>=2.0,<3",
     "urllib3>=2.3,<3",
@@ -26,7 +27,6 @@ dev = [
     "import-linter>=2.5,<3",
     "mypy>=1.15,<2",
     "pytest>=8.3,<10",
-    "pyyaml>=6.0,<7",
     "ruff>=0.11,<1",
 ]
 

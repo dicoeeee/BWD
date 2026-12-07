@@ -1,9 +1,15 @@
 from pathlib import Path
 
-from bwd.ports.kb_git import GitCommitReceipt, GitTagReceipt, PromotionPrReceipt
+from bwd.ports.kb_git import GitBlob, GitCommitReceipt, GitTagReceipt, PromotionPrReceipt
 
 
 class EnterpriseGit:
+    def resolve_commit(self, repo_id: str, ref: str) -> str:
+        raise NotImplementedError("EnterpriseGit is not configured")
+
+    def read_tree(self, repo_id: str, commit_sha: str) -> dict[str, GitBlob]:
+        raise NotImplementedError("EnterpriseGit is not configured")
+
     def clone_or_fetch(self, repo_id: str) -> Path:
         raise NotImplementedError("EnterpriseGit is not configured")
 
@@ -21,6 +27,9 @@ class EnterpriseGit:
         content: str,
         expected_blob_sha: str | None,
         message: str,
+        *,
+        expected_base_commit: str | None = None,
+        base_repo_id: str | None = None,
     ) -> GitCommitReceipt:
         raise NotImplementedError("EnterpriseGit is not configured")
 
@@ -40,6 +49,8 @@ class EnterpriseGit:
         branch: str,
         title: str,
         body: str,
+        *,
+        expected_head_sha: str | None = None,
     ) -> PromotionPrReceipt:
         raise NotImplementedError("EnterpriseGit is not configured")
 

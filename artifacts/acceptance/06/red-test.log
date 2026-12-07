@@ -1,0 +1,25 @@
+cd backend && uv run --locked pytest -q
+
+==================================== ERRORS ====================================
+__________________________ ERROR collecting tests/kb ___________________________
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+.venv/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:185: in exec_module
+    exec(co, module.__dict__)
+tests/kb/conftest.py:8: in <module>
+    from bwd.domains.kb.facade import KnowledgeBase
+E   ImportError: cannot import name 'KnowledgeBase' from 'bwd.domains.kb.facade' (/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/kb/facade.py)
+=========================== short test summary info ============================
+ERROR tests/kb - ImportError: cannot import name 'KnowledgeBase' from 'bwd.do...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.33s
+make: *** [test] Error 2

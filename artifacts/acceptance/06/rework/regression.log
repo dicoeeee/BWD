@@ -1,0 +1,18 @@
+cd backend && uv run --locked pytest -q -vv --tb=short tests/kb/test_admission.py::test_07_shared_to_product_direction_is_rejected_in_each_declaring_repo tests/kb/test_admission.py::test_07_product_declaration_preserves_allowed_directions tests/kb/test_composition.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/kb/test_admission.py::test_07_shared_to_product_direction_is_rejected_in_each_declaring_repo[bwd-kb-shared-CASE-0001-bwd-kb-alpha:CASE-0002-CONFLICTS_WITH] PASSED [ 14%]
+tests/kb/test_admission.py::test_07_shared_to_product_direction_is_rejected_in_each_declaring_repo[bwd-kb-alpha-shared:CASE-0001-CASE-0002-CONFLICTS_WITH] PASSED [ 28%]
+tests/kb/test_admission.py::test_07_shared_to_product_direction_is_rejected_in_each_declaring_repo[bwd-kb-alpha-bwd-kb-shared:CASE-0001-bwd-kb-alpha:CASE-0002-SUPERSEDES] PASSED [ 42%]
+tests/kb/test_admission.py::test_07_product_declaration_preserves_allowed_directions PASSED [ 57%]
+tests/kb/test_composition.py::test_05_reused_ready_is_the_base_for_the_next_partial_build PASSED [ 71%]
+tests/kb/test_composition.py::test_05_concurrent_cached_pins_confirm_both_repository_updates PASSED [ 85%]
+tests/kb/test_composition.py::test_05_first_partial_build_inherits_existing_ready_history_without_a_cursor PASSED [100%]
+
+============================== 7 passed in 7.48s ===============================

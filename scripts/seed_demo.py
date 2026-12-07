@@ -10,11 +10,11 @@ from tempfile import TemporaryDirectory, gettempdir
 from typing import Any
 from urllib.parse import quote, urlsplit
 
-from sqlalchemy import Connection, delete, func, select, update
+from sqlalchemy import Connection, delete, exists, func, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from bwd.apps.bootstrap import build_collector, build_storage, demo_history_tasks
+from bwd.apps.bootstrap import build_collector, build_kb, build_storage, demo_history_tasks
 from bwd.domains.collector.facade import SYNC_BA_JOB, SYNC_MR_JOB, Collector
 from bwd.kernel.db import Base, create_db_engine
 from bwd.kernel.digests import compute_lineage_id
@@ -26,6 +26,7 @@ from bwd.kernel.models.collector import (
     RoundClassification,
     SyncCursor,
 )
+from bwd.kernel.models.kb import KbSnapshot, KbSnapshotBlob
 from bwd.kernel.settings import ROOT, Settings
 from bwd.ports.storage import ObjectStoragePort
 
@@ -78,36 +79,46 @@ def check_repo(path: Path) -> None:
         raise ValueError(f"Demo main must not redirect to another ref: {path}")
 
 
-def prepare_repo(source: Path, path: Path, reset: bool) -> None:
-    if path.exists() and not reset:
-        ref = git(
-            "--git-dir", path, "show-ref", "--verify", "--quiet", "refs/heads/main", check=False
-        )
-        if ref.returncode == 0:
-            return
-        if ref.returncode != 1:
-            ref.check_returncode()
+def prepare_repo(source: Path, path: Path, reset: bool) -> str:
     with TemporaryDirectory(dir=path.parent) as staging:
         work = Path(staging) / "work"
         shutil.copytree(source, work, ignore=shutil.ignore_patterns(".DS_Store", "__pycache__"))
         git("init", "--template=", "--initial-branch=main", work)
         git("-C", work, "add", "--all")
         git("-C", work, "commit", "-m", f"Seed {source.name}")
+        sha = git("-C", work, "rev-parse", "HEAD").stdout.strip()
         target = path if path.exists() else Path(staging) / "new.git"
         if target != path:
             git("init", "--bare", "--template=", "--initial-branch=main", target)
             git("--git-dir", target, "config", "bwd.demoManaged", "true")
+        main = git(
+            "--git-dir",
+            target,
+            "show-ref",
+            "--verify",
+            "--quiet",
+            "refs/heads/main",
+            check=False,
+        )
+        if main.returncode not in (0, 1):
+            main.check_returncode()
+        # Pin the fixture tree even when a maintainer has since edited demo main.
+        refs = ["+refs/heads/main:refs/bwd/seed"]
+        if reset or main.returncode == 1:
+            refs.append("+refs/heads/main:refs/heads/main")
         git(
             "--git-dir",
             target,
             "fetch",
+            "--atomic",
             "--no-tags",
             "--no-write-fetch-head",
             work,
-            "+refs/heads/main:refs/heads/main",
+            *refs,
         )
         if target != path:
             target.rename(path)
+        return sha
 
 
 def check_config(settings: Settings) -> None:
@@ -289,15 +300,38 @@ def seed(settings: Settings, reset: bool) -> None:
                 keys = [*history, *originals]
                 rounds, mrs, weeks = collector_counts(db, keys)
             root.mkdir(parents=True, exist_ok=True)
+            commits = {}
             for name, subpath in REPOSITORIES.items():
-                prepare_repo(settings.fixtures_dir / subpath, root / f"{name}.git", reset)
+                sha = prepare_repo(settings.fixtures_dir / subpath, root / f"{name}.git", reset)
+                if subpath.startswith("kb_repos/"):
+                    commits[name] = sha
+            snapshot = build_kb(settings, engine=engine).build(
+                commits, preserve_confirmed_base=not reset
+            )
+            # Bootstrap only the first local demo release. Subsequent seeds preserve the active one.
+            conn.execute(
+                update(KbSnapshot)
+                .where(
+                    KbSnapshot.snapshot_id == snapshot.snapshot_id,
+                    ~exists().where(KbSnapshot.is_active_release.is_(True)),
+                )
+                .values(is_active_release=True, snapshot_type="released")
+            )
+            distribution = conn.execute(
+                select(KbSnapshotBlob.node_type, func.count())
+                .where(KbSnapshotBlob.snapshot_id == snapshot.snapshot_id)
+                .group_by(KbSnapshotBlob.node_type).order_by(KbSnapshotBlob.node_type)
+            )
+            counts = {row[0]: row[1] for row in distribution}
     finally:
         engine.dispose()
     print(
         f"{'Reset' if reset else 'Seed'} OK: {len(REPOSITORIES)} bare repos, "
         f"{sum(weeks)} collector tasks, {rounds} rounds, {mrs} MRs, "
         f"{len(weeks)} UTC weeks {weeks}, {len(patterns)} patterns, "
-        f"{objects} original fixture objects plus archived collector evidence"
+        f"{objects} original fixture objects plus archived collector evidence; "
+        f"ready KB snapshot {snapshot.snapshot_id}, {len(commits)} repositories, "
+        f"{sum(counts.values())} members {counts}"
     )
 
 

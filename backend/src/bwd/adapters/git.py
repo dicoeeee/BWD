@@ -5,7 +5,9 @@ import subprocess
 from pathlib import Path
 
 
-def git(repo: Path, *args: str, data: str | None = None, index: Path | None = None) -> str:
+def git_bytes(
+    repo: Path, *args: str, data: bytes | None = None, index: Path | None = None
+) -> bytes:
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_LITERAL_PATHSPECS="1")
     if index is not None:
@@ -28,9 +30,15 @@ def git(repo: Path, *args: str, data: str | None = None, index: Path | None = No
         env=env,
         capture_output=True,
         check=True,
-        input=data.encode() if data is not None else None,
+        input=data,
     )
-    return result.stdout.decode("utf-8")
+    return result.stdout
+
+
+def git(repo: Path, *args: str, data: str | None = None, index: Path | None = None) -> str:
+    return git_bytes(
+        repo, *args, data=None if data is None else data.encode(), index=index
+    ).decode()
 
 
 def commit_sha(repo: Path, ref: str) -> str:

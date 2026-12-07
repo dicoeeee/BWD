@@ -1,0 +1,65 @@
+ M .env.example
+ M Makefile
+ M backend/pyproject.toml
+ M backend/src/bwd/adapters/enterprise/kb_git.py
+ M backend/src/bwd/adapters/git.py
+ M backend/src/bwd/adapters/mock/kb_git.py
+ M backend/src/bwd/apps/api/main.py
+ M backend/src/bwd/apps/bootstrap.py
+ M backend/src/bwd/domains/kb/facade.py
+ M backend/src/bwd/kernel/settings.py
+ M backend/src/bwd/ports/kb_git.py
+ M backend/tests/conftest.py
+ M backend/tests/contracts/test_kb_git.py
+ M backend/tests/test_demo_seed.py
+ M backend/tests/test_settings.py
+ M backend/uv.lock
+ M contracts/api.md
+ M contracts/api/openapi.json
+ M contracts/ports.md
+ M scripts/seed_demo.py
+ M tasks/06-kb-git-indexer-and-snapshot-graph.md
+ M tasks/STATUS.md
+ M web/src/api/schema.d.ts
+?? artifacts/acceptance/06/README.md
+?? artifacts/acceptance/06/arch-check.log
+?? artifacts/acceptance/06/files.txt
+?? artifacts/acceptance/06/kb-ci.log
+?? artifacts/acceptance/06/kb-scenarios.log
+?? artifacts/acceptance/06/openapi.log
+?? artifacts/acceptance/06/recheck/arch-check.log
+?? artifacts/acceptance/06/recheck/credentials-red.log
+?? artifacts/acceptance/06/recheck/credentials.log
+?? artifacts/acceptance/06/recheck/kb-ci.log
+?? artifacts/acceptance/06/recheck/openapi.log
+?? artifacts/acceptance/06/recheck/red.log
+?? artifacts/acceptance/06/recheck/regression.log
+?? artifacts/acceptance/06/recheck/seed.log
+?? artifacts/acceptance/06/recheck/test.log
+?? artifacts/acceptance/06/recheck/web-verify.log
+?? artifacts/acceptance/06/red-test.log
+?? artifacts/acceptance/06/rework/arch-check.log
+?? artifacts/acceptance/06/rework/kb-ci.log
+?? artifacts/acceptance/06/rework/red.log
+?? artifacts/acceptance/06/rework/regression.log
+?? artifacts/acceptance/06/rework/test.log
+?? artifacts/acceptance/06/rework/web-verify.log
+?? artifacts/acceptance/06/seed-http.log
+?? artifacts/acceptance/06/seed-repeat.log
+?? artifacts/acceptance/06/seed.log
+?? artifacts/acceptance/06/test.log
+?? artifacts/acceptance/06/web-verify.log
+?? backend/src/bwd/apps/api/kb.py
+?? backend/src/bwd/domains/kb/_internal/ci_validator.py
+?? backend/src/bwd/domains/kb/_internal/documents.py
+?? backend/src/bwd/domains/kb/_internal/graph_query.py
+?? backend/src/bwd/domains/kb/_internal/indexer.py
+?? backend/src/bwd/domains/kb/_internal/items.py
+?? backend/src/bwd/domains/kb/_internal/views.py
+?? backend/tests/kb/conftest.py
+?? backend/tests/kb/test_admission.py
+?? backend/tests/kb/test_composition.py
+?? backend/tests/kb/test_http.py
+?? backend/tests/kb/test_seed_baseline.py
+?? backend/tests/kb/test_snapshots.py
+?? scripts/validate_kb.py

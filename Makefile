@@ -61,6 +61,10 @@ demo: demo-prepare
 demo-reset: demo-prepare
 	$(PY) python ../scripts/seed_demo.py --reset
 
+.PHONY: kb-ci
+kb-ci:
+	$(PY) python ../scripts/validate_kb.py $(KB_COMMITS)
+
 .PHONY: node-ready
 node-ready:
 	@actual=$$(node --version 2>/dev/null || echo missing); \
@@ -80,7 +84,7 @@ arch-check: web-deps
 	$(WEB) lint
 
 test:
-	$(PY) pytest -q
+	$(PY) pytest -q $(PYTEST_ARGS)
 
 openapi: web-deps
 	$(PY) python ../scripts/export_openapi.py

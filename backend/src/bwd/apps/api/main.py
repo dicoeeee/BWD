@@ -15,8 +15,10 @@ from starlette.exceptions import HTTPException
 from starlette.middleware.base import RequestResponseEndpoint
 
 from bwd.apps.api.collector import collector_routes
+from bwd.apps.api.kb import kb_routes
 from bwd.apps.bootstrap import build_probes
-from bwd.kernel.errors import ForbiddenError, NotFoundError
+from bwd.domains.kb.facade import AdmissionError
+from bwd.kernel.errors import ConflictError, ForbiddenError, NotFoundError
 from bwd.kernel.logging import configure_logging, request_id
 from bwd.kernel.settings import Settings
 from bwd.ports.readiness import ReadinessProbes
@@ -99,6 +101,7 @@ def create_app(settings: Settings | None = None, probes: ReadinessProbes | None 
         responses={status: error_schema for status in (404, 405, 422, 500)},
     )
     api.include_router(collector_routes(config), responses={403: error_schema})
+    api.include_router(kb_routes(config), responses={403: error_schema, 409: error_schema})
 
     @api.middleware("http")
     async def identify(request: Request, call_next: RequestResponseEndpoint) -> Response:
@@ -138,6 +141,14 @@ def create_app(settings: Settings | None = None, probes: ReadinessProbes | None 
         return error_response(
             request, 422, "VALIDATION_ERROR", "Request validation failed", {"errors": errors}
         )
+
+    @api.exception_handler(ConflictError)
+    async def conflict(request: Request, exc: ConflictError) -> JSONResponse:
+        return error_response(request, 409, exc.code, exc.message, {})
+
+    @api.exception_handler(AdmissionError)
+    async def invalid_kb(request: Request, exc: AdmissionError) -> JSONResponse:
+        return error_response(request, 422, exc.code, exc.message, {})
 
     @api.exception_handler(Exception)
     async def unexpected_error(request: Request, exc: Exception) -> JSONResponse:

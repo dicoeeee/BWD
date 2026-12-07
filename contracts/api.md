@@ -45,6 +45,13 @@ All Agent tools enforce the **5 Mandatory Read Filters** (`snapshot_id`, `repo_i
 - `GET /api/v1/kb/items/{repo_id}/{node_id}/diff?from_sha=...&to_sha=...` — Historical Unified Git Diff between any two revisions.
 - `POST /api/v1/kb/wiki-migrations/batches` / `GET /api/v1/kb/wiki-migrations/batches/{batch_id}` / `GET /api/v1/kb/wiki-migrations` / `POST /api/v1/kb/wiki-migrations/{migration_id}/decision` — Product-batched Wiki import (multi-batch history preserved via `(batch_id, wiki_page_id, target_repo_id, target_node_id)`), 3-column review using frozen `source_content_uri`, and sampling rejection threshold gate.
 
+#### Git management payloads and commit pinning
+
+- A composite build accepts `{"repo_commits":{"bwd-kb-alpha":"<full commit SHA>"}}`. Explicit pins update the most recently confirmed ready combination under the build lock. Every build request validates the resolved Git commits against current admission rules before confirming them, including requests that match an existing ready snapshot. Successful reuse returns the same snapshot ID. Admission rejection returns HTTP 422 and preserves both the confirmed base and historical replay by ID. On the first build, missing repositories resolve from their registered main refs. An empty map resolves all registered main refs. Global builds require a reviewer with access to the registered repositories. The snapshot list exposes commit pins only for repositories readable by the caller.
+- Item detail takes an optional `snapshot_id` and defaults to the active ready release. It returns frontmatter, original Markdown, blob SHA, repository path and the filtered one-hop graph. Optional `product` and `project` selectors narrow the trusted identity on reads.
+- A candidate edit accepts `markdown`, `expected_blob_sha`, optional `snapshot_id` and an optional `candidate/...` branch (default `candidate/kb`). The validated base and file SHA are checked before updating the candidate ref. Conflicts return HTTP 409. Setting `deprecated` or `ai_access: false` prepares a candidate revision.
+- Promotion accepts a sanitized public `markdown` draft and optional source `snapshot_id`. The server validates it against the shared main commit and opens a product-to-shared PR. Its head contains the shared base plus that single public file. Historical diff requires full commit SHAs and checks the caller's access to each existing version of the requested node.
+
 ---
 
 ## 4. Evaluation Service & Gate (`/api/v1/eval`)
