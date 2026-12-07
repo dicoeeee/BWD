@@ -26,8 +26,10 @@
 
 ## 3. Knowledge Base HTTP + Remote Dual Toolbox CLI/MCP (`/api/v1/kb`)
 
-### 3.1 Agent Dual Toolbox (CLI / MCP — Enforces 5 Read Filters + Shared Per-Failure-Object Budget)
-All Agent tools enforce the **5 Mandatory Read Filters** (`snapshot_id`, `repo_id IN (shared, trusted_product)`, trusted `access_scope` narrow-only, `ai_access=true`, `status IN ('published', 'needs_review')`), **return the resolved `snapshot_id`**, parse `node_ref` by splitting on the **first `:` only** (reserved prefixes: `pat`, `vocab`, `shared`), and share a **per-`(run_id, failure_object_key)` budget** across BWD & Wiki fallback (≤ 3 searches incl. pagination, ≤ 3 full doc reads, ≤ 60s deadline from `budget_started_at`):
+### 3.1 Agent Dual Toolbox HTTP Endpoints (Enforces 5 Read Filters + Shared Per-Failure-Object Budget)
+> **Scope Note**: This web/API repository implements and exports the **6 HTTP endpoints** below (`POST /api/v1/kb/tools/*`) via `contracts/api/openapi.json`. The standalone `bwd kb` CLI binary & MCP wrapper are deferred to a separate client repository (e.g., Go/Rust single binary); the left column preserves the logical tool-name mapping for that client.
+
+All Agent tool endpoints enforce the **5 Mandatory Read Filters** (`snapshot_id`, `repo_id IN (shared, trusted_product)`, trusted `access_scope` narrow-only, `ai_access=true`, `status IN ('published', 'needs_review')`), **return the resolved `snapshot_id`**, parse `node_ref` by splitting on the **first `:` only** (reserved prefixes: `pat`, `vocab`, `shared`), and share a **per-`(run_id, failure_object_key)` budget** across BWD & Wiki fallback (≤ 3 searches incl. pagination, ≤ 3 full doc reads, ≤ 60s deadline from `budget_started_at`):
 
 | Tool (CLI / MCP) | HTTP Endpoint | Key Behavior & Accounting |
 |---|---|---|

@@ -38,7 +38,7 @@ BWD/
 │           ├── bootstrap.py         #    Sole production entry into adapters from another package
 │           ├── api/                 #    FastAPI routers (thin HTTP translation + OpenAPI export)
 │           ├── worker/              #    Celery app & periodic/async task entrypoints
-│           └── cli/                 #    Pure lightweight HTTP/MCP client (`bwd kb`) — zero ORM/ONNX/bootstrap imports!
+│           └── cli/                 #    Reserved empty stub (standalone `bwd kb` CLI/MCP deferred to a separate client repo; kept empty to preserve arch guard)
 ├── web/
 │   ├── DESIGN_SYSTEM.md             # Visual tokens, AntV G6 v5 graph styling, Playwright screenshot rules
 │   ├── package.json                 # pnpm deps, ESLint boundary rules, Playwright scripts
@@ -96,7 +96,7 @@ The invariants below are enforced automatically on every `make arch-check`:
    - Tier 3 (top): `bwd.domains.release` & `bwd.domains.workbench` (independent peers — neither imports the other; post-release workbench state updates are coordinated by `apps/worker`)
    - Tier 2: `bwd.domains.evaluation` (may import `collector.facade` and `kb.facade`; NEVER `workbench` — S8b evidence travels via `kernel` DTO / `eval_batch_manifests` populated by `apps/`)
    - Tier 1 (bottom): `bwd.domains.kb` & `bwd.domains.collector` (zero dependencies on other domains; `PAT-*` graph anchors preserve snapshot original `pattern_id`s, and `apps/api` enriches live titles via `workbench.facade`).
-5. **Lightweight pure CLI boundary**: `bwd.apps.cli` (`bwd kb` installed into remote MR containers) **MUST NOT** import `bwd.apps.bootstrap`, `bwd.domains.*`, ORM, ONNX/ML, object storage, Redis, Celery, FastAPI or Uvicorn libraries. It talks to BWD over HTTP/MCP.
+5. **Lightweight pure CLI boundary (reserved)**: `bwd.apps.cli` **MUST NOT** import `bwd.apps.bootstrap`, `bwd.domains.*`, ORM, ONNX/ML, object storage, Redis, Celery, FastAPI or Uvicorn libraries. Standalone `bwd kb` CLI and MCP client development is deferred out of this repository (to a dedicated single-binary client repo consuming `/api/v1/kb/tools/*` via OpenAPI); keep `bwd.apps.cli` empty here.
 
 ### Internal Seams (Deliberately Kept Inside Domains, NOT External Adapters)
 Per deep-module design (`One adapter = internal seam; two real external environments = top-level Port`):

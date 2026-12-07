@@ -47,6 +47,7 @@ Build exactly what Phase 1 specifies and **explicitly skip** deferred complexity
 - Skip per-sample hand-written business oracle scripts for `must_fix`.
 - Skip historical snapshots of dynamic `ProblemPattern` display attributes and skip snapshotting reranker model/ranking configs.
 - Skip offline Dev/Holdout dataset split enforcement (keep `split='regression'` column reserved).
+- Skip in-repo Python `bwd kb` CLI and MCP server implementation (this repository delivers the `/api/v1/kb/tools/*` HTTP endpoints & OpenAPI schema; standalone CLI/MCP client is deferred to a separate repository in a single-binary stack such as Go/Rust, leaving `apps/cli/` as an empty reserved stub).
 - Skip v1.1 KB extras during v1.0 (`Domain Atlas`, `human AI Q&A`, `offline pack`, `runtime stale_alert cron`).
 
 ## 5. Standard Commands (`Makefile`)
