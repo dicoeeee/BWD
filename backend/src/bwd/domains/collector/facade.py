@@ -1,29 +1,129 @@
 """Public interface of the collector domain."""
 
+from datetime import UTC, datetime
+
 from sqlalchemy import Engine
+from sqlalchemy.orm import Session
 
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.db import session_factory
+from bwd.kernel.enums import SignalTagBase
+from bwd.kernel.errors import NotFoundError
+from bwd.kernel.models.collector import HealingTask
 from bwd.ports.ba import BaPlatformPort
+from bwd.ports.code_host import CodeHostMrPort
 from bwd.ports.storage import ObjectStoragePort
 
-from ._internal import audit, sync
+from ._internal import audit, backfill, sync
+from ._internal.ingest import save_bundle
+from ._internal.signals import refresh_archived_tags
 from ._internal.views import DetailFilter, TaskDetail, TaskFilter, TaskPage
 
 SYNC_BA_JOB = sync.SYNC_BA_JOB
+SYNC_MR_JOB = backfill.SYNC_MR_JOB
 
-__all__ = ["SYNC_BA_JOB", "Collector", "DetailFilter", "TaskDetail", "TaskFilter", "TaskPage"]
+__all__ = [
+    "SYNC_BA_JOB",
+    "SYNC_MR_JOB",
+    "Collector",
+    "DetailFilter",
+    "TaskDetail",
+    "TaskFilter",
+    "TaskPage",
+]
 
 
 class Collector:
-    def __init__(self, engine: Engine, ba: BaPlatformPort, storage: ObjectStoragePort):
+    def __init__(
+        self,
+        engine: Engine,
+        ba: BaPlatformPort,
+        storage: ObjectStoragePort,
+        code_host: CodeHostMrPort | None = None,
+    ):
         self._engine = engine
         self._ba = ba
+        self._host = code_host
         self._storage = storage
         self._read = session_factory(engine.execution_options(isolation_level="REPEATABLE READ"))
 
+    @property
+    def _code_host(self) -> CodeHostMrPort:
+        if self._host is None:
+            raise RuntimeError("MR collection requires a CodeHostMrPort")
+        return self._host
+
     def sync_ba(self) -> int:
         return sync.sync_ba(self._engine, self._ba, self._storage)
+
+    def sync_mr_backfill(self, *, as_of: datetime | None = None) -> int:
+        return backfill.sync_mr_backfill(
+            self._engine, self._ba, self._code_host, self._storage, as_of or datetime.now(UTC)
+        )
+
+    def record_validation_facts(
+        self, healing_task_id: str, *, rule_hit: bool = False, manifest_error: bool = False
+    ) -> None:
+        """Receive a known validator hit. Collector never scans code or verifies compliance."""
+        with Session(self._engine) as db, db.begin():
+            task = db.get(HealingTask, healing_task_id, with_for_update=True)
+            if task is None:
+                raise NotFoundError("Task not found")
+            self._apply_validation(task, rule_hit, manifest_error)
+
+    @staticmethod
+    def _apply_validation(task: HealingTask, rule_hit: bool, manifest_error: bool) -> None:
+        tags: list[str] = []
+        if rule_hit:
+            tags.append(SignalTagBase.FAKE_FIX_RULE_TRIGGERED)
+        if manifest_error:
+            tags.append(SignalTagBase.MANIFEST_ERROR)
+        tags.extend(
+            t
+            for t in task.signal_tags
+            if not (rule_hit and t == SignalTagBase.SINGLE_ROUND_CLEAN_PASS)
+        )
+        result = list(dict.fromkeys(tags))
+        if result != task.signal_tags:
+            task.signal_tags = result
+            task.updated_at = datetime.now(UTC)
+
+    def refresh_archived_task(
+        self,
+        db: Session,
+        healing_task_id: str,
+        *,
+        refresh_signals: bool = True,
+        rule_hit: bool = False,
+    ) -> None:
+        """Derive S2 for an existing archive without replacing its original BA evidence."""
+        task = db.get_one(HealingTask, healing_task_id, with_for_update=True)
+        if refresh_signals:
+            refresh_archived_tags(db, task, self._storage)
+        if rule_hit and SignalTagBase.FAKE_FIX_RULE_TRIGGERED not in task.signal_tags:
+            self._apply_validation(task, rule_hit=True, manifest_error=False)
+        if task.repo_id and task.mr_iid:
+            backfill.sync_task(db, healing_task_id, self._ba, self._code_host, self._storage)
+
+    def replay_task(self, db: Session, healing_task_id: str, *, rule_hit: bool = False) -> int:
+        """Import historical BA and MR facts without advancing the live BA cursor."""
+        bundle = self._ba.get_task_bundle(healing_task_id)
+        save_bundle(db, self._ba, self._storage, bundle)
+        task = db.get_one(HealingTask, healing_task_id)
+        if rule_hit:
+            self._apply_validation(task, rule_hit=True, manifest_error=False)
+        if task.repo_id and task.mr_iid:
+            life = self._code_host.get_mr_lifecycle(task.repo_id, task.mr_iid)
+            backfill.reconcile(
+                db,
+                task,
+                life,
+                self._code_host,
+                self._storage,
+                clicked=bundle.click_apply_event,
+                clicked_at=bundle.click_apply_at,
+            )
+        return len(bundle.rounds)
 
     def list_tasks(self, caller: TrustedCallerIdentity, query: TaskFilter) -> TaskPage:
         with self._read() as db:

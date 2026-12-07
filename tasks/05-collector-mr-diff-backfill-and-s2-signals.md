@@ -2,7 +2,7 @@
 
 - **Milestone**: M1 · Shared Engineering Data Collector
 - **Blocked by**: `04: Collector T+0 BA Ingestion, 4-Layer Storage & 6-Chapter Report Parser`
-- **Status**: `ready-for-agent`
+- **Status**: `done`
 - **Context to Read**: `AGENTS.md`, `contracts/db/schema.sql` (§1), `contracts/enums.md` (§2), `contracts/ports.md` (§2, §8), `contracts/api.md` (§2), `01_phase1_design/BWD_自愈Skill演进工作台设计方案.md` (§4.1), `01_phase1_design/BWD_评测工程与既有评测服务收编改造方案.md` (§2.2, §5.2 ANTI-02)
 
 ## What to Build

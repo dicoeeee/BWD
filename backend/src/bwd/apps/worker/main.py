@@ -2,7 +2,7 @@ import logging
 import os
 import sys
 from functools import cache
-from typing import TextIO
+from typing import Any, TextIO
 
 from celery import Celery, signals
 from celery.apps import worker as celery_worker
@@ -10,7 +10,7 @@ from celery.platforms import current_process
 from celery.utils.log import get_multiprocessing_logger
 
 from bwd.apps.bootstrap import build_collector
-from bwd.domains.collector.facade import SYNC_BA_JOB, Collector
+from bwd.domains.collector.facade import SYNC_BA_JOB, SYNC_MR_JOB, Collector
 from bwd.kernel.logging import JsonFormatter, configure_logging, json_handler, request_id
 from bwd.kernel.settings import Settings
 
@@ -31,7 +31,10 @@ def configure_pool_logging(_: Celery) -> None:
 app = Celery(
     "bwd", broker=settings.redis_dsn, fixups=[*Celery.builtin_fixups, configure_pool_logging]
 )
-app.conf.beat_schedule = {SYNC_BA_JOB: {"task": SYNC_BA_JOB, "schedule": 300.0}}
+app.conf.beat_schedule = {
+    SYNC_BA_JOB: {"task": SYNC_BA_JOB, "schedule": 300.0},
+    SYNC_MR_JOB: {"task": SYNC_MR_JOB, "schedule": 86400.0},
+}
 
 
 @cache
@@ -40,25 +43,31 @@ def get_collector() -> Collector:
     return build_collector(settings)
 
 
-def _sync_ba() -> int:
-    token = request_id.set(sync_ba.request.id or "-")
+def _run_sync(task: Any) -> int:
+    job = task.name
+    token = request_id.set(task.request.id or "-")
     try:
-        return get_collector().sync_ba()
+        collector = get_collector()
+        return collector.sync_ba() if job == SYNC_BA_JOB else collector.sync_mr_backfill()
     except Exception as exc:
-        # Celery serializes and logs exceptions, including SQL parameters and private refs.
-        raise RuntimeError(f"BA sync failed ({type(exc).__name__})") from None
+        # Celery serializes exceptions. Keep private SQL parameters and refs out of logs.
+        raise RuntimeError(f"{job} failed ({type(exc).__name__})") from None
     finally:
         request_id.reset(token)
 
 
-sync_ba = app.task(
-    name=SYNC_BA_JOB,
+_TASK_OPTIONS = dict(
+    bind=True,
     acks_late=True,
     ignore_result=True,
     autoretry_for=(RuntimeError,),
     retry_backoff=True,
     max_retries=3,
-)(_sync_ba)
+)
+
+
+sync_ba = app.task(name=SYNC_BA_JOB, **_TASK_OPTIONS)(_run_sync)
+sync_mr_backfill = app.task(name=SYNC_MR_JOB, **_TASK_OPTIONS)(_run_sync)
 
 
 def write_worker_notice(message: str, f: TextIO | None = None) -> None:

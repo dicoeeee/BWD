@@ -17,6 +17,7 @@ from bwd.adapters.mock.agent_stub import AgentStub
 from bwd.adapters.mock.auth import MockHeaderAuth
 from bwd.adapters.mock.ba import BaPlatformMock
 from bwd.adapters.mock.code_host import CodeHostMrMock
+from bwd.adapters.mock.collector_history import load_history
 from bwd.adapters.mock.corp_wiki import CorpWikiMock
 from bwd.adapters.mock.eval_service_mock import EvalServiceMock
 from bwd.adapters.mock.kb_git import LocalBareGit
@@ -58,9 +59,23 @@ def build_ba(settings: Settings) -> BaPlatformPort:
     return EnterpriseBa()
 
 
+def demo_history_tasks(settings: Settings) -> dict[str, bool]:
+    history = load_history(settings.fixtures_dir / "ba_and_mr_samples")
+    return {key: key in history.rule_hits for key in history.bundles}
+
+
+def build_code_host(settings: Settings) -> CodeHostMrPort:
+    if settings.adapter_modes["code_host"] == "mock":
+        return CodeHostMrMock(settings.fixtures_dir / "ba_and_mr_samples")
+    return EnterpriseCodeHost()
+
+
 def build_collector(settings: Settings, *, engine: Engine | None = None) -> Collector:
     return Collector(
-        engine or create_db_engine(settings), build_ba(settings), build_storage(settings)
+        engine or create_db_engine(settings),
+        build_ba(settings),
+        build_storage(settings),
+        build_code_host(settings),
     )
 
 
@@ -105,7 +120,7 @@ def build_ports(settings: Settings, *, engine: Engine | None = None) -> Ports:
         agent = EnterpriseAgentAdapter()
     return Ports(
         ba=build_ba(settings),
-        code_host=CodeHostMrMock(samples) if modes["code_host"] == "mock" else EnterpriseCodeHost(),
+        code_host=build_code_host(settings),
         platform_a=PlatformAMock(package)
         if modes["platform_a"] == "mock"
         else EnterprisePlatformA(),

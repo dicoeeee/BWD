@@ -2,17 +2,44 @@
 
 from datetime import UTC, datetime
 
-from sqlalchemy import Engine, func, select
+from sqlalchemy import Engine, func, or_, select
 from sqlalchemy.orm import Session
 
+from bwd.kernel.enums import SignalTagBase
 from bwd.kernel.errors import ConflictError
-from bwd.kernel.models.collector import SyncCursor
+from bwd.kernel.models.collector import HealingTask, SyncCursor
 from bwd.ports.ba import BaPlatformPort
 from bwd.ports.storage import ObjectStoragePort
 
 from .ingest import save_bundle
+from .signals import refresh_archived_tags
 
 SYNC_BA_JOB = "collector.sync_ba"
+
+
+def _tag_legacy_archive(db: Session, storage: ObjectStoragePort) -> None:
+    # The v1 pass could finish before local handoffs were eligible.
+    marker = "collector.s2_archive_v2"
+    if db.get(SyncCursor, marker):
+        return
+    missing = (
+        select(HealingTask)
+        .where(
+            or_(
+                HealingTask.signal_tags == [],
+                HealingTask.signal_tags.contains([SignalTagBase.LOCAL_PASS_OUTER_FAIL]),
+                HealingTask.outer_final_status == "not_applicable",
+            )
+        )
+        .order_by(HealingTask.healing_task_id)
+        .with_for_update()
+    )
+    found = False
+    for task in db.scalars(missing.execution_options(yield_per=200)):
+        refresh_archived_tags(db, task, storage)
+        found = True
+    if found:
+        db.add(SyncCursor(job_name=marker, cursor="complete"))
 
 
 def sync_ba(engine: Engine, ba: BaPlatformPort, storage: ObjectStoragePort) -> int:
@@ -26,6 +53,9 @@ def sync_ba(engine: Engine, ba: BaPlatformPort, storage: ObjectStoragePort) -> i
                 if not db.scalar(select(func.pg_try_advisory_lock(func.hashtext(SYNC_BA_JOB)))):
                     return 0
                 checkpoint = db.get(SyncCursor, SYNC_BA_JOB)
+                if checkpoint and checkpoint.cursor:
+                    # Ticket 04 can have a fully advanced BA cursor and untagged archived tasks.
+                    _tag_legacy_archive(db, storage)
             cursor = checkpoint.cursor if checkpoint else None
             count = 0
             while True:

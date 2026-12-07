@@ -9,13 +9,21 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from bwd.kernel.digests import compute_lineage_id
-from bwd.kernel.enums import SchedulerExitReason
+from bwd.kernel.enums import PostAdoptionLabel, SchedulerExitReason, SignalTagBase
 from bwd.kernel.errors import ConflictError, NotFoundError
-from bwd.kernel.models.collector import HealingRound, HealingTask, RoundAttempt, RoundClassification
+from bwd.kernel.models.collector import (
+    HealingRound,
+    HealingTask,
+    MrBackfillEvent,
+    RoundAttempt,
+    RoundClassification,
+)
 from bwd.ports.ba import BaPlatformPort, BaRound, BaTaskBundle
 from bwd.ports.storage import ObjectStoragePort
 
+from .backfill import refresh_ba_observation
 from .report import parse_report
+from .signals import refresh_tags
 from .views import Attempt, Classification
 
 
@@ -159,7 +167,7 @@ def save_bundle(
 ) -> None:
     task = bundle.task
     key = task.healing_task_id
-    row = db.get(HealingTask, key)
+    row = db.get(HealingTask, key, with_for_update=True)
     if row:
         if (row.product_id, row.project_id) != (task.product_id, task.project_id):
             raise ConflictError("BA changed the scope of an archived task")
@@ -182,10 +190,34 @@ def save_bundle(
         values["mr_ref"] = f"{task.repo_id}!{task.mr_iid}"
     if task.candidate_diff_uri is not None:
         values["candidate_diff_uri"] = archive.uri(task.candidate_diff_uri)
+    # Keep a validator finding bound to the same extracted candidate on BA replay.
+    manifest_error = bool(
+        row
+        and row.diff_extract_status == "extracted"
+        and row.candidate_diff_uri == values["candidate_diff_uri"]
+        and SignalTagBase.MANIFEST_ERROR in row.signal_tags
+    )
+    event = db.get(MrBackfillEvent, key) if row is not None else None
     if row is None:
-        db.add(HealingTask(**values))
+        row = HealingTask(**values)
+        db.add(row)
     else:
+        if event and (event.repo_id, event.mr_iid) != (task.repo_id, task.mr_iid):
+            db.delete(event)
+            event = None
+        if event is None:
+            values["post_adoption_label"] = PostAdoptionLabel.N_A
         _assign(row, values)
     db.flush()
     for item in bundle.rounds:
         _save_round(db, archive, key, item)
+    refresh_tags(db, row, manifest_error=manifest_error)
+    if event is not None:
+        refresh_ba_observation(
+            db,
+            row,
+            event,
+            storage,
+            clicked=bundle.click_apply_event,
+            clicked_at=bundle.click_apply_at,
+        )

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from bwd.adapters.git import commit_sha, git
+from bwd.adapters.mock.collector_history import load_history
 from bwd.kernel.dtos import RepoCommitRange, RepoFileRef
 from bwd.kernel.errors import NotFoundError
 from bwd.ports.code_host import ComputedGitDiff, MrLifecycleSnapshot
@@ -13,6 +14,9 @@ class CodeHostMrMock:
     def __init__(self, samples: Path) -> None:
         self._mrs: dict[tuple[str, str], MrLifecycleSnapshot] = {}
         self._diffs: dict[tuple[str, str, str], ComputedGitDiff | Path] = {}
+        history = load_history(samples)
+        self._mrs.update(history.lifecycles)
+        self._diffs.update(history.diffs)
         for path in sorted(samples.glob("*/mr.json")):
             raw = json.loads(path.read_bytes())
             ranges = []

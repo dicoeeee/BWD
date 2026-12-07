@@ -5,11 +5,19 @@ import pytest
 from bwd.kernel.errors import NotFoundError
 
 
+def tail(ba):
+    page = ba.list_updated_tasks()
+    while page.has_more:
+        page = ba.list_updated_tasks(page.next_cursor)
+    return page
+
+
 def test_keyset_ties_and_late_upload(ports, ba_feed):
     ba = ports.ba
-    checkpoint = ba.list_updated_tasks().next_cursor
+    last = tail(ba)
+    checkpoint = last.next_cursor
     template = ba.get_task_bundle("demo-alpha")
-    stamp = template.task.ba_updated_at + timedelta(days=3)
+    stamp = last.items[-1].ba_updated_at + timedelta(days=3)
     for index in reversed(range(201)):
         key = f"batch-{index:03}"
         task = template.task.model_copy(update={"healing_task_id": key, "ba_updated_at": stamp})
@@ -67,7 +75,7 @@ def test_bad_cursor_and_unknown_refs(ports):
 
 def test_late_upload_at_watermark_remains_discoverable(ports, ba_feed):
     ba = ports.ba
-    checkpoint = ba.list_updated_tasks().next_cursor
+    checkpoint = tail(ba).next_cursor
     stamp = ba.get_task_bundle("demo-alpha").task.ba_updated_at + timedelta(days=2)
     ba_feed.upload_report("demo-alpha", 2, b"late", stamp)
     assert [t.healing_task_id for t in ba.list_updated_tasks(checkpoint).items] == ["demo-alpha"]

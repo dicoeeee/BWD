@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from threading import RLock
 
+from bwd.adapters.mock.collector_history import load_history
 from bwd.kernel.errors import NotFoundError
 from bwd.ports.ba import BaTask, BaTaskBundle, BaTaskPage
 
@@ -14,10 +15,14 @@ def _key(task: BaTask) -> tuple[datetime, str]:
 
 
 class BaPlatformMock:
-    def __init__(self, samples: Path) -> None:
+    def __init__(self, samples: Path, *, include_history: bool = True) -> None:
         self._tasks: dict[str, BaTaskBundle] = {}
         self._artifacts: dict[str, bytes] = {}
         self._lock = RLock()
+        if include_history:
+            history = load_history(samples)
+            self._tasks.update(history.bundles)
+            self._artifacts.update(history.artifacts)
         for path in sorted(samples.glob("*/ba.json")):
             self._load(path)
             if path.parent.name == "beta":

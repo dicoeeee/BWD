@@ -44,6 +44,16 @@ def collector_routes(settings: Settings) -> APIRouter:
         sync_ba.delay()
         return SyncAccepted()
 
+    @router.post("/collector/sync/mr-backfill", status_code=202, dependencies=[Depends(reviewer)])
+    def trigger_mr_backfill(request: Request, body: SyncRequest | None = None) -> SyncAccepted:
+        """Queue per-repository MR lifecycle and human diff collection."""
+        if request.query_params:
+            raise HTTPException(422, "MR backfill accepts no parameters")
+        from bwd.apps.worker.main import sync_mr_backfill
+
+        sync_mr_backfill.delay()
+        return SyncAccepted()
+
     @router.get("/audit/tasks")
     def list_tasks(
         identity: Annotated[TrustedCallerIdentity, Depends(caller)],

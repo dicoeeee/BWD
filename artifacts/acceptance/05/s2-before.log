@@ -1,0 +1,16 @@
+
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/collector/test_s2.py __________________
+ImportError while importing test module '/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/collector/test_s2.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/tests/collector/test_s2.py:3: in <module>
+    from bwd.domains.collector._internal.signals import objective_tags
+E   ModuleNotFoundError: No module named 'bwd.domains.collector._internal.signals'
+=========================== short test summary info ============================
+ERROR backend/tests/collector/test_s2.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.09s

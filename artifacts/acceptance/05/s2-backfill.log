@@ -1,0 +1,47 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 37 items
+
+tests/collector/test_s2.py::test_skip_handoff_uses_classification_and_case_evidence[repair_advised-standard_flow-False-cases0-STD_FLOW_TO_ADVISED] PASSED [  2%]
+tests/collector/test_s2.py::test_skip_handoff_uses_classification_and_case_evidence[repair_advised-case_lookup_only-False-cases1-POLICY_EXPECTED_HANDOFF] PASSED [  5%]
+tests/collector/test_s2.py::test_skip_handoff_uses_classification_and_case_evidence[repair_advised-diagnose_then_handoff-False-cases2-POLICY_EXPECTED_HANDOFF] PASSED [  8%]
+tests/collector/test_s2.py::test_skip_handoff_uses_classification_and_case_evidence[unresolved-standard_flow-True-cases3-POLICY_EXPECTED_HANDOFF] PASSED [ 10%]
+tests/collector/test_s2.py::test_skip_handoff_uses_classification_and_case_evidence[unresolved-case_lookup_only-False-cases4-POLICY_EXPECTED_HANDOFF] PASSED [ 13%]
+tests/collector/test_s2.py::test_skip_handoff_uses_classification_and_case_evidence[unresolved-standard_flow-False-cases5-UNRESOLVED] PASSED [ 16%]
+tests/collector/test_s2.py::test_skip_handoff_uses_classification_and_case_evidence[unresolved-case_lookup_only-False-cases6-UNRESOLVED] PASSED [ 18%]
+tests/collector/test_s2.py::test_local_handoff_recovers_archived_route_only_for_eligible_status PASSED [ 21%]
+tests/collector/test_s2.py::test_round_facts_survive_later_rounds_without_assigning_timeout_credit PASSED [ 24%]
+tests/collector/test_s2.py::test_known_rule_hit_excludes_clean_baseline PASSED [ 27%]
+tests/collector/test_s2.py::test_confidence_requires_material_repo_scoped_evidence[True-+new-one-merged-True-False-False-True-ACCEPTED_CLICK] PASSED [ 29%]
+tests/collector/test_s2.py::test_confidence_requires_material_repo_scoped_evidence[False-+new-one-merged-True-False-False-True-SUSPECTED_MANUAL_ADOPT] PASSED [ 32%]
+tests/collector/test_s2.py::test_confidence_requires_material_repo_scoped_evidence[False-+other-one-merged-True-False-False-True-SUSPECTED_HUMAN_MODIFIED] PASSED [ 35%]
+tests/collector/test_s2.py::test_confidence_requires_material_repo_scoped_evidence[True-+other-one-merged-True-False-False-True-SUSPECTED_HUMAN_MODIFIED] PASSED [ 37%]
+tests/collector/test_s2.py::test_confidence_requires_material_repo_scoped_evidence[False-+new-two-merged-True-False-False-True-SUSPECTED_REPLACED] PASSED [ 40%]
+tests/collector/test_s2.py::test_confidence_requires_material_repo_scoped_evidence[True-+new-one-closed-True-False-False-True-NO_FOLLOWUP] PASSED [ 43%]
+tests/collector/test_s2.py::test_confidence_requires_material_repo_scoped_evidence[True-+new-one-merged-False-False-False-True-N/A] PASSED [ 45%]
+tests/collector/test_s2.py::test_confidence_requires_material_repo_scoped_evidence[True-+new-one-merged-True-True-False-True-N/A] PASSED [ 48%]
+tests/collector/test_s2.py::test_confidence_requires_material_repo_scoped_evidence[True-+new-one-merged-True-False-True-True-N/A] PASSED [ 51%]
+tests/collector/test_s2.py::test_confidence_requires_material_repo_scoped_evidence[False-+new-two-merged-True-False-False-False-N/A] PASSED [ 54%]
+tests/collector/test_s2.py::test_same_pom_edit_in_another_profile_is_human_modified PASSED [ 56%]
+tests/collector/test_s2.py::test_plain_unified_patch_attributes_edits_to_each_file_and_keeps_header_like_source PASSED [ 59%]
+tests/collector/test_s2.py::test_multi_repo_patch_without_manifest_needs_a_repo_qualified_path PASSED [ 62%]
+tests/collector/test_backfill.py::test_per_repo_git_history_is_preserved_in_db_and_objects PASSED [ 64%]
+tests/collector/test_backfill.py::test_backfill_labels_and_rule_callback_survive_ba_correction PASSED [ 67%]
+tests/collector/test_backfill.py::test_open_mr_no_followup_is_reclassified_on_late_merge PASSED [ 70%]
+tests/collector/test_backfill.py::test_conflicting_merge_facts_leave_the_last_observation_intact PASSED [ 72%]
+tests/collector/test_backfill.py::test_beat_duplicate_overlap_and_replay PASSED [ 75%]
+tests/collector/test_backfill.py::test_failed_range_does_not_replace_previous_archives PASSED [ 78%]
+tests/collector/test_backfill.py::test_policy_banned_empty_lookup_and_independent_validation_facts PASSED [ 81%]
+tests/collector/test_backfill.py::test_missing_source_head_never_uses_merge_commit_or_claims_adoption PASSED [ 83%]
+tests/collector/test_backfill.py::test_late_click_is_archived_by_ba_and_backfill_reuses_it PASSED [ 86%]
+tests/collector/test_backfill.py::test_upgrade_tags_archived_tasks_behind_ba_cursor_without_fetching_old_bundles PASSED [ 89%]
+tests/collector/test_entries.py::test_reviewer_mr_backfill_queues_job_and_serves_archived_diff PASSED [ 91%]
+tests/test_demo_seed.py::test_seed_completes_partial_history_without_overwriting_archived_fields PASSED [ 94%]
+tests/test_demo_seed.py::test_seed_after_ba_reconciles_adoption_and_preserves_task_fields PASSED [ 97%]
+tests/test_demo_seed.py::test_seed_and_backfill_observe_complete_open_to_merged_snapshots PASSED [100%]
+
+============================= 37 passed in 36.24s ==============================

@@ -11,6 +11,9 @@ from alembic.config import Config
 from psycopg import sql
 from sqlalchemy import Engine, create_engine, make_url
 
+from bwd.adapters.mock.ba import BaPlatformMock
+from bwd.apps.bootstrap import build_ports
+from bwd.domains.collector.facade import Collector
 from bwd.kernel.settings import ROOT, Settings
 
 
@@ -48,3 +51,54 @@ def migrated() -> Iterator[Engine]:
             config.attributes["connection"] = conn
             command.upgrade(config, "head")
         yield engine
+
+
+class MemoryStorage:
+    """Assert that a failed page or a retry cannot overwrite committed evidence."""
+
+    def __init__(self):
+        self.objects = {}
+        self.reads = []
+
+    def put_bytes(self, key, data):
+        uri = f"s3://test/{key}"
+        assert self.objects.setdefault(uri, data) == data
+        return uri
+
+    def get_bytes(self, uri):
+        self.reads.append(uri)
+        return self.objects[uri]
+
+    def exists(self, uri):
+        return uri in self.objects
+
+
+@pytest.fixture
+def engine(db_factory):
+    with db_factory() as engine:
+        with engine.connect() as conn:
+            config = Config(ROOT / "backend/alembic.ini")
+            config.attributes["connection"] = conn
+            command.upgrade(config, "head")
+        yield engine
+
+
+@pytest.fixture
+def ba():
+    # Five live scenarios isolate cursor, recovery and scope assertions from demo history.
+    return BaPlatformMock(Settings().fixtures_dir / "ba_and_mr_samples", include_history=False)
+
+
+@pytest.fixture
+def storage():
+    return MemoryStorage()
+
+
+@pytest.fixture
+def host(engine):
+    return build_ports(Settings(), engine=engine).code_host
+
+
+@pytest.fixture
+def collector(engine, ba, storage, host):
+    return Collector(engine, ba, storage, host)

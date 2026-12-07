@@ -190,3 +190,22 @@ def test_celery_retries_a_transient_fetch_failure(collector, ba, monkeypatch, ca
     monkeypatch.setattr(ba, "fetch_artifact_bytes", fail_once)
     assert worker.app.tasks["collector.sync_ba"].apply().get() == 5
     assert failed and "private BA token" not in caplog.text
+
+
+@pytest.mark.anyio
+async def test_reviewer_mr_backfill_queues_job_and_serves_archived_diff(
+    client, collector, monkeypatch
+):
+    path = "/api/v1/collector/sync/mr-backfill"
+    collector.sync_ba()
+    monkeypatch.setattr(worker, "get_collector", lambda: collector)
+    monkeypatch.setitem(worker.app.conf, "task_always_eager", True)
+    assert_error(await client.post(path, headers=ALPHA), 403)
+    assert_error(await client.post(path + "?repo_id=other", headers=REVIEWER), 422)
+    assert_error(await client.post(path, headers=REVIEWER, json={"mr_iid": "1"}), 422)
+    for _ in range(2):
+        response = await client.post(path, headers=REVIEWER)
+        assert response.status_code == 202 and response.json() == {"status": "accepted"}
+    response = await client.get(AUDIT + "/demo-alpha?artifact=human_net_diff", headers=ALPHA)
+    assert response.status_code == 200
+    assert "testRelease" in response.json()["artifact_preview"]["text"]

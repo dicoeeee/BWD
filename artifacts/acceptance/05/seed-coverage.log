@@ -1,0 +1,7 @@
+Managed demo evidence: 363 tagged tasks, 409 rounds, 363 MRs
+ISO week (UTC) {'2026-W44': 48, '2026-W45': 62, '2026-W46': 77, '2026-W47': 80, '2026-W48': 96}
+Product {'alpha': 122, 'beta': 119, 'gamma': 122}
+Case source {'bwd_kb': 176, 'corp_wiki': 112, 'dual': 74, 'unqueried': 1}
+Signal tags {'FAKE_FIX_RULE_TRIGGERED': 14, 'LOCAL_PASS_OUTER_FAIL@round1': 46, 'MANIFEST_ERROR': 36, 'MULTI_ROUND_SUCCESS': 45, 'POLICY_EXPECTED_HANDOFF': 33, 'SINGLE_ROUND_CLEAN_PASS': 205, 'STD_FLOW_TO_ADVISED': 20, 'TIMEOUT_FAIL': 21, 'TIMEOUT_SUCCESS': 15, 'UNRESOLVED': 25}
+Post-adoption label {'ACCEPTED_CLICK': 75, 'N/A': 114, 'NO_FOLLOWUP': 17, 'SUSPECTED_HUMAN_MODIFIED': 35, 'SUSPECTED_MANUAL_ADOPT': 107, 'SUSPECTED_REPLACED': 15}
+MRs with pom.xml changes in at least two distinct repositories: 24

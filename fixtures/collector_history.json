@@ -1,0 +1,10 @@
+{
+  "first_monday": "2026-10-26",
+  "weekly_volume": [48, 62, 74, 80, 96],
+  "builds": [
+    {"language": "java", "category": "build/toolchain", "file": "pom.xml", "command": "mvn verify", "error": "release version 21 not supported", "before": "<maven.compiler.release>21</maven.compiler.release>", "after": "<maven.compiler.release>17</maven.compiler.release>", "alternative": "<maven.compiler.release>${build.jdk}</maven.compiler.release>", "other_file": "Dockerfile", "other_before": "FROM eclipse-temurin:17-jdk", "other_after": "FROM eclipse-temurin:21-jdk"},
+    {"language": "cpp", "category": "build/toolchain", "file": "CMakeLists.txt", "command": "cmake --build build && ctest --test-dir build", "error": "std::span is not a member of std", "before": "set(CMAKE_CXX_STANDARD 17)", "after": "set(CMAKE_CXX_STANDARD 20)", "alternative": "target_compile_features(core PUBLIC cxx_std_20)", "other_file": "CMakePresets.json", "other_before": "{\"cacheVariables\":{}}", "other_after": "{\"cacheVariables\":{\"CMAKE_CXX_STANDARD\":\"20\"}}"},
+    {"language": "python", "category": "build/dependency-resolution", "file": "pyproject.toml", "command": "uv sync --locked && uv run pytest", "error": "Requires-Python >=3.12 conflicts with matrix 3.11", "before": "requires-python = \">=3.12\"", "after": "requires-python = \">=3.11\"", "alternative": "requires-python = \">=3.11,<3.14\"", "other_file": ".python-version", "other_before": "3.11", "other_after": "3.12"},
+    {"language": "go", "category": "build/dependency-resolution", "file": "go.mod", "command": "go test ./...", "error": "go.mod requires go >= 1.23", "before": "go 1.23", "after": "go 1.22", "alternative": "go 1.22.8", "other_file": "Dockerfile", "other_before": "FROM golang:1.22", "other_after": "FROM golang:1.23"}
+  ]
+}

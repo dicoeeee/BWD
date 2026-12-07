@@ -12,12 +12,20 @@ from urllib.parse import quote, urlsplit
 
 from sqlalchemy import Connection, delete, func, select, update
 from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.orm import Session
 
-from bwd.apps.bootstrap import build_storage
-from bwd.domains.collector.facade import SYNC_BA_JOB
+from bwd.apps.bootstrap import build_collector, build_storage, demo_history_tasks
+from bwd.domains.collector.facade import SYNC_BA_JOB, SYNC_MR_JOB, Collector
 from bwd.kernel.db import Base, create_db_engine
 from bwd.kernel.digests import compute_lineage_id
-from bwd.kernel.models.collector import RoundAttempt, RoundClassification, SyncCursor
+from bwd.kernel.models.collector import (
+    HealingRound,
+    HealingTask,
+    MrBackfillEvent,
+    RoundAttempt,
+    RoundClassification,
+    SyncCursor,
+)
 from bwd.kernel.settings import ROOT, Settings
 from bwd.ports.storage import ObjectStoragePort
 
@@ -105,6 +113,8 @@ def prepare_repo(source: Path, path: Path, reset: bool) -> None:
 def check_config(settings: Settings) -> None:
     if settings.adapter_mode != "mock" or settings.adapter_modes["kb_git"] != "local_bare":
         raise ValueError("Demo seed requires mock mode and local bare repositories")
+    if any(settings.adapter_modes[port] != "mock" for port in ("ba", "code_host")):
+        raise ValueError("Demo collector replay requires mock BA and Code Host")
     if settings.local_database() in ("postgres", "template0", "template1", "bwd_migrate_test"):
         raise ValueError("Expected a local demo database")
     if settings.adapter_modes["storage"] != "minio" or urlsplit(
@@ -131,7 +141,7 @@ def check_config(settings: Settings) -> None:
         check_repo(root / f"{name}.git")
 
 
-def write_row(conn: Connection, name: str, values: dict[str, Any], reset: bool) -> None:
+def write_row(conn: Connection, name: str, values: dict[str, Any], reset: bool) -> bool:
     table = Base.metadata.tables[name]
     for stamp in ("created_at", "updated_at", "last_synced_at"):
         if stamp in table.c:
@@ -144,12 +154,12 @@ def write_row(conn: Connection, name: str, values: dict[str, Any], reset: bool) 
         stmt = stmt.on_conflict_do_update(index_elements=keys, set_=updates)
     else:
         stmt = stmt.on_conflict_do_nothing(index_elements=keys)
-    conn.execute(stmt)
+    return conn.execute(stmt.returning(keys[0])).first() is not None
 
 
 def seed_product(
     conn: Connection, storage: ObjectStoragePort, bucket: str, source: Path, reset: bool
-) -> tuple[int, int]:
+) -> int:
     product = source.name
     ba = json.loads((source / "ba.json").read_bytes())
     mr = json.loads((source / "mr.json").read_bytes())
@@ -170,7 +180,7 @@ def seed_product(
     task["lineage_id"] = compute_lineage_id(product, task_id, task["repo_id"], task["mr_iid"])
     if task["candidate_diff_uri"]:
         task["candidate_diff_uri"] = uris[task["candidate_diff_uri"]]
-    write_row(conn, "healing_tasks", task, reset)
+    wrote_task = write_row(conn, "healing_tasks", task, reset)
     for item in ba["rounds"]:
         item["healing_task_id"] = task_id
         item["artifacts_uris"] = {k: uris[v] for k, v in item["artifacts_uris"].items()}
@@ -185,12 +195,55 @@ def seed_product(
             conn.execute(
                 delete(RoundAttempt).where(RoundAttempt.invocation_id == item["invocation_id"])
             )
-    mr["click_apply_event"] = ba["click_apply_event"]
-    mr["human_net_diff_uri"] = uris[mr["human_net_diff_uri"]]
-    for entry in mr["repo_diff_ranges"]:
-        entry["diff_uri"] = uris[entry["diff_uri"]]
-    write_row(conn, "mr_backfill_events", mr, reset)
-    return len(ba["rounds"]), len(uris)
+    if wrote_task:
+        # The raw MR and its BA receipt belong to the same fixture revision.
+        mr["click_apply_event"] = ba["click_apply_event"]
+        mr["human_net_diff_uri"] = uris[mr["human_net_diff_uri"]]
+        for entry in mr["repo_diff_ranges"]:
+            entry["diff_uri"] = uris[entry["diff_uri"]]
+        write_row(conn, "mr_backfill_events", mr, reset)
+    return len(uris)
+
+
+def seed_history(db: Session, collector: Collector, task_ids: dict[str, bool], reset: bool) -> None:
+    existing = set(
+        db.scalars(
+            select(HealingTask.healing_task_id).where(HealingTask.healing_task_id.in_(task_ids))
+        )
+    )
+    if reset and existing:
+        # Restore just the seed-owned snapshots, including derived facts from prior runs.
+        db.execute(
+            update(HealingTask)
+            .where(HealingTask.healing_task_id.in_(existing))
+            .values(ba_updated_at=None, signal_tags=[], post_adoption_label="N/A")
+        )
+    for key, hit in task_ids.items():
+        if reset or key not in existing:
+            collector.replay_task(db, key, rule_hit=hit)
+        else:
+            collector.refresh_archived_task(db, key, refresh_signals=False, rule_hit=hit)
+    db.flush()
+
+
+def collector_counts(db: Session, keys: list[str]) -> tuple[int, int, list[int]]:
+    week = func.date_trunc("week", func.timezone("UTC", HealingTask.task_started_at))
+    weeks = db.scalars(
+        select(func.count())
+        .select_from(HealingTask)
+        .where(HealingTask.healing_task_id.in_(keys))
+        .group_by(week)
+        .order_by(week)
+    )
+    rounds = db.execute(
+        select(func.count()).select_from(HealingRound).where(HealingRound.healing_task_id.in_(keys))
+    ).scalar_one()
+    mrs = db.execute(
+        select(func.count())
+        .select_from(MrBackfillEvent)
+        .where(MrBackfillEvent.healing_task_id.in_(keys))
+    ).scalar_one()
+    return rounds, mrs, list(weeks)
 
 
 def seed(settings: Settings, reset: bool) -> None:
@@ -200,14 +253,17 @@ def seed(settings: Settings, reset: bool) -> None:
     storage = build_storage(settings)
     patterns = json.loads((samples / "patterns.json").read_bytes())
     engine = create_db_engine(settings)
-    rounds = objects = 0
+    objects = 0
+    history = demo_history_tasks(settings)
+    collector = build_collector(settings, engine=engine)
     try:
         with engine.begin() as conn:
             conn.exec_driver_sql("SET LOCAL search_path = public")
             conn.exec_driver_sql("SELECT pg_advisory_xact_lock(hashtext('bwd:seed'))")
-            if reset and settings.adapter_modes["ba"] == "mock":
+            for job in (SYNC_BA_JOB, SYNC_MR_JOB):
+                conn.execute(select(func.pg_advisory_xact_lock(func.hashtext(job))))
+            if reset:
                 # Fixture timestamps stay fixed. Replay BA after resetting the demo rows.
-                conn.execute(select(func.pg_advisory_xact_lock(func.hashtext(SYNC_BA_JOB))))
                 conn.execute(
                     update(SyncCursor)
                     .where(SyncCursor.job_name == SYNC_BA_JOB)
@@ -218,11 +274,20 @@ def seed(settings: Settings, reset: bool) -> None:
                     raise ValueError("Expected a demo pattern ID")
                 write_row(conn, "problem_patterns", row, reset)
             for product in PRODUCTS:
-                nr, no = seed_product(
+                objects += seed_product(
                     conn, storage, settings.storage_bucket, samples / product, reset
                 )
-                rounds += nr
-                objects += no
+            originals = [f"demo-{product}" for product in PRODUCTS]
+            with Session(conn) as db, db.begin():
+                seed_history(db, collector, history, reset)
+                for key in originals:
+                    task = db.get_one(HealingTask, key)
+                    refresh_signals = reset or (
+                        not task.signal_tags and task.post_adoption_label == "N/A"
+                    )
+                    collector.refresh_archived_task(db, key, refresh_signals=refresh_signals)
+                keys = [*history, *originals]
+                rounds, mrs, weeks = collector_counts(db, keys)
             root.mkdir(parents=True, exist_ok=True)
             for name, subpath in REPOSITORIES.items():
                 prepare_repo(settings.fixtures_dir / subpath, root / f"{name}.git", reset)
@@ -230,8 +295,9 @@ def seed(settings: Settings, reset: bool) -> None:
         engine.dispose()
     print(
         f"{'Reset' if reset else 'Seed'} OK: {len(REPOSITORIES)} bare repos, "
-        f"{len(PRODUCTS)} tasks, {rounds} rounds, {len(PRODUCTS)} MRs, "
-        f"{len(patterns)} patterns, {objects} MinIO objects"
+        f"{sum(weeks)} collector tasks, {rounds} rounds, {mrs} MRs, "
+        f"{len(weeks)} UTC weeks {weeks}, {len(patterns)} patterns, "
+        f"{objects} original fixture objects plus archived collector evidence"
     )
 
 
