@@ -96,11 +96,11 @@ Phase 1 shares evaluation reads internally across products. Under `/api/v1/eval/
 
 - `GET /api/v1/workbench/overview/weekly` — Weekly report KPIs, round-tagged signal distribution, excluded infra counts, top patterns, release comparison.
 - `POST /api/v1/workbench/pipeline/run` — Execute S1–S9 weekly analysis (also scheduled via Celery beat; fingerprint attribution reuse & 15–20 card audit sampling cap).
-- `GET /api/v1/workbench/patterns` / `PATCH /api/v1/workbench/patterns/{pattern_id}` (reviewer-only ignore / status update) / `POST /api/v1/workbench/patterns/merge` (reviewer-only soft-merge).
-- `GET /api/v1/workbench/proposals` / `POST /api/v1/workbench/proposals/{proposal_id}/review` — Reviewer-only proposal approval/edit/rejection.
-- `POST /api/v1/workbench/s8b/verify` — Full S8b check on merged clean worktree + enterprise package validation, freeze immutable candidate Git Tag.
-- `GET /api/v1/workbench/audit-sample` / `POST /api/v1/workbench/audit-sample/{card_id}` — Weekly 15–20 attribution audit queue read & reviewer-only accuracy grading (`human_audit_accurate`, `human_audit_note`).
-- `GET /api/v1/workbench/configs` — Browse active `SKILL.md`, references, Classification Profile, enterprise policy, output spec.
+- `GET /api/v1/workbench/patterns` / `PATCH /api/v1/workbench/patterns/{pattern_id}` (reviewer-only ignore / allowed status transitions; `released_observing` is set exclusively via real release receipt, never normal `PATCH`) / `POST /api/v1/workbench/patterns/merge` (reviewer-only idempotent soft-merge rejecting self-merge and cycles).
+- `GET /api/v1/workbench/proposals` / `POST /api/v1/workbench/proposals/{proposal_id}/review` — Scoped by trusted `allowed_products` / `allowed_projects` (target repo & source evidence); reviewer-only approval/edit/rejection (edited Diff must pass S8a re-check before approval; `NEEDS_SPEC_REVIEW` records confirmations in `spec_review_items`).
+- `POST /api/v1/workbench/s8b/verify` — Full S8b check on merged approved content + enterprise package/Profile/3%-cap validation & Ticket `06` KB static admission (recording `candidate_snapshot_id` in `check_summary_json`), freeze immutable candidate Git Tag. *(From Ticket `11`, standard batch submission resolves & validates the real passed `s8b` receipt server-side by `s8b_receipt_id` before dispatching any trial.)*
+- `GET /api/v1/workbench/audit-sample` / `POST /api/v1/workbench/audit-sample/{card_id}` — Scoped by trusted `allowed_products` / `allowed_projects` of source task; stable weekly 15–20 attribution audit queue read & reviewer-only accuracy grading (`human_audit_accurate`, `human_audit_note`; accuracy = `accurate / graded`, `null` when 0 graded, labeled「已抽检样本准确率」).
+- `GET /api/v1/workbench/configs` — Scoped by trusted `allowed_products` / `allowed_projects`; browse active `SKILL.md`, references, Classification Profile, enterprise policy, output spec.
 - `GET /api/v1/releases` / `GET /api/v1/releases/active` / `GET /api/v1/releases/{release_id}` — List release timeline, fetch current active release for Shell top bar, inspect dual receipts & audit events.
 - `POST /api/v1/releases` — Reviewer-only unified release entrypoint supporting `release_kind`:
   - `standard`: requires `PASS` batch with **`is_standard_release=True`**, zero open `rule_triggered`, matching digests, and `proposal_ids[]`;
