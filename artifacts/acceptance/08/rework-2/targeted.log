@@ -1,0 +1,25 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_legacy_repro_admission.py tests/evaluation/test_freeze_admission.py tests/evaluation/test_batch_replay_json.py tests/evaluation/test_sample_provenance.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 14 items
+
+tests/evaluation/test_legacy_repro_admission.py::test_legacy_timestamp_requires_replay_of_exact_migration_baseline[wrong-command] PASSED [  7%]
+tests/evaluation/test_legacy_repro_admission.py::test_legacy_timestamp_requires_replay_of_exact_migration_baseline[wrong-fingerprint] PASSED [ 14%]
+tests/evaluation/test_legacy_repro_admission.py::test_legacy_timestamp_requires_replay_of_exact_migration_baseline[missing-input] PASSED [ 21%]
+tests/evaluation/test_legacy_repro_admission.py::test_legacy_timestamp_requires_replay_of_exact_migration_baseline[valid] PASSED [ 28%]
+tests/evaluation/test_freeze_admission.py::test_freeze_checks_recovered_production_source_before_writing[all-active-without-verification] PASSED [ 35%]
+tests/evaluation/test_freeze_admission.py::test_freeze_checks_recovered_production_source_before_writing[explicit-mixed-list-with-invalid-old-verification] PASSED [ 42%]
+tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[boolean-to-number] PASSED [ 50%]
+tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[number-to-boolean] PASSED [ 57%]
+tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[string-to-number] PASSED [ 64%]
+tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[null-to-string] PASSED [ 71%]
+tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[jsonb-exponent] PASSED [ 78%]
+tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[jsonb-negative-zero] PASSED [ 85%]
+tests/evaluation/test_sample_provenance.py::test_status_patch_and_lists_share_recovered_source[excluded] PASSED [ 92%]
+tests/evaluation/test_sample_provenance.py::test_status_patch_and_lists_share_recovered_source[suspect_defect] PASSED [100%]
+
+============================== 14 passed in 5.16s ==============================

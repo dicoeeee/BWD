@@ -1,0 +1,51 @@
+cd backend && uv run --locked pytest -q tests/contracts/test_eval_sample_lifecycle.py tests/contracts/test_eval_samples.py tests/contracts/test_eval_service.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 40 items
+
+tests/contracts/test_eval_sample_lifecycle.py::test_missing_frozen_input_allows_status_only_cleanup[excluded] PASSED [  2%]
+tests/contracts/test_eval_sample_lifecycle.py::test_missing_frozen_input_allows_status_only_cleanup[suspect_defect] PASSED [  5%]
+tests/contracts/test_eval_sample_lifecycle.py::test_full_upsert_can_only_bypass_missing_input_for_the_same_content PASSED [  7%]
+tests/contracts/test_eval_sample_lifecycle.py::test_patch_inherits_early_production_source_and_downgrades_new_version PASSED [ 10%]
+tests/contracts/test_eval_sample_lifecycle.py::test_upsert_checks_early_source_on_legacy_head PASSED [ 12%]
+tests/contracts/test_eval_sample_lifecycle.py::test_new_version_of_legacy_split_sample_is_regression[dev] PASSED [ 15%]
+tests/contracts/test_eval_sample_lifecycle.py::test_new_version_of_legacy_split_sample_is_regression[holdout] PASSED [ 17%]
+tests/contracts/test_eval_samples.py::test_production_edit_inherits_source_and_requires_fresh_reproduction PASSED [ 20%]
+tests/contracts/test_eval_samples.py::test_frozen_input_bytes_and_repro_observation PASSED [ 22%]
+tests/contracts/test_eval_samples.py::test_production_repro_disagrees_with_observed_failure[$ mvn verify\ncompiler error\nexit=0\n] PASSED [ 25%]
+tests/contracts/test_eval_samples.py::test_production_repro_disagrees_with_observed_failure[$ another command\ncompiler error\nexit=1\n] PASSED [ 27%]
+tests/contracts/test_eval_samples.py::test_production_repro_disagrees_with_observed_failure[$ mvn verify\nconnection timeout\nexit=1\n] PASSED [ 30%]
+tests/contracts/test_eval_samples.py::test_production_repro_disagrees_with_observed_failure[no observed exit] PASSED [ 32%]
+tests/contracts/test_eval_samples.py::test_patch_only_changes_supplied_fields_and_serializes_concurrent_edits PASSED [ 35%]
+tests/contracts/test_eval_samples.py::test_tag_groups_combine_and_or_and_explicit_tag_membership PASSED [ 37%]
+tests/contracts/test_eval_samples.py::test_foreign_bundle_rejected_and_repro_metadata_change_needs_fresh_check PASSED [ 40%]
+tests/contracts/test_eval_samples.py::test_repro_requires_trusted_fixture_for_input_and_image[fabricated_failure] PASSED [ 42%]
+tests/contracts/test_eval_samples.py::test_repro_requires_trusted_fixture_for_input_and_image[wrong_image] PASSED [ 45%]
+tests/contracts/test_eval_samples.py::test_repro_requires_trusted_fixture_for_input_and_image[unrelated_source] PASSED [ 47%]
+tests/contracts/test_eval_samples.py::test_repro_reads_the_complete_versioned_source_layout[easy] PASSED [ 50%]
+tests/contracts/test_eval_samples.py::test_repro_reads_the_complete_versioned_source_layout[medium] PASSED [ 52%]
+tests/contracts/test_eval_samples.py::test_repro_reads_the_complete_versioned_source_layout[hard] PASSED [ 55%]
+tests/contracts/test_eval_samples.py::test_phase_one_sample_writes_use_regression_split PASSED [ 57%]
+tests/contracts/test_eval_samples.py::test_pre_ticket_managed_version_binds_first_input_across_concurrent_arms_and_restart PASSED [ 60%]
+tests/contracts/test_eval_samples.py::test_pre_ticket_managed_input_with_unprovable_previous_run_fails_closed PASSED [ 62%]
+tests/contracts/test_eval_service.py::test_version_freeze_heatmap_soft_delete_and_repro PASSED [ 65%]
+tests/contracts/test_eval_service.py::test_api3_dedup_and_weighted_capacity PASSED [ 67%]
+tests/contracts/test_eval_service.py::test_api1_legacy_and_api2_verified_cost_and_version PASSED [ 70%]
+tests/contracts/test_eval_service.py::test_concurrent_batch_idempotency_and_payload_conflict PASSED [ 72%]
+tests/contracts/test_eval_service.py::test_actual_bundle_is_measured PASSED [ 75%]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[normal] PASSED [ 77%]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[unresolved] PASSED [ 80%]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[untracked_source] PASSED [ 82%]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[staged_edit] PASSED [ 85%]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[changed_untracked] PASSED [ 87%]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[unauthorized_commit] PASSED [ 90%]
+tests/contracts/test_eval_service.py::test_anti_01_baseline_infra_retry_and_candidate_manifest_omission PASSED [ 92%]
+tests/contracts/test_eval_service.py::test_entire_sql_exchange_is_legacy_only PASSED [ 95%]
+tests/contracts/test_eval_service.py::test_production_sample_requires_verified_repro PASSED [ 97%]
+tests/contracts/test_eval_service.py::test_failed_retry_keeps_original_attempt_effective PASSED [100%]
+
+============================== 40 passed in 4.00s ==============================

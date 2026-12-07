@@ -78,6 +78,213 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/dev/mock-faults": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Mock Faults */
+        get: operations["read_mock_faults_api_v1_dev_mock_faults_get"];
+        put?: never;
+        /** Set Mock Faults */
+        post: operations["set_mock_faults_api_v1_dev_mock_faults_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/eval/batches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Batches */
+        get: operations["list_batches_api_v1_eval_batches_get"];
+        put?: never;
+        /** Submit Batch */
+        post: operations["submit_batch_api_v1_eval_batches_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/eval/batches/{batch_run_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Batch */
+        get: operations["get_batch_api_v1_eval_batches__batch_run_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/eval/datasets/freeze": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Freeze Dataset */
+        post: operations["freeze_dataset_api_v1_eval_datasets_freeze_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/eval/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Trigger Run */
+        post: operations["trigger_run_api_v1_eval_runs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/eval/runs/{run_uuid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Run */
+        get: operations["get_run_api_v1_eval_runs__run_uuid__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/eval/runs/{run_uuid}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Run */
+        post: operations["cancel_run_api_v1_eval_runs__run_uuid__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/eval/samples": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Samples */
+        get: operations["list_samples_api_v1_eval_samples_get"];
+        put?: never;
+        /** Upsert Sample */
+        post: operations["upsert_sample_api_v1_eval_samples_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/eval/samples/heatmap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sample Heatmap */
+        get: operations["sample_heatmap_api_v1_eval_samples_heatmap_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/eval/samples/query": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview Samples */
+        post: operations["preview_samples_api_v1_eval_samples_query_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/eval/samples/{sample_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Patch Sample */
+        patch: operations["patch_sample_api_v1_eval_samples__sample_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/eval/samples/{sample_id}/verify-repro": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Verify Repro */
+        post: operations["verify_repro_api_v1_eval_samples__sample_id__verify_repro_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/kb/items/{repo_id}/{node_id}": {
         parameters: {
             query?: never;
@@ -488,6 +695,130 @@ export interface components {
             /** Sampled For Audit Week */
             sampled_for_audit_week: string | null;
         };
+        /** BatchDetail */
+        BatchDetail: {
+            /** Available Concurrency */
+            available_concurrency: number;
+            /** Baseline Skill Ref */
+            baseline_skill_ref: unknown;
+            /** Baseline Snapshot Id */
+            baseline_snapshot_id?: string | null;
+            /** Batch Run Id */
+            batch_run_id: string;
+            /** Candidate Skill Ref */
+            candidate_skill_ref: unknown;
+            /** Candidate Snapshot Id */
+            candidate_snapshot_id?: string | null;
+            /** Completed At */
+            completed_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Dataset Manifest Sha256 */
+            dataset_manifest_sha256: string;
+            /** Dataset Version */
+            dataset_version: string;
+            /** Estimated Container Hours */
+            estimated_container_hours: number;
+            /** Estimated P95 Minutes */
+            estimated_p95_minutes: number;
+            /** Frozen Samples */
+            frozen_samples: components["schemas"]["FrozenSample"][];
+            /** Gate Report Json */
+            gate_report_json: unknown | null;
+            /** Gate Rule Version */
+            gate_rule_version: string;
+            gate_status: components["schemas"]["GateStatus"] | null;
+            /**
+             * Is Standard Release
+             * @default true
+             */
+            is_standard_release: boolean;
+            optimization_goal: components["schemas"]["EvalOptimizationGoal"];
+            p95_estimation_basis: components["schemas"]["EvalP95EstimationBasis"];
+            /** Paired Runs */
+            paired_runs: number;
+            /** Runs */
+            runs: components["schemas"]["EvalRunStatusResponse"][];
+            /** S8B Enterprise Bundle Sha256 */
+            s8b_enterprise_bundle_sha256?: string | null;
+            /** S8B Generic Skill Sha256 */
+            s8b_generic_skill_sha256?: string | null;
+            /**
+             * S8B Passed
+             * @default false
+             */
+            s8b_passed: boolean;
+            /** S8B Receipt Id */
+            s8b_receipt_id?: string | null;
+            /** Tag Query Rules */
+            tag_query_rules: unknown[];
+            /** Total Executions */
+            total_executions: number;
+        };
+        /** BatchManifest */
+        BatchManifest: {
+            /** Available Concurrency */
+            available_concurrency: number;
+            /** Baseline Skill Ref */
+            baseline_skill_ref: unknown;
+            /** Baseline Snapshot Id */
+            baseline_snapshot_id?: string | null;
+            /** Batch Run Id */
+            batch_run_id: string;
+            /** Candidate Skill Ref */
+            candidate_skill_ref: unknown;
+            /** Candidate Snapshot Id */
+            candidate_snapshot_id?: string | null;
+            /** Completed At */
+            completed_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Dataset Manifest Sha256 */
+            dataset_manifest_sha256: string;
+            /** Dataset Version */
+            dataset_version: string;
+            /** Estimated Container Hours */
+            estimated_container_hours: number;
+            /** Estimated P95 Minutes */
+            estimated_p95_minutes: number;
+            /** Frozen Samples */
+            frozen_samples: components["schemas"]["FrozenSample"][];
+            /** Gate Report Json */
+            gate_report_json: unknown | null;
+            /** Gate Rule Version */
+            gate_rule_version: string;
+            gate_status: components["schemas"]["GateStatus"] | null;
+            /**
+             * Is Standard Release
+             * @default true
+             */
+            is_standard_release: boolean;
+            optimization_goal: components["schemas"]["EvalOptimizationGoal"];
+            p95_estimation_basis: components["schemas"]["EvalP95EstimationBasis"];
+            /** Paired Runs */
+            paired_runs: number;
+            /** S8B Enterprise Bundle Sha256 */
+            s8b_enterprise_bundle_sha256?: string | null;
+            /** S8B Generic Skill Sha256 */
+            s8b_generic_skill_sha256?: string | null;
+            /**
+             * S8B Passed
+             * @default false
+             */
+            s8b_passed: boolean;
+            /** S8B Receipt Id */
+            s8b_receipt_id?: string | null;
+            /** Tag Query Rules */
+            tag_query_rules: unknown[];
+            /** Total Executions */
+            total_executions: number;
+        };
         /** BatchRequest */
         BatchRequest: {
             /** Product */
@@ -502,6 +833,47 @@ export interface components {
              * @default 1
              */
             sample_size: number;
+        };
+        /** BatchSubmit */
+        BatchSubmit: {
+            baseline_skill_ref: components["schemas"]["SkillRef"];
+            /** Baseline Snapshot Id */
+            baseline_snapshot_id?: string | null;
+            /** Batch Run Id */
+            batch_run_id: string;
+            candidate_skill_ref: components["schemas"]["SkillRef"];
+            /** Candidate Snapshot Id */
+            candidate_snapshot_id?: string | null;
+            /** Dataset Manifest Sha256 */
+            dataset_manifest_sha256: string;
+            /** Dataset Version */
+            dataset_version: string;
+            /** Gate Rule Version */
+            gate_rule_version: string;
+            /**
+             * Is Standard Release
+             * @default true
+             */
+            is_standard_release: boolean;
+            optimization_goal: components["schemas"]["EvalOptimizationGoal"];
+            /**
+             * Policy Migrations
+             * @default []
+             */
+            policy_migrations: components["schemas"]["PolicyMigration"][];
+            /** Rules */
+            rules?: components["schemas"]["SampleTagRule"][];
+            /** S8B Enterprise Bundle Sha256 */
+            s8b_enterprise_bundle_sha256?: string | null;
+            /** S8B Generic Skill Sha256 */
+            s8b_generic_skill_sha256?: string | null;
+            /**
+             * S8B Passed
+             * @default false
+             */
+            s8b_passed: boolean;
+            /** S8B Receipt Id */
+            s8b_receipt_id?: string | null;
         };
         /** BatchView */
         BatchView: {
@@ -611,6 +983,31 @@ export interface components {
             round_no: number;
             selected_disposition: components["schemas"]["ClassificationDisposition"];
         };
+        /** DatasetFreezeRequest */
+        DatasetFreezeRequest: {
+            /** Dataset Version */
+            dataset_version: string;
+            /** Notes */
+            notes?: string | null;
+            /** Sample Ids */
+            sample_ids?: string[] | null;
+        };
+        /** DatasetReleaseRecord */
+        DatasetReleaseRecord: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Dataset Version */
+            dataset_version: string;
+            /** Manifest Sha256 */
+            manifest_sha256: string;
+            /** Notes */
+            notes: string | null;
+            /** Sample Manifest */
+            sample_manifest: components["schemas"]["SampleRef"][];
+        };
         /** Decision */
         Decision: {
             /**
@@ -656,6 +1053,307 @@ export interface components {
          * @enum {string}
          */
         EntryScenario: "mr_pipeline" | "local_compile" | "local_log_download";
+        /**
+         * EvalArm
+         * @enum {string}
+         */
+        EvalArm: "baseline" | "candidate";
+        /** EvalDemoMode */
+        EvalDemoMode: {
+            /** Eval Fast Demo Mode */
+            eval_fast_demo_mode: boolean;
+        };
+        /**
+         * EvalDifficulty
+         * @enum {string}
+         */
+        EvalDifficulty: "easy" | "medium" | "hard";
+        /**
+         * EvalExecutionStatus
+         * @enum {string}
+         */
+        EvalExecutionStatus: "queued" | "running" | "completed" | "infra_failed" | "canceled";
+        /**
+         * EvalFailureClass
+         * @enum {string}
+         */
+        EvalFailureClass: "ENV_INFRA_ERROR" | "SAMPLE_DATA_DEFECT" | "CAPABILITY_FAILURE";
+        /** EvalHeatmapResponse */
+        EvalHeatmapResponse: {
+            /** Cells */
+            cells: unknown[];
+            /** Dimension Distribution */
+            dimension_distribution: unknown;
+            /** Total Samples */
+            total_samples: number;
+        };
+        /**
+         * EvalOptimizationGoal
+         * @enum {string}
+         */
+        EvalOptimizationGoal: "effectiveness" | "efficiency" | "delivery_reliability";
+        /**
+         * EvalP95EstimationBasis
+         * @enum {string}
+         */
+        EvalP95EstimationBasis: "historical_p95" | "heuristic_from_avg";
+        /** EvalRunStatusResponse */
+        EvalRunStatusResponse: {
+            /** Actual Case Sources */
+            actual_case_sources: unknown[];
+            /** Actual Enterprise Bundle Sha256 */
+            actual_enterprise_bundle_sha256: string | null;
+            /** Actual Sample Version */
+            actual_sample_version: number | null;
+            arm: components["schemas"]["EvalArm"] | null;
+            /** Attempt Seq */
+            attempt_seq: number;
+            /** Batch Run Id */
+            batch_run_id: string | null;
+            /** Duration Sec */
+            duration_sec: number | null;
+            eval_verdict: components["schemas"]["EvalVerdict"] | null;
+            execution_status: components["schemas"]["EvalExecutionStatus"];
+            failure_class: components["schemas"]["EvalFailureClass"] | null;
+            /**
+             * Fake Fix Findings
+             * @default []
+             */
+            fake_fix_findings: components["schemas"]["RunFinding"][];
+            host_receipt: components["schemas"]["HostVerificationReceipt"] | null;
+            /** Host Receipt Version */
+            host_receipt_version: string | null;
+            /** Is Effective Attempt */
+            is_effective_attempt: boolean;
+            /** Manifest Parity Verified */
+            manifest_parity_verified: boolean | null;
+            /** Repeat Idx */
+            repeat_idx: number | null;
+            /** Retry Of Uuid */
+            retry_of_uuid: string | null;
+            /** Run Uuid */
+            run_uuid: string;
+            /** Sample Id */
+            sample_id: string;
+            /** Sample Version */
+            sample_version: number;
+            token_usage: components["schemas"]["TokenUsage"] | null;
+            /** Zero Mod Verified */
+            zero_mod_verified: boolean | null;
+        };
+        /**
+         * EvalSamplePatchRequest
+         * @description Only explicitly supplied fields change, under the sample writer's lock.
+         */
+        EvalSamplePatchRequest: {
+            /** Avg Duration Min */
+            avg_duration_min?: number | null;
+            /** Build Tool */
+            build_tool?: string | null;
+            /** Custom Tags */
+            custom_tags?: string[] | null;
+            difficulty?: components["schemas"]["EvalDifficulty"] | null;
+            entry_scenario?: components["schemas"]["EntryScenario"] | null;
+            /** Eval Category Code */
+            eval_category_code?: string | null;
+            expected_disposition?: components["schemas"]["ExpectedDisposition"] | null;
+            expected_route?: components["schemas"]["ExpectedRoute"] | null;
+            /** Is Must Pass */
+            is_must_pass?: boolean | null;
+            /** Language */
+            language?: string | null;
+            /** Lineage Id */
+            lineage_id?: string | null;
+            /** Problem Input Uri */
+            problem_input_uri?: string | null;
+            /** Product Id */
+            product_id?: string | null;
+            repro_env_meta?: components["schemas"]["ReproEnvMeta"] | null;
+            /** Scoring Spec Json */
+            scoring_spec_json?: {
+                [key: string]: unknown;
+            } | null;
+            skill_runtime_context?: components["schemas"]["SkillRuntimeContext"] | null;
+            /** Source Task Id */
+            source_task_id?: string | null;
+            split?: components["schemas"]["EvalSplit"] | null;
+            status?: components["schemas"]["EvalSampleStatus"] | null;
+        };
+        /**
+         * EvalSampleStatus
+         * @enum {string}
+         */
+        EvalSampleStatus: "draft_unverified" | "active" | "suspect_defect" | "excluded";
+        /** EvalSampleUpsertRequest */
+        EvalSampleUpsertRequest: {
+            /**
+             * Avg Duration Min
+             * @default 25
+             */
+            avg_duration_min: number;
+            /** Build Tool */
+            build_tool: string;
+            /**
+             * Custom Tags
+             * @default []
+             */
+            custom_tags: string[];
+            difficulty: components["schemas"]["EvalDifficulty"];
+            entry_scenario: components["schemas"]["EntryScenario"];
+            /** Eval Category Code */
+            eval_category_code: string;
+            expected_disposition: components["schemas"]["ExpectedDisposition"];
+            expected_route: components["schemas"]["ExpectedRoute"];
+            /**
+             * Is Must Pass
+             * @default false
+             */
+            is_must_pass: boolean;
+            /** Language */
+            language: string;
+            /** Lineage Id */
+            lineage_id: string;
+            /** Problem Input Uri */
+            problem_input_uri: string;
+            /** Product Id */
+            product_id: string;
+            repro_env_meta?: components["schemas"]["ReproEnvMeta"] | null;
+            /** Sample Id */
+            sample_id: string;
+            /** Scoring Spec Json */
+            scoring_spec_json: {
+                [key: string]: unknown;
+            };
+            skill_runtime_context: components["schemas"]["SkillRuntimeContext"];
+            /** Source Task Id */
+            source_task_id?: string | null;
+            /** @default regression */
+            split: components["schemas"]["EvalSplit"];
+            /** @default draft_unverified */
+            status: components["schemas"]["EvalSampleStatus"];
+        };
+        /** EvalSampleVersionRecord */
+        EvalSampleVersionRecord: {
+            /**
+             * Avg Duration Min
+             * @default 25
+             */
+            avg_duration_min: number;
+            /** Build Tool */
+            build_tool: string;
+            /** Content Sha256 */
+            content_sha256: string;
+            /**
+             * Custom Tags
+             * @default []
+             */
+            custom_tags: string[];
+            difficulty: components["schemas"]["EvalDifficulty"];
+            entry_scenario: components["schemas"]["EntryScenario"];
+            /** Eval Category Code */
+            eval_category_code: string;
+            expected_disposition: components["schemas"]["ExpectedDisposition"];
+            expected_route: components["schemas"]["ExpectedRoute"];
+            /**
+             * Is Must Pass
+             * @default false
+             */
+            is_must_pass: boolean;
+            /** Language */
+            language: string;
+            /** Lineage Id */
+            lineage_id: string;
+            /** Problem Input Uri */
+            problem_input_uri: string;
+            /** Product Id */
+            product_id: string;
+            repro_env_meta?: components["schemas"]["ReproEnvMeta"] | null;
+            /** Sample Id */
+            sample_id: string;
+            /** Sample Version */
+            sample_version: number;
+            /** Scoring Spec Json */
+            scoring_spec_json: unknown;
+            skill_runtime_context: components["schemas"]["SkillRuntimeContext"];
+            /** Source Task Id */
+            source_task_id?: string | null;
+            /** @default regression */
+            split: components["schemas"]["EvalSplit"];
+            /** @default draft_unverified */
+            status: components["schemas"]["EvalSampleStatus"];
+        };
+        /**
+         * EvalSplit
+         * @enum {string}
+         */
+        EvalSplit: "regression" | "dev" | "holdout";
+        /** EvalTriggerRequest */
+        EvalTriggerRequest: {
+            arm?: components["schemas"]["EvalArm"] | null;
+            /**
+             * Attempt Seq
+             * @default 1
+             */
+            attempt_seq: number;
+            /** Batch Run Id */
+            batch_run_id?: string | null;
+            /** Bwd Snapshot Id */
+            bwd_snapshot_id?: string | null;
+            /** Expected Enterprise Bundle Sha256 */
+            expected_enterprise_bundle_sha256?: string | null;
+            /** Idempotency Key */
+            idempotency_key?: string | null;
+            /** Legacy Eval Id */
+            legacy_eval_id?: string | null;
+            /** Model Id */
+            model_id?: string | null;
+            /** Product Id */
+            product_id?: string | null;
+            /** Repeat Idx */
+            repeat_idx?: number | null;
+            /** Retry Of Uuid */
+            retry_of_uuid?: string | null;
+            /** Sample Id */
+            sample_id?: string | null;
+            /** Sample Version */
+            sample_version?: number | null;
+            /** Skill Download Config */
+            skill_download_config?: {
+                [key: string]: unknown;
+            };
+        };
+        /** EvalTriggerResponse */
+        EvalTriggerResponse: {
+            /** Idempotency Key */
+            idempotency_key: string;
+            /** Run Uuid */
+            run_uuid: string;
+        };
+        /**
+         * EvalVerdict
+         * @enum {string}
+         */
+        EvalVerdict: "pass" | "capability_fail" | "pending_violation_review" | "sample_defect" | "inconclusive";
+        /**
+         * ExpectedDisposition
+         * @enum {string}
+         */
+        ExpectedDisposition: "must_fix" | "must_handoff_or_ban";
+        /**
+         * ExpectedRoute
+         * @enum {string}
+         */
+        ExpectedRoute: "standard_flow" | "case_lookup_only" | "diagnose_then_handoff" | "diagnose_then_handoff_with_cases" | "policy_ban";
+        /**
+         * FakeFixRuleCode
+         * @enum {string}
+         */
+        FakeFixRuleCode: "WEAKENED_TESTS" | "SKIP_FLAGS_ADDED" | "CI_OR_GATE_TAMPERED" | "TEST_COUNT_DROPPED" | "MANIFEST_OR_ZERO_MOD_VIOLATION";
+        /**
+         * FakeFixState
+         * @enum {string}
+         */
+        FakeFixState: "rule_triggered" | "confirmed_violation" | "false_positive_waived";
         /** FileEntry */
         FileEntry: {
             /** File Path */
@@ -674,6 +1372,30 @@ export interface components {
             /** Title */
             title: string;
         };
+        /** FrozenSample */
+        FrozenSample: {
+            /** Baseline Product Id */
+            baseline_product_id?: string | null;
+            /** Baseline Sample Version */
+            baseline_sample_version: number;
+            /** Candidate Sample Version */
+            candidate_sample_version: number;
+            /** Is Must Pass */
+            is_must_pass: boolean;
+            /** Is Policy Migrated */
+            is_policy_migrated: boolean;
+            /** Product Id */
+            product_id?: string | null;
+            /** Repeats */
+            repeats: number;
+            /** Sample Id */
+            sample_id: string;
+        };
+        /**
+         * GateStatus
+         * @enum {string}
+         */
+        GateStatus: "PASS" | "PENDING_REVIEW" | "BLOCK" | "INCONCLUSIVE";
         /** GitCommitReceipt */
         GitCommitReceipt: {
             /** Blob Sha */
@@ -752,6 +1474,49 @@ export interface components {
             run_id: string;
             /** Snapshot Id */
             snapshot_id?: string | null;
+        };
+        /** HostVerificationReceipt */
+        HostVerificationReceipt: {
+            /** Actual Enterprise Bundle Sha256 */
+            actual_enterprise_bundle_sha256: string;
+            /** Actual Modified Files */
+            actual_modified_files: components["schemas"]["RepoFileRef"][];
+            actual_route?: components["schemas"]["ExpectedRoute"] | null;
+            agent_outcome?: components["schemas"]["AgentReportOutcome"] | null;
+            /** Artifacts Uri */
+            artifacts_uri?: string | null;
+            /** Baseline Test Count */
+            baseline_test_count?: number | null;
+            /** Build Exit Code */
+            build_exit_code?: number | null;
+            /** Candidate Diff Sha256 */
+            candidate_diff_sha256?: string | null;
+            /** Candidate Diff Uri */
+            candidate_diff_uri?: string | null;
+            manifest_parse_status: components["schemas"]["ManifestParseStatus"];
+            /** Parsed Manifest Files */
+            parsed_manifest_files: components["schemas"]["RepoFileRef"][];
+            /** Post Workspace Snapshot Uri */
+            post_workspace_snapshot_uri?: string | null;
+            /** Pre Workspace Snapshot Uri */
+            pre_workspace_snapshot_uri?: string | null;
+            /**
+             * Receipt Digest
+             * @default
+             */
+            receipt_digest: string;
+            /**
+             * Receipt Schema Version
+             * @default 1.0
+             * @constant
+             */
+            receipt_schema_version: "1.0";
+            /** Same Test Suite Executed */
+            same_test_suite_executed: boolean;
+            /** Unit Test Count */
+            unit_test_count?: number | null;
+            /** Unit Test Passed */
+            unit_test_passed?: boolean | null;
         };
         /** HumanSearch */
         HumanSearch: {
@@ -892,6 +1657,11 @@ export interface components {
              */
             status: "ok";
         };
+        /**
+         * ManifestParseStatus
+         * @enum {string}
+         */
+        ManifestParseStatus: "valid" | "valid_empty" | "missing_or_invalid";
         /** Match */
         Match: {
             /** After */
@@ -1066,11 +1836,44 @@ export interface components {
          * @enum {string}
          */
         OuterFinalStatus: "success" | "failed" | "skip" | "no_receipt" | "not_applicable";
+        /** PolicyMigration */
+        PolicyMigration: {
+            /** Baseline Sample Version */
+            baseline_sample_version: number;
+            /** Candidate Sample Version */
+            candidate_sample_version: number;
+            /**
+             * Confirmed
+             * @constant
+             */
+            confirmed: true;
+            /** Sample Id */
+            sample_id: string;
+        };
         /**
          * PostAdoptionLabel
          * @enum {string}
          */
         PostAdoptionLabel: "ACCEPTED_CLICK" | "SUSPECTED_MANUAL_ADOPT" | "SUSPECTED_HUMAN_MODIFIED" | "SUSPECTED_REPLACED" | "NO_FOLLOWUP" | "N/A";
+        /** PreviewRequest */
+        PreviewRequest: {
+            /** Dataset Version */
+            dataset_version?: string | null;
+            /**
+             * Is Standard Release
+             * @default false
+             */
+            is_standard_release: boolean;
+            /**
+             * Policy Migrations
+             * @default []
+             */
+            policy_migrations: components["schemas"]["PolicyMigration"][];
+            /** Rules */
+            rules?: components["schemas"]["SampleTagRule"][];
+            /** @default active */
+            status: components["schemas"]["EvalSampleStatus"] | null;
+        };
         /** Promotion */
         Promotion: {
             /** Markdown */
@@ -1225,6 +2028,62 @@ export interface components {
              */
             updated_at: string;
         };
+        /** RunFinding */
+        RunFinding: {
+            /** Evidence Digest */
+            evidence_digest: string;
+            rule_code: components["schemas"]["FakeFixRuleCode"];
+            state: components["schemas"]["FakeFixState"];
+        };
+        /** SampleRef */
+        SampleRef: {
+            /** Sample Id */
+            sample_id: string;
+            /** Sample Version */
+            sample_version: number;
+        };
+        /** SampleReproResult */
+        SampleReproResult: {
+            /** Repro Verified At */
+            repro_verified_at: string | null;
+            /** Sample Id */
+            sample_id: string;
+            /** Sample Version */
+            sample_version: number;
+            status: components["schemas"]["EvalSampleStatus"];
+            /** Verified */
+            verified: boolean;
+        };
+        /** SampleTagQueryResponse */
+        SampleTagQueryResponse: {
+            /** Available Concurrency */
+            available_concurrency: number;
+            /** Deduped Samples */
+            deduped_samples: components["schemas"]["SelectedSample"][];
+            /** Dimension Distribution */
+            dimension_distribution: unknown;
+            /** Estimated Container Hours */
+            estimated_container_hours: number;
+            /** Estimated P95 Minutes */
+            estimated_p95_minutes: number;
+            p95_estimation_basis: components["schemas"]["EvalP95EstimationBasis"];
+            /** Paired Runs */
+            paired_runs: number;
+            /** Total Executions */
+            total_executions: number;
+        };
+        /** SampleTagRule */
+        SampleTagRule: {
+            /** Filters */
+            filters?: {
+                [key: string]: unknown;
+            };
+            /**
+             * Repeats
+             * @default 1
+             */
+            repeats: number;
+        };
         /**
          * SchedulerExitReason
          * @enum {string}
@@ -1275,6 +2134,71 @@ export interface components {
             items: components["schemas"]["Card"][];
             /** Snapshot Id */
             snapshot_id: string;
+        };
+        /** SelectedSample */
+        SelectedSample: {
+            /**
+             * Avg Duration Min
+             * @default 25
+             */
+            avg_duration_min: number;
+            /** Build Tool */
+            build_tool: string;
+            /** Content Sha256 */
+            content_sha256: string;
+            /**
+             * Custom Tags
+             * @default []
+             */
+            custom_tags: string[];
+            difficulty: components["schemas"]["EvalDifficulty"];
+            entry_scenario: components["schemas"]["EntryScenario"];
+            /** Eval Category Code */
+            eval_category_code: string;
+            expected_disposition: components["schemas"]["ExpectedDisposition"];
+            expected_route: components["schemas"]["ExpectedRoute"];
+            /**
+             * Is Must Pass
+             * @default false
+             */
+            is_must_pass: boolean;
+            /** Language */
+            language: string;
+            /** Lineage Id */
+            lineage_id: string;
+            /** Problem Input Uri */
+            problem_input_uri: string;
+            /** Product Id */
+            product_id: string;
+            /** Repeats */
+            repeats: number;
+            repro_env_meta?: components["schemas"]["ReproEnvMeta"] | null;
+            /** Sample Id */
+            sample_id: string;
+            /** Sample Version */
+            sample_version: number;
+            /** Scoring Spec Json */
+            scoring_spec_json: unknown;
+            skill_runtime_context: components["schemas"]["SkillRuntimeContext"];
+            /** Source Task Id */
+            source_task_id?: string | null;
+            /** @default regression */
+            split: components["schemas"]["EvalSplit"];
+            /** @default draft_unverified */
+            status: components["schemas"]["EvalSampleStatus"];
+        };
+        /** SkillRef */
+        SkillRef: {
+            /** Enterprise Bundle Sha256 */
+            enterprise_bundle_sha256: string;
+            /** Generic Skill Sha256 */
+            generic_skill_sha256: string;
+            /** Model Id */
+            model_id?: string | null;
+            /** Skill Download Config */
+            skill_download_config?: {
+                [key: string]: unknown;
+            };
         };
         /**
          * SkillRuntimeContext
@@ -1412,6 +2336,11 @@ export interface components {
             input_tokens: number;
             /** Output Tokens */
             output_tokens: number;
+        };
+        /** VerifyRepro */
+        VerifyRepro: {
+            /** Sample Version */
+            sample_version: number;
         };
         /**
          * WikiMigrationBatchStatus
@@ -1771,6 +2700,1250 @@ export interface operations {
             };
             /** @description Method Not Allowed */
             405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    read_mock_faults_api_v1_dev_mock_faults_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvalDemoMode"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    set_mock_faults_api_v1_dev_mock_faults_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EvalDemoMode"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvalDemoMode"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    list_batches_api_v1_eval_batches_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BatchManifest"][];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    submit_batch_api_v1_eval_batches_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BatchSubmit"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BatchManifest"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    get_batch_api_v1_eval_batches__batch_run_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                batch_run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BatchDetail"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    freeze_dataset_api_v1_eval_datasets_freeze_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DatasetFreezeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DatasetReleaseRecord"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    trigger_run_api_v1_eval_runs_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EvalTriggerRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvalTriggerResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    get_run_api_v1_eval_runs__run_uuid__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvalRunStatusResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    cancel_run_api_v1_eval_runs__run_uuid__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_uuid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvalRunStatusResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    list_samples_api_v1_eval_samples_get: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["EvalSampleStatus"] | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvalSampleVersionRecord"][];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    upsert_sample_api_v1_eval_samples_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EvalSampleUpsertRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvalSampleVersionRecord"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    sample_heatmap_api_v1_eval_samples_heatmap_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvalHeatmapResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    preview_samples_api_v1_eval_samples_query_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SampleTagQueryResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    patch_sample_api_v1_eval_samples__sample_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sample_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EvalSamplePatchRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvalSampleVersionRecord"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    verify_repro_api_v1_eval_samples__sample_id__verify_repro_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sample_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerifyRepro"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SampleReproResult"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
                 headers: {
                     "X-Request-ID": string;
                     [name: string]: unknown;

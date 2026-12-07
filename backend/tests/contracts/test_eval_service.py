@@ -3,76 +3,21 @@
 import hashlib
 import json
 from concurrent.futures import ThreadPoolExecutor
-from uuid import UUID, uuid4
+from uuid import UUID
 
 import pytest
+from eval_fixtures import active, batch, sample
 from pydantic import ValidationError
 from sqlalchemy import event
 
 from bwd.kernel.digests import compute_tree_digest
 from bwd.kernel.dtos import HostVerificationReceipt
 from bwd.kernel.errors import ConflictError, NotFoundError
-from bwd.kernel.settings import ROOT
 from bwd.ports.eval_service import (
     DatasetFreezeRequest,
-    EvalSampleUpsertRequest,
     EvalTriggerRequest,
     SampleTagQueryRequest,
 )
-
-
-def sample(key, **changes):
-    fields = dict(
-        sample_id=key,
-        lineage_id=f"lin_unk_{key}",
-        product_id="alpha",
-        language="java",
-        build_tool="maven",
-        eval_category_code="build/dependency",
-        difficulty="medium",
-        entry_scenario="mr_pipeline",
-        skill_runtime_context="inline_ci_job",
-        expected_disposition="must_fix",
-        expected_route="standard_flow",
-        is_must_pass=True,
-        custom_tags=["smoke"],
-        problem_input_uri="s3://inputs/java",
-        scoring_spec_json={"suite": ["unit"]},
-        repro_env_meta=dict(
-            container_image_ref="jdk11",
-            repro_build_cmd="mvn verify",
-            expected_failure_fingerprint="compiler",
-            preexisting_dirty_files=[],
-        ),
-    )
-    return EvalSampleUpsertRequest(**(fields | changes))
-
-
-def active(api, key, **changes):
-    version = api.upsert_sample(sample(key, **changes))
-    assert api.verify_sample_repro(key, version.sample_version).verified
-    return version
-
-
-def batch(key, **changes):
-    fields = dict(
-        sample_id=key,
-        sample_version=1,
-        batch_run_id=f"batch-{key}",
-        arm="candidate",
-        repeat_idx=1,
-        idempotency_key=f"run-{key}",
-        bwd_snapshot_id="kb1",
-        product_id="alpha",
-        skill_download_config={},
-        expected_enterprise_bundle_sha256=compute_tree_digest(ROOT / "fixtures/mini_skill_repo"),
-    )
-    return EvalTriggerRequest(**(fields | changes))
-
-
-@pytest.fixture
-def key():
-    return uuid4().hex
 
 
 def test_version_freeze_heatmap_soft_delete_and_repro(eval_api, key):

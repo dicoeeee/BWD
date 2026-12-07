@@ -1,0 +1,30 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_freeze_concurrency.py tests/evaluation/test_freeze_admission.py tests/evaluation/test_legacy_repro_admission.py tests/evaluation/test_batch_replay_json.py tests/evaluation/test_sample_provenance.py tests/contracts/test_eval_service.py::test_version_freeze_heatmap_soft_delete_and_repro tests/contracts/test_eval_service.py::test_api3_dedup_and_weighted_capacity -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 19 items
+
+tests/evaluation/test_freeze_concurrency.py::test_full_freeze_never_omits_both_exchanged_active_members PASSED [  5%]
+tests/evaluation/test_freeze_concurrency.py::test_full_freeze_does_not_borrow_repro_from_replacement_head PASSED [ 10%]
+tests/evaluation/test_freeze_admission.py::test_freeze_checks_recovered_production_source_before_writing[all-active-without-verification] PASSED [ 15%]
+tests/evaluation/test_freeze_admission.py::test_freeze_checks_recovered_production_source_before_writing[explicit-mixed-list-with-invalid-old-verification] PASSED [ 21%]
+tests/evaluation/test_freeze_admission.py::test_full_freeze_rejects_active_member_with_missing_current_version PASSED [ 26%]
+tests/evaluation/test_legacy_repro_admission.py::test_legacy_timestamp_requires_replay_of_exact_migration_baseline[wrong-command] PASSED [ 31%]
+tests/evaluation/test_legacy_repro_admission.py::test_legacy_timestamp_requires_replay_of_exact_migration_baseline[wrong-fingerprint] PASSED [ 36%]
+tests/evaluation/test_legacy_repro_admission.py::test_legacy_timestamp_requires_replay_of_exact_migration_baseline[missing-input] PASSED [ 42%]
+tests/evaluation/test_legacy_repro_admission.py::test_legacy_timestamp_requires_replay_of_exact_migration_baseline[valid] PASSED [ 47%]
+tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[boolean-to-number] PASSED [ 52%]
+tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[number-to-boolean] PASSED [ 57%]
+tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[string-to-number] PASSED [ 63%]
+tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[null-to-string] PASSED [ 68%]
+tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[jsonb-exponent] PASSED [ 73%]
+tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[jsonb-negative-zero] PASSED [ 78%]
+tests/evaluation/test_sample_provenance.py::test_status_patch_and_lists_share_recovered_source[excluded] PASSED [ 84%]
+tests/evaluation/test_sample_provenance.py::test_status_patch_and_lists_share_recovered_source[suspect_defect] PASSED [ 89%]
+tests/contracts/test_eval_service.py::test_version_freeze_heatmap_soft_delete_and_repro PASSED [ 94%]
+tests/contracts/test_eval_service.py::test_api3_dedup_and_weighted_capacity PASSED [100%]
+
+============================== 19 passed in 5.47s ==============================

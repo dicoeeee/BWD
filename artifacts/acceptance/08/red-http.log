@@ -1,0 +1,20 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_http.py -k routes
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________ test_eval_routes_are_exported_and_mock_control_is_local ____________
+
+    def test_eval_routes_are_exported_and_mock_control_is_local():
+        paths = create_app().openapi()["paths"]
+        for path in (
+            "samples", "samples/query", "samples/heatmap", "samples/{sample_id}",
+            "samples/{sample_id}/verify-repro", "datasets/freeze", "runs", "runs/{run_uuid}",
+            "batches", "batches/{batch_run_id}",
+        ):
+>           assert f"{API}/{path}" in paths
+E           AssertionError: assert '/api/v1/eval/samples' in {'/api/v1/collector/sync/ba': {'post': {'summary': 'Trigger Sync', 'description': 'Queue the global BA sync. Only BWD ...: {'X-Request-ID': {...}}, 'content': {'application/json': {...}}, 'description': 'Unprocessable Entity'}, ...}}}, ...}
+
+tests/evaluation/test_http.py:19: AssertionError
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_http.py::test_eval_routes_are_exported_and_mock_control_is_local
+1 failed, 1 deselected in 0.25s
+make: *** [test] Error 1

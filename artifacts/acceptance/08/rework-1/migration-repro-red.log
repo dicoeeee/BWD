@@ -1,0 +1,35 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_migration_repro.py -q --tb=short
+FFFFF.                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_migrated_baseline_requires_version_specific_production_repro[missing-meta-False] _
+tests/evaluation/test_migration_repro.py:100: in test_migrated_baseline_requires_version_specific_production_repro
+    with pytest.raises(ConflictError, match="repro"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConflictError
+_ test_migrated_baseline_requires_version_specific_production_repro[never-verified-False] _
+tests/evaluation/test_migration_repro.py:100: in test_migrated_baseline_requires_version_specific_production_repro
+    with pytest.raises(ConflictError, match="repro"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConflictError
+_ test_migrated_baseline_requires_version_specific_production_repro[failed-False] _
+tests/evaluation/test_migration_repro.py:100: in test_migrated_baseline_requires_version_specific_production_repro
+    with pytest.raises(ConflictError, match="repro"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConflictError
+_ test_migrated_baseline_requires_version_specific_production_repro[different-version-verified-False] _
+tests/evaluation/test_migration_repro.py:100: in test_migrated_baseline_requires_version_specific_production_repro
+    with pytest.raises(ConflictError, match="repro"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConflictError
+_ test_migrated_baseline_requires_version_specific_production_repro[historical-source-lost-False] _
+tests/evaluation/test_migration_repro.py:100: in test_migrated_baseline_requires_version_specific_production_repro
+    with pytest.raises(ConflictError, match="repro"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConflictError
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[missing-meta-False]
+FAILED tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[never-verified-False]
+FAILED tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[failed-False]
+FAILED tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[different-version-verified-False]
+FAILED tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[historical-source-lost-False]
+make: *** [test] Error 1

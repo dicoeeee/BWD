@@ -1,3 +1,5 @@
+import math
+from collections.abc import Mapping, Sequence
 from datetime import datetime
 from typing import Protocol, Self
 
@@ -20,6 +22,7 @@ from bwd.kernel.enums import (
     FakeFixState,
     SkillRuntimeContext,
 )
+from bwd.kernel.errors import ConflictError
 from bwd.ports.common import Identifier, JsonObject, Record, ReproEnvMeta, TokenUsage
 
 
@@ -40,7 +43,7 @@ class SampleDimensions(Record):
 class EvalSampleUpsertRequest(SampleDimensions):
     sample_id: Identifier
     lineage_id: Identifier
-    source_task_id: str | None = None
+    source_task_id: Identifier | None = None
     split: EvalSplit = EvalSplit.REGRESSION
     avg_duration_min: float = Field(default=25, gt=0)
     problem_input_uri: Identifier
@@ -52,6 +55,43 @@ class EvalSampleUpsertRequest(SampleDimensions):
 class EvalSampleVersionRecord(EvalSampleUpsertRequest):
     sample_version: int
     content_sha256: Sha256
+
+
+class EvalSampleVersionDetail(EvalSampleVersionRecord):
+    """Governance read of one version, including the outcome of its own repro check."""
+
+    repro_verified: bool
+
+
+class EvalSamplePatchRequest(Record):
+    """Only explicitly supplied fields change, under the sample writer's lock."""
+
+    lineage_id: Identifier | None = None
+    source_task_id: Identifier | None = None
+    product_id: Identifier | None = None
+    language: Identifier | None = None
+    build_tool: Identifier | None = None
+    eval_category_code: Identifier | None = None
+    difficulty: EvalDifficulty | None = None
+    entry_scenario: EntryScenario | None = None
+    skill_runtime_context: SkillRuntimeContext | None = None
+    expected_disposition: ExpectedDisposition | None = None
+    expected_route: ExpectedRoute | None = None
+    is_must_pass: bool | None = None
+    custom_tags: tuple[Identifier, ...] | None = None
+    split: EvalSplit | None = None
+    avg_duration_min: float | None = Field(default=None, gt=0)
+    problem_input_uri: Identifier | None = None
+    scoring_spec_json: JsonObject | None = None
+    repro_env_meta: ReproEnvMeta | None = None
+    status: EvalSampleStatus | None = None
+
+    @model_validator(mode="after")
+    def validate_supplied_fields(self) -> Self:
+        for name in self.model_fields_set - {"repro_env_meta", "source_task_id"}:
+            if getattr(self, name) is None:
+                raise ValueError(f"Sample field {name} must have a value")
+        return self
 
 
 class SampleRef(Record):
@@ -98,6 +138,10 @@ class SampleTagRule(Record):
                 "lineage_id",
             ):
                 raise ValueError(f"Unknown sample dimension: {field}")
+            if isinstance(values, Mapping):
+                if set(values) != {"in"} or not isinstance(values["in"], tuple):
+                    raise ValueError(f"Expected an IN list for {field}")
+                values = values["in"]
             options = values if isinstance(values, tuple) else (values,)
             kind = bool if field == "is_must_pass" else str
             if not options or not all(isinstance(value, kind) for value in options):
@@ -106,9 +150,28 @@ class SampleTagRule(Record):
 
 
 class SampleTagQueryRequest(Record):
+    is_standard_release: bool = False
     dataset_version: Identifier | None = None
     status: EvalSampleStatus | None = EvalSampleStatus.ACTIVE
     rules: tuple[SampleTagRule, ...] = Field(default_factory=lambda: (SampleTagRule(),))
+
+    def resolve_release_rules(self, cross_scenario_tag: str) -> Self:
+        if not self.is_standard_release:
+            return self
+        if self.status not in (None, EvalSampleStatus.ACTIVE):
+            raise ConflictError("A standard release requires active samples")
+        rules = (
+            *self.rules,
+            SampleTagRule(filters={"is_must_pass": True}),
+            SampleTagRule(filters={"custom_tags": cross_scenario_tag}),
+        )
+        return self.model_copy(
+            update={
+                "rules": rules,
+                "status": EvalSampleStatus.ACTIVE,
+                "is_standard_release": False,
+            }
+        )
 
 
 class SelectedSample(EvalSampleVersionRecord):
@@ -124,6 +187,34 @@ class SampleTagQueryResponse(Record):
     available_concurrency: int
     estimated_p95_minutes: int
     p95_estimation_basis: EvalP95EstimationBasis
+
+    @classmethod
+    def from_arm_durations(
+        cls,
+        samples: Sequence[SelectedSample],
+        distribution: JsonObject,
+        concurrency: int,
+        baselines: Mapping[str, EvalSampleVersionRecord] | None = None,
+    ) -> Self:
+        """Estimate queue load from the two version-specific durations in each pair."""
+        baseline_versions = baselines or {}
+        paired = sum(s.repeats for s in samples)
+        minutes = 0.0
+        longest_arm = 0.0
+        for candidate in samples:
+            baseline = baseline_versions.get(candidate.sample_id, candidate)
+            minutes += candidate.repeats * (baseline.avg_duration_min + candidate.avg_duration_min)
+            longest_arm = max(longest_arm, baseline.avg_duration_min, candidate.avg_duration_min)
+        return cls(
+            deduped_samples=tuple(samples),
+            dimension_distribution=distribution,
+            paired_runs=paired,
+            total_executions=2 * paired,
+            estimated_container_hours=minutes / 60,
+            available_concurrency=concurrency,
+            estimated_p95_minutes=math.ceil(1.2 * max(longest_arm, minutes / concurrency)),
+            p95_estimation_basis=EvalP95EstimationBasis.HEURISTIC_FROM_AVG,
+        )
 
 
 class EvalTriggerRequest(Record):
@@ -147,6 +238,8 @@ class EvalTriggerRequest(Record):
     @model_validator(mode="after")
     def require_run_identity(self) -> Self:
         if self.legacy_eval_id:
+            if self.sample_id not in (None, self.legacy_eval_id):
+                raise ValueError("Legacy eval ID must match the sample")
             if any((self.batch_run_id, self.arm, self.repeat_idx, self.retry_of_uuid)):
                 raise ValueError("Mixed batch and legacy trigger")
         elif not all(
@@ -180,6 +273,13 @@ class RunFinding(Record):
 
 class EvalRunStatusResponse(Record):
     run_uuid: str
+    batch_run_id: str | None
+    sample_id: str
+    sample_version: int
+    arm: EvalArm | None
+    repeat_idx: int | None
+    attempt_seq: int
+    retry_of_uuid: str | None
     is_effective_attempt: bool
     execution_status: EvalExecutionStatus
     eval_verdict: EvalVerdict | None
@@ -200,8 +300,16 @@ class EvalServicePort(Protocol):
     def query_samples(self, request: SampleTagQueryRequest) -> SampleTagQueryResponse: ...
     def get_dataset_release(self, dataset_version: str) -> DatasetReleaseRecord: ...
     def upsert_sample(self, request: EvalSampleUpsertRequest) -> EvalSampleVersionRecord: ...
+    def patch_sample(
+        self, sample_id: str, request: EvalSamplePatchRequest
+    ) -> EvalSampleVersionRecord: ...
+    def get_sample_version(
+        self, sample_id: str, sample_version: int
+    ) -> EvalSampleVersionDetail: ...
     def verify_sample_repro(self, sample_id: str, sample_version: int) -> SampleReproResult: ...
     def get_sample_heatmap(self) -> EvalHeatmapResponse: ...
     def freeze_dataset_release(self, request: DatasetFreezeRequest) -> DatasetReleaseRecord: ...
     def trigger_run(self, request: EvalTriggerRequest) -> EvalTriggerResponse: ...
     def get_run_status(self, run_uuid: str) -> EvalRunStatusResponse: ...
+    def list_batch_runs(self, batch_run_id: str) -> list[EvalRunStatusResponse]: ...
+    def cancel_run(self, run_uuid: str) -> EvalRunStatusResponse: ...

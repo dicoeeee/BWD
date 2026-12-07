@@ -1,0 +1,20 @@
+cd backend && uv run --locked pytest -q tests/contracts/test_eval_service.py -k phase_one_sample_writes
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_phase_one_sample_writes_use_regression_split _______________
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10cbb6210>
+key = '0e719856c8a64f89b75a1fe98d7c6fac'
+
+    def test_phase_one_sample_writes_use_regression_split(eval_api, key):
+        # The enum reserves future values, while the phase-one writer admits regression samples.
+        for reserved in ("dev", "holdout"):
+>           with pytest.raises(ConflictError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE ConflictError
+
+tests/contracts/test_eval_service.py:546: Failed
+=========================== short test summary info ============================
+FAILED tests/contracts/test_eval_service.py::test_phase_one_sample_writes_use_regression_split
+1 failed, 30 deselected in 0.20s
+make: *** [test] Error 1

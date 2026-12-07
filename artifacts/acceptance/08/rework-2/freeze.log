@@ -1,0 +1,36 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_freeze_admission.py tests/contracts/test_eval_service.py tests/contracts/test_eval_sample_lifecycle.py --tb=short -vv
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 25 items
+
+tests/evaluation/test_freeze_admission.py::test_freeze_checks_recovered_production_source_before_writing[all-active-without-verification] PASSED [  4%]
+tests/evaluation/test_freeze_admission.py::test_freeze_checks_recovered_production_source_before_writing[explicit-mixed-list-with-invalid-old-verification] PASSED [  8%]
+tests/contracts/test_eval_service.py::test_version_freeze_heatmap_soft_delete_and_repro PASSED [ 12%]
+tests/contracts/test_eval_service.py::test_api3_dedup_and_weighted_capacity PASSED [ 16%]
+tests/contracts/test_eval_service.py::test_api1_legacy_and_api2_verified_cost_and_version PASSED [ 20%]
+tests/contracts/test_eval_service.py::test_concurrent_batch_idempotency_and_payload_conflict PASSED [ 24%]
+tests/contracts/test_eval_service.py::test_actual_bundle_is_measured PASSED [ 28%]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[normal] PASSED [ 32%]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[unresolved] PASSED [ 36%]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[untracked_source] PASSED [ 40%]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[staged_edit] PASSED [ 44%]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[changed_untracked] PASSED [ 48%]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[unauthorized_commit] PASSED [ 52%]
+tests/contracts/test_eval_service.py::test_anti_01_baseline_infra_retry_and_candidate_manifest_omission PASSED [ 56%]
+tests/contracts/test_eval_service.py::test_entire_sql_exchange_is_legacy_only PASSED [ 60%]
+tests/contracts/test_eval_service.py::test_production_sample_requires_verified_repro PASSED [ 64%]
+tests/contracts/test_eval_service.py::test_failed_retry_keeps_original_attempt_effective PASSED [ 68%]
+tests/contracts/test_eval_sample_lifecycle.py::test_missing_frozen_input_allows_status_only_cleanup[excluded] PASSED [ 72%]
+tests/contracts/test_eval_sample_lifecycle.py::test_missing_frozen_input_allows_status_only_cleanup[suspect_defect] PASSED [ 76%]
+tests/contracts/test_eval_sample_lifecycle.py::test_full_upsert_can_only_bypass_missing_input_for_the_same_content PASSED [ 80%]
+tests/contracts/test_eval_sample_lifecycle.py::test_patch_inherits_early_production_source_and_downgrades_new_version PASSED [ 84%]
+tests/contracts/test_eval_sample_lifecycle.py::test_upsert_checks_early_source_on_legacy_head PASSED [ 88%]
+tests/contracts/test_eval_sample_lifecycle.py::test_new_version_of_legacy_split_sample_is_regression[dev] PASSED [ 92%]
+tests/contracts/test_eval_sample_lifecycle.py::test_new_version_of_legacy_split_sample_is_regression[holdout] PASSED [ 96%]
+tests/contracts/test_eval_sample_lifecycle.py::test_recovering_source_on_an_old_split_writes_a_regression_version PASSED [100%]
+
+============================== 25 passed in 2.63s ==============================

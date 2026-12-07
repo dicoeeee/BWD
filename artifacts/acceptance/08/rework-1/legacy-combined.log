@@ -1,0 +1,3 @@
+cd backend && uv run --locked pytest -q tests/contracts/test_eval_sample_lifecycle.py -k recovering_source --tb=short
+.                                                                        [100%]
+1 passed, 7 deselected in 0.27s

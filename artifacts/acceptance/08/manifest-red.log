@@ -1,0 +1,18 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_manifests.py
+
+==================================== ERRORS ====================================
+_____________ ERROR collecting tests/evaluation/test_manifests.py ______________
+ImportError while importing test module '/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/evaluation/test_manifests.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/evaluation/test_manifests.py:12: in <module>
+    from bwd.domains.evaluation.facade import BatchSubmit, Evaluation, PreviewRequest
+E   ImportError: cannot import name 'BatchSubmit' from 'bwd.domains.evaluation.facade' (/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/evaluation/facade.py)
+=========================== short test summary info ============================
+ERROR tests/evaluation/test_manifests.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.07s
+make: *** [test] Error 2

@@ -1,0 +1,31 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_frozen_run_entry.py tests/contracts/test_eval_sample_lifecycle.py tests/evaluation/test_migration_capacity.py tests/evaluation/test_migration_repro.py tests/evaluation/test_eval_shared_reads.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 20 items
+
+tests/evaluation/test_frozen_run_entry.py::test_frozen_batch_run_payload_and_compliant_retries PASSED [  5%]
+tests/evaluation/test_frozen_run_entry.py::test_independent_run_claim_and_first_freeze_cannot_share_a_batch_id PASSED [ 10%]
+tests/evaluation/test_frozen_run_entry.py::test_batch_id_lock_allows_single_connection_per_owner PASSED [ 15%]
+tests/contracts/test_eval_sample_lifecycle.py::test_missing_frozen_input_allows_status_only_cleanup[excluded] PASSED [ 20%]
+tests/contracts/test_eval_sample_lifecycle.py::test_missing_frozen_input_allows_status_only_cleanup[suspect_defect] PASSED [ 25%]
+tests/contracts/test_eval_sample_lifecycle.py::test_full_upsert_can_only_bypass_missing_input_for_the_same_content PASSED [ 30%]
+tests/contracts/test_eval_sample_lifecycle.py::test_patch_inherits_early_production_source_and_downgrades_new_version PASSED [ 35%]
+tests/contracts/test_eval_sample_lifecycle.py::test_upsert_checks_early_source_on_legacy_head PASSED [ 40%]
+tests/contracts/test_eval_sample_lifecycle.py::test_new_version_of_legacy_split_sample_is_regression[dev] PASSED [ 45%]
+tests/contracts/test_eval_sample_lifecycle.py::test_new_version_of_legacy_split_sample_is_regression[holdout] PASSED [ 50%]
+tests/contracts/test_eval_sample_lifecycle.py::test_recovering_source_on_an_old_split_writes_a_regression_version PASSED [ 55%]
+tests/evaluation/test_migration_capacity.py::test_migration_capacity_matches_dispatched_arms[slow-baseline-bounds-p95] PASSED [ 60%]
+tests/evaluation/test_migration_capacity.py::test_migration_capacity_matches_dispatched_arms[total-load-bounds-p95] PASSED [ 65%]
+tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[missing-meta-False] PASSED [ 70%]
+tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[never-verified-False] PASSED [ 75%]
+tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[failed-False] PASSED [ 80%]
+tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[different-version-verified-False] PASSED [ 85%]
+tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[historical-source-lost-False] PASSED [ 90%]
+tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[verified-True] PASSED [ 95%]
+tests/evaluation/test_eval_shared_reads.py::test_evaluation_reads_are_shared_and_governance_writes_require_reviewer PASSED [100%]
+
+============================== 20 passed in 3.34s ==============================

@@ -1,0 +1,18 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_freeze_admission.py --tb=short
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_ test_freeze_checks_recovered_production_source_before_writing[all-active-without-verification] _
+tests/evaluation/test_freeze_admission.py:45: in test_freeze_checks_recovered_production_source_before_writing
+    with pytest.raises(ConflictError, match="repro"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConflictError
+_ test_freeze_checks_recovered_production_source_before_writing[explicit-mixed-list-with-invalid-old-verification] _
+tests/evaluation/test_freeze_admission.py:45: in test_freeze_checks_recovered_production_source_before_writing
+    with pytest.raises(ConflictError, match="repro"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConflictError
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_freeze_admission.py::test_freeze_checks_recovered_production_source_before_writing[all-active-without-verification]
+FAILED tests/evaluation/test_freeze_admission.py::test_freeze_checks_recovered_production_source_before_writing[explicit-mixed-list-with-invalid-old-verification]
+2 failed in 0.37s
+make: *** [test] Error 1

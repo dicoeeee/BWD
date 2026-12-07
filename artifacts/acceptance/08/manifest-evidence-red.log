@@ -1,0 +1,42 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_manifests.py -k incomplete_s8b
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___ test_missing_baseline_version_and_incomplete_s8b_rejected_before_freeze ____
+
+setup = (<bwd.domains.evaluation.facade.Evaluation object at 0x10b727b60>, <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10b7266f0>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b727c20>
+
+    def test_missing_baseline_version_and_incomplete_s8b_rejected_before_freeze(setup, monkeypatch):
+        domain, service = setup
+        key = uuid4().hex
+        sample(service, key, expected_disposition="must_handoff_or_ban", expected_route="policy_ban")
+        sample(service, key)
+        request = submission(service, [key], policy_migrations=[
+            {"sample_id": key, "baseline_sample_version": 1, "candidate_sample_version": 2,
+             "confirmed": True}
+        ])
+    
+        def missing_version(sample_id, version):
+            assert (sample_id, version) == (key, 1)
+            raise NotFoundError("No historical version")
+    
+        monkeypatch.setattr(service, "get_sample_version", missing_version)
+        with pytest.raises(NotFoundError):
+            domain.create_batch(request)
+        with pytest.raises(NotFoundError):
+            domain.get_batch(request.batch_run_id)
+        assert service.list_batch_runs(request.batch_run_id) == []
+        for evidence in [
+            {"s8b_receipt_id": None},
+            {"s8b_passed": False, "s8b_enterprise_bundle_sha256": None},
+            dict(s8b_receipt_id=None, s8b_enterprise_bundle_sha256=None, s8b_generic_skill_sha256=None),
+        ]:
+>           with pytest.raises(ValidationError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE ValidationError
+
+tests/evaluation/test_manifests.py:289: Failed
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_manifests.py::test_missing_baseline_version_and_incomplete_s8b_rejected_before_freeze
+1 failed, 6 deselected in 0.45s
+make: *** [test] Error 1

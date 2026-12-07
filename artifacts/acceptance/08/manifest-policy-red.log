@@ -1,0 +1,47 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_manifests.py -k tags-only
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_migrated_pair_pins_both_versions_and_rejects_wrong_bindings[tags-only] __
+
+setup = (<bwd.domains.evaluation.facade.Evaluation object at 0x10fd3be30>, <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10fd3aea0>)
+prior = {'language': 'go', 'custom_tags': ['reviewed']}, policy_changed = False
+
+    @pytest.mark.parametrize(
+        ("prior", "policy_changed"),
+        [
+            ({"expected_disposition": "must_handoff_or_ban", "expected_route": "policy_ban"}, True),
+            ({"expected_disposition": "must_handoff_or_ban"}, True),
+            ({"expected_route": "case_lookup_only"}, True),
+            ({"language": "go", "custom_tags": ["reviewed"]}, False),
+        ],
+        ids=["route-and-disposition", "disposition-only", "route-only", "tags-only"],
+    )
+    def test_migrated_pair_pins_both_versions_and_rejects_wrong_bindings(setup, prior, policy_changed):
+        domain, service = setup
+        sample_id = uuid4().hex
+        sample(service, sample_id, **prior)
+        sample(service, sample_id)
+        mapping = {
+            "sample_id": sample_id,
+            "baseline_sample_version": 1,
+            "candidate_sample_version": 2,
+            "confirmed": True,
+        }
+        request = submission(service, [sample_id], rules=[{"repeats": 3}], policy_migrations=[mapping])
+        sample(service, sample_id, language="go")
+        query = PreviewRequest(
+            dataset_version=request.dataset_version,
+            rules=request.rules,
+            policy_migrations=request.policy_migrations,
+            is_standard_release=True,
+        )
+        if not policy_changed:
+>           with pytest.raises(ConflictError, match="policy change"):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE ConflictError
+
+tests/evaluation/test_manifests.py:235: Failed
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_manifests.py::test_migrated_pair_pins_both_versions_and_rejects_wrong_bindings[tags-only]
+1 failed, 9 deselected in 0.30s
+make: *** [test] Error 1

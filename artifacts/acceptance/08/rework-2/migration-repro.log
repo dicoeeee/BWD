@@ -1,0 +1,41 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_legacy_repro_admission.py tests/evaluation/test_migration_repro.py tests/evaluation/test_migration_capacity.py tests/contracts/test_eval_samples.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 30 items
+
+tests/evaluation/test_legacy_repro_admission.py::test_legacy_timestamp_requires_replay_of_exact_migration_baseline[wrong-command] PASSED [  3%]
+tests/evaluation/test_legacy_repro_admission.py::test_legacy_timestamp_requires_replay_of_exact_migration_baseline[wrong-fingerprint] PASSED [  6%]
+tests/evaluation/test_legacy_repro_admission.py::test_legacy_timestamp_requires_replay_of_exact_migration_baseline[missing-input] PASSED [ 10%]
+tests/evaluation/test_legacy_repro_admission.py::test_legacy_timestamp_requires_replay_of_exact_migration_baseline[valid] PASSED [ 13%]
+tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[missing-meta-False] PASSED [ 16%]
+tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[never-verified-False] PASSED [ 20%]
+tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[failed-False] PASSED [ 23%]
+tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[different-version-verified-False] PASSED [ 26%]
+tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[historical-source-lost-False] PASSED [ 30%]
+tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[verified-True] PASSED [ 33%]
+tests/evaluation/test_migration_capacity.py::test_migration_capacity_matches_dispatched_arms[slow-baseline-bounds-p95] PASSED [ 36%]
+tests/evaluation/test_migration_capacity.py::test_migration_capacity_matches_dispatched_arms[total-load-bounds-p95] PASSED [ 40%]
+tests/contracts/test_eval_samples.py::test_production_edit_inherits_source_and_requires_fresh_reproduction PASSED [ 43%]
+tests/contracts/test_eval_samples.py::test_frozen_input_bytes_and_repro_observation PASSED [ 46%]
+tests/contracts/test_eval_samples.py::test_production_repro_disagrees_with_observed_failure[$ mvn verify\ncompiler error\nexit=0\n] PASSED [ 50%]
+tests/contracts/test_eval_samples.py::test_production_repro_disagrees_with_observed_failure[$ another command\ncompiler error\nexit=1\n] PASSED [ 53%]
+tests/contracts/test_eval_samples.py::test_production_repro_disagrees_with_observed_failure[$ mvn verify\nconnection timeout\nexit=1\n] PASSED [ 56%]
+tests/contracts/test_eval_samples.py::test_production_repro_disagrees_with_observed_failure[no observed exit] PASSED [ 60%]
+tests/contracts/test_eval_samples.py::test_patch_only_changes_supplied_fields_and_serializes_concurrent_edits PASSED [ 63%]
+tests/contracts/test_eval_samples.py::test_tag_groups_combine_and_or_and_explicit_tag_membership PASSED [ 66%]
+tests/contracts/test_eval_samples.py::test_foreign_bundle_rejected_and_repro_metadata_change_needs_fresh_check PASSED [ 70%]
+tests/contracts/test_eval_samples.py::test_repro_requires_trusted_fixture_for_input_and_image[fabricated_failure] PASSED [ 73%]
+tests/contracts/test_eval_samples.py::test_repro_requires_trusted_fixture_for_input_and_image[wrong_image] PASSED [ 76%]
+tests/contracts/test_eval_samples.py::test_repro_requires_trusted_fixture_for_input_and_image[unrelated_source] PASSED [ 80%]
+tests/contracts/test_eval_samples.py::test_repro_reads_the_complete_versioned_source_layout[easy] PASSED [ 83%]
+tests/contracts/test_eval_samples.py::test_repro_reads_the_complete_versioned_source_layout[medium] PASSED [ 86%]
+tests/contracts/test_eval_samples.py::test_repro_reads_the_complete_versioned_source_layout[hard] PASSED [ 90%]
+tests/contracts/test_eval_samples.py::test_phase_one_sample_writes_use_regression_split PASSED [ 93%]
+tests/contracts/test_eval_samples.py::test_pre_ticket_managed_version_binds_first_input_across_concurrent_arms_and_restart PASSED [ 96%]
+tests/contracts/test_eval_samples.py::test_pre_ticket_managed_input_with_unprovable_previous_run_fails_closed PASSED [100%]
+
+============================== 30 passed in 7.35s ==============================

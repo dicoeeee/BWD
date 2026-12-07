@@ -2,16 +2,17 @@
 
 import hashlib
 import json
-import math
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
-from sqlalchemy import func, select, tuple_
-from sqlalchemy.orm import Session
+from sqlalchemy import ColumnElement, Nullable, and_, func, select, tuple_
+from sqlalchemy.orm import Session, aliased
 
-from bwd.kernel.enums import EvalP95EstimationBasis, EvalSampleStatus, ExpectedDisposition
+from bwd.adapters.mock import eval_inputs
+from bwd.kernel.enums import EvalSampleStatus, ExpectedDisposition
 from bwd.kernel.errors import ConflictError, NotFoundError
 from bwd.kernel.models.legacy_eval import EvalDatasetRelease, EvalSample, EvalSampleVersion
 from bwd.ports.eval_service import (
@@ -19,6 +20,7 @@ from bwd.ports.eval_service import (
     DatasetReleaseRecord,
     EvalHeatmapResponse,
     EvalSampleUpsertRequest,
+    EvalSampleVersionDetail,
     EvalSampleVersionRecord,
     SampleDimensions,
     SampleReproResult,
@@ -27,6 +29,7 @@ from bwd.ports.eval_service import (
     SampleTagRule,
     SelectedSample,
 )
+from bwd.ports.storage import ObjectStoragePort
 
 
 def payload_sha(payload: object) -> str:
@@ -41,11 +44,33 @@ def lock(session: Session, key: str) -> None:
     session.execute(select(func.pg_advisory_xact_lock(func.hashtextextended(key, 0))))
 
 
-def record(row: EvalSampleVersion, status: str) -> EvalSampleVersionRecord:
+def effective_source_task_id() -> ColumnElement[str | None]:
+    """Resolve a sample's original production source, including heads cleared by older writers."""
+    history = aliased(EvalSampleVersion)
+    source = history.tags_snapshot["source_task_id"].as_string()
+    earliest = (
+        select(source)
+        .where(history.sample_id == EvalSample.sample_id, source != "")
+        .order_by(history.sample_version)
+        .limit(1)
+        .correlate(EvalSample)
+        .scalar_subquery()
+    )
+    return func.coalesce(earliest, EvalSample.source_task_id)
+
+
+def record(
+    row: EvalSampleVersion, status: str, *, source_task_id: str | None = None
+) -> EvalSampleVersionRecord:
     return EvalSampleVersionRecord.model_validate(
         {
-            **row.tags_snapshot,
+            **{
+                k: v
+                for k, v in row.tags_snapshot.items()
+                if k in EvalSampleUpsertRequest.model_fields
+            },
             "sample_id": row.sample_id,
+            "source_task_id": source_task_id or row.tags_snapshot.get("source_task_id") or None,
             "sample_version": row.sample_version,
             "status": status,
             "problem_input_uri": row.problem_input_uri,
@@ -56,65 +81,88 @@ def record(row: EvalSampleVersion, status: str) -> EvalSampleVersionRecord:
     )
 
 
-def upsert(session: Session, request: EvalSampleUpsertRequest) -> EvalSampleVersionRecord:
-    lock(session, f"sample:{request.sample_id}")
-    sample = session.get(EvalSample, request.sample_id, with_for_update=True)
-    payload = request.model_dump(mode="json", exclude={"status"})
-    scoring = payload["scoring_spec_json"]
-    for key in ("expected_disposition", "expected_route"):
-        if scoring.setdefault(key, payload[key]) != payload[key]:
-            raise ValueError(f"Conflicting scoring criterion: {key}")
-    digest = payload_sha(payload)
-    version = 1 if sample is None else sample.current_version + 1
-    status = request.status
-    if sample:
-        previous = session.get(EvalSampleVersion, (sample.sample_id, sample.current_version))
-        if (
-            previous
-            and previous.content_sha256 == digest
-            and (status == sample.status or "status" not in request.model_fields_set)
-        ):
-            return record(previous, sample.status)
+_PREVIOUS_VERIFIED = "previous_verified_content_sha256"
+
+
+def version_tags(
+    payload: dict[str, Any], owner: EvalSample | None, previous: EvalSampleVersion | None
+) -> dict[str, Any]:
+    # The locked head holds the repro timestamp until version N+1 replaces it.
+    # Archive its proof in N+1 at creation, leaving the frozen row N intact.
     if (
-        request.source_task_id
-        and request.expected_disposition == ExpectedDisposition.MUST_FIX
-        and status == EvalSampleStatus.ACTIVE
+        owner is not None
+        and previous is not None
+        and owner.current_version == previous.sample_version
+        and owner.status == EvalSampleStatus.ACTIVE
+        and owner.repro_verified_at is not None
+        and previous.repro_env_meta is not None
     ):
-        raise ConflictError("Production samples require reproduction of the new version")
-    inputs = {
-        k: payload.pop(k) for k in ("problem_input_uri", "scoring_spec_json", "repro_env_meta")
-    }
-    if sample is None:
-        sample = EvalSample(**payload)
-        session.add(sample)
+        return {**payload, _PREVIOUS_VERIFIED: previous.content_sha256}
+    return payload
+
+
+def version_detail(
+    session: Session,
+    owner: EvalSample,
+    version: int,
+    source_task_id: str | None,
+    storage: ObjectStoragePort,
+    fixtures: Path,
+) -> EvalSampleVersionDetail:
+    row = session.get(EvalSampleVersion, (owner.sample_id, version))
+    if row is None:
+        raise NotFoundError("Unknown sample version")
+    if version == owner.current_version:
+        verified = owner.status == EvalSampleStatus.ACTIVE and owner.repro_verified_at is not None
     else:
-        for k, value in payload.items():
-            setattr(sample, k, value)
-    sample.current_version = version
-    sample.status = status
-    sample.repro_verified_at = None
-    sample.updated_at = datetime.now(UTC)
-    session.flush()
-    row = EvalSampleVersion(
-        sample_id=request.sample_id,
-        sample_version=version,
-        content_sha256=digest,
-        tags_snapshot=payload,
-        **inputs,
+        successor = session.get(EvalSampleVersion, (owner.sample_id, version + 1))
+        verified = (
+            successor is not None
+            and successor.tags_snapshot.get(_PREVIOUS_VERIFIED) == row.content_sha256
+        )
+    sample = record(row, owner.status)
+    if source_task_id is not None and sample.expected_disposition == ExpectedDisposition.MUST_FIX:
+        verified = repro_admitted(sample, verified, storage, fixtures)
+    return EvalSampleVersionDetail(
+        **sample.model_dump(exclude={"source_task_id"}),
+        source_task_id=source_task_id,
+        repro_verified=verified and sample.repro_env_meta is not None,
     )
-    session.add(row)
-    return record(row, status)
 
 
-def reproduce(session: Session, key: str, version: int, failed: bool) -> SampleReproResult:
+def repro_admitted(
+    version: EvalSampleVersionRecord, recorded: bool, storage: ObjectStoragePort, fixtures: Path
+) -> bool:
+    """Require recorded verification and validate that version's input under today's rules."""
+    if not recorded:
+        return False
+    try:
+        return eval_inputs.reproduced(
+            storage, version.problem_input_uri, version.repro_env_meta, fixtures
+        )
+    except (ConflictError, NotFoundError):
+        # An unavailable or corrupt input cannot substantiate this version's old receipt.
+        return False
+
+
+def reproduce(
+    session: Session,
+    key: str,
+    version: int,
+    failed: bool,
+    storage: ObjectStoragePort,
+    fixtures: Path,
+) -> SampleReproResult:
     sample = session.get(EvalSample, key, with_for_update=True)
     row = session.get(EvalSampleVersion, (key, version))
     if not sample or not row:
         raise NotFoundError("Unknown sample version")
     if sample.current_version != version or sample.status == EvalSampleStatus.EXCLUDED:
         raise ConflictError("Cannot activate an old or excluded sample")
-    # Simulate the legacy runner. Never execute a caller-supplied build command on the host.
-    verified = record(row, sample.status).repro_env_meta is not None and not failed
+    version_record = record(row, sample.status)
+    verified = not failed and eval_inputs.reproduced(
+        storage, row.problem_input_uri, version_record.repro_env_meta, fixtures
+    )
     sample.updated_at = datetime.now(UTC)
     sample.repro_verified_at = sample.updated_at if verified else None
     status = EvalSampleStatus.ACTIVE if verified else EvalSampleStatus.SUSPECT_DEFECT
@@ -137,16 +185,36 @@ def dataset(session: Session, version: str) -> DatasetReleaseRecord:
     return DatasetReleaseRecord.model_validate(row, from_attributes=True)
 
 
-def freeze(session: Session, request: DatasetFreezeRequest) -> DatasetReleaseRecord:
+def freeze(
+    session: Session, request: DatasetFreezeRequest, storage: ObjectStoragePort, fixtures: Path
+) -> DatasetReleaseRecord:
     lock(session, f"dataset:{request.dataset_version}")
-    stmt = select(EvalSample.sample_id, EvalSample.current_version).where(
-        EvalSample.status == EvalSampleStatus.ACTIVE
+    # A plain SELECT sees all members and their admission data at one MVCC snapshot.
+    # A locking scan can recheck a changed row after a concurrent writer commits.
+    stmt = (
+        select(
+            EvalSample.sample_id,
+            EvalSample.current_version,
+            Nullable(EvalSampleVersion),
+            effective_source_task_id(),
+            EvalSample.repro_verified_at.is_not(None),
+        )
+        .select_from(EvalSample)
+        .outerjoin(
+            EvalSampleVersion,
+            and_(
+                EvalSampleVersion.sample_id == EvalSample.sample_id,
+                EvalSampleVersion.sample_version == EvalSample.current_version,
+            ),
+        )
+        .where(EvalSample.status == EvalSampleStatus.ACTIVE)
     )
     if request.sample_ids is not None:
         stmt = stmt.where(EvalSample.sample_id.in_(request.sample_ids))
+    members = session.execute(stmt.order_by(EvalSample.sample_id)).all()
     manifest = [
-        {"sample_id": key, "sample_version": version}
-        for key, version in session.execute(stmt.order_by(EvalSample.sample_id))
+        {"sample_id": member.sample_id, "sample_version": member.current_version}
+        for member in members
     ]
     if not manifest or (
         request.sample_ids is not None and len(set(request.sample_ids)) != len(manifest)
@@ -155,6 +223,8 @@ def freeze(session: Session, request: DatasetFreezeRequest) -> DatasetReleaseRec
     digest = payload_sha(manifest)
     row = session.get(EvalDatasetRelease, request.dataset_version)
     if row is None:
+        for _, _, version_row, source, repro_recorded in members:
+            _check_freeze_admission(version_row, source, repro_recorded, storage, fixtures)
         row = EvalDatasetRelease(
             dataset_version=request.dataset_version,
             sample_manifest=manifest,
@@ -168,36 +238,65 @@ def freeze(session: Session, request: DatasetFreezeRequest) -> DatasetReleaseRec
     return dataset(session, request.dataset_version)
 
 
+def _check_freeze_admission(
+    row: EvalSampleVersion | None,
+    source: str | None,
+    repro_recorded: bool,
+    storage: ObjectStoragePort,
+    fixtures: Path,
+) -> None:
+    if row is None:
+        raise ConflictError("Dataset member has no current sample version")
+    if source is None:
+        return
+    version = record(row, EvalSampleStatus.ACTIVE)
+    if version.expected_disposition == ExpectedDisposition.MUST_FIX and not repro_admitted(
+        version, repro_recorded, storage, fixtures
+    ):
+        raise ConflictError(f"Missing valid production reproduction for {row.sample_id}")
+
+
 def _samples(session: Session, request: SampleTagQueryRequest) -> list[EvalSampleVersionRecord]:
+    stmt = (
+        select(EvalSampleVersion, EvalSample.status, effective_source_task_id())
+        .select_from(EvalSampleVersion)
+        .join(EvalSample)
+        .order_by(EvalSampleVersion.sample_id, EvalSampleVersion.sample_version)
+    )
     if request.dataset_version is not None:
         release = dataset(session, request.dataset_version)
         pairs = [(s.sample_id, s.sample_version) for s in release.sample_manifest]
-        rows = session.scalars(
-            select(EvalSampleVersion)
-            .where(tuple_(EvalSampleVersion.sample_id, EvalSampleVersion.sample_version).in_(pairs))
-            .order_by(EvalSampleVersion.sample_id, EvalSampleVersion.sample_version)
+        rows = session.execute(
+            stmt.where(
+                tuple_(EvalSampleVersion.sample_id, EvalSampleVersion.sample_version).in_(pairs)
+            )
         ).all()
         if len(rows) != len(pairs):
             raise ConflictError("Missing frozen sample version")
         if request.status not in (None, EvalSampleStatus.ACTIVE):
             return []
-        return [record(row, EvalSampleStatus.ACTIVE) for row in rows]
-    stmt = (
-        select(EvalSampleVersion, EvalSample.status)
-        .join(EvalSample)
-        .where(EvalSampleVersion.sample_version == EvalSample.current_version)
-        .order_by(EvalSample.sample_id)
-    )
+        return [
+            record(row, EvalSampleStatus.ACTIVE, source_task_id=source) for row, _, source in rows
+        ]
+    stmt = stmt.where(EvalSampleVersion.sample_version == EvalSample.current_version)
     if request.status is not None:
         stmt = stmt.where(EvalSample.status == request.status)
-    return [record(row, status) for row, status in session.execute(stmt)]
+    return [
+        record(row, status, source_task_id=source) for row, status, source in session.execute(stmt)
+    ]
 
 
 def _matches(row: EvalSampleVersionRecord, rule: SampleTagRule) -> bool:
     for name, value in rule.filters.items():
-        options = value if isinstance(value, tuple) else (value,)
+        explicit_in = isinstance(value, Mapping)
+        if explicit_in:
+            options = value["in"]
+        else:
+            options = value if isinstance(value, tuple) else (value,)
         if name == "custom_tags":
-            if not set(options).issubset(row.custom_tags):
+            if explicit_in and set(options).isdisjoint(row.custom_tags):
+                return False
+            if not explicit_in and not set(options).issubset(row.custom_tags):
                 return False
         elif getattr(row, name) not in options:
             return False
@@ -226,21 +325,7 @@ def query(
         repeats = max((r.repeats for r in request.rules if _matches(row, r)), default=0)
         if repeats:
             selected.append(SelectedSample(**row.model_dump(), repeats=repeats))
-    paired = sum(row.repeats for row in selected)
-    minutes = sum(row.avg_duration_min * row.repeats * 2 for row in selected)
-    longest = max((row.avg_duration_min for row in selected), default=0)
-    # Mock queue has no historical percentiles. Budget 20% above mean load / workers.
-    p95 = math.ceil(1.2 * max(longest, minutes / concurrency))
-    return SampleTagQueryResponse(
-        deduped_samples=tuple(selected),
-        paired_runs=paired,
-        total_executions=2 * paired,
-        estimated_container_hours=minutes / 60,
-        available_concurrency=concurrency,
-        estimated_p95_minutes=p95,
-        p95_estimation_basis=EvalP95EstimationBasis.HEURISTIC_FROM_AVG,
-        dimension_distribution=_distribution(selected),
-    )
+    return SampleTagQueryResponse.from_arm_durations(selected, _distribution(selected), concurrency)
 
 
 def heatmap(session: Session) -> EvalHeatmapResponse:

@@ -1,0 +1,159 @@
+cd backend && uv run --locked pytest -q tests/contracts/test_eval_sample_lifecycle.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/contracts/test_eval_sample_lifecycle.py::test_missing_frozen_input_allows_status_only_cleanup[excluded] FAILED [ 14%]
+tests/contracts/test_eval_sample_lifecycle.py::test_missing_frozen_input_allows_status_only_cleanup[suspect_defect] FAILED [ 28%]
+tests/contracts/test_eval_sample_lifecycle.py::test_full_upsert_can_only_bypass_missing_input_for_the_same_content FAILED [ 42%]
+tests/contracts/test_eval_sample_lifecycle.py::test_patch_inherits_early_production_source_and_downgrades_new_version FAILED [ 57%]
+tests/contracts/test_eval_sample_lifecycle.py::test_upsert_checks_early_source_on_legacy_head FAILED [ 71%]
+tests/contracts/test_eval_sample_lifecycle.py::test_new_version_of_legacy_split_sample_is_regression[dev] FAILED [ 85%]
+tests/contracts/test_eval_sample_lifecycle.py::test_new_version_of_legacy_split_sample_is_regression[holdout] FAILED [100%]
+
+=================================== FAILURES ===================================
+________ test_missing_frozen_input_allows_status_only_cleanup[excluded] ________
+src/bwd/adapters/mock/storage.py:41: in get_bytes
+    response = self.client.get_object(self.bucket, self._parse(uri))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/minio/api.py:1257: in get_object
+    return self._execute(
+.venv/lib/python3.12/site-packages/minio/api.py:444: in _execute
+    return self._url_open(
+.venv/lib/python3.12/site-packages/minio/api.py:427: in _url_open
+    raise response_error
+E   minio.error.S3Error: S3 operation failed; code: NoSuchKey, message: The specified key does not exist., resource: /bwd-test-ba00303d4df347a3a0c989ab86365621/legacy_eval/inputs/sha256/2f4604f08cbbbef206cc5754b7e471fae2e7ba4ae6e88e9c773941a9366d2316, request_id: 18EEF7DBA3297EAE, host_id: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8, bucket_name: bwd-test-ba00303d4df347a3a0c989ab86365621, object_name: legacy_eval/inputs/sha256/2f4604f08cbbbef206cc5754b7e471fae2e7ba4ae6e88e9c773941a9366d2316
+
+The above exception was the direct cause of the following exception:
+tests/contracts/test_eval_sample_lifecycle.py:49: in observe_read
+    return get(store, uri)
+           ^^^^^^^^^^^^^^^
+src/bwd/adapters/mock/storage.py:44: in get_bytes
+    raise NotFoundError("Missing artifact") from error
+E   bwd.kernel.errors.NotFoundError: Missing artifact
+
+The above exception was the direct cause of the following exception:
+tests/contracts/test_eval_sample_lifecycle.py:53: in test_missing_frozen_input_allows_status_only_cleanup
+    result = eval_api.patch_sample(key, EvalSamplePatchRequest(status=status))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/adapters/mock/eval_service_mock.py:82: in patch_sample
+    return eval_samples.patch(session, sample_id, request, self.storage, self.fixtures)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/adapters/mock/eval_samples.py:105: in patch
+    return upsert(session, request, storage, fixtures)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/adapters/mock/eval_samples.py:123: in upsert
+    payload["problem_input_uri"] = eval_inputs.pin_input(
+src/bwd/adapters/mock/eval_inputs.py:43: in pin_input
+    data = _legacy_bytes(fixtures) if uri == LEGACY_JAVA_INPUT else _content(storage, uri)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/adapters/mock/eval_inputs.py:30: in _content
+    raise NotFoundError("Sample input bundle is missing") from exc
+E   bwd.kernel.errors.NotFoundError: Sample input bundle is missing
+_____ test_missing_frozen_input_allows_status_only_cleanup[suspect_defect] _____
+src/bwd/adapters/mock/storage.py:41: in get_bytes
+    response = self.client.get_object(self.bucket, self._parse(uri))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/minio/api.py:1257: in get_object
+    return self._execute(
+.venv/lib/python3.12/site-packages/minio/api.py:444: in _execute
+    return self._url_open(
+.venv/lib/python3.12/site-packages/minio/api.py:427: in _url_open
+    raise response_error
+E   minio.error.S3Error: S3 operation failed; code: NoSuchKey, message: The specified key does not exist., resource: /bwd-test-4a2bcf4bd588467791b8f4e8fb8dc92a/legacy_eval/inputs/sha256/2f4604f08cbbbef206cc5754b7e471fae2e7ba4ae6e88e9c773941a9366d2316, request_id: 18EEF7DBA7A6B2CE, host_id: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8, bucket_name: bwd-test-4a2bcf4bd588467791b8f4e8fb8dc92a, object_name: legacy_eval/inputs/sha256/2f4604f08cbbbef206cc5754b7e471fae2e7ba4ae6e88e9c773941a9366d2316
+
+The above exception was the direct cause of the following exception:
+tests/contracts/test_eval_sample_lifecycle.py:49: in observe_read
+    return get(store, uri)
+           ^^^^^^^^^^^^^^^
+src/bwd/adapters/mock/storage.py:44: in get_bytes
+    raise NotFoundError("Missing artifact") from error
+E   bwd.kernel.errors.NotFoundError: Missing artifact
+
+The above exception was the direct cause of the following exception:
+tests/contracts/test_eval_sample_lifecycle.py:53: in test_missing_frozen_input_allows_status_only_cleanup
+    result = eval_api.patch_sample(key, EvalSamplePatchRequest(status=status))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/adapters/mock/eval_service_mock.py:82: in patch_sample
+    return eval_samples.patch(session, sample_id, request, self.storage, self.fixtures)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/adapters/mock/eval_samples.py:105: in patch
+    return upsert(session, request, storage, fixtures)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/adapters/mock/eval_samples.py:123: in upsert
+    payload["problem_input_uri"] = eval_inputs.pin_input(
+src/bwd/adapters/mock/eval_inputs.py:43: in pin_input
+    data = _legacy_bytes(fixtures) if uri == LEGACY_JAVA_INPUT else _content(storage, uri)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/adapters/mock/eval_inputs.py:30: in _content
+    raise NotFoundError("Sample input bundle is missing") from exc
+E   bwd.kernel.errors.NotFoundError: Sample input bundle is missing
+_____ test_full_upsert_can_only_bypass_missing_input_for_the_same_content ______
+src/bwd/adapters/mock/storage.py:41: in get_bytes
+    response = self.client.get_object(self.bucket, self._parse(uri))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/minio/api.py:1257: in get_object
+    return self._execute(
+.venv/lib/python3.12/site-packages/minio/api.py:444: in _execute
+    return self._url_open(
+.venv/lib/python3.12/site-packages/minio/api.py:427: in _url_open
+    raise response_error
+E   minio.error.S3Error: S3 operation failed; code: NoSuchKey, message: The specified key does not exist., resource: /bwd-test-a948586a0a424940b75a01870f14074a/legacy_eval/inputs/sha256/2f4604f08cbbbef206cc5754b7e471fae2e7ba4ae6e88e9c773941a9366d2316, request_id: 18EEF7DBAA610815, host_id: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8, bucket_name: bwd-test-a948586a0a424940b75a01870f14074a, object_name: legacy_eval/inputs/sha256/2f4604f08cbbbef206cc5754b7e471fae2e7ba4ae6e88e9c773941a9366d2316
+
+The above exception was the direct cause of the following exception:
+src/bwd/adapters/mock/eval_inputs.py:26: in _content
+    data = storage.get_bytes(uri)
+           ^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/adapters/mock/storage.py:44: in get_bytes
+    raise NotFoundError("Missing artifact") from error
+E   bwd.kernel.errors.NotFoundError: Missing artifact
+
+The above exception was the direct cause of the following exception:
+tests/contracts/test_eval_sample_lifecycle.py:66: in test_full_upsert_can_only_bypass_missing_input_for_the_same_content
+    excluded = eval_api.upsert_sample(sample(key, problem_input_uri=uri, status="excluded"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/adapters/mock/eval_service_mock.py:76: in upsert_sample
+    return eval_samples.upsert(session, request, self.storage, self.fixtures)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/adapters/mock/eval_samples.py:123: in upsert
+    payload["problem_input_uri"] = eval_inputs.pin_input(
+src/bwd/adapters/mock/eval_inputs.py:43: in pin_input
+    data = _legacy_bytes(fixtures) if uri == LEGACY_JAVA_INPUT else _content(storage, uri)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/adapters/mock/eval_inputs.py:30: in _content
+    raise NotFoundError("Sample input bundle is missing") from exc
+E   bwd.kernel.errors.NotFoundError: Sample input bundle is missing
+____ test_patch_inherits_early_production_source_and_downgrades_new_version ____
+tests/contracts/test_eval_sample_lifecycle.py:77: in test_patch_inherits_early_production_source_and_downgrades_new_version
+    with pytest.raises(ConflictError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConflictError
+________________ test_upsert_checks_early_source_on_legacy_head ________________
+tests/contracts/test_eval_sample_lifecycle.py:89: in test_upsert_checks_early_source_on_legacy_head
+    with pytest.raises(ConflictError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConflictError
+__________ test_new_version_of_legacy_split_sample_is_regression[dev] __________
+tests/contracts/test_eval_sample_lifecycle.py:103: in test_new_version_of_legacy_split_sample_is_regression
+    with pytest.raises(ConflictError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConflictError
+________ test_new_version_of_legacy_split_sample_is_regression[holdout] ________
+tests/contracts/test_eval_sample_lifecycle.py:103: in test_new_version_of_legacy_split_sample_is_regression
+    with pytest.raises(ConflictError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConflictError
+=========================== short test summary info ============================
+FAILED tests/contracts/test_eval_sample_lifecycle.py::test_missing_frozen_input_allows_status_only_cleanup[excluded]
+FAILED tests/contracts/test_eval_sample_lifecycle.py::test_missing_frozen_input_allows_status_only_cleanup[suspect_defect]
+FAILED tests/contracts/test_eval_sample_lifecycle.py::test_full_upsert_can_only_bypass_missing_input_for_the_same_content
+FAILED tests/contracts/test_eval_sample_lifecycle.py::test_patch_inherits_early_production_source_and_downgrades_new_version
+FAILED tests/contracts/test_eval_sample_lifecycle.py::test_upsert_checks_early_source_on_legacy_head
+FAILED tests/contracts/test_eval_sample_lifecycle.py::test_new_version_of_legacy_split_sample_is_regression[dev]
+FAILED tests/contracts/test_eval_sample_lifecycle.py::test_new_version_of_legacy_split_sample_is_regression[holdout]
+============================== 7 failed in 0.57s ===============================
+make: *** [test] Error 1

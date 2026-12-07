@@ -1,0 +1,19 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_frozen_run_entry.py -k single_connection --tb=short
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_batch_id_lock_allows_single_connection_per_owner _____________
+tests/evaluation/test_frozen_run_entry.py:223: in test_batch_id_lock_allows_single_connection_per_owner
+    assert submitted.status_code == 200, submitted.text
+E   AssertionError: {"code":"INTERNAL_SERVER_ERROR","message":"Internal server error","detail":{},"request_id":"05e1c56e237d455b87f82eec4b8ff463"}
+E   assert 500 == 200
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-07T12:21:29.409458+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "f9055ec823714bb2b5df02abe98bcce3", "pid": 19941}
+{"time": "2026-12-07T12:21:29.409613+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 19941}
+{"time": "2026-12-07T12:21:29.416062+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "fc039da8125f489ab534c89478c48ce7", "pid": 19941}
+{"time": "2026-12-07T12:21:29.416202+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 19941}
+{"time": "2026-12-07T12:21:29.698314+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 19941}
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_frozen_run_entry.py::test_batch_id_lock_allows_single_connection_per_owner
+1 failed, 2 deselected in 0.66s
+make: *** [test] Error 1

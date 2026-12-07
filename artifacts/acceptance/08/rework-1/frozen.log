@@ -1,0 +1,25 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_frozen_run_entry.py tests/evaluation/test_manifests.py tests/evaluation/test_eval_http.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 14 items
+
+tests/evaluation/test_frozen_run_entry.py::test_frozen_batch_run_payload_and_compliant_retries PASSED [  7%]
+tests/evaluation/test_frozen_run_entry.py::test_independent_run_claim_and_first_freeze_cannot_share_a_batch_id PASSED [ 14%]
+tests/evaluation/test_manifests.py::test_full_mustpass_cross_scenario_and_preview_capacity PASSED [ 21%]
+tests/evaluation/test_manifests.py::test_mid_dispatch_replays_committed_manifest_not_current_rules PASSED [ 28%]
+tests/evaluation/test_manifests.py::test_concurrent_submissions_claim_one_manifest_and_one_trial_per_arm PASSED [ 35%]
+tests/evaluation/test_manifests.py::test_migrated_pair_pins_both_versions_and_rejects_wrong_bindings[route-and-disposition] PASSED [ 42%]
+tests/evaluation/test_manifests.py::test_migrated_pair_pins_both_versions_and_rejects_wrong_bindings[disposition-only] PASSED [ 50%]
+tests/evaluation/test_manifests.py::test_migrated_pair_pins_both_versions_and_rejects_wrong_bindings[route-only] PASSED [ 57%]
+tests/evaluation/test_manifests.py::test_migrated_pair_pins_both_versions_and_rejects_wrong_bindings[tags-only] PASSED [ 64%]
+tests/evaluation/test_manifests.py::test_invalid_release_prevents_any_dispatch_or_manifest PASSED [ 71%]
+tests/evaluation/test_manifests.py::test_missing_baseline_version_and_incomplete_s8b_rejected_before_freeze PASSED [ 78%]
+tests/evaluation/test_manifests.py::test_historical_manifest_stays_readable_without_dispatch_fields PASSED [ 85%]
+tests/evaluation/test_eval_http.py::test_eval_routes_are_exported_and_mock_control_is_local PASSED [ 92%]
+tests/evaluation/test_eval_http.py::test_eval_service_http_contract PASSED [100%]
+
+============================== 14 passed in 2.58s ==============================

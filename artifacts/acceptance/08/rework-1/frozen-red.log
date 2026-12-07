@@ -1,0 +1,63 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_frozen_run_entry.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+tests/evaluation/test_frozen_run_entry.py::test_frozen_batch_run_payload_and_compliant_retries FAILED [ 50%]
+tests/evaluation/test_frozen_run_entry.py::test_independent_run_claim_and_first_freeze_cannot_share_a_batch_id FAILED [100%]
+
+=================================== FAILURES ===================================
+_____________ test_frozen_batch_run_payload_and_compliant_retries ______________
+tests/evaluation/test_frozen_run_entry.py:94: in test_frozen_batch_run_payload_and_compliant_retries
+    assert client.post(f"{API}/runs", json=body).status_code == 409, change
+E   AssertionError: {'sample_id': 'other'}
+E   assert 200 == 409
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = post('/api/v1/eval/runs', json={'batch_run_id': 'fixed', 'sample_id': 'other', 'sample_version': 1, 'arm': 'baseline', ...})
+E    +      where post = <starlette.testclient.TestClient object at 0x10c266bd0>.post
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-07T12:16:32.829615+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 409", "request_id": "cfc7674efeac4058805b3405b0decccc", "pid": 19196}
+{"time": "2026-12-07T12:16:32.829852+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 19196}
+{"time": "2026-12-07T12:16:32.836659+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/fixed 200", "request_id": "5ec2af6192c341cfb4e5ee1a8b0d2b71", "pid": 19196}
+{"time": "2026-12-07T12:16:32.836795+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/fixed \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 19196}
+{"time": "2026-12-07T12:16:32.854472+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/runs 200", "request_id": "babb6986e83a47bb861cf46cbf85dbf6", "pid": 19196}
+{"time": "2026-12-07T12:16:32.854634+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/runs \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 19196}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/batches 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 409 Conflict"
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/batches/fixed 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/batches/fixed "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/runs 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/runs "HTTP/1.1 200 OK"
+_____ test_independent_run_claim_and_first_freeze_cannot_share_a_batch_id ______
+tests/evaluation/test_frozen_run_entry.py:139: in test_independent_run_claim_and_first_freeze_cannot_share_a_batch_id
+    with pytest.raises(TimeoutError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE TimeoutError
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-07T12:16:32.948479+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 19196}
+{"time": "2026-12-07T12:16:32.948552+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 19196}
+{"time": "2026-12-07T12:16:32.952912+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 19196}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-07T12:16:33.146364+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "037765277f2a46b1b7bcb5da651f5bbf", "pid": 19196}
+{"time": "2026-12-07T12:16:33.146552+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 19196}
+{"time": "2026-12-07T12:16:33.164468+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/runs 200", "request_id": "ef9e9170ec4d4e6f9e9de946238a67d4", "pid": 19196}
+{"time": "2026-12-07T12:16:33.164617+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/runs \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 19196}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/batches 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/runs 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/runs "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_frozen_run_entry.py::test_frozen_batch_run_payload_and_compliant_retries
+FAILED tests/evaluation/test_frozen_run_entry.py::test_independent_run_claim_and_first_freeze_cannot_share_a_batch_id
+============================== 2 failed in 0.67s ===============================
+make: *** [test] Error 1

@@ -1,0 +1,30 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_batch_replay_json.py tests/evaluation/test_frozen_run_entry.py tests/evaluation/test_manifests.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 19 items
+
+tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[boolean-to-number] PASSED [  5%]
+tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[number-to-boolean] PASSED [ 10%]
+tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[string-to-number] PASSED [ 15%]
+tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[null-to-string] PASSED [ 21%]
+tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[jsonb-exponent] PASSED [ 26%]
+tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[jsonb-negative-zero] PASSED [ 31%]
+tests/evaluation/test_frozen_run_entry.py::test_frozen_batch_run_payload_and_compliant_retries PASSED [ 36%]
+tests/evaluation/test_frozen_run_entry.py::test_independent_run_claim_and_first_freeze_cannot_share_a_batch_id PASSED [ 42%]
+tests/evaluation/test_frozen_run_entry.py::test_batch_id_lock_allows_single_connection_per_owner PASSED [ 47%]
+tests/evaluation/test_manifests.py::test_full_mustpass_cross_scenario_and_preview_capacity PASSED [ 52%]
+tests/evaluation/test_manifests.py::test_mid_dispatch_replays_committed_manifest_not_current_rules PASSED [ 57%]
+tests/evaluation/test_manifests.py::test_concurrent_submissions_claim_one_manifest_and_one_trial_per_arm PASSED [ 63%]
+tests/evaluation/test_manifests.py::test_migrated_pair_pins_both_versions_and_rejects_wrong_bindings[route-and-disposition] PASSED [ 68%]
+tests/evaluation/test_manifests.py::test_migrated_pair_pins_both_versions_and_rejects_wrong_bindings[disposition-only] PASSED [ 73%]
+tests/evaluation/test_manifests.py::test_migrated_pair_pins_both_versions_and_rejects_wrong_bindings[route-only] PASSED [ 78%]
+tests/evaluation/test_manifests.py::test_migrated_pair_pins_both_versions_and_rejects_wrong_bindings[tags-only] PASSED [ 84%]
+tests/evaluation/test_manifests.py::test_invalid_release_prevents_any_dispatch_or_manifest PASSED [ 89%]
+tests/evaluation/test_manifests.py::test_missing_baseline_version_and_incomplete_s8b_rejected_before_freeze PASSED [ 94%]
+tests/evaluation/test_manifests.py::test_historical_manifest_stays_readable_without_dispatch_fields PASSED [100%]
+
+============================== 19 passed in 3.94s ==============================

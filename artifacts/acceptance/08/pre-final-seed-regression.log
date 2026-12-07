@@ -1,0 +1,287 @@
+cd backend && uv run --locked pytest -q 
+........................................................................ [ 15%]
+.....................................................s.................. [ 30%]
+........................................................................ [ 45%]
+........................................................................ [ 60%]
+........................................................................ [ 75%]
+..............................F......................................... [ 90%]
+........................F.....................                           [100%]
+=================================== FAILURES ===================================
+____ test_make_seed_preserves_confirmed_pins_and_active_release_until_reset ____
+
+client = <httpx.AsyncClient object at 0x113b2d370>
+engine = Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_a09b552b5f804baf9ba704bd3bcf1af0)
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-402/test_make_seed_preserves_confi0')
+
+    @pytest.mark.anyio
+    async def test_make_seed_preserves_confirmed_pins_and_active_release_until_reset(
+        client, engine, tmp_path
+    ):
+        fixture_id = seed()
+        baseline, _, release = positions(engine)
+        assert baseline == release == fixture_id
+        (initial,) = (await client.get(f"{API}/snapshots")).json()
+        alpha = await revise(client, ALPHA, fixture_id)
+        candidate = await build(client, ALPHA, alpha)
+        before_seed = positions(engine)
+    
+        assert seed() == fixture_id
+        after_seed = positions(engine)
+        beta = await revise(client, BETA, fixture_id)
+        combined = await build(client, BETA, beta)
+        assert combined["repo_commits"][ALPHA]["commit_sha"] == alpha
+        assert combined["parent_snapshot_id"] == candidate["snapshot_id"]
+        assert after_seed == before_seed
+    
+        # A changed fixture needs a new ready snapshot while both existing pointers are in use.
+        path = next((tmp_path / "fixtures/kb_repos" / SHARED).rglob("CASE-0001.md"))
+        path.write_text(path.read_text() + "\n更新的演示夹具\n")
+        before_seed = positions(engine)
+        changed_fixture = seed()
+        assert changed_fixture not in (fixture_id, combined["snapshot_id"])
+        assert positions(engine) == before_seed
+        route = f"{API}/items/{SHARED}/CASE-0001"
+        item = (await client.get(route, params={"snapshot_id": changed_fixture})).json()
+        assert item["markdown"].endswith("更新的演示夹具\n")
+        assert (await client.get(route)).json()["snapshot_id"] == fixture_id
+    
+>       assert seed(reset=True) == changed_fixture
+               ^^^^^^^^^^^^^^^^
+
+tests/kb/test_seed_baseline.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reset = True
+
+    def seed(*, reset=False):
+        args = [sys.executable, ROOT / "scripts/seed_demo.py", "--reset"] if reset else ["make", "seed"]
+        result = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/scripts/seed_demo.py", line 360, in <module>
+E             seed(settings, args.reset)
+E           File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/scripts/seed_demo.py", line 335, in seed
+E             size = seed_eval(
+E                    ^^^^^^^^^^
+E           File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/scripts/seed_eval.py", line 127, in seed_eval
+E             raise ConflictError(f"{DATASET} already exists with different members")
+E         bwd.kernel.errors.ConflictError: ds-v1.0 already exists with different members
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', PosixPath('/...ady exists with different members")\nbwd.kernel.errors.ConflictError: ds-v1.0 already exists with different members\n').returncode
+
+tests/kb/test_seed_baseline.py:29: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-07T11:18:06.937397+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 69321}
+{"time": "2026-12-07T11:18:06.937590+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 69321}
+{"time": "2026-12-07T11:18:06.943484+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 69321}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stdout call -----------------------------
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py
+Seed OK: 4 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 3 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py
+Seed OK: 4 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 3 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py
+Seed OK: 4 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 3 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-ff824816b31d2f4021ea6ad86b0e924aa92532cd30bf521690a43eafb03b94ba, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-07T11:18:22.610158+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/kb/snapshots 200", "request_id": "cdc77cd64d79417fb8f176d55701cbf6", "pid": 69321}
+{"time": "2026-12-07T11:18:22.610438+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: GET http://test/api/v1/kb/snapshots \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69321}
+{"time": "2026-12-07T11:18:22.619875+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/kb/items/bwd-kb-alpha/CASE-0001 200", "request_id": "64a9031e86a24b64b605c145aa419ac1", "pid": 69321}
+{"time": "2026-12-07T11:18:22.620090+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: GET http://test/api/v1/kb/items/bwd-kb-alpha/CASE-0001?snapshot_id=kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69321}
+{"time": "2026-12-07T11:18:22.876916+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PUT /api/v1/kb/items/bwd-kb-alpha/CASE-0001 200", "request_id": "e5da2c5298a44291bba6c78596d99376", "pid": 69321}
+{"time": "2026-12-07T11:18:22.877293+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: PUT http://test/api/v1/kb/items/bwd-kb-alpha/CASE-0001 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69321}
+{"time": "2026-12-07T11:18:23.090046+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/snapshots/build 200", "request_id": "a6d635fbbb464295887912aca810f05b", "pid": 69321}
+{"time": "2026-12-07T11:18:23.090444+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/snapshots/build \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69321}
+{"time": "2026-12-07T11:18:28.062974+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/kb/items/bwd-kb-beta/CASE-0001 200", "request_id": "58ef99b1865346bab5e41850b7ce9626", "pid": 69321}
+{"time": "2026-12-07T11:18:28.063307+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: GET http://test/api/v1/kb/items/bwd-kb-beta/CASE-0001?snapshot_id=kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69321}
+{"time": "2026-12-07T11:18:28.326795+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PUT /api/v1/kb/items/bwd-kb-beta/CASE-0001 200", "request_id": "18b9c816936c41dd8db9bfa32439333e", "pid": 69321}
+{"time": "2026-12-07T11:18:28.327264+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: PUT http://test/api/v1/kb/items/bwd-kb-beta/CASE-0001 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69321}
+{"time": "2026-12-07T11:18:28.504911+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/snapshots/build 200", "request_id": "ff198936b7124a83ac0baae7c5214e87", "pid": 69321}
+{"time": "2026-12-07T11:18:28.505367+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/snapshots/build \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69321}
+{"time": "2026-12-07T11:18:33.583227+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/kb/items/bwd-kb-shared/CASE-0001 200", "request_id": "0a1666c4d53c4277b22ad56c9d758272", "pid": 69321}
+{"time": "2026-12-07T11:18:33.583523+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: GET http://test/api/v1/kb/items/bwd-kb-shared/CASE-0001?snapshot_id=kb-ff824816b31d2f4021ea6ad86b0e924aa92532cd30bf521690a43eafb03b94ba \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69321}
+{"time": "2026-12-07T11:18:33.597091+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/kb/items/bwd-kb-shared/CASE-0001 200", "request_id": "212d24b660e646a996ab4e488c895cd6", "pid": 69321}
+{"time": "2026-12-07T11:18:33.597301+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: GET http://test/api/v1/kb/items/bwd-kb-shared/CASE-0001 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69321}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/kb/snapshots 200
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/api/v1/kb/snapshots "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/kb/items/bwd-kb-alpha/CASE-0001 200
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/api/v1/kb/items/bwd-kb-alpha/CASE-0001?snapshot_id=kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8 "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 PUT /api/v1/kb/items/bwd-kb-alpha/CASE-0001 200
+INFO     httpx:_client.py:1740 HTTP Request: PUT http://test/api/v1/kb/items/bwd-kb-alpha/CASE-0001 "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/kb/snapshots/build 200
+INFO     httpx:_client.py:1740 HTTP Request: POST http://test/api/v1/kb/snapshots/build "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/kb/items/bwd-kb-beta/CASE-0001 200
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/api/v1/kb/items/bwd-kb-beta/CASE-0001?snapshot_id=kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8 "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 PUT /api/v1/kb/items/bwd-kb-beta/CASE-0001 200
+INFO     httpx:_client.py:1740 HTTP Request: PUT http://test/api/v1/kb/items/bwd-kb-beta/CASE-0001 "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/kb/snapshots/build 200
+INFO     httpx:_client.py:1740 HTTP Request: POST http://test/api/v1/kb/snapshots/build "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/kb/items/bwd-kb-shared/CASE-0001 200
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/api/v1/kb/items/bwd-kb-shared/CASE-0001?snapshot_id=kb-ff824816b31d2f4021ea6ad86b0e924aa92532cd30bf521690a43eafb03b94ba "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/kb/items/bwd-kb-shared/CASE-0001 200
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/api/v1/kb/items/bwd-kb-shared/CASE-0001 "HTTP/1.1 200 OK"
+______________ test_repeat_seed_and_reset_touch_only_managed_main ______________
+
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-402/test_repeat_seed_and_reset_tou0')
+demo_targets = (Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_8e85ae25ea7d4133b4e1347b840ef2b8), <minio.api.Minio object at 0x10d72c440>, 'bwd-test-76023b98c45149309e1a8cfe43feb037')
+
+    def test_repeat_seed_and_reset_touch_only_managed_main(tmp_path: Path, demo_targets) -> None:
+        engine, client, bucket = demo_targets
+        run_seed(tmp_path).check_returncode()
+        assert sorted(path.name for path in tmp_path.iterdir()) == [
+            "bwd-kb-alpha.git",
+            "bwd-kb-beta.git",
+            "bwd-kb-shared.git",
+            "mini_skill_repo.git",
+        ]
+        git = ["git", "--git-dir", str(tmp_path / "bwd-kb-shared.git")]
+    
+        def call(*args: str, data: str = "") -> str:
+            return subprocess.check_output([*git, *args], input=data, text=True).strip()
+    
+        original = call("rev-parse", "main")
+        with engine.connect() as conn:
+            snapshot = conn.exec_driver_sql(
+                "SELECT snapshot_id FROM kb_snapshots WHERE is_active_release AND build_status='ready'"
+            ).scalar_one()
+            assert conn.exec_driver_sql("SELECT count(*) FROM kb_snapshot_blobs").scalar_one() == 49
+        settings = Settings(demo_git_dir=tmp_path)
+        caller = build_auth(settings).resolve_caller({"x-bwd-user": "alpha"})
+        item = build_kb(settings, engine=engine).item(caller, "bwd-kb-shared", "CASE-0001", None)
+        assert item.snapshot_id == snapshot
+        assert any(edge.dst_ref == "pat:PAT-DEMO-001" for edge in item.graph.edges)
+        assert "relations/cross_links.yaml" in call("ls-tree", "-r", "--name-only", "main")
+        assert (
+            call("show", "main:relations/cross_links.yaml")
+            == (ROOT / "fixtures/kb_repos/bwd-kb-shared/relations/cross_links.yaml").read_text().strip()
+        )
+        tree = call("mktree")
+        commit = call(
+            "-c",
+            "user.name=BWD",
+            "-c",
+            "user.email=test@localhost",
+            "-c",
+            "commit.gpgSign=false",
+            "commit-tree",
+            tree,
+            "-m",
+            "demo",
+        )
+        call("update-ref", "refs/heads/main", commit)
+        call("update-ref", "refs/heads/keep", commit)
+        with engine.begin() as conn:
+            conn.exec_driver_sql("INSERT INTO sync_cursors (job_name,cursor) VALUES ('keep','v1')")
+            conn.exec_driver_sql("UPDATE healing_tasks SET skill_version='custom'")
+        client.put_object(bucket, "keep", BytesIO(b"untouched"), 9)
+        key = "demo/beta/candidate.diff"
+        before = client.stat_object(bucket, key)
+        client.put_object(bucket, key, BytesIO(b"edit"), 4)
+        run_seed(tmp_path).check_returncode()
+        assert call("rev-parse", "main") == commit
+        assert call("rev-parse", "refs/bwd/seed") == original
+        with engine.connect() as conn:
+            assert conn.exec_driver_sql("SELECT snapshot_id FROM kb_snapshots").scalar_one() == snapshot
+            assert (
+                conn.exec_driver_sql("SELECT DISTINCT skill_version FROM healing_tasks").scalar_one()
+                == "custom"
+            )
+        assert client.stat_object(bucket, key).size == 4
+        run_seed(tmp_path, "--reset").check_returncode()
+        assert call("rev-parse", "keep") == commit
+        assert call("rev-parse", "main") == original
+        with engine.connect() as conn:
+            assert dict(conn.exec_driver_sql("SELECT job_name, cursor FROM sync_cursors").all()) == {
+                "keep": "v1",
+                "kb.compose": snapshot,
+            }
+            roots = conn.exec_driver_sql(
+                "SELECT product_id,skill_version FROM healing_tasks WHERE healing_task_id "
+                "IN ('demo-alpha','demo-beta','demo-gamma')"
+            ).all()
+            assert sorted(roots) == [("alpha", "demo-1"), ("beta", "demo-1"), ("gamma", "demo-1")]
+            assert conn.exec_driver_sql("SELECT count(*) FROM healing_tasks").scalar_one() == 363
+            assert (
+                conn.exec_driver_sql(
+                    "SELECT count(*) FROM healing_tasks WHERE cardinality(signal_tags)=0"
+                ).scalar_one()
+                == 0
+            )
+            assert (
+                conn.exec_driver_sql(
+                    "SELECT post_adoption_label FROM healing_tasks WHERE healing_task_id='demo-beta'"
+                ).scalar_one()
+                == "ACCEPTED_CLICK"
+            )
+            assert (
+                conn.exec_driver_sql(
+                    "SELECT count(*) FROM healing_tasks WHERE skill_version='custom'"
+                ).scalar_one()
+                == 0
+            )
+            assert conn.exec_driver_sql("SELECT count(*) FROM healing_rounds").scalar_one() > 363
+            weeks = conn.exec_driver_sql(
+                "SELECT count(*) FROM healing_tasks GROUP BY date_trunc('week', task_started_at)"
+            )
+            assert sorted(weeks.scalars()) == [48, 62, 77, 80, 96]
+            tags = conn.exec_driver_sql(
+                "SELECT DISTINCT unnest(signal_tags) FROM healing_tasks"
+            ).scalars()
+            assert {t.partition("@")[0] for t in tags} == set(SignalTagBase)
+            labels = conn.exec_driver_sql(
+                "SELECT DISTINCT post_adoption_label FROM healing_tasks"
+            ).scalars()
+            assert set(labels) == set(PostAdoptionLabel)
+            commands = conn.exec_driver_sql(
+                "SELECT DISTINCT repro_env_meta->>'repro_build_cmd' FROM healing_tasks"
+            ).scalars()
+            assert {
+                "mvn verify",
+                "cmake --build build && ctest --test-dir build",
+                "go test ./...",
+                "uv sync --locked && uv run pytest",
+            } <= set(commands)
+            assert (
+                conn.exec_driver_sql(
+                    "SELECT count(*) FROM healing_tasks WHERE case_source_type='bwd_kb' "
+                    "AND release_id IS NOT NULL AND bwd_snapshot_id IS NOT NULL"
+                ).scalar_one()
+                > 0
+            )
+            assert (
+                conn.exec_driver_sql(
+                    "SELECT count(*) FROM mr_backfill_events "
+                    "WHERE jsonb_array_length(repo_diff_ranges)>1 "
+                    "AND human_modified_files->0->>'path'='pom.xml' "
+                    "AND human_modified_files->1->>'path'='pom.xml'"
+                ).scalar_one()
+                > 0
+            )
+            assert conn.exec_driver_sql("SELECT count(*) FROM mr_backfill_events").scalar_one() == 363
+>           assert dict(conn.exec_driver_sql(
+                "SELECT status, count(*) FROM legacy_eval.eval_samples GROUP BY status"
+            ).all()) == {"active": 96, "draft_unverified": 2, "suspect_defect": 2}
+E           AssertionError: assert 100 == 0
+E            +  where 100 = scalar_one()
+E            +    where scalar_one = <sqlalchemy.engine.cursor.CursorResult object at 0x114ae0440>.scalar_one
+E            +      where <sqlalchemy.engine.cursor.CursorResult object at 0x114ae0440> = exec_driver_sql('SELECT count(*) FROM legacy_eval.eval_samples')
+E            +        where exec_driver_sql = <sqlalchemy.engine.base.Connection object at 0x11a365be0>.exec_driver_sql
+
+tests/test_demo_seed.py:174: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-07T11:19:32.555969+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 69321}
+{"time": "2026-12-07T11:19:32.556093+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 69321}
+{"time": "2026-12-07T11:19:32.560969+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 69321}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+=========================== short test summary info ============================
+FAILED tests/kb/test_seed_baseline.py::test_make_seed_preserves_confirmed_pins_and_active_release_until_reset
+FAILED tests/test_demo_seed.py::test_repeat_seed_and_reset_touch_only_managed_main
+2 failed, 475 passed, 1 skipped in 304.35s (0:05:04)
+make: *** [test] Error 1

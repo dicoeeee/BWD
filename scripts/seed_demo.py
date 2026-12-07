@@ -10,11 +10,18 @@ from tempfile import TemporaryDirectory, gettempdir
 from typing import Any
 from urllib.parse import quote, urlsplit
 
+from seed_eval import seed_eval
 from sqlalchemy import Connection, delete, exists, func, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from bwd.apps.bootstrap import build_collector, build_kb, build_storage, demo_history_tasks
+from bwd.apps.bootstrap import (
+    build_collector,
+    build_eval_service,
+    build_kb,
+    build_storage,
+    demo_history_tasks,
+)
 from bwd.domains.collector.facade import SYNC_BA_JOB, SYNC_MR_JOB, Collector
 from bwd.kernel.db import Base, create_db_engine
 from bwd.kernel.digests import compute_lineage_id
@@ -126,6 +133,8 @@ def check_config(settings: Settings) -> None:
         raise ValueError("Demo seed requires mock mode and local bare repositories")
     if any(settings.adapter_modes[port] != "mock" for port in ("ba", "code_host")):
         raise ValueError("Demo collector replay requires mock BA and Code Host")
+    if settings.adapter_modes["eval_service"] != "mock":
+        raise ValueError("Demo dataset requires the local mock evaluation service")
     if settings.local_database() in ("postgres", "template0", "template1", "bwd_migrate_test"):
         raise ValueError("Expected a local demo database")
     if settings.adapter_modes["storage"] != "minio" or urlsplit(
@@ -323,6 +332,10 @@ def seed(settings: Settings, reset: bool) -> None:
                 .group_by(KbSnapshotBlob.node_type).order_by(KbSnapshotBlob.node_type)
             )
             counts = {row[0]: row[1] for row in distribution}
+            size = seed_eval(
+                build_eval_service(settings, engine, storage), storage, settings.fixtures_dir,
+                settings.eval_cross_scenario_tag, reset=reset,
+            )
     finally:
         engine.dispose()
     print(
@@ -331,7 +344,7 @@ def seed(settings: Settings, reset: bool) -> None:
         f"{len(weeks)} UTC weeks {weeks}, {len(patterns)} patterns, "
         f"{objects} original fixture objects plus archived collector evidence; "
         f"ready KB snapshot {snapshot.snapshot_id}, {len(commits)} repositories, "
-        f"{sum(counts.values())} members {counts}"
+        f"{sum(counts.values())} members {counts}; ds-v1.0: {size} frozen eval samples"
     )
 
 

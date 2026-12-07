@@ -1,0 +1,159 @@
+cd backend && uv run --locked pytest -q tests/contracts/test_eval_service.py -k "production_edit or frozen_input or production_repro_disagrees or patch_only"
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_____ test_production_edit_inherits_source_and_requires_fresh_reproduction _____
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10d8a1ca0>
+key = '411b87f700c44337b7e0dfd7354cd559'
+
+    def test_production_edit_inherits_source_and_requires_fresh_reproduction(eval_api, key):
+        first = active(eval_api, key, source_task_id="prod-task")
+        changes = {"scoring_spec_json": {"prompt": "changed diagnosis"}}
+>       with pytest.raises(ConflictError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ConflictError
+
+tests/contracts/test_eval_service.py:333: Failed
+________________ test_frozen_input_bytes_and_repro_observation _________________
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10d9db4a0>
+storage = <bwd.adapters.mock.storage.MinioStorage object at 0x10d9db200>
+key = '05d696a6a1264c16a4114d77fe13ea37'
+
+    def test_frozen_input_bytes_and_repro_observation(eval_api, storage, key):
+        log = b"$ mvn verify\ncompiler error in Foo.java\nexit=1\n"
+        bundle = json.dumps({"files": {"Foo.java": "class Foo {"}, "failure_log": log.decode()}).encode()
+        uri = storage.put_bytes("incoming/reused-input", bundle)
+        first = eval_api.upsert_sample(sample(key, source_task_id="task", problem_input_uri=uri))
+>       assert first.problem_input_uri != uri
+E       AssertionError: assert 's3://bwd-test-75758ed59037474e82d5dc9c9b851ff4/incoming/reused-input' != 's3://bwd-test-75758ed59037474e82d5dc9c9b851ff4/incoming/reused-input'
+E        +  where 's3://bwd-test-75758ed59037474e82d5dc9c9b851ff4/incoming/reused-input' = EvalSampleVersionRecord(product_id='alpha', language='java', build_tool='maven', eval_category_code='build/dependency'...raft_unverified'>, sample_version=1, content_sha256='7d7f791564b868d8746376a7b3395efcc293e5f79ff1b81917a9ef6731484f35').problem_input_uri
+
+tests/contracts/test_eval_service.py:349: AssertionError
+_ test_production_repro_disagrees_with_observed_failure[$ mvn verify\ncompiler error\nexit=0\n] _
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10da678c0>
+storage = <bwd.adapters.mock.storage.MinioStorage object at 0x10d9d8b30>
+key = '7495d621fcc44fe49e18063e63adbd1c'
+log = b'$ mvn verify\ncompiler error\nexit=0\n'
+
+    @pytest.mark.parametrize(
+        "log",
+        [
+            b"$ mvn verify\ncompiler error\nexit=0\n",
+            b"$ another command\ncompiler error\nexit=1\n",
+            b"$ mvn verify\nconnection timeout\nexit=1\n",
+            b"no observed exit",
+        ],
+    )
+    def test_production_repro_disagrees_with_observed_failure(eval_api, storage, key, log):
+        uri = storage.put_bytes("incoming/failed-repro", log)
+        v = eval_api.upsert_sample(sample(key, source_task_id="prod", problem_input_uri=uri))
+        result = eval_api.verify_sample_repro(key, v.sample_version)
+>       assert (result.verified, result.status, result.repro_verified_at) == (False, "suspect_defect", None)
+E       AssertionError: assert (True, <EvalS...timezone.utc)) == (False, 'susp...defect', None)
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+tests/contracts/test_eval_service.py:381: AssertionError
+_ test_production_repro_disagrees_with_observed_failure[$ another command\ncompiler error\nexit=1\n] _
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10da8a0f0>
+storage = <bwd.adapters.mock.storage.MinioStorage object at 0x10da67350>
+key = '5d60df94de7d446da58b25d2c80e1b80'
+log = b'$ another command\ncompiler error\nexit=1\n'
+
+    @pytest.mark.parametrize(
+        "log",
+        [
+            b"$ mvn verify\ncompiler error\nexit=0\n",
+            b"$ another command\ncompiler error\nexit=1\n",
+            b"$ mvn verify\nconnection timeout\nexit=1\n",
+            b"no observed exit",
+        ],
+    )
+    def test_production_repro_disagrees_with_observed_failure(eval_api, storage, key, log):
+        uri = storage.put_bytes("incoming/failed-repro", log)
+        v = eval_api.upsert_sample(sample(key, source_task_id="prod", problem_input_uri=uri))
+        result = eval_api.verify_sample_repro(key, v.sample_version)
+>       assert (result.verified, result.status, result.repro_verified_at) == (False, "suspect_defect", None)
+E       AssertionError: assert (True, <EvalS...timezone.utc)) == (False, 'susp...defect', None)
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+tests/contracts/test_eval_service.py:381: AssertionError
+_ test_production_repro_disagrees_with_observed_failure[$ mvn verify\nconnection timeout\nexit=1\n] _
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10dac4ec0>
+storage = <bwd.adapters.mock.storage.MinioStorage object at 0x10da8a450>
+key = '34ef1d5ee041460a89fafe464f9a5030'
+log = b'$ mvn verify\nconnection timeout\nexit=1\n'
+
+    @pytest.mark.parametrize(
+        "log",
+        [
+            b"$ mvn verify\ncompiler error\nexit=0\n",
+            b"$ another command\ncompiler error\nexit=1\n",
+            b"$ mvn verify\nconnection timeout\nexit=1\n",
+            b"no observed exit",
+        ],
+    )
+    def test_production_repro_disagrees_with_observed_failure(eval_api, storage, key, log):
+        uri = storage.put_bytes("incoming/failed-repro", log)
+        v = eval_api.upsert_sample(sample(key, source_task_id="prod", problem_input_uri=uri))
+        result = eval_api.verify_sample_repro(key, v.sample_version)
+>       assert (result.verified, result.status, result.repro_verified_at) == (False, "suspect_defect", None)
+E       AssertionError: assert (True, <EvalS...timezone.utc)) == (False, 'susp...defect', None)
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+tests/contracts/test_eval_service.py:381: AssertionError
+___ test_production_repro_disagrees_with_observed_failure[no observed exit] ____
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10dac76b0>
+storage = <bwd.adapters.mock.storage.MinioStorage object at 0x10dac4fe0>
+key = 'a68ca78981a545808231863d2ce14bf3', log = b'no observed exit'
+
+    @pytest.mark.parametrize(
+        "log",
+        [
+            b"$ mvn verify\ncompiler error\nexit=0\n",
+            b"$ another command\ncompiler error\nexit=1\n",
+            b"$ mvn verify\nconnection timeout\nexit=1\n",
+            b"no observed exit",
+        ],
+    )
+    def test_production_repro_disagrees_with_observed_failure(eval_api, storage, key, log):
+        uri = storage.put_bytes("incoming/failed-repro", log)
+        v = eval_api.upsert_sample(sample(key, source_task_id="prod", problem_input_uri=uri))
+        result = eval_api.verify_sample_repro(key, v.sample_version)
+>       assert (result.verified, result.status, result.repro_verified_at) == (False, "suspect_defect", None)
+E       AssertionError: assert (True, <EvalS...timezone.utc)) == (False, 'susp...defect', None)
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+tests/contracts/test_eval_service.py:381: AssertionError
+___ test_patch_only_changes_supplied_fields_and_serializes_concurrent_edits ____
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10daddeb0>
+key = '624a654a1ef141d591194ff5304d107c'
+
+    def test_patch_only_changes_supplied_fields_and_serializes_concurrent_edits(eval_api, key):
+>       from bwd.ports.eval_service import EvalSamplePatchRequest
+E       ImportError: cannot import name 'EvalSamplePatchRequest' from 'bwd.ports.eval_service' (/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/ports/eval_service.py)
+
+tests/contracts/test_eval_service.py:385: ImportError
+=========================== short test summary info ============================
+FAILED tests/contracts/test_eval_service.py::test_production_edit_inherits_source_and_requires_fresh_reproduction
+FAILED tests/contracts/test_eval_service.py::test_frozen_input_bytes_and_repro_observation
+FAILED tests/contracts/test_eval_service.py::test_production_repro_disagrees_with_observed_failure[$ mvn verify\ncompiler error\nexit=0\n]
+FAILED tests/contracts/test_eval_service.py::test_production_repro_disagrees_with_observed_failure[$ another command\ncompiler error\nexit=1\n]
+FAILED tests/contracts/test_eval_service.py::test_production_repro_disagrees_with_observed_failure[$ mvn verify\nconnection timeout\nexit=1\n]
+FAILED tests/contracts/test_eval_service.py::test_production_repro_disagrees_with_observed_failure[no observed exit]
+FAILED tests/contracts/test_eval_service.py::test_patch_only_changes_supplied_fields_and_serializes_concurrent_edits
+7 failed, 15 deselected in 0.40s
+make: *** [test] Error 1

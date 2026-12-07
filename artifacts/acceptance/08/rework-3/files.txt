@@ -1,0 +1,20 @@
+# 本轮实现与契约
+backend/src/bwd/adapters/mock/eval_samples.py
+contracts/api.md
+
+# 回归测试
+backend/tests/evaluation/test_freeze_concurrency.py
+backend/tests/evaluation/test_freeze_admission.py
+
+# 工单与验收记录
+tasks/08-eval-samples-tags-and-batch-manifest.md
+tasks/STATUS.md
+artifacts/acceptance/08/README.md
+artifacts/acceptance/08/files.txt
+artifacts/acceptance/08/rework-3/README.md
+artifacts/acceptance/08/rework-3/files.txt
+artifacts/acceptance/08/rework-3/targeted-red.log
+artifacts/acceptance/08/rework-3/split-read-red.log
+artifacts/acceptance/08/rework-3/targeted.log
+artifacts/acceptance/08/rework-3/arch-check.log
+artifacts/acceptance/08/rework-3/test.log

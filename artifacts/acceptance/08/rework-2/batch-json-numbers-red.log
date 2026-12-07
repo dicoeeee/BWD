@@ -1,0 +1,82 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_batch_replay_json.py -k jsonb -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items / 4 deselected / 2 selected
+
+tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[jsonb-exponent] FAILED [ 50%]
+tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[jsonb-negative-zero] FAILED [100%]
+
+=================================== FAILURES ===================================
+_________ test_batch_replay_checks_nested_json_values[jsonb-exponent] __________
+tests/evaluation/test_batch_replay_json.py:58: in test_batch_replay_checks_nested_json_values
+    assert replay.status_code == 200, replay.text
+E   AssertionError: {"code":"CONFLICT","message":"Batch ID already bound to a different submission","detail":{},"request_id":"5b7be0a21fb249a58ea2fdc156b18390"}
+E   assert 409 == 200
+E    +  where 409 = <Response [409 Conflict]>.status_code
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-07T12:54:54.966886+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "549e2d266134465fa91d59df7ab9373a", "pid": 44755}
+{"time": "2026-12-07T12:54:54.967088+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 44755}
+{"time": "2026-12-07T12:54:54.976624+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "7358ddda79e04b8a97884c773c9bf28a", "pid": 44755}
+{"time": "2026-12-07T12:54:54.976840+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 44755}
+{"time": "2026-12-07T12:54:55.029704+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "2492f0b5e768428196e317b07d16d1e0", "pid": 44755}
+{"time": "2026-12-07T12:54:55.029846+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 44755}
+{"time": "2026-12-07T12:54:55.035430+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/replay 200", "request_id": "0871bb6ada2b460a99ddf1d1a43b68ff", "pid": 44755}
+{"time": "2026-12-07T12:54:55.035578+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/replay \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 44755}
+{"time": "2026-12-07T12:54:55.038741+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 409", "request_id": "5b7be0a21fb249a58ea2fdc156b18390", "pid": 44755}
+{"time": "2026-12-07T12:54:55.038844+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 44755}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/datasets/freeze 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/batches 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/batches/replay 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/batches/replay "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/batches 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 409 Conflict"
+_______ test_batch_replay_checks_nested_json_values[jsonb-negative-zero] _______
+tests/evaluation/test_batch_replay_json.py:58: in test_batch_replay_checks_nested_json_values
+    assert replay.status_code == 200, replay.text
+E   AssertionError: {"code":"CONFLICT","message":"Batch ID already bound to a different submission","detail":{},"request_id":"1eb6f6663097424b8ec13a85ce60655d"}
+E   assert 409 == 200
+E    +  where 409 = <Response [409 Conflict]>.status_code
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-07T12:54:55.151299+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 44755}
+{"time": "2026-12-07T12:54:55.151390+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 44755}
+{"time": "2026-12-07T12:54:55.155188+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 44755}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-07T12:54:55.265454+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "27f0e6ee4fa2478494a52d819ad1ca46", "pid": 44755}
+{"time": "2026-12-07T12:54:55.265610+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 44755}
+{"time": "2026-12-07T12:54:55.273333+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "bb2c38c0b7d5452b8bf75c0ae55f179e", "pid": 44755}
+{"time": "2026-12-07T12:54:55.273465+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 44755}
+{"time": "2026-12-07T12:54:55.319563+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "c4fc55b1781c48578ce68bdee535e884", "pid": 44755}
+{"time": "2026-12-07T12:54:55.319714+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 44755}
+{"time": "2026-12-07T12:54:55.324403+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/replay 200", "request_id": "abbf115c9dde4c39b7c1c33278576e59", "pid": 44755}
+{"time": "2026-12-07T12:54:55.324532+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/replay \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 44755}
+{"time": "2026-12-07T12:54:55.327925+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 409", "request_id": "1eb6f6663097424b8ec13a85ce60655d", "pid": 44755}
+{"time": "2026-12-07T12:54:55.328033+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 44755}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/datasets/freeze 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/batches 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/batches/replay 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/batches/replay "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/batches 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 409 Conflict"
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[jsonb-exponent]
+FAILED tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[jsonb-negative-zero]
+======================= 2 failed, 4 deselected in 0.60s ========================
+make: *** [test] Error 1

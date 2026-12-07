@@ -1,0 +1,202 @@
+cd backend && uv run --locked pytest -q tests/contracts/test_eval_runs.py
+FFFFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+_ test_concurrent_retry_cancel_and_later_retry_preserve_all_candidate_evidence _
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10d4f7290>
+set_fault = <function set_fault.<locals>.apply at 0x10d1d6a20>
+
+    def test_concurrent_retry_cancel_and_later_retry_preserve_all_candidate_evidence(eval_api, set_fault):
+        key = uuid4().hex
+        active(eval_api, key)
+        request = batch(key)
+        set_fault(eval_api, "infra_failed")
+        original = eval_api.trigger_run(request)
+        set_fault(eval_api, "manifest_omission")
+        retry = batch(key, attempt_seq=2, retry_of_uuid=original.run_uuid, idempotency_key=f"r2-{key}")
+        with ThreadPoolExecutor(3) as pool:
+            responses = list(pool.map(eval_api.trigger_run, [retry] * 3))
+        run_uuid, = {response.run_uuid for response in responses}
+>       history = eval_api.list_batch_runs(request.batch_run_id)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'EvalServiceMock' object has no attribute 'list_batch_runs'
+
+tests/contracts/test_eval_runs.py:24: AttributeError
+________________ test_cancel_only_attempt_and_legacy_isolation _________________
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10d6a7920>
+
+    def test_cancel_only_attempt_and_legacy_isolation(eval_api):
+        key = uuid4().hex
+        active(eval_api, key)
+        request = batch(key)
+        first = eval_api.trigger_run(request)
+        legacy = eval_api.trigger_run(EvalTriggerRequest(eval_id=key))
+>       assert eval_api.get_run_status(legacy.run_uuid).batch_run_id is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/contracts/test_eval_runs.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = EvalRunStatusResponse(run_uuid='97963f37-845c-48c1-aa90-1f234809540b', is_effective_attempt=True, execution_status=<Ev...ab0414946a57530def606626108e3ab8a28.log'), zero_mod_verified=None, manifest_parity_verified=True, fake_fix_findings=())
+item = 'batch_run_id'
+
+    def __getattr__(self, item: str) -> Any:
+        private_attributes = object.__getattribute__(self, '__private_attributes__')
+        if item in private_attributes:
+            attribute = private_attributes[item]
+            if hasattr(attribute, '__get__'):
+                return attribute.__get__(self, type(self))  # type: ignore
+    
+            try:
+                # Note: self.__pydantic_private__ cannot be None if self.__private_attributes__ has items
+                return self.__pydantic_private__[item]  # type: ignore
+            except KeyError as exc:
+                raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+        else:
+            # `__pydantic_extra__` can fail to be set if the model is not yet fully initialized.
+            # See `BaseModel.__repr_args__` for more details
+            try:
+                pydantic_extra = object.__getattribute__(self, '__pydantic_extra__')
+            except AttributeError:
+                pydantic_extra = None
+    
+            if pydantic_extra and item in pydantic_extra:
+                return pydantic_extra[item]
+            else:
+                if hasattr(self.__class__, item):
+                    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+                else:
+                    # this is the current error
+>                   raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E                   AttributeError: 'EvalRunStatusResponse' object has no attribute 'batch_run_id'
+
+.venv/lib/python3.12/site-packages/pydantic/main.py:1110: AttributeError
+_______________ test_retry_preserves_frozen_snapshot_and_digest ________________
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10d6ff830>
+set_fault = <function set_fault.<locals>.apply at 0x10d7204a0>
+
+    def test_retry_preserves_frozen_snapshot_and_digest(eval_api, set_fault):
+        key = uuid4().hex
+        active(eval_api, key)
+        set_fault(eval_api, "infra_failed")
+        first = eval_api.trigger_run(batch(key))
+        retry = batch(key, attempt_seq=2, retry_of_uuid=first.run_uuid, idempotency_key=f"r-{key}",
+                      bwd_snapshot_id="changed")
+>       with pytest.raises(ConflictError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ConflictError
+
+tests/contracts/test_eval_runs.py:68: Failed
+__ test_demo_paired_replay_and_optional_finding[both_known-expected_sources0] __
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10d7a6060>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10d7a7050>
+replay = 'both_known', expected_sources = ('bwd-kb', 'bwd-kb')
+
+    @pytest.mark.parametrize("replay,expected_sources", [
+        ("both_known", ("bwd-kb", "bwd-kb")),
+        ("candidate_only_known", (None, "bwd-kb")),
+        ("baseline_only_known", ("bwd-kb", None)),
+        ("both_novel", (None, None)),
+        ("source_unknown", ("corp-wiki", "corp-wiki")),
+    ])
+    def test_demo_paired_replay_and_optional_finding(eval_api, monkeypatch, replay, expected_sources):
+        key = uuid4().hex
+        active(eval_api, key, custom_tags=[replay, "demo_rule_triggered"])
+>       monkeypatch.setattr(eval_api, "fast_demo_mode", True)
+E       AttributeError: <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10d7a6060> has no attribute 'fast_demo_mode'
+
+tests/contracts/test_eval_runs.py:83: AttributeError
+_ test_demo_paired_replay_and_optional_finding[candidate_only_known-expected_sources1] _
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10d71cd40>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10d71db20>
+replay = 'candidate_only_known', expected_sources = (None, 'bwd-kb')
+
+    @pytest.mark.parametrize("replay,expected_sources", [
+        ("both_known", ("bwd-kb", "bwd-kb")),
+        ("candidate_only_known", (None, "bwd-kb")),
+        ("baseline_only_known", ("bwd-kb", None)),
+        ("both_novel", (None, None)),
+        ("source_unknown", ("corp-wiki", "corp-wiki")),
+    ])
+    def test_demo_paired_replay_and_optional_finding(eval_api, monkeypatch, replay, expected_sources):
+        key = uuid4().hex
+        active(eval_api, key, custom_tags=[replay, "demo_rule_triggered"])
+>       monkeypatch.setattr(eval_api, "fast_demo_mode", True)
+E       AttributeError: <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10d71cd40> has no attribute 'fast_demo_mode'
+
+tests/contracts/test_eval_runs.py:83: AttributeError
+_ test_demo_paired_replay_and_optional_finding[baseline_only_known-expected_sources2] _
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10d4f6870>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10d7a5f40>
+replay = 'baseline_only_known', expected_sources = ('bwd-kb', None)
+
+    @pytest.mark.parametrize("replay,expected_sources", [
+        ("both_known", ("bwd-kb", "bwd-kb")),
+        ("candidate_only_known", (None, "bwd-kb")),
+        ("baseline_only_known", ("bwd-kb", None)),
+        ("both_novel", (None, None)),
+        ("source_unknown", ("corp-wiki", "corp-wiki")),
+    ])
+    def test_demo_paired_replay_and_optional_finding(eval_api, monkeypatch, replay, expected_sources):
+        key = uuid4().hex
+        active(eval_api, key, custom_tags=[replay, "demo_rule_triggered"])
+>       monkeypatch.setattr(eval_api, "fast_demo_mode", True)
+E       AttributeError: <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10d4f6870> has no attribute 'fast_demo_mode'
+
+tests/contracts/test_eval_runs.py:83: AttributeError
+__ test_demo_paired_replay_and_optional_finding[both_novel-expected_sources3] __
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10d6a6e40>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10d6a4260>
+replay = 'both_novel', expected_sources = (None, None)
+
+    @pytest.mark.parametrize("replay,expected_sources", [
+        ("both_known", ("bwd-kb", "bwd-kb")),
+        ("candidate_only_known", (None, "bwd-kb")),
+        ("baseline_only_known", ("bwd-kb", None)),
+        ("both_novel", (None, None)),
+        ("source_unknown", ("corp-wiki", "corp-wiki")),
+    ])
+    def test_demo_paired_replay_and_optional_finding(eval_api, monkeypatch, replay, expected_sources):
+        key = uuid4().hex
+        active(eval_api, key, custom_tags=[replay, "demo_rule_triggered"])
+>       monkeypatch.setattr(eval_api, "fast_demo_mode", True)
+E       AttributeError: <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10d6a6e40> has no attribute 'fast_demo_mode'
+
+tests/contracts/test_eval_runs.py:83: AttributeError
+_ test_demo_paired_replay_and_optional_finding[source_unknown-expected_sources4] _
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10d6fec60>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10d6fd4c0>
+replay = 'source_unknown', expected_sources = ('corp-wiki', 'corp-wiki')
+
+    @pytest.mark.parametrize("replay,expected_sources", [
+        ("both_known", ("bwd-kb", "bwd-kb")),
+        ("candidate_only_known", (None, "bwd-kb")),
+        ("baseline_only_known", ("bwd-kb", None)),
+        ("both_novel", (None, None)),
+        ("source_unknown", ("corp-wiki", "corp-wiki")),
+    ])
+    def test_demo_paired_replay_and_optional_finding(eval_api, monkeypatch, replay, expected_sources):
+        key = uuid4().hex
+        active(eval_api, key, custom_tags=[replay, "demo_rule_triggered"])
+>       monkeypatch.setattr(eval_api, "fast_demo_mode", True)
+E       AttributeError: <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10d6fec60> has no attribute 'fast_demo_mode'
+
+tests/contracts/test_eval_runs.py:83: AttributeError
+=========================== short test summary info ============================
+FAILED tests/contracts/test_eval_runs.py::test_concurrent_retry_cancel_and_later_retry_preserve_all_candidate_evidence
+FAILED tests/contracts/test_eval_runs.py::test_cancel_only_attempt_and_legacy_isolation
+FAILED tests/contracts/test_eval_runs.py::test_retry_preserves_frozen_snapshot_and_digest
+FAILED tests/contracts/test_eval_runs.py::test_demo_paired_replay_and_optional_finding[both_known-expected_sources0]
+FAILED tests/contracts/test_eval_runs.py::test_demo_paired_replay_and_optional_finding[candidate_only_known-expected_sources1]
+FAILED tests/contracts/test_eval_runs.py::test_demo_paired_replay_and_optional_finding[baseline_only_known-expected_sources2]
+FAILED tests/contracts/test_eval_runs.py::test_demo_paired_replay_and_optional_finding[both_novel-expected_sources3]
+FAILED tests/contracts/test_eval_runs.py::test_demo_paired_replay_and_optional_finding[source_unknown-expected_sources4]
+8 failed in 0.56s
+make: *** [test] Error 1

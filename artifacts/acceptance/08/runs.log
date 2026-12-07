@@ -1,0 +1,20 @@
+cd backend && uv run --locked pytest -q tests/contracts/test_eval_runs.py -vv
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 9 items
+
+tests/contracts/test_eval_runs.py::test_concurrent_retry_cancel_and_later_retry_preserve_all_candidate_evidence PASSED [ 11%]
+tests/contracts/test_eval_runs.py::test_cancel_only_attempt_and_legacy_isolation PASSED [ 22%]
+tests/contracts/test_eval_runs.py::test_retry_preserves_frozen_snapshot_and_digest PASSED [ 33%]
+tests/contracts/test_eval_runs.py::test_competing_retry_keys_cannot_create_two_effective_rows PASSED [ 44%]
+tests/contracts/test_eval_runs.py::test_demo_paired_replay_and_optional_finding[both_known-expected_sources0] PASSED [ 55%]
+tests/contracts/test_eval_runs.py::test_demo_paired_replay_and_optional_finding[candidate_only_known-expected_sources1] PASSED [ 66%]
+tests/contracts/test_eval_runs.py::test_demo_paired_replay_and_optional_finding[baseline_only_known-expected_sources2] PASSED [ 77%]
+tests/contracts/test_eval_runs.py::test_demo_paired_replay_and_optional_finding[both_novel-expected_sources3] PASSED [ 88%]
+tests/contracts/test_eval_runs.py::test_demo_paired_replay_and_optional_finding[source_unknown-expected_sources4] PASSED [100%]
+
+============================== 9 passed in 1.62s ===============================

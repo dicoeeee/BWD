@@ -1,0 +1,11 @@
+{
+  "easy": {},
+  "medium": {
+    "ci/build.env": "BUILD_MODULE={project}\nBUILD_IMAGE={image}\n"
+  },
+  "hard": {
+    "ci/build.env": "BUILD_MODULE={project}\nBUILD_IMAGE={image}\nBUILD_DEPENDENCY=shared\n",
+    "ci/modules.txt": "shared\n{project}\n",
+    "shared/{file}": "{before}\n"
+  }
+}

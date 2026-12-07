@@ -1,0 +1,117 @@
+cd backend && uv run --locked pytest -q tests/contracts/test_eval_samples.py -k pre_ticket
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_ test_pre_ticket_managed_version_binds_first_input_across_concurrent_arms_and_restart _
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10f806960>
+eval_db = Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_ad423072fdf84110bb9d451fba3ceb0f)
+storage = <bwd.adapters.mock.storage.MinioStorage object at 0x10f3b7860>
+key = 'b582a17149f7455c98bebc3ed0d2020f'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10f806540>
+
+    def test_pre_ticket_managed_version_binds_first_input_across_concurrent_arms_and_restart(
+        eval_api, eval_db, storage, key, monkeypatch
+    ):
+        from threading import Barrier
+    
+        from bwd.adapters.mock import eval_evidence
+        from bwd.apps.bootstrap import build_ports
+        from bwd.kernel.settings import Settings
+        from bwd.ports.eval_service import EvalTriggerRequest
+    
+        uri = _seed_pre_ticket_version(eval_db, storage, key)
+        release = eval_api.freeze_dataset_release(DatasetFreezeRequest(dataset_version=key, sample_ids=[key]))
+        initial = eval_api.get_sample_version(key, 1)
+        settings = Settings(storage_bucket=storage.bucket)
+        other = build_ports(settings, engine=eval_db).eval_service
+        original_get = type(storage).get_bytes
+        source_reads = []
+    
+        def track_original(store, ref):
+            data = original_get(store, ref)
+            if ref == uri:
+                source_reads.append(data)
+                storage.put_bytes("incoming/pre-ticket", b"different input")
+            return data
+    
+        monkeypatch.setattr(type(storage), "get_bytes", track_original)
+        executed = []
+        real_complete = eval_evidence.complete
+    
+        def observe(run, version, *args):
+            executed.append(version.problem_input_uri)
+            return real_complete(run, version, *args)
+    
+        monkeypatch.setattr(eval_evidence, "complete", observe)
+        barrier = Barrier(2)
+        def submit(service, arm):
+            barrier.wait(timeout=10)
+            return service.trigger_run(batch(key, arm=arm, idempotency_key=f"{arm}-{key}"))
+    
+        with ThreadPoolExecutor(2) as pool:
+            futures = [pool.submit(submit, service, arm) for service, arm in
+                       ((eval_api, "baseline"), (other, "candidate"))]
+>           runs = [future.result() for future in futures]
+                    ^^^^^^^^^^^^^^^
+
+tests/contracts/test_eval_samples.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contracts/test_eval_samples.py:296: in submit
+    return service.trigger_run(batch(key, arm=arm, idempotency_key=f"{arm}-{key}"))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/adapters/mock/eval_service_mock.py:140: in trigger_run
+    verify_input(self.storage, sample)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+storage = <bwd.adapters.mock.storage.MinioStorage object at 0x10f807fe0>
+sample = EvalSampleVersionRecord(product_id='alpha', language='java', build_tool='maven', eval_category_code='build/dependency'...ACTIVE: 'active'>, sample_version=1, content_sha256='307ff734594da41f14dd9e6e3b3de98b050aabcc1b7276561e96cdc0b98f3925')
+
+    def verify_input(storage: ObjectStoragePort, sample: EvalSampleVersionRecord) -> None:
+        uri = sample.problem_input_uri
+        if uri == LEGACY_JAVA_INPUT:
+            return  # A pre-ticket immutable version of the built-in Java fixture.
+        if not urlsplit(uri).path.lstrip("/").startswith(_PREFIX):
+>           raise ConflictError("This historical sample requires a content-addressed input version")
+E           bwd.kernel.errors.ConflictError: This historical sample requires a content-addressed input version
+
+src/bwd/adapters/mock/eval_inputs.py:49: ConflictError
+___ test_pre_ticket_managed_input_with_unprovable_previous_run_fails_closed ____
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10f9bad50>
+eval_db = Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_ad423072fdf84110bb9d451fba3ceb0f)
+storage = <bwd.adapters.mock.storage.MinioStorage object at 0x10f946b40>
+key = '809d8f8176d64bf0ad66b2346e539712'
+
+    def test_pre_ticket_managed_input_with_unprovable_previous_run_fails_closed(
+        eval_api, eval_db, storage, key
+    ):
+        from bwd.kernel.models.legacy_eval import EvalRun
+        from bwd.ports.eval_service import EvalTriggerRequest
+    
+        _seed_pre_ticket_version(eval_db, storage, key)
+        with eval_db.begin() as conn:
+            conn.execute(EvalRun.__table__.insert().values(
+                run_uuid=key, legacy_eval_id=key, sample_id=key, sample_version=1,
+                idempotency_key=f"old-{key}", request_payload_sha256="0" * 64,
+                execution_status="completed",
+            ))
+>       with pytest.raises(ConflictError, match="prior input"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'prior input'
+E         Actual message: 'This historical sample requires a content-addressed input version'
+
+tests/contracts/test_eval_samples.py:327: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contracts/test_eval_samples.py::test_pre_ticket_managed_version_binds_first_input_across_concurrent_arms_and_restart
+FAILED tests/contracts/test_eval_samples.py::test_pre_ticket_managed_input_with_unprovable_previous_run_fails_closed
+2 failed, 16 deselected in 4.18s
+make: *** [test] Error 1

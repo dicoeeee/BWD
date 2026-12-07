@@ -1,0 +1,45 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_migration_repro.py tests/evaluation/test_manifests.py tests/contracts/test_eval_samples.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 34 items
+
+tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[missing-meta-False] PASSED [  2%]
+tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[never-verified-False] PASSED [  5%]
+tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[failed-False] PASSED [  8%]
+tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[different-version-verified-False] PASSED [ 11%]
+tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[historical-source-lost-False] PASSED [ 14%]
+tests/evaluation/test_migration_repro.py::test_migrated_baseline_requires_version_specific_production_repro[verified-True] PASSED [ 17%]
+tests/evaluation/test_manifests.py::test_full_mustpass_cross_scenario_and_preview_capacity PASSED [ 20%]
+tests/evaluation/test_manifests.py::test_mid_dispatch_replays_committed_manifest_not_current_rules PASSED [ 23%]
+tests/evaluation/test_manifests.py::test_concurrent_submissions_claim_one_manifest_and_one_trial_per_arm PASSED [ 26%]
+tests/evaluation/test_manifests.py::test_migrated_pair_pins_both_versions_and_rejects_wrong_bindings[route-and-disposition] PASSED [ 29%]
+tests/evaluation/test_manifests.py::test_migrated_pair_pins_both_versions_and_rejects_wrong_bindings[disposition-only] PASSED [ 32%]
+tests/evaluation/test_manifests.py::test_migrated_pair_pins_both_versions_and_rejects_wrong_bindings[route-only] PASSED [ 35%]
+tests/evaluation/test_manifests.py::test_migrated_pair_pins_both_versions_and_rejects_wrong_bindings[tags-only] PASSED [ 38%]
+tests/evaluation/test_manifests.py::test_invalid_release_prevents_any_dispatch_or_manifest PASSED [ 41%]
+tests/evaluation/test_manifests.py::test_missing_baseline_version_and_incomplete_s8b_rejected_before_freeze PASSED [ 44%]
+tests/evaluation/test_manifests.py::test_historical_manifest_stays_readable_without_dispatch_fields PASSED [ 47%]
+tests/contracts/test_eval_samples.py::test_production_edit_inherits_source_and_requires_fresh_reproduction PASSED [ 50%]
+tests/contracts/test_eval_samples.py::test_frozen_input_bytes_and_repro_observation PASSED [ 52%]
+tests/contracts/test_eval_samples.py::test_production_repro_disagrees_with_observed_failure[$ mvn verify\ncompiler error\nexit=0\n] PASSED [ 55%]
+tests/contracts/test_eval_samples.py::test_production_repro_disagrees_with_observed_failure[$ another command\ncompiler error\nexit=1\n] PASSED [ 58%]
+tests/contracts/test_eval_samples.py::test_production_repro_disagrees_with_observed_failure[$ mvn verify\nconnection timeout\nexit=1\n] PASSED [ 61%]
+tests/contracts/test_eval_samples.py::test_production_repro_disagrees_with_observed_failure[no observed exit] PASSED [ 64%]
+tests/contracts/test_eval_samples.py::test_patch_only_changes_supplied_fields_and_serializes_concurrent_edits PASSED [ 67%]
+tests/contracts/test_eval_samples.py::test_tag_groups_combine_and_or_and_explicit_tag_membership PASSED [ 70%]
+tests/contracts/test_eval_samples.py::test_foreign_bundle_rejected_and_repro_metadata_change_needs_fresh_check PASSED [ 73%]
+tests/contracts/test_eval_samples.py::test_repro_requires_trusted_fixture_for_input_and_image[fabricated_failure] PASSED [ 76%]
+tests/contracts/test_eval_samples.py::test_repro_requires_trusted_fixture_for_input_and_image[wrong_image] PASSED [ 79%]
+tests/contracts/test_eval_samples.py::test_repro_requires_trusted_fixture_for_input_and_image[unrelated_source] PASSED [ 82%]
+tests/contracts/test_eval_samples.py::test_repro_reads_the_complete_versioned_source_layout[easy] PASSED [ 85%]
+tests/contracts/test_eval_samples.py::test_repro_reads_the_complete_versioned_source_layout[medium] PASSED [ 88%]
+tests/contracts/test_eval_samples.py::test_repro_reads_the_complete_versioned_source_layout[hard] PASSED [ 91%]
+tests/contracts/test_eval_samples.py::test_phase_one_sample_writes_use_regression_split PASSED [ 94%]
+tests/contracts/test_eval_samples.py::test_pre_ticket_managed_version_binds_first_input_across_concurrent_arms_and_restart PASSED [ 97%]
+tests/contracts/test_eval_samples.py::test_pre_ticket_managed_input_with_unprovable_previous_run_fails_closed PASSED [100%]
+
+============================== 34 passed in 3.68s ==============================

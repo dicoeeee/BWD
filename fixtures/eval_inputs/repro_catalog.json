@@ -1,0 +1,9 @@
+{
+  "captures": [
+    {"path": "eval_inputs/java-failure.log", "images": ["jdk11"]},
+    {"path": "ba_and_mr_samples/alpha/failure.log", "images": ["demo-alpha:1", "jdk11"]},
+    {"path": "ba_and_mr_samples/beta/failure.log", "images": ["demo-beta:1"]},
+    {"path": "ba_and_mr_samples/gamma/failure.log", "images": ["demo-gamma:1"]}
+  ],
+  "build_images": {"java":"jdk17", "cpp":"gcc12", "python":"python3.11", "go":"go1.22"}
+}

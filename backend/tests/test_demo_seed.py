@@ -171,9 +171,12 @@ def test_repeat_seed_and_reset_touch_only_managed_main(tmp_path: Path, demo_targ
             > 0
         )
         assert conn.exec_driver_sql("SELECT count(*) FROM mr_backfill_events").scalar_one() == 363
-        assert (
-            conn.exec_driver_sql("SELECT count(*) FROM legacy_eval.eval_samples").scalar_one() == 0
-        )
+        assert dict(conn.exec_driver_sql(
+            "SELECT status, count(*) FROM legacy_eval.eval_samples GROUP BY status"
+        ).all()) == {"active": 96, "draft_unverified": 2, "suspect_defect": 2}
+        assert conn.exec_driver_sql(
+            "SELECT count(*) FROM legacy_eval.eval_sample_versions"
+        ).scalar_one() == 100
         assert (
             conn.exec_driver_sql(
                 "SELECT candidate_diff_uri FROM healing_tasks WHERE healing_task_id='demo-beta'"

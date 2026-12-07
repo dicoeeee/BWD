@@ -3,7 +3,9 @@ from bwd.ports.eval_service import (
     DatasetReleaseRecord,
     EvalHeatmapResponse,
     EvalRunStatusResponse,
+    EvalSamplePatchRequest,
     EvalSampleUpsertRequest,
+    EvalSampleVersionDetail,
     EvalSampleVersionRecord,
     EvalTriggerRequest,
     EvalTriggerResponse,
@@ -23,6 +25,14 @@ class EnterpriseEvalService:
     def upsert_sample(self, request: EvalSampleUpsertRequest) -> EvalSampleVersionRecord:
         raise NotImplementedError("EnterpriseEvalService is not configured")
 
+    def patch_sample(
+        self, sample_id: str, request: EvalSamplePatchRequest
+    ) -> EvalSampleVersionRecord:
+        raise NotImplementedError("EnterpriseEvalService is not configured")
+
+    def get_sample_version(self, sample_id: str, sample_version: int) -> EvalSampleVersionDetail:
+        raise NotImplementedError("EnterpriseEvalService is not configured")
+
     def verify_sample_repro(self, sample_id: str, sample_version: int) -> SampleReproResult:
         raise NotImplementedError("EnterpriseEvalService is not configured")
 
@@ -36,6 +46,12 @@ class EnterpriseEvalService:
         raise NotImplementedError("EnterpriseEvalService is not configured")
 
     def get_run_status(self, run_uuid: str) -> EvalRunStatusResponse:
+        raise NotImplementedError("EnterpriseEvalService is not configured")
+
+    def list_batch_runs(self, batch_run_id: str) -> list[EvalRunStatusResponse]:
+        raise NotImplementedError("EnterpriseEvalService is not configured")
+
+    def cancel_run(self, run_uuid: str) -> EvalRunStatusResponse:
         raise NotImplementedError("EnterpriseEvalService is not configured")
 
 

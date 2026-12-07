@@ -1,0 +1,4 @@
+$ mvn verify
+[ERROR] Failed to execute goal maven-compiler-plugin:compile
+[ERROR] release version 17 not supported
+exit=1

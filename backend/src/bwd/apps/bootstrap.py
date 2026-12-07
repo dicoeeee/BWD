@@ -26,6 +26,7 @@ from bwd.adapters.mock.skill_harness import MiniFixtureHarness
 from bwd.adapters.mock.storage import MinioStorage
 from bwd.adapters.readiness import InfrastructureProbes
 from bwd.domains.collector.facade import Collector
+from bwd.domains.evaluation.facade import Evaluation
 from bwd.domains.kb.facade import KnowledgeBase, Retrieval, WikiMigrations
 from bwd.kernel.db import create_db_engine
 from bwd.kernel.settings import Settings
@@ -140,23 +141,44 @@ def build_migrations(settings: Settings, kb: KnowledgeBase) -> WikiMigrations:
     )
 
 
+def build_eval_service(
+    settings: Settings, engine: Engine, storage: ObjectStoragePort
+) -> EvalServicePort:
+    mode = settings.adapter_modes["eval_service"]
+    if mode == "mock":
+        service = EvalServiceMock(
+            engine,
+            storage,
+            settings.fixtures_dir / "mini_skill_repo",
+            settings.eval_bundle_dir,
+            settings.eval_concurrency,
+            cross_scenario_tag=settings.eval_cross_scenario_tag,
+        )
+        service.fast_demo_mode = settings.eval_fast_demo_mode
+        return service
+    return InternalEvalService() if mode == "internal" else EnterpriseEvalService()
+
+
+def build_evaluation(
+    settings: Settings, *, engine: Engine | None = None, service_engine: Engine | None = None
+) -> Evaluation:
+    db = engine or create_db_engine(settings)
+    service = build_eval_service(settings, service_engine or db, build_storage(settings))
+    return Evaluation(db, service, settings.eval_cross_scenario_tag)
+
+
+def eval_demo_mode(service: EvalServicePort, enabled: bool | None = None) -> bool:
+    if not isinstance(service, EvalServiceMock):
+        raise ValueError("Demo controls require the mock evaluation service")
+    if enabled is not None:
+        service.fast_demo_mode = enabled
+    return service.fast_demo_mode
+
+
 def build_ports(settings: Settings, *, engine: Engine | None = None) -> Ports:
     modes = settings.adapter_modes
     package = settings.fixtures_dir / "mini_skill_repo"
     storage = build_storage(settings)
-    evaluation: EvalServicePort
-    if modes["eval_service"] == "mock":
-        evaluation = EvalServiceMock(
-            engine or create_db_engine(settings),
-            storage,
-            package,
-            settings.eval_bundle_dir,
-            settings.eval_concurrency,
-        )
-    elif modes["eval_service"] == "internal":
-        evaluation = InternalEvalService()
-    else:
-        evaluation = EnterpriseEvalService()
     return Ports(
         ba=build_ba(settings),
         code_host=build_code_host(settings),
@@ -165,7 +187,7 @@ def build_ports(settings: Settings, *, engine: Engine | None = None) -> Ports:
         else EnterprisePlatformA(),
         corp_wiki=build_wiki(settings),
         storage=storage,
-        eval_service=evaluation,
+        eval_service=build_eval_service(settings, engine or create_db_engine(settings), storage),
         agent_runtime=build_agent(settings),
         skill_harness=MiniFixtureHarness()
         if modes["skill_harness"] == "mini_fixture"

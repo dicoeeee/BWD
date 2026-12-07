@@ -1,0 +1,199 @@
+"""Commit the BWD-owned manifest first. Only that committed record drives trial dispatch."""
+
+import hashlib
+import json
+from typing import Any
+
+from sqlalchemy import func, literal, select
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.orm import Session, sessionmaker
+
+from bwd.kernel.enums import EvalArm
+from bwd.kernel.errors import ConflictError, NotFoundError
+from bwd.kernel.models.evaluation import EvalBatchManifest
+from bwd.ports.eval_service import EvalServicePort, EvalTriggerRequest, EvalTriggerResponse
+
+from .manifests import BatchManifest, BatchSubmit, FrozenSample, PreviewRequest, SkillRef
+from .selection import select_samples, verify_release
+
+
+def _find(db: Session, batch_run_id: str) -> BatchManifest | None:
+    row = db.get(EvalBatchManifest, batch_run_id)
+    return BatchManifest.model_validate(row, from_attributes=True) if row is not None else None
+
+
+def _lock_batch_id(db: Session, batch_run_id: str) -> None:
+    # A standalone trigger and the first manifest can race before any public row exists.
+    db.execute(
+        select(
+            func.pg_advisory_xact_lock(func.hashtextextended(f"bwd:eval_batch:{batch_run_id}", 0))
+        )
+    )
+
+
+def read(db: Session, batch_run_id: str) -> BatchManifest:
+    manifest = _find(db, batch_run_id)
+    if manifest is None:
+        raise NotFoundError("Unknown evaluation batch")
+    return manifest
+
+
+def list_manifests(db: Session) -> list[BatchManifest]:
+    stmt = select(EvalBatchManifest).order_by(
+        EvalBatchManifest.created_at.desc(), EvalBatchManifest.batch_run_id
+    )
+    return [BatchManifest.model_validate(row, from_attributes=True) for row in db.scalars(stmt)]
+
+
+def _submission_fields(request: BatchSubmit) -> dict[str, Any]:
+    fields = request.model_dump(mode="json", exclude={"policy_migrations", "rules"})
+    fields["tag_query_rules"] = [r.model_dump(mode="json") for r in request.rules]
+    return fields
+
+
+def _stored_json(db: Session, fields: dict[str, Any]) -> dict[str, Any]:
+    # Use the manifest's JSONB representation from the first dispatch onwards.
+    # PostgreSQL expands exponents and drops the sign of zero on readback.
+    return dict(db.execute(select(literal(fields, type_=JSONB))).scalar_one())
+
+
+def _same_json(left: object, right: object) -> bool:
+    # Python container equality conflates true with 1 (and false with 0).
+    return json.dumps(left, sort_keys=True) == json.dumps(right, sort_keys=True)
+
+
+def _check_replay(manifest: BatchManifest, request: BatchSubmit, fields: dict[str, Any]) -> None:
+    # Compare the submitted policy, not the currently configured cross-scenario slice.
+    # A retry must never reselect samples or alter dispatch inputs.
+    migrated = {
+        s.sample_id: (s.baseline_sample_version, s.candidate_sample_version)
+        for s in manifest.frozen_samples
+        if s.is_policy_migrated
+    }
+    submitted = {
+        m.sample_id: (m.baseline_sample_version, m.candidate_sample_version)
+        for m in request.policy_migrations
+    }
+    if (
+        not _same_json(fields, manifest.model_dump(mode="json", include=set(fields)))
+        or not _same_json(migrated, submitted)
+        or len(submitted) != len(request.policy_migrations)
+    ):
+        raise ConflictError("Batch ID already bound to a different submission")
+
+
+def persist(
+    sessions: sessionmaker[Session], service: EvalServicePort, request: BatchSubmit, cross_tag: str
+) -> BatchManifest:
+    with sessions() as db:
+        fields = _stored_json(db, _submission_fields(request))
+        existing = _find(db, request.batch_run_id)
+    if existing:
+        _check_replay(existing, request, fields)
+    release = verify_release(service, request)
+    if existing:
+        return existing
+
+    query = PreviewRequest(
+        dataset_version=request.dataset_version,
+        rules=request.rules,
+        is_standard_release=request.is_standard_release,
+        policy_migrations=request.policy_migrations,
+    )
+    result, frozen = select_samples(service, query, cross_tag, release)
+    if not frozen:
+        raise ConflictError("Batch selection contains no frozen sample")
+    values = fields | result.model_dump(
+        mode="json", exclude={"deduped_samples", "dimension_distribution"}
+    )
+    values["frozen_samples"] = [sample.model_dump(mode="json") for sample in frozen]
+    with sessions.begin() as db:
+        _lock_batch_id(db, request.batch_run_id)
+        existing = _find(db, request.batch_run_id)
+        if existing:
+            _check_replay(existing, request, fields)
+            return existing
+        if service.list_batch_runs(request.batch_run_id):
+            raise ConflictError("Batch ID already has independent runs")
+        row = EvalBatchManifest(**values)
+        db.add(row)
+        db.flush()
+        return BatchManifest.model_validate(row, from_attributes=True)
+
+
+def _trial_request(
+    manifest: BatchManifest,
+    sample: FrozenSample,
+    arm: EvalArm,
+    repeat_idx: int,
+    attempt_seq: int = 1,
+    retry_of_uuid: str | None = None,
+) -> EvalTriggerRequest:
+    if arm == EvalArm.BASELINE:
+        skill = SkillRef.model_validate(manifest.baseline_skill_ref)
+        version, product = sample.baseline_sample_version, sample.baseline_product_id
+        snapshot = manifest.baseline_snapshot_id
+    else:
+        skill = SkillRef.model_validate(manifest.candidate_skill_ref)
+        version, product = sample.candidate_sample_version, sample.product_id
+        snapshot = manifest.candidate_snapshot_id
+    if product is None:
+        raise ConflictError("Frozen sample lacks its dispatch product")
+    trial = [manifest.batch_run_id, sample.sample_id, version, arm, repeat_idx, attempt_seq]
+    key = hashlib.sha256(json.dumps(trial, separators=(",", ":")).encode()).hexdigest()
+    return EvalTriggerRequest(
+        batch_run_id=manifest.batch_run_id,
+        sample_id=sample.sample_id,
+        sample_version=version,
+        arm=arm,
+        repeat_idx=repeat_idx,
+        attempt_seq=attempt_seq,
+        retry_of_uuid=retry_of_uuid,
+        idempotency_key=key,
+        expected_enterprise_bundle_sha256=skill.enterprise_bundle_sha256,
+        skill_download_config=skill.skill_download_config,
+        model_id=skill.model_id,
+        bwd_snapshot_id=snapshot,
+        product_id=product,
+    )
+
+
+def dispatch(service: EvalServicePort, manifest: BatchManifest) -> None:
+    for sample in manifest.frozen_samples:
+        for repeat_idx in range(1, sample.repeats + 1):
+            for arm in EvalArm:
+                service.trigger_run(_trial_request(manifest, sample, arm, repeat_idx))
+
+
+def trigger_run(
+    sessions: sessionmaker[Session], service: EvalServicePort, request: EvalTriggerRequest
+) -> EvalTriggerResponse:
+    if request.batch_run_id is None:
+        return service.trigger_run(request)
+    with sessions.begin() as db:
+        _lock_batch_id(db, request.batch_run_id)
+        manifest = _find(db, request.batch_run_id)
+        if manifest is None:
+            # Hold the ID until the independent writer commits. A subsequent freeze
+            # checks for these runs before it can claim the ID.
+            return service.trigger_run(request)
+        fields = _stored_json(db, request.model_dump(mode="json"))
+    sample = next((s for s in manifest.frozen_samples if s.sample_id == request.sample_id), None)
+    if (
+        sample is None
+        or request.arm is None
+        or not request.repeat_idx
+        or request.repeat_idx > sample.repeats
+    ):
+        raise ConflictError("Trial is outside the frozen batch")
+    expected = _trial_request(
+        manifest,
+        sample,
+        request.arm,
+        request.repeat_idx,
+        request.attempt_seq,
+        request.retry_of_uuid,
+    )
+    if not _same_json(fields, expected.model_dump(mode="json")):
+        raise ConflictError("Trial inputs differ from the frozen batch")
+    return service.trigger_run(expected)

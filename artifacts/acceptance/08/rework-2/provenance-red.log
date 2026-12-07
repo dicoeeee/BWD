@@ -1,0 +1,92 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_sample_provenance.py --tb=short
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_________ test_status_patch_and_lists_share_recovered_source[excluded] _________
+tests/evaluation/test_sample_provenance.py:36: in test_status_patch_and_lists_share_recovered_source
+    assert listed.json() == [patch.json()]
+E   AssertionError: assert [{'product_id...ndency', ...}] == [{'product_id...ndency', ...}]
+E     
+E     At index 0 diff: {'product_id': 'alpha', 'language': 'cpp', 'build_tool': 'maven', 'eval_category_code': 'build/dependency', 'difficulty': 'medium', 'entry_scenario': 'mr_pipeline', 'skill_runtime_context': 'inline_ci_job', 'expected_disposition': 'must_fix', 'expected_route': 'standard_flow', 'is_must_pass': True, 'custom_tags': ['smoke'], 'sample_id': 'production', 'lineage_id': 'lin_unk_production', 'source_task_id': None, 'split': 'regression', 'avg_duration_min': 25.0, 'problem_input_uri': 's3://bwd-test-3ffbfe3b0b2e40fcaae1036fc6318bca/legacy_eval/inputs/sha256/2f...
+E     
+E     ...Full output truncated, use '-vv' to show
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-07T12:50:02.052526+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "a9a486f7e9964f8fa2db74b8c5e191e8", "pid": 39510}
+{"time": "2026-12-07T12:50:02.052725+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39510}
+{"time": "2026-12-07T12:50:02.063217+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/eval/samples/production 200", "request_id": "7cb71881f2ed46f48719b67aed73ef26", "pid": 39510}
+{"time": "2026-12-07T12:50:02.063377+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/eval/samples/production \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39510}
+{"time": "2026-12-07T12:50:02.070728+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples/production/verify-repro 200", "request_id": "9cd1aaf8803f4efda7e4f9afd44206f2", "pid": 39510}
+{"time": "2026-12-07T12:50:02.070847+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples/production/verify-repro \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39510}
+{"time": "2026-12-07T12:50:02.085770+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "9584feedc5f64cc4a7d01a1d662b9261", "pid": 39510}
+{"time": "2026-12-07T12:50:02.085902+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39510}
+{"time": "2026-12-07T12:50:02.091793+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "f27a5dca802c403eae9a62cbe0188f39", "pid": 39510}
+{"time": "2026-12-07T12:50:02.091905+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39510}
+{"time": "2026-12-07T12:50:02.099145+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/eval/samples/production 200", "request_id": "fdb618a0453d486d82ec0451ef37eb1e", "pid": 39510}
+{"time": "2026-12-07T12:50:02.099264+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/eval/samples/production \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39510}
+{"time": "2026-12-07T12:50:02.103551+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/samples 200", "request_id": "8061351fc1344a6ebbee5191b45d6602", "pid": 39510}
+{"time": "2026-12-07T12:50:02.103655+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/samples?status=excluded \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39510}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 PATCH /api/v1/eval/samples/production 200
+INFO     httpx2:_client.py:1085 HTTP Request: PATCH http://testserver/api/v1/eval/samples/production "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/samples/production/verify-repro 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples/production/verify-repro "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/datasets/freeze 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 PATCH /api/v1/eval/samples/production 200
+INFO     httpx2:_client.py:1085 HTTP Request: PATCH http://testserver/api/v1/eval/samples/production "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/samples?status=excluded "HTTP/1.1 200 OK"
+______ test_status_patch_and_lists_share_recovered_source[suspect_defect] ______
+tests/evaluation/test_sample_provenance.py:36: in test_status_patch_and_lists_share_recovered_source
+    assert listed.json() == [patch.json()]
+E   AssertionError: assert [{'product_id...ndency', ...}] == [{'product_id...ndency', ...}]
+E     
+E     At index 0 diff: {'product_id': 'alpha', 'language': 'cpp', 'build_tool': 'maven', 'eval_category_code': 'build/dependency', 'difficulty': 'medium', 'entry_scenario': 'mr_pipeline', 'skill_runtime_context': 'inline_ci_job', 'expected_disposition': 'must_fix', 'expected_route': 'standard_flow', 'is_must_pass': True, 'custom_tags': ['smoke'], 'sample_id': 'production', 'lineage_id': 'lin_unk_production', 'source_task_id': None, 'split': 'regression', 'avg_duration_min': 25.0, 'problem_input_uri': 's3://bwd-test-c6c437b030e34409ada1a962015e634b/legacy_eval/inputs/sha256/2f...
+E     
+E     ...Full output truncated, use '-vv' to show
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-07T12:50:02.180897+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 39510}
+{"time": "2026-12-07T12:50:02.180973+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 39510}
+{"time": "2026-12-07T12:50:02.185541+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 39510}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-07T12:50:02.305204+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "e87869b2eb404248a93a08e721cae057", "pid": 39510}
+{"time": "2026-12-07T12:50:02.305329+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39510}
+{"time": "2026-12-07T12:50:02.315611+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/eval/samples/production 200", "request_id": "5c220bcd7071430cbb666352d7284682", "pid": 39510}
+{"time": "2026-12-07T12:50:02.315737+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/eval/samples/production \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39510}
+{"time": "2026-12-07T12:50:02.322039+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples/production/verify-repro 200", "request_id": "212859858b4747c38b55ea972acec25f", "pid": 39510}
+{"time": "2026-12-07T12:50:02.322145+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples/production/verify-repro \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39510}
+{"time": "2026-12-07T12:50:02.335706+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "cee111bec700411baf918f33e1c13a7d", "pid": 39510}
+{"time": "2026-12-07T12:50:02.335832+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39510}
+{"time": "2026-12-07T12:50:02.341762+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "1589a44538d9400982045d9ad4ef0ab3", "pid": 39510}
+{"time": "2026-12-07T12:50:02.341895+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39510}
+{"time": "2026-12-07T12:50:02.393864+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/eval/samples/production 200", "request_id": "fc133a7a0b7b4e4f994a0231a2ff94fd", "pid": 39510}
+{"time": "2026-12-07T12:50:02.394204+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/eval/samples/production \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39510}
+{"time": "2026-12-07T12:50:02.412474+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/samples 200", "request_id": "ae1c463ed89f4d8490c91a84105b5dc3", "pid": 39510}
+{"time": "2026-12-07T12:50:02.412752+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/samples?status=suspect_defect \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39510}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 PATCH /api/v1/eval/samples/production 200
+INFO     httpx2:_client.py:1085 HTTP Request: PATCH http://testserver/api/v1/eval/samples/production "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/samples/production/verify-repro 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples/production/verify-repro "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/datasets/freeze 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 PATCH /api/v1/eval/samples/production 200
+INFO     httpx2:_client.py:1085 HTTP Request: PATCH http://testserver/api/v1/eval/samples/production "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/samples?status=suspect_defect "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_sample_provenance.py::test_status_patch_and_lists_share_recovered_source[excluded]
+FAILED tests/evaluation/test_sample_provenance.py::test_status_patch_and_lists_share_recovered_source[suspect_defect]
+2 failed in 0.60s
+make: *** [test] Error 1

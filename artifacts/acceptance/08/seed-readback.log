@@ -1,0 +1,10 @@
+ds-v1.0 0c60f46307275fafa229d9f3f90ac5e17d234889ae7bb7cde8adde2b0ca709eb
+Management pool {'active': 96, 'draft_unverified': 2, 'suspect_defect': 2}
+Frozen language {'java': 24, 'cpp': 24, 'python': 24, 'go': 24}
+Frozen category {'build/toolchain': 48, 'build/dependency-resolution': 48}
+Frozen difficulty {'easy': 32, 'medium': 32, 'hard': 32}
+Unique frozen input bundles 96
+MustPass 30
+Disposition {'must_handoff_or_ban': 15, 'must_fix': 81}
+Heatmap occupied cells: 24 samples per cell: [4]
+Unfrozen management IDs: ['demo-eval-097', 'demo-eval-098', 'demo-eval-099', 'demo-eval-100']

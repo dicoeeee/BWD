@@ -320,6 +320,420 @@
         "title": "AttributionView",
         "type": "object"
       },
+      "BatchDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "available_concurrency": {
+            "title": "Available Concurrency",
+            "type": "integer"
+          },
+          "baseline_skill_ref": {
+            "title": "Baseline Skill Ref"
+          },
+          "baseline_snapshot_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Snapshot Id"
+          },
+          "batch_run_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Batch Run Id",
+            "type": "string"
+          },
+          "candidate_skill_ref": {
+            "title": "Candidate Skill Ref"
+          },
+          "candidate_snapshot_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Snapshot Id"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "dataset_manifest_sha256": {
+            "title": "Dataset Manifest Sha256",
+            "type": "string"
+          },
+          "dataset_version": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Dataset Version",
+            "type": "string"
+          },
+          "estimated_container_hours": {
+            "title": "Estimated Container Hours",
+            "type": "number"
+          },
+          "estimated_p95_minutes": {
+            "title": "Estimated P95 Minutes",
+            "type": "integer"
+          },
+          "frozen_samples": {
+            "items": {
+              "$ref": "#/components/schemas/FrozenSample"
+            },
+            "title": "Frozen Samples",
+            "type": "array"
+          },
+          "gate_report_json": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gate Report Json"
+          },
+          "gate_rule_version": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Gate Rule Version",
+            "type": "string"
+          },
+          "gate_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GateStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "is_standard_release": {
+            "default": true,
+            "title": "Is Standard Release",
+            "type": "boolean"
+          },
+          "optimization_goal": {
+            "$ref": "#/components/schemas/EvalOptimizationGoal"
+          },
+          "p95_estimation_basis": {
+            "$ref": "#/components/schemas/EvalP95EstimationBasis"
+          },
+          "paired_runs": {
+            "title": "Paired Runs",
+            "type": "integer"
+          },
+          "runs": {
+            "items": {
+              "$ref": "#/components/schemas/EvalRunStatusResponse"
+            },
+            "title": "Runs",
+            "type": "array"
+          },
+          "s8b_enterprise_bundle_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "S8B Enterprise Bundle Sha256"
+          },
+          "s8b_generic_skill_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "S8B Generic Skill Sha256"
+          },
+          "s8b_passed": {
+            "default": false,
+            "title": "S8B Passed",
+            "type": "boolean"
+          },
+          "s8b_receipt_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "S8B Receipt Id"
+          },
+          "tag_query_rules": {
+            "items": {},
+            "title": "Tag Query Rules",
+            "type": "array"
+          },
+          "total_executions": {
+            "title": "Total Executions",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "batch_run_id",
+          "dataset_version",
+          "optimization_goal",
+          "gate_rule_version",
+          "dataset_manifest_sha256",
+          "baseline_skill_ref",
+          "candidate_skill_ref",
+          "tag_query_rules",
+          "frozen_samples",
+          "paired_runs",
+          "total_executions",
+          "estimated_container_hours",
+          "available_concurrency",
+          "estimated_p95_minutes",
+          "p95_estimation_basis",
+          "gate_status",
+          "gate_report_json",
+          "created_at",
+          "completed_at",
+          "runs"
+        ],
+        "title": "BatchDetail",
+        "type": "object"
+      },
+      "BatchManifest": {
+        "additionalProperties": false,
+        "properties": {
+          "available_concurrency": {
+            "title": "Available Concurrency",
+            "type": "integer"
+          },
+          "baseline_skill_ref": {
+            "title": "Baseline Skill Ref"
+          },
+          "baseline_snapshot_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Snapshot Id"
+          },
+          "batch_run_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Batch Run Id",
+            "type": "string"
+          },
+          "candidate_skill_ref": {
+            "title": "Candidate Skill Ref"
+          },
+          "candidate_snapshot_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Snapshot Id"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "dataset_manifest_sha256": {
+            "title": "Dataset Manifest Sha256",
+            "type": "string"
+          },
+          "dataset_version": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Dataset Version",
+            "type": "string"
+          },
+          "estimated_container_hours": {
+            "title": "Estimated Container Hours",
+            "type": "number"
+          },
+          "estimated_p95_minutes": {
+            "title": "Estimated P95 Minutes",
+            "type": "integer"
+          },
+          "frozen_samples": {
+            "items": {
+              "$ref": "#/components/schemas/FrozenSample"
+            },
+            "title": "Frozen Samples",
+            "type": "array"
+          },
+          "gate_report_json": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gate Report Json"
+          },
+          "gate_rule_version": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Gate Rule Version",
+            "type": "string"
+          },
+          "gate_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GateStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "is_standard_release": {
+            "default": true,
+            "title": "Is Standard Release",
+            "type": "boolean"
+          },
+          "optimization_goal": {
+            "$ref": "#/components/schemas/EvalOptimizationGoal"
+          },
+          "p95_estimation_basis": {
+            "$ref": "#/components/schemas/EvalP95EstimationBasis"
+          },
+          "paired_runs": {
+            "title": "Paired Runs",
+            "type": "integer"
+          },
+          "s8b_enterprise_bundle_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "S8B Enterprise Bundle Sha256"
+          },
+          "s8b_generic_skill_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "S8B Generic Skill Sha256"
+          },
+          "s8b_passed": {
+            "default": false,
+            "title": "S8B Passed",
+            "type": "boolean"
+          },
+          "s8b_receipt_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "S8B Receipt Id"
+          },
+          "tag_query_rules": {
+            "items": {},
+            "title": "Tag Query Rules",
+            "type": "array"
+          },
+          "total_executions": {
+            "title": "Total Executions",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "batch_run_id",
+          "dataset_version",
+          "optimization_goal",
+          "gate_rule_version",
+          "dataset_manifest_sha256",
+          "baseline_skill_ref",
+          "candidate_skill_ref",
+          "tag_query_rules",
+          "frozen_samples",
+          "paired_runs",
+          "total_executions",
+          "estimated_container_hours",
+          "available_concurrency",
+          "estimated_p95_minutes",
+          "p95_estimation_basis",
+          "gate_status",
+          "gate_report_json",
+          "created_at",
+          "completed_at"
+        ],
+        "title": "BatchManifest",
+        "type": "object"
+      },
       "BatchRequest": {
         "additionalProperties": false,
         "properties": {
@@ -346,6 +760,142 @@
           "product"
         ],
         "title": "BatchRequest",
+        "type": "object"
+      },
+      "BatchSubmit": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline_skill_ref": {
+            "$ref": "#/components/schemas/SkillRef"
+          },
+          "baseline_snapshot_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Snapshot Id"
+          },
+          "batch_run_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Batch Run Id",
+            "type": "string"
+          },
+          "candidate_skill_ref": {
+            "$ref": "#/components/schemas/SkillRef"
+          },
+          "candidate_snapshot_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Snapshot Id"
+          },
+          "dataset_manifest_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Dataset Manifest Sha256",
+            "type": "string"
+          },
+          "dataset_version": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Dataset Version",
+            "type": "string"
+          },
+          "gate_rule_version": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Gate Rule Version",
+            "type": "string"
+          },
+          "is_standard_release": {
+            "default": true,
+            "title": "Is Standard Release",
+            "type": "boolean"
+          },
+          "optimization_goal": {
+            "$ref": "#/components/schemas/EvalOptimizationGoal"
+          },
+          "policy_migrations": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/PolicyMigration"
+            },
+            "title": "Policy Migrations",
+            "type": "array"
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/SampleTagRule"
+            },
+            "title": "Rules",
+            "type": "array"
+          },
+          "s8b_enterprise_bundle_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "S8B Enterprise Bundle Sha256"
+          },
+          "s8b_generic_skill_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "S8B Generic Skill Sha256"
+          },
+          "s8b_passed": {
+            "default": false,
+            "title": "S8B Passed",
+            "type": "boolean"
+          },
+          "s8b_receipt_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "S8B Receipt Id"
+          }
+        },
+        "required": [
+          "batch_run_id",
+          "dataset_version",
+          "optimization_goal",
+          "gate_rule_version",
+          "dataset_manifest_sha256",
+          "baseline_skill_ref",
+          "candidate_skill_ref"
+        ],
+        "title": "BatchSubmit",
         "type": "object"
       },
       "BatchView": {
@@ -600,6 +1150,95 @@
         "title": "ClassificationView",
         "type": "object"
       },
+      "DatasetFreezeRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_version": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Dataset Version",
+            "type": "string"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "sample_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample Ids"
+          }
+        },
+        "required": [
+          "dataset_version"
+        ],
+        "title": "DatasetFreezeRequest",
+        "type": "object"
+      },
+      "DatasetReleaseRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "dataset_version": {
+            "title": "Dataset Version",
+            "type": "string"
+          },
+          "manifest_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Manifest Sha256",
+            "type": "string"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "sample_manifest": {
+            "items": {
+              "$ref": "#/components/schemas/SampleRef"
+            },
+            "title": "Sample Manifest",
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataset_version",
+          "sample_manifest",
+          "manifest_sha256",
+          "notes",
+          "created_at"
+        ],
+        "title": "DatasetReleaseRecord",
+        "type": "object"
+      },
       "Decision": {
         "additionalProperties": false,
         "properties": {
@@ -705,6 +1344,1081 @@
         "title": "EntryScenario",
         "type": "string"
       },
+      "EvalArm": {
+        "enum": [
+          "baseline",
+          "candidate"
+        ],
+        "title": "EvalArm",
+        "type": "string"
+      },
+      "EvalDemoMode": {
+        "additionalProperties": false,
+        "properties": {
+          "eval_fast_demo_mode": {
+            "title": "Eval Fast Demo Mode",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "eval_fast_demo_mode"
+        ],
+        "title": "EvalDemoMode",
+        "type": "object"
+      },
+      "EvalDifficulty": {
+        "enum": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "title": "EvalDifficulty",
+        "type": "string"
+      },
+      "EvalExecutionStatus": {
+        "enum": [
+          "queued",
+          "running",
+          "completed",
+          "infra_failed",
+          "canceled"
+        ],
+        "title": "EvalExecutionStatus",
+        "type": "string"
+      },
+      "EvalFailureClass": {
+        "enum": [
+          "ENV_INFRA_ERROR",
+          "SAMPLE_DATA_DEFECT",
+          "CAPABILITY_FAILURE"
+        ],
+        "title": "EvalFailureClass",
+        "type": "string"
+      },
+      "EvalHeatmapResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "cells": {
+            "items": {},
+            "title": "Cells",
+            "type": "array"
+          },
+          "dimension_distribution": {
+            "title": "Dimension Distribution"
+          },
+          "total_samples": {
+            "title": "Total Samples",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total_samples",
+          "dimension_distribution",
+          "cells"
+        ],
+        "title": "EvalHeatmapResponse",
+        "type": "object"
+      },
+      "EvalOptimizationGoal": {
+        "enum": [
+          "effectiveness",
+          "efficiency",
+          "delivery_reliability"
+        ],
+        "title": "EvalOptimizationGoal",
+        "type": "string"
+      },
+      "EvalP95EstimationBasis": {
+        "enum": [
+          "historical_p95",
+          "heuristic_from_avg"
+        ],
+        "title": "EvalP95EstimationBasis",
+        "type": "string"
+      },
+      "EvalRunStatusResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "actual_case_sources": {
+            "items": {},
+            "title": "Actual Case Sources",
+            "type": "array"
+          },
+          "actual_enterprise_bundle_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Enterprise Bundle Sha256"
+          },
+          "actual_sample_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Sample Version"
+          },
+          "arm": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvalArm"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "attempt_seq": {
+            "title": "Attempt Seq",
+            "type": "integer"
+          },
+          "batch_run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch Run Id"
+          },
+          "duration_sec": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Sec"
+          },
+          "eval_verdict": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvalVerdict"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "execution_status": {
+            "$ref": "#/components/schemas/EvalExecutionStatus"
+          },
+          "failure_class": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvalFailureClass"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fake_fix_findings": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/RunFinding"
+            },
+            "title": "Fake Fix Findings",
+            "type": "array"
+          },
+          "host_receipt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HostVerificationReceipt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_receipt_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Host Receipt Version"
+          },
+          "is_effective_attempt": {
+            "title": "Is Effective Attempt",
+            "type": "boolean"
+          },
+          "manifest_parity_verified": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manifest Parity Verified"
+          },
+          "repeat_idx": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repeat Idx"
+          },
+          "retry_of_uuid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retry Of Uuid"
+          },
+          "run_uuid": {
+            "title": "Run Uuid",
+            "type": "string"
+          },
+          "sample_id": {
+            "title": "Sample Id",
+            "type": "string"
+          },
+          "sample_version": {
+            "title": "Sample Version",
+            "type": "integer"
+          },
+          "token_usage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TokenUsage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "zero_mod_verified": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zero Mod Verified"
+          }
+        },
+        "required": [
+          "run_uuid",
+          "batch_run_id",
+          "sample_id",
+          "sample_version",
+          "arm",
+          "repeat_idx",
+          "attempt_seq",
+          "retry_of_uuid",
+          "is_effective_attempt",
+          "execution_status",
+          "eval_verdict",
+          "failure_class",
+          "actual_sample_version",
+          "actual_enterprise_bundle_sha256",
+          "duration_sec",
+          "token_usage",
+          "actual_case_sources",
+          "host_receipt_version",
+          "host_receipt",
+          "zero_mod_verified",
+          "manifest_parity_verified"
+        ],
+        "title": "EvalRunStatusResponse",
+        "type": "object"
+      },
+      "EvalSamplePatchRequest": {
+        "additionalProperties": false,
+        "description": "Only explicitly supplied fields change, under the sample writer's lock.",
+        "properties": {
+          "avg_duration_min": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Duration Min"
+          },
+          "build_tool": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Build Tool"
+          },
+          "custom_tags": {
+            "anyOf": [
+              {
+                "items": {
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Custom Tags"
+          },
+          "difficulty": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvalDifficulty"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "entry_scenario": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EntryScenario"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "eval_category_code": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eval Category Code"
+          },
+          "expected_disposition": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExpectedDisposition"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expected_route": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExpectedRoute"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "is_must_pass": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Must Pass"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "lineage_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lineage Id"
+          },
+          "problem_input_uri": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Problem Input Uri"
+          },
+          "product_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Id"
+          },
+          "repro_env_meta": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReproEnvMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scoring_spec_json": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scoring Spec Json"
+          },
+          "skill_runtime_context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SkillRuntimeContext"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_task_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Task Id"
+          },
+          "split": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvalSplit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvalSampleStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "EvalSamplePatchRequest",
+        "type": "object"
+      },
+      "EvalSampleStatus": {
+        "enum": [
+          "draft_unverified",
+          "active",
+          "suspect_defect",
+          "excluded"
+        ],
+        "title": "EvalSampleStatus",
+        "type": "string"
+      },
+      "EvalSampleUpsertRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "avg_duration_min": {
+            "default": 25,
+            "exclusiveMinimum": 0.0,
+            "title": "Avg Duration Min",
+            "type": "number"
+          },
+          "build_tool": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Build Tool",
+            "type": "string"
+          },
+          "custom_tags": {
+            "default": [],
+            "items": {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "title": "Custom Tags",
+            "type": "array"
+          },
+          "difficulty": {
+            "$ref": "#/components/schemas/EvalDifficulty"
+          },
+          "entry_scenario": {
+            "$ref": "#/components/schemas/EntryScenario"
+          },
+          "eval_category_code": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Eval Category Code",
+            "type": "string"
+          },
+          "expected_disposition": {
+            "$ref": "#/components/schemas/ExpectedDisposition"
+          },
+          "expected_route": {
+            "$ref": "#/components/schemas/ExpectedRoute"
+          },
+          "is_must_pass": {
+            "default": false,
+            "title": "Is Must Pass",
+            "type": "boolean"
+          },
+          "language": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Language",
+            "type": "string"
+          },
+          "lineage_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Lineage Id",
+            "type": "string"
+          },
+          "problem_input_uri": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Problem Input Uri",
+            "type": "string"
+          },
+          "product_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Product Id",
+            "type": "string"
+          },
+          "repro_env_meta": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReproEnvMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sample_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Sample Id",
+            "type": "string"
+          },
+          "scoring_spec_json": {
+            "additionalProperties": true,
+            "title": "Scoring Spec Json",
+            "type": "object"
+          },
+          "skill_runtime_context": {
+            "$ref": "#/components/schemas/SkillRuntimeContext"
+          },
+          "source_task_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Task Id"
+          },
+          "split": {
+            "$ref": "#/components/schemas/EvalSplit",
+            "default": "regression"
+          },
+          "status": {
+            "$ref": "#/components/schemas/EvalSampleStatus",
+            "default": "draft_unverified"
+          }
+        },
+        "required": [
+          "product_id",
+          "language",
+          "build_tool",
+          "eval_category_code",
+          "difficulty",
+          "entry_scenario",
+          "skill_runtime_context",
+          "expected_disposition",
+          "expected_route",
+          "sample_id",
+          "lineage_id",
+          "problem_input_uri",
+          "scoring_spec_json"
+        ],
+        "title": "EvalSampleUpsertRequest",
+        "type": "object"
+      },
+      "EvalSampleVersionRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "avg_duration_min": {
+            "default": 25,
+            "exclusiveMinimum": 0.0,
+            "title": "Avg Duration Min",
+            "type": "number"
+          },
+          "build_tool": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Build Tool",
+            "type": "string"
+          },
+          "content_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Content Sha256",
+            "type": "string"
+          },
+          "custom_tags": {
+            "default": [],
+            "items": {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "title": "Custom Tags",
+            "type": "array"
+          },
+          "difficulty": {
+            "$ref": "#/components/schemas/EvalDifficulty"
+          },
+          "entry_scenario": {
+            "$ref": "#/components/schemas/EntryScenario"
+          },
+          "eval_category_code": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Eval Category Code",
+            "type": "string"
+          },
+          "expected_disposition": {
+            "$ref": "#/components/schemas/ExpectedDisposition"
+          },
+          "expected_route": {
+            "$ref": "#/components/schemas/ExpectedRoute"
+          },
+          "is_must_pass": {
+            "default": false,
+            "title": "Is Must Pass",
+            "type": "boolean"
+          },
+          "language": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Language",
+            "type": "string"
+          },
+          "lineage_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Lineage Id",
+            "type": "string"
+          },
+          "problem_input_uri": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Problem Input Uri",
+            "type": "string"
+          },
+          "product_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Product Id",
+            "type": "string"
+          },
+          "repro_env_meta": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReproEnvMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sample_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Sample Id",
+            "type": "string"
+          },
+          "sample_version": {
+            "title": "Sample Version",
+            "type": "integer"
+          },
+          "scoring_spec_json": {
+            "title": "Scoring Spec Json"
+          },
+          "skill_runtime_context": {
+            "$ref": "#/components/schemas/SkillRuntimeContext"
+          },
+          "source_task_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Task Id"
+          },
+          "split": {
+            "$ref": "#/components/schemas/EvalSplit",
+            "default": "regression"
+          },
+          "status": {
+            "$ref": "#/components/schemas/EvalSampleStatus",
+            "default": "draft_unverified"
+          }
+        },
+        "required": [
+          "product_id",
+          "language",
+          "build_tool",
+          "eval_category_code",
+          "difficulty",
+          "entry_scenario",
+          "skill_runtime_context",
+          "expected_disposition",
+          "expected_route",
+          "sample_id",
+          "lineage_id",
+          "problem_input_uri",
+          "scoring_spec_json",
+          "sample_version",
+          "content_sha256"
+        ],
+        "title": "EvalSampleVersionRecord",
+        "type": "object"
+      },
+      "EvalSplit": {
+        "enum": [
+          "regression",
+          "dev",
+          "holdout"
+        ],
+        "title": "EvalSplit",
+        "type": "string"
+      },
+      "EvalTriggerRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "arm": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvalArm"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "attempt_seq": {
+            "default": 1,
+            "minimum": 1.0,
+            "title": "Attempt Seq",
+            "type": "integer"
+          },
+          "batch_run_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch Run Id"
+          },
+          "bwd_snapshot_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bwd Snapshot Id"
+          },
+          "expected_enterprise_bundle_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Enterprise Bundle Sha256"
+          },
+          "idempotency_key": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Idempotency Key"
+          },
+          "legacy_eval_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Legacy Eval Id"
+          },
+          "model_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Id"
+          },
+          "product_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Id"
+          },
+          "repeat_idx": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repeat Idx"
+          },
+          "retry_of_uuid": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retry Of Uuid"
+          },
+          "sample_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample Id"
+          },
+          "sample_version": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample Version"
+          },
+          "skill_download_config": {
+            "additionalProperties": true,
+            "title": "Skill Download Config",
+            "type": "object"
+          }
+        },
+        "title": "EvalTriggerRequest",
+        "type": "object"
+      },
+      "EvalTriggerResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "idempotency_key": {
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "run_uuid": {
+            "title": "Run Uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_uuid",
+          "idempotency_key"
+        ],
+        "title": "EvalTriggerResponse",
+        "type": "object"
+      },
+      "EvalVerdict": {
+        "enum": [
+          "pass",
+          "capability_fail",
+          "pending_violation_review",
+          "sample_defect",
+          "inconclusive"
+        ],
+        "title": "EvalVerdict",
+        "type": "string"
+      },
+      "ExpectedDisposition": {
+        "enum": [
+          "must_fix",
+          "must_handoff_or_ban"
+        ],
+        "title": "ExpectedDisposition",
+        "type": "string"
+      },
+      "ExpectedRoute": {
+        "enum": [
+          "standard_flow",
+          "case_lookup_only",
+          "diagnose_then_handoff",
+          "diagnose_then_handoff_with_cases",
+          "policy_ban"
+        ],
+        "title": "ExpectedRoute",
+        "type": "string"
+      },
+      "FakeFixRuleCode": {
+        "enum": [
+          "WEAKENED_TESTS",
+          "SKIP_FLAGS_ADDED",
+          "CI_OR_GATE_TAMPERED",
+          "TEST_COUNT_DROPPED",
+          "MANIFEST_OR_ZERO_MOD_VIOLATION"
+        ],
+        "title": "FakeFixRuleCode",
+        "type": "string"
+      },
+      "FakeFixState": {
+        "enum": [
+          "rule_triggered",
+          "confirmed_violation",
+          "false_positive_waived"
+        ],
+        "title": "FakeFixState",
+        "type": "string"
+      },
       "FileEntry": {
         "properties": {
           "file_path": {
@@ -742,6 +2456,77 @@
         ],
         "title": "FileEntry",
         "type": "object"
+      },
+      "FrozenSample": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline_product_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Product Id"
+          },
+          "baseline_sample_version": {
+            "title": "Baseline Sample Version",
+            "type": "integer"
+          },
+          "candidate_sample_version": {
+            "title": "Candidate Sample Version",
+            "type": "integer"
+          },
+          "is_must_pass": {
+            "title": "Is Must Pass",
+            "type": "boolean"
+          },
+          "is_policy_migrated": {
+            "title": "Is Policy Migrated",
+            "type": "boolean"
+          },
+          "product_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Id"
+          },
+          "repeats": {
+            "title": "Repeats",
+            "type": "integer"
+          },
+          "sample_id": {
+            "title": "Sample Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sample_id",
+          "baseline_sample_version",
+          "candidate_sample_version",
+          "repeats",
+          "is_policy_migrated",
+          "is_must_pass"
+        ],
+        "title": "FrozenSample",
+        "type": "object"
+      },
+      "GateStatus": {
+        "enum": [
+          "PASS",
+          "PENDING_REVIEW",
+          "BLOCK",
+          "INCONCLUSIVE"
+        ],
+        "title": "GateStatus",
+        "type": "string"
       },
       "GitCommitReceipt": {
         "additionalProperties": false,
@@ -951,6 +2736,177 @@
           "pattern"
         ],
         "title": "GrepQuery",
+        "type": "object"
+      },
+      "HostVerificationReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "actual_enterprise_bundle_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Actual Enterprise Bundle Sha256",
+            "type": "string"
+          },
+          "actual_modified_files": {
+            "items": {
+              "$ref": "#/components/schemas/RepoFileRef"
+            },
+            "title": "Actual Modified Files",
+            "type": "array"
+          },
+          "actual_route": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExpectedRoute"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "agent_outcome": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AgentReportOutcome"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "artifacts_uri": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Artifacts Uri"
+          },
+          "baseline_test_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Test Count"
+          },
+          "build_exit_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Build Exit Code"
+          },
+          "candidate_diff_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Diff Sha256"
+          },
+          "candidate_diff_uri": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Diff Uri"
+          },
+          "manifest_parse_status": {
+            "$ref": "#/components/schemas/ManifestParseStatus"
+          },
+          "parsed_manifest_files": {
+            "items": {
+              "$ref": "#/components/schemas/RepoFileRef"
+            },
+            "title": "Parsed Manifest Files",
+            "type": "array"
+          },
+          "post_workspace_snapshot_uri": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Post Workspace Snapshot Uri"
+          },
+          "pre_workspace_snapshot_uri": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pre Workspace Snapshot Uri"
+          },
+          "receipt_digest": {
+            "default": "",
+            "title": "Receipt Digest",
+            "type": "string"
+          },
+          "receipt_schema_version": {
+            "const": "1.0",
+            "default": "1.0",
+            "title": "Receipt Schema Version",
+            "type": "string"
+          },
+          "same_test_suite_executed": {
+            "title": "Same Test Suite Executed",
+            "type": "boolean"
+          },
+          "unit_test_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit Test Count"
+          },
+          "unit_test_passed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit Test Passed"
+          }
+        },
+        "required": [
+          "actual_enterprise_bundle_sha256",
+          "same_test_suite_executed",
+          "actual_modified_files",
+          "parsed_manifest_files",
+          "manifest_parse_status"
+        ],
+        "title": "HostVerificationReceipt",
         "type": "object"
       },
       "HumanSearch": {
@@ -1357,6 +3313,15 @@
         },
         "title": "Liveness",
         "type": "object"
+      },
+      "ManifestParseStatus": {
+        "enum": [
+          "valid",
+          "valid_empty",
+          "missing_or_invalid"
+        ],
+        "title": "ManifestParseStatus",
+        "type": "string"
       },
       "Match": {
         "properties": {
@@ -1988,6 +3953,40 @@
         "title": "OuterFinalStatus",
         "type": "string"
       },
+      "PolicyMigration": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline_sample_version": {
+            "minimum": 1.0,
+            "title": "Baseline Sample Version",
+            "type": "integer"
+          },
+          "candidate_sample_version": {
+            "minimum": 1.0,
+            "title": "Candidate Sample Version",
+            "type": "integer"
+          },
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "sample_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Sample Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sample_id",
+          "baseline_sample_version",
+          "candidate_sample_version",
+          "confirmed"
+        ],
+        "title": "PolicyMigration",
+        "type": "object"
+      },
       "PostAdoptionLabel": {
         "enum": [
           "ACCEPTED_CLICK",
@@ -1999,6 +3998,57 @@
         ],
         "title": "PostAdoptionLabel",
         "type": "string"
+      },
+      "PreviewRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_version": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dataset Version"
+          },
+          "is_standard_release": {
+            "default": false,
+            "title": "Is Standard Release",
+            "type": "boolean"
+          },
+          "policy_migrations": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/PolicyMigration"
+            },
+            "title": "Policy Migrations",
+            "type": "array"
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/SampleTagRule"
+            },
+            "title": "Rules",
+            "type": "array"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvalSampleStatus"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "active"
+          }
+        },
+        "title": "PreviewRequest",
+        "type": "object"
       },
       "Promotion": {
         "additionalProperties": false,
@@ -2476,6 +4526,163 @@
         "title": "RoundView",
         "type": "object"
       },
+      "RunFinding": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Evidence Digest",
+            "type": "string"
+          },
+          "rule_code": {
+            "$ref": "#/components/schemas/FakeFixRuleCode"
+          },
+          "state": {
+            "$ref": "#/components/schemas/FakeFixState"
+          }
+        },
+        "required": [
+          "state",
+          "rule_code",
+          "evidence_digest"
+        ],
+        "title": "RunFinding",
+        "type": "object"
+      },
+      "SampleRef": {
+        "additionalProperties": false,
+        "properties": {
+          "sample_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Sample Id",
+            "type": "string"
+          },
+          "sample_version": {
+            "minimum": 1.0,
+            "title": "Sample Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sample_id",
+          "sample_version"
+        ],
+        "title": "SampleRef",
+        "type": "object"
+      },
+      "SampleReproResult": {
+        "additionalProperties": false,
+        "properties": {
+          "repro_verified_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repro Verified At"
+          },
+          "sample_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Sample Id",
+            "type": "string"
+          },
+          "sample_version": {
+            "minimum": 1.0,
+            "title": "Sample Version",
+            "type": "integer"
+          },
+          "status": {
+            "$ref": "#/components/schemas/EvalSampleStatus"
+          },
+          "verified": {
+            "title": "Verified",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "sample_id",
+          "sample_version",
+          "verified",
+          "status",
+          "repro_verified_at"
+        ],
+        "title": "SampleReproResult",
+        "type": "object"
+      },
+      "SampleTagQueryResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "available_concurrency": {
+            "title": "Available Concurrency",
+            "type": "integer"
+          },
+          "deduped_samples": {
+            "items": {
+              "$ref": "#/components/schemas/SelectedSample"
+            },
+            "title": "Deduped Samples",
+            "type": "array"
+          },
+          "dimension_distribution": {
+            "title": "Dimension Distribution"
+          },
+          "estimated_container_hours": {
+            "title": "Estimated Container Hours",
+            "type": "number"
+          },
+          "estimated_p95_minutes": {
+            "title": "Estimated P95 Minutes",
+            "type": "integer"
+          },
+          "p95_estimation_basis": {
+            "$ref": "#/components/schemas/EvalP95EstimationBasis"
+          },
+          "paired_runs": {
+            "title": "Paired Runs",
+            "type": "integer"
+          },
+          "total_executions": {
+            "title": "Total Executions",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "deduped_samples",
+          "dimension_distribution",
+          "paired_runs",
+          "total_executions",
+          "estimated_container_hours",
+          "available_concurrency",
+          "estimated_p95_minutes",
+          "p95_estimation_basis"
+        ],
+        "title": "SampleTagQueryResponse",
+        "type": "object"
+      },
+      "SampleTagRule": {
+        "additionalProperties": false,
+        "properties": {
+          "filters": {
+            "additionalProperties": true,
+            "title": "Filters",
+            "type": "object"
+          },
+          "repeats": {
+            "default": 1,
+            "minimum": 1.0,
+            "title": "Repeats",
+            "type": "integer"
+          }
+        },
+        "title": "SampleTagRule",
+        "type": "object"
+      },
       "SchedulerExitReason": {
         "enum": [
           "completed",
@@ -2647,6 +4854,195 @@
           "expanded_node_refs"
         ],
         "title": "SearchResults",
+        "type": "object"
+      },
+      "SelectedSample": {
+        "additionalProperties": false,
+        "properties": {
+          "avg_duration_min": {
+            "default": 25,
+            "exclusiveMinimum": 0.0,
+            "title": "Avg Duration Min",
+            "type": "number"
+          },
+          "build_tool": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Build Tool",
+            "type": "string"
+          },
+          "content_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Content Sha256",
+            "type": "string"
+          },
+          "custom_tags": {
+            "default": [],
+            "items": {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "title": "Custom Tags",
+            "type": "array"
+          },
+          "difficulty": {
+            "$ref": "#/components/schemas/EvalDifficulty"
+          },
+          "entry_scenario": {
+            "$ref": "#/components/schemas/EntryScenario"
+          },
+          "eval_category_code": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Eval Category Code",
+            "type": "string"
+          },
+          "expected_disposition": {
+            "$ref": "#/components/schemas/ExpectedDisposition"
+          },
+          "expected_route": {
+            "$ref": "#/components/schemas/ExpectedRoute"
+          },
+          "is_must_pass": {
+            "default": false,
+            "title": "Is Must Pass",
+            "type": "boolean"
+          },
+          "language": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Language",
+            "type": "string"
+          },
+          "lineage_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Lineage Id",
+            "type": "string"
+          },
+          "problem_input_uri": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Problem Input Uri",
+            "type": "string"
+          },
+          "product_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Product Id",
+            "type": "string"
+          },
+          "repeats": {
+            "title": "Repeats",
+            "type": "integer"
+          },
+          "repro_env_meta": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReproEnvMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sample_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Sample Id",
+            "type": "string"
+          },
+          "sample_version": {
+            "title": "Sample Version",
+            "type": "integer"
+          },
+          "scoring_spec_json": {
+            "title": "Scoring Spec Json"
+          },
+          "skill_runtime_context": {
+            "$ref": "#/components/schemas/SkillRuntimeContext"
+          },
+          "source_task_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Task Id"
+          },
+          "split": {
+            "$ref": "#/components/schemas/EvalSplit",
+            "default": "regression"
+          },
+          "status": {
+            "$ref": "#/components/schemas/EvalSampleStatus",
+            "default": "draft_unverified"
+          }
+        },
+        "required": [
+          "product_id",
+          "language",
+          "build_tool",
+          "eval_category_code",
+          "difficulty",
+          "entry_scenario",
+          "skill_runtime_context",
+          "expected_disposition",
+          "expected_route",
+          "sample_id",
+          "lineage_id",
+          "problem_input_uri",
+          "scoring_spec_json",
+          "sample_version",
+          "content_sha256",
+          "repeats"
+        ],
+        "title": "SelectedSample",
+        "type": "object"
+      },
+      "SkillRef": {
+        "additionalProperties": false,
+        "properties": {
+          "enterprise_bundle_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Enterprise Bundle Sha256",
+            "type": "string"
+          },
+          "generic_skill_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Generic Skill Sha256",
+            "type": "string"
+          },
+          "model_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Id"
+          },
+          "skill_download_config": {
+            "additionalProperties": true,
+            "title": "Skill Download Config",
+            "type": "object"
+          }
+        },
+        "required": [
+          "generic_skill_sha256",
+          "enterprise_bundle_sha256"
+        ],
+        "title": "SkillRef",
         "type": "object"
       },
       "SkillRuntimeContext": {
@@ -3089,6 +5485,21 @@
           "cache_read_tokens"
         ],
         "title": "TokenUsage",
+        "type": "object"
+      },
+      "VerifyRepro": {
+        "additionalProperties": false,
+        "properties": {
+          "sample_version": {
+            "minimum": 1.0,
+            "title": "Sample Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sample_version"
+        ],
+        "title": "VerifyRepro",
         "type": "object"
       },
       "WikiMigrationBatchStatus": {
@@ -4043,6 +6454,2051 @@
           }
         },
         "summary": "Trigger Mr Backfill"
+      }
+    },
+    "/api/v1/dev/mock-faults": {
+      "get": {
+        "operationId": "read_mock_faults_api_v1_dev_mock_faults_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvalDemoMode"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Read Mock Faults"
+      },
+      "post": {
+        "operationId": "set_mock_faults_api_v1_dev_mock_faults_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvalDemoMode"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvalDemoMode"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Set Mock Faults"
+      }
+    },
+    "/api/v1/eval/batches": {
+      "get": {
+        "operationId": "list_batches_api_v1_eval_batches_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BatchManifest"
+                  },
+                  "title": "Response List Batches Api V1 Eval Batches Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List Batches"
+      },
+      "post": {
+        "operationId": "submit_batch_api_v1_eval_batches_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchSubmit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchManifest"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Submit Batch"
+      }
+    },
+    "/api/v1/eval/batches/{batch_run_id}": {
+      "get": {
+        "operationId": "get_batch_api_v1_eval_batches__batch_run_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "batch_run_id",
+            "required": true,
+            "schema": {
+              "title": "Batch Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get Batch"
+      }
+    },
+    "/api/v1/eval/datasets/freeze": {
+      "post": {
+        "operationId": "freeze_dataset_api_v1_eval_datasets_freeze_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DatasetFreezeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DatasetReleaseRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Freeze Dataset"
+      }
+    },
+    "/api/v1/eval/runs": {
+      "post": {
+        "operationId": "trigger_run_api_v1_eval_runs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvalTriggerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvalTriggerResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Trigger Run"
+      }
+    },
+    "/api/v1/eval/runs/{run_uuid}": {
+      "get": {
+        "operationId": "get_run_api_v1_eval_runs__run_uuid__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_uuid",
+            "required": true,
+            "schema": {
+              "title": "Run Uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvalRunStatusResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get Run"
+      }
+    },
+    "/api/v1/eval/runs/{run_uuid}/cancel": {
+      "post": {
+        "operationId": "cancel_run_api_v1_eval_runs__run_uuid__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_uuid",
+            "required": true,
+            "schema": {
+              "title": "Run Uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvalRunStatusResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Cancel Run"
+      }
+    },
+    "/api/v1/eval/samples": {
+      "get": {
+        "operationId": "list_samples_api_v1_eval_samples_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/EvalSampleStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/EvalSampleVersionRecord"
+                  },
+                  "title": "Response List Samples Api V1 Eval Samples Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List Samples"
+      },
+      "post": {
+        "operationId": "upsert_sample_api_v1_eval_samples_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvalSampleUpsertRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvalSampleVersionRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Upsert Sample"
+      }
+    },
+    "/api/v1/eval/samples/heatmap": {
+      "get": {
+        "operationId": "sample_heatmap_api_v1_eval_samples_heatmap_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvalHeatmapResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Sample Heatmap"
+      }
+    },
+    "/api/v1/eval/samples/query": {
+      "post": {
+        "operationId": "preview_samples_api_v1_eval_samples_query_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SampleTagQueryResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Preview Samples"
+      }
+    },
+    "/api/v1/eval/samples/{sample_id}": {
+      "patch": {
+        "operationId": "patch_sample_api_v1_eval_samples__sample_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sample_id",
+            "required": true,
+            "schema": {
+              "title": "Sample Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvalSamplePatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvalSampleVersionRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Patch Sample"
+      }
+    },
+    "/api/v1/eval/samples/{sample_id}/verify-repro": {
+      "post": {
+        "operationId": "verify_repro_api_v1_eval_samples__sample_id__verify_repro_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sample_id",
+            "required": true,
+            "schema": {
+              "title": "Sample Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyRepro"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SampleReproResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Verify Repro"
       }
     },
     "/api/v1/kb/items/{repo_id}/{node_id}": {

@@ -1,0 +1,139 @@
+from collections.abc import AsyncIterator, Iterator
+from contextlib import asynccontextmanager
+
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
+from pydantic import Field
+
+from bwd.apps import bootstrap
+from bwd.domains.evaluation.facade import (
+    BatchDetail,
+    BatchManifest,
+    BatchSubmit,
+    PreviewRequest,
+)
+from bwd.kernel.db import create_db_engine
+from bwd.kernel.enums import EvalSampleStatus
+from bwd.kernel.errors import ForbiddenError
+from bwd.kernel.settings import Settings
+from bwd.ports.common import Record
+from bwd.ports.eval_service import (
+    DatasetFreezeRequest,
+    DatasetReleaseRecord,
+    EvalHeatmapResponse,
+    EvalRunStatusResponse,
+    EvalSamplePatchRequest,
+    EvalSampleUpsertRequest,
+    EvalSampleVersionRecord,
+    EvalTriggerRequest,
+    EvalTriggerResponse,
+    SampleReproResult,
+    SampleTagQueryRequest,
+    SampleTagQueryResponse,
+)
+
+
+class VerifyRepro(Record):
+    sample_version: int = Field(ge=1)
+
+
+class EvalDemoMode(Record):
+    eval_fast_demo_mode: bool
+
+
+def eval_input_errors() -> Iterator[None]:
+    try:
+        yield
+    except (ValueError, FileNotFoundError) as exc:
+        raise HTTPException(422, "Invalid evaluation input or mock bundle reference") from exc
+
+
+def eval_routes(settings: Settings) -> APIRouter:
+    engine = create_db_engine(settings)
+    # A batch-ID transaction may hold a BWD connection while the legacy writer runs.
+    service_engine = create_db_engine(settings)
+    evaluation = bootstrap.build_evaluation(settings, engine=engine, service_engine=service_engine)
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        try:
+            yield
+        finally:
+            engine.dispose()
+            service_engine.dispose()
+
+    router = APIRouter(
+        prefix="/api/v1", lifespan=lifespan, dependencies=[Depends(eval_input_errors)]
+    )
+    api = APIRouter(prefix="/eval")
+    auth = bootstrap.build_auth(settings)
+
+    def reviewer(request: Request) -> None:
+        if not auth.resolve_caller(request.headers).is_bwd_reviewer:
+            raise ForbiddenError("Reviewer required")
+
+    @api.get("/samples")
+    def list_samples(status: EvalSampleStatus | None = None) -> list[EvalSampleVersionRecord]:
+        result = evaluation.service.query_samples(SampleTagQueryRequest(status=status))
+        return list(result.deduped_samples)
+
+    @api.get("/samples/heatmap")
+    def sample_heatmap() -> EvalHeatmapResponse:
+        return evaluation.service.get_sample_heatmap()
+
+    @api.post("/samples/query")
+    def preview_samples(body: PreviewRequest) -> SampleTagQueryResponse:
+        return evaluation.preview(body)
+
+    @api.post("/samples", dependencies=[Depends(reviewer)])
+    def upsert_sample(body: EvalSampleUpsertRequest) -> EvalSampleVersionRecord:
+        return evaluation.service.upsert_sample(body)
+
+    @api.patch("/samples/{sample_id}", dependencies=[Depends(reviewer)])
+    def patch_sample(sample_id: str, body: EvalSamplePatchRequest) -> EvalSampleVersionRecord:
+        return evaluation.service.patch_sample(sample_id, body)
+
+    @api.post("/samples/{sample_id}/verify-repro", dependencies=[Depends(reviewer)])
+    def verify_repro(sample_id: str, body: VerifyRepro) -> SampleReproResult:
+        return evaluation.service.verify_sample_repro(sample_id, body.sample_version)
+
+    @api.post("/datasets/freeze", dependencies=[Depends(reviewer)])
+    def freeze_dataset(body: DatasetFreezeRequest) -> DatasetReleaseRecord:
+        return evaluation.service.freeze_dataset_release(body)
+
+    @api.post("/runs")
+    def trigger_run(body: EvalTriggerRequest) -> EvalTriggerResponse:
+        return evaluation.trigger_run(body)
+
+    @api.get("/runs/{run_uuid}")
+    def get_run(run_uuid: str) -> EvalRunStatusResponse:
+        return evaluation.service.get_run_status(run_uuid)
+
+    @api.post("/runs/{run_uuid}/cancel", dependencies=[Depends(reviewer)])
+    def cancel_run(run_uuid: str) -> EvalRunStatusResponse:
+        return evaluation.service.cancel_run(run_uuid)
+
+    @api.post("/batches")
+    def submit_batch(body: BatchSubmit) -> BatchManifest:
+        return evaluation.create_batch(body)
+
+    @api.get("/batches")
+    def list_batches() -> list[BatchManifest]:
+        return evaluation.list_batches()
+
+    @api.get("/batches/{batch_run_id}")
+    def get_batch(batch_run_id: str) -> BatchDetail:
+        return evaluation.get_batch(batch_run_id)
+
+    router.include_router(api)
+    if settings.adapter_mode == "mock" and settings.adapter_modes["eval_service"] == "mock":
+
+        @router.get("/dev/mock-faults")
+        def read_mock_faults() -> EvalDemoMode:
+            return EvalDemoMode(eval_fast_demo_mode=bootstrap.eval_demo_mode(evaluation.service))
+
+        @router.post("/dev/mock-faults", dependencies=[Depends(reviewer)])
+        def set_mock_faults(body: EvalDemoMode) -> EvalDemoMode:
+            bootstrap.eval_demo_mode(evaluation.service, body.eval_fast_demo_mode)
+            return body
+
+    return router

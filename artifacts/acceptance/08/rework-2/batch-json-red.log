@@ -1,0 +1,79 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_batch_replay_json.py -q --tb=short
+FF..                                                                     [100%]
+=================================== FAILURES ===================================
+________ test_batch_replay_checks_nested_json_values[boolean-to-number] ________
+tests/evaluation/test_batch_replay_json.py:57: in test_batch_replay_checks_nested_json_values
+    assert conflict.status_code == 409, conflict.text
+E   AssertionError: {"batch_run_id":"replay","dataset_version":"replay","is_standard_release":true,"optimization_goal":"effectiveness","baseline_snapshot_id":null,"candidate_snapshot_id":null,"s8b_receipt_id":null,"s8b_passed":false,"s8b_generic_skill_sha256":null,"s8b_enterprise_bundle_sha256":null,"gate_rule_version":"v1","dataset_manifest_sha256":"0be14846f305ff6a4686c743fc864899285bc30a4e6a968f326ab711459a3bf1","baseline_skill_ref":{"model_id":null,"generic_skill_sha256":"d7a53566da0e2305b4a9aacb37043781f73bf4b1d667a26edc1d5a8589825eb7","skill_download_config":{"options":[{"name":"strict","value":true}],"platform":"mock"},"enterprise_bundle_sha256":"d7a53566da0e2305b4a9aacb37043781f73bf4b1d667a26edc1d5a8589825eb7"},"candidate_skill_ref":{"model_id":null,"generic_skill_sha256":"d7a53566da0e2305b4a9aacb37043781f73bf4b1d667a26edc1d5a8589825eb7","skill_download_config":{},"enterprise_bundle_sha256":"d7a53566da0e2305b4a9aacb37043781f73bf4b1d667a26edc1d5a8589825eb7"},"tag_query_rules":[{"filters":{},"repeats":1}],"frozen_samples":[{"sample_id":"replay","baseline_sample_version":1,"candidate_sample_version":1,"repeats":1,"is_policy_migrated":false,"is_must_pass":true,"product_id":"alpha","baseline_product_id":"alpha"}],"paired_runs":1,"total_executions":2,"estimated_container_hours":0.8333333333333334,"available_concurrency":4,"estimated_p95_minutes":30,"p95_estimation_basis":"heuristic_from_avg","gate_status":null,"gate_report_json":null,"created_at":"2026-12-07T12:49:58.006714Z","completed_at":null}
+E   assert 200 == 409
+E    +  where 200 = <Response [200 OK]>.status_code
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-07T12:49:58.008187+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "162074e9acd64bb79d63ca6b88201edc", "pid": 39485}
+{"time": "2026-12-07T12:49:58.008366+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39485}
+{"time": "2026-12-07T12:49:58.016319+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "565770ea11304652b9bc10ebd96bc1e4", "pid": 39485}
+{"time": "2026-12-07T12:49:58.016442+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39485}
+{"time": "2026-12-07T12:49:58.075276+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "3eaed4a88f6840df98847e767515a8a1", "pid": 39485}
+{"time": "2026-12-07T12:49:58.075422+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39485}
+{"time": "2026-12-07T12:49:58.081346+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/replay 200", "request_id": "44edf5b2f555444e8595850633ad509c", "pid": 39485}
+{"time": "2026-12-07T12:49:58.081471+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/replay \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39485}
+{"time": "2026-12-07T12:49:58.091520+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "d1589fba41b8404e94577da924ebf069", "pid": 39485}
+{"time": "2026-12-07T12:49:58.091667+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39485}
+{"time": "2026-12-07T12:49:58.100576+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "793c16b75f834d03942e38aae8cf994b", "pid": 39485}
+{"time": "2026-12-07T12:49:58.100725+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39485}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/datasets/freeze 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/batches 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/batches/replay 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/batches/replay "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/batches 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/batches 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 200 OK"
+________ test_batch_replay_checks_nested_json_values[number-to-boolean] ________
+tests/evaluation/test_batch_replay_json.py:57: in test_batch_replay_checks_nested_json_values
+    assert conflict.status_code == 409, conflict.text
+E   AssertionError: {"batch_run_id":"replay","dataset_version":"replay","is_standard_release":true,"optimization_goal":"effectiveness","baseline_snapshot_id":null,"candidate_snapshot_id":null,"s8b_receipt_id":null,"s8b_passed":false,"s8b_generic_skill_sha256":null,"s8b_enterprise_bundle_sha256":null,"gate_rule_version":"v1","dataset_manifest_sha256":"0be14846f305ff6a4686c743fc864899285bc30a4e6a968f326ab711459a3bf1","baseline_skill_ref":{"model_id":null,"generic_skill_sha256":"d7a53566da0e2305b4a9aacb37043781f73bf4b1d667a26edc1d5a8589825eb7","skill_download_config":{},"enterprise_bundle_sha256":"d7a53566da0e2305b4a9aacb37043781f73bf4b1d667a26edc1d5a8589825eb7"},"candidate_skill_ref":{"model_id":null,"generic_skill_sha256":"d7a53566da0e2305b4a9aacb37043781f73bf4b1d667a26edc1d5a8589825eb7","skill_download_config":{"options":[{"name":"strict","value":0}],"platform":"mock"},"enterprise_bundle_sha256":"d7a53566da0e2305b4a9aacb37043781f73bf4b1d667a26edc1d5a8589825eb7"},"tag_query_rules":[{"filters":{},"repeats":1}],"frozen_samples":[{"sample_id":"replay","baseline_sample_version":1,"candidate_sample_version":1,"repeats":1,"is_policy_migrated":false,"is_must_pass":true,"product_id":"alpha","baseline_product_id":"alpha"}],"paired_runs":1,"total_executions":2,"estimated_container_hours":0.8333333333333334,"available_concurrency":4,"estimated_p95_minutes":30,"p95_estimation_basis":"heuristic_from_avg","gate_status":null,"gate_report_json":null,"created_at":"2026-12-07T12:49:58.304163Z","completed_at":null}
+E   assert 200 == 409
+E    +  where 200 = <Response [200 OK]>.status_code
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-07T12:49:58.183446+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 39485}
+{"time": "2026-12-07T12:49:58.183531+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 39485}
+{"time": "2026-12-07T12:49:58.187883+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 39485}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-07T12:49:58.308372+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "3207d10140074addb3e024ea55edeb93", "pid": 39485}
+{"time": "2026-12-07T12:49:58.308510+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39485}
+{"time": "2026-12-07T12:49:58.315297+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "002df567962a4d77bf3c746a2f89e292", "pid": 39485}
+{"time": "2026-12-07T12:49:58.315514+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39485}
+{"time": "2026-12-07T12:49:58.370931+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "b0e3ffccad1d438c974ba2dd0cfd4c7f", "pid": 39485}
+{"time": "2026-12-07T12:49:58.371068+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39485}
+{"time": "2026-12-07T12:49:58.376791+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/replay 200", "request_id": "925e55efad4c4bea9a16e13cba1f1b70", "pid": 39485}
+{"time": "2026-12-07T12:49:58.376917+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/replay \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39485}
+{"time": "2026-12-07T12:49:58.388440+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "4e2bfdd616074f75ba13a25ea2a5b4ef", "pid": 39485}
+{"time": "2026-12-07T12:49:58.388575+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39485}
+{"time": "2026-12-07T12:49:58.398464+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "eca75d0fe16f4ab5a014a208d9136440", "pid": 39485}
+{"time": "2026-12-07T12:49:58.398594+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39485}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/datasets/freeze 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/batches 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/batches/replay 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/batches/replay "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/batches 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/batches 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[boolean-to-number]
+FAILED tests/evaluation/test_batch_replay_json.py::test_batch_replay_checks_nested_json_values[number-to-boolean]
+make: *** [test] Error 1

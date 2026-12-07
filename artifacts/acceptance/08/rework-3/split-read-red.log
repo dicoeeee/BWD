@@ -1,0 +1,23 @@
+cd backend && uv run --locked pytest -q -p bwd08_split_read tests/evaluation/test_freeze_concurrency.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+Isolated mutation: previous two-query freeze with FOR SHARE removed; membership read then admission reads the current head.
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+tests/evaluation/test_freeze_concurrency.py::test_full_freeze_never_omits_both_exchanged_active_members PASSED [ 50%]
+tests/evaluation/test_freeze_concurrency.py::test_full_freeze_does_not_borrow_repro_from_replacement_head FAILED [100%]
+
+=================================== FAILURES ===================================
+_________ test_full_freeze_does_not_borrow_repro_from_replacement_head _________
+tests/evaluation/test_freeze_concurrency.py:125: in test_full_freeze_does_not_borrow_repro_from_replacement_head
+    assert members(release) in (
+E   AssertionError: assert {('A', 1), ('C', 1)} in ({('A', 1), ('B', 1)}, {('A', 1), ('B', 1), ('C', 2)}, {('B', 1), ('C', 2)})
+E    +  where {('A', 1), ('C', 1)} = members(DatasetReleaseRecord(dataset_version='during', sample_manifest=(SampleRef(sample_id='A', sample_version=1), SampleRef(sample_id='C', sample_version=1)), manifest_sha256='e69f714953db3cf24e47e1015b4e5db4f5da31241e15f0b54a0798db29216170', notes=None, created_at=datetime.datetime(2026, 12, 7, 13, 32, 53, 929353, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC'))))
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_freeze_concurrency.py::test_full_freeze_does_not_borrow_repro_from_replacement_head
+========================= 1 failed, 1 passed in 0.43s ==========================
+make: *** [test] Error 1

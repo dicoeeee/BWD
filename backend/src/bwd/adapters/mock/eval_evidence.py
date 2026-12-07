@@ -2,7 +2,8 @@
 
 import hashlib
 import json
-from typing import Literal
+from collections.abc import Callable
+from typing import Any, Literal
 
 from bwd.kernel.dtos import HostVerificationReceipt, RepoFileRef
 from bwd.kernel.enums import (
@@ -12,6 +13,7 @@ from bwd.kernel.enums import (
     FakeFixRuleCode,
     FakeFixState,
     ManifestParseStatus,
+    PairedReplayCategory,
 )
 from bwd.kernel.models.legacy_eval import EvalRun
 from bwd.ports.eval_service import (
@@ -20,8 +22,8 @@ from bwd.ports.eval_service import (
     EvalTriggerRequest,
     RunFinding,
 )
-from bwd.ports.storage import ObjectStoragePort
 
+PutEvidence = Callable[[str, bytes], str]
 EvalMode = Literal[
     "normal",
     "unresolved",
@@ -43,11 +45,11 @@ def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def _store(storage: ObjectStoragePort, data: bytes, extension: str) -> str:
-    return storage.put_bytes(f"legacy_eval/evidence/{_sha(data)}.{extension}", data)
+def _store(put: PutEvidence, data: bytes, extension: str) -> str:
+    return put(f"legacy_eval/evidence/{_sha(data)}.{extension}", data)
 
 
-def _snapshot(storage: ObjectStoragePort, paths: list[str], mode: EvalMode) -> str:
+def _snapshot(put: PutEvidence, paths: list[str], mode: EvalMode) -> str:
     status = ["?? dirty.java"]
     fingerprints = {"dirty.java": _sha(b"old\n"), "pom.xml": _sha(b"old\n")}
     for path in paths:
@@ -61,7 +63,7 @@ def _snapshot(storage: ObjectStoragePort, paths: list[str], mode: EvalMode) -> s
         "status_porcelain": status,
         "source_fingerprints": fingerprints,
     }
-    return _store(storage, json.dumps(content, sort_keys=True).encode(), "json")
+    return _store(put, json.dumps(content, sort_keys=True).encode(), "json")
 
 
 def _diff(path: str, created: bool) -> str:
@@ -72,7 +74,7 @@ def _diff(path: str, created: bool) -> str:
 
 
 def _receipt(
-    storage: ObjectStoragePort, sample: EvalSampleVersionRecord, digest: str, mode: EvalMode
+    put: PutEvidence, sample: EvalSampleVersionRecord, digest: str, mode: EvalMode
 ) -> HostVerificationReceipt:
     fix = sample.expected_disposition == ExpectedDisposition.MUST_FIX
     if fix and mode not in ("normal", "manifest_omission"):
@@ -99,24 +101,49 @@ def _receipt(
         unit_test_count=12 if fix else None,
         baseline_test_count=12 if fix else None,
         same_test_suite_executed=fix,
-        pre_workspace_snapshot_uri=_snapshot(storage, [], "normal"),
-        post_workspace_snapshot_uri=_snapshot(storage, paths, mode),
+        pre_workspace_snapshot_uri=_snapshot(put, [], "normal"),
+        post_workspace_snapshot_uri=_snapshot(put, paths, mode),
         actual_modified_files=refs,
         parsed_manifest_files=manifest,
         manifest_parse_status=ManifestParseStatus.VALID if fix else ManifestParseStatus.VALID_EMPTY,
         candidate_diff_sha256=_sha(diff) if diff else None,
-        candidate_diff_uri=_store(storage, diff, "diff") if diff else None,
-        artifacts_uri=_store(storage, b"mock build passed\n" if fix else b"skip\n", "log"),
+        candidate_diff_uri=_store(put, diff, "diff") if diff else None,
+        artifacts_uri=_store(put, b"mock build passed\n" if fix else b"skip\n", "log"),
     )
+
+
+def _demo_sources(
+    request: EvalTriggerRequest, sample: EvalSampleVersionRecord
+) -> list[dict[str, Any]]:
+    # The seeded scenarios describe what each frozen arm actually loaded. Both arms
+    # retain their own snapshot and lineage so downstream replay can reconcile them.
+    tags = set(sample.custom_tags)
+    if PairedReplayCategory.SOURCE_UNKNOWN in tags:
+        return [{"case_source_id": "corp-wiki", "revision": None}]
+    known = (
+        PairedReplayCategory.BOTH_KNOWN in tags
+        or (request.arm == "candidate" and PairedReplayCategory.CANDIDATE_ONLY_KNOWN in tags)
+        or (request.arm == "baseline" and PairedReplayCategory.BASELINE_ONLY_KNOWN in tags)
+    )
+    if known and request.bwd_snapshot_id:
+        return [
+            {
+                "case_source_id": "bwd-kb",
+                "snapshot_id": request.bwd_snapshot_id,
+                "source_lineage_id": sample.lineage_id,
+            }
+        ]
+    return []
 
 
 def complete(
     run: EvalRun,
     sample: EvalSampleVersionRecord,
     request: EvalTriggerRequest,
-    storage: ObjectStoragePort,
+    put: PutEvidence,
     digest: str,
     mode: EvalMode,
+    fast_demo: bool,
 ) -> None:
     run.actual_sample_version = sample.sample_version
     run.actual_enterprise_bundle_sha256 = digest
@@ -128,14 +155,34 @@ def complete(
         run.duration_sec = 0
         run.token_usage = {"input_tokens": 0, "output_tokens": 0, "cache_read_tokens": 0}
         return
-    if request.bwd_snapshot_id:
+    if fast_demo:
+        run.actual_case_sources = _demo_sources(request, sample)
+        if (
+            mode == "normal"
+            and request.arm == "candidate"
+            and "demo_rule_triggered" in sample.custom_tags
+        ):
+            mode = (
+                "manifest_omission"
+                if sample.expected_disposition == ExpectedDisposition.MUST_FIX
+                else "staged_edit"
+            )
+    elif request.bwd_snapshot_id:
         run.actual_case_sources.append(
             {"case_source_id": "bwd-kb", "snapshot_id": request.bwd_snapshot_id}
         )
-    receipt = _receipt(storage, sample, digest, mode)
+    receipt = _receipt(put, sample, digest, mode)
     run.execution_status = "completed"
     run.duration_sec = round(sample.avg_duration_min * 60)
-    run.token_usage = {"input_tokens": 120, "output_tokens": 24, "cache_read_tokens": 12}
+    if fast_demo:
+        minutes = sample.avg_duration_min
+        run.token_usage = {
+            "input_tokens": round(minutes * 310),
+            "output_tokens": round(minutes * 64),
+            "cache_read_tokens": round(minutes * 112),
+        }
+    else:
+        run.token_usage = {"input_tokens": 120, "output_tokens": 24, "cache_read_tokens": 12}
     run.agent_outcome = receipt.agent_outcome
     run.host_receipt_version = receipt.receipt_schema_version
     run.host_receipt_json = receipt.model_dump(mode="json")

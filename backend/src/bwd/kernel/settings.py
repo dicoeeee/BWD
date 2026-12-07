@@ -83,6 +83,8 @@ class Settings(BaseSettings):
     fixtures_dir: Path = ROOT / "fixtures"
     eval_bundle_dir: Path = ROOT / ".local_runtime/bundles"
     eval_concurrency: int = Field(default=4, ge=1)
+    eval_cross_scenario_tag: str = Field(default="cross_scenario", min_length=1)
+    eval_fast_demo_mode: bool = False
     icode_bin: str = "icode"
     icode_agent: str = Field(default="default", min_length=1)
     run_live_icode_smoke: bool = False

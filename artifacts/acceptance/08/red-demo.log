@@ -1,0 +1,47 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_demo_pool.py -x
+F
+=================================== FAILURES ===================================
+_______________________ test_seeded_pool_and_fast_batch ________________________
+
+demo_targets = (Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_84c23b33b27e4e44982fa1e7eb86e661), <minio.api.Minio object at 0x10fa69fd0>, 'bwd-test-be264e10c1054993a13fb1b3ae58d8e9')
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-385/test_seeded_pool_and_fast_batc0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10fb107a0>
+
+    def test_seeded_pool_and_fast_batch(demo_targets, tmp_path, monkeypatch):
+        monkeypatch.setenv("BWD_DEMO_GIT_DIR", str(tmp_path))
+        subprocess.run(["make", "seed"], cwd=ROOT, check=True)
+        client = TestClient(create_app(), headers={"x-bwd-user": "reviewer"})
+        base = "/api/v1/eval"
+    
+        def post(path, body):
+            response = client.post(base + path, json=body)
+            assert response.is_success, response.text
+            return response.json()
+    
+        pool = client.get(base + "/samples").json()
+>       statuses = Counter(row["status"] for row in pool)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/evaluation/test_demo_pool.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/collections/__init__.py:607: in __init__
+    self.update(iterable, **kwds)
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/collections/__init__.py:699: in update
+    _count_elements(self, iterable)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <dict_keyiterator object at 0x10fb8a700>
+
+>   statuses = Counter(row["status"] for row in pool)
+                       ^^^^^^^^^^^^^
+E   TypeError: string indices must be integers, not 'str'
+
+tests/evaluation/test_demo_pool.py:24: TypeError
+----------------------------- Captured stdout call -----------------------------
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py
+Seed OK: 4 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 3 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_demo_pool.py::test_seeded_pool_and_fast_batch - ...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 18.84s
+make: *** [test] Error 1

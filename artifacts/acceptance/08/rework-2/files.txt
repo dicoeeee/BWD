@@ -1,0 +1,45 @@
+# 本轮实现
+backend/src/bwd/adapters/mock/eval_sample_history.py
+backend/src/bwd/adapters/mock/eval_samples.py
+backend/src/bwd/adapters/mock/eval_service_mock.py
+backend/src/bwd/domains/evaluation/_internal/batches.py
+
+# 回归测试与共享夹具
+backend/tests/contracts/test_eval_sample_lifecycle.py
+backend/tests/eval_fixtures.py
+backend/tests/evaluation/test_batch_replay_json.py
+backend/tests/evaluation/test_freeze_admission.py
+backend/tests/evaluation/test_legacy_repro_admission.py
+backend/tests/evaluation/test_sample_provenance.py
+
+# 契约与验收跟踪
+contracts/api.md
+contracts/ports.md
+tasks/08-eval-samples-tags-and-batch-manifest.md
+tasks/STATUS.md
+artifacts/acceptance/08/README.md
+artifacts/acceptance/08/files.txt
+
+# make openapi 再生校验
+contracts/api/openapi.json
+web/src/api/schema.d.ts
+
+# 本轮验收记录
+artifacts/acceptance/08/rework-2/README.md
+artifacts/acceptance/08/rework-2/arch-check.log
+artifacts/acceptance/08/rework-2/batch-json-numbers-red.log
+artifacts/acceptance/08/rework-2/batch-json-red.log
+artifacts/acceptance/08/rework-2/batch-json.log
+artifacts/acceptance/08/rework-2/evaluation.log
+artifacts/acceptance/08/rework-2/files.txt
+artifacts/acceptance/08/rework-2/freeze-red.log
+artifacts/acceptance/08/rework-2/freeze.log
+artifacts/acceptance/08/rework-2/migration-repro-red.log
+artifacts/acceptance/08/rework-2/migration-repro.log
+artifacts/acceptance/08/rework-2/openapi.log
+artifacts/acceptance/08/rework-2/pre-json-numeric-evaluation.log
+artifacts/acceptance/08/rework-2/pre-json-numeric-test.log
+artifacts/acceptance/08/rework-2/provenance-red.log
+artifacts/acceptance/08/rework-2/targeted.log
+artifacts/acceptance/08/rework-2/test.log
+artifacts/acceptance/08/rework-2/web-verify.log

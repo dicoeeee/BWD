@@ -1,0 +1,17 @@
+Compared contracts/api/openapi.json to 1408b89
+Existing paths: 22 all routes and responses preserved
+Existing schemas: 72 all preserved
+New paths and HTTP methods:
+  GET, POST /api/v1/dev/mock-faults
+  GET, POST /api/v1/eval/batches
+  GET /api/v1/eval/batches/{batch_run_id}
+  POST /api/v1/eval/datasets/freeze
+  POST /api/v1/eval/runs
+  GET /api/v1/eval/runs/{run_uuid}
+  POST /api/v1/eval/runs/{run_uuid}/cancel
+  GET, POST /api/v1/eval/samples
+  GET /api/v1/eval/samples/heatmap
+  POST /api/v1/eval/samples/query
+  PATCH /api/v1/eval/samples/{sample_id}
+  POST /api/v1/eval/samples/{sample_id}/verify-repro
+New schemas: 40

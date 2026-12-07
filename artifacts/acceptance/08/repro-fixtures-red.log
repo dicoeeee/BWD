@@ -1,0 +1,108 @@
+cd backend && uv run --locked pytest -q tests/contracts/test_eval_service.py -k requires_trusted_fixture
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_ test_repro_requires_trusted_fixture_for_input_and_image[fabricated_failure] __
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10ceb5400>
+storage = <bwd.adapters.mock.storage.MinioStorage object at 0x10ca12930>
+key = 'c4700dfd04d8485e97ef72e5ce662fcb', mode = 'fabricated_failure'
+
+    @pytest.mark.parametrize("mode", ["fabricated_failure", "wrong_image", "unrelated_source"])
+    def test_repro_requires_trusted_fixture_for_input_and_image(eval_api, storage, key, mode):
+        log = (ROOT / "fixtures/ba_and_mr_samples/alpha/failure.log").read_bytes()
+        data = log
+        image = "jdk11"
+        fingerprint = "release version 17"
+        if mode == "fabricated_failure":
+            fingerprint = "invented compile failure"
+            data = b"$ mvn verify\ninvented compile failure\nexit=1\n"
+        elif mode == "wrong_image":
+            image = "jdk21"
+        else:
+            data = json.dumps({"files": {"pom.xml": "<project/>"}, "failure_log": log.decode()}).encode()
+        uri = storage.put_bytes("incoming/claim", data)
+        request = sample(key, source_task_id="task", problem_input_uri=uri)
+        meta = request.repro_env_meta.model_copy(update={
+            "container_image_ref": image, "expected_failure_fingerprint": fingerprint,
+        })
+        version = eval_api.upsert_sample(request.model_copy(update={"repro_env_meta": meta}))
+        result = eval_api.verify_sample_repro(key, version.sample_version)
+>       assert (result.status, result.verified, result.repro_verified_at) == ("suspect_defect", False, None)
+E       AssertionError: assert (<EvalSampleS...timezone.utc)) == ('suspect_def..., False, None)
+E         
+E         At index 0 diff: <EvalSampleStatus.ACTIVE: 'active'> != 'suspect_defect'
+E         Use -v to get more diff
+
+tests/contracts/test_eval_service.py:488: AssertionError
+_____ test_repro_requires_trusted_fixture_for_input_and_image[wrong_image] _____
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10cfe3230>
+storage = <bwd.adapters.mock.storage.MinioStorage object at 0x10cf8bf20>
+key = 'cbe11e5edbe6486c918b0c6af0a2b86d', mode = 'wrong_image'
+
+    @pytest.mark.parametrize("mode", ["fabricated_failure", "wrong_image", "unrelated_source"])
+    def test_repro_requires_trusted_fixture_for_input_and_image(eval_api, storage, key, mode):
+        log = (ROOT / "fixtures/ba_and_mr_samples/alpha/failure.log").read_bytes()
+        data = log
+        image = "jdk11"
+        fingerprint = "release version 17"
+        if mode == "fabricated_failure":
+            fingerprint = "invented compile failure"
+            data = b"$ mvn verify\ninvented compile failure\nexit=1\n"
+        elif mode == "wrong_image":
+            image = "jdk21"
+        else:
+            data = json.dumps({"files": {"pom.xml": "<project/>"}, "failure_log": log.decode()}).encode()
+        uri = storage.put_bytes("incoming/claim", data)
+        request = sample(key, source_task_id="task", problem_input_uri=uri)
+        meta = request.repro_env_meta.model_copy(update={
+            "container_image_ref": image, "expected_failure_fingerprint": fingerprint,
+        })
+        version = eval_api.upsert_sample(request.model_copy(update={"repro_env_meta": meta}))
+        result = eval_api.verify_sample_repro(key, version.sample_version)
+>       assert (result.status, result.verified, result.repro_verified_at) == ("suspect_defect", False, None)
+E       AssertionError: assert (<EvalSampleS...timezone.utc)) == ('suspect_def..., False, None)
+E         
+E         At index 0 diff: <EvalSampleStatus.ACTIVE: 'active'> != 'suspect_defect'
+E         Use -v to get more diff
+
+tests/contracts/test_eval_service.py:488: AssertionError
+__ test_repro_requires_trusted_fixture_for_input_and_image[unrelated_source] ___
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10d013b90>
+storage = <bwd.adapters.mock.storage.MinioStorage object at 0x10d010470>
+key = '9af0475541b647a38101c5000fcea960', mode = 'unrelated_source'
+
+    @pytest.mark.parametrize("mode", ["fabricated_failure", "wrong_image", "unrelated_source"])
+    def test_repro_requires_trusted_fixture_for_input_and_image(eval_api, storage, key, mode):
+        log = (ROOT / "fixtures/ba_and_mr_samples/alpha/failure.log").read_bytes()
+        data = log
+        image = "jdk11"
+        fingerprint = "release version 17"
+        if mode == "fabricated_failure":
+            fingerprint = "invented compile failure"
+            data = b"$ mvn verify\ninvented compile failure\nexit=1\n"
+        elif mode == "wrong_image":
+            image = "jdk21"
+        else:
+            data = json.dumps({"files": {"pom.xml": "<project/>"}, "failure_log": log.decode()}).encode()
+        uri = storage.put_bytes("incoming/claim", data)
+        request = sample(key, source_task_id="task", problem_input_uri=uri)
+        meta = request.repro_env_meta.model_copy(update={
+            "container_image_ref": image, "expected_failure_fingerprint": fingerprint,
+        })
+        version = eval_api.upsert_sample(request.model_copy(update={"repro_env_meta": meta}))
+        result = eval_api.verify_sample_repro(key, version.sample_version)
+>       assert (result.status, result.verified, result.repro_verified_at) == ("suspect_defect", False, None)
+E       AssertionError: assert (<EvalSampleS...timezone.utc)) == ('suspect_def..., False, None)
+E         
+E         At index 0 diff: <EvalSampleStatus.ACTIVE: 'active'> != 'suspect_defect'
+E         Use -v to get more diff
+
+tests/contracts/test_eval_service.py:488: AssertionError
+=========================== short test summary info ============================
+FAILED tests/contracts/test_eval_service.py::test_repro_requires_trusted_fixture_for_input_and_image[fabricated_failure]
+FAILED tests/contracts/test_eval_service.py::test_repro_requires_trusted_fixture_for_input_and_image[wrong_image]
+FAILED tests/contracts/test_eval_service.py::test_repro_requires_trusted_fixture_for_input_and_image[unrelated_source]
+3 failed, 24 deselected in 0.30s
+make: *** [test] Error 1

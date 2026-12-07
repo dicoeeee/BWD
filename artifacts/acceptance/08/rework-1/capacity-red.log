@@ -1,0 +1,92 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_migration_capacity.py --tb=short
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+__ test_migration_capacity_matches_dispatched_arms[slow-baseline-bounds-p95] ___
+tests/evaluation/test_migration_capacity.py:84: in test_migration_capacity_matches_dispatched_arms
+    assert result["estimated_container_hours"] == pytest.approx(total_minutes / 60)
+E   assert 2.3333333333333335 == 3.5 ± 3.5e-06
+E     
+E     comparison failed
+E     Obtained: 2.3333333333333335
+E     Expected: 3.5 ± 3.5e-06
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-07T12:17:34.623981+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "12117f5d3fd54f2589fcd8fe5d3ab0d2", "pid": 19416}
+{"time": "2026-12-07T12:17:34.624185+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 19416}
+{"time": "2026-12-07T12:17:34.634643+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "5164200a2bb24308945810574473d2c7", "pid": 19416}
+{"time": "2026-12-07T12:17:34.634804+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 19416}
+{"time": "2026-12-07T12:17:34.642730+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "8ff72b43810f4d30b00987d99e3b5f19", "pid": 19416}
+{"time": "2026-12-07T12:17:34.642869+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 19416}
+{"time": "2026-12-07T12:17:34.649277+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "485a8736036d4d23bd985f2a42ff75cb", "pid": 19416}
+{"time": "2026-12-07T12:17:34.649392+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 19416}
+{"time": "2026-12-07T12:17:34.660688+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples/query 200", "request_id": "704118628682407f9086723288caf814", "pid": 19416}
+{"time": "2026-12-07T12:17:34.660831+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples/query \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 19416}
+{"time": "2026-12-07T12:17:34.797409+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "8561158cd9a64e29add092deda2be4ea", "pid": 19416}
+{"time": "2026-12-07T12:17:34.797552+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 19416}
+{"time": "2026-12-07T12:17:34.802476+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/measured 200", "request_id": "170348926a8e46dbb366e43539ca41db", "pid": 19416}
+{"time": "2026-12-07T12:17:34.802596+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/measured \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 19416}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/datasets/freeze 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/samples/query 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples/query "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/batches 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/batches/measured 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/batches/measured "HTTP/1.1 200 OK"
+____ test_migration_capacity_matches_dispatched_arms[total-load-bounds-p95] ____
+tests/evaluation/test_migration_capacity.py:84: in test_migration_capacity_matches_dispatched_arms
+    assert result["estimated_container_hours"] == pytest.approx(total_minutes / 60)
+E   assert 3.8333333333333335 == 3.3333333333333335 ± 3.3e-06
+E     
+E     comparison failed
+E     Obtained: 3.8333333333333335
+E     Expected: 3.3333333333333335 ± 3.3e-06
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-07T12:17:34.928642+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 19416}
+{"time": "2026-12-07T12:17:34.928730+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 19416}
+{"time": "2026-12-07T12:17:34.933603+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 19416}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-07T12:17:35.057059+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "9546e98dea5147019e52ce18becbfe23", "pid": 19416}
+{"time": "2026-12-07T12:17:35.057204+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 19416}
+{"time": "2026-12-07T12:17:35.067061+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "8a27ffbaecdd48d58e9b99a869af1e26", "pid": 19416}
+{"time": "2026-12-07T12:17:35.067177+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 19416}
+{"time": "2026-12-07T12:17:35.075492+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "114f1ef7759846d6b39c00d662c05161", "pid": 19416}
+{"time": "2026-12-07T12:17:35.075698+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 19416}
+{"time": "2026-12-07T12:17:35.082349+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "370aa52a010d45118241c032fcd3f775", "pid": 19416}
+{"time": "2026-12-07T12:17:35.082480+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 19416}
+{"time": "2026-12-07T12:17:35.091951+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples/query 200", "request_id": "fdbd9ac8e5e1483c87dc7bc2997b63ed", "pid": 19416}
+{"time": "2026-12-07T12:17:35.092092+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples/query \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 19416}
+{"time": "2026-12-07T12:17:35.257063+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "492ce236438a47d8a885244baba333f4", "pid": 19416}
+{"time": "2026-12-07T12:17:35.257199+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 19416}
+{"time": "2026-12-07T12:17:35.262650+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/measured 200", "request_id": "f9109355e94744bb89ccba289aa2b106", "pid": 19416}
+{"time": "2026-12-07T12:17:35.262777+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/measured \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 19416}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/datasets/freeze 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/samples/query 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples/query "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/batches 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/batches/measured 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/batches/measured "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_migration_capacity.py::test_migration_capacity_matches_dispatched_arms[slow-baseline-bounds-p95]
+FAILED tests/evaluation/test_migration_capacity.py::test_migration_capacity_matches_dispatched_arms[total-load-bounds-p95]
+2 failed in 0.86s
+make: *** [test] Error 1

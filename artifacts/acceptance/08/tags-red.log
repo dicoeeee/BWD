@@ -1,0 +1,34 @@
+cd backend && uv run --locked pytest -q tests/contracts/test_eval_service.py -k tag_groups
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_tag_groups_combine_and_or_and_explicit_tag_membership __________
+
+eval_api = <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10da9f230>
+key = 'a04976d4ff1a487bac60943d872b6fc9'
+
+    def test_tag_groups_combine_and_or_and_explicit_tag_membership(eval_api, key):
+        active(eval_api, key, custom_tags=["smoke", "nightly"])
+        active(eval_api, key + "-py", language="python", build_tool="pip", custom_tags=["other"])
+        release = DatasetFreezeRequest(dataset_version=key, sample_ids=[key, key + "-py"])
+        eval_api.freeze_dataset_release(release)
+        filters = sample(key).model_dump(
+            mode="json",
+            include={"language", "build_tool", "eval_category_code", "difficulty", "entry_scenario",
+                     "expected_disposition", "product_id", "is_must_pass"},
+        )
+        filters.update(language=["java", "cpp"], custom_tags={"in": ["absent", "smoke"]})
+>       result = eval_api.query_samples(SampleTagQueryRequest(dataset_version=key, rules=[
+            {"filters": filters, "repeats": 3},
+            {"filters": {"custom_tags": ["smoke", "nightly"]}, "repeats": 2},
+            {"filters": {"language": "python"}, "repeats": 1},
+        ]))
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for SampleTagQueryRequest
+E       rules.0.filters
+E         Value error, Invalid tag filter: custom_tags [type=value_error, input_value={'product_id': 'alpha', '...': ['absent', 'smoke']}}, input_type=dict]
+E           For further information visit https://errors.pydantic.dev/2.14/v/value_error
+
+tests/contracts/test_eval_service.py:428: ValidationError
+=========================== short test summary info ============================
+FAILED tests/contracts/test_eval_service.py::test_tag_groups_combine_and_or_and_explicit_tag_membership
+1 failed, 23 deselected in 0.26s
+make: *** [test] Error 1

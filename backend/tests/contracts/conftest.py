@@ -78,3 +78,8 @@ def fail_repro(monkeypatch, eval_api):
         monkeypatch.setattr(eval_api, "repro_failed", failed)
 
     return apply
+
+
+@pytest.fixture
+def key():
+    return uuid4().hex

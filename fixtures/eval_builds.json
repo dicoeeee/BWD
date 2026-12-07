@@ -1,0 +1,66 @@
+[
+  {
+    "language": "java",
+    "category": "build/toolchain",
+    "file": "pom.xml",
+    "before": "<maven.compiler.release>21</maven.compiler.release>",
+    "command": "mvn verify",
+    "error": "release version 21 not supported"
+  },
+  {
+    "language": "cpp",
+    "category": "build/toolchain",
+    "file": "CMakeLists.txt",
+    "before": "set(CMAKE_CXX_STANDARD 17)",
+    "command": "cmake --build build && ctest --test-dir build",
+    "error": "std::span is not a member of std"
+  },
+  {
+    "language": "python",
+    "category": "build/dependency-resolution",
+    "file": "pyproject.toml",
+    "before": "requires-python = \">=3.12\"",
+    "command": "uv sync --locked && uv run pytest",
+    "error": "Requires-Python >=3.12 conflicts with matrix 3.11"
+  },
+  {
+    "language": "go",
+    "category": "build/dependency-resolution",
+    "file": "go.mod",
+    "before": "go 1.23",
+    "command": "go test ./...",
+    "error": "go.mod requires go >= 1.23"
+  },
+  {
+    "language": "java",
+    "category": "build/dependency-resolution",
+    "file": "pom.xml",
+    "before": "<dependency><groupId>demo</groupId><artifactId>codec</artifactId><version>0.9</version></dependency>",
+    "command": "mvn verify",
+    "error": "Could not resolve artifact demo:codec:jar:0.9"
+  },
+  {
+    "language": "cpp",
+    "category": "build/dependency-resolution",
+    "file": "CMakeLists.txt",
+    "before": "find_package(fmt 12 REQUIRED)",
+    "command": "cmake -S . -B build",
+    "error": "Could not find a configuration file for package fmt matching version 12"
+  },
+  {
+    "language": "python",
+    "category": "build/toolchain",
+    "file": ".python-version",
+    "before": "3.11",
+    "command": "python -m compileall src",
+    "error": "SyntaxError: type parameter syntax requires Python 3.12"
+  },
+  {
+    "language": "go",
+    "category": "build/toolchain",
+    "file": "go.mod",
+    "before": "toolchain go1.24.0",
+    "command": "go build ./...",
+    "error": "requested Go toolchain go1.24.0 is unavailable in the offline image"
+  }
+]

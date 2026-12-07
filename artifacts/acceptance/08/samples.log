@@ -1,0 +1,43 @@
+cd backend && uv run --locked pytest -q tests/contracts/test_eval_service.py tests/evaluation/test_http.py -vv
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 32 items
+
+tests/contracts/test_eval_service.py::test_version_freeze_heatmap_soft_delete_and_repro PASSED [  3%]
+tests/contracts/test_eval_service.py::test_api3_dedup_and_weighted_capacity PASSED [  6%]
+tests/contracts/test_eval_service.py::test_api1_legacy_and_api2_verified_cost_and_version PASSED [  9%]
+tests/contracts/test_eval_service.py::test_concurrent_batch_idempotency_and_payload_conflict PASSED [ 12%]
+tests/contracts/test_eval_service.py::test_actual_bundle_is_measured PASSED [ 15%]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[normal] PASSED [ 18%]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[unresolved] PASSED [ 21%]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[untracked_source] PASSED [ 25%]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[staged_edit] PASSED [ 28%]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[changed_untracked] PASSED [ 31%]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[unauthorized_commit] PASSED [ 34%]
+tests/contracts/test_eval_service.py::test_anti_01_baseline_infra_retry_and_candidate_manifest_omission PASSED [ 37%]
+tests/contracts/test_eval_service.py::test_entire_sql_exchange_is_legacy_only PASSED [ 40%]
+tests/contracts/test_eval_service.py::test_production_sample_requires_verified_repro PASSED [ 43%]
+tests/contracts/test_eval_service.py::test_failed_retry_keeps_original_attempt_effective PASSED [ 46%]
+tests/contracts/test_eval_service.py::test_production_edit_inherits_source_and_requires_fresh_reproduction PASSED [ 50%]
+tests/contracts/test_eval_service.py::test_frozen_input_bytes_and_repro_observation PASSED [ 53%]
+tests/contracts/test_eval_service.py::test_production_repro_disagrees_with_observed_failure[$ mvn verify\ncompiler error\nexit=0\n] PASSED [ 56%]
+tests/contracts/test_eval_service.py::test_production_repro_disagrees_with_observed_failure[$ another command\ncompiler error\nexit=1\n] PASSED [ 59%]
+tests/contracts/test_eval_service.py::test_production_repro_disagrees_with_observed_failure[$ mvn verify\nconnection timeout\nexit=1\n] PASSED [ 62%]
+tests/contracts/test_eval_service.py::test_production_repro_disagrees_with_observed_failure[no observed exit] PASSED [ 65%]
+tests/contracts/test_eval_service.py::test_patch_only_changes_supplied_fields_and_serializes_concurrent_edits PASSED [ 68%]
+tests/contracts/test_eval_service.py::test_tag_groups_combine_and_or_and_explicit_tag_membership PASSED [ 71%]
+tests/contracts/test_eval_service.py::test_foreign_bundle_rejected_and_repro_metadata_change_needs_fresh_check PASSED [ 75%]
+tests/contracts/test_eval_service.py::test_repro_requires_trusted_fixture_for_input_and_image[fabricated_failure] PASSED [ 78%]
+tests/contracts/test_eval_service.py::test_repro_requires_trusted_fixture_for_input_and_image[wrong_image] PASSED [ 81%]
+tests/contracts/test_eval_service.py::test_repro_requires_trusted_fixture_for_input_and_image[unrelated_source] PASSED [ 84%]
+tests/contracts/test_eval_service.py::test_repro_reads_the_complete_versioned_source_layout[easy] PASSED [ 87%]
+tests/contracts/test_eval_service.py::test_repro_reads_the_complete_versioned_source_layout[medium] PASSED [ 90%]
+tests/contracts/test_eval_service.py::test_repro_reads_the_complete_versioned_source_layout[hard] PASSED [ 93%]
+tests/evaluation/test_http.py::test_eval_routes_are_exported_and_mock_control_is_local PASSED [ 96%]
+tests/evaluation/test_http.py::test_eval_service_http_contract PASSED    [100%]
+
+============================== 32 passed in 3.53s ==============================
