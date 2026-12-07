@@ -1,7 +1,7 @@
 # 08: Eval Multi-Tag Query, Repro Admission & Immutable Batch Manifest (M3)
 
 - **Milestone**: M3 · Evaluation Engineering & Gate
-- **Blocked by**: `05: T+3~7+ Human Diff Backfill, S2 Multi-Label Signals & ANTI-02 Gate`, `07: KB 5-Filter Retrieval, Local Embed/Rerank, Dual Toolbox CLI/MCP & ANTI-03`
+- **Blocked by**: `05: T+3~7+ Human Diff Backfill, S2 Multi-Label Signals & ANTI-02 Gate`, `07: KB 5-Filter Retrieval, Local Embed/Rerank, Agent HTTP Tools & ANTI-03`
 - **Status**: `ready-for-agent`
 - **Context to Read**: `AGENTS.md`, `contracts/db/schema.sql` (§3), `contracts/api.md` (§4), `contracts/ports.md` (§4), `01_phase1_design/BWD_评测工程与既有评测服务收编改造方案.md` (§3.3, §3.4, §4.1)
 

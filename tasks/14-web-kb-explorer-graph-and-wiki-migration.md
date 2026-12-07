@@ -1,7 +1,7 @@
 # 14: Web Menu ② Knowledge Search, AntV G6 v5 Subgraph Explorer & Wiki Migration (M5)
 
 - **Milestone**: M5 · Unified BWD Web SPA
-- **Blocked by**: `07: KB 5-Filter Retrieval, Local Embed/Rerank, Dual Toolbox CLI/MCP & ANTI-03`, `13: Web Design System Shell, ?embed=1, Menu ① Overview & Menu ⑤ Task Audit`
+- **Blocked by**: `07: KB 5-Filter Retrieval, Local Embed/Rerank, Agent HTTP Tools & ANTI-03`, `13: Web Design System Shell, ?embed=1, Menu ① Overview & Menu ⑤ Task Audit`
 - **Status**: `ready-for-agent`
 - **Context to Read**: `AGENTS.md`, `web/DESIGN_SYSTEM.md` (§4.1, §4.2, §5), `contracts/api.md` (§3), `01_phase1_design/BWD_知识库与案例库存储展示设计方案.md` (§6)
 

@@ -1,7 +1,7 @@
 # 10: Workbench Attribution Cards, Fingerprint Reuse & Scheme-3 Pattern Library (M4)
 
 - **Milestone**: M4 · Skill Evolution Workbench & Release
-- **Blocked by**: `05: T+3~7+ Human Diff Backfill, S2 Multi-Label Signals & ANTI-02 Gate`, `07: KB 5-Filter Retrieval, Local Embed/Rerank, Dual Toolbox CLI/MCP & ANTI-03`
+- **Blocked by**: `05: T+3~7+ Human Diff Backfill, S2 Multi-Label Signals & ANTI-02 Gate`, `07: KB 5-Filter Retrieval, Local Embed/Rerank, Agent HTTP Tools & ANTI-03`
 - **Status**: `ready-for-agent`
 - **Context to Read**: `AGENTS.md`, `contracts/db/schema.sql` (§4), `contracts/enums.md` (§2), `contracts/ports.md` (§6), `contracts/api.md` (§3, §5), `01_phase1_design/BWD_自愈Skill演进工作台设计方案.md` (§4.2–§4.4, §5)
 

@@ -20,7 +20,7 @@
 ## 3. Architectural Invariants (Non-Negotiable)
 
 1. **Strict unidirectional layers in both apps** (verified by `make arch-check`):
-   - `backend/`: `apps/` → `domains/` → `ports/` → `kernel/`. From outside `adapters/`, **only `backend/src/bwd/apps/bootstrap.py`** (and `tests/`) may directly import `adapters/` (blocking both direct `apps.api → adapters` and bypass chains like `apps.api → apps.helpers → adapters`); `domains/` has zero direct or transitive dependency on `adapters/`; `adapters/` never imports `domains/` or `apps/`; `ports/` never imports `adapters/`; `apps/cli/` (`bwd kb`) is a lightweight pure HTTP/MCP client that never imports `bootstrap`, `domains`, SQLAlchemy, or ONNX.
+   - `backend/`: `apps/` → `domains/` → `ports/` → `kernel/`. From outside `adapters/`, **only `backend/src/bwd/apps/bootstrap.py`** (and `tests/`) may directly import `adapters/` (blocking both direct `apps.api → adapters` and bypass chains like `apps.api → apps.helpers → adapters`); `domains/` has zero direct or transitive dependency on `adapters/`; `adapters/` never imports `domains/` or `apps/`; `ports/` never imports `adapters/`; `apps/cli/` is kept as an empty reserved stub (and by arch guard must never import `bootstrap`, `domains`, SQLAlchemy, or ONNX).
    - `web/`: `src/app/` → `src/features/` → `src/components/` → `src/api/` & `src/lib/`.
 2. **Deep, isolated domain modules**:
    - Five backend domains: `collector`, `kb`, `evaluation`, `workbench`, `release`. Each exposes one small public `facade.py` and keeps private code under `domains/<x>/_internal/`. Cross-domain code imports only another domain's `facade.py` (following `{release, workbench} > evaluation > {kb, collector}`) or `kernel/` types, never `_internal/` modules.
