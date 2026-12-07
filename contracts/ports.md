@@ -134,6 +134,13 @@ class EvalServicePort(Protocol):
         actual_enterprise_bundle_sha256, duration_sec, token_usage (input/output/cache_read),
         actual_case_sources, AND compact versioned HostVerificationReceipt (v1.0)."""
         ...
+
+    def list_batch_runs(self, batch_run_id: str) -> list[EvalRunStatusResponse]:
+        """Read-only listing of ALL attempts in a batch (incl. arm, sample_id, repeat_idx,
+        attempt_seq, is_effective_attempt, and superseded prior attempts) so Ticket 09 can
+        restrict effectiveness stats to is_effective_attempt=True while scanning ALL executed
+        candidate attempts and isolating baseline hits by arm."""
+        ...
 ```
 
 ### Compact Versioned `HostVerificationReceipt` (`receipt_schema_version = "1.0"`)
@@ -143,9 +150,9 @@ Large build logs & full diffs stay in `ObjectStoragePort` referenced by URI; the
 - `actual_enterprise_bundle_sha256: str` (canonical digest from `kernel/digests.py`; distinct from S8b's `generic_skill_sha256`)
 - `build_exit_code: int | None`, `unit_test_passed: bool | None`, `unit_test_count: int | None`, `baseline_test_count: int | None`, `same_test_suite_executed: bool`
 - `actual_route: ExpectedRoute | None`, `agent_outcome: AgentReportOutcome | None`
-- `pre_workspace_snapshot_uri: str | None`, `post_workspace_snapshot_uri: str | None`
+- `pre_workspace_snapshot_uri: str | None`, `post_workspace_snapshot_uri: str | None` *(JSON payload supports per-repo entries: `repo_id`, `head`, Git index/staging state, `status_porcelain`, `diff_head` digest, and controlled source file fingerprints)*
 - `actual_modified_files: list[RepoFileRef]`, `parsed_manifest_files: list[RepoFileRef]`, `manifest_parse_status: ManifestParseStatus`
-- `candidate_diff_sha256: str | None`, `candidate_diff_uri: str | None`, `artifacts_uri: str | None`
+- `candidate_diff_sha256: str | None`, `candidate_diff_uri: str | None`, `artifacts_uri: str | None` *(optional backward-compatible fields or structured bundle under `artifacts_uri` locate the raw manifest file and bound enterprise output spec for local readback verification without changing `schema.sql`)*
 
 ---
 
