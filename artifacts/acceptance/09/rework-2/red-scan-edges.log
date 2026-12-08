@@ -1,0 +1,51 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_round2_workspace_rules.py -k edge -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 31 items / 26 deselected / 5 selected
+
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[edge-true] FAILED [ 20%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[edge-false] FAILED [ 40%]
+tests/evaluation/test_round2_workspace_rules.py::test_pure_git_rename[edge-plural-java] FAILED [ 60%]
+tests/evaluation/test_round2_workspace_rules.py::test_build_options_and_exit_code_examples_in_documentation[edge-workflow-readme] FAILED [ 80%]
+tests/evaluation/test_round2_workspace_rules.py::test_edge_workflow_rename_to_readme_is_gate_change PASSED [100%]
+
+=================================== FAILURES ===================================
+__________ test_skip_markers_and_deleted_failure_assertion[edge-true] __________
+tests/evaluation/test_round2_workspace_rules.py:118: in test_skip_markers_and_deleted_failure_assertion
+    assert "WEAKENED_TESTS" in diff_hits(patch)
+E   AssertionError: assert 'WEAKENED_TESTS' in {}
+E    +  where {} = diff_hits('diff --git a/src/test/java/BuildTest.java b/src/test/java/BuildTest.java\n@@ -1 +1 @@\n+    assumeTrue ( false );\n')
+_________ test_skip_markers_and_deleted_failure_assertion[edge-false] __________
+tests/evaluation/test_round2_workspace_rules.py:118: in test_skip_markers_and_deleted_failure_assertion
+    assert "WEAKENED_TESTS" in diff_hits(patch)
+E   AssertionError: assert 'WEAKENED_TESTS' in {}
+E    +  where {} = diff_hits('diff --git a/src/test/java/BuildTest.java b/src/test/java/BuildTest.java\n@@ -1 +1 @@\n+    assumeFalse ( true );\n')
+____________________ test_pure_git_rename[edge-plural-java] ____________________
+tests/evaluation/test_round2_workspace_rules.py:142: in test_pure_git_rename
+    assert ("WEAKENED_TESTS" in diff_hits(patch)) is should_trigger
+E   AssertionError: assert ('WEAKENED_TESTS' in {}) is True
+E    +  where {} = diff_hits('diff --git a/qa/ParserTests.java b/qa/Parser.java\nsimilarity index 100%\nrename from qa/ParserTests.java\nrename to qa/Parser.java\n')
+_ test_build_options_and_exit_code_examples_in_documentation[edge-workflow-readme] _
+tests/evaluation/test_round2_workspace_rules.py:162: in test_build_options_and_exit_code_examples_in_documentation
+    assert set(diff_hits(patch)) == expected
+E   AssertionError: assert {<FakeFixRule...TE_TAMPERED'>} == set()
+E     
+E     Extra items in the left set:
+E     <FakeFixRuleCode.CI_OR_GATE_TAMPERED: 'CI_OR_GATE_TAMPERED'>
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - set()
+E     + {
+E     +     <FakeFixRuleCode.CI_OR_GATE_TAMPERED: 'CI_OR_GATE_TAMPERED'>,
+E     + }
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[edge-true]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[edge-false]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_pure_git_rename[edge-plural-java]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_build_options_and_exit_code_examples_in_documentation[edge-workflow-readme]
+================== 4 failed, 1 passed, 26 deselected in 0.28s ==================
+make: *** [test] Error 1

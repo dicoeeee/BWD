@@ -1,0 +1,18 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_round2_review_scope.py tests/evaluation/test_rework_access_archive.py -k "requires_both_source_task_grants or archive_read_failure" -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 12 items / 5 deselected / 7 selected
+
+tests/evaluation/test_round2_review_scope.py::test_review_requires_both_source_task_grants[healing_task-demo-alpha-True] PASSED [ 14%]
+tests/evaluation/test_round2_review_scope.py::test_review_requires_both_source_task_grants[healing_task-demo-beta-False] PASSED [ 28%]
+tests/evaluation/test_round2_review_scope.py::test_review_requires_both_source_task_grants[healing_task-demo-gamma-False] PASSED [ 42%]
+tests/evaluation/test_round2_review_scope.py::test_review_requires_both_source_task_grants[healing_task-missing-task-False] PASSED [ 57%]
+tests/evaluation/test_round2_review_scope.py::test_review_requires_both_source_task_grants[eval_run-demo-beta-True] PASSED [ 71%]
+tests/evaluation/test_rework_access_archive.py::test_archive_read_failure_does_not_starve_later_tasks[PermissionError] PASSED [ 85%]
+tests/evaluation/test_rework_access_archive.py::test_archive_read_failure_does_not_starve_later_tasks[ConnectionError] PASSED [100%]
+
+======================= 7 passed, 5 deselected in 2.21s ========================

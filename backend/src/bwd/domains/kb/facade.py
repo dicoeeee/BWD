@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.digests import validate_repo_id
 from bwd.kernel.errors import ForbiddenError, NotFoundError
-from bwd.kernel.models.kb import KbSnapshot
+from bwd.kernel.models.kb import KbBlob, KbSnapshot, KbSnapshotBlob
 from bwd.ports.kb_git import GitCommitReceipt, KbGitPort, PromotionPrReceipt
 
 from ._internal import graph_query, indexer, items
@@ -185,3 +185,25 @@ class KnowledgeBase:
         if repo not in self.repo_ids:
             raise NotFoundError("KB repository not found")
         return items.historical_diff(self.git, who, repo, node, from_sha, to_sha)
+
+
+def visible_lineage_case(
+    db: Session, snapshot_id: str, lineage: str, caller: TrustedCallerIdentity
+) -> bool | None:
+    """A missing snapshot has unknown coverage. Apply the Agent read filters to ready ones."""
+    try:
+        ready_snapshot(db, snapshot_id)
+    except NotFoundError:
+        return None
+    member = KbSnapshotBlob
+    case = (
+        select(member.node_id)
+        .join(KbBlob, graph_query.content_key())
+        .where(
+            member.snapshot_id == snapshot_id,
+            member.node_type == "case",
+            graph_query.visible(caller),
+            KbBlob.source_lineage_id == lineage,
+        )
+    )
+    return db.scalar(select(case.exists()))

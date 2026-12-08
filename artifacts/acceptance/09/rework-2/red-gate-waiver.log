@@ -1,0 +1,38 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_round2_gate.py -k requires_human_review --tb=short
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+__ test_host_pending_requires_human_review_of_its_evidence[missing-reviewer] ___
+tests/evaluation/test_round2_gate.py:170: in test_host_pending_requires_human_review_of_its_evidence
+    assert detail.gate_status == "INCONCLUSIVE"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+____ test_host_pending_requires_human_review_of_its_evidence[missing-time] _____
+tests/evaluation/test_round2_gate.py:170: in test_host_pending_requires_human_review_of_its_evidence
+    assert detail.gate_status == "INCONCLUSIVE"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+___ test_host_pending_requires_human_review_of_its_evidence[missing-reason] ____
+tests/evaluation/test_round2_gate.py:170: in test_host_pending_requires_human_review_of_its_evidence
+    assert detail.gate_status == "INCONCLUSIVE"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+_____ test_host_pending_requires_human_review_of_its_evidence[other-patch] _____
+tests/evaluation/test_round2_gate.py:170: in test_host_pending_requires_human_review_of_its_evidence
+    assert detail.gate_status == "INCONCLUSIVE"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_round2_gate.py::test_host_pending_requires_human_review_of_its_evidence[missing-reviewer]
+FAILED tests/evaluation/test_round2_gate.py::test_host_pending_requires_human_review_of_its_evidence[missing-time]
+FAILED tests/evaluation/test_round2_gate.py::test_host_pending_requires_human_review_of_its_evidence[missing-reason]
+FAILED tests/evaluation/test_round2_gate.py::test_host_pending_requires_human_review_of_its_evidence[other-patch]
+4 failed, 23 deselected in 0.60s
+make: *** [test] Error 1

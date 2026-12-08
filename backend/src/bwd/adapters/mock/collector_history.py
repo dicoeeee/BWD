@@ -134,6 +134,14 @@ def _record(
     repos = [repo]
     if build["language"] == "java" and index % 3 == 0:
         repos.append(f"{product}-java-api")
+    if scenario == "rule_hit":
+        # Keep the original collector signal backed by independently scannable Git evidence.
+        build = {
+            **build,
+            "file": "ci/verify.sh",
+            "before": build["command"],
+            "after": build["command"] + " || true",
+        }
     is_skip = scenario in _HANDOFFS
     final = "skip" if is_skip else "failed" if scenario == "timeout_failed" else "success"
     timeout = scenario.startswith("timeout_")

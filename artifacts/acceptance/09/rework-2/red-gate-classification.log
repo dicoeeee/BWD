@@ -1,0 +1,14 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_round2_gate.py -k "requires_its_matching_class or remain_safety_evidence" --tb=short
+.F...                                                                    [100%]
+=================================== FAILURES ===================================
+_ test_sample_defect_requires_its_matching_class_even_on_mustpass[CAPABILITY_FAILURE] _
+tests/evaluation/test_round2_gate.py:241: in test_sample_defect_requires_its_matching_class_even_on_mustpass
+    assert detail.gate_status == "INCONCLUSIVE"
+E   AssertionError: assert <GateStatus.BLOCK: 'BLOCK'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + BLOCK
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_round2_gate.py::test_sample_defect_requires_its_matching_class_even_on_mustpass[CAPABILITY_FAILURE]
+1 failed, 4 passed, 27 deselected in 1.06s
+make: *** [test] Error 1

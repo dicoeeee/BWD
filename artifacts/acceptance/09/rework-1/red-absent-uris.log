@@ -1,0 +1,25 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_rework_evidence.py -k proven_absence -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 18 items / 15 deselected / 3 selected
+
+tests/evaluation/test_rework_evidence.py::test_proven_absence_does_not_depend_on_output_spec[archive0] PASSED [ 33%]
+tests/evaluation/test_rework_evidence.py::test_proven_absence_does_not_depend_on_output_spec[archive1] PASSED [ 66%]
+tests/evaluation/test_rework_evidence.py::test_proven_absence_does_not_depend_on_output_spec[archive2] FAILED [100%]
+
+=================================== FAILURES ===================================
+_________ test_proven_absence_does_not_depend_on_output_spec[archive2] _________
+tests/evaluation/test_rework_evidence.py:100: in test_proven_absence_does_not_depend_on_output_spec
+    assert b.report().gate_status == "BLOCK"
+E   AssertionError: assert <GateStatus.I...INCONCLUSIVE'> == 'BLOCK'
+E     
+E     - BLOCK
+E     + INCONCLUSIVE
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_rework_evidence.py::test_proven_absence_does_not_depend_on_output_spec[archive2]
+================== 1 failed, 2 passed, 15 deselected in 0.46s ==================
+make: *** [test] Error 1

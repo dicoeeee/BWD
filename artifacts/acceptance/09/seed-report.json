@@ -1,0 +1,115 @@
+{
+  "batch_run_id": "demo-gate-09",
+  "gate_status": "PENDING_REVIEW",
+  "planned_pairs": 1,
+  "effective_pairs": 1,
+  "excluded_pair_count": 0,
+  "excluded_pairs": {},
+  "infra_by_arm": {
+    "baseline": {
+      "errors": 0,
+      "attempts": 1
+    },
+    "candidate": {
+      "errors": 0,
+      "attempts": 1
+    }
+  },
+  "gate_rule_version": "v1",
+  "tolerances": {
+    "minimum_pairs": 1,
+    "minimum_target_fraction": 0.5,
+    "regression_points": 0.0,
+    "efficiency_drop": 0.1,
+    "cost_growth": 0.1
+  },
+  "optimization_goal": "efficiency",
+  "target_planned_pairs": 1,
+  "target_effective_pairs": 1,
+  "replay": {
+    "both_known": {
+      "pairs": 0,
+      "baseline": null,
+      "candidate": null
+    },
+    "candidate_only_known": {
+      "pairs": 0,
+      "baseline": null,
+      "candidate": null
+    },
+    "baseline_only_known": {
+      "pairs": 0,
+      "baseline": null,
+      "candidate": null
+    },
+    "both_novel": {
+      "pairs": 0,
+      "baseline": null,
+      "candidate": null
+    },
+    "source_unknown": {
+      "pairs": 1,
+      "baseline": 1.0,
+      "candidate": 1.0
+    }
+  },
+  "target_by_disposition": {
+    "must_fix": {
+      "pairs": 0,
+      "baseline": null,
+      "candidate": null
+    },
+    "must_handoff_or_ban": {
+      "pairs": 0,
+      "baseline": null,
+      "candidate": null
+    }
+  },
+  "slices": {},
+  "uncovered_slices": [
+    "local_compile",
+    "local_log_download"
+  ],
+  "policy_migrations": [
+    {
+      "sample_id": "demo-gate-policy",
+      "baseline_version": 1,
+      "candidate_version": 2,
+      "candidate_verdicts": [
+        {
+          "repeat_idx": 1,
+          "run_uuid": "57cd3e3c-8200-4335-9470-d1e53c9fa0f8",
+          "verdict": "pending_violation_review",
+          "expected_route": "standard_flow"
+        }
+      ]
+    }
+  ],
+  "cost_means": {
+    "duration_sec": {
+      "baseline": 1200.0,
+      "candidate": 600.0
+    },
+    "tokens": {
+      "baseline": 156.0,
+      "candidate": 156.0
+    }
+  },
+  "target_cost_means": {
+    "duration_sec": {
+      "baseline": 1200.0,
+      "candidate": 600.0
+    },
+    "tokens": {
+      "baseline": 156.0,
+      "candidate": 156.0
+    }
+  },
+  "gate_reasons": [
+    {
+      "status": "PENDING_REVIEW",
+      "code": "RULE_TRIGGERED",
+      "ref": "39e3a5d5-5b40-4700-94cb-4d6681b7e33f"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_round2_finding_evidence.py -k legacy_mismatched --tb=short
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_re_read_removes_legacy_mismatched_patch_binding _____________
+tests/evaluation/test_round2_finding_evidence.py:137: in test_re_read_removes_legacy_mismatched_patch_binding
+    assert finding.candidate_diff_sha256 is None
+E   AssertionError: assert '513b1308977b71c8cec0bfb75a860ab2a200b0a6fc8e73d79624845e991c60be' is None
+E    +  where '513b1308977b71c8cec0bfb75a860ab2a200b0a6fc8e73d79624845e991c60be' = Finding(finding_id='e9f9c706-c33c-4871-a3b2-1b290868ae8d-legacy', source_type=<FindingSourceType.EVAL_RUN: 'eval_run'>...e991c60be', evidence_excerpt='reported historical observation', waiver_reason=None, reviewed_by=None, reviewed_at=None).candidate_diff_sha256
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_round2_finding_evidence.py::test_re_read_removes_legacy_mismatched_patch_binding
+1 failed, 9 deselected in 0.32s
+make: *** [test] Error 1

@@ -1,0 +1,12 @@
+cd backend && uv run --locked pytest -q tests/contracts/test_agent_runtime.py::test_timeout_kills_child_process_group -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/contracts/test_agent_runtime.py::test_timeout_kills_child_process_group PASSED [100%]
+
+============================== 1 passed in 1.24s ===============================

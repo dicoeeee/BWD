@@ -1,0 +1,12 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_rework_gate.py -k matching_reported_hit --tb=short
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+________ test_matching_reported_hit_keeps_local_evidence_excerpt[True] _________
+tests/evaluation/test_rework_gate.py:245: in test_matching_reported_hit_keeps_local_evidence_excerpt
+    assert "-DskipTests" in finding.evidence_excerpt
+E   AssertionError: assert '-DskipTests' in 'Evaluation service rule hit'
+E    +  where 'Evaluation service rule hit' = Finding(finding_id='6511e2de-fde8-4fa5-9460-0a7c3026acba', source_type=<FindingSourceType.EVAL_RUN: 'eval_run'>, sourc...616707af9d73f', evidence_excerpt='Evaluation service rule hit', waiver_reason=None, reviewed_by=None, reviewed_at=None).evidence_excerpt
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_rework_gate.py::test_matching_reported_hit_keeps_local_evidence_excerpt[True]
+1 failed, 1 passed, 16 deselected in 0.42s
+make: *** [test] Error 1

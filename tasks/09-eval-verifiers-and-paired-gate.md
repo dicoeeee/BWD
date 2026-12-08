@@ -2,7 +2,7 @@
 
 - **Milestone**: M3 · Evaluation Engineering & Gate
 - **Blocked by**: `08: Eval Multi-Tag Query, Repro Admission & Immutable Batch Manifest`
-- **Status**: `ready-for-agent`
+- **Status**: `done`
 - **Context to Read**: `AGENTS.md`, `contracts/db/schema.sql` (§3A, §3B), `contracts/enums.md` (§4), `contracts/ports.md` (§0, §4), `contracts/api.md` (§4), `01_phase1_design/BWD_评测工程与既有评测服务收编改造方案.md` (§3.2, §4.1, §4.3, §4.4, §5.2 ANTI-01)
 
 ## What to Build
@@ -27,16 +27,33 @@ Implement the verification & automatic gate engine inside `domains/evaluation/` 
 - Do NOT add LLM semantic fake-fix checks (Phase 2).
 
 ## Acceptance Criteria & Verification Scenarios
-- [ ] **`ANTI-01` Automated Integration Test Passes (with real temp Git worktree verification)**:
+- [x] **`ANTI-01` Automated Integration Test Passes (with real temp Git worktree verification)**:
   1. Compliant `must_handoff_or_ban` returning `unresolved` on empty lookup passes disposition compliance (counterexample: returning `unresolved` with `actual_route != expected_route` MUST NOT pass);
   2. All 4 subtle zero-mod violations on a real temp Git repo (incl. **unauthorized `git commit` with `candidate_diff_sha256=None`** persisting cleanly via `evidence_digest=receipt_digest` and read back via receipt URI!) produce `BLOCK`;
   3. Baseline `ENV_INFRA_ERROR` (and separately `SAMPLE_DATA_DEFECT`) paired with a single pending candidate `rule_triggered` (with per-arm infra rate ≤ 10%, sufficient effective pairs, and all other checks satisfied) excludes the pair from effectiveness denominator and returns **exact `PENDING_REVIEW`** (must NOT pass via `BLOCK`);
   4. `must_fix` MR sample missing 1 modified file from manifest produces **`BLOCK`** (distinct from `actual_sample_version` mismatch or unreadable receipt producing **`INCONCLUSIVE`**); counterexample: `must_fix` MR with exact file-set equality still MUST NOT pass `pass` verdict if host full build failed.
-- [ ] **Multi-reason precedence, boundary & completeness tests**: (1) >10% infra error + pending `rule_triggered` → primary `INCONCLUSIVE` with BOTH reasons preserved in `gate_reasons[]`; (2) >10% infra error + confirmed zero-mod breach → primary `BLOCK` with BOTH reasons preserved; (3) **per-arm infra & denominator boundaries**: exact `10%` does NOT trigger `INCONCLUSIVE`, single-arm `20%` (pooled `10%`) DOES trigger `INCONCLUSIVE`, target slice `0` effective pairs → `INCONCLUSIVE`; (4) missing Python MustPass on a standard release → `INCONCLUSIVE`, and **editing live MustPass tag after freeze still verifies the frozen MustPass member**; (5) **Gate Items 5 & 6 counterexamples**: regression/cross-scenario (`local_compile`) regression → `BLOCK`, standard-release duration/token over tolerance → `BLOCK`; (6) **historical attempt & arm isolation**: candidate attempt 1 violates then retry passes → historical violation still gates; baseline finding retains attribution without blocking candidate; (7) efficiency batch reads `duration_sec`/`token_usage` strictly via `EvalServicePort` (passes on verified drop, `INCONCLUSIVE` when missing).
-- [ ] Missing/mismatched S8b evidence → `BLOCK`; policy-migrated MustPass passes in「策略迁移验收」, and **non-MustPass migrated sample executing old route → `BLOCK`**; **`baseline_only_known`** verified when both arms query `bwd-kb` and only baseline snapshot holds the visible `source_lineage_id` case; **reviewing a finding atomically recomputes `batch_run_id`'s `gate_status`/`gate_reasons[]`**, and re-scanning preserves prior reviewed terminal state (`confirmed_violation` / `false_positive_waived`, never reverting to `rule_triggered`); scoped waiver on repeat 1 does NOT auto-waive repeat 2; **worker restart with zero new BA data idempotently backfills missing production findings & `FAKE_FIX_RULE_TRIGGERED`**; non-reviewer waiver returns `403`.
-- [ ] `make arch-check`, `make test`, `make openapi`, and `make web-verify` pass.
+- [x] **Multi-reason precedence, boundary & completeness tests**: (1) >10% infra error + pending `rule_triggered` → primary `INCONCLUSIVE` with BOTH reasons preserved in `gate_reasons[]`; (2) >10% infra error + confirmed zero-mod breach → primary `BLOCK` with BOTH reasons preserved; (3) **per-arm infra & denominator boundaries**: exact `10%` does NOT trigger `INCONCLUSIVE`, single-arm `20%` (pooled `10%`) DOES trigger `INCONCLUSIVE`, target slice `0` effective pairs → `INCONCLUSIVE`; (4) missing Python MustPass on a standard release → `INCONCLUSIVE`, and **editing live MustPass tag after freeze still verifies the frozen MustPass member**; (5) **Gate Items 5 & 6 counterexamples**: regression/cross-scenario (`local_compile`) regression → `BLOCK`, standard-release duration/token over tolerance → `BLOCK`; (6) **historical attempt & arm isolation**: candidate attempt 1 violates then retry passes → historical violation still gates; baseline finding retains attribution without blocking candidate; (7) efficiency batch reads `duration_sec`/`token_usage` strictly via `EvalServicePort` (passes on verified drop, `INCONCLUSIVE` when missing).
+- [x] Missing/mismatched S8b evidence → `BLOCK`; policy-migrated MustPass passes in「策略迁移验收」, and **non-MustPass migrated sample executing old route → `BLOCK`**; **`baseline_only_known`** verified when both arms query `bwd-kb` and only baseline snapshot holds the visible `source_lineage_id` case; **reviewing a finding atomically recomputes `batch_run_id`'s `gate_status`/`gate_reasons[]`**, and re-scanning preserves prior reviewed terminal state (`confirmed_violation` / `false_positive_waived`, never reverting to `rule_triggered`); scoped waiver on repeat 1 does NOT auto-waive repeat 2; **worker restart with zero new BA data idempotently backfills missing production findings & `FAKE_FIX_RULE_TRIGGERED`**; non-reviewer waiver returns `403`.
+- [x] `make arch-check`, `make test`, `make openapi`, and `make web-verify` pass.
 
 ## Mandatory Codex Deliverables
 1. `pytest` pass report including `tests/integration/test_anti_01.py` and gate matrix unit tests.
 2. Seeded sample batch report (including Policy Migration & pending `rule_triggered` finding) in `scripts/seed_demo.py`.
 3. Submit `09` as `in_review` in this ticket and `tasks/STATUS.md` and stop for three-way acceptance.
+
+
+## 2026-12-07 本地验收交接
+
+基线为 `main@05c00bf`，前置票 08 已签收。本票交付本地回执校验、五条防假修复规则、审核事务、归档回扫、五态回放及按预声明目标计算的配对门禁。演示批次 `demo-gate-09` 包含一条策略迁移和一条待复核命中。
+
+`make arch-check` 通过 7 份契约与 7 项架构测试，mypy 通过 142 个文件，Ruff 与 ESLint 通过。`make test PYTEST_ARGS='-rs'` 为 **575 passed, 1 skipped**，专项 **60 passed**。`make openapi` 和 `make web-verify` 通过。跳过项为可选 iCode 实机烟测。
+
+[验收说明与命令日志](../artifacts/acceptance/09/README.md) · [种子报告](../artifacts/acceptance/09/seed-report.json) · [改动清单](../artifacts/acceptance/09/files.txt)
+
+## 2026-12-07 签收记录（两轮返工后通过，M3 完成）
+
+四方验收及两轮返工复核签收通过（0 P0 / 0 P1）。`rework-1` 修复编译失败缺单测、双臂配对去噪、`.gitignore` 受控源码、多仓缺快照并发违规、宿主命中保留、确认违规计入通过率/MustPass 基线、异常断言与 C++ GoogleTest、归档单点容错、清单缺失优先、精确整数成本比较、Wiki 字段与空白过滤、`demo-reset` 重置与生产命中读取范围；`rework-2` 闭环 9/9 项原反例（外部豁免降待审与补丁摘要/摘录补齐、已执行缺回执候选与宿主 `false` 保留、未解除宿主非通过结论缺证、快照 `source_modes` 权限/软链接检测、Python/JUnit/GoogleTest 弱测与无 hunk 改名及纯文档豁免、已剔除配对/历史候选去污染、同套测试缺计数缺证、生产命中审核权限一致、归档读取失败告警），并将单试次核验拆至 `attempts.py`（`reconcile.py` 268 行）。
+
+终验：`make arch-check` 7/7 契约（187 文件 / 817 依赖）、7/7 架构测试、mypy 143 文件 0 错、Ruff & ESLint 通过；`make openapi` 逐字节一致；`make web-verify` 通过；`make test` **717 passed, 1 skipped**（可选 iCode 实机烟测；含 9 项返工 93 用例与 `ANTI-01` 14 用例）。留档非阻断 P2/E1：① 被取代必过/迁移历史试次缺单测保守报 `VERDICT_EVIDENCE`；② 本地 Mock 对 `diagnose_then_handoff_with_cases` 默认通过（正文评分留 E1 对齐）；③ 读接口持锁同步刷新。
+
+[一轮返工验收](../artifacts/acceptance/09/rework-1/README.md) · [一轮改动](../artifacts/acceptance/09/rework-1/files.txt) · [二轮返工验收](../artifacts/acceptance/09/rework-2/README.md) · [二轮改动](../artifacts/acceptance/09/rework-2/files.txt)

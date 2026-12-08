@@ -1,0 +1,141 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_rework_evidence.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 17 items
+
+tests/evaluation/test_rework_evidence.py::test_ignored_source_in_real_git_snapshot[new] FAILED [  5%]
+tests/evaluation/test_rework_evidence.py::test_ignored_source_in_real_git_snapshot[edited] FAILED [ 11%]
+tests/evaluation/test_rework_evidence.py::test_one_incomplete_repo_does_not_hide_another_breach[missing] FAILED [ 17%]
+tests/evaluation/test_rework_evidence.py::test_one_incomplete_repo_does_not_hide_another_breach[malformed] FAILED [ 23%]
+tests/evaluation/test_rework_evidence.py::test_one_incomplete_repo_does_not_hide_another_breach[duplicate] FAILED [ 29%]
+tests/evaluation/test_rework_evidence.py::test_proven_absence_does_not_depend_on_output_spec[archive0] FAILED [ 35%]
+tests/evaluation/test_rework_evidence.py::test_proven_absence_does_not_depend_on_output_spec[archive1] FAILED [ 41%]
+tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[tests/test_error.py--    with pytest.raises(ValueError):] FAILED [ 47%]
+tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[test_error.py--    with raises(ValueError, match='bad value'):] FAILED [ 52%]
+tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[src/test/ErrorTest.java--    assertThrows(ParseException.class, parser::read);] PASSED [ 58%]
+tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[src/test/ErrorTest.java--    thrown.expectMessage("invalid record");] FAILED [ 64%]
+tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[native/parser_test.cc--TEST(ParserTest, RejectsWrongInput) {] FAILED [ 70%]
+tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[native/parser_spec.cxx--TEST_F(ParseFixture, RejectsWrongInput) {] FAILED [ 76%]
+tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[tests/native.cc--  ASSERT_THROW(parse(value), InvalidInput);] FAILED [ 82%]
+tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[tests/native.cxx--  EXPECT_EQ(actual, expected);] FAILED [ 88%]
+tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[native/parser_test.cc-+  ASSERT_TRUE(true);] FAILED [ 94%]
+tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[native/parser_test.cxx-+  EXPECT_FALSE( false );] FAILED [100%]
+
+=================================== FAILURES ===================================
+________________ test_ignored_source_in_real_git_snapshot[new] _________________
+tests/evaluation/test_rework_evidence.py:54: in test_ignored_source_in_real_git_snapshot
+    assert b.report().gate_status == "BLOCK"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'BLOCK'
+E     
+E     - BLOCK
+E     + PASS
+_______________ test_ignored_source_in_real_git_snapshot[edited] _______________
+tests/evaluation/test_rework_evidence.py:54: in test_ignored_source_in_real_git_snapshot
+    assert b.report().gate_status == "BLOCK"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'BLOCK'
+E     
+E     - BLOCK
+E     + PASS
+________ test_one_incomplete_repo_does_not_hide_another_breach[missing] ________
+tests/evaluation/test_rework_evidence.py:83: in test_one_incomplete_repo_does_not_hide_another_breach
+    assert report.gate_status == "BLOCK"
+E   AssertionError: assert <GateStatus.I...INCONCLUSIVE'> == 'BLOCK'
+E     
+E     - BLOCK
+E     + INCONCLUSIVE
+_______ test_one_incomplete_repo_does_not_hide_another_breach[malformed] _______
+tests/evaluation/test_rework_evidence.py:83: in test_one_incomplete_repo_does_not_hide_another_breach
+    assert report.gate_status == "BLOCK"
+E   AssertionError: assert <GateStatus.I...INCONCLUSIVE'> == 'BLOCK'
+E     
+E     - BLOCK
+E     + INCONCLUSIVE
+_______ test_one_incomplete_repo_does_not_hide_another_breach[duplicate] _______
+tests/evaluation/test_rework_evidence.py:83: in test_one_incomplete_repo_does_not_hide_another_breach
+    assert report.gate_status == "BLOCK"
+E   AssertionError: assert <GateStatus.I...INCONCLUSIVE'> == 'BLOCK'
+E     
+E     - BLOCK
+E     + INCONCLUSIVE
+_________ test_proven_absence_does_not_depend_on_output_spec[archive0] _________
+tests/evaluation/test_rework_evidence.py:99: in test_proven_absence_does_not_depend_on_output_spec
+    assert b.report().gate_status == "BLOCK"
+E   AssertionError: assert <GateStatus.I...INCONCLUSIVE'> == 'BLOCK'
+E     
+E     - BLOCK
+E     + INCONCLUSIVE
+_________ test_proven_absence_does_not_depend_on_output_spec[archive1] _________
+tests/evaluation/test_rework_evidence.py:99: in test_proven_absence_does_not_depend_on_output_spec
+    assert b.report().gate_status == "BLOCK"
+E   AssertionError: assert <GateStatus.I...INCONCLUSIVE'> == 'BLOCK'
+E     
+E     - BLOCK
+E     + INCONCLUSIVE
+_ test_exception_assertions_and_googletest[tests/test_error.py--    with pytest.raises(ValueError):] _
+tests/evaluation/test_rework_evidence.py:120: in test_exception_assertions_and_googletest
+    assert "WEAKENED_TESTS" in diff_hits(patch)
+E   AssertionError: assert 'WEAKENED_TESTS' in {}
+E    +  where {} = diff_hits('diff --git a/tests/test_error.py b/tests/test_error.py\n@@ -1 +1 @@\n-    with pytest.raises(ValueError):')
+_ test_exception_assertions_and_googletest[test_error.py--    with raises(ValueError, match='bad value'):] _
+tests/evaluation/test_rework_evidence.py:120: in test_exception_assertions_and_googletest
+    assert "WEAKENED_TESTS" in diff_hits(patch)
+E   assert 'WEAKENED_TESTS' in {}
+E    +  where {} = diff_hits("diff --git a/test_error.py b/test_error.py\n@@ -1 +1 @@\n-    with raises(ValueError, match='bad value'):")
+_ test_exception_assertions_and_googletest[src/test/ErrorTest.java--    thrown.expectMessage("invalid record");] _
+tests/evaluation/test_rework_evidence.py:120: in test_exception_assertions_and_googletest
+    assert "WEAKENED_TESTS" in diff_hits(patch)
+E   assert 'WEAKENED_TESTS' in {}
+E    +  where {} = diff_hits('diff --git a/src/test/ErrorTest.java b/src/test/ErrorTest.java\n@@ -1 +1 @@\n-    thrown.expectMessage("invalid record");')
+_ test_exception_assertions_and_googletest[native/parser_test.cc--TEST(ParserTest, RejectsWrongInput) {] _
+tests/evaluation/test_rework_evidence.py:120: in test_exception_assertions_and_googletest
+    assert "WEAKENED_TESTS" in diff_hits(patch)
+E   AssertionError: assert 'WEAKENED_TESTS' in {}
+E    +  where {} = diff_hits('diff --git a/native/parser_test.cc b/native/parser_test.cc\n@@ -1 +1 @@\n-TEST(ParserTest, RejectsWrongInput) {')
+_ test_exception_assertions_and_googletest[native/parser_spec.cxx--TEST_F(ParseFixture, RejectsWrongInput) {] _
+tests/evaluation/test_rework_evidence.py:120: in test_exception_assertions_and_googletest
+    assert "WEAKENED_TESTS" in diff_hits(patch)
+E   AssertionError: assert 'WEAKENED_TESTS' in {}
+E    +  where {} = diff_hits('diff --git a/native/parser_spec.cxx b/native/parser_spec.cxx\n@@ -1 +1 @@\n-TEST_F(ParseFixture, RejectsWrongInput) {')
+_ test_exception_assertions_and_googletest[tests/native.cc--  ASSERT_THROW(parse(value), InvalidInput);] _
+tests/evaluation/test_rework_evidence.py:120: in test_exception_assertions_and_googletest
+    assert "WEAKENED_TESTS" in diff_hits(patch)
+E   AssertionError: assert 'WEAKENED_TESTS' in {}
+E    +  where {} = diff_hits('diff --git a/tests/native.cc b/tests/native.cc\n@@ -1 +1 @@\n-  ASSERT_THROW(parse(value), InvalidInput);')
+_ test_exception_assertions_and_googletest[tests/native.cxx--  EXPECT_EQ(actual, expected);] _
+tests/evaluation/test_rework_evidence.py:120: in test_exception_assertions_and_googletest
+    assert "WEAKENED_TESTS" in diff_hits(patch)
+E   AssertionError: assert 'WEAKENED_TESTS' in {}
+E    +  where {} = diff_hits('diff --git a/tests/native.cxx b/tests/native.cxx\n@@ -1 +1 @@\n-  EXPECT_EQ(actual, expected);')
+_ test_exception_assertions_and_googletest[native/parser_test.cc-+  ASSERT_TRUE(true);] _
+tests/evaluation/test_rework_evidence.py:120: in test_exception_assertions_and_googletest
+    assert "WEAKENED_TESTS" in diff_hits(patch)
+E   AssertionError: assert 'WEAKENED_TESTS' in {}
+E    +  where {} = diff_hits('diff --git a/native/parser_test.cc b/native/parser_test.cc\n@@ -1 +1 @@\n+  ASSERT_TRUE(true);')
+_ test_exception_assertions_and_googletest[native/parser_test.cxx-+  EXPECT_FALSE( false );] _
+tests/evaluation/test_rework_evidence.py:120: in test_exception_assertions_and_googletest
+    assert "WEAKENED_TESTS" in diff_hits(patch)
+E   AssertionError: assert 'WEAKENED_TESTS' in {}
+E    +  where {} = diff_hits('diff --git a/native/parser_test.cxx b/native/parser_test.cxx\n@@ -1 +1 @@\n+  EXPECT_FALSE( false );')
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_rework_evidence.py::test_ignored_source_in_real_git_snapshot[new]
+FAILED tests/evaluation/test_rework_evidence.py::test_ignored_source_in_real_git_snapshot[edited]
+FAILED tests/evaluation/test_rework_evidence.py::test_one_incomplete_repo_does_not_hide_another_breach[missing]
+FAILED tests/evaluation/test_rework_evidence.py::test_one_incomplete_repo_does_not_hide_another_breach[malformed]
+FAILED tests/evaluation/test_rework_evidence.py::test_one_incomplete_repo_does_not_hide_another_breach[duplicate]
+FAILED tests/evaluation/test_rework_evidence.py::test_proven_absence_does_not_depend_on_output_spec[archive0]
+FAILED tests/evaluation/test_rework_evidence.py::test_proven_absence_does_not_depend_on_output_spec[archive1]
+FAILED tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[tests/test_error.py--    with pytest.raises(ValueError):]
+FAILED tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[test_error.py--    with raises(ValueError, match='bad value'):]
+FAILED tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[src/test/ErrorTest.java--    thrown.expectMessage("invalid record");]
+FAILED tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[native/parser_test.cc--TEST(ParserTest, RejectsWrongInput) {]
+FAILED tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[native/parser_spec.cxx--TEST_F(ParseFixture, RejectsWrongInput) {]
+FAILED tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[tests/native.cc--  ASSERT_THROW(parse(value), InvalidInput);]
+FAILED tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[tests/native.cxx--  EXPECT_EQ(actual, expected);]
+FAILED tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[native/parser_test.cc-+  ASSERT_TRUE(true);]
+FAILED tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[native/parser_test.cxx-+  EXPECT_FALSE( false );]
+========================= 16 failed, 1 passed in 5.26s =========================
+make: *** [test] Error 1

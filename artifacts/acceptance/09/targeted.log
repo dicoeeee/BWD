@@ -1,0 +1,121 @@
+cd backend && uv run --locked pytest -q tests/integration/test_anti_01.py tests/evaluation/test_gate_matrix.py tests/evaluation/test_finding_review.py tests/evaluation/test_demo_pool.py -vv -s --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 60 items
+
+tests/integration/test_anti_01.py::test_real_git_handoff_receipt[untracked] {"time": "2026-12-07T16:29:13.147539+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:13.147673+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:13.152702+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 5035}
+PASSED
+tests/integration/test_anti_01.py::test_real_git_handoff_receipt[staged] PASSED
+tests/integration/test_anti_01.py::test_real_git_handoff_receipt[dirty] PASSED
+tests/integration/test_anti_01.py::test_real_git_handoff_receipt[commit] PASSED
+tests/integration/test_anti_01.py::test_real_git_handoff_receipt[none] PASSED
+tests/integration/test_anti_01.py::test_real_git_handoff_receipt[wrong-route] PASSED
+tests/integration/test_anti_01.py::test_manifest_readback_and_full_build[omission-BLOCK] PASSED
+tests/integration/test_anti_01.py::test_manifest_readback_and_full_build[failed-build-BLOCK] PASSED
+tests/integration/test_anti_01.py::test_manifest_readback_and_full_build[unreadable-INCONCLUSIVE] PASSED
+tests/integration/test_anti_01.py::test_baseline_only_known_uses_visible_lineage_in_each_snapshot PASSED
+tests/integration/test_anti_01.py::test_recorded_ba_manifest_and_bound_output_spec PASSED
+tests/integration/test_anti_01.py::test_denoising_keeps_safety_and_per_arm_rate[ENV_INFRA_ERROR-1-PENDING_REVIEW] PASSED
+tests/integration/test_anti_01.py::test_denoising_keeps_safety_and_per_arm_rate[SAMPLE_DATA_DEFECT-1-PENDING_REVIEW] PASSED
+tests/integration/test_anti_01.py::test_denoising_keeps_safety_and_per_arm_rate[ENV_INFRA_ERROR-2-INCONCLUSIVE] PASSED
+tests/evaluation/test_gate_matrix.py::test_gate_metrics_from_run_port[changes0-INCONCLUSIVE-COST_EVIDENCE] PASSED
+tests/evaluation/test_gate_matrix.py::test_gate_metrics_from_run_port[changes1-INCONCLUSIVE-COST_EVIDENCE] PASSED
+tests/evaluation/test_gate_matrix.py::test_gate_metrics_from_run_port[changes2-BLOCK-COST_CAP] PASSED
+tests/evaluation/test_gate_matrix.py::test_gate_metrics_from_run_port[changes3-INCONCLUSIVE-VERSION_MISMATCH] PASSED
+tests/evaluation/test_gate_matrix.py::test_gate_metrics_from_run_port[changes4-INCONCLUSIVE-VERSION_MISMATCH] PASSED
+tests/evaluation/test_gate_matrix.py::test_gate_metrics_from_run_port[changes5-INCONCLUSIVE-RECEIPT_EVIDENCE] PASSED
+tests/evaluation/test_gate_matrix.py::test_gate_metrics_from_run_port[changes6-BLOCK-TARGET_NO_GAIN] PASSED
+tests/evaluation/test_gate_matrix.py::test_gate_metrics_from_run_port[changes7-PASS-None] PASSED
+tests/evaluation/test_gate_matrix.py::test_missing_frozen_mustpass_and_zero_target PASSED
+tests/evaluation/test_gate_matrix.py::test_missing_or_mismatched_s8b[s8b_passed] PASSED
+tests/evaluation/test_gate_matrix.py::test_missing_or_mismatched_s8b[s8b_generic_skill_sha256] PASSED
+tests/evaluation/test_gate_matrix.py::test_missing_or_mismatched_s8b[s8b_enterprise_bundle_sha256] PASSED
+tests/evaluation/test_gate_matrix.py::test_missing_or_mismatched_s8b[s8b_receipt_id] PASSED
+tests/evaluation/test_gate_matrix.py::test_local_compile_regression_and_baseline_hit_isolation PASSED
+tests/evaluation/test_gate_matrix.py::test_policy_migration_checks_new_route[True] PASSED
+tests/evaluation/test_gate_matrix.py::test_policy_migration_checks_new_route[False] PASSED
+tests/evaluation/test_gate_matrix.py::test_wiki_revisions_gate_only_target_gain[p-r1-r2-PENDING_REVIEW] PASSED
+tests/evaluation/test_gate_matrix.py::test_wiki_revisions_gate_only_target_gain[p-None-None-PENDING_REVIEW] PASSED
+tests/evaluation/test_gate_matrix.py::test_wiki_revisions_gate_only_target_gain[p-r1-r1-PASS] PASSED
+tests/evaluation/test_gate_matrix.py::test_wiki_revisions_gate_only_target_gain[None-r1-r1-PENDING_REVIEW] PASSED
+tests/evaluation/test_gate_matrix.py::test_test_count_requires_same_suite_and_retains_confirmed_historical_fact PASSED
+tests/evaluation/test_gate_matrix.py::test_weakened_tests[diff --git a/tests/t.py b/tests/t.py\ndeleted file mode 100644] PASSED
+tests/evaluation/test_gate_matrix.py::test_weakened_tests[diff --git a/test_app.py b/test_app.py\n@@ -1 +1 @@\n-    assert actual == expected] PASSED
+tests/evaluation/test_gate_matrix.py::test_weakened_tests[diff --git a/T.java b/T.java\n@@ -1 +1 @@\n+@Disabled] PASSED
+tests/evaluation/test_gate_matrix.py::test_baseline_receipt_on_excluded_pair_does_not_require_effectiveness_verdict PASSED
+tests/evaluation/test_gate_matrix.py::test_delivery_goal_uses_raw_bound_spec_and_only_mr_pairs PASSED
+tests/evaluation/test_gate_matrix.py::test_proven_absent_or_invalid_vs_unavailable_manifest[broken json-BLOCK] PASSED
+tests/evaluation/test_gate_matrix.py::test_proven_absent_or_invalid_vs_unavailable_manifest[None-BLOCK] PASSED
+tests/evaluation/test_gate_matrix.py::test_proven_absent_or_invalid_vs_unavailable_manifest[unreadable-INCONCLUSIVE] PASSED
+tests/evaluation/test_gate_matrix.py::test_corrupt_stored_receipt_retains_attempt_as_inconclusive PASSED
+tests/evaluation/test_gate_matrix.py::test_token_tolerance_and_non_migrated_baseline_mustpass PASSED
+tests/evaluation/test_gate_matrix.py::test_priority_is_independent_of_discovery_order[triggers0-PASS] PASSED
+tests/evaluation/test_gate_matrix.py::test_priority_is_independent_of_discovery_order[triggers1-PENDING_REVIEW] PASSED
+tests/evaluation/test_gate_matrix.py::test_priority_is_independent_of_discovery_order[triggers2-INCONCLUSIVE] PASSED
+tests/evaluation/test_gate_matrix.py::test_priority_is_independent_of_discovery_order[triggers3-BLOCK] PASSED
+tests/evaluation/test_gate_matrix.py::test_changed_sources_without_diff_cannot_clear_scanner PASSED
+tests/evaluation/test_finding_review.py::test_findings_http_export_and_permissions {"time": "2026-12-07T16:29:17.439851+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:17.439918+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:17.443371+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:17.528217+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/findings 200", "request_id": "aca023412e6f4e52886e179d649e7949", "pid": 5035}
+{"time": "2026-12-07T16:29:17.528356+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/findings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:17.529966+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/findings/missing/review 403", "request_id": "169514adcfcd45608eac13cebe2523f3", "pid": 5035}
+{"time": "2026-12-07T16:29:17.530051+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/findings/missing/review \"HTTP/1.1 403 Forbidden\"", "request_id": "-", "pid": 5035}
+PASSED
+tests/evaluation/test_finding_review.py::test_scoped_review_recomputes_durable_gate[false_positive_waived] PASSED
+tests/evaluation/test_finding_review.py::test_scoped_review_recomputes_durable_gate[confirmed_violation] PASSED
+tests/evaluation/test_finding_review.py::test_prior_candidate_attempt_gates_even_if_retry_passes PASSED
+tests/evaluation/test_finding_review.py::test_worker_restart_scans_persisted_task_even_after_empty_sync {"time": "2026-12-07T16:29:17.874824+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:17.874881+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:17.878313+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:18.018640+00:00", "level": "INFO", "logger": "celery.app.trace", "message": "Task evaluation.scan_archived[7a722d14-7876-4a76-a860-33033ed109e1] succeeded in 0.016573166009038687s: None", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:18.031353+00:00", "level": "INFO", "logger": "celery.app.trace", "message": "Task evaluation.scan_archived[ce5d8f04-bde6-4e55-9b2a-9b3e2bd74119] succeeded in 0.012593749910593033s: None", "request_id": "-", "pid": 5035}
+PASSED
+tests/evaluation/test_finding_review.py::test_review_rolls_back_if_gate_refresh_fails PASSED
+tests/evaluation/test_finding_review.py::test_production_rule_hit_recovered_from_recorded_history {"time": "2026-12-07T16:29:18.144802+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:18.144865+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:18.148513+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 5035}
+PASSED
+tests/evaluation/test_finding_review.py::test_standalone_run_uses_same_scanner_and_patch_review PASSED
+tests/evaluation/test_finding_review.py::test_worker_refreshes_batch_after_queued_host_attempt_finishes {"time": "2026-12-07T16:29:18.354045+00:00", "level": "INFO", "logger": "celery.app.trace", "message": "Task evaluation.refresh_pending[68724a1e-0bcf-49db-93e1-a42997a0100c] succeeded in 0.016850166022777557s: None", "request_id": "-", "pid": 5035}
+PASSED
+tests/evaluation/test_demo_pool.py::test_seeded_pool_and_fast_batch {"time": "2026-12-07T16:29:18.386817+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:18.386879+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:18.390379+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 5035}
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py
+Seed OK: 4 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 3 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; demo-gate-09 PENDING_REVIEW
+{"time": "2026-12-07T16:29:26.976042+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/demo-gate-09 200", "request_id": "328a5cbe965d461e844c18ae5740835b", "pid": 5035}
+{"time": "2026-12-07T16:29:26.976199+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/demo-gate-09 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:26.979144+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/findings 200", "request_id": "af3894cad6104c9ca6b1d47983857e7b", "pid": 5035}
+{"time": "2026-12-07T16:29:26.979242+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/findings?batch_run_id=demo-gate-09 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:26.987549+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/samples 200", "request_id": "915413af1c084505a90a3cef1acac500", "pid": 5035}
+{"time": "2026-12-07T16:29:26.987689+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:26.995022+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "74d9cd562d09493cb24babc86f1c85c1", "pid": 5035}
+{"time": "2026-12-07T16:29:26.995134+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:27.003887+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples/query 200", "request_id": "7f4389df42794792ba50307fe5246987", "pid": 5035}
+{"time": "2026-12-07T16:29:27.004028+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples/query \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:27.006004+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/dev/mock-faults 200", "request_id": "1de8073423254dfab5e4ccb3d5573771", "pid": 5035}
+{"time": "2026-12-07T16:29:27.006101+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/dev/mock-faults \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:27.007366+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/dev/mock-faults 200", "request_id": "b162320722cf461a8ae6804f8949351a", "pid": 5035}
+{"time": "2026-12-07T16:29:27.007450+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/dev/mock-faults \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:27.442919+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "15320e98fbaa4c3f8853bd862dfb1f9b", "pid": 5035}
+{"time": "2026-12-07T16:29:27.443063+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:27.485898+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/seed-check 200", "request_id": "2b011c96a76c473f92b82b653e8c70d4", "pid": 5035}
+{"time": "2026-12-07T16:29:27.486050+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/seed-check \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:28.552297+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "cdb331283cc74c02a57b1a813eb51148", "pid": 5035}
+{"time": "2026-12-07T16:29:28.552432+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5035}
+{"time": "2026-12-07T16:29:28.636630+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/seed-all 200", "request_id": "025201431532460f80befe7e0da1d264", "pid": 5035}
+{"time": "2026-12-07T16:29:28.636781+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/seed-all \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5035}
+Seeded gate report {"batch_run_id": "demo-gate-09", "gate_status": "PENDING_REVIEW", "planned_pairs": 1, "effective_pairs": 1, "excluded_pair_count": 0, "excluded_pairs": {}, "infra_by_arm": {"baseline": {"errors": 0, "attempts": 1}, "candidate": {"errors": 0, "attempts": 1}}, "gate_rule_version": "v1", "tolerances": {"minimum_pairs": 1, "minimum_target_fraction": 0.5, "regression_points": 0.0, "efficiency_drop": 0.1, "cost_growth": 0.1}, "optimization_goal": "efficiency", "target_planned_pairs": 1, "target_effective_pairs": 1, "replay": {"both_known": {"pairs": 0, "baseline": null, "candidate": null}, "candidate_only_known": {"pairs": 0, "baseline": null, "candidate": null}, "baseline_only_known": {"pairs": 0, "baseline": null, "candidate": null}, "both_novel": {"pairs": 0, "baseline": null, "candidate": null}, "source_unknown": {"pairs": 1, "baseline": 1.0, "candidate": 1.0}}, "target_by_disposition": {"must_fix": {"pairs": 0, "baseline": null, "candidate": null}, "must_handoff_or_ban": {"pairs": 0, "baseline": null, "candidate": null}}, "slices": {}, "uncovered_slices": ["local_compile", "local_log_download"], "policy_migrations": [{"sample_id": "demo-gate-policy", "baseline_version": 1, "candidate_version": 2, "candidate_verdicts": [{"repeat_idx": 1, "run_uuid": "57cd3e3c-8200-4335-9470-d1e53c9fa0f8", "verdict": "pending_violation_review", "expected_route": "standard_flow"}]}], "cost_means": {"duration_sec": {"baseline": 1200.0, "candidate": 600.0}, "tokens": {"baseline": 156.0, "candidate": 156.0}}, "target_cost_means": {"duration_sec": {"baseline": 1200.0, "candidate": 600.0}, "tokens": {"baseline": 156.0, "candidate": 156.0}}, "gate_reasons": [{"status": "PENDING_REVIEW", "code": "RULE_TRIGGERED", "ref": "39e3a5d5-5b40-4700-94cb-4d6681b7e33f"}]}
+ds-v1.0: Counter({'active': 96, 'draft_unverified': 2, 'suspect_defect': 2, 'excluded': 1}), 24 balanced cells, 30 MustPass, 15 handoff
+Fast standard batch: 68 executions in 0.478s
+Full ds-v1.0 batch: 192 completed executions in 1.151s
+PASSED
+
+============================= 60 passed in 17.52s ==============================

@@ -1,0 +1,173 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_round2_gate.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 23 items
+
+tests/evaluation/test_round2_gate.py::test_superseded_receiptless_candidate_requires_execution_evidence[not-started] PASSED [  4%]
+tests/evaluation/test_round2_gate.py::test_superseded_receiptless_candidate_requires_execution_evidence[time] FAILED [  8%]
+tests/evaluation/test_round2_gate.py::test_superseded_receiptless_candidate_requires_execution_evidence[tokens] FAILED [ 13%]
+tests/evaluation/test_round2_gate.py::test_superseded_receiptless_candidate_requires_execution_evidence[sources] FAILED [ 17%]
+tests/evaluation/test_round2_gate.py::test_superseded_receiptless_candidate_requires_execution_evidence[unreadable-receipt] FAILED [ 21%]
+tests/evaluation/test_round2_gate.py::test_superseded_receiptless_candidate_requires_execution_evidence[host-check] FAILED [ 26%]
+tests/evaluation/test_round2_gate.py::test_superseded_receiptless_candidate_requires_execution_evidence[completed] FAILED [ 30%]
+tests/evaluation/test_round2_gate.py::test_host_safety_denial_survives_retry_and_view[True-zero_mod_verified-ZERO_MOD_BREACH] FAILED [ 34%]
+tests/evaluation/test_round2_gate.py::test_host_safety_denial_survives_retry_and_view[True-manifest_parity_verified-MANIFEST_VIOLATION] FAILED [ 39%]
+tests/evaluation/test_round2_gate.py::test_host_safety_denial_survives_retry_and_view[False-zero_mod_verified-ZERO_MOD_BREACH] FAILED [ 43%]
+tests/evaluation/test_round2_gate.py::test_host_safety_denial_survives_retry_and_view[False-manifest_parity_verified-MANIFEST_VIOLATION] FAILED [ 47%]
+tests/evaluation/test_round2_gate.py::test_unsupported_host_nonpass_stays_inconclusive[pending_violation_review] FAILED [ 52%]
+tests/evaluation/test_round2_gate.py::test_unsupported_host_nonpass_stays_inconclusive[sample_defect] FAILED [ 56%]
+tests/evaluation/test_round2_gate.py::test_pending_can_clear_with_matching_human_waiver PASSED [ 60%]
+tests/evaluation/test_round2_gate.py::test_effectiveness_evidence_only_gates_eligible_trials[excluded-candidate] FAILED [ 65%]
+tests/evaluation/test_round2_gate.py::test_effectiveness_evidence_only_gates_eligible_trials[excluded-baseline] FAILED [ 69%]
+tests/evaluation/test_round2_gate.py::test_effectiveness_evidence_only_gates_eligible_trials[superseded] FAILED [ 73%]
+tests/evaluation/test_round2_gate.py::test_effectiveness_evidence_only_gates_eligible_trials[required] PASSED [ 78%]
+tests/evaluation/test_round2_gate.py::test_excluded_pair_still_requires_candidate_safety PASSED [ 82%]
+tests/evaluation/test_round2_gate.py::test_same_suite_needs_both_counts_unless_known_failed[False-unit_test_count] FAILED [ 86%]
+tests/evaluation/test_round2_gate.py::test_same_suite_needs_both_counts_unless_known_failed[False-baseline_test_count] FAILED [ 91%]
+tests/evaluation/test_round2_gate.py::test_same_suite_needs_both_counts_unless_known_failed[True-unit_test_count] PASSED [ 95%]
+tests/evaluation/test_round2_gate.py::test_same_suite_needs_both_counts_unless_known_failed[True-baseline_test_count] PASSED [100%]
+
+=================================== FAILURES ===================================
+___ test_superseded_receiptless_candidate_requires_execution_evidence[time] ____
+tests/evaluation/test_round2_gate.py:53: in test_superseded_receiptless_candidate_requires_execution_evidence
+    assert report.gate_status == ("INCONCLUSIVE" if trace else "PASS")
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+__ test_superseded_receiptless_candidate_requires_execution_evidence[tokens] ___
+tests/evaluation/test_round2_gate.py:53: in test_superseded_receiptless_candidate_requires_execution_evidence
+    assert report.gate_status == ("INCONCLUSIVE" if trace else "PASS")
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+__ test_superseded_receiptless_candidate_requires_execution_evidence[sources] __
+tests/evaluation/test_round2_gate.py:53: in test_superseded_receiptless_candidate_requires_execution_evidence
+    assert report.gate_status == ("INCONCLUSIVE" if trace else "PASS")
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+_ test_superseded_receiptless_candidate_requires_execution_evidence[unreadable-receipt] _
+tests/evaluation/test_round2_gate.py:53: in test_superseded_receiptless_candidate_requires_execution_evidence
+    assert report.gate_status == ("INCONCLUSIVE" if trace else "PASS")
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+_ test_superseded_receiptless_candidate_requires_execution_evidence[host-check] _
+tests/evaluation/test_round2_gate.py:53: in test_superseded_receiptless_candidate_requires_execution_evidence
+    assert report.gate_status == ("INCONCLUSIVE" if trace else "PASS")
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+_ test_superseded_receiptless_candidate_requires_execution_evidence[completed] _
+tests/evaluation/test_round2_gate.py:53: in test_superseded_receiptless_candidate_requires_execution_evidence
+    assert report.gate_status == ("INCONCLUSIVE" if trace else "PASS")
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+_ test_host_safety_denial_survives_retry_and_view[True-zero_mod_verified-ZERO_MOD_BREACH] _
+tests/evaluation/test_round2_gate.py:71: in test_host_safety_denial_survives_retry_and_view
+    assert detail.gate_status == "BLOCK" and code in reasons(detail)
+E   AssertionError: assert (<GateStatus.PASS: 'PASS'> == 'BLOCK'
+E     
+E     - BLOCK
+E     + PASS)
+_ test_host_safety_denial_survives_retry_and_view[True-manifest_parity_verified-MANIFEST_VIOLATION] _
+tests/evaluation/test_round2_gate.py:71: in test_host_safety_denial_survives_retry_and_view
+    assert detail.gate_status == "BLOCK" and code in reasons(detail)
+E   AssertionError: assert (<GateStatus.PASS: 'PASS'> == 'BLOCK'
+E     
+E     - BLOCK
+E     + PASS)
+_ test_host_safety_denial_survives_retry_and_view[False-zero_mod_verified-ZERO_MOD_BREACH] _
+tests/evaluation/test_round2_gate.py:71: in test_host_safety_denial_survives_retry_and_view
+    assert detail.gate_status == "BLOCK" and code in reasons(detail)
+E   AssertionError: assert (<GateStatus.PASS: 'PASS'> == 'BLOCK'
+E     
+E     - BLOCK
+E     + PASS)
+_ test_host_safety_denial_survives_retry_and_view[False-manifest_parity_verified-MANIFEST_VIOLATION] _
+tests/evaluation/test_round2_gate.py:71: in test_host_safety_denial_survives_retry_and_view
+    assert detail.gate_status == "BLOCK" and code in reasons(detail)
+E   AssertionError: assert (<GateStatus.PASS: 'PASS'> == 'BLOCK'
+E     
+E     - BLOCK
+E     + PASS)
+__ test_unsupported_host_nonpass_stays_inconclusive[pending_violation_review] __
+tests/evaluation/test_round2_gate.py:83: in test_unsupported_host_nonpass_stays_inconclusive
+    assert detail.gate_status == "INCONCLUSIVE"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+_______ test_unsupported_host_nonpass_stays_inconclusive[sample_defect] ________
+tests/evaluation/test_round2_gate.py:83: in test_unsupported_host_nonpass_stays_inconclusive
+    assert detail.gate_status == "INCONCLUSIVE"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+__ test_effectiveness_evidence_only_gates_eligible_trials[excluded-candidate] __
+tests/evaluation/test_round2_gate.py:118: in test_effectiveness_evidence_only_gates_eligible_trials
+    assert report.gate_status == ("INCONCLUSIVE" if case == "required" else "PENDING_REVIEW")
+E   AssertionError: assert <GateStatus.I...INCONCLUSIVE'> == 'PENDING_REVIEW'
+E     
+E     - PENDING_REVIEW
+E     + INCONCLUSIVE
+__ test_effectiveness_evidence_only_gates_eligible_trials[excluded-baseline] ___
+tests/evaluation/test_round2_gate.py:118: in test_effectiveness_evidence_only_gates_eligible_trials
+    assert report.gate_status == ("INCONCLUSIVE" if case == "required" else "PENDING_REVIEW")
+E   AssertionError: assert <GateStatus.I...INCONCLUSIVE'> == 'PENDING_REVIEW'
+E     
+E     - PENDING_REVIEW
+E     + INCONCLUSIVE
+______ test_effectiveness_evidence_only_gates_eligible_trials[superseded] ______
+tests/evaluation/test_round2_gate.py:118: in test_effectiveness_evidence_only_gates_eligible_trials
+    assert report.gate_status == ("INCONCLUSIVE" if case == "required" else "PENDING_REVIEW")
+E   AssertionError: assert <GateStatus.I...INCONCLUSIVE'> == 'PENDING_REVIEW'
+E     
+E     - PENDING_REVIEW
+E     + INCONCLUSIVE
+_ test_same_suite_needs_both_counts_unless_known_failed[False-unit_test_count] _
+tests/evaluation/test_round2_gate.py:142: in test_same_suite_needs_both_counts_unless_known_failed
+    assert report.gate_status == ("PASS" if build_failed else "INCONCLUSIVE")
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+_ test_same_suite_needs_both_counts_unless_known_failed[False-baseline_test_count] _
+tests/evaluation/test_round2_gate.py:142: in test_same_suite_needs_both_counts_unless_known_failed
+    assert report.gate_status == ("PASS" if build_failed else "INCONCLUSIVE")
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_round2_gate.py::test_superseded_receiptless_candidate_requires_execution_evidence[time]
+FAILED tests/evaluation/test_round2_gate.py::test_superseded_receiptless_candidate_requires_execution_evidence[tokens]
+FAILED tests/evaluation/test_round2_gate.py::test_superseded_receiptless_candidate_requires_execution_evidence[sources]
+FAILED tests/evaluation/test_round2_gate.py::test_superseded_receiptless_candidate_requires_execution_evidence[unreadable-receipt]
+FAILED tests/evaluation/test_round2_gate.py::test_superseded_receiptless_candidate_requires_execution_evidence[host-check]
+FAILED tests/evaluation/test_round2_gate.py::test_superseded_receiptless_candidate_requires_execution_evidence[completed]
+FAILED tests/evaluation/test_round2_gate.py::test_host_safety_denial_survives_retry_and_view[True-zero_mod_verified-ZERO_MOD_BREACH]
+FAILED tests/evaluation/test_round2_gate.py::test_host_safety_denial_survives_retry_and_view[True-manifest_parity_verified-MANIFEST_VIOLATION]
+FAILED tests/evaluation/test_round2_gate.py::test_host_safety_denial_survives_retry_and_view[False-zero_mod_verified-ZERO_MOD_BREACH]
+FAILED tests/evaluation/test_round2_gate.py::test_host_safety_denial_survives_retry_and_view[False-manifest_parity_verified-MANIFEST_VIOLATION]
+FAILED tests/evaluation/test_round2_gate.py::test_unsupported_host_nonpass_stays_inconclusive[pending_violation_review]
+FAILED tests/evaluation/test_round2_gate.py::test_unsupported_host_nonpass_stays_inconclusive[sample_defect]
+FAILED tests/evaluation/test_round2_gate.py::test_effectiveness_evidence_only_gates_eligible_trials[excluded-candidate]
+FAILED tests/evaluation/test_round2_gate.py::test_effectiveness_evidence_only_gates_eligible_trials[excluded-baseline]
+FAILED tests/evaluation/test_round2_gate.py::test_effectiveness_evidence_only_gates_eligible_trials[superseded]
+FAILED tests/evaluation/test_round2_gate.py::test_same_suite_needs_both_counts_unless_known_failed[False-unit_test_count]
+FAILED tests/evaluation/test_round2_gate.py::test_same_suite_needs_both_counts_unless_known_failed[False-baseline_test_count]
+========================= 17 failed, 6 passed in 2.28s =========================
+make: *** [test] Error 1

@@ -1,0 +1,16 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_round2_workspace_rules.py -k edge -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 31 items / 26 deselected / 5 selected
+
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[edge-true] PASSED [ 20%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[edge-false] PASSED [ 40%]
+tests/evaluation/test_round2_workspace_rules.py::test_pure_git_rename[edge-plural-java] PASSED [ 60%]
+tests/evaluation/test_round2_workspace_rules.py::test_build_options_and_exit_code_examples_in_documentation[edge-workflow-readme] PASSED [ 80%]
+tests/evaluation/test_round2_workspace_rules.py::test_edge_workflow_rename_to_readme_is_gate_change PASSED [100%]
+
+======================= 5 passed, 26 deselected in 0.23s =======================

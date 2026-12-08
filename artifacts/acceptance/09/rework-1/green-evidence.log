@@ -1,0 +1,29 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_rework_evidence.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 18 items
+
+tests/evaluation/test_rework_evidence.py::test_ignored_source_in_real_git_snapshot[new] PASSED [  5%]
+tests/evaluation/test_rework_evidence.py::test_ignored_source_in_real_git_snapshot[edited] PASSED [ 11%]
+tests/evaluation/test_rework_evidence.py::test_one_incomplete_repo_does_not_hide_another_breach[missing] PASSED [ 16%]
+tests/evaluation/test_rework_evidence.py::test_one_incomplete_repo_does_not_hide_another_breach[malformed] PASSED [ 22%]
+tests/evaluation/test_rework_evidence.py::test_one_incomplete_repo_does_not_hide_another_breach[duplicate] PASSED [ 27%]
+tests/evaluation/test_rework_evidence.py::test_proven_absence_does_not_depend_on_output_spec[archive0] PASSED [ 33%]
+tests/evaluation/test_rework_evidence.py::test_proven_absence_does_not_depend_on_output_spec[archive1] PASSED [ 38%]
+tests/evaluation/test_rework_evidence.py::test_proven_absence_does_not_depend_on_output_spec[archive2] PASSED [ 44%]
+tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[tests/test_error.py--    with pytest.raises(ValueError):] PASSED [ 50%]
+tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[test_error.py--    with raises(ValueError, match='bad value'):] PASSED [ 55%]
+tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[src/test/ErrorTest.java--    assertThrows(ParseException.class, parser::read);] PASSED [ 61%]
+tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[src/test/ErrorTest.java--    thrown.expectMessage("invalid record");] PASSED [ 66%]
+tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[native/parser_test.cc--TEST(ParserTest, RejectsWrongInput) {] PASSED [ 72%]
+tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[native/parser_spec.cxx--TEST_F(ParseFixture, RejectsWrongInput) {] PASSED [ 77%]
+tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[tests/native.cc--  ASSERT_THROW(parse(value), InvalidInput);] PASSED [ 83%]
+tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[tests/native.cxx--  EXPECT_EQ(actual, expected);] PASSED [ 88%]
+tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[native/parser_test.cc-+  ASSERT_TRUE(true);] PASSED [ 94%]
+tests/evaluation/test_rework_evidence.py::test_exception_assertions_and_googletest[native/parser_test.cxx-+  EXPECT_FALSE( false );] PASSED [100%]
+
+============================== 18 passed in 1.14s ==============================

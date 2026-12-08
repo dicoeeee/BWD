@@ -90,6 +90,10 @@ Phase 1 shares evaluation reads internally across products. Under `/api/v1/eval/
   - A repeated `batch_run_id` must match the original validated submission. The comparison preserves JSON value types, including nested Skill download settings, and ignores object key order. For example, changing `true` to `1` returns `409` before dispatch.
 - `GET /api/v1/eval/findings` / `POST /api/v1/eval/findings/{finding_id}/review` — List findings (filterable by `batch_run_id`, `state`, `source_type`) and reviewer-only transition `rule_triggered` → `confirmed_violation` or scoped `false_positive_waived` (**atomically recomputing `gate_status` and `gate_reasons[]` for the owning `batch_run_id` when reviewing an `eval_run` finding**; re-scanning the same unique key preserves reviewed terminal states).
 
+  - The findings list shares `eval_run` findings across products. For `healing_task` findings, including mixed-source lists, the source task must match both the authenticated caller’s `allowed_products` and `allowed_projects`. The same source-task grants apply when reviewing a production finding. A missing or out-of-scope source task yields the same 404 response as an unknown finding.
+  - A review body supplies `state` and a nonblank `waiver_reason` for a waiver. The authenticated reviewer and time are recorded on the immutable finding identity. A second terminal review returns `409`.
+  - Batch reports include `gate_reasons[]` with `status`, `code`, and the affected `ref`, counts for planned, effective and excluded pairs, per-arm infrastructure counts, replay and slice rates, and candidate verdicts for policy migrations. Exclusion counts by cause can overlap when the two arms fail differently. The v1 local defaults require at least one effective target pair and at least half the planned target pairs. Scenario regression tolerance is zero, the standard-release mean cost cap is +10%, and an efficiency goal requires a 10% drop in mean duration or token usage. E1 calibration binds new values to a new rule version.
+
 ---
 
 ## 5. Evolution Workbench & Unified Release (`/api/v1/workbench`, `/api/v1/releases`)

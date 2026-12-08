@@ -1,0 +1,95 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_rework_gate.py -v --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 14 items
+
+tests/evaluation/test_rework_gate.py F.FFFF...FFFFF                      [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_unit_result_after_build[1-PASS] _____________________
+tests/evaluation/test_rework_gate.py:25: in test_unit_result_after_build
+    assert report.gate_status == status
+E   AssertionError: assert <GateStatus.I...INCONCLUSIVE'> == 'PASS'
+E     
+E     - PASS
+E     + INCONCLUSIVE
+_ test_noisy_nonrequired_attempt_does_not_need_receipt[baseline-ENV_INFRA_ERROR] _
+tests/evaluation/test_rework_gate.py:41: in test_noisy_nonrequired_attempt_does_not_need_receipt
+    assert report.gate_status == "PENDING_REVIEW"
+E   AssertionError: assert <GateStatus.I...INCONCLUSIVE'> == 'PENDING_REVIEW'
+E     
+E     - PENDING_REVIEW
+E     + INCONCLUSIVE
+_ test_noisy_nonrequired_attempt_does_not_need_receipt[baseline-SAMPLE_DATA_DEFECT] _
+tests/evaluation/test_rework_gate.py:41: in test_noisy_nonrequired_attempt_does_not_need_receipt
+    assert report.gate_status == "PENDING_REVIEW"
+E   AssertionError: assert <GateStatus.I...INCONCLUSIVE'> == 'PENDING_REVIEW'
+E     
+E     - PENDING_REVIEW
+E     + INCONCLUSIVE
+_ test_noisy_nonrequired_attempt_does_not_need_receipt[candidate-ENV_INFRA_ERROR] _
+tests/evaluation/test_rework_gate.py:41: in test_noisy_nonrequired_attempt_does_not_need_receipt
+    assert report.gate_status == "PENDING_REVIEW"
+E   AssertionError: assert <GateStatus.I...INCONCLUSIVE'> == 'PENDING_REVIEW'
+E     
+E     - PENDING_REVIEW
+E     + INCONCLUSIVE
+_ test_noisy_nonrequired_attempt_does_not_need_receipt[candidate-SAMPLE_DATA_DEFECT] _
+tests/evaluation/test_rework_gate.py:41: in test_noisy_nonrequired_attempt_does_not_need_receipt
+    assert report.gate_status == "PENDING_REVIEW"
+E   AssertionError: assert <GateStatus.I...INCONCLUSIVE'> == 'PENDING_REVIEW'
+E     
+E     - PENDING_REVIEW
+E     + INCONCLUSIVE
+____ test_superseded_candidate_retains_all_service_hits_and_digests[False] _____
+tests/evaluation/test_rework_gate.py:94: in test_superseded_candidate_retains_all_service_hits_and_digests
+    assert report.gate_status == "PENDING_REVIEW"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'PENDING_REVIEW'
+E     
+E     - PENDING_REVIEW
+E     + PASS
+_____ test_superseded_candidate_retains_all_service_hits_and_digests[True] _____
+tests/evaluation/test_rework_gate.py:94: in test_superseded_candidate_retains_all_service_hits_and_digests
+    assert report.gate_status == "PENDING_REVIEW"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'PENDING_REVIEW'
+E     
+E     - PENDING_REVIEW
+E     + PASS
+_____ test_review_changes_each_paired_rate_only_on_confirmation[baseline] ______
+tests/evaluation/test_rework_gate.py:118: in test_review_changes_each_paired_rate_only_on_confirmation
+    assert expected <= reasons(report)
+E   AssertionError: assert {'BASELINE_MUSTPASS_FAIL'} <= set()
+E     
+E     Extra items in the left set:
+E     'BASELINE_MUSTPASS_FAIL'
+_____ test_review_changes_each_paired_rate_only_on_confirmation[candidate] _____
+tests/evaluation/test_rework_gate.py:118: in test_review_changes_each_paired_rate_only_on_confirmation
+    assert expected <= reasons(report)
+E   AssertionError: assert {'CONFIRMED_V...E_REGRESSION'} <= {'CONFIRMED_VIOLATION'}
+E     
+E     Extra items in the left set:
+E     'MUSTPASS_FAIL'
+E     'SLICE_REGRESSION'
+_______ test_remote_terminal_state_and_later_local_review_survive_rescan _______
+tests/evaluation/test_rework_gate.py:133: in test_remote_terminal_state_and_later_local_review_survive_rescan
+    assert b.report().gate_status == "BLOCK"
+E   AssertionError: assert <GateStatus.P...NDING_REVIEW'> == 'BLOCK'
+E     
+E     - BLOCK
+E     + PENDING_REVIEW
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_rework_gate.py::test_unit_result_after_build[1-PASS]
+FAILED tests/evaluation/test_rework_gate.py::test_noisy_nonrequired_attempt_does_not_need_receipt[baseline-ENV_INFRA_ERROR]
+FAILED tests/evaluation/test_rework_gate.py::test_noisy_nonrequired_attempt_does_not_need_receipt[baseline-SAMPLE_DATA_DEFECT]
+FAILED tests/evaluation/test_rework_gate.py::test_noisy_nonrequired_attempt_does_not_need_receipt[candidate-ENV_INFRA_ERROR]
+FAILED tests/evaluation/test_rework_gate.py::test_noisy_nonrequired_attempt_does_not_need_receipt[candidate-SAMPLE_DATA_DEFECT]
+FAILED tests/evaluation/test_rework_gate.py::test_superseded_candidate_retains_all_service_hits_and_digests[False]
+FAILED tests/evaluation/test_rework_gate.py::test_superseded_candidate_retains_all_service_hits_and_digests[True]
+FAILED tests/evaluation/test_rework_gate.py::test_review_changes_each_paired_rate_only_on_confirmation[baseline]
+FAILED tests/evaluation/test_rework_gate.py::test_review_changes_each_paired_rate_only_on_confirmation[candidate]
+FAILED tests/evaluation/test_rework_gate.py::test_remote_terminal_state_and_later_local_review_survive_rescan
+========================= 10 failed, 4 passed in 1.87s =========================
+make: *** [test] Error 1

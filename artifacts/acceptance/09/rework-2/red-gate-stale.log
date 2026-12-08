@@ -1,0 +1,23 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_round2_gate.py -k stale_unreviewed -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 40 items / 39 deselected / 1 selected
+
+tests/evaluation/test_round2_gate.py::test_stale_unreviewed_hit_cannot_explain_host_pending_after_patch_changes FAILED [100%]
+
+=================================== FAILURES ===================================
+__ test_stale_unreviewed_hit_cannot_explain_host_pending_after_patch_changes ___
+tests/evaluation/test_round2_gate.py:257: in test_stale_unreviewed_hit_cannot_explain_host_pending_after_patch_changes
+    assert detail.gate_status == "INCONCLUSIVE"
+E   AssertionError: assert <GateStatus.P...NDING_REVIEW'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PENDING_REVIEW
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_round2_gate.py::test_stale_unreviewed_hit_cannot_explain_host_pending_after_patch_changes
+======================= 1 failed, 39 deselected in 0.50s =======================
+make: *** [test] Error 1

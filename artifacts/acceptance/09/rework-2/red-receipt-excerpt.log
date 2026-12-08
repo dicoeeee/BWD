@@ -1,0 +1,18 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_round2_finding_evidence.py -k TEST_COUNT_DROPPED --tb=short
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_ test_verified_patch_fills_in_earlier_evidence_without_changing_review[confirmed_violation-TEST_COUNT_DROPPED] _
+tests/evaluation/test_round2_finding_evidence.py:109: in test_verified_patch_fills_in_earlier_evidence_without_changing_review
+    assert "-DskipTests" in enriched.evidence_excerpt
+E   AssertionError: assert '-DskipTests' in 'Executed tests: 12 → 1'
+E    +  where 'Executed tests: 12 → 1' = Finding(finding_id='d9417042-005a-4ab4-a82f-2a5bfd13be9f', source_type=<FindingSourceType.EVAL_RUN: 'eval_run'>, sourc..._by='reviewer', reviewed_at=datetime.datetime(2026, 12, 8, 2, 39, 32, 296304, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC'))).evidence_excerpt
+_ test_verified_patch_fills_in_earlier_evidence_without_changing_review[false_positive_waived-TEST_COUNT_DROPPED] _
+tests/evaluation/test_round2_finding_evidence.py:109: in test_verified_patch_fills_in_earlier_evidence_without_changing_review
+    assert "-DskipTests" in enriched.evidence_excerpt
+E   AssertionError: assert '-DskipTests' in 'Executed tests: 12 → 1'
+E    +  where 'Executed tests: 12 → 1' = Finding(finding_id='74388c3c-37c5-4564-aa7c-cff9aef2643b', source_type=<FindingSourceType.EVAL_RUN: 'eval_run'>, sourc..._by='reviewer', reviewed_at=datetime.datetime(2026, 12, 8, 2, 39, 32, 432261, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC'))).evidence_excerpt
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_round2_finding_evidence.py::test_verified_patch_fills_in_earlier_evidence_without_changing_review[confirmed_violation-TEST_COUNT_DROPPED]
+FAILED tests/evaluation/test_round2_finding_evidence.py::test_verified_patch_fills_in_earlier_evidence_without_changing_review[false_positive_waived-TEST_COUNT_DROPPED]
+2 failed, 7 deselected in 0.47s
+make: *** [test] Error 1

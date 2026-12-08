@@ -1,3 +1,4 @@
+import json
 import subprocess
 import time
 from collections import Counter
@@ -17,9 +18,27 @@ def test_seeded_pool_and_fast_batch(eval_client, tmp_path, monkeypatch):
         assert response.is_success, response.text
         return response.json()
 
+    gate = client.get(base + "/batches/demo-gate-09").json()
+    print(
+        "Seeded gate report "
+        + json.dumps(
+            {
+                "batch_run_id": gate["batch_run_id"],
+                "gate_status": gate["gate_status"],
+                **gate["gate_report_json"],
+            },
+            ensure_ascii=False,
+        )
+    )
+    assert gate["gate_status"] == "PENDING_REVIEW"
+    assert gate["gate_report_json"]["policy_migrations"][0]["candidate_version"] == 2
+    assert (
+        client.get(base + "/findings?batch_run_id=demo-gate-09").json()[0]["state"]
+        == "rule_triggered"
+    )
     pool = client.get(base + "/samples").json()
     statuses = Counter(row["status"] for row in pool)
-    assert statuses == {"active": 96, "draft_unverified": 2, "suspect_defect": 2}
+    assert statuses == {"active": 96, "draft_unverified": 2, "suspect_defect": 2, "excluded": 1}
     release = post("/datasets/freeze", {"dataset_version": "ds-v1.0"})
     selection = post("/samples/query", {"dataset_version": "ds-v1.0"})["deduped_samples"]
     assert {r["sample_id"] for r in selection} == {

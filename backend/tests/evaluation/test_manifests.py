@@ -13,7 +13,8 @@ from bwd.domains.evaluation.facade import BatchSubmit, Evaluation, PreviewReques
 from bwd.kernel.db import Base
 from bwd.kernel.digests import compute_tree_digest
 from bwd.kernel.errors import ConflictError, NotFoundError
-from bwd.kernel.models.evaluation import EvalBatchManifest
+from bwd.kernel.models.evaluation import EvalBatchManifest, EvalFakeFixFinding
+from bwd.kernel.models.kb import KbSnapshot
 from bwd.kernel.models.legacy_eval import EvalRun
 from bwd.kernel.settings import ROOT
 from bwd.ports.eval_service import (
@@ -26,7 +27,8 @@ from bwd.ports.eval_service import (
 @pytest.fixture(scope="module")
 def databases(db_factory):
     with db_factory() as public, db_factory() as legacy:
-        EvalBatchManifest.__table__.create(public)
+        for table in (EvalBatchManifest, EvalFakeFixFinding, KbSnapshot):
+            table.__table__.create(public)
         with legacy.begin() as conn:
             conn.exec_driver_sql("CREATE SCHEMA legacy_eval")
             tables = [t for t in Base.metadata.tables.values() if t.schema == "legacy_eval"]
@@ -39,7 +41,7 @@ def setup(databases, tmp_path, storage):
     public, legacy = databases
     fixture = ROOT / "fixtures/mini_skill_repo"
     service = EvalServiceMock(legacy, storage, fixture, tmp_path, 4, cross_scenario_tag="cross")
-    return Evaluation(public, service, "cross"), service
+    return Evaluation(public, service, "cross", storage=storage), service
 
 
 def sample(service, key, **fields):
@@ -145,7 +147,9 @@ def test_full_mustpass_cross_scenario_and_preview_capacity(setup):
         assert run.actual_case_sources[0]["snapshot_id"] == run.arm
 
 
-def test_mid_dispatch_replays_committed_manifest_not_current_rules(setup, databases, monkeypatch):
+def test_mid_dispatch_replays_committed_manifest_not_current_rules(
+    setup, databases, monkeypatch, storage
+):
     domain, service = setup
     public, legacy = databases
     sample_id = uuid4().hex
@@ -169,11 +173,16 @@ def test_mid_dispatch_replays_committed_manifest_not_current_rules(setup, databa
     assert len(service.list_batch_runs(request.batch_run_id)) == 2
     sample(service, sample_id, language="go")
 
-    def no_reselection(*_args):
-        pytest.fail("durable manifest must be replayed without rerunning tag selection")
+    frozen_query = service.query_samples
 
-    monkeypatch.setattr(service, "query_samples", no_reselection)
-    restarted = Evaluation(public, service, "different-config-after-restart")
+    def read_gate_members(query):
+        # The gate independently checks the frozen MustPass roster after dispatch.
+        # Dispatch itself must never reselect the submitted repeat/tag rules.
+        assert query == SampleTagQueryRequest(dataset_version=request.dataset_version)
+        return frozen_query(query)
+
+    monkeypatch.setattr(service, "query_samples", read_gate_members)
+    restarted = Evaluation(public, service, "different-config-after-restart", storage=storage)
     replayed = restarted.create_batch(request)
     assert set(dispatched[:2]).issubset(dispatched[2:])
     assert len(service.list_batch_runs(request.batch_run_id)) == replayed.total_executions == 4

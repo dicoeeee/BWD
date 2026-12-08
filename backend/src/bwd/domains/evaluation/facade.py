@@ -1,27 +1,56 @@
 """Public interface for the two-DB evaluation orchestration boundary."""
 
-from sqlalchemy import Engine
+import hashlib
+import logging
 
+from sqlalchemy import Engine, select
+from sqlalchemy.orm import Session
+
+from bwd.domains.collector import facade as collector
+from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.db import session_factory
+from bwd.kernel.enums import FakeFixState, FindingSourceType
+from bwd.kernel.errors import ForbiddenError, NotFoundError
+from bwd.kernel.models.evaluation import EvalBatchManifest, EvalFakeFixFinding
 from bwd.ports.eval_service import (
+    EvalRunStatusResponse,
     EvalServicePort,
     EvalTriggerRequest,
     EvalTriggerResponse,
     SampleTagQueryResponse,
 )
+from bwd.ports.storage import ObjectStoragePort
 
-from ._internal import batches
+from ._internal import attempts, batches, findings, reconcile
+from ._internal.anti_fake_fix import diff_hits
+from ._internal.findings import Finding, FindingReview
 from ._internal.manifests import BatchDetail, BatchManifest, BatchSubmit, PreviewRequest
 from ._internal.selection import select_samples
 
-__all__ = ["BatchDetail", "BatchManifest", "BatchSubmit", "Evaluation", "PreviewRequest"]
+log = logging.getLogger(__name__)
+
+__all__ = [
+    "BatchDetail",
+    "BatchManifest",
+    "BatchSubmit",
+    "Evaluation",
+    "PreviewRequest",
+    "Finding",
+    "FindingReview",
+]
 
 
 class Evaluation:
     def __init__(
-        self, engine: Engine, service: EvalServicePort, cross_scenario_tag: str = "cross_scenario"
+        self,
+        engine: Engine,
+        service: EvalServicePort,
+        cross_scenario_tag: str = "cross_scenario",
+        *,
+        storage: ObjectStoragePort,
     ) -> None:
         self.service = service
+        self._storage = storage
         self._sessions = session_factory(engine)
         self._cross_tag = cross_scenario_tag
 
@@ -32,19 +61,116 @@ class Evaluation:
     def create_batch(self, request: BatchSubmit) -> BatchManifest:
         manifest = batches.persist(self._sessions, self.service, request, self._cross_tag)
         batches.dispatch(self.service, manifest)
-        return manifest
+        detail = self.get_batch(manifest.batch_run_id)
+        return BatchManifest.model_validate(detail.model_dump(exclude={"runs"}))
 
     def trigger_run(self, request: EvalTriggerRequest) -> EvalTriggerResponse:
-        return batches.trigger_run(self._sessions, self.service, request)
+        response = batches.trigger_run(self._sessions, self.service, request)
+        self.run_status(response.run_uuid)
+        return response
+
+    def _refresh_if_owned(self, batch_id: str) -> BatchDetail | None:
+        with self._sessions.begin() as db:
+            if db.get(EvalBatchManifest, batch_id) is None:
+                return None
+            return reconcile.refresh(db, self.service, self._storage, reconcile.lock(db, batch_id))
+
+    def run_status(self, run_uuid: str, *, cancel: bool = False) -> EvalRunStatusResponse:
+        run = self.service.cancel_run(run_uuid) if cancel else self.service.get_run_status(run_uuid)
+        if run.batch_run_id:
+            detail = self._refresh_if_owned(run.batch_run_id)
+            if detail:
+                return next(r for r in detail.runs if r.run_uuid == run_uuid)
+        with self._sessions.begin() as db:
+            return attempts.standalone(db, self.service, self._storage, run)
 
     def list_batches(self) -> list[BatchManifest]:
         with self._sessions() as db:
             return batches.list_manifests(db)
 
     def get_batch(self, batch_run_id: str) -> BatchDetail:
+        with self._sessions.begin() as db:
+            return self.refresh_batch(db, batch_run_id)
+
+    def refresh_batch(self, db: Session, batch_run_id: str) -> BatchDetail:
+        """Recompute and persist the gate in the caller's transaction."""
+        return reconcile.refresh(db, self.service, self._storage, reconcile.lock(db, batch_run_id))
+
+    def list_findings(
+        self,
+        batch_run_id: str | None = None,
+        state: FakeFixState | None = None,
+        source_type: FindingSourceType | None = None,
+        *,
+        caller: TrustedCallerIdentity | None = None,
+    ) -> list[Finding]:
         with self._sessions() as db:
-            manifest = batches.read(db, batch_run_id)
-        return BatchDetail(
-            **manifest.model_dump(mode="json"),
-            runs=tuple(self.service.list_batch_runs(batch_run_id)),
-        )
+            return findings.listing(db, batch_run_id, state, source_type, caller=caller)
+
+    def review_finding(
+        self,
+        finding_id: str,
+        body: FindingReview,
+        who: TrustedCallerIdentity,
+    ) -> Finding:
+        if not who.is_bwd_reviewer:
+            raise ForbiddenError("Reviewer required")
+        with self._sessions.begin() as db:
+            f = db.get(EvalFakeFixFinding, finding_id)
+            if f is None or (
+                f.source_type == FindingSourceType.HEALING_TASK
+                and not collector.lock_visible_task(db, who, f.source_ref_id)
+            ):
+                raise NotFoundError("Unknown finding")
+            row = (
+                db.get(EvalBatchManifest, f.batch_run_id, with_for_update=True)
+                if f.batch_run_id
+                else None
+            )
+            db.refresh(f, with_for_update=True)
+            result = findings.review(f, body, who.user_id)
+            db.flush()
+            if row is not None:
+                reconcile.refresh(db, self.service, self._storage, row)
+            return result
+
+    def refresh_pending(self) -> None:
+        with self._sessions() as db:
+            ids = list(
+                db.scalars(
+                    select(EvalBatchManifest.batch_run_id)
+                    .where(EvalBatchManifest.completed_at.is_(None))
+                    .order_by(EvalBatchManifest.batch_run_id)
+                )
+            )
+        for batch_id in ids:
+            self.get_batch(batch_id)
+
+    def scan_archived(self) -> None:
+        after = ""
+        while True:
+            with self._sessions() as db:
+                keys = collector.archived_task_ids(db, after)
+            if not keys:
+                return
+            for key in keys:
+                with self._sessions.begin() as db:
+                    for uri in collector.archived_diff_uris(db, key):
+                        try:
+                            data = self._storage.get_bytes(uri)
+                        except Exception as exc:
+                            log.warning(
+                                "Archive scan skipped an unreadable Diff (%s, object_ref=%s)",
+                                type(exc).__name__,
+                                hashlib.sha256(uri.encode()).hexdigest()[:16],
+                                extra={"healing_task_id": key},
+                            )
+                            continue
+                        hits = diff_hits(data.decode(errors="replace"))
+                        if hits:
+                            digest = hashlib.sha256(data).hexdigest()
+                            findings.record(
+                                db, FindingSourceType.HEALING_TASK, key, hits, digest, digest
+                            )
+                            collector.attach_rule_hit(db, key)
+            after = keys[-1]

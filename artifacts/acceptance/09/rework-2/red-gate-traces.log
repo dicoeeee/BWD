@@ -1,0 +1,66 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_round2_gate.py -k "only_exempts or eligible_trials" -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 39 items / 29 deselected / 10 selected
+
+tests/evaluation/test_round2_gate.py::test_missing_receipt_only_exempts_unstarted_noise_or_queued[infra_failed-None] FAILED [ 10%]
+tests/evaluation/test_round2_gate.py::test_missing_receipt_only_exempts_unstarted_noise_or_queued[infra_failed-CAPABILITY_FAILURE] FAILED [ 20%]
+tests/evaluation/test_round2_gate.py::test_missing_receipt_only_exempts_unstarted_noise_or_queued[canceled-None] FAILED [ 30%]
+tests/evaluation/test_round2_gate.py::test_missing_receipt_only_exempts_unstarted_noise_or_queued[canceled-CAPABILITY_FAILURE] FAILED [ 40%]
+tests/evaluation/test_round2_gate.py::test_missing_receipt_only_exempts_unstarted_noise_or_queued[queued-None] PASSED [ 50%]
+tests/evaluation/test_round2_gate.py::test_missing_receipt_only_exempts_unstarted_noise_or_queued[queued-CAPABILITY_FAILURE] PASSED [ 60%]
+tests/evaluation/test_round2_gate.py::test_effectiveness_evidence_only_gates_eligible_trials[excluded-candidate] FAILED [ 70%]
+tests/evaluation/test_round2_gate.py::test_effectiveness_evidence_only_gates_eligible_trials[excluded-baseline] FAILED [ 80%]
+tests/evaluation/test_round2_gate.py::test_effectiveness_evidence_only_gates_eligible_trials[superseded] PASSED [ 90%]
+tests/evaluation/test_round2_gate.py::test_effectiveness_evidence_only_gates_eligible_trials[required] PASSED [100%]
+
+=================================== FAILURES ===================================
+_ test_missing_receipt_only_exempts_unstarted_noise_or_queued[infra_failed-None] _
+tests/evaluation/test_round2_gate.py:90: in test_missing_receipt_only_exempts_unstarted_noise_or_queued
+    assert report.gate_status == ("PASS" if status == "queued" else "INCONCLUSIVE")
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+_ test_missing_receipt_only_exempts_unstarted_noise_or_queued[infra_failed-CAPABILITY_FAILURE] _
+tests/evaluation/test_round2_gate.py:90: in test_missing_receipt_only_exempts_unstarted_noise_or_queued
+    assert report.gate_status == ("PASS" if status == "queued" else "INCONCLUSIVE")
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+__ test_missing_receipt_only_exempts_unstarted_noise_or_queued[canceled-None] __
+tests/evaluation/test_round2_gate.py:90: in test_missing_receipt_only_exempts_unstarted_noise_or_queued
+    assert report.gate_status == ("PASS" if status == "queued" else "INCONCLUSIVE")
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+_ test_missing_receipt_only_exempts_unstarted_noise_or_queued[canceled-CAPABILITY_FAILURE] _
+tests/evaluation/test_round2_gate.py:90: in test_missing_receipt_only_exempts_unstarted_noise_or_queued
+    assert report.gate_status == ("PASS" if status == "queued" else "INCONCLUSIVE")
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+__ test_effectiveness_evidence_only_gates_eligible_trials[excluded-candidate] __
+tests/evaluation/test_round2_gate.py:173: in test_effectiveness_evidence_only_gates_eligible_trials
+    assert "UNVERIFIED" not in report.gate_report_json["excluded_pairs"]
+E   AssertionError: assert 'UNVERIFIED' not in mappingproxy({'UNVERIFIED': 1, 'ENV_INFRA_ERROR': 1})
+__ test_effectiveness_evidence_only_gates_eligible_trials[excluded-baseline] ___
+tests/evaluation/test_round2_gate.py:173: in test_effectiveness_evidence_only_gates_eligible_trials
+    assert "UNVERIFIED" not in report.gate_report_json["excluded_pairs"]
+E   AssertionError: assert 'UNVERIFIED' not in mappingproxy({'UNVERIFIED': 1, 'ENV_INFRA_ERROR': 1})
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_round2_gate.py::test_missing_receipt_only_exempts_unstarted_noise_or_queued[infra_failed-None]
+FAILED tests/evaluation/test_round2_gate.py::test_missing_receipt_only_exempts_unstarted_noise_or_queued[infra_failed-CAPABILITY_FAILURE]
+FAILED tests/evaluation/test_round2_gate.py::test_missing_receipt_only_exempts_unstarted_noise_or_queued[canceled-None]
+FAILED tests/evaluation/test_round2_gate.py::test_missing_receipt_only_exempts_unstarted_noise_or_queued[canceled-CAPABILITY_FAILURE]
+FAILED tests/evaluation/test_round2_gate.py::test_effectiveness_evidence_only_gates_eligible_trials[excluded-candidate]
+FAILED tests/evaluation/test_round2_gate.py::test_effectiveness_evidence_only_gates_eligible_trials[excluded-baseline]
+================== 6 failed, 4 passed, 29 deselected in 1.65s ==================
+make: *** [test] Error 1

@@ -1,0 +1,96 @@
+cd backend && uv run --locked pytest -q 
+........................................................................ [ 12%]
+.....................................................s.................. [ 25%]
+........................................................................ [ 37%]
+........................................................................ [ 50%]
+........................................................................ [ 62%]
+........................................................................ [ 75%]
+.......................................................F................ [ 87%]
+.......................................................................  [100%]
+=================================== FAILURES ===================================
+____ test_make_seed_preserves_confirmed_pins_and_active_release_until_reset ____
+
+client = <httpx.AsyncClient object at 0x117590650>
+engine = Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_eaf9f6ebe7ba41ceaa787afd13c528c1)
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-460/test_make_seed_preserves_confi0')
+
+    @pytest.mark.anyio
+    async def test_make_seed_preserves_confirmed_pins_and_active_release_until_reset(
+        client, engine, tmp_path
+    ):
+        fixture_id = seed()
+        baseline, _, release = positions(engine)
+        assert baseline == release == fixture_id
+        (initial,) = (await client.get(f"{API}/snapshots")).json()
+        alpha = await revise(client, ALPHA, fixture_id)
+        candidate = await build(client, ALPHA, alpha)
+        before_seed = positions(engine)
+    
+>       assert seed() == fixture_id
+               ^^^^^^
+
+tests/kb/test_seed_baseline.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reset = False
+
+    def seed(*, reset=False):
+        args = [sys.executable, ROOT / "scripts/seed_demo.py", "--reset"] if reset else ["make", "seed"]
+        result = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/../scripts/seed_demo.py", line 363, in <module>
+E             seed(settings, args.reset)
+E           File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/../scripts/seed_demo.py", line 341, in seed
+E             gate = seed_gate(evaluation, settings.fixtures_dir)
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/scripts/seed_gate.py", line 58, in seed_gate
+E             result = domain.create_batch(
+E                      ^^^^^^^^^^^^^^^^^^^^
+E           File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/evaluation/facade.py", line 58, in create_batch
+E             manifest = batches.persist(self._sessions, self.service, request, self._cross_tag)
+E                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/evaluation/_internal/batches.py", line 92, in persist
+E             _check_replay(existing, request, fields)
+E           File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/evaluation/_internal/batches.py", line 82, in _check_replay
+E             raise ConflictError("Batch ID already bound to a different submission")
+E         bwd.kernel.errors.ConflictError: Batch ID already bound to a different submission
+E         make[1]: *** [seed] Error 1
+E         
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['make', 'seed'], returncode=2, stdout='cd backend && /Users/zhujiayi/.local/bin/uv run --locked...n")\nbwd.kernel.errors.ConflictError: Batch ID already bound to a different submission\nmake[1]: *** [seed] Error 1\n').returncode
+
+tests/kb/test_seed_baseline.py:29: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-07T16:28:35.720381+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 99231}
+{"time": "2026-12-07T16:28:35.720480+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 99231}
+{"time": "2026-12-07T16:28:35.724948+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 99231}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stdout call -----------------------------
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py
+Seed OK: 4 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 3 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; demo-gate-09 PENDING_REVIEW
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-07T16:28:54.589940+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/kb/snapshots 200", "request_id": "3239796eac67461ab4e27c95ed2a681f", "pid": 99231}
+{"time": "2026-12-07T16:28:54.590291+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: GET http://test/api/v1/kb/snapshots \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 99231}
+{"time": "2026-12-07T16:28:54.600565+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/kb/items/bwd-kb-alpha/CASE-0001 200", "request_id": "e8b1aad6bde1424a981657fa2c17fe79", "pid": 99231}
+{"time": "2026-12-07T16:28:54.600820+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: GET http://test/api/v1/kb/items/bwd-kb-alpha/CASE-0001?snapshot_id=kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 99231}
+{"time": "2026-12-07T16:28:54.868458+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PUT /api/v1/kb/items/bwd-kb-alpha/CASE-0001 200", "request_id": "bf6f9b140d4f444f88ee3d6c2c760013", "pid": 99231}
+{"time": "2026-12-07T16:28:54.868895+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: PUT http://test/api/v1/kb/items/bwd-kb-alpha/CASE-0001 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 99231}
+{"time": "2026-12-07T16:28:55.082981+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/snapshots/build 200", "request_id": "c5e51eb805e44f85bcf1e57cbca4f287", "pid": 99231}
+{"time": "2026-12-07T16:28:55.083409+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/snapshots/build \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 99231}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/kb/snapshots 200
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/api/v1/kb/snapshots "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/kb/items/bwd-kb-alpha/CASE-0001 200
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/api/v1/kb/items/bwd-kb-alpha/CASE-0001?snapshot_id=kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8 "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 PUT /api/v1/kb/items/bwd-kb-alpha/CASE-0001 200
+INFO     httpx:_client.py:1740 HTTP Request: PUT http://test/api/v1/kb/items/bwd-kb-alpha/CASE-0001 "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/kb/snapshots/build 200
+INFO     httpx:_client.py:1740 HTTP Request: POST http://test/api/v1/kb/snapshots/build "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED tests/kb/test_seed_baseline.py::test_make_seed_preserves_confirmed_pins_and_active_release_until_reset
+1 failed, 573 passed, 1 skipped in 284.96s (0:04:44)
+make: *** [test] Error 1

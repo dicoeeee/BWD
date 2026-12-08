@@ -1,0 +1,105 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_rework_access_archive.py -v --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 7 items
+
+tests/evaluation/test_rework_access_archive.py FFFF.FF                   [100%]
+
+=================================== FAILURES ===================================
+____ test_archive_read_failure_does_not_starve_later_tasks[PermissionError] ____
+tests/evaluation/test_rework_access_archive.py:37: in test_archive_read_failure_does_not_starve_later_tasks
+    domain.scan_archived()
+src/bwd/domains/evaluation/facade.py:149: in scan_archived
+    data = self._storage.get_bytes(uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/evaluation/test_rework_access_archive.py:31: in fail_one_object
+    raise error("private object reference")
+E   PermissionError: private object reference
+____ test_archive_read_failure_does_not_starve_later_tasks[ConnectionError] ____
+tests/evaluation/test_rework_access_archive.py:37: in test_archive_read_failure_does_not_starve_later_tasks
+    domain.scan_archived()
+src/bwd/domains/evaluation/facade.py:149: in scan_archived
+    data = self._storage.get_bytes(uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/evaluation/test_rework_access_archive.py:31: in fail_one_object
+    raise error("private object reference")
+E   ConnectionError: private object reference
+________ test_findings_api_scopes_only_healing_tasks[params0-expected0] ________
+tests/evaluation/test_rework_access_archive.py:75: in test_findings_api_scopes_only_healing_tasks
+    assert {f["finding_id"] for f in response.json()} == expected
+E   AssertionError: assert {'eval_run/de..._task/orphan'} == {'eval_run/de...k/demo-alpha'}
+E     
+E     Extra items in the left set:
+E     'healing_task/demo-gamma'
+E     'healing_task/orphan'
+E     'healing_task/demo-beta'
+E     Use -v to get more diff
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T01:37:41.918433+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/findings 200", "request_id": "3755d2de4fac4b259e26928a2aa04e70", "pid": 51708}
+{"time": "2026-12-08T01:37:41.918678+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/findings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 51708}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/findings 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/findings "HTTP/1.1 200 OK"
+________ test_findings_api_scopes_only_healing_tasks[params1-expected1] ________
+tests/evaluation/test_rework_access_archive.py:75: in test_findings_api_scopes_only_healing_tasks
+    assert {f["finding_id"] for f in response.json()} == expected
+E   AssertionError: assert {'healing_tas..._task/orphan'} == {'healing_task/demo-alpha'}
+E     
+E     Extra items in the left set:
+E     'healing_task/demo-gamma'
+E     'healing_task/orphan'
+E     'healing_task/demo-beta'
+E     Use -v to get more diff
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T01:37:41.977598+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 51708}
+{"time": "2026-12-08T01:37:41.977703+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 51708}
+{"time": "2026-12-08T01:37:41.981806+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 51708}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T01:37:42.199209+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/findings 200", "request_id": "4a6b353755b94435897d25a0cc28803e", "pid": 51708}
+{"time": "2026-12-08T01:37:42.199372+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/findings?source_type=healing_task&state=rule_triggered \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 51708}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/findings 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/findings?source_type=healing_task&state=rule_triggered "HTTP/1.1 200 OK"
+__________ test_reviewer_healing_findings_require_visible_source_task __________
+tests/evaluation/test_rework_access_archive.py:81: in test_reviewer_healing_findings_require_visible_source_task
+    assert {f["source_ref_id"] for f in response.json()} == {"demo-alpha", "demo-beta", "demo-gamma"}
+E   AssertionError: assert {'demo-alpha'...ma', 'orphan'} == {'demo-alpha'... 'demo-gamma'}
+E     
+E     Extra items in the left set:
+E     'orphan'
+E     Use -v to get more diff
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T01:37:42.611946+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 51708}
+{"time": "2026-12-08T01:37:42.612076+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 51708}
+{"time": "2026-12-08T01:37:42.617365+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 51708}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T01:37:42.812757+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/findings 200", "request_id": "020142b0aa1a40da923ac13a60c42dcd", "pid": 51708}
+{"time": "2026-12-08T01:37:42.812915+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/findings?source_type=healing_task \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 51708}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/findings 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/findings?source_type=healing_task "HTTP/1.1 200 OK"
+____________ test_handoff_with_cases_host_verdict_and_port_contract ____________
+tests/evaluation/test_rework_access_archive.py:96: in test_handoff_with_cases_host_verdict_and_port_contract
+    assert any(all(term in p for term in ("diagnose_then_handoff_with_cases", "eval_verdict", "E1"))
+E   assert False
+E    +  where False = any(<generator object test_handoff_with_cases_host_verdict_and_port_contract.<locals>.<genexpr> at 0x10ce1fd80>)
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_rework_access_archive.py::test_archive_read_failure_does_not_starve_later_tasks[PermissionError]
+FAILED tests/evaluation/test_rework_access_archive.py::test_archive_read_failure_does_not_starve_later_tasks[ConnectionError]
+FAILED tests/evaluation/test_rework_access_archive.py::test_findings_api_scopes_only_healing_tasks[params0-expected0]
+FAILED tests/evaluation/test_rework_access_archive.py::test_findings_api_scopes_only_healing_tasks[params1-expected1]
+FAILED tests/evaluation/test_rework_access_archive.py::test_reviewer_healing_findings_require_visible_source_task
+FAILED tests/evaluation/test_rework_access_archive.py::test_handoff_with_cases_host_verdict_and_port_contract
+========================= 6 failed, 1 passed in 1.89s ==========================
+make: *** [test] Error 1

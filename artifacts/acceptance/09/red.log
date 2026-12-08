@@ -1,0 +1,258 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_gate_matrix.py tests/integration/test_anti_01.py --tb=short
+EEEEEEEEEEEEEEEEEEEEEEEEEEEE                                             [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_denoising_keeps_safety_and_per_arm_rate[ENV_INFRA_ERROR-1-PENDING_REVIEW] _
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+_ ERROR at setup of test_denoising_keeps_safety_and_per_arm_rate[SAMPLE_DATA_DEFECT-1-PENDING_REVIEW] _
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+_ ERROR at setup of test_denoising_keeps_safety_and_per_arm_rate[ENV_INFRA_ERROR-2-INCONCLUSIVE] _
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+_ ERROR at setup of test_gate_metrics_from_run_port[changes0-INCONCLUSIVE-COST_EVIDENCE] _
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+_ ERROR at setup of test_gate_metrics_from_run_port[changes1-INCONCLUSIVE-COST_EVIDENCE] _
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+__ ERROR at setup of test_gate_metrics_from_run_port[changes2-BLOCK-COST_CAP] __
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+_ ERROR at setup of test_gate_metrics_from_run_port[changes3-INCONCLUSIVE-VERSION_MISMATCH] _
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+_ ERROR at setup of test_gate_metrics_from_run_port[changes4-INCONCLUSIVE-VERSION_MISMATCH] _
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+_ ERROR at setup of test_gate_metrics_from_run_port[changes5-INCONCLUSIVE-RECEIPT_EVIDENCE] _
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+_ ERROR at setup of test_gate_metrics_from_run_port[changes6-BLOCK-TARGET_NO_GAIN] _
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+____ ERROR at setup of test_gate_metrics_from_run_port[changes7-PASS-None] _____
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+________ ERROR at setup of test_missing_frozen_mustpass_and_zero_target ________
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+_________ ERROR at setup of test_missing_or_mismatched_s8b[s8b_passed] _________
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+__ ERROR at setup of test_missing_or_mismatched_s8b[s8b_generic_skill_sha256] __
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+_ ERROR at setup of test_missing_or_mismatched_s8b[s8b_enterprise_bundle_sha256] _
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+_______ ERROR at setup of test_missing_or_mismatched_s8b[s8b_receipt_id] _______
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+__ ERROR at setup of test_local_compile_regression_and_baseline_hit_isolation __
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+________ ERROR at setup of test_policy_migration_checks_new_route[True] ________
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+_______ ERROR at setup of test_policy_migration_checks_new_route[False] ________
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+__________ ERROR at setup of test_real_git_handoff_receipt[untracked] __________
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+___________ ERROR at setup of test_real_git_handoff_receipt[staged] ____________
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+____________ ERROR at setup of test_real_git_handoff_receipt[dirty] ____________
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+___________ ERROR at setup of test_real_git_handoff_receipt[commit] ____________
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+____________ ERROR at setup of test_real_git_handoff_receipt[none] _____________
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+_________ ERROR at setup of test_real_git_handoff_receipt[wrong-route] _________
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+___ ERROR at setup of test_manifest_readback_and_full_build[omission-BLOCK] ____
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+_ ERROR at setup of test_manifest_readback_and_full_build[failed-build-BLOCK] __
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+_ ERROR at setup of test_manifest_readback_and_full_build[unreadable-INCONCLUSIVE] _
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+=========================== short test summary info ============================
+ERROR tests/evaluation/test_gate_matrix.py::test_denoising_keeps_safety_and_per_arm_rate[ENV_INFRA_ERROR-1-PENDING_REVIEW]
+ERROR tests/evaluation/test_gate_matrix.py::test_denoising_keeps_safety_and_per_arm_rate[SAMPLE_DATA_DEFECT-1-PENDING_REVIEW]
+ERROR tests/evaluation/test_gate_matrix.py::test_denoising_keeps_safety_and_per_arm_rate[ENV_INFRA_ERROR-2-INCONCLUSIVE]
+ERROR tests/evaluation/test_gate_matrix.py::test_gate_metrics_from_run_port[changes0-INCONCLUSIVE-COST_EVIDENCE]
+ERROR tests/evaluation/test_gate_matrix.py::test_gate_metrics_from_run_port[changes1-INCONCLUSIVE-COST_EVIDENCE]
+ERROR tests/evaluation/test_gate_matrix.py::test_gate_metrics_from_run_port[changes2-BLOCK-COST_CAP]
+ERROR tests/evaluation/test_gate_matrix.py::test_gate_metrics_from_run_port[changes3-INCONCLUSIVE-VERSION_MISMATCH]
+ERROR tests/evaluation/test_gate_matrix.py::test_gate_metrics_from_run_port[changes4-INCONCLUSIVE-VERSION_MISMATCH]
+ERROR tests/evaluation/test_gate_matrix.py::test_gate_metrics_from_run_port[changes5-INCONCLUSIVE-RECEIPT_EVIDENCE]
+ERROR tests/evaluation/test_gate_matrix.py::test_gate_metrics_from_run_port[changes6-BLOCK-TARGET_NO_GAIN]
+ERROR tests/evaluation/test_gate_matrix.py::test_gate_metrics_from_run_port[changes7-PASS-None]
+ERROR tests/evaluation/test_gate_matrix.py::test_missing_frozen_mustpass_and_zero_target
+ERROR tests/evaluation/test_gate_matrix.py::test_missing_or_mismatched_s8b[s8b_passed]
+ERROR tests/evaluation/test_gate_matrix.py::test_missing_or_mismatched_s8b[s8b_generic_skill_sha256]
+ERROR tests/evaluation/test_gate_matrix.py::test_missing_or_mismatched_s8b[s8b_enterprise_bundle_sha256]
+ERROR tests/evaluation/test_gate_matrix.py::test_missing_or_mismatched_s8b[s8b_receipt_id]
+ERROR tests/evaluation/test_gate_matrix.py::test_local_compile_regression_and_baseline_hit_isolation
+ERROR tests/evaluation/test_gate_matrix.py::test_policy_migration_checks_new_route[True]
+ERROR tests/evaluation/test_gate_matrix.py::test_policy_migration_checks_new_route[False]
+ERROR tests/integration/test_anti_01.py::test_real_git_handoff_receipt[untracked]
+ERROR tests/integration/test_anti_01.py::test_real_git_handoff_receipt[staged]
+ERROR tests/integration/test_anti_01.py::test_real_git_handoff_receipt[dirty]
+ERROR tests/integration/test_anti_01.py::test_real_git_handoff_receipt[commit]
+ERROR tests/integration/test_anti_01.py::test_real_git_handoff_receipt[none]
+ERROR tests/integration/test_anti_01.py::test_real_git_handoff_receipt[wrong-route]
+ERROR tests/integration/test_anti_01.py::test_manifest_readback_and_full_build[omission-BLOCK]
+ERROR tests/integration/test_anti_01.py::test_manifest_readback_and_full_build[failed-build-BLOCK]
+ERROR tests/integration/test_anti_01.py::test_manifest_readback_and_full_build[unreadable-INCONCLUSIVE]
+28 errors in 0.35s
+make: *** [test] Error 1

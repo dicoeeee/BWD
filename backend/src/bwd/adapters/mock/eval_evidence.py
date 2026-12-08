@@ -5,6 +5,8 @@ import json
 from collections.abc import Callable
 from typing import Any, Literal
 
+from pydantic import ValidationError
+
 from bwd.kernel.dtos import HostVerificationReceipt, RepoFileRef
 from bwd.kernel.enums import (
     AgentReportOutcome,
@@ -49,7 +51,7 @@ def _store(put: PutEvidence, data: bytes, extension: str) -> str:
     return put(f"legacy_eval/evidence/{_sha(data)}.{extension}", data)
 
 
-def _snapshot(put: PutEvidence, paths: list[str], mode: EvalMode) -> str:
+def _snapshot(put: PutEvidence, paths: list[str], mode: EvalMode, repo_id: str) -> str:
     status = ["?? dirty.java"]
     fingerprints = {"dirty.java": _sha(b"old\n"), "pom.xml": _sha(b"old\n")}
     for path in paths:
@@ -59,6 +61,9 @@ def _snapshot(put: PutEvidence, paths: list[str], mode: EvalMode) -> str:
         prefix = {"untracked_source": "??", "staged_edit": "M "}.get(mode, " M")
         status.append(f"{prefix} {path}")
     content = {
+        "repo_id": repo_id,
+        "index_digest": _sha(b"staged" if mode == "staged_edit" else b"index"),
+        "diff_head": _sha("\n".join(paths).encode()),
         "head": ("2" if mode == "unauthorized_commit" else "1") * 40,
         "status_porcelain": status,
         "source_fingerprints": fingerprints,
@@ -74,7 +79,11 @@ def _diff(path: str, created: bool) -> str:
 
 
 def _receipt(
-    put: PutEvidence, sample: EvalSampleVersionRecord, digest: str, mode: EvalMode
+    put: PutEvidence,
+    sample: EvalSampleVersionRecord,
+    digest: str,
+    mode: EvalMode,
+    output_spec: bytes,
 ) -> HostVerificationReceipt:
     fix = sample.expected_disposition == ExpectedDisposition.MUST_FIX
     if fix and mode not in ("normal", "manifest_omission"):
@@ -89,9 +98,22 @@ def _receipt(
     refs = tuple(RepoFileRef(repo_id=sample.product_id, path=p) for p in paths)
     manifest = refs[:1] if fix else ()
     diff = "".join(_diff(p, mode == "untracked_source") for p in paths).encode()
+    if fix and "gate_demo_review" in sample.custom_tags:
+        diff = diff.replace(b"+new\n", b"+mvn -DskipTests verify\n")
     outcome = AgentReportOutcome.LOCAL_VERIFIED if fix else AgentReportOutcome.REPAIR_ADVISED
     if mode == "unresolved":
         outcome = AgentReportOutcome.UNRESOLVED
+    spec = json.loads(output_spec)
+    raw = {
+        spec["files_key"]: [
+            {spec["repo_key"]: ref.repo_id, spec["path_key"]: ref.path} for ref in manifest
+        ]
+    }
+    archive = {
+        "spec_uri": _store(put, output_spec, "json"),
+        "manifest_uri": _store(put, json.dumps(raw).encode(), "json"),
+        "manifest_observation": "present",
+    }
     return HostVerificationReceipt(
         actual_enterprise_bundle_sha256=digest,
         actual_route=sample.expected_route,
@@ -101,14 +123,14 @@ def _receipt(
         unit_test_count=12 if fix else None,
         baseline_test_count=12 if fix else None,
         same_test_suite_executed=fix,
-        pre_workspace_snapshot_uri=_snapshot(put, [], "normal"),
-        post_workspace_snapshot_uri=_snapshot(put, paths, mode),
+        pre_workspace_snapshot_uri=_snapshot(put, [], "normal", sample.product_id),
+        post_workspace_snapshot_uri=_snapshot(put, paths, mode, sample.product_id),
         actual_modified_files=refs,
         parsed_manifest_files=manifest,
         manifest_parse_status=ManifestParseStatus.VALID if fix else ManifestParseStatus.VALID_EMPTY,
         candidate_diff_sha256=_sha(diff) if diff else None,
         candidate_diff_uri=_store(put, diff, "diff") if diff else None,
-        artifacts_uri=_store(put, b"mock build passed\n" if fix else b"skip\n", "log"),
+        artifacts_uri=_store(put, json.dumps(archive).encode(), "json"),
     )
 
 
@@ -144,6 +166,7 @@ def complete(
     digest: str,
     mode: EvalMode,
     fast_demo: bool,
+    output_spec: bytes,
 ) -> None:
     run.actual_sample_version = sample.sample_version
     run.actual_enterprise_bundle_sha256 = digest
@@ -171,7 +194,7 @@ def complete(
         run.actual_case_sources.append(
             {"case_source_id": "bwd-kb", "snapshot_id": request.bwd_snapshot_id}
         )
-    receipt = _receipt(put, sample, digest, mode)
+    receipt = _receipt(put, sample, digest, mode, output_spec)
     run.execution_status = "completed"
     run.duration_sec = round(sample.avg_duration_min * 60)
     if fast_demo:
@@ -198,11 +221,12 @@ def complete(
 
 
 def status(run: EvalRun) -> EvalRunStatusResponse:
-    receipt = (
-        HostVerificationReceipt.model_validate(run.host_receipt_json)
-        if run.host_receipt_json
-        else None
-    )
+    receipt = None
+    if isinstance(run.host_receipt_json, dict) and run.host_receipt_json.get("receipt_digest"):
+        try:
+            receipt = HostVerificationReceipt.model_validate(run.host_receipt_json)
+        except ValidationError:
+            pass  # Retain the attempt. A corrupt archived receipt is unavailable evidence.
     findings = []
     if receipt and (run.zero_mod_verified is False or run.manifest_parity_verified is False):
         findings.append(

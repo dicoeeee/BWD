@@ -1,0 +1,58 @@
+cd backend && uv run --locked pytest -q -rs
+........................................................................ [ 10%]
+..................................................F..s.................. [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 40%]
+........................................................................ [ 50%]
+........................................................................ [ 60%]
+........................................................................ [ 70%]
+........................................................................ [ 80%]
+........................................................................ [ 90%]
+......................................................................   [100%]
+=================================== FAILURES ===================================
+____________________ test_timeout_kills_child_process_group ____________________
+
+fake = <function fake.<locals>.build at 0x1179e53a0>
+repo = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-521/test_timeout_kills_child_proce0/repo')
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-521/test_timeout_kills_child_proce0')
+
+    def test_timeout_kills_child_process_group(fake, repo, tmp_path):
+        pidfile = tmp_path / "pids"
+        agent = fake(f"""
+    child = subprocess.Popen([sys.executable, "-c",
+     "import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(20)"])
+    Path({str(pidfile)!r}).write_text(json.dumps([os.getpid(), child.pid]))
+    time.sleep(20)
+    """)
+        with pytest.raises(TimeoutError):
+            agent.generate_git_diff(repo, "repair", ["doc.md"], timeout_sec=1)
+>       for pid in json.loads(pidfile.read_text()):
+                              ^^^^^^^^^^^^^^^^^^^
+
+tests/contracts/test_agent_runtime.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-521/test_timeout_kills_child_proce0/pids')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-521/test_timeout_kills_child_proce0/pids'
+
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/pathlib.py:1013: FileNotFoundError
+=========================== short test summary info ============================
+SKIPPED [1] tests/contracts/test_agent_runtime.py:243: BWD_RUN_LIVE_ICODE_SMOKE=1
+1 failed, 716 passed, 1 skipped in 518.97s (0:08:38)
+make: *** [test] Error 1

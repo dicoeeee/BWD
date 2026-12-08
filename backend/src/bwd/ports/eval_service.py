@@ -148,6 +148,22 @@ class SampleTagRule(Record):
                 raise ValueError(f"Invalid tag filter: {field}")
         return filters
 
+    def matches(self, row: EvalSampleVersionRecord) -> bool:
+        for name, value in self.filters.items():
+            explicit_in = isinstance(value, Mapping)
+            if explicit_in:
+                options = value["in"]
+            else:
+                options = value if isinstance(value, tuple) else (value,)
+            if name == "custom_tags":
+                if explicit_in and set(options).isdisjoint(row.custom_tags):
+                    return False
+                if not explicit_in and not set(options).issubset(row.custom_tags):
+                    return False
+            elif getattr(row, name) not in options:
+                return False
+        return True
+
 
 class SampleTagQueryRequest(Record):
     is_standard_release: bool = False

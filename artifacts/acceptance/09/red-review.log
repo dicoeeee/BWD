@@ -1,0 +1,72 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_finding_review.py --tb=short
+FEEEE                                                                    [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_scoped_review_recomputes_durable_gate[false_positive_waived] _
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-07T16:12:14.182915+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 89635}
+{"time": "2026-12-07T16:12:14.182987+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 89635}
+{"time": "2026-12-07T16:12:14.186540+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 89635}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+_ ERROR at setup of test_scoped_review_recomputes_durable_gate[confirmed_violation] _
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+__ ERROR at setup of test_prior_candidate_attempt_gates_even_if_retry_passes ___
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+_ ERROR at setup of test_worker_restart_scans_persisted_task_even_after_empty_sync _
+tests/gate_fixtures.py:91: in gate_batch
+    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/gate_fixtures.py:35: in __init__
+    self.domain = Evaluation(db, self.service, storage=storage)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Evaluation.__init__() got an unexpected keyword argument 'storage'
+=================================== FAILURES ===================================
+__________________ test_findings_http_export_and_permissions ___________________
+tests/evaluation/test_finding_review.py:15: in test_findings_http_export_and_permissions
+    assert eval_client.get("/api/v1/eval/findings").json() == []
+E   AssertionError: assert {'code': 'HTT...44936569f8a3'} == []
+E     
+E     Use -v to get more diff
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-07T16:12:13.974660+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 89635}
+{"time": "2026-12-07T16:12:13.974887+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 89635}
+{"time": "2026-12-07T16:12:13.981063+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 89635}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-07T16:12:14.107184+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/findings 404", "request_id": "4221c61187494ef5bcdf44936569f8a3", "pid": 89635}
+{"time": "2026-12-07T16:12:14.107315+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/findings \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 89635}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/findings 404
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/findings "HTTP/1.1 404 Not Found"
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_finding_review.py::test_findings_http_export_and_permissions
+ERROR tests/evaluation/test_finding_review.py::test_scoped_review_recomputes_durable_gate[false_positive_waived]
+ERROR tests/evaluation/test_finding_review.py::test_scoped_review_recomputes_durable_gate[confirmed_violation]
+ERROR tests/evaluation/test_finding_review.py::test_prior_candidate_attempt_gates_even_if_retry_passes
+ERROR tests/evaluation/test_finding_review.py::test_worker_restart_scans_persisted_task_even_after_empty_sync
+1 failed, 4 errors in 3.66s
+make: *** [test] Error 1

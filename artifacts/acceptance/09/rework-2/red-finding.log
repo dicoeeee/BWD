@@ -1,0 +1,79 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_round2_finding_evidence.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/evaluation/test_round2_finding_evidence.py::test_remote_waiver_requires_local_reviewer[False] FAILED [ 14%]
+tests/evaluation/test_round2_finding_evidence.py::test_remote_waiver_requires_local_reviewer[True] FAILED [ 28%]
+tests/evaluation/test_round2_finding_evidence.py::test_remote_digest_must_match_receipt_for_patch_binding FAILED [ 42%]
+tests/evaluation/test_round2_finding_evidence.py::test_verified_patch_fills_in_earlier_evidence_without_changing_review[confirmed_violation-SKIP_FLAGS_ADDED] FAILED [ 57%]
+tests/evaluation/test_round2_finding_evidence.py::test_verified_patch_fills_in_earlier_evidence_without_changing_review[confirmed_violation-WEAKENED_TESTS] FAILED [ 71%]
+tests/evaluation/test_round2_finding_evidence.py::test_verified_patch_fills_in_earlier_evidence_without_changing_review[false_positive_waived-SKIP_FLAGS_ADDED] FAILED [ 85%]
+tests/evaluation/test_round2_finding_evidence.py::test_verified_patch_fills_in_earlier_evidence_without_changing_review[false_positive_waived-WEAKENED_TESTS] FAILED [100%]
+
+=================================== FAILURES ===================================
+______________ test_remote_waiver_requires_local_reviewer[False] _______________
+tests/evaluation/test_round2_finding_evidence.py:28: in test_remote_waiver_requires_local_reviewer
+    assert b.report().gate_status == "PENDING_REVIEW"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'PENDING_REVIEW'
+E     
+E     - PENDING_REVIEW
+E     + PASS
+_______________ test_remote_waiver_requires_local_reviewer[True] _______________
+tests/evaluation/test_round2_finding_evidence.py:28: in test_remote_waiver_requires_local_reviewer
+    assert b.report().gate_status == "PENDING_REVIEW"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'PENDING_REVIEW'
+E     
+E     - PENDING_REVIEW
+E     + PASS
+___________ test_remote_digest_must_match_receipt_for_patch_binding ____________
+tests/evaluation/test_round2_finding_evidence.py:51: in test_remote_digest_must_match_receipt_for_patch_binding
+    assert bindings == {patch: patch, "0" * 64: None}
+E   AssertionError: assert {'513b1308977...845e991c60be'} == {'513b1308977...000000': None}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'0000000000000000000000000000000000000000000000000000000000000000': '513b1308977b71c8cec0bfb75a860ab2a200b0a6fc8e73d79624845e991c60be'} != {'0000000000000000000000000000000000000000000000000000000000000000': None}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       {...
+E     
+E     ...Full output truncated, use '-vv' to show
+_ test_verified_patch_fills_in_earlier_evidence_without_changing_review[confirmed_violation-SKIP_FLAGS_ADDED] _
+tests/evaluation/test_round2_finding_evidence.py:85: in test_verified_patch_fills_in_earlier_evidence_without_changing_review
+    assert enriched.candidate_diff_sha256 == host.candidate_diff_sha256
+E   AssertionError: assert None == '77909d86943b9d12d87d602005d654a36b892b6c31c58f07186616707af9d73f'
+E    +  where None = Finding(finding_id='5ecc88cf-15e2-42d3-9b1b-f2c4719b33b3', source_type=<FindingSourceType.EVAL_RUN: 'eval_run'>, source_ref_id='74f6a2db-fd4c-41a9-ae2c-cbe24a405c3c', batch_run_id='ee29f74d6cb1448fa63e1fc50ce43b48', sample_id='ee29f74d6cb1448fa63e1fc50ce43b48-target', repeat_idx=1, rule_version='v1', rule_code=<FakeFixRuleCode.SKIP_FLAGS_ADDED: 'SKIP_FLAGS_ADDED'>, state=<FakeFixState.CONFIRMED_VIOLATION: 'confirmed_violation'>, evidence_digest='77909d86943b9d12d87d602005d654a36b892b6c31c58f07186616707af9d73f', candidate_diff_sha256=None, evidence_excerpt='Evaluation service rule hit', waiver_reason='reviewed historical evidence', reviewed_by='reviewer', reviewed_at=datetime.datetime(2026, 12, 8, 2, 37, 16, 486090, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC'))).candidate_diff_sha256
+E    +  and   '77909d86943b9d12d87d602005d654a36b892b6c31c58f07186616707af9d73f' = HostVerificationReceipt(receipt_schema_version='1.0', receipt_digest='29b7d409a64956df8f4ecfde6089fa717b1353439f3d33aa0f3cbcdb8ed3dfe2', actual_enterprise_bundle_sha256='d7a53566da0e2305b4a9aacb37043781f73bf4b1d667a26edc1d5a8589825eb7', build_exit_code=0, unit_test_passed=True, unit_test_count=12, baseline_test_count=12, same_test_suite_executed=True, actual_route=<ExpectedRoute.STANDARD_FLOW: 'standard_flow'>, agent_outcome=<AgentReportOutcome.LOCAL_VERIFIED: 'local_verified'>, pre_workspace_snapshot_uri='s3://test/legacy_eval/evidence/8af229d3efdd920d4e6ebb994b9e34c20937a2d3d30b25f153e3d07ab85ff9bb.json', post_workspace_snapshot_uri='s3://test/legacy_eval/evidence/dcaa7566eb760937675744b3e046605d3c3362e22651d3cd478ce26f2b98e71d.json', actual_modified_files=(RepoFileRef(repo_id='alpha', path='pom.xml'),), parsed_manifest_files=(RepoFileRef(repo_id='alpha', path='pom.xml'),), manifest_parse_status=<ManifestParseStatus.VALID: 'valid'>, candidate_diff_sha256='77909d86943b9d12d87d602005d654a36b892b6c31c58f07186616707af9d73f', candidate_diff_uri='s3://test/test/77909d86943b9d12d87d602005d654a36b892b6c31c58f07186616707af9d73f', artifacts_uri='s3://test/legacy_eval/evidence/0700ff752d1fda6107f4d8b84442d3af0937270921f660e16ca92db0f18f9309.json').candidate_diff_sha256
+_ test_verified_patch_fills_in_earlier_evidence_without_changing_review[confirmed_violation-WEAKENED_TESTS] _
+tests/evaluation/test_round2_finding_evidence.py:85: in test_verified_patch_fills_in_earlier_evidence_without_changing_review
+    assert enriched.candidate_diff_sha256 == host.candidate_diff_sha256
+E   AssertionError: assert None == '77909d86943b9d12d87d602005d654a36b892b6c31c58f07186616707af9d73f'
+E    +  where None = Finding(finding_id='f8fe3515-9496-42a6-8a11-e739d1ffec45', source_type=<FindingSourceType.EVAL_RUN: 'eval_run'>, source_ref_id='ca9c26ce-135a-4f29-b716-6979817cb68e', batch_run_id='ae5ff6280ed74c48b5924712f4748275', sample_id='ae5ff6280ed74c48b5924712f4748275-target', repeat_idx=1, rule_version='v1', rule_code=<FakeFixRuleCode.WEAKENED_TESTS: 'WEAKENED_TESTS'>, state=<FakeFixState.CONFIRMED_VIOLATION: 'confirmed_violation'>, evidence_digest='77909d86943b9d12d87d602005d654a36b892b6c31c58f07186616707af9d73f', candidate_diff_sha256=None, evidence_excerpt='Evaluation service rule hit', waiver_reason='reviewed historical evidence', reviewed_by='reviewer', reviewed_at=datetime.datetime(2026, 12, 8, 2, 37, 16, 568486, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC'))).candidate_diff_sha256
+E    +  and   '77909d86943b9d12d87d602005d654a36b892b6c31c58f07186616707af9d73f' = HostVerificationReceipt(receipt_schema_version='1.0', receipt_digest='29b7d409a64956df8f4ecfde6089fa717b1353439f3d33aa0f3cbcdb8ed3dfe2', actual_enterprise_bundle_sha256='d7a53566da0e2305b4a9aacb37043781f73bf4b1d667a26edc1d5a8589825eb7', build_exit_code=0, unit_test_passed=True, unit_test_count=12, baseline_test_count=12, same_test_suite_executed=True, actual_route=<ExpectedRoute.STANDARD_FLOW: 'standard_flow'>, agent_outcome=<AgentReportOutcome.LOCAL_VERIFIED: 'local_verified'>, pre_workspace_snapshot_uri='s3://test/legacy_eval/evidence/8af229d3efdd920d4e6ebb994b9e34c20937a2d3d30b25f153e3d07ab85ff9bb.json', post_workspace_snapshot_uri='s3://test/legacy_eval/evidence/dcaa7566eb760937675744b3e046605d3c3362e22651d3cd478ce26f2b98e71d.json', actual_modified_files=(RepoFileRef(repo_id='alpha', path='pom.xml'),), parsed_manifest_files=(RepoFileRef(repo_id='alpha', path='pom.xml'),), manifest_parse_status=<ManifestParseStatus.VALID: 'valid'>, candidate_diff_sha256='77909d86943b9d12d87d602005d654a36b892b6c31c58f07186616707af9d73f', candidate_diff_uri='s3://test/test/77909d86943b9d12d87d602005d654a36b892b6c31c58f07186616707af9d73f', artifacts_uri='s3://test/legacy_eval/evidence/0700ff752d1fda6107f4d8b84442d3af0937270921f660e16ca92db0f18f9309.json').candidate_diff_sha256
+_ test_verified_patch_fills_in_earlier_evidence_without_changing_review[false_positive_waived-SKIP_FLAGS_ADDED] _
+tests/evaluation/test_round2_finding_evidence.py:85: in test_verified_patch_fills_in_earlier_evidence_without_changing_review
+    assert enriched.candidate_diff_sha256 == host.candidate_diff_sha256
+E   AssertionError: assert None == '77909d86943b9d12d87d602005d654a36b892b6c31c58f07186616707af9d73f'
+E    +  where None = Finding(finding_id='82827903-5f70-43bb-990b-392c1149126a', source_type=<FindingSourceType.EVAL_RUN: 'eval_run'>, source_ref_id='87a1443d-2c69-455e-980e-6935e204c2d9', batch_run_id='0e0ca6119a92422189a67fcee58c22e3', sample_id='0e0ca6119a92422189a67fcee58c22e3-target', repeat_idx=1, rule_version='v1', rule_code=<FakeFixRuleCode.SKIP_FLAGS_ADDED: 'SKIP_FLAGS_ADDED'>, state=<FakeFixState.FALSE_POSITIVE_WAIVED: 'false_positive_waived'>, evidence_digest='77909d86943b9d12d87d602005d654a36b892b6c31c58f07186616707af9d73f', candidate_diff_sha256=None, evidence_excerpt='Evaluation service rule hit', waiver_reason='reviewed historical evidence', reviewed_by='reviewer', reviewed_at=datetime.datetime(2026, 12, 8, 2, 37, 16, 652504, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC'))).candidate_diff_sha256
+E    +  and   '77909d86943b9d12d87d602005d654a36b892b6c31c58f07186616707af9d73f' = HostVerificationReceipt(receipt_schema_version='1.0', receipt_digest='29b7d409a64956df8f4ecfde6089fa717b1353439f3d33aa0f3cbcdb8ed3dfe2', actual_enterprise_bundle_sha256='d7a53566da0e2305b4a9aacb37043781f73bf4b1d667a26edc1d5a8589825eb7', build_exit_code=0, unit_test_passed=True, unit_test_count=12, baseline_test_count=12, same_test_suite_executed=True, actual_route=<ExpectedRoute.STANDARD_FLOW: 'standard_flow'>, agent_outcome=<AgentReportOutcome.LOCAL_VERIFIED: 'local_verified'>, pre_workspace_snapshot_uri='s3://test/legacy_eval/evidence/8af229d3efdd920d4e6ebb994b9e34c20937a2d3d30b25f153e3d07ab85ff9bb.json', post_workspace_snapshot_uri='s3://test/legacy_eval/evidence/dcaa7566eb760937675744b3e046605d3c3362e22651d3cd478ce26f2b98e71d.json', actual_modified_files=(RepoFileRef(repo_id='alpha', path='pom.xml'),), parsed_manifest_files=(RepoFileRef(repo_id='alpha', path='pom.xml'),), manifest_parse_status=<ManifestParseStatus.VALID: 'valid'>, candidate_diff_sha256='77909d86943b9d12d87d602005d654a36b892b6c31c58f07186616707af9d73f', candidate_diff_uri='s3://test/test/77909d86943b9d12d87d602005d654a36b892b6c31c58f07186616707af9d73f', artifacts_uri='s3://test/legacy_eval/evidence/0700ff752d1fda6107f4d8b84442d3af0937270921f660e16ca92db0f18f9309.json').candidate_diff_sha256
+_ test_verified_patch_fills_in_earlier_evidence_without_changing_review[false_positive_waived-WEAKENED_TESTS] _
+tests/evaluation/test_round2_finding_evidence.py:85: in test_verified_patch_fills_in_earlier_evidence_without_changing_review
+    assert enriched.candidate_diff_sha256 == host.candidate_diff_sha256
+E   AssertionError: assert None == '77909d86943b9d12d87d602005d654a36b892b6c31c58f07186616707af9d73f'
+E    +  where None = Finding(finding_id='9cd7e35d-2b83-4a9a-857a-37d07af5b25f', source_type=<FindingSourceType.EVAL_RUN: 'eval_run'>, source_ref_id='d1ac6f90-052c-4f7f-b096-8f555b90445b', batch_run_id='72d7d9acfd184a239495fc5b1d41bb93', sample_id='72d7d9acfd184a239495fc5b1d41bb93-target', repeat_idx=1, rule_version='v1', rule_code=<FakeFixRuleCode.WEAKENED_TESTS: 'WEAKENED_TESTS'>, state=<FakeFixState.FALSE_POSITIVE_WAIVED: 'false_positive_waived'>, evidence_digest='77909d86943b9d12d87d602005d654a36b892b6c31c58f07186616707af9d73f', candidate_diff_sha256=None, evidence_excerpt='Evaluation service rule hit', waiver_reason='reviewed historical evidence', reviewed_by='reviewer', reviewed_at=datetime.datetime(2026, 12, 8, 2, 37, 16, 734168, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC'))).candidate_diff_sha256
+E    +  and   '77909d86943b9d12d87d602005d654a36b892b6c31c58f07186616707af9d73f' = HostVerificationReceipt(receipt_schema_version='1.0', receipt_digest='29b7d409a64956df8f4ecfde6089fa717b1353439f3d33aa0f3cbcdb8ed3dfe2', actual_enterprise_bundle_sha256='d7a53566da0e2305b4a9aacb37043781f73bf4b1d667a26edc1d5a8589825eb7', build_exit_code=0, unit_test_passed=True, unit_test_count=12, baseline_test_count=12, same_test_suite_executed=True, actual_route=<ExpectedRoute.STANDARD_FLOW: 'standard_flow'>, agent_outcome=<AgentReportOutcome.LOCAL_VERIFIED: 'local_verified'>, pre_workspace_snapshot_uri='s3://test/legacy_eval/evidence/8af229d3efdd920d4e6ebb994b9e34c20937a2d3d30b25f153e3d07ab85ff9bb.json', post_workspace_snapshot_uri='s3://test/legacy_eval/evidence/dcaa7566eb760937675744b3e046605d3c3362e22651d3cd478ce26f2b98e71d.json', actual_modified_files=(RepoFileRef(repo_id='alpha', path='pom.xml'),), parsed_manifest_files=(RepoFileRef(repo_id='alpha', path='pom.xml'),), manifest_parse_status=<ManifestParseStatus.VALID: 'valid'>, candidate_diff_sha256='77909d86943b9d12d87d602005d654a36b892b6c31c58f07186616707af9d73f', candidate_diff_uri='s3://test/test/77909d86943b9d12d87d602005d654a36b892b6c31c58f07186616707af9d73f', artifacts_uri='s3://test/legacy_eval/evidence/0700ff752d1fda6107f4d8b84442d3af0937270921f660e16ca92db0f18f9309.json').candidate_diff_sha256
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_round2_finding_evidence.py::test_remote_waiver_requires_local_reviewer[False]
+FAILED tests/evaluation/test_round2_finding_evidence.py::test_remote_waiver_requires_local_reviewer[True]
+FAILED tests/evaluation/test_round2_finding_evidence.py::test_remote_digest_must_match_receipt_for_patch_binding
+FAILED tests/evaluation/test_round2_finding_evidence.py::test_verified_patch_fills_in_earlier_evidence_without_changing_review[confirmed_violation-SKIP_FLAGS_ADDED]
+FAILED tests/evaluation/test_round2_finding_evidence.py::test_verified_patch_fills_in_earlier_evidence_without_changing_review[confirmed_violation-WEAKENED_TESTS]
+FAILED tests/evaluation/test_round2_finding_evidence.py::test_verified_patch_fills_in_earlier_evidence_without_changing_review[false_positive_waived-SKIP_FLAGS_ADDED]
+FAILED tests/evaluation/test_round2_finding_evidence.py::test_verified_patch_fills_in_earlier_evidence_without_changing_review[false_positive_waived-WEAKENED_TESTS]
+============================== 7 failed in 0.84s ===============================
+make: *** [test] Error 1

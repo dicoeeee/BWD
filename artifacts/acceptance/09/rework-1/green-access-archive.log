@@ -1,0 +1,11 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_rework_access_archive.py -v --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 7 items
+
+tests/evaluation/test_rework_access_archive.py .......                   [100%]
+
+============================== 7 passed in 1.85s ===============================

@@ -163,8 +163,9 @@ def build_evaluation(
     settings: Settings, *, engine: Engine | None = None, service_engine: Engine | None = None
 ) -> Evaluation:
     db = engine or create_db_engine(settings)
-    service = build_eval_service(settings, service_engine or db, build_storage(settings))
-    return Evaluation(db, service, settings.eval_cross_scenario_tag)
+    storage = build_storage(settings)
+    service = build_eval_service(settings, service_engine or db, storage)
+    return Evaluation(db, service, settings.eval_cross_scenario_tag, storage=storage)
 
 
 def eval_demo_mode(service: EvalServicePort, enabled: bool | None = None) -> bool:

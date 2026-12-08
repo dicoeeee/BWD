@@ -89,7 +89,9 @@ def test_migrated_baseline_requires_version_specific_production_repro(
         candidate_skill_ref=skill,
     )
     # A fresh service instance must recover the proof from persistent state.
-    domain = Evaluation(engine, EvalServiceMock(engine, storage, fixture, tmp_path, 4))
+    domain = Evaluation(
+        engine, EvalServiceMock(engine, storage, fixture, tmp_path, 4), storage=storage
+    )
     if allowed:
         assert domain.preview(query).paired_runs == domain.create_batch(body).paired_runs == 1
         assert {r.arm: r.actual_sample_version for r in service.list_batch_runs("migration")} == {

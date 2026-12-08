@@ -176,6 +176,7 @@ class EvalServiceMock:
                 digest_actual,
                 mode,
                 self.fast_demo_mode,
+                (self.fixtures / "eval_inputs/enterprise_output_spec.json").read_bytes(),
             )
             if sample.problem_input_uri != source.problem_input_uri:
                 run.artifacts_uri = bind_run_artifact(

@@ -11,13 +11,14 @@ from typing import Any
 from urllib.parse import quote, urlsplit
 
 from seed_eval import seed_eval
+from seed_gate import seed_gate
 from sqlalchemy import Connection, delete, exists, func, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from bwd.apps.bootstrap import (
     build_collector,
-    build_eval_service,
+    build_evaluation,
     build_kb,
     build_storage,
     demo_history_tasks,
@@ -332,9 +333,13 @@ def seed(settings: Settings, reset: bool) -> None:
                 .group_by(KbSnapshotBlob.node_type).order_by(KbSnapshotBlob.node_type)
             )
             counts = {row[0]: row[1] for row in distribution}
+            evaluation = build_evaluation(settings, engine=engine)
             size = seed_eval(
-                build_eval_service(settings, engine, storage), storage, settings.fixtures_dir,
+                evaluation.service, storage, settings.fixtures_dir,
                 settings.eval_cross_scenario_tag, reset=reset,
+            )
+            gate = seed_gate(
+                evaluation, settings.fixtures_dir, reset_connection=conn if reset else None
             )
     finally:
         engine.dispose()
@@ -344,7 +349,7 @@ def seed(settings: Settings, reset: bool) -> None:
         f"{len(weeks)} UTC weeks {weeks}, {len(patterns)} patterns, "
         f"{objects} original fixture objects plus archived collector evidence; "
         f"ready KB snapshot {snapshot.snapshot_id}, {len(commits)} repositories, "
-        f"{sum(counts.values())} members {counts}; ds-v1.0: {size} frozen eval samples"
+        f"{sum(counts.values())} members {counts}; ds-v1.0: {size} frozen eval samples; {gate}"
     )
 
 

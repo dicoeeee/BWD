@@ -1,0 +1,14 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_frozen_run_entry.py -k successful_retry_preserves -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items / 3 deselected / 3 selected
+
+tests/evaluation/test_frozen_run_entry.py::test_successful_retry_preserves_executed_hosts_corrupt_receipt[None-INCONCLUSIVE] PASSED [ 33%]
+tests/evaluation/test_frozen_run_entry.py::test_successful_retry_preserves_executed_hosts_corrupt_receipt[zero_mod_verified-BLOCK] PASSED [ 66%]
+tests/evaluation/test_frozen_run_entry.py::test_successful_retry_preserves_executed_hosts_corrupt_receipt[manifest_parity_verified-BLOCK] PASSED [100%]
+
+======================= 3 passed, 3 deselected in 1.54s ========================

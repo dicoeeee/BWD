@@ -2,14 +2,14 @@
 
 from datetime import UTC, datetime
 
-from sqlalchemy import Engine
+from sqlalchemy import Engine, Select, select
 from sqlalchemy.orm import Session
 
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.db import session_factory
 from bwd.kernel.enums import SignalTagBase
 from bwd.kernel.errors import NotFoundError
-from bwd.kernel.models.collector import HealingTask
+from bwd.kernel.models.collector import HealingRound, HealingTask
 from bwd.ports.ba import BaPlatformPort
 from bwd.ports.code_host import CodeHostMrPort
 from bwd.ports.storage import ObjectStoragePort
@@ -134,3 +134,46 @@ class Collector:
     ) -> TaskDetail:
         with self._read() as db:
             return audit.get_task(db, caller, healing_task_id, query, self._storage)
+
+
+def visible_task_ids(caller: TrustedCallerIdentity) -> Select[str]:
+    return select(HealingTask.healing_task_id).where(
+        HealingTask.product_id.in_(caller.allowed_products),
+        HealingTask.project_id.in_(caller.allowed_projects),
+    )
+
+
+def lock_visible_task(db: Session, caller: TrustedCallerIdentity, task_id: str) -> bool:
+    """Keep the task's grants stable until the review transaction finishes."""
+    stmt = visible_task_ids(caller).where(HealingTask.healing_task_id == task_id)
+    return db.scalar(stmt.with_for_update(read=True)) is not None
+
+
+def archived_task_ids(db: Session, after: str, limit: int = 200) -> list[str]:
+    return list(
+        db.scalars(
+            select(HealingTask.healing_task_id)
+            .where(HealingTask.healing_task_id > after)
+            .order_by(HealingTask.healing_task_id)
+            .limit(limit)
+        )
+    )
+
+
+def archived_diff_uris(db: Session, key: str) -> set[str]:
+    task = db.get(HealingTask, key, with_for_update=True)
+    if task is None:
+        return set()
+    uris = {task.candidate_diff_uri} if task.candidate_diff_uri else set()
+    artifacts: dict[str, object]
+    for artifacts in db.scalars(
+        select(HealingRound.artifacts_uris).where(HealingRound.healing_task_id == key)
+    ):
+        uri: object = artifacts.get("candidate_diff")
+        if isinstance(uri, str):
+            uris.add(uri)
+    return uris
+
+
+def attach_rule_hit(db: Session, key: str) -> None:
+    Collector._apply_validation(db.get_one(HealingTask, key), rule_hit=True, manifest_error=False)

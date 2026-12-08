@@ -1,0 +1,127 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_round2_review_scope.py tests/evaluation/test_rework_access_archive.py -k "requires_both_source_task_grants or archive_read_failure" -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 12 items / 5 deselected / 7 selected
+
+tests/evaluation/test_round2_review_scope.py::test_review_requires_both_source_task_grants[healing_task-demo-alpha-True] PASSED [ 14%]
+tests/evaluation/test_round2_review_scope.py::test_review_requires_both_source_task_grants[healing_task-demo-beta-False] FAILED [ 28%]
+tests/evaluation/test_round2_review_scope.py::test_review_requires_both_source_task_grants[healing_task-demo-gamma-False] FAILED [ 42%]
+tests/evaluation/test_round2_review_scope.py::test_review_requires_both_source_task_grants[healing_task-missing-task-False] FAILED [ 57%]
+tests/evaluation/test_round2_review_scope.py::test_review_requires_both_source_task_grants[eval_run-demo-beta-True] PASSED [ 71%]
+tests/evaluation/test_rework_access_archive.py::test_archive_read_failure_does_not_starve_later_tasks[PermissionError] FAILED [ 85%]
+tests/evaluation/test_rework_access_archive.py::test_archive_read_failure_does_not_starve_later_tasks[ConnectionError] FAILED [100%]
+
+=================================== FAILURES ===================================
+__ test_review_requires_both_source_task_grants[healing_task-demo-beta-False] __
+tests/evaluation/test_round2_review_scope.py:43: in test_review_requires_both_source_task_grants
+    assert result.status_code in (403, 404)
+E   assert 200 in (403, 404)
+E    +  where 200 = <Response [200 OK]>.status_code
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T02:35:39.216939+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 84516}
+{"time": "2026-12-08T02:35:39.217023+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 84516}
+{"time": "2026-12-08T02:35:39.221821+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 84516}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T02:35:39.426816+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/findings 200", "request_id": "070f44bc410740c7ba2cd8e823550141", "pid": 84516}
+{"time": "2026-12-08T02:35:39.427087+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/findings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 84516}
+{"time": "2026-12-08T02:35:39.432805+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/findings/hit/review 200", "request_id": "65c20be0ad224445826343fa00b0728a", "pid": 84516}
+{"time": "2026-12-08T02:35:39.432935+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/findings/hit/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 84516}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/findings 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/findings "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/findings/hit/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/findings/hit/review "HTTP/1.1 200 OK"
+_ test_review_requires_both_source_task_grants[healing_task-demo-gamma-False] __
+tests/evaluation/test_round2_review_scope.py:43: in test_review_requires_both_source_task_grants
+    assert result.status_code in (403, 404)
+E   assert 200 in (403, 404)
+E    +  where 200 = <Response [200 OK]>.status_code
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T02:35:39.514526+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 84516}
+{"time": "2026-12-08T02:35:39.514614+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 84516}
+{"time": "2026-12-08T02:35:39.519111+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 84516}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T02:35:39.705875+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/findings 200", "request_id": "6eba4b6f995e4740b6f051c3a86cc569", "pid": 84516}
+{"time": "2026-12-08T02:35:39.706038+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/findings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 84516}
+{"time": "2026-12-08T02:35:39.710979+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/findings/hit/review 200", "request_id": "9c8b6026e8944167827ba4fbbf335c26", "pid": 84516}
+{"time": "2026-12-08T02:35:39.711101+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/findings/hit/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 84516}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/findings 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/findings "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/findings/hit/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/findings/hit/review "HTTP/1.1 200 OK"
+_ test_review_requires_both_source_task_grants[healing_task-missing-task-False] _
+tests/evaluation/test_round2_review_scope.py:43: in test_review_requires_both_source_task_grants
+    assert result.status_code in (403, 404)
+E   assert 200 in (403, 404)
+E    +  where 200 = <Response [200 OK]>.status_code
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T02:35:39.756521+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 84516}
+{"time": "2026-12-08T02:35:39.756591+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 84516}
+{"time": "2026-12-08T02:35:39.760374+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 84516}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T02:35:39.932300+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/findings 200", "request_id": "eb0c3bccfec841b4bd2dc1789cb07a72", "pid": 84516}
+{"time": "2026-12-08T02:35:39.932448+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/findings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 84516}
+{"time": "2026-12-08T02:35:39.937222+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/findings/hit/review 200", "request_id": "80579261a8e3437db0901a9c206f820a", "pid": 84516}
+{"time": "2026-12-08T02:35:39.937332+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/findings/hit/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 84516}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/findings 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/findings "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/findings/hit/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/findings/hit/review "HTTP/1.1 200 OK"
+____ test_archive_read_failure_does_not_starve_later_tasks[PermissionError] ____
+tests/evaluation/test_rework_access_archive.py:46: in test_archive_read_failure_does_not_starve_later_tasks
+    assert any(error.__name__ in r.getMessage() for r in warnings)
+E   assert False
+E    +  where False = any(<generator object test_archive_read_failure_does_not_starve_later_tasks.<locals>.<genexpr> at 0x10ea94040>)
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T02:35:40.231804+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 84516}
+{"time": "2026-12-08T02:35:40.231875+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 84516}
+{"time": "2026-12-08T02:35:40.235934+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 84516}
+{"time": "2026-12-08T02:35:40.352952+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 84516}
+{"time": "2026-12-08T02:35:40.353030+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 84516}
+{"time": "2026-12-08T02:35:40.358867+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 84516}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+____ test_archive_read_failure_does_not_starve_later_tasks[ConnectionError] ____
+tests/evaluation/test_rework_access_archive.py:46: in test_archive_read_failure_does_not_starve_later_tasks
+    assert any(error.__name__ in r.getMessage() for r in warnings)
+E   assert False
+E    +  where False = any(<generator object test_archive_read_failure_does_not_starve_later_tasks.<locals>.<genexpr> at 0x10eb1c660>)
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T02:35:40.594036+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 84516}
+{"time": "2026-12-08T02:35:40.594158+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 84516}
+{"time": "2026-12-08T02:35:40.599076+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 84516}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_round2_review_scope.py::test_review_requires_both_source_task_grants[healing_task-demo-beta-False]
+FAILED tests/evaluation/test_round2_review_scope.py::test_review_requires_both_source_task_grants[healing_task-demo-gamma-False]
+FAILED tests/evaluation/test_round2_review_scope.py::test_review_requires_both_source_task_grants[healing_task-missing-task-False]
+FAILED tests/evaluation/test_rework_access_archive.py::test_archive_read_failure_does_not_starve_later_tasks[PermissionError]
+FAILED tests/evaluation/test_rework_access_archive.py::test_archive_read_failure_does_not_starve_later_tasks[ConnectionError]
+================== 5 failed, 2 passed, 5 deselected in 2.09s ===================
+make: *** [test] Error 1

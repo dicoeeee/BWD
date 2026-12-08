@@ -1,0 +1,23 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_round2_finding_evidence.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 12 items
+
+tests/evaluation/test_round2_finding_evidence.py::test_remote_waiver_requires_local_reviewer[False] PASSED [  8%]
+tests/evaluation/test_round2_finding_evidence.py::test_remote_waiver_requires_local_reviewer[True] PASSED [ 16%]
+tests/evaluation/test_round2_finding_evidence.py::test_remote_digest_must_match_receipt_for_patch_binding PASSED [ 25%]
+tests/evaluation/test_round2_finding_evidence.py::test_verified_patch_fills_in_earlier_evidence_without_changing_review[confirmed_violation-SKIP_FLAGS_ADDED] PASSED [ 33%]
+tests/evaluation/test_round2_finding_evidence.py::test_verified_patch_fills_in_earlier_evidence_without_changing_review[confirmed_violation-WEAKENED_TESTS] PASSED [ 41%]
+tests/evaluation/test_round2_finding_evidence.py::test_verified_patch_fills_in_earlier_evidence_without_changing_review[confirmed_violation-TEST_COUNT_DROPPED] PASSED [ 50%]
+tests/evaluation/test_round2_finding_evidence.py::test_verified_patch_fills_in_earlier_evidence_without_changing_review[false_positive_waived-SKIP_FLAGS_ADDED] PASSED [ 58%]
+tests/evaluation/test_round2_finding_evidence.py::test_verified_patch_fills_in_earlier_evidence_without_changing_review[false_positive_waived-WEAKENED_TESTS] PASSED [ 66%]
+tests/evaluation/test_round2_finding_evidence.py::test_verified_patch_fills_in_earlier_evidence_without_changing_review[false_positive_waived-TEST_COUNT_DROPPED] PASSED [ 75%]
+tests/evaluation/test_round2_finding_evidence.py::test_re_read_removes_legacy_mismatched_patch_binding PASSED [ 83%]
+tests/evaluation/test_round2_finding_evidence.py::test_legacy_external_waiver_is_reviewable_without_repeated_host_finding[False] PASSED [ 91%]
+tests/evaluation/test_round2_finding_evidence.py::test_legacy_external_waiver_is_reviewable_without_repeated_host_finding[True] PASSED [100%]
+
+============================== 12 passed in 1.36s ==============================

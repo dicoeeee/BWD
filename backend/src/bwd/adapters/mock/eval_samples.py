@@ -3,7 +3,7 @@
 import hashlib
 import json
 from collections import Counter
-from collections.abc import Mapping, Sequence
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -26,7 +26,6 @@ from bwd.ports.eval_service import (
     SampleReproResult,
     SampleTagQueryRequest,
     SampleTagQueryResponse,
-    SampleTagRule,
     SelectedSample,
 )
 from bwd.ports.storage import ObjectStoragePort
@@ -286,23 +285,6 @@ def _samples(session: Session, request: SampleTagQueryRequest) -> list[EvalSampl
     ]
 
 
-def _matches(row: EvalSampleVersionRecord, rule: SampleTagRule) -> bool:
-    for name, value in rule.filters.items():
-        explicit_in = isinstance(value, Mapping)
-        if explicit_in:
-            options = value["in"]
-        else:
-            options = value if isinstance(value, tuple) else (value,)
-        if name == "custom_tags":
-            if explicit_in and set(options).isdisjoint(row.custom_tags):
-                return False
-            if not explicit_in and not set(options).issubset(row.custom_tags):
-                return False
-        elif getattr(row, name) not in options:
-            return False
-    return True
-
-
 def _distribution(rows: Sequence[EvalSampleVersionRecord]) -> dict[str, Any]:
     counts: dict[str, Counter[str]] = {}
     for field in (*SampleDimensions.model_fields, "status"):
@@ -322,7 +304,7 @@ def query(
 ) -> SampleTagQueryResponse:
     selected = []
     for row in _samples(session, request):
-        repeats = max((r.repeats for r in request.rules if _matches(row, r)), default=0)
+        repeats = max((r.repeats for r in request.rules if r.matches(row)), default=0)
         if repeats:
             selected.append(SelectedSample(**row.model_dump(), repeats=repeats))
     return SampleTagQueryResponse.from_arm_durations(selected, _distribution(selected), concurrency)

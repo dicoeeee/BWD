@@ -1,0 +1,54 @@
+工单 09 第 2 轮改动清单
+相对本轮开始时的工作区内容，A 为新增，M 为修改。
+
+实现、测试、契约与状态
+M  backend/src/bwd/adapters/mock/workspace_snapshot.py
+M  backend/src/bwd/domains/collector/facade.py
+M  backend/src/bwd/domains/evaluation/_internal/anti_fake_fix.py
+A  backend/src/bwd/domains/evaluation/_internal/attempts.py
+M  backend/src/bwd/domains/evaluation/_internal/findings.py
+M  backend/src/bwd/domains/evaluation/_internal/gate.py
+M  backend/src/bwd/domains/evaluation/_internal/reconcile.py
+M  backend/src/bwd/domains/evaluation/_internal/verifiers.py
+M  backend/src/bwd/domains/evaluation/_internal/zero_mod_checker.py
+M  backend/src/bwd/domains/evaluation/facade.py
+M  backend/tests/evaluation/test_frozen_run_entry.py
+M  backend/tests/evaluation/test_rework_access_archive.py
+M  backend/tests/evaluation/test_rework_gate.py
+A  backend/tests/evaluation/test_round2_finding_evidence.py
+A  backend/tests/evaluation/test_round2_gate.py
+A  backend/tests/evaluation/test_round2_review_scope.py
+A  backend/tests/evaluation/test_round2_workspace_rules.py
+M  contracts/api.md
+M  contracts/ports.md
+M  tasks/STATUS.md
+
+本轮验收材料
+A  artifacts/acceptance/09/rework-2/README.md
+A  artifacts/acceptance/09/rework-2/arch-check.log
+A  artifacts/acceptance/09/rework-2/files.txt
+A  artifacts/acceptance/09/rework-2/first-full-test.log
+A  artifacts/acceptance/09/rework-2/green-finding.log
+A  artifacts/acceptance/09/rework-2/green-gate.log
+A  artifacts/acceptance/09/rework-2/green-retry-http.log
+A  artifacts/acceptance/09/rework-2/green-scan-edges.log
+A  artifacts/acceptance/09/rework-2/green-scope-archive.log
+A  artifacts/acceptance/09/rework-2/green-workspace-rules.log
+A  artifacts/acceptance/09/rework-2/openapi.log
+A  artifacts/acceptance/09/rework-2/red-finding.log
+A  artifacts/acceptance/09/rework-2/red-gate-classification.log
+A  artifacts/acceptance/09/rework-2/red-gate-stale.log
+A  artifacts/acceptance/09/rework-2/red-gate-traces.log
+A  artifacts/acceptance/09/rework-2/red-gate-unbound.log
+A  artifacts/acceptance/09/rework-2/red-gate-waiver.log
+A  artifacts/acceptance/09/rework-2/red-gate.log
+A  artifacts/acceptance/09/rework-2/red-legacy-external-waiver.log
+A  artifacts/acceptance/09/rework-2/red-legacy-patch-binding.log
+A  artifacts/acceptance/09/rework-2/red-receipt-excerpt.log
+A  artifacts/acceptance/09/rework-2/red-retry-http.log
+A  artifacts/acceptance/09/rework-2/red-scan-edges.log
+A  artifacts/acceptance/09/rework-2/red-scope-archive.log
+A  artifacts/acceptance/09/rework-2/red-workspace-rules.log
+A  artifacts/acceptance/09/rework-2/test.log
+A  artifacts/acceptance/09/rework-2/timeout-check.log
+A  artifacts/acceptance/09/rework-2/web-verify.log

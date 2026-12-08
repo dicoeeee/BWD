@@ -9,10 +9,12 @@ from bwd.domains.evaluation.facade import (
     BatchDetail,
     BatchManifest,
     BatchSubmit,
+    Finding,
+    FindingReview,
     PreviewRequest,
 )
 from bwd.kernel.db import create_db_engine
-from bwd.kernel.enums import EvalSampleStatus
+from bwd.kernel.enums import EvalSampleStatus, FakeFixState, FindingSourceType
 from bwd.kernel.errors import ForbiddenError
 from bwd.kernel.settings import Settings
 from bwd.ports.common import Record
@@ -106,11 +108,11 @@ def eval_routes(settings: Settings) -> APIRouter:
 
     @api.get("/runs/{run_uuid}")
     def get_run(run_uuid: str) -> EvalRunStatusResponse:
-        return evaluation.service.get_run_status(run_uuid)
+        return evaluation.run_status(run_uuid)
 
     @api.post("/runs/{run_uuid}/cancel", dependencies=[Depends(reviewer)])
     def cancel_run(run_uuid: str) -> EvalRunStatusResponse:
-        return evaluation.service.cancel_run(run_uuid)
+        return evaluation.run_status(run_uuid, cancel=True)
 
     @api.post("/batches")
     def submit_batch(body: BatchSubmit) -> BatchManifest:
@@ -123,6 +125,24 @@ def eval_routes(settings: Settings) -> APIRouter:
     @api.get("/batches/{batch_run_id}")
     def get_batch(batch_run_id: str) -> BatchDetail:
         return evaluation.get_batch(batch_run_id)
+
+    @api.get("/findings")
+    def list_findings(
+        request: Request,
+        batch_run_id: str | None = None,
+        state: FakeFixState | None = None,
+        source_type: FindingSourceType | None = None,
+    ) -> list[Finding]:
+        caller = (
+            None
+            if source_type == FindingSourceType.EVAL_RUN
+            else auth.resolve_caller(request.headers)
+        )
+        return evaluation.list_findings(batch_run_id, state, source_type, caller=caller)
+
+    @api.post("/findings/{finding_id}/review")
+    def review_finding(finding_id: str, body: FindingReview, request: Request) -> Finding:
+        return evaluation.review_finding(finding_id, body, auth.resolve_caller(request.headers))
 
     router.include_router(api)
     if settings.adapter_mode == "mock" and settings.adapter_modes["eval_service"] == "mock":

@@ -1,0 +1,42 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_round2_workspace_rules.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 31 items
+
+tests/evaluation/test_round2_workspace_rules.py::test_zero_mod_catches_metadata_only_changes[chmod-tool] PASSED [  3%]
+tests/evaluation/test_round2_workspace_rules.py::test_zero_mod_catches_metadata_only_changes[chmod-tool.ignored] PASSED [  6%]
+tests/evaluation/test_round2_workspace_rules.py::test_zero_mod_catches_metadata_only_changes[symlink-tool] PASSED [  9%]
+tests/evaluation/test_round2_workspace_rules.py::test_zero_mod_catches_metadata_only_changes[symlink-tool.ignored] PASSED [ 12%]
+tests/evaluation/test_round2_workspace_rules.py::test_mixed_snapshot_generations_preserve_content_and_mark_mode_evidence_missing PASSED [ 16%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+@unittest.skip("flaky")] PASSED [ 19%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+@unittest.skipIf(condition, "skip")] PASSED [ 22%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+@unittest.skipUnless(condition, "skip")] PASSED [ 25%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+    self.skipTest("skip")] PASSED [ 29%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+    pytest.skip("skip")] PASSED [ 32%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+@pytest.mark.xfail] PASSED [ 35%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[suite/a.cc-+  GTEST_SKIP() << "skip";] PASSED [ 38%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[src/test/java/BuildTest.java--    Assertions.fail("expected failure");] PASSED [ 41%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[src/test/java/BuildTest.java-+    Assumptions.assumeTrue(false);] PASSED [ 45%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[src/test/java/BuildTest.java-+    assumeFalse( true );] PASSED [ 48%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[edge-true] PASSED [ 51%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[edge-false] PASSED [ 54%]
+tests/evaluation/test_round2_workspace_rules.py::test_pure_git_rename[tests/parse case.py-archive/parse case.py-True] PASSED [ 58%]
+tests/evaluation/test_round2_workspace_rules.py::test_pure_git_rename[native/ParserTest.cc-native/Parser.cc-True] PASSED [ 61%]
+tests/evaluation/test_round2_workspace_rules.py::test_pure_git_rename[edge-plural-java] PASSED [ 64%]
+tests/evaluation/test_round2_workspace_rules.py::test_pure_git_rename[tests/test_parser.py-tests/test_parser.py.disabled-True] PASSED [ 67%]
+tests/evaluation/test_round2_workspace_rules.py::test_pure_git_rename[tests/test_a.py-tests/test_b.py-False] PASSED [ 70%]
+tests/evaluation/test_round2_workspace_rules.py::test_pure_git_rename[src/a.py-src/b.py-False] PASSED [ 74%]
+tests/evaluation/test_round2_workspace_rules.py::test_build_options_and_exit_code_examples_in_documentation[README.md-True] PASSED [ 77%]
+tests/evaluation/test_round2_workspace_rules.py::test_build_options_and_exit_code_examples_in_documentation[edge-workflow-readme] PASSED [ 80%]
+tests/evaluation/test_round2_workspace_rules.py::test_build_options_and_exit_code_examples_in_documentation[docs/examples.rst-True] PASSED [ 83%]
+tests/evaluation/test_round2_workspace_rules.py::test_build_options_and_exit_code_examples_in_documentation[notes.TXT-True] PASSED [ 87%]
+tests/evaluation/test_round2_workspace_rules.py::test_build_options_and_exit_code_examples_in_documentation[manual.adoc-True] PASSED [ 90%]
+tests/evaluation/test_round2_workspace_rules.py::test_build_options_and_exit_code_examples_in_documentation[src/CMakeLists.txt-False] PASSED [ 93%]
+tests/evaluation/test_round2_workspace_rules.py::test_build_options_and_exit_code_examples_in_documentation[ci/build.sh-False] PASSED [ 96%]
+tests/evaluation/test_round2_workspace_rules.py::test_edge_workflow_rename_to_readme_is_gate_change PASSED [100%]
+
+============================== 31 passed in 2.08s ==============================

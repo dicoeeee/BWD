@@ -164,6 +164,12 @@ Large build logs & full diffs stay in `ObjectStoragePort` referenced by URI; the
 - `actual_modified_files: list[RepoFileRef]`, `parsed_manifest_files: list[RepoFileRef]`, `manifest_parse_status: ManifestParseStatus`
 - `candidate_diff_sha256: str | None`, `candidate_diff_uri: str | None`, `artifacts_uri: str | None` *(optional backward-compatible fields or structured bundle under `artifacts_uri` locate the raw manifest file and bound enterprise output spec for local readback verification without changing `schema.sql`)*
 
+For `diagnose_then_handoff_with_cases`, the host grades the completeness of the handoff report and its recommendations and includes the result in `eval_verdict`. Phase 1 consumes that verdict alongside route and workspace evidence. E1 will align the structured receipt for the report and recommendation content.
+
+`fake_fix_findings` carries the rule, evidence digest and externally reported state. A waiver requires a BWD review with the reviewer, timestamp and reason. An external confirmation can tighten a pending finding. BWD binds the candidate patch only when its digest matches the finding and uses verified patch bytes to fill in missing evidence on a later read.
+
+Ticket 09 local readback uses a JSON object at `artifacts_uri`. Its `spec_uri` identifies the archived enterprise field mapping (`files_key`, `repo_key`, `path_key`). A host that observed the file supplies `manifest_observation="present"` and `manifest_uri` for the original bytes. A host that established its absence supplies `manifest_observation="absent"`, which is sufficient to block on its own. For an observed present file, a missing pointer or an unreadable object supplies insufficient evidence. Older log-only bundles also supply insufficient evidence. Snapshot objects contain a `repos` array (or one repository object) with `repo_id`, `head`, `index_digest`, `status_porcelain`, `diff_head` and `source_fingerprints`. Hosts filter configured delivery and build directories consistently before taking either snapshot. New captures also carry `source_modes`, an optional map from the same paths to integer POSIX `lstat().st_mode` values (file type and permissions). Two legacy captures retain their original comparison. If only one side includes modes, content and Git changes are still actionable and mode evidence is incomplete.
+
 ---
 
 ## 5. `CorpWikiPort` (Enterprise Wiki Migration & Transition Fallback)

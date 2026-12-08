@@ -1,0 +1,29 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_rework_gate.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 18 items
+
+tests/evaluation/test_rework_gate.py::test_unit_result_after_build[1-PASS] PASSED [  5%]
+tests/evaluation/test_rework_gate.py::test_unit_result_after_build[0-INCONCLUSIVE] PASSED [ 11%]
+tests/evaluation/test_rework_gate.py::test_noisy_nonrequired_attempt_does_not_need_receipt[baseline-ENV_INFRA_ERROR] PASSED [ 16%]
+tests/evaluation/test_rework_gate.py::test_noisy_nonrequired_attempt_does_not_need_receipt[baseline-SAMPLE_DATA_DEFECT] PASSED [ 22%]
+tests/evaluation/test_rework_gate.py::test_noisy_nonrequired_attempt_does_not_need_receipt[candidate-ENV_INFRA_ERROR] PASSED [ 27%]
+tests/evaluation/test_rework_gate.py::test_noisy_nonrequired_attempt_does_not_need_receipt[candidate-SAMPLE_DATA_DEFECT] PASSED [ 33%]
+tests/evaluation/test_rework_gate.py::test_noisy_required_candidate_still_needs_evidence[False] PASSED [ 38%]
+tests/evaluation/test_rework_gate.py::test_noisy_required_candidate_still_needs_evidence[True] PASSED [ 44%]
+tests/evaluation/test_rework_gate.py::test_noisy_candidate_keeps_observed_safety_failure PASSED [ 50%]
+tests/evaluation/test_rework_gate.py::test_superseded_candidate_retains_all_service_hits_and_digests[False] PASSED [ 55%]
+tests/evaluation/test_rework_gate.py::test_superseded_candidate_retains_all_service_hits_and_digests[True] PASSED [ 61%]
+tests/evaluation/test_rework_gate.py::test_review_changes_each_paired_rate_only_on_confirmation[baseline] PASSED [ 66%]
+tests/evaluation/test_rework_gate.py::test_review_changes_each_paired_rate_only_on_confirmation[candidate] PASSED [ 72%]
+tests/evaluation/test_rework_gate.py::test_remote_terminal_state_and_later_local_review_survive_rescan PASSED [ 77%]
+tests/evaluation/test_rework_gate.py::test_unbound_history_is_auditable_after_port_stops_repeating_hit PASSED [ 83%]
+tests/evaluation/test_rework_gate.py::test_standalone_hostless_infra_attempt_preserves_reported_hit PASSED [ 88%]
+tests/evaluation/test_rework_gate.py::test_matching_reported_hit_keeps_local_evidence_excerpt[False] PASSED [ 94%]
+tests/evaluation/test_rework_gate.py::test_matching_reported_hit_keeps_local_evidence_excerpt[True] PASSED [100%]
+
+============================== 18 passed in 1.94s ==============================

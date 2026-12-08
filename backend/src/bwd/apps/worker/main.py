@@ -9,8 +9,9 @@ from celery.apps import worker as celery_worker
 from celery.platforms import current_process
 from celery.utils.log import get_multiprocessing_logger
 
-from bwd.apps.bootstrap import build_collector, build_kb, build_migrations
+from bwd.apps.bootstrap import build_collector, build_evaluation, build_kb, build_migrations
 from bwd.domains.collector.facade import SYNC_BA_JOB, SYNC_MR_JOB, Collector
+from bwd.domains.evaluation.facade import Evaluation
 from bwd.domains.kb.facade import WikiMigrations
 from bwd.kernel.logging import JsonFormatter, configure_logging, json_handler, request_id
 from bwd.kernel.settings import Settings
@@ -33,6 +34,8 @@ app = Celery(
     "bwd", broker=settings.redis_dsn, fixups=[*Celery.builtin_fixups, configure_pool_logging]
 )
 app.conf.beat_schedule = {
+    "evaluation.refresh_pending": {"task": "evaluation.refresh_pending", "schedule": 60.0},
+    "evaluation.scan_archived": {"task": "evaluation.scan_archived", "schedule": 300.0},
     "kb.wiki.scan": {"task": "kb.wiki.scan", "schedule": 10.0},
     SYNC_BA_JOB: {"task": SYNC_BA_JOB, "schedule": 300.0},
     SYNC_MR_JOB: {"task": SYNC_MR_JOB, "schedule": 86400.0},
@@ -70,6 +73,27 @@ _TASK_OPTIONS = dict(
 
 sync_ba = app.task(name=SYNC_BA_JOB, **_TASK_OPTIONS)(_run_sync)
 sync_mr_backfill = app.task(name=SYNC_MR_JOB, **_TASK_OPTIONS)(_run_sync)
+
+
+@cache
+def get_evaluation() -> Evaluation:
+    return build_evaluation(settings)
+
+
+def _refresh_pending() -> None:
+    get_evaluation().refresh_pending()
+
+
+refresh_pending = app.task(name="evaluation.refresh_pending", ignore_result=True)(_refresh_pending)
+
+
+def _scan_archived() -> None:
+    get_evaluation().scan_archived()
+
+
+scan_archived = app.task(name="evaluation.scan_archived", ignore_result=True, acks_late=True)(
+    _scan_archived
+)
 
 
 @cache

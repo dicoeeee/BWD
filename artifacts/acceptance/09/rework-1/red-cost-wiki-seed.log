@@ -1,0 +1,118 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_rework_cost_wiki_seed.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/evaluation/test_rework_cost_wiki_seed.py::test_cost_tolerance_uses_exact_paired_totals[exact-ten-percent-drop] FAILED [ 12%]
+tests/evaluation/test_rework_cost_wiki_seed.py::test_cost_tolerance_uses_exact_paired_totals[exact-ten-percent-growth] FAILED [ 25%]
+tests/evaluation/test_rework_cost_wiki_seed.py::test_wiki_receipts_accept_tool_fields_and_reject_blank_identifiers[baseline0-candidate0-PASS] FAILED [ 37%]
+tests/evaluation/test_rework_cost_wiki_seed.py::test_wiki_receipts_accept_tool_fields_and_reject_blank_identifiers[baseline1-candidate1-PENDING_REVIEW] PASSED [ 50%]
+tests/evaluation/test_rework_cost_wiki_seed.py::test_wiki_receipts_accept_tool_fields_and_reject_blank_identifiers[baseline2-candidate2-PENDING_REVIEW] FAILED [ 62%]
+tests/evaluation/test_rework_cost_wiki_seed.py::test_wiki_receipts_accept_tool_fields_and_reject_blank_identifiers[baseline3-candidate3-PENDING_REVIEW] FAILED [ 75%]
+tests/evaluation/test_rework_cost_wiki_seed.py::test_wiki_receipts_accept_tool_fields_and_reject_blank_identifiers[baseline4-candidate4-PASS] FAILED [ 87%]
+tests/evaluation/test_rework_cost_wiki_seed.py::test_demo_reset_restores_only_the_demo_gate_review FAILED [100%]
+
+=================================== FAILURES ===================================
+_____ test_cost_tolerance_uses_exact_paired_totals[exact-ten-percent-drop] _____
+tests/evaluation/test_rework_cost_wiki_seed.py:32: in test_cost_tolerance_uses_exact_paired_totals
+    assert report.gate_status == "PASS", report.gate_report_json["gate_reasons"]
+E   AssertionError: (mappingproxy({'status': 'BLOCK', 'code': 'TARGET_NO_GAIN', 'ref': ''}),)
+E   assert <GateStatus.BLOCK: 'BLOCK'> == 'PASS'
+E     
+E     - PASS
+E     + BLOCK
+____ test_cost_tolerance_uses_exact_paired_totals[exact-ten-percent-growth] ____
+tests/evaluation/test_rework_cost_wiki_seed.py:32: in test_cost_tolerance_uses_exact_paired_totals
+    assert report.gate_status == "PASS", report.gate_report_json["gate_reasons"]
+E   AssertionError: (mappingproxy({'status': 'BLOCK', 'code': 'COST_CAP', 'ref': 'duration_sec'}),)
+E   assert <GateStatus.BLOCK: 'BLOCK'> == 'PASS'
+E     
+E     - PASS
+E     + BLOCK
+_ test_wiki_receipts_accept_tool_fields_and_reject_blank_identifiers[baseline0-candidate0-PASS] _
+tests/evaluation/test_rework_cost_wiki_seed.py:60: in test_wiki_receipts_accept_tool_fields_and_reject_blank_identifiers
+    assert b.report().gate_status == expected
+E   AssertionError: assert <GateStatus.P...NDING_REVIEW'> == 'PASS'
+E     
+E     - PASS
+E     + PENDING_REVIEW
+_ test_wiki_receipts_accept_tool_fields_and_reject_blank_identifiers[baseline2-candidate2-PENDING_REVIEW] _
+tests/evaluation/test_rework_cost_wiki_seed.py:60: in test_wiki_receipts_accept_tool_fields_and_reject_blank_identifiers
+    assert b.report().gate_status == expected
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'PENDING_REVIEW'
+E     
+E     - PENDING_REVIEW
+E     + PASS
+_ test_wiki_receipts_accept_tool_fields_and_reject_blank_identifiers[baseline3-candidate3-PENDING_REVIEW] _
+tests/evaluation/test_rework_cost_wiki_seed.py:60: in test_wiki_receipts_accept_tool_fields_and_reject_blank_identifiers
+    assert b.report().gate_status == expected
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'PENDING_REVIEW'
+E     
+E     - PENDING_REVIEW
+E     + PASS
+_ test_wiki_receipts_accept_tool_fields_and_reject_blank_identifiers[baseline4-candidate4-PASS] _
+tests/evaluation/test_rework_cost_wiki_seed.py:60: in test_wiki_receipts_accept_tool_fields_and_reject_blank_identifiers
+    assert b.report().gate_status == expected
+E   AssertionError: assert <GateStatus.P...NDING_REVIEW'> == 'PASS'
+E     
+E     - PASS
+E     + PENDING_REVIEW
+______________ test_demo_reset_restores_only_the_demo_gate_review ______________
+tests/evaluation/test_rework_cost_wiki_seed.py:99: in test_demo_reset_restores_only_the_demo_gate_review
+    assert db.get_one(EvalBatchManifest, batch).gate_status == "PENDING_REVIEW"
+E   AssertionError: assert 'PASS' == 'PENDING_REVIEW'
+E     
+E     - PENDING_REVIEW
+E     + PASS
+----------------------------- Captured stdout call -----------------------------
+Seed OK: 4 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 3 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; demo-gate-09 PENDING_REVIEW
+Seed OK: 4 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 3 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; demo-gate-09 PASS
+Reset OK: 4 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 3 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; demo-gate-09 PASS
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T01:38:53.107560+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/demo-gate-09 200", "request_id": "1a21f47880eb4ef99b67f89214994bcc", "pid": 52297}
+{"time": "2026-12-08T01:38:53.107759+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/demo-gate-09 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 52297}
+{"time": "2026-12-08T01:38:53.220753+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "fb26f02fc22c4f07a4124e7a72a85410", "pid": 52297}
+{"time": "2026-12-08T01:38:53.220984+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 52297}
+{"time": "2026-12-08T01:38:53.227092+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/findings 200", "request_id": "a468cc633465476fa3480654ec61aa1e", "pid": 52297}
+{"time": "2026-12-08T01:38:53.227222+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/findings?batch_run_id=demo-gate-09 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 52297}
+{"time": "2026-12-08T01:38:53.269892+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/findings/ddbda2a7-d13a-4e29-8107-54270f6c823b/review 200", "request_id": "01826c6a3dc7498db50072e17a787cb7", "pid": 52297}
+{"time": "2026-12-08T01:38:53.270279+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/findings/ddbda2a7-d13a-4e29-8107-54270f6c823b/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 52297}
+{"time": "2026-12-08T01:38:53.276454+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/findings 200", "request_id": "4527fe69df3e44aabc57ea231b652c92", "pid": 52297}
+{"time": "2026-12-08T01:38:53.276635+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/findings?batch_run_id=other-reviewed-batch \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 52297}
+{"time": "2026-12-08T01:38:53.312537+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/findings/50222c6f-4c64-412a-ad4b-42debe107735/review 200", "request_id": "84a14f01c74d46588f8c464b0a43dc50", "pid": 52297}
+{"time": "2026-12-08T01:38:53.312689+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/findings/50222c6f-4c64-412a-ad4b-42debe107735/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 52297}
+{"time": "2026-12-08T01:38:53.316929+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/findings 200", "request_id": "6f4aab454e6d430f90ca80ed7d4a2329", "pid": 52297}
+{"time": "2026-12-08T01:38:53.317084+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/findings?batch_run_id=other-reviewed-batch \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 52297}
+{"time": "2026-12-08T01:38:58.684185+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/findings 200", "request_id": "6e8f6fc8f9174f50937c0f24251c2e33", "pid": 52297}
+{"time": "2026-12-08T01:38:58.684564+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/findings?batch_run_id=demo-gate-09 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 52297}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/batches/demo-gate-09 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/batches/demo-gate-09 "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/batches 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/findings 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/findings?batch_run_id=demo-gate-09 "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/findings/ddbda2a7-d13a-4e29-8107-54270f6c823b/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/findings/ddbda2a7-d13a-4e29-8107-54270f6c823b/review "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/findings 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/findings?batch_run_id=other-reviewed-batch "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/findings/50222c6f-4c64-412a-ad4b-42debe107735/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/findings/50222c6f-4c64-412a-ad4b-42debe107735/review "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/findings 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/findings?batch_run_id=other-reviewed-batch "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/findings 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/findings?batch_run_id=demo-gate-09 "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_rework_cost_wiki_seed.py::test_cost_tolerance_uses_exact_paired_totals[exact-ten-percent-drop]
+FAILED tests/evaluation/test_rework_cost_wiki_seed.py::test_cost_tolerance_uses_exact_paired_totals[exact-ten-percent-growth]
+FAILED tests/evaluation/test_rework_cost_wiki_seed.py::test_wiki_receipts_accept_tool_fields_and_reject_blank_identifiers[baseline0-candidate0-PASS]
+FAILED tests/evaluation/test_rework_cost_wiki_seed.py::test_wiki_receipts_accept_tool_fields_and_reject_blank_identifiers[baseline2-candidate2-PENDING_REVIEW]
+FAILED tests/evaluation/test_rework_cost_wiki_seed.py::test_wiki_receipts_accept_tool_fields_and_reject_blank_identifiers[baseline3-candidate3-PENDING_REVIEW]
+FAILED tests/evaluation/test_rework_cost_wiki_seed.py::test_wiki_receipts_accept_tool_fields_and_reject_blank_identifiers[baseline4-candidate4-PASS]
+FAILED tests/evaluation/test_rework_cost_wiki_seed.py::test_demo_reset_restores_only_the_demo_gate_review
+========================= 7 failed, 1 passed in 36.22s =========================
+make: *** [test] Error 1

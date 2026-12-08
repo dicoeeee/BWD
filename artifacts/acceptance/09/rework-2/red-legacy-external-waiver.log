@@ -1,0 +1,24 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_round2_finding_evidence.py -k legacy_external_waiver --tb=short
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_ test_legacy_external_waiver_is_reviewable_without_repeated_host_finding[False] _
+tests/evaluation/test_round2_finding_evidence.py:176: in test_legacy_external_waiver_is_reviewable_without_repeated_host_finding
+    assert b.report().gate_status == "PENDING_REVIEW"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'PENDING_REVIEW'
+E     
+E     - PENDING_REVIEW
+E     + PASS
+_ test_legacy_external_waiver_is_reviewable_without_repeated_host_finding[True] _
+tests/evaluation/test_round2_finding_evidence.py:178: in test_legacy_external_waiver_is_reviewable_without_repeated_host_finding
+    reviewed = b.domain.review_finding(key, FindingReview(
+src/bwd/domains/evaluation/facade.py:131: in review_finding
+    result = findings.review(f, body, who.user_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/evaluation/_internal/findings.py:196: in review
+    raise ConflictError("This finding already has a review")
+E   bwd.kernel.errors.ConflictError: This finding already has a review
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_round2_finding_evidence.py::test_legacy_external_waiver_is_reviewable_without_repeated_host_finding[False]
+FAILED tests/evaluation/test_round2_finding_evidence.py::test_legacy_external_waiver_is_reviewable_without_repeated_host_finding[True]
+2 failed, 10 deselected in 0.50s
+make: *** [test] Error 1

@@ -1,0 +1,99 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_frozen_run_entry.py -k successful_retry_preserves -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items / 3 deselected / 3 selected
+
+tests/evaluation/test_frozen_run_entry.py::test_successful_retry_preserves_executed_hosts_corrupt_receipt[None-INCONCLUSIVE] FAILED [ 33%]
+tests/evaluation/test_frozen_run_entry.py::test_successful_retry_preserves_executed_hosts_corrupt_receipt[zero_mod_verified-BLOCK] FAILED [ 66%]
+tests/evaluation/test_frozen_run_entry.py::test_successful_retry_preserves_executed_hosts_corrupt_receipt[manifest_parity_verified-BLOCK] FAILED [100%]
+
+=================================== FAILURES ===================================
+_ test_successful_retry_preserves_executed_hosts_corrupt_receipt[None-INCONCLUSIVE] _
+tests/evaluation/test_frozen_run_entry.py:268: in test_successful_retry_preserves_executed_hosts_corrupt_receipt
+    assert detail["gate_status"] == expected_gate
+E   AssertionError: assert 'PASS' == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T02:38:04.900284+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "62737049d642419f857411653b11aeaa", "pid": 85256}
+{"time": "2026-12-08T02:38:04.900539+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 85256}
+{"time": "2026-12-08T02:38:04.957767+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/runs 200", "request_id": "342c9103177447a3be8287e47a346e7b", "pid": 85256}
+{"time": "2026-12-08T02:38:04.957926+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/runs \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 85256}
+{"time": "2026-12-08T02:38:04.978570+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/fixed 200", "request_id": "5d017530135249a4930a65705a8b3916", "pid": 85256}
+{"time": "2026-12-08T02:38:04.978701+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/fixed \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 85256}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/batches 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/runs 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/runs "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/batches/fixed 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/batches/fixed "HTTP/1.1 200 OK"
+_ test_successful_retry_preserves_executed_hosts_corrupt_receipt[zero_mod_verified-BLOCK] _
+tests/evaluation/test_frozen_run_entry.py:268: in test_successful_retry_preserves_executed_hosts_corrupt_receipt
+    assert detail["gate_status"] == expected_gate
+E   AssertionError: assert 'PASS' == 'BLOCK'
+E     
+E     - BLOCK
+E     + PASS
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T02:38:05.093293+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 85256}
+{"time": "2026-12-08T02:38:05.093379+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 85256}
+{"time": "2026-12-08T02:38:05.097622+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 85256}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T02:38:05.318656+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "f0896dc24390400eb3e502a2ab67ffa4", "pid": 85256}
+{"time": "2026-12-08T02:38:05.318829+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 85256}
+{"time": "2026-12-08T02:38:05.401027+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/runs 200", "request_id": "a3c70d3637bf45a6b8774adf908dc05e", "pid": 85256}
+{"time": "2026-12-08T02:38:05.401150+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/runs \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 85256}
+{"time": "2026-12-08T02:38:05.418354+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/fixed 200", "request_id": "83e8c408bcdf45e9ab2b951195564158", "pid": 85256}
+{"time": "2026-12-08T02:38:05.418482+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/fixed \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 85256}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/batches 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/runs 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/runs "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/batches/fixed 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/batches/fixed "HTTP/1.1 200 OK"
+_ test_successful_retry_preserves_executed_hosts_corrupt_receipt[manifest_parity_verified-BLOCK] _
+tests/evaluation/test_frozen_run_entry.py:268: in test_successful_retry_preserves_executed_hosts_corrupt_receipt
+    assert detail["gate_status"] == expected_gate
+E   AssertionError: assert 'PASS' == 'BLOCK'
+E     
+E     - BLOCK
+E     + PASS
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T02:38:05.484705+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 85256}
+{"time": "2026-12-08T02:38:05.484783+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 85256}
+{"time": "2026-12-08T02:38:05.489073+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 85256}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T02:38:05.714577+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "964d49868a1a4681b0c5a28142736cdb", "pid": 85256}
+{"time": "2026-12-08T02:38:05.714738+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 85256}
+{"time": "2026-12-08T02:38:05.774770+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/runs 200", "request_id": "c51552dbd4734062bfc1bb83347500f8", "pid": 85256}
+{"time": "2026-12-08T02:38:05.774944+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/runs \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 85256}
+{"time": "2026-12-08T02:38:05.795594+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/fixed 200", "request_id": "7c4a5756c3d74bbda655488d64d57baf", "pid": 85256}
+{"time": "2026-12-08T02:38:05.795710+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/fixed \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 85256}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/batches 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 POST /api/v1/eval/runs 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/runs "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/eval/batches/fixed 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/batches/fixed "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_frozen_run_entry.py::test_successful_retry_preserves_executed_hosts_corrupt_receipt[None-INCONCLUSIVE]
+FAILED tests/evaluation/test_frozen_run_entry.py::test_successful_retry_preserves_executed_hosts_corrupt_receipt[zero_mod_verified-BLOCK]
+FAILED tests/evaluation/test_frozen_run_entry.py::test_successful_retry_preserves_executed_hosts_corrupt_receipt[manifest_parity_verified-BLOCK]
+======================= 3 failed, 3 deselected in 1.29s ========================
+make: *** [test] Error 1

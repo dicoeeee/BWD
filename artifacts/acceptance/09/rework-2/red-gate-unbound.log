@@ -1,0 +1,14 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_round2_gate.py -k unbound_historical_candidate --tb=short
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______ test_unbound_historical_candidate_cannot_hide_host_safety_denial _______
+tests/evaluation/test_round2_gate.py:269: in test_unbound_historical_candidate_cannot_hide_host_safety_denial
+    assert detail.gate_status == "BLOCK"
+E   AssertionError: assert <GateStatus.I...INCONCLUSIVE'> == 'BLOCK'
+E     
+E     - BLOCK
+E     + INCONCLUSIVE
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_round2_gate.py::test_unbound_historical_candidate_cannot_hide_host_safety_denial
+1 failed, 32 deselected in 0.33s
+make: *** [test] Error 1

@@ -222,3 +222,63 @@ def test_batch_id_lock_allows_single_connection_per_owner(demo_targets, monkeypa
         )
         assert submitted.status_code == 200, submitted.text
         assert len(client.get(f"{API}/batches/locked").json()["runs"]) == 2
+
+
+@pytest.mark.parametrize(
+    ("failed_check", "expected_gate"),
+    [(None, "INCONCLUSIVE"), ("zero_mod_verified", "BLOCK"), ("manifest_parity_verified", "BLOCK")],
+)
+def test_successful_retry_preserves_executed_hosts_corrupt_receipt(
+    calls,
+    engine,
+    failed_check,
+    expected_gate,
+):
+    from sqlalchemy.orm import Session
+
+    from bwd.kernel.models.legacy_eval import EvalRun
+
+    client, service, request, trial = calls
+    candidate = request["candidate_skill_ref"]
+    body = request | {
+        "optimization_goal": "efficiency",
+        "s8b_passed": True,
+        "s8b_receipt_id": "local-fixture",
+        "s8b_generic_skill_sha256": candidate["generic_skill_sha256"],
+        "s8b_enterprise_bundle_sha256": candidate["enterprise_bundle_sha256"],
+    }
+    assert client.post(f"{API}/batches", json=body).is_success
+    arms = {r.arm: r.run_uuid for r in service.list_batch_runs("fixed")}
+    with Session(engine) as db, db.begin():
+        db.get_one(EvalRun, arms["baseline"]).duration_sec *= 2
+        first = db.get_one(EvalRun, arms["candidate"])
+        # The host ran the agent, then lost its receipt while archiving the attempt.
+        assert first.token_usage["input_tokens"] > 0
+        first.host_receipt_json = first.host_receipt_json | {"receipt_digest": "0" * 64}
+        first.execution_status, first.eval_verdict = "infra_failed", "inconclusive"
+        first.failure_class = "ENV_INFRA_ERROR"
+        if failed_check:
+            setattr(first, failed_check, False)
+    prior = service.get_run_status(arms["candidate"])
+    assert prior.host_receipt is None
+    retry = trial | {
+        "arm": "candidate",
+        "sample_version": 2,
+        "product_id": "beta",
+        "model_id": None,
+        "bwd_snapshot_id": "new-snap",
+        "skill_download_config": {},
+        "attempt_seq": 2,
+        "retry_of_uuid": prior.run_uuid,
+    }
+    retry["idempotency_key"] = trial_key(retry)
+    submitted = client.post(f"{API}/runs", json=retry)
+    assert submitted.is_success, submitted.text
+    detail = client.get(f"{API}/batches/fixed").json()
+    assert detail["gate_status"] == expected_gate
+    assert detail["gate_report_json"]["effective_pairs"] == 1
+    assert "RECEIPT_EVIDENCE" in {r["code"] for r in detail["gate_report_json"]["gate_reasons"]}
+    old = client.get(f"{API}/runs/{prior.run_uuid}").json()
+    assert not old["is_effective_attempt"] and old["host_receipt"] is None
+    if failed_check:
+        assert old[failed_check] is False

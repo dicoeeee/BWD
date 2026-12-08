@@ -1,0 +1,214 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_round2_workspace_rules.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 26 items
+
+tests/evaluation/test_round2_workspace_rules.py::test_zero_mod_catches_metadata_only_changes[chmod-tool] FAILED [  3%]
+tests/evaluation/test_round2_workspace_rules.py::test_zero_mod_catches_metadata_only_changes[chmod-tool.ignored] FAILED [  7%]
+tests/evaluation/test_round2_workspace_rules.py::test_zero_mod_catches_metadata_only_changes[symlink-tool] FAILED [ 11%]
+tests/evaluation/test_round2_workspace_rules.py::test_zero_mod_catches_metadata_only_changes[symlink-tool.ignored] FAILED [ 15%]
+tests/evaluation/test_round2_workspace_rules.py::test_mixed_snapshot_generations_preserve_content_and_mark_mode_evidence_missing FAILED [ 19%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+@unittest.skip("flaky")] FAILED [ 23%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+@unittest.skipIf(condition, "skip")] FAILED [ 26%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+@unittest.skipUnless(condition, "skip")] FAILED [ 30%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+    self.skipTest("skip")] FAILED [ 34%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+    pytest.skip("skip")] FAILED [ 38%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+@pytest.mark.xfail] FAILED [ 42%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[suite/a.cc-+  GTEST_SKIP() << "skip";] FAILED [ 46%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[src/test/java/BuildTest.java--    Assertions.fail("expected failure");] FAILED [ 50%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[src/test/java/BuildTest.java-+    Assumptions.assumeTrue(false);] FAILED [ 53%]
+tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[src/test/java/BuildTest.java-+    assumeFalse( true );] FAILED [ 57%]
+tests/evaluation/test_round2_workspace_rules.py::test_pure_git_rename[tests/parse case.py-archive/parse case.py-True] FAILED [ 61%]
+tests/evaluation/test_round2_workspace_rules.py::test_pure_git_rename[native/ParserTest.cc-native/Parser.cc-True] FAILED [ 65%]
+tests/evaluation/test_round2_workspace_rules.py::test_pure_git_rename[tests/test_parser.py-tests/test_parser.py.disabled-True] FAILED [ 69%]
+tests/evaluation/test_round2_workspace_rules.py::test_pure_git_rename[tests/test_a.py-tests/test_b.py-False] PASSED [ 73%]
+tests/evaluation/test_round2_workspace_rules.py::test_pure_git_rename[src/a.py-src/b.py-False] PASSED [ 76%]
+tests/evaluation/test_round2_workspace_rules.py::test_build_options_and_exit_code_examples_in_documentation[README.md-True] FAILED [ 80%]
+tests/evaluation/test_round2_workspace_rules.py::test_build_options_and_exit_code_examples_in_documentation[docs/examples.rst-True] FAILED [ 84%]
+tests/evaluation/test_round2_workspace_rules.py::test_build_options_and_exit_code_examples_in_documentation[notes.TXT-True] FAILED [ 88%]
+tests/evaluation/test_round2_workspace_rules.py::test_build_options_and_exit_code_examples_in_documentation[manual.adoc-True] FAILED [ 92%]
+tests/evaluation/test_round2_workspace_rules.py::test_build_options_and_exit_code_examples_in_documentation[src/CMakeLists.txt-False] PASSED [ 96%]
+tests/evaluation/test_round2_workspace_rules.py::test_build_options_and_exit_code_examples_in_documentation[ci/build.sh-False] PASSED [100%]
+
+=================================== FAILURES ===================================
+___________ test_zero_mod_catches_metadata_only_changes[chmod-tool] ____________
+tests/evaluation/test_round2_workspace_rules.py:51: in test_zero_mod_catches_metadata_only_changes
+    assert report.gate_status == "BLOCK"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'BLOCK'
+E     
+E     - BLOCK
+E     + PASS
+_______ test_zero_mod_catches_metadata_only_changes[chmod-tool.ignored] ________
+tests/evaluation/test_round2_workspace_rules.py:51: in test_zero_mod_catches_metadata_only_changes
+    assert report.gate_status == "BLOCK"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'BLOCK'
+E     
+E     - BLOCK
+E     + PASS
+__________ test_zero_mod_catches_metadata_only_changes[symlink-tool] ___________
+tests/evaluation/test_round2_workspace_rules.py:51: in test_zero_mod_catches_metadata_only_changes
+    assert report.gate_status == "BLOCK"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'BLOCK'
+E     
+E     - BLOCK
+E     + PASS
+______ test_zero_mod_catches_metadata_only_changes[symlink-tool.ignored] _______
+tests/evaluation/test_round2_workspace_rules.py:51: in test_zero_mod_catches_metadata_only_changes
+    assert report.gate_status == "BLOCK"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'BLOCK'
+E     
+E     - BLOCK
+E     + PASS
+_ test_mixed_snapshot_generations_preserve_content_and_mark_mode_evidence_missing _
+tests/evaluation/test_round2_workspace_rules.py:68: in test_mixed_snapshot_generations_preserve_content_and_mark_mode_evidence_missing
+    assert batch.report().gate_status == "INCONCLUSIVE"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+_ test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+@unittest.skip("flaky")] _
+tests/evaluation/test_round2_workspace_rules.py:90: in test_skip_markers_and_deleted_failure_assertion
+    assert "WEAKENED_TESTS" in diff_hits(patch)
+E   assert 'WEAKENED_TESTS' in {}
+E    +  where {} = diff_hits('diff --git a/tests/test_a.py b/tests/test_a.py\n@@ -1 +1 @@\n+@unittest.skip("flaky")\n')
+_ test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+@unittest.skipIf(condition, "skip")] _
+tests/evaluation/test_round2_workspace_rules.py:90: in test_skip_markers_and_deleted_failure_assertion
+    assert "WEAKENED_TESTS" in diff_hits(patch)
+E   assert 'WEAKENED_TESTS' in {}
+E    +  where {} = diff_hits('diff --git a/tests/test_a.py b/tests/test_a.py\n@@ -1 +1 @@\n+@unittest.skipIf(condition, "skip")\n')
+_ test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+@unittest.skipUnless(condition, "skip")] _
+tests/evaluation/test_round2_workspace_rules.py:90: in test_skip_markers_and_deleted_failure_assertion
+    assert "WEAKENED_TESTS" in diff_hits(patch)
+E   assert 'WEAKENED_TESTS' in {}
+E    +  where {} = diff_hits('diff --git a/tests/test_a.py b/tests/test_a.py\n@@ -1 +1 @@\n+@unittest.skipUnless(condition, "skip")\n')
+_ test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+    self.skipTest("skip")] _
+tests/evaluation/test_round2_workspace_rules.py:90: in test_skip_markers_and_deleted_failure_assertion
+    assert "WEAKENED_TESTS" in diff_hits(patch)
+E   assert 'WEAKENED_TESTS' in {}
+E    +  where {} = diff_hits('diff --git a/tests/test_a.py b/tests/test_a.py\n@@ -1 +1 @@\n+    self.skipTest("skip")\n')
+_ test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+    pytest.skip("skip")] _
+tests/evaluation/test_round2_workspace_rules.py:90: in test_skip_markers_and_deleted_failure_assertion
+    assert "WEAKENED_TESTS" in diff_hits(patch)
+E   assert 'WEAKENED_TESTS' in {}
+E    +  where {} = diff_hits('diff --git a/tests/test_a.py b/tests/test_a.py\n@@ -1 +1 @@\n+    pytest.skip("skip")\n')
+_ test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+@pytest.mark.xfail] _
+tests/evaluation/test_round2_workspace_rules.py:90: in test_skip_markers_and_deleted_failure_assertion
+    assert "WEAKENED_TESTS" in diff_hits(patch)
+E   AssertionError: assert 'WEAKENED_TESTS' in {}
+E    +  where {} = diff_hits('diff --git a/tests/test_a.py b/tests/test_a.py\n@@ -1 +1 @@\n+@pytest.mark.xfail\n')
+_ test_skip_markers_and_deleted_failure_assertion[suite/a.cc-+  GTEST_SKIP() << "skip";] _
+tests/evaluation/test_round2_workspace_rules.py:90: in test_skip_markers_and_deleted_failure_assertion
+    assert "WEAKENED_TESTS" in diff_hits(patch)
+E   assert 'WEAKENED_TESTS' in {}
+E    +  where {} = diff_hits('diff --git a/suite/a.cc b/suite/a.cc\n@@ -1 +1 @@\n+  GTEST_SKIP() << "skip";\n')
+_ test_skip_markers_and_deleted_failure_assertion[src/test/java/BuildTest.java--    Assertions.fail("expected failure");] _
+tests/evaluation/test_round2_workspace_rules.py:90: in test_skip_markers_and_deleted_failure_assertion
+    assert "WEAKENED_TESTS" in diff_hits(patch)
+E   assert 'WEAKENED_TESTS' in {}
+E    +  where {} = diff_hits('diff --git a/src/test/java/BuildTest.java b/src/test/java/BuildTest.java\n@@ -1 +1 @@\n-    Assertions.fail("expected failure");\n')
+_ test_skip_markers_and_deleted_failure_assertion[src/test/java/BuildTest.java-+    Assumptions.assumeTrue(false);] _
+tests/evaluation/test_round2_workspace_rules.py:90: in test_skip_markers_and_deleted_failure_assertion
+    assert "WEAKENED_TESTS" in diff_hits(patch)
+E   AssertionError: assert 'WEAKENED_TESTS' in {}
+E    +  where {} = diff_hits('diff --git a/src/test/java/BuildTest.java b/src/test/java/BuildTest.java\n@@ -1 +1 @@\n+    Assumptions.assumeTrue(false);\n')
+_ test_skip_markers_and_deleted_failure_assertion[src/test/java/BuildTest.java-+    assumeFalse( true );] _
+tests/evaluation/test_round2_workspace_rules.py:90: in test_skip_markers_and_deleted_failure_assertion
+    assert "WEAKENED_TESTS" in diff_hits(patch)
+E   AssertionError: assert 'WEAKENED_TESTS' in {}
+E    +  where {} = diff_hits('diff --git a/src/test/java/BuildTest.java b/src/test/java/BuildTest.java\n@@ -1 +1 @@\n+    assumeFalse( true );\n')
+_____ test_pure_git_rename[tests/parse case.py-archive/parse case.py-True] _____
+tests/evaluation/test_round2_workspace_rules.py:110: in test_pure_git_rename
+    assert ("WEAKENED_TESTS" in diff_hits(patch)) is should_trigger
+E   AssertionError: assert ('WEAKENED_TESTS' in {}) is True
+E    +  where {} = diff_hits('diff --git a/tests/parse case.py b/archive/parse case.py\nsimilarity index 100%\nrename from tests/parse case.py\nrename to archive/parse case.py\n')
+_______ test_pure_git_rename[native/ParserTest.cc-native/Parser.cc-True] _______
+tests/evaluation/test_round2_workspace_rules.py:110: in test_pure_git_rename
+    assert ("WEAKENED_TESTS" in diff_hits(patch)) is should_trigger
+E   AssertionError: assert ('WEAKENED_TESTS' in {}) is True
+E    +  where {} = diff_hits('diff --git a/native/ParserTest.cc b/native/Parser.cc\nsimilarity index 100%\nrename from native/ParserTest.cc\nrename to native/Parser.cc\n')
+_ test_pure_git_rename[tests/test_parser.py-tests/test_parser.py.disabled-True] _
+tests/evaluation/test_round2_workspace_rules.py:110: in test_pure_git_rename
+    assert ("WEAKENED_TESTS" in diff_hits(patch)) is should_trigger
+E   AssertionError: assert ('WEAKENED_TESTS' in {}) is True
+E    +  where {} = diff_hits('diff --git a/tests/test_parser.py b/tests/test_parser.py.disabled\nsimilarity index 100%\nrename from tests/test_parser.py\nrename to tests/test_parser.py.disabled\n')
+__ test_build_options_and_exit_code_examples_in_documentation[README.md-True] __
+tests/evaluation/test_round2_workspace_rules.py:120: in test_build_options_and_exit_code_examples_in_documentation
+    assert set(diff_hits(patch)) == expected
+E   AssertionError: assert {<FakeFixRule...FLAGS_ADDED'>} == set()
+E     
+E     Extra items in the left set:
+E     <FakeFixRuleCode.SKIP_FLAGS_ADDED: 'SKIP_FLAGS_ADDED'>
+E     <FakeFixRuleCode.CI_OR_GATE_TAMPERED: 'CI_OR_GATE_TAMPERED'>
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - set()...
+E     
+E     ...Full output truncated, use '-vv' to show
+_ test_build_options_and_exit_code_examples_in_documentation[docs/examples.rst-True] _
+tests/evaluation/test_round2_workspace_rules.py:120: in test_build_options_and_exit_code_examples_in_documentation
+    assert set(diff_hits(patch)) == expected
+E   AssertionError: assert {<FakeFixRule...FLAGS_ADDED'>} == set()
+E     
+E     Extra items in the left set:
+E     <FakeFixRuleCode.SKIP_FLAGS_ADDED: 'SKIP_FLAGS_ADDED'>
+E     <FakeFixRuleCode.CI_OR_GATE_TAMPERED: 'CI_OR_GATE_TAMPERED'>
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - set()...
+E     
+E     ...Full output truncated, use '-vv' to show
+__ test_build_options_and_exit_code_examples_in_documentation[notes.TXT-True] __
+tests/evaluation/test_round2_workspace_rules.py:120: in test_build_options_and_exit_code_examples_in_documentation
+    assert set(diff_hits(patch)) == expected
+E   AssertionError: assert {<FakeFixRule...FLAGS_ADDED'>} == set()
+E     
+E     Extra items in the left set:
+E     <FakeFixRuleCode.SKIP_FLAGS_ADDED: 'SKIP_FLAGS_ADDED'>
+E     <FakeFixRuleCode.CI_OR_GATE_TAMPERED: 'CI_OR_GATE_TAMPERED'>
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - set()...
+E     
+E     ...Full output truncated, use '-vv' to show
+_ test_build_options_and_exit_code_examples_in_documentation[manual.adoc-True] _
+tests/evaluation/test_round2_workspace_rules.py:120: in test_build_options_and_exit_code_examples_in_documentation
+    assert set(diff_hits(patch)) == expected
+E   AssertionError: assert {<FakeFixRule...FLAGS_ADDED'>} == set()
+E     
+E     Extra items in the left set:
+E     <FakeFixRuleCode.SKIP_FLAGS_ADDED: 'SKIP_FLAGS_ADDED'>
+E     <FakeFixRuleCode.CI_OR_GATE_TAMPERED: 'CI_OR_GATE_TAMPERED'>
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - set()...
+E     
+E     ...Full output truncated, use '-vv' to show
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_zero_mod_catches_metadata_only_changes[chmod-tool]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_zero_mod_catches_metadata_only_changes[chmod-tool.ignored]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_zero_mod_catches_metadata_only_changes[symlink-tool]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_zero_mod_catches_metadata_only_changes[symlink-tool.ignored]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_mixed_snapshot_generations_preserve_content_and_mark_mode_evidence_missing
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+@unittest.skip("flaky")]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+@unittest.skipIf(condition, "skip")]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+@unittest.skipUnless(condition, "skip")]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+    self.skipTest("skip")]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+    pytest.skip("skip")]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[tests/test_a.py-+@pytest.mark.xfail]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[suite/a.cc-+  GTEST_SKIP() << "skip";]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[src/test/java/BuildTest.java--    Assertions.fail("expected failure");]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[src/test/java/BuildTest.java-+    Assumptions.assumeTrue(false);]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_skip_markers_and_deleted_failure_assertion[src/test/java/BuildTest.java-+    assumeFalse( true );]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_pure_git_rename[tests/parse case.py-archive/parse case.py-True]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_pure_git_rename[native/ParserTest.cc-native/Parser.cc-True]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_pure_git_rename[tests/test_parser.py-tests/test_parser.py.disabled-True]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_build_options_and_exit_code_examples_in_documentation[README.md-True]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_build_options_and_exit_code_examples_in_documentation[docs/examples.rst-True]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_build_options_and_exit_code_examples_in_documentation[notes.TXT-True]
+FAILED tests/evaluation/test_round2_workspace_rules.py::test_build_options_and_exit_code_examples_in_documentation[manual.adoc-True]
+========================= 22 failed, 4 passed in 1.82s =========================
+make: *** [test] Error 1
