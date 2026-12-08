@@ -16,8 +16,16 @@ from bwd.ports.storage import ObjectStoragePort
 
 from ._internal import audit, backfill, sync
 from ._internal.ingest import save_bundle
+from ._internal.report import classification_name
 from ._internal.signals import refresh_archived_tags
-from ._internal.views import DetailFilter, TaskDetail, TaskFilter, TaskPage
+from ._internal.views import (
+    AttributionView,
+    DetailFilter,
+    TaskDetail,
+    TaskFilter,
+    TaskPage,
+    classification_categories,
+)
 
 SYNC_BA_JOB = sync.SYNC_BA_JOB
 SYNC_MR_JOB = backfill.SYNC_MR_JOB
@@ -25,11 +33,14 @@ SYNC_MR_JOB = backfill.SYNC_MR_JOB
 __all__ = [
     "SYNC_BA_JOB",
     "SYNC_MR_JOB",
+    "AttributionView",
     "Collector",
     "DetailFilter",
     "TaskDetail",
     "TaskFilter",
     "TaskPage",
+    "classification_categories",
+    "classification_name",
 ]
 
 

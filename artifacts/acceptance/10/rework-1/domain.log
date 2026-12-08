@@ -1,0 +1,31 @@
+cd backend && uv run --locked pytest -q tests/workbench/test_rework_attribution.py tests/workbench/test_rework_cohorts.py tests/workbench/test_rework_lifecycle.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 20 items
+
+tests/workbench/test_rework_attribution.py::test_unchanged_low_confidence_preserves_analysis_audit_and_membership[None] PASSED [  5%]
+tests/workbench/test_rework_attribution.py::test_unchanged_low_confidence_preserves_analysis_audit_and_membership[False] PASSED [ 10%]
+tests/workbench/test_rework_attribution.py::test_unchanged_low_confidence_preserves_analysis_audit_and_membership[True] PASSED [ 15%]
+tests/workbench/test_rework_attribution.py::test_numbered_profile_leaves_and_spaced_flaky_use_confirmed_causes PASSED [ 20%]
+tests/workbench/test_rework_attribution.py::test_preexisting_graded_clean_card_keeps_its_decision_when_cost_context_is_introduced PASSED [ 25%]
+tests/workbench/test_rework_attribution.py::test_regraded_template_with_same_id_must_still_match_original_core PASSED [ 30%]
+tests/workbench/test_rework_attribution.py::test_late_diff_on_ungraded_source_outside_window_waits_for_its_own_replay PASSED [ 35%]
+tests/workbench/test_rework_cohorts.py::test_adjacent_weeks_converge_on_membership_count_and_active_top[late-first] PASSED [ 40%]
+tests/workbench/test_rework_cohorts.py::test_adjacent_weeks_converge_on_membership_count_and_active_top[chronological] PASSED [ 45%]
+tests/workbench/test_rework_cohorts.py::test_adjacent_weeks_converge_on_membership_count_and_active_top[concurrent] PASSED [ 50%]
+tests/workbench/test_rework_cohorts.py::test_handoff_tag_and_audited_valid_handoff_stay_visible_but_outside_patterns PASSED [ 55%]
+tests/workbench/test_rework_cohorts.py::test_earlier_discovery_keeps_persistent_state_when_later_week_is_inactive[weeks0] PASSED [ 60%]
+tests/workbench/test_rework_cohorts.py::test_earlier_discovery_keeps_persistent_state_when_later_week_is_inactive[weeks1] PASSED [ 65%]
+tests/workbench/test_rework_cohorts.py::test_clean_pass_efficiency_uses_both_cost_dimensions_and_weekly_control_population PASSED [ 70%]
+tests/workbench/test_rework_cohorts.py::test_legacy_control_members_cannot_supply_frequency_or_weekly_top PASSED [ 75%]
+tests/workbench/test_rework_lifecycle.py::test_observation_catches_a_rebound_that_subsides_before_the_last_week[False] PASSED [ 80%]
+tests/workbench/test_rework_lifecycle.py::test_observation_catches_a_rebound_that_subsides_before_the_last_week[True] PASSED [ 85%]
+tests/workbench/test_rework_lifecycle.py::test_rollback_restores_receipt_proposals_independently_of_current_pattern_owner PASSED [ 90%]
+tests/workbench/test_rework_lifecycle.py::test_zero_baseline_share_keeps_pattern_observing_when_skipping_weeks PASSED [ 95%]
+tests/workbench/test_rework_lifecycle.py::test_workbench_router_disposes_the_engine_used_for_requests_on_lifespan_exit PASSED [100%]
+
+============================== 20 passed in 4.69s ==============================

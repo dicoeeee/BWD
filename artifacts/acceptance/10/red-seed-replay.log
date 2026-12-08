@@ -1,0 +1,57 @@
+cd backend && uv run --locked pytest -q tests/workbench/test_weekly.py::test_weekly_accuracy_uses_the_assigned_sample_week_after_ba_corrects_timestamp tests/test_demo_seed.py::test_repeat_seed_and_reset_touch_only_managed_main --tb=line
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+E   assert 1 == 0
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T04:11:28.154732+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/overview/weekly 200", "request_id": "33c0cab292904d799674e8974c372c7f", "pid": 41051}
+{"time": "2026-12-08T04:11:28.154925+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/overview/weekly \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 41051}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 GET /api/v1/workbench/overview/weekly 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/overview/weekly "HTTP/1.1 200 OK"
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_weekly.py:190: assert 1 == 0
+E   AssertionError: assert ([{'kind': 'task', 'context_digest': 'ebe21feaa39372f05ff683d343ef781d460a9c9d90a0358b6207cee2518963c5', 'analysis_dige...08da6b977890093afbab298f9f8a', 'kind': 'outer_verify_log', 'round_no': 1, 'invocation_id': 'demo-ci-0271-1', ...}, ...] != [{'kind': 'task', 'context_digest': 'ebe21feaa39372f05ff683d343ef781d460a9c9d90a0358b6207cee2518963c5', 'analysis_dige...08da6b977890093afbab298f9f8a', 'kind': 'outer_verify_log', 'round_no': 1, 'invocation_id': 'demo-ci-0271-1', ...}, ...])
+     +  where [{'kind': 'task', 'context_digest': 'ebe21feaa39372f05ff683d343ef781d460a9c9d90a0358b6207cee2518963c5', 'analysis_dige...08da6b977890093afbab298f9f8a', 'kind': 'outer_verify_log', 'round_no': 1, 'invocation_id': 'demo-ci-0271-1', ...}, ...] = <bwd.kernel.models.workbench.AttributionCard object at 0x10fdd8bc0>.evidence_refs
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T04:11:28.209995+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 41051}
+{"time": "2026-12-08T04:11:28.210080+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 41051}
+{"time": "2026-12-08T04:11:28.214043+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 41051}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/test_demo_seed.py:114: AssertionError: assert ([{'kind': 'task', 'context_digest': 'ebe21feaa39372f05ff683d343ef781d460a9c9d90a0358b6207cee2518963c5', 'analysis_dige...08da6b977890093afbab298f9f8a', 'kind': 'outer_verify_log', 'round_no': 1, 'invocation_id': 'demo-ci-0271-1', ...}, ...] != [{'kind': 'task', 'context_digest': 'ebe21feaa39372f05ff683d343ef781d460a9c9d90a0358b6207cee2518963c5', 'analysis_dige...08da6b977890093afbab298f9f8a', 'kind': 'outer_verify_log', 'round_no': 1, 'invocation_id': 'demo-ci-0271-1', ...}, ...])
+=========================== short test summary info ============================
+FAILED tests/workbench/test_weekly.py::test_weekly_accuracy_uses_the_assigned_sample_week_after_ba_corrects_timestamp
+FAILED tests/test_demo_seed.py::test_repeat_seed_and_reset_touch_only_managed_main
+2 failed in 18.83s
+make: *** [test] Error 1
+cd backend && uv run --locked pytest -q tests/workbench/test_weekly.py -k assigned_sample_week --tb=line
+F                                                                        [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert {'numerator':...': '已抽检样本准确率'} == {'numerator':...': '已抽检样本准确率'}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'denominator': 0} != {'denominator': 1}
+      {'numerator': 0} != {'numerator': 1}
+      {'rate': None} != {'rate': 1.0}
+      Use -v to get more diff
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T04:16:02.719798+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/overview/weekly 200", "request_id": "ec160165ea314ca3a8aa7bb0d237b38a", "pid": 52109}
+{"time": "2026-12-08T04:16:02.720028+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/overview/weekly \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 52109}
+{"time": "2026-12-08T04:16:02.727221+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/audit-sample 200", "request_id": "b5d827b8e6a648528bf65cecdcc9cb51", "pid": 52109}
+{"time": "2026-12-08T04:16:02.727383+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/audit-sample?week_key=2026-W48 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 52109}
+{"time": "2026-12-08T04:16:02.731696+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/overview/weekly 200", "request_id": "cdb16008047243bc9a67fc6108bcbbb8", "pid": 52109}
+{"time": "2026-12-08T04:16:02.731910+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/overview/weekly?week_key=2026-W48 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 52109}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 GET /api/v1/workbench/overview/weekly 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/overview/weekly "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 GET /api/v1/workbench/audit-sample 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/audit-sample?week_key=2026-W48 "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 GET /api/v1/workbench/overview/weekly 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/overview/weekly?week_key=2026-W48 "HTTP/1.1 200 OK"
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_weekly.py:194: AssertionError: assert {'numerator':...': '已抽检样本准确率'} == {'numerator':...': '已抽检样本准确率'}
+=========================== short test summary info ============================
+FAILED tests/workbench/test_weekly.py::test_weekly_accuracy_uses_the_assigned_sample_week_after_ba_corrects_timestamp
+1 failed, 5 deselected in 0.38s
+make: *** [test] Error 1

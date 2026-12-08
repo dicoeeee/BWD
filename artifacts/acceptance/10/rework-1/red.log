@@ -1,0 +1,310 @@
+cd backend && uv run --locked pytest -q tests/workbench/test_rework_attribution.py tests/workbench/test_rework_cohorts.py tests/workbench/test_rework_lifecycle.py tests/workbench/test_rework_seed.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 16 items
+
+tests/workbench/test_rework_attribution.py::test_unchanged_low_confidence_preserves_analysis_audit_and_membership[None] FAILED [  6%]
+tests/workbench/test_rework_attribution.py::test_unchanged_low_confidence_preserves_analysis_audit_and_membership[False] FAILED [ 12%]
+tests/workbench/test_rework_attribution.py::test_unchanged_low_confidence_preserves_analysis_audit_and_membership[True] FAILED [ 18%]
+tests/workbench/test_rework_attribution.py::test_numbered_profile_leaves_and_spaced_flaky_use_confirmed_causes FAILED [ 25%]
+tests/workbench/test_rework_attribution.py::test_regraded_template_with_same_id_must_still_match_original_core FAILED [ 31%]
+tests/workbench/test_rework_cohorts.py::test_adjacent_weeks_converge_on_membership_count_and_active_top[late-first] FAILED [ 37%]
+tests/workbench/test_rework_cohorts.py::test_adjacent_weeks_converge_on_membership_count_and_active_top[chronological] PASSED [ 43%]
+tests/workbench/test_rework_cohorts.py::test_adjacent_weeks_converge_on_membership_count_and_active_top[concurrent] PASSED [ 50%]
+tests/workbench/test_rework_cohorts.py::test_handoff_tag_and_audited_valid_handoff_stay_visible_but_outside_patterns FAILED [ 56%]
+tests/workbench/test_rework_cohorts.py::test_clean_pass_efficiency_uses_both_cost_dimensions_and_weekly_control_population FAILED [ 62%]
+tests/workbench/test_rework_cohorts.py::test_legacy_control_members_cannot_supply_frequency_or_weekly_top FAILED [ 68%]
+tests/workbench/test_rework_lifecycle.py::test_observation_catches_a_rebound_that_subsides_before_the_last_week[False] FAILED [ 75%]
+tests/workbench/test_rework_lifecycle.py::test_observation_catches_a_rebound_that_subsides_before_the_last_week[True] PASSED [ 81%]
+tests/workbench/test_rework_lifecycle.py::test_rollback_restores_receipt_proposals_independently_of_current_pattern_owner FAILED [ 87%]
+tests/workbench/test_rework_lifecycle.py::test_workbench_router_disposes_the_engine_used_for_requests_on_lifespan_exit FAILED [ 93%]
+tests/workbench/test_rework_seed.py::test_reset_removes_demo_analysis_and_restores_only_seed_catalog_memberships FAILED [100%]
+
+=================================== FAILURES ===================================
+_ test_unchanged_low_confidence_preserves_analysis_audit_and_membership[None] __
+tests/workbench/test_rework_attribution.py:38: in test_unchanged_low_confidence_preserves_analysis_audit_and_membership
+    assert [json.loads(p)["task"]["healing_task_id"] for p in agent.attributions] == ["new"]
+E   AssertionError: assert ['low', 'low', 'new'] == ['new']
+E     
+E     At index 0 diff: 'low' != 'new'
+E     Left contains 2 more items, first extra item: 'low'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E     +     'low',...
+E     
+E     ...Full output truncated, use '-vv' to show
+_ test_unchanged_low_confidence_preserves_analysis_audit_and_membership[False] _
+tests/workbench/test_rework_attribution.py:38: in test_unchanged_low_confidence_preserves_analysis_audit_and_membership
+    assert [json.loads(p)["task"]["healing_task_id"] for p in agent.attributions] == ["new"]
+E   AssertionError: assert ['low', 'low', 'new'] == ['new']
+E     
+E     At index 0 diff: 'low' != 'new'
+E     Left contains 2 more items, first extra item: 'low'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E     +     'low',...
+E     
+E     ...Full output truncated, use '-vv' to show
+_ test_unchanged_low_confidence_preserves_analysis_audit_and_membership[True] __
+tests/workbench/test_rework_attribution.py:38: in test_unchanged_low_confidence_preserves_analysis_audit_and_membership
+    assert [json.loads(p)["task"]["healing_task_id"] for p in agent.attributions] == ["new"]
+E   AssertionError: assert ['low', 'low', 'new'] == ['new']
+E     
+E     At index 0 diff: 'low' != 'new'
+E     Left contains 2 more items, first extra item: 'low'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E     +     'low',...
+E     
+E     ...Full output truncated, use '-vv' to show
+______ test_numbered_profile_leaves_and_spaced_flaky_use_confirmed_causes ______
+tests/workbench/test_rework_attribution.py:64: in test_numbered_profile_leaves_and_spaced_flaky_use_confirmed_causes
+    assert report["excluded_counts"] == {"infra": 1, "permission": 2, "flaky": 1}
+E   AssertionError: assert {'infra': 0, ...0, 'flaky': 0} == {'infra': 1, ...2, 'flaky': 1}
+E     
+E     Differing items:
+E     {'flaky': 0} != {'flaky': 1}
+E     {'infra': 0} != {'infra': 1}
+E     {'permission': 0} != {'permission': 2}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)...
+E     
+E     ...Full output truncated, use '-vv' to show
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T05:39:21.604846+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/overview/weekly 200", "request_id": "f010d4a59e09401fa9284bb833a93868", "pid": 80823}
+{"time": "2026-12-08T05:39:21.605060+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/overview/weekly \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 80823}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 GET /api/v1/workbench/overview/weekly 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/overview/weekly "HTTP/1.1 200 OK"
+______ test_regraded_template_with_same_id_must_still_match_original_core ______
+tests/workbench/test_rework_attribution.py:108: in test_regraded_template_with_same_id_must_still_match_original_core
+    assert [json.loads(p)["task"]["healing_task_id"] for p in agent.attributions] == ["ungraded"]
+E   AssertionError: assert [] == ['ungraded']
+E     
+E     Right contains one more item: 'ungraded'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     + []
+E     - [
+E     -     'ungraded',
+E     - ]
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T05:39:21.655153+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 80823}
+{"time": "2026-12-08T05:39:21.655233+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 80823}
+{"time": "2026-12-08T05:39:21.659411+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 80823}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T05:39:21.794217+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/audit-sample/CARD-2539e762aa6f42b8b40a0d8dc89c47d1 200", "request_id": "63007ff9eef34303a89d688456a04a51", "pid": 80823}
+{"time": "2026-12-08T05:39:21.794417+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/audit-sample/CARD-2539e762aa6f42b8b40a0d8dc89c47d1 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 80823}
+{"time": "2026-12-08T05:39:21.823813+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/audit-sample/CARD-2fad6beffd8f444f9c9ed732a088e14d 200", "request_id": "40e5a139c872489c9d82eb4d632bead3", "pid": 80823}
+{"time": "2026-12-08T05:39:21.824068+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/audit-sample/CARD-2fad6beffd8f444f9c9ed732a088e14d \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 80823}
+{"time": "2026-12-08T05:39:21.847339+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/audit-sample/CARD-2539e762aa6f42b8b40a0d8dc89c47d1 200", "request_id": "a9a911960aa0466092324e17a81b8726", "pid": 80823}
+{"time": "2026-12-08T05:39:21.847464+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/audit-sample/CARD-2539e762aa6f42b8b40a0d8dc89c47d1 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 80823}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/audit-sample/CARD-2539e762aa6f42b8b40a0d8dc89c47d1 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/audit-sample/CARD-2539e762aa6f42b8b40a0d8dc89c47d1 "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/audit-sample/CARD-2fad6beffd8f444f9c9ed732a088e14d 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/audit-sample/CARD-2fad6beffd8f444f9c9ed732a088e14d "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/audit-sample/CARD-2539e762aa6f42b8b40a0d8dc89c47d1 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/audit-sample/CARD-2539e762aa6f42b8b40a0d8dc89c47d1 "HTTP/1.1 200 OK"
+_ test_adjacent_weeks_converge_on_membership_count_and_active_top[late-first] __
+tests/workbench/test_rework_cohorts.py:36: in test_adjacent_weeks_converge_on_membership_count_and_active_top
+    assert {card(db, k).pattern_id for k in ("old1", "old2", "current", "later")} == {
+E   AssertionError: assert {None, 'PAT-d...daece136e93d'} == {'PAT-d85099c...daece136e93d'}
+E     
+E     Extra items in the left set:
+E     None
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       {
+E     +     None,
+E           'PAT-d85099c41ae549f1bec6daece136e93d',
+E       }
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T05:39:21.904436+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 80823}
+{"time": "2026-12-08T05:39:21.904525+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 80823}
+{"time": "2026-12-08T05:39:21.908728+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 80823}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+_ test_handoff_tag_and_audited_valid_handoff_stay_visible_but_outside_patterns _
+tests/workbench/test_rework_cohorts.py:71: in test_handoff_tag_and_audited_valid_handoff_stay_visible_but_outside_patterns
+    assert weekly["top_patterns"] == []
+E   AssertionError: assert [{'pattern_id...timate', ...}] == []
+E     
+E     Left contains 2 more items, first extra item: {'pattern_id': 'PAT-569e67c40a0849fe9a15695c6e8b1acf', 'title': '本地验证遗漏目标工具链', 'primary_category': 'build', 'representative_fingerprint': 'compiler incompatible', ...}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     {...
+E     
+E     ...Full output truncated, use '-vv' to show
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T05:39:22.566161+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 80823}
+{"time": "2026-12-08T05:39:22.566233+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 80823}
+{"time": "2026-12-08T05:39:22.570467+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 80823}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T05:39:22.770734+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/overview/weekly 200", "request_id": "c6fb79d6bb8445ccaae9ce597e37939b", "pid": 80823}
+{"time": "2026-12-08T05:39:22.770907+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/overview/weekly \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 80823}
+{"time": "2026-12-08T05:39:22.777690+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/audit-sample 200", "request_id": "e6a92b01d7ef40078593116b50089145", "pid": 80823}
+{"time": "2026-12-08T05:39:22.777826+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/audit-sample \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 80823}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 GET /api/v1/workbench/overview/weekly 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/overview/weekly "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 GET /api/v1/workbench/audit-sample 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/audit-sample "HTTP/1.1 200 OK"
+_ test_clean_pass_efficiency_uses_both_cost_dimensions_and_weekly_control_population _
+tests/workbench/test_rework_cohorts.py:106: in test_clean_pass_efficiency_uses_both_cost_dimensions_and_weekly_control_population
+    assert members(db) == {"clean-00", "clean-01", "clean-02"}
+E   AssertionError: assert {'clean-00', ...lean-05', ...} == {'clean-00', ...', 'clean-02'}
+E     
+E     Extra items in the left set:
+E     'clean-21'
+E     'clean-17'
+E     'clean-07'
+E     'clean-03'
+E     'clean-12'...
+E     
+E     ...Full output truncated, use '-vv' to show
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T05:39:22.825761+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 80823}
+{"time": "2026-12-08T05:39:22.825839+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 80823}
+{"time": "2026-12-08T05:39:22.830026+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 80823}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+______ test_legacy_control_members_cannot_supply_frequency_or_weekly_top _______
+tests/workbench/test_rework_cohorts.py:134: in test_legacy_control_members_cannot_supply_frequency_or_weekly_top
+    assert http.get(API + "/overview/weekly").json()["top_patterns"] == []
+E   AssertionError: assert [{'pattern_id...atible', ...}] == []
+E     
+E     Left contains one more item: {'pattern_id': 'legacy', 'title': 'legacy', 'primary_category': 'build', 'representative_fingerprint': 'compiler incompatible', ...}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     {...
+E     
+E     ...Full output truncated, use '-vv' to show
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T05:39:23.198526+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 80823}
+{"time": "2026-12-08T05:39:23.198597+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 80823}
+{"time": "2026-12-08T05:39:23.202528+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 80823}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T05:39:23.355271+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/overview/weekly 200", "request_id": "8efaa4fbd52d4aabbc98fb178ecebfb4", "pid": 80823}
+{"time": "2026-12-08T05:39:23.355454+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/overview/weekly \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 80823}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 GET /api/v1/workbench/overview/weekly 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/overview/weekly "HTTP/1.1 200 OK"
+_ test_observation_catches_a_rebound_that_subsides_before_the_last_week[False] _
+tests/workbench/test_rework_lifecycle.py:37: in test_observation_catches_a_rebound_that_subsides_before_the_last_week
+    assert db.get_one(ProblemPattern, "observed").status == "regressed"
+E   AssertionError: assert 'resolved' == 'regressed'
+E     
+E     - regressed
+E     + resolved
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T05:39:23.398717+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 80823}
+{"time": "2026-12-08T05:39:23.398783+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 80823}
+{"time": "2026-12-08T05:39:23.402544+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 80823}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+_ test_rollback_restores_receipt_proposals_independently_of_current_pattern_owner _
+tests/workbench/test_rework_lifecycle.py:86: in test_rollback_restores_receipt_proposals_independently_of_current_pattern_owner
+    assert {
+E   AssertionError: assert {'alone': 're...': 'released'} == {'alone': 'ap...': 'released'}
+E     
+E     Omitting 2 identical items, use -vv to show
+E     Differing items:
+E     {'old': 'released'} != {'old': 'approved'}
+E     {'alone': 'released'} != {'alone': 'approved'}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)...
+E     
+E     ...Full output truncated, use '-vv' to show
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T05:39:23.820042+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 80823}
+{"time": "2026-12-08T05:39:23.820250+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 80823}
+{"time": "2026-12-08T05:39:23.825670+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 80823}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+_ test_workbench_router_disposes_the_engine_used_for_requests_on_lifespan_exit _
+tests/workbench/test_rework_lifecycle.py:122: in test_workbench_router_disposes_the_engine_used_for_requests_on_lifespan_exit
+    assert query_engines <= disposed
+E   assert {Engine(postg...9b6ad86dba24)} <= {Engine(postg...9b6ad86dba24)}
+E     
+E     Extra items in the left set:
+E     Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_b03e2d7a8631421d879c9b6ad86dba24)
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T05:39:23.978077+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 80823}
+{"time": "2026-12-08T05:39:23.978211+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 80823}
+{"time": "2026-12-08T05:39:23.983127+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 80823}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T05:39:24.104671+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/patterns 200", "request_id": "82c9fbbc78134a48bdf4af4d5302d844", "pid": 80823}
+{"time": "2026-12-08T05:39:24.104843+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/patterns \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 80823}
+_ test_reset_removes_demo_analysis_and_restores_only_seed_catalog_memberships __
+tests/workbench/test_rework_seed.py:55: in test_reset_removes_demo_analysis_and_restores_only_seed_catalog_memberships
+    assert links(db, keys) == analyzed
+E   AssertionError: assert {'demo-ci-002...5717092', ...} == {'demo-ci-002...7': None, ...}
+E     
+E     Omitting 329 identical items, use -vv to show
+E     Differing items:
+E     {'demo-ci-0006': 'PAT-e9c3202c5bca403e84ee5cef8d73c10b'} != {'demo-ci-0006': None}
+E     {'demo-ci-0013': 'PAT-085b381bded84541a95c7d7bc54df190'} != {'demo-ci-0013': None}
+E     {'demo-ci-0025': 'PAT-4ce3792d0cfe41d89046bb8aabb87fa9'} != {'demo-ci-0025': None}
+E     {'demo-ci-0033': 'PAT-0486b4a491644c8baff0b037441184cf'} != {'demo-ci-0033': None}...
+E     
+E     ...Full output truncated, use '-vv' to show
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T05:39:24.149206+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 80823}
+{"time": "2026-12-08T05:39:24.149280+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 80823}
+{"time": "2026-12-08T05:39:24.154385+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 80823}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+=========================== short test summary info ============================
+FAILED tests/workbench/test_rework_attribution.py::test_unchanged_low_confidence_preserves_analysis_audit_and_membership[None]
+FAILED tests/workbench/test_rework_attribution.py::test_unchanged_low_confidence_preserves_analysis_audit_and_membership[False]
+FAILED tests/workbench/test_rework_attribution.py::test_unchanged_low_confidence_preserves_analysis_audit_and_membership[True]
+FAILED tests/workbench/test_rework_attribution.py::test_numbered_profile_leaves_and_spaced_flaky_use_confirmed_causes
+FAILED tests/workbench/test_rework_attribution.py::test_regraded_template_with_same_id_must_still_match_original_core
+FAILED tests/workbench/test_rework_cohorts.py::test_adjacent_weeks_converge_on_membership_count_and_active_top[late-first]
+FAILED tests/workbench/test_rework_cohorts.py::test_handoff_tag_and_audited_valid_handoff_stay_visible_but_outside_patterns
+FAILED tests/workbench/test_rework_cohorts.py::test_clean_pass_efficiency_uses_both_cost_dimensions_and_weekly_control_population
+FAILED tests/workbench/test_rework_cohorts.py::test_legacy_control_members_cannot_supply_frequency_or_weekly_top
+FAILED tests/workbench/test_rework_lifecycle.py::test_observation_catches_a_rebound_that_subsides_before_the_last_week[False]
+FAILED tests/workbench/test_rework_lifecycle.py::test_rollback_restores_receipt_proposals_independently_of_current_pattern_owner
+FAILED tests/workbench/test_rework_lifecycle.py::test_workbench_router_disposes_the_engine_used_for_requests_on_lifespan_exit
+FAILED tests/workbench/test_rework_seed.py::test_reset_removes_demo_analysis_and_restores_only_seed_catalog_memberships
+======================== 13 failed, 3 passed in 35.02s =========================
+make: *** [test] Error 1

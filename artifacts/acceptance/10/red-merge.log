@@ -1,0 +1,24 @@
+cd backend && uv run --locked pytest -q tests/workbench/test_patterns.py -k merge_without_prior_card --tb=line
+F                                                                        [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert None == 'B'
+     +  where None = <bwd.kernel.models.workbench.AttributionCard object at 0x10fca7800>.pattern_id
+     +    where <bwd.kernel.models.workbench.AttributionCard object at 0x10fca7800> = card(<sqlalchemy.orm.session.Session object at 0x10fbfea50>, 'second')
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T04:03:33.409001+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 200", "request_id": "fe5cb7b483ad45e58cefefa34decc5cc", "pid": 31139}
+{"time": "2026-12-08T04:03:33.409220+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 31139}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/patterns/merge 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge "HTTP/1.1 200 OK"
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_patterns.py:300: AssertionError: assert None == 'B'
+=============================== warnings summary ===============================
+tests/workbench/test_patterns.py::test_merge_without_prior_card_preserves_both_representatives
+tests/workbench/test_patterns.py::test_merge_without_prior_card_preserves_both_representatives
+  /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/workbench/_internal/patterns.py:133: SADeprecationWarning: Passing expression to ``distinct`` to generate a DISTINCT ON clause is deprecated. Use instead the ``postgresql.distinct_on`` function as an extension.
+    select(AttributionCard, HealingTask.signal_tags)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/workbench/test_patterns.py::test_merge_without_prior_card_preserves_both_representatives
+1 failed, 8 deselected, 2 warnings in 0.23s
+make: *** [test] Error 1

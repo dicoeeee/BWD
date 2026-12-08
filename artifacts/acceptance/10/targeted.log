@@ -1,0 +1,38 @@
+cd backend && uv run --locked pytest -q tests/workbench tests/integration/test_anti_03.py tests/test_demo_seed.py::test_repeat_seed_and_reset_touch_only_managed_main -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 27 items
+
+tests/workbench/test_anti_03_replay.py::test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title PASSED [  3%]
+tests/workbench/test_attribution.py::test_25_tasks_only_ten_agent_attributions_and_late_diff_invalidates PASSED [  7%]
+tests/workbench/test_attribution.py::test_only_accurate_templates_and_matching_core_context[None] PASSED [ 11%]
+tests/workbench/test_attribution.py::test_only_accurate_templates_and_matching_core_context[False] PASSED [ 14%]
+tests/workbench/test_attribution.py::test_latest_valid_round_multi_object_and_confirmed_force_majeure PASSED [ 18%]
+tests/workbench/test_attribution.py::test_distinct_tasks_window_and_concurrent_first_threshold PASSED [ 22%]
+tests/workbench/test_attribution.py::test_semantic_rejection_does_not_form_pattern PASSED [ 25%]
+tests/workbench/test_attribution.py::test_revoked_grade_and_changed_source_invalidate_ungraded_reuses PASSED [ 29%]
+tests/workbench/test_attribution.py::test_mixed_failures_and_suspected_flaky_stay_eligible PASSED [ 33%]
+tests/workbench/test_attribution.py::test_missing_repro_metadata_does_not_reuse_a_common_log_banner PASSED [ 37%]
+tests/workbench/test_patterns.py::test_single_safety_requires_confirmed_production_finding PASSED [ 40%]
+tests/workbench/test_patterns.py::test_priority_formula_tie_break_and_soft_merge PASSED [ 44%]
+tests/workbench/test_patterns.py::test_patch_reviewer_and_allowed_manual_transitions PASSED [ 48%]
+tests/workbench/test_patterns.py::test_real_release_and_stale_rollback PASSED [ 51%]
+tests/workbench/test_patterns.py::test_release_observation_share_drop_flat_and_rebound PASSED [ 55%]
+tests/workbench/test_patterns.py::test_historical_catchup_observes_drop_before_later_rebound PASSED [ 59%]
+tests/workbench/test_patterns.py::test_rejected_and_blocked_proposals_return_only_the_current_pattern PASSED [ 62%]
+tests/workbench/test_patterns.py::test_priority_multiplies_improvability_by_weekly_trend PASSED [ 66%]
+tests/workbench/test_patterns.py::test_merge_without_prior_card_preserves_both_representatives PASSED [ 70%]
+tests/workbench/test_weekly.py::test_weekly_defaults_and_zero_denominators_before_analysis PASSED [ 74%]
+tests/workbench/test_weekly.py::test_overview_filters_signals_kpis_patterns_and_release_comparison PASSED [ 77%]
+tests/workbench/test_weekly.py::test_sampling_600_cap_strata_and_rerun_preserves_grades PASSED [ 81%]
+tests/workbench/test_weekly.py::test_short_queue_and_reviewer_scope_protect_task_and_evidence PASSED [ 85%]
+tests/workbench/test_weekly.py::test_scoped_top_recomputes_four_week_counts_in_same_shared_pattern PASSED [ 88%]
+tests/workbench/test_weekly.py::test_weekly_accuracy_uses_the_assigned_sample_week_after_ba_corrects_timestamp PASSED [ 92%]
+tests/integration/test_anti_03.py::test_anti_03 PASSED                   [ 96%]
+tests/test_demo_seed.py::test_repeat_seed_and_reset_touch_only_managed_main PASSED [100%]
+
+============================= 27 passed in 54.40s ==============================

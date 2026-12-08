@@ -28,6 +28,7 @@ from bwd.adapters.readiness import InfrastructureProbes
 from bwd.domains.collector.facade import Collector
 from bwd.domains.evaluation.facade import Evaluation
 from bwd.domains.kb.facade import KnowledgeBase, Retrieval, WikiMigrations
+from bwd.domains.workbench.facade import Workbench
 from bwd.kernel.db import create_db_engine
 from bwd.kernel.settings import Settings
 from bwd.ports.agent_runtime import AgentRuntimePort
@@ -124,6 +125,14 @@ def build_agent(settings: Settings) -> AgentRuntimePort:
     if mode == "icode":
         return IcodeAdapter(settings.icode_bin, settings.icode_agent)
     return AgentStub() if mode == "stub" else EnterpriseAgentAdapter()
+
+
+def build_workbench(settings: Settings, *, engine: Engine | None = None) -> Workbench:
+    return Workbench(
+        engine or create_db_engine(settings), build_agent(settings), build_storage(settings),
+        observation_weeks=settings.pattern_observation_weeks,
+        drop_ratio=settings.pattern_drop_ratio, rebound_ratio=settings.pattern_rebound_ratio,
+    )
 
 
 def build_retrieval(settings: Settings, kb: KnowledgeBase) -> Retrieval:

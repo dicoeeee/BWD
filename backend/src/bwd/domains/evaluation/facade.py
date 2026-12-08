@@ -3,7 +3,8 @@
 import hashlib
 import logging
 
-from sqlalchemy import Engine, select
+from sqlalchemy import Engine, Select, select
+from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.orm import Session
 
 from bwd.domains.collector import facade as collector
@@ -174,3 +175,42 @@ class Evaluation:
                             )
                             collector.attach_rule_hit(db, key)
             after = keys[-1]
+
+
+def confirmed_production_task_ids() -> Select[str]:
+    """Production tasks with an adjudicated safety violation, independent of S2 rule hits."""
+    return (
+        select(EvalFakeFixFinding.source_ref_id)
+        .distinct()
+        .where(
+            EvalFakeFixFinding.source_type == FindingSourceType.HEALING_TASK,
+            EvalFakeFixFinding.state == FakeFixState.CONFIRMED_VIOLATION,
+        )
+    )
+
+
+def confirmed_production_findings(db: Session, task_ids: list[str]) -> set[str]:
+    return set(
+        db.scalars(
+            confirmed_production_task_ids().where(EvalFakeFixFinding.source_ref_id.in_(task_ids))
+        )
+    )
+
+
+def latest_gate_statuses(db: Session, receipt_ids: list[str]) -> dict[str, str | None]:
+    """Latest standard batch per S8b receipt, including a still-pending retry."""
+    query = (
+        select(EvalBatchManifest.s8b_receipt_id, EvalBatchManifest.gate_status)
+        .where(
+            EvalBatchManifest.s8b_receipt_id.in_(receipt_ids),
+            EvalBatchManifest.s8b_passed,
+            EvalBatchManifest.is_standard_release,
+        )
+        .ext(distinct_on(EvalBatchManifest.s8b_receipt_id))
+        .order_by(
+            EvalBatchManifest.s8b_receipt_id,
+            EvalBatchManifest.created_at.desc(),
+            EvalBatchManifest.batch_run_id.desc(),
+        )
+    )
+    return {key: status for key, status in db.execute(query) if key is not None}

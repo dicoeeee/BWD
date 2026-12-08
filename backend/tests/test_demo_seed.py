@@ -20,6 +20,7 @@ from bwd.apps.bootstrap import (
 from bwd.domains.collector.facade import Collector, DetailFilter
 from bwd.kernel.enums import PostAdoptionLabel, SignalTagBase
 from bwd.kernel.models.collector import HealingRound, HealingTask, MrBackfillEvent
+from bwd.kernel.models.workbench import AttributionCard
 from bwd.kernel.settings import ROOT, Settings
 from bwd.ports.code_host import MrLifecycleSnapshot
 
@@ -57,6 +58,14 @@ def test_repeat_seed_and_reset_touch_only_managed_main(tmp_path: Path, demo_targ
         snapshot = conn.exec_driver_sql(
             "SELECT snapshot_id FROM kb_snapshots WHERE is_active_release AND build_status='ready'"
         ).scalar_one()
+        patterns = conn.exec_driver_sql("SELECT status FROM problem_patterns").scalars().all()
+        assert len(patterns) == 8 and len(set(patterns)) >= 5
+        queues = dict(conn.exec_driver_sql(
+            "SELECT sampled_for_audit_week, count(*) FROM attribution_cards "
+            "WHERE sampled_for_audit_week IS NOT NULL GROUP BY 1"
+        ).all())
+        assert set(queues) == {f"2026-W{week}" for week in range(44, 49)}
+        assert all(15 <= size <= 20 for size in queues.values())
         assert conn.exec_driver_sql("SELECT count(*) FROM kb_snapshot_blobs").scalar_one() == 49
     settings = Settings(demo_git_dir=tmp_path)
     caller = build_auth(settings).resolve_caller({"x-bwd-user": "alpha"})
@@ -88,9 +97,21 @@ def test_repeat_seed_and_reset_touch_only_managed_main(tmp_path: Path, demo_targ
         conn.exec_driver_sql("UPDATE healing_tasks SET skill_version='custom'")
     client.put_object(bucket, "keep", BytesIO(b"untouched"), 9)
     key = "demo/beta/candidate.diff"
+    with Session(engine) as db, db.begin():
+        sampled = db.scalars(select(AttributionCard).where(
+            AttributionCard.sampled_for_audit_week == "2026-W48",
+            AttributionCard.human_audit_accurate.is_(True),
+        )).first()
+        assert sampled is not None
+        reviewed_id = sampled.card_id
+        original_refs = sampled.evidence_refs
     before = client.stat_object(bucket, key)
     client.put_object(bucket, key, BytesIO(b"edit"), 4)
     run_seed(tmp_path).check_returncode()
+    with Session(engine) as db:
+        corrected = db.get_one(AttributionCard, reviewed_id)
+        assert corrected.sampled_for_audit_week == "2026-W48"
+        assert corrected.evidence_refs != original_refs and corrected.human_audit_accurate is None
     assert call("rev-parse", "main") == commit
     assert call("rev-parse", "refs/bwd/seed") == original
     with engine.connect() as conn:

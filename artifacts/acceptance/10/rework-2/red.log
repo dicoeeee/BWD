@@ -1,0 +1,152 @@
+cd backend && uv run --locked pytest -q tests/workbench/test_patterns.py tests/workbench/test_weekly.py tests/workbench/test_rework_cohorts.py -k "single_safety or earlier_discovery or real_release or audit_grade or persisted_task_analysis_digest or short_queue" -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 30 items / 18 deselected / 12 selected
+
+tests/workbench/test_patterns.py::test_single_safety_requires_confirmed_production_finding[none] PASSED [  8%]
+tests/workbench/test_patterns.py::test_single_safety_requires_confirmed_production_finding[policy] FAILED [ 16%]
+tests/workbench/test_patterns.py::test_single_safety_requires_confirmed_production_finding[verdict] FAILED [ 25%]
+tests/workbench/test_patterns.py::test_real_release_and_stale_rollback[in-order] PASSED [ 33%]
+tests/workbench/test_patterns.py::test_real_release_and_stale_rollback[late-R1] FAILED [ 41%]
+tests/workbench/test_weekly.py::test_short_queue_and_reviewer_scope_protect_task_and_evidence FAILED [ 50%]
+tests/workbench/test_weekly.py::test_audit_sample_exposes_only_the_persisted_task_analysis_digest FAILED [ 58%]
+tests/workbench/test_weekly.py::test_stale_audit_grade_after_reattribution_cannot_replace_current_review FAILED [ 66%]
+tests/workbench/test_rework_cohorts.py::test_earlier_discovery_keeps_persistent_state_when_later_week_is_inactive[new-pattern-weeks0] PASSED [ 75%]
+tests/workbench/test_rework_cohorts.py::test_earlier_discovery_keeps_persistent_state_when_later_week_is_inactive[new-pattern-weeks1] PASSED [ 83%]
+tests/workbench/test_rework_cohorts.py::test_earlier_discovery_keeps_persistent_state_when_later_week_is_inactive[existing-pattern-weeks0] PASSED [ 91%]
+tests/workbench/test_rework_cohorts.py::test_earlier_discovery_keeps_persistent_state_when_later_week_is_inactive[existing-pattern-weeks1] FAILED [100%]
+
+=================================== FAILURES ===================================
+_______ test_single_safety_requires_confirmed_production_finding[policy] _______
+tests/workbench/test_patterns.py:69: in test_single_safety_requires_confirmed_production_finding
+    assert None not in owners and len(owners) == 2 and patterns == dict.fromkeys(owners, 1)
+E   assert (None not in {None})
+______ test_single_safety_requires_confirmed_production_finding[verdict] _______
+tests/workbench/test_patterns.py:69: in test_single_safety_requires_confirmed_production_finding
+    assert None not in owners and len(owners) == 2 and patterns == dict.fromkeys(owners, 1)
+E   assert (None not in {None})
+________________ test_real_release_and_stale_rollback[late-R1] _________________
+tests/workbench/test_patterns.py:173: in test_real_release_and_stale_rollback
+    assert [db.get_one(ImprovementProposal, key).status for key in ("p1", "p2")] == [
+E   AssertionError: assert ['s8b_verified', 'released'] == ['released', 'released']
+E     
+E     At index 0 diff: 's8b_verified' != 'released'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E     -     'released',
+E     +     's8b_verified',
+E           'released',
+E       ]
+________ test_short_queue_and_reviewer_scope_protect_task_and_evidence _________
+tests/workbench/test_weekly.py:154: in test_short_queue_and_reviewer_scope_protect_task_and_evidence
+    assert (
+E   AssertionError: assert 422 == 404
+E    +  where 422 = <Response [422 Unprocessable Content]>.status_code
+E    +    where <Response [422 Unprocessable Content]> = post('/api/v1/workbench/audit-sample/CARD-239a89c09cee4ae68a778f94085de287', headers={'x-bwd-user': 'limited'}, json={'human_audit_accurate': True, 'human_audit_note': 'checked', 'expected_analysis_digest': 'stale'})
+E    +      where post = <starlette.testclient.TestClient object at 0x10bf0b4a0>.post
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T06:46:44.887908+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/audit-sample 200", "request_id": "bb5046b30f5e4886a8843734e3eff58a", "pid": 18279}
+{"time": "2026-12-08T06:46:44.888118+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/audit-sample \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 18279}
+{"time": "2026-12-08T06:46:44.894671+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/audit-sample 200", "request_id": "eafe7187d1ec4cd5b7255732f81ad7ba", "pid": 18279}
+{"time": "2026-12-08T06:46:44.894764+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/audit-sample \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 18279}
+{"time": "2026-12-08T06:46:44.896502+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/audit-sample/CARD-894ea27546bc4a449d105fcd0bfb68f3 403", "request_id": "b11d08c5d26447f8858648154b69ca0b", "pid": 18279}
+{"time": "2026-12-08T06:46:44.896636+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/audit-sample/CARD-894ea27546bc4a449d105fcd0bfb68f3 \"HTTP/1.1 403 Forbidden\"", "request_id": "-", "pid": 18279}
+{"time": "2026-12-08T06:46:44.905635+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/audit-sample/CARD-894ea27546bc4a449d105fcd0bfb68f3 200", "request_id": "db5aa9ce1abb4ac99904264c09f9bac8", "pid": 18279}
+{"time": "2026-12-08T06:46:44.905777+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/audit-sample/CARD-894ea27546bc4a449d105fcd0bfb68f3 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 18279}
+{"time": "2026-12-08T06:46:44.909287+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/audit-sample/CARD-239a89c09cee4ae68a778f94085de287 404", "request_id": "e87b5ae3277d4287bb11ea775a03dfcc", "pid": 18279}
+{"time": "2026-12-08T06:46:44.909377+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/audit-sample/CARD-239a89c09cee4ae68a778f94085de287 \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 18279}
+{"time": "2026-12-08T06:46:44.910903+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/audit-sample/CARD-239a89c09cee4ae68a778f94085de287 422", "request_id": "2a7c2ee379b144bc9f08e32df37af7e3", "pid": 18279}
+{"time": "2026-12-08T06:46:44.910985+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/audit-sample/CARD-239a89c09cee4ae68a778f94085de287 \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 18279}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 GET /api/v1/workbench/audit-sample 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/audit-sample "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 GET /api/v1/workbench/audit-sample 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/audit-sample "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/audit-sample/CARD-894ea27546bc4a449d105fcd0bfb68f3 403
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/audit-sample/CARD-894ea27546bc4a449d105fcd0bfb68f3 "HTTP/1.1 403 Forbidden"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/audit-sample/CARD-894ea27546bc4a449d105fcd0bfb68f3 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/audit-sample/CARD-894ea27546bc4a449d105fcd0bfb68f3 "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/audit-sample/CARD-239a89c09cee4ae68a778f94085de287 404
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/audit-sample/CARD-239a89c09cee4ae68a778f94085de287 "HTTP/1.1 404 Not Found"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/audit-sample/CARD-239a89c09cee4ae68a778f94085de287 422
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/audit-sample/CARD-239a89c09cee4ae68a778f94085de287 "HTTP/1.1 422 Unprocessable Content"
+______ test_audit_sample_exposes_only_the_persisted_task_analysis_digest _______
+tests/workbench/test_weekly.py:185: in test_audit_sample_exposes_only_the_persisted_task_analysis_digest
+    items["native"]["analysis_digest"] == anchor["analysis_digest"] != anchor["context_digest"]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'analysis_digest'
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T06:46:44.962926+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 18279}
+{"time": "2026-12-08T06:46:44.962993+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 18279}
+{"time": "2026-12-08T06:46:44.966704+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 18279}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T06:46:45.116042+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/audit-sample 200", "request_id": "1d941f44228e4d23801ce72979f67fe1", "pid": 18279}
+{"time": "2026-12-08T06:46:45.116216+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/audit-sample \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 18279}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 GET /api/v1/workbench/audit-sample 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/audit-sample "HTTP/1.1 200 OK"
+___ test_stale_audit_grade_after_reattribution_cannot_replace_current_review ___
+tests/workbench/test_weekly.py:222: in test_stale_audit_grade_after_reattribution_cannot_replace_current_review
+    assert http.post(url, headers=REVIEW, json=stale).status_code == 409
+E   AssertionError: assert 422 == 409
+E    +  where 422 = <Response [422 Unprocessable Content]>.status_code
+E    +    where <Response [422 Unprocessable Content]> = post('/api/v1/workbench/audit-sample/CARD-f0f056c9db62431298b43328b8087816', headers={'x-bwd-user': 'reviewer'}, json={'human_audit_accurate': True, 'human_audit_note': '旧页面', 'expected_analysis_digest': '0997dc000e1cc15e45013808eca544834119f29b4d65d4c7f9fe01e5d045a748'})
+E    +      where post = <starlette.testclient.TestClient object at 0x10c2f23c0>.post
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T06:46:45.163422+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 18279}
+{"time": "2026-12-08T06:46:45.163488+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 18279}
+{"time": "2026-12-08T06:46:45.167514+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 18279}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T06:46:45.315765+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/audit-sample/CARD-f0f056c9db62431298b43328b8087816 200", "request_id": "c9ca18d9bfc746b6833b0be8e0408fa4", "pid": 18279}
+{"time": "2026-12-08T06:46:45.315924+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/audit-sample/CARD-f0f056c9db62431298b43328b8087816 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 18279}
+{"time": "2026-12-08T06:46:45.317398+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/audit-sample/CARD-f0f056c9db62431298b43328b8087816 422", "request_id": "7113a6d61afb4e39a22321b3eda8e73b", "pid": 18279}
+{"time": "2026-12-08T06:46:45.317477+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/audit-sample/CARD-f0f056c9db62431298b43328b8087816 \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 18279}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/audit-sample/CARD-f0f056c9db62431298b43328b8087816 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/audit-sample/CARD-f0f056c9db62431298b43328b8087816 "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/audit-sample/CARD-f0f056c9db62431298b43328b8087816 422
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/audit-sample/CARD-f0f056c9db62431298b43328b8087816 "HTTP/1.1 422 Unprocessable Content"
+_ test_earlier_discovery_keeps_persistent_state_when_later_week_is_inactive[existing-pattern-weeks1] _
+tests/workbench/test_rework_cohorts.py:91: in test_earlier_discovery_keeps_persistent_state_when_later_week_is_inactive
+    assert (row.status, row.occurrences_4w) == ("persistent", 1)
+E   AssertionError: assert ('emerging', 1) == ('persistent', 1)
+E     
+E     At index 0 diff: 'emerging' != 'persistent'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       (
+E     -     'persistent',
+E     +     'emerging',
+E           1,
+E       )
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T06:46:46.030809+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 18279}
+{"time": "2026-12-08T06:46:46.030873+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 18279}
+{"time": "2026-12-08T06:46:46.034293+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 18279}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+=========================== short test summary info ============================
+FAILED tests/workbench/test_patterns.py::test_single_safety_requires_confirmed_production_finding[policy]
+FAILED tests/workbench/test_patterns.py::test_single_safety_requires_confirmed_production_finding[verdict]
+FAILED tests/workbench/test_patterns.py::test_real_release_and_stale_rollback[late-R1]
+FAILED tests/workbench/test_weekly.py::test_short_queue_and_reviewer_scope_protect_task_and_evidence
+FAILED tests/workbench/test_weekly.py::test_audit_sample_exposes_only_the_persisted_task_analysis_digest
+FAILED tests/workbench/test_weekly.py::test_stale_audit_grade_after_reattribution_cannot_replace_current_review
+FAILED tests/workbench/test_rework_cohorts.py::test_earlier_discovery_keeps_persistent_state_when_later_week_is_inactive[existing-pattern-weeks1]
+================== 7 failed, 5 passed, 18 deselected in 2.71s ==================
+make: *** [test] Error 1

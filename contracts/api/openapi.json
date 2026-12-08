@@ -1,6 +1,42 @@
 {
   "components": {
     "schemas": {
+      "Accuracy": {
+        "properties": {
+          "denominator": {
+            "title": "Denominator",
+            "type": "integer"
+          },
+          "label": {
+            "const": "已抽检样本准确率",
+            "default": "已抽检样本准确率",
+            "title": "Label",
+            "type": "string"
+          },
+          "numerator": {
+            "title": "Numerator",
+            "type": "integer"
+          },
+          "rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate"
+          }
+        },
+        "required": [
+          "numerator",
+          "denominator",
+          "rate"
+        ],
+        "title": "Accuracy",
+        "type": "object"
+      },
       "AgentReportOutcome": {
         "enum": [
           "local_verified",
@@ -131,8 +167,33 @@
         "title": "AttemptView",
         "type": "object"
       },
+      "AttributionType": {
+        "enum": [
+          "knowledge_gap",
+          "rule_defect",
+          "rule_conflict_or_unclear",
+          "non_compliance",
+          "case_or_kb_quality",
+          "applicability_misjudgment",
+          "tool_script_defect",
+          "cost_redundancy",
+          "clean_pass_control",
+          "profile_misconfig",
+          "enterprise_policy_misconfig",
+          "enterprise_output_spec_defect"
+        ],
+        "title": "AttributionType",
+        "type": "string"
+      },
       "AttributionView": {
         "properties": {
+          "all_categories": {
+            "items": {
+              "type": "string"
+            },
+            "title": "All Categories",
+            "type": "array"
+          },
           "attribution_type": {
             "title": "Attribution Type",
             "type": "string"
@@ -318,6 +379,324 @@
           "created_at"
         ],
         "title": "AttributionView",
+        "type": "object"
+      },
+      "AuditCard": {
+        "properties": {
+          "all_categories": {
+            "items": {
+              "type": "string"
+            },
+            "title": "All Categories",
+            "type": "array"
+          },
+          "analysis_digest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Stored attribution digest for this task, if available.",
+            "title": "Analysis Digest"
+          },
+          "attribution_type": {
+            "title": "Attribution Type",
+            "type": "string"
+          },
+          "bwd_snapshot_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bwd Snapshot Id"
+          },
+          "card_id": {
+            "title": "Card Id",
+            "type": "string"
+          },
+          "case_source_type": {
+            "$ref": "#/components/schemas/CaseSourceType"
+          },
+          "classification_issue": {
+            "title": "Classification Issue",
+            "type": "boolean"
+          },
+          "confidence": {
+            "title": "Confidence",
+            "type": "string"
+          },
+          "correct_approach": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correct Approach"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "diff_extract_status": {
+            "$ref": "#/components/schemas/DiffExtractStatus"
+          },
+          "disposition_verdict": {
+            "title": "Disposition Verdict",
+            "type": "string"
+          },
+          "entry_scenario": {
+            "$ref": "#/components/schemas/EntryScenario"
+          },
+          "error_fingerprint": {
+            "title": "Error Fingerprint",
+            "type": "string"
+          },
+          "evidence_refs": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Evidence Refs",
+            "type": "array"
+          },
+          "failed_step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failed Step"
+          },
+          "healing_task_id": {
+            "title": "Healing Task Id",
+            "type": "string"
+          },
+          "human_audit_accurate": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Human Audit Accurate"
+          },
+          "human_audit_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Human Audit Note"
+          },
+          "improvement_target": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Improvement Target"
+          },
+          "outer_final_status": {
+            "title": "Outer Final Status",
+            "type": "string"
+          },
+          "outer_verify_gap": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outer Verify Gap"
+          },
+          "pattern_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pattern Id"
+          },
+          "post_adoption_label": {
+            "$ref": "#/components/schemas/PostAdoptionLabel"
+          },
+          "primary_category": {
+            "title": "Primary Category",
+            "type": "string"
+          },
+          "product_id": {
+            "title": "Product Id",
+            "type": "string"
+          },
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          },
+          "release_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Id"
+          },
+          "reused_from_card_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reused From Card Id"
+          },
+          "reviewed_category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed Category"
+          },
+          "root_cause": {
+            "title": "Root Cause",
+            "type": "string"
+          },
+          "rounds": {
+            "title": "Rounds",
+            "type": "integer"
+          },
+          "sampled_for_audit_week": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sampled For Audit Week"
+          },
+          "signal_tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Signal Tags",
+            "type": "array"
+          },
+          "skill_runtime_context": {
+            "$ref": "#/components/schemas/SkillRuntimeContext"
+          },
+          "skill_version": {
+            "title": "Skill Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "card_id",
+          "healing_task_id",
+          "pattern_id",
+          "primary_category",
+          "reviewed_category",
+          "classification_issue",
+          "disposition_verdict",
+          "failed_step",
+          "attribution_type",
+          "root_cause",
+          "outer_verify_gap",
+          "correct_approach",
+          "improvement_target",
+          "error_fingerprint",
+          "evidence_refs",
+          "confidence",
+          "reused_from_card_id",
+          "sampled_for_audit_week",
+          "human_audit_accurate",
+          "human_audit_note",
+          "created_at",
+          "analysis_digest",
+          "entry_scenario",
+          "skill_runtime_context",
+          "case_source_type",
+          "bwd_snapshot_id",
+          "diff_extract_status",
+          "post_adoption_label",
+          "product_id",
+          "project_id",
+          "skill_version",
+          "release_id",
+          "outer_final_status",
+          "signal_tags",
+          "rounds"
+        ],
+        "title": "AuditCard",
+        "type": "object"
+      },
+      "AuditSample": {
+        "properties": {
+          "accuracy": {
+            "$ref": "#/components/schemas/Accuracy"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AuditCard"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "week_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Week Key"
+          }
+        },
+        "required": [
+          "week_key",
+          "items",
+          "accuracy"
+        ],
+        "title": "AuditSample",
         "type": "object"
       },
       "BatchDetail": {
@@ -2732,6 +3111,43 @@
         "title": "GitCommitReceipt",
         "type": "object"
       },
+      "Grade": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_analysis_digest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Compare with the stored attribution digest when supplied.",
+            "title": "Expected Analysis Digest"
+          },
+          "human_audit_accurate": {
+            "title": "Human Audit Accurate",
+            "type": "boolean"
+          },
+          "human_audit_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Human Audit Note"
+          }
+        },
+        "required": [
+          "human_audit_accurate"
+        ],
+        "title": "Grade",
+        "type": "object"
+      },
       "Graph": {
         "properties": {
           "edges": {
@@ -3203,6 +3619,18 @@
         "title": "HumanSearch",
         "type": "object"
       },
+      "ImprovementLayer": {
+        "enum": [
+          "generic_skill",
+          "enterprise_profile",
+          "enterprise_policy",
+          "enterprise_output",
+          "case_source_config",
+          "bwd_knowledge"
+        ],
+        "title": "ImprovementLayer",
+        "type": "string"
+      },
       "Item": {
         "properties": {
           "blob_sha": {
@@ -3584,6 +4012,25 @@
           "items"
         ],
         "title": "Matches",
+        "type": "object"
+      },
+      "Merge": {
+        "additionalProperties": false,
+        "properties": {
+          "source_pattern_id": {
+            "title": "Source Pattern Id",
+            "type": "string"
+          },
+          "target_pattern_id": {
+            "title": "Target Pattern Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_pattern_id",
+          "target_pattern_id"
+        ],
+        "title": "Merge",
         "type": "object"
       },
       "MigrationView": {
@@ -4123,6 +4570,211 @@
         "title": "OuterFinalStatus",
         "type": "string"
       },
+      "Overview": {
+        "properties": {
+          "attribution_accuracy": {
+            "$ref": "#/components/schemas/Accuracy"
+          },
+          "available_weeks": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Available Weeks",
+            "type": "array"
+          },
+          "excluded_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Excluded Counts",
+            "type": "object"
+          },
+          "kpis": {
+            "$ref": "#/components/schemas/WeeklyKpis"
+          },
+          "release_comparison": {
+            "items": {
+              "$ref": "#/components/schemas/ReleaseSummary"
+            },
+            "title": "Release Comparison",
+            "type": "array"
+          },
+          "signal_distribution": {
+            "items": {
+              "$ref": "#/components/schemas/SignalCount"
+            },
+            "title": "Signal Distribution",
+            "type": "array"
+          },
+          "task_count": {
+            "title": "Task Count",
+            "type": "integer"
+          },
+          "top_patterns": {
+            "items": {
+              "$ref": "#/components/schemas/PatternView"
+            },
+            "title": "Top Patterns",
+            "type": "array"
+          },
+          "week_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Week Key"
+          }
+        },
+        "required": [
+          "week_key",
+          "available_weeks",
+          "task_count",
+          "kpis",
+          "excluded_counts",
+          "signal_distribution",
+          "top_patterns",
+          "release_comparison",
+          "attribution_accuracy"
+        ],
+        "title": "Overview",
+        "type": "object"
+      },
+      "Patch": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PatternStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "title": "Patch",
+        "type": "object"
+      },
+      "PatternStatus": {
+        "enum": [
+          "emerging",
+          "persistent",
+          "rising",
+          "proposed",
+          "released_observing",
+          "resolved",
+          "not_improved",
+          "regressed",
+          "ignored"
+        ],
+        "title": "PatternStatus",
+        "type": "string"
+      },
+      "PatternView": {
+        "properties": {
+          "attribution_type": {
+            "$ref": "#/components/schemas/AttributionType"
+          },
+          "improvement_layer": {
+            "$ref": "#/components/schemas/ImprovementLayer"
+          },
+          "linked_release_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Linked Release Id"
+          },
+          "merged_into_pattern_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merged Into Pattern Id"
+          },
+          "observation_started_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observation Started At"
+          },
+          "occurrences_4w": {
+            "title": "Occurrences 4W",
+            "type": "integer"
+          },
+          "pattern_id": {
+            "title": "Pattern Id",
+            "type": "string"
+          },
+          "primary_category": {
+            "title": "Primary Category",
+            "type": "string"
+          },
+          "priority_score": {
+            "title": "Priority Score",
+            "type": "number"
+          },
+          "representative_fingerprint": {
+            "title": "Representative Fingerprint",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PatternStatus"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pattern_id",
+          "title",
+          "primary_category",
+          "representative_fingerprint",
+          "attribution_type",
+          "improvement_layer",
+          "status",
+          "merged_into_pattern_id",
+          "priority_score",
+          "occurrences_4w",
+          "linked_release_id",
+          "observation_started_at"
+        ],
+        "title": "PatternView",
+        "type": "object"
+      },
       "PolicyMigration": {
         "additionalProperties": false,
         "properties": {
@@ -4295,6 +4947,36 @@
         "title": "PromotionPrReceipt",
         "type": "object"
       },
+      "Ratio": {
+        "properties": {
+          "denominator": {
+            "title": "Denominator",
+            "type": "integer"
+          },
+          "numerator": {
+            "title": "Numerator",
+            "type": "integer"
+          },
+          "rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate"
+          }
+        },
+        "required": [
+          "numerator",
+          "denominator",
+          "rate"
+        ],
+        "title": "Ratio",
+        "type": "object"
+      },
       "ReadResult": {
         "properties": {
           "case_source_id": {
@@ -4430,6 +5112,35 @@
           "adapter_modes"
         ],
         "title": "Readiness",
+        "type": "object"
+      },
+      "ReleaseSummary": {
+        "properties": {
+          "kpis": {
+            "$ref": "#/components/schemas/WeeklyKpis"
+          },
+          "release_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Id"
+          },
+          "task_count": {
+            "title": "Task Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "release_id",
+          "task_count",
+          "kpis"
+        ],
+        "title": "ReleaseSummary",
         "type": "object"
       },
       "RepoBaseline": {
@@ -5176,6 +5887,29 @@
         "title": "SelectedSample",
         "type": "object"
       },
+      "SignalCount": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "primary_category": {
+            "title": "Primary Category",
+            "type": "string"
+          },
+          "signal_tag": {
+            "title": "Signal Tag",
+            "type": "string"
+          }
+        },
+        "required": [
+          "primary_category",
+          "signal_tag",
+          "count"
+        ],
+        "title": "SignalCount",
+        "type": "object"
+      },
       "SkillRef": {
         "additionalProperties": false,
         "properties": {
@@ -5670,6 +6404,38 @@
           "sample_version"
         ],
         "title": "VerifyRepro",
+        "type": "object"
+      },
+      "WeeklyKpis": {
+        "properties": {
+          "excluded": {
+            "$ref": "#/components/schemas/Ratio"
+          },
+          "multi_round_outer_success": {
+            "$ref": "#/components/schemas/Ratio"
+          },
+          "outer_success": {
+            "$ref": "#/components/schemas/Ratio"
+          },
+          "round1_local_pass_outer_fail": {
+            "$ref": "#/components/schemas/Ratio"
+          },
+          "round1_outer_fail": {
+            "$ref": "#/components/schemas/Ratio"
+          },
+          "single_round_clean_pass": {
+            "$ref": "#/components/schemas/Ratio"
+          }
+        },
+        "required": [
+          "single_round_clean_pass",
+          "round1_outer_fail",
+          "round1_local_pass_outer_fail",
+          "multi_round_outer_success",
+          "outer_success",
+          "excluded"
+        ],
+        "title": "WeeklyKpis",
         "type": "object"
       },
       "WikiMigrationBatchStatus": {
@@ -12152,6 +12918,888 @@
           }
         },
         "summary": "Decide"
+      }
+    },
+    "/api/v1/workbench/audit-sample": {
+      "get": {
+        "operationId": "audit_api_v1_workbench_audit_sample_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "week_key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[0-9]{4}-W[0-9]{2}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Week Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditSample"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Audit"
+      }
+    },
+    "/api/v1/workbench/audit-sample/{card_id}": {
+      "post": {
+        "operationId": "grade_api_v1_workbench_audit_sample__card_id__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "card_id",
+            "required": true,
+            "schema": {
+              "title": "Card Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Grade"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditSample"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Grade"
+      }
+    },
+    "/api/v1/workbench/overview/weekly": {
+      "get": {
+        "operationId": "weekly_api_v1_workbench_overview_weekly_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "week_key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[0-9]{4}-W[0-9]{2}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Week Key"
+            }
+          },
+          {
+            "in": "query",
+            "name": "primary_category",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Primary Category"
+            }
+          },
+          {
+            "in": "query",
+            "name": "release_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Release Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Overview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Weekly"
+      }
+    },
+    "/api/v1/workbench/patterns": {
+      "get": {
+        "operationId": "patterns_api_v1_workbench_patterns_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PatternView"
+                  },
+                  "title": "Response Patterns Api V1 Workbench Patterns Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Patterns"
+      }
+    },
+    "/api/v1/workbench/patterns/merge": {
+      "post": {
+        "operationId": "merge_api_v1_workbench_patterns_merge_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Merge"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatternView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Merge"
+      }
+    },
+    "/api/v1/workbench/patterns/{pattern_id}": {
+      "patch": {
+        "operationId": "patch_api_v1_workbench_patterns__pattern_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pattern_id",
+            "required": true,
+            "schema": {
+              "title": "Pattern Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Patch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatternView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Patch"
       }
     },
     "/healthz": {

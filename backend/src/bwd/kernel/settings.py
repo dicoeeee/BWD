@@ -84,6 +84,9 @@ class Settings(BaseSettings):
     eval_bundle_dir: Path = ROOT / ".local_runtime/bundles"
     eval_concurrency: int = Field(default=4, ge=1)
     eval_cross_scenario_tag: str = Field(default="cross_scenario", min_length=1)
+    pattern_observation_weeks: int = Field(default=2, ge=2, le=4)
+    pattern_drop_ratio: float = Field(default=0.5, gt=0, lt=1)
+    pattern_rebound_ratio: float = Field(default=0.8, gt=0, le=1)
     eval_fast_demo_mode: bool = False
     icode_bin: str = "icode"
     icode_agent: str = Field(default="default", min_length=1)

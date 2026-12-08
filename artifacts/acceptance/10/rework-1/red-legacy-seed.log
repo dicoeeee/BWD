@@ -1,0 +1,29 @@
+cd backend && uv run --locked pytest -q tests/workbench/test_rework_seed.py -k demo_only_reset -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 3 items / 2 deselected / 1 selected
+
+tests/workbench/test_rework_seed.py::test_demo_only_reset_restores_initial_counts_after_analysis_advances_past_fixture_weeks FAILED [100%]
+
+=================================== FAILURES ===================================
+_ test_demo_only_reset_restores_initial_counts_after_analysis_advances_past_fixture_weeks _
+tests/workbench/test_rework_seed.py:115: in test_demo_only_reset_restores_initial_counts_after_analysis_advances_past_fixture_weeks
+    assert snapshot() == original
+E   AssertionError: assert [('PAT-62682e... 6, 9.6), ...] == [('PAT-DEMO-0...5, 10.0), ...]
+E     
+E     At index 0 diff: ('PAT-62682ec424634db6a6c75e0805954650', 'persistent', 0, 0.0) != ('PAT-DEMO-001', 'emerging', 0, 0.0)
+E     Left contains one more item: ('PAT-DEMO-008', 'ignored', 7, 17.5)
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E     +     ('PAT-62682ec424634db6a6c75e0805954650', 'persistent', 0, 0.0),...
+E     
+E     ...Full output truncated, use '-vv' to show
+=========================== short test summary info ============================
+FAILED tests/workbench/test_rework_seed.py::test_demo_only_reset_restores_initial_counts_after_analysis_advances_past_fixture_weeks
+======================= 1 failed, 2 deselected in 31.23s =======================
+make: *** [test] Error 1

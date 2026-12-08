@@ -1,0 +1,10 @@
+cd backend && uv run --locked pytest -q tests/workbench/test_attribution.py -k common_log_banner --tb=line
+F                                                                        [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert 'ABI mismatch' in 'Starting compile'
+     +  where 'Starting compile' = <bwd.kernel.models.workbench.AttributionCard object at 0x110185d60>.error_fingerprint
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_attribution.py:210: AssertionError: assert 'ABI mismatch' in 'Starting compile'
+=========================== short test summary info ============================
+FAILED tests/workbench/test_attribution.py::test_missing_repro_metadata_does_not_reuse_a_common_log_banner
+1 failed, 8 deselected in 0.26s
+make: *** [test] Error 1

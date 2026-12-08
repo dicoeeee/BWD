@@ -1,0 +1,203 @@
+cd backend && uv run --locked pytest -q tests/workbench tests/test_demo_seed.py::test_repeat_seed_and_reset_touch_only_managed_main --tb=line
+EEEEEEEEEFFEFEEEF                                                        [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title _
+E   AttributeError: module 'bwd.domains.workbench.facade' has no attribute 'Workbench'
+_ ERROR at setup of test_25_tasks_only_ten_agent_attributions_and_late_diff_invalidates _
+E   AttributeError: module 'bwd.domains.workbench.facade' has no attribute 'Workbench'
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T03:46:27.458152+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:27.458275+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:27.463418+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 24839}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+_ ERROR at setup of test_only_accurate_templates_and_matching_core_context[None] _
+E   AttributeError: module 'bwd.domains.workbench.facade' has no attribute 'Workbench'
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T03:46:27.586489+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:27.586605+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:27.590960+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 24839}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+_ ERROR at setup of test_only_accurate_templates_and_matching_core_context[False] _
+E   AttributeError: module 'bwd.domains.workbench.facade' has no attribute 'Workbench'
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T03:46:27.727928+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:27.728125+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:27.735349+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 24839}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+_ ERROR at setup of test_latest_valid_round_multi_object_and_confirmed_force_majeure _
+E   AttributeError: module 'bwd.domains.workbench.facade' has no attribute 'Workbench'
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T03:46:27.861752+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:27.861942+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:27.868471+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 24839}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+_ ERROR at setup of test_distinct_tasks_window_and_concurrent_first_threshold __
+E   AttributeError: module 'bwd.domains.workbench.facade' has no attribute 'Workbench'
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T03:46:27.993141+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:27.993252+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:27.999050+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 24839}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+_______ ERROR at setup of test_semantic_rejection_does_not_form_pattern ________
+E   AttributeError: module 'bwd.domains.workbench.facade' has no attribute 'Workbench'
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T03:46:28.125603+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:28.125743+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:28.131008+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 24839}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+__ ERROR at setup of test_single_safety_requires_confirmed_production_finding __
+E   AttributeError: module 'bwd.domains.workbench.facade' has no attribute 'Workbench'
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T03:46:28.259159+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:28.259302+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:28.264967+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 24839}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+_______ ERROR at setup of test_priority_formula_tie_break_and_soft_merge _______
+E   AttributeError: module 'bwd.domains.workbench.facade' has no attribute 'Workbench'
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T03:46:28.391842+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:28.391973+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:28.397116+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 24839}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+____ ERROR at setup of test_release_observation_share_drop_flat_and_rebound ____
+E   AttributeError: module 'bwd.domains.workbench.facade' has no attribute 'Workbench'
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T03:46:28.827285+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:28.827397+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:28.832401+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 24839}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+_ ERROR at setup of test_overview_filters_signals_kpis_patterns_and_release_comparison _
+E   AttributeError: module 'bwd.domains.workbench.facade' has no attribute 'Workbench'
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T03:46:29.161271+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:29.161343+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:29.165559+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 24839}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+__ ERROR at setup of test_sampling_600_cap_strata_and_rerun_preserves_grades ___
+E   AttributeError: module 'bwd.domains.workbench.facade' has no attribute 'Workbench'
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T03:46:29.266415+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:29.266485+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:29.270532+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 24839}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+_ ERROR at setup of test_short_queue_and_reviewer_scope_protect_task_and_evidence _
+E   AttributeError: module 'bwd.domains.workbench.facade' has no attribute 'Workbench'
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T03:46:29.381018+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:29.381087+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:29.384665+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 24839}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+=================================== FAILURES ===================================
+E   AssertionError: assert 404 == 403
+     +  where 404 = <Response [404 Not Found]>.status_code
+     +    where <Response [404 Not Found]> = patch('/api/v1/workbench/patterns/emerging', json={'status': 'proposed'})
+     +      where patch = <starlette.testclient.TestClient object at 0x10d91e8d0>.patch
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T03:46:28.518699+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:28.518826+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:28.524162+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 24839}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T03:46:28.661864+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/workbench/patterns/emerging 404", "request_id": "d6b539dec8a443ba8fb0cbbae44f8f6a", "pid": 24839}
+{"time": "2026-12-08T03:46:28.662036+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/workbench/patterns/emerging \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 24839}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 PATCH /api/v1/workbench/patterns/emerging 404
+INFO     httpx2:_client.py:1085 HTTP Request: PATCH http://testserver/api/v1/workbench/patterns/emerging "HTTP/1.1 404 Not Found"
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_patterns.py:70: AssertionError: assert 404 == 403
+E   AttributeError: module 'bwd.domains.workbench.facade' has no attribute 'mark_released'
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T03:46:28.702129+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:28.702202+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:28.705754+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 24839}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_patterns.py:98: AttributeError: module 'bwd.domains.workbench.facade' has no attribute 'mark_released'
+E   assert 404 == 200
+     +  where 404 = <Response [404 Not Found]>.status_code
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T03:46:28.958751+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:28.958881+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:28.964159+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 24839}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T03:46:29.116721+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/overview/weekly 404", "request_id": "0b839640a4b14d3193fa9ba72f09178b", "pid": 24839}
+{"time": "2026-12-08T03:46:29.116910+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/overview/weekly \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 24839}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:117 GET /api/v1/workbench/overview/weekly 404
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/overview/weekly "HTTP/1.1 404 Not Found"
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_weekly.py:17: assert 404 == 200
+E   AssertionError: assert (3 == 8)
+     +  where 3 = len(['emerging', 'emerging', 'emerging'])
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T03:46:29.496203+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:29.496284+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 24839}
+{"time": "2026-12-08T03:46:29.500173+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 24839}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/test_demo_seed.py:61: AssertionError: assert (3 == 8)
+=========================== short test summary info ============================
+FAILED tests/workbench/test_patterns.py::test_patch_reviewer_and_allowed_manual_transitions
+FAILED tests/workbench/test_patterns.py::test_real_release_and_stale_rollback
+FAILED tests/workbench/test_weekly.py::test_weekly_defaults_and_zero_denominators_before_analysis
+FAILED tests/test_demo_seed.py::test_repeat_seed_and_reset_touch_only_managed_main
+ERROR tests/workbench/test_anti_03_replay.py::test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title
+ERROR tests/workbench/test_attribution.py::test_25_tasks_only_ten_agent_attributions_and_late_diff_invalidates
+ERROR tests/workbench/test_attribution.py::test_only_accurate_templates_and_matching_core_context[None]
+ERROR tests/workbench/test_attribution.py::test_only_accurate_templates_and_matching_core_context[False]
+ERROR tests/workbench/test_attribution.py::test_latest_valid_round_multi_object_and_confirmed_force_majeure
+ERROR tests/workbench/test_attribution.py::test_distinct_tasks_window_and_concurrent_first_threshold
+ERROR tests/workbench/test_attribution.py::test_semantic_rejection_does_not_form_pattern
+ERROR tests/workbench/test_patterns.py::test_single_safety_requires_confirmed_production_finding
+ERROR tests/workbench/test_patterns.py::test_priority_formula_tie_break_and_soft_merge
+ERROR tests/workbench/test_patterns.py::test_release_observation_share_drop_flat_and_rebound
+ERROR tests/workbench/test_weekly.py::test_overview_filters_signals_kpis_patterns_and_release_comparison
+ERROR tests/workbench/test_weekly.py::test_sampling_600_cap_strata_and_rerun_preserves_grades
+ERROR tests/workbench/test_weekly.py::test_short_queue_and_reviewer_scope_protect_task_and_evidence
+4 failed, 13 errors in 23.12s
+make: *** [test] Error 1

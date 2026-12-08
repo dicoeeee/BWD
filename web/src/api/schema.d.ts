@@ -592,6 +592,108 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/workbench/audit-sample": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Audit */
+        get: operations["audit_api_v1_workbench_audit_sample_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workbench/audit-sample/{card_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Grade */
+        post: operations["grade_api_v1_workbench_audit_sample__card_id__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workbench/overview/weekly": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Weekly */
+        get: operations["weekly_api_v1_workbench_overview_weekly_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workbench/patterns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Patterns */
+        get: operations["patterns_api_v1_workbench_patterns_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workbench/patterns/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Merge */
+        post: operations["merge_api_v1_workbench_patterns_merge_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workbench/patterns/{pattern_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Patch */
+        patch: operations["patch_api_v1_workbench_patterns__pattern_id__patch"];
+        trace?: never;
+    };
     "/healthz": {
         parameters: {
             query?: never;
@@ -630,6 +732,21 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** Accuracy */
+        Accuracy: {
+            /** Denominator */
+            denominator: number;
+            /**
+             * Label
+             * @default 已抽检样本准确率
+             * @constant
+             */
+            label: "已抽检样本准确率";
+            /** Numerator */
+            numerator: number;
+            /** Rate */
+            rate: number | null;
+        };
         /**
          * AgentReportOutcome
          * @enum {string}
@@ -677,8 +794,15 @@ export interface components {
             /** Local Verify Result */
             local_verify_result?: string | null;
         };
+        /**
+         * AttributionType
+         * @enum {string}
+         */
+        AttributionType: "knowledge_gap" | "rule_defect" | "rule_conflict_or_unclear" | "non_compliance" | "case_or_kb_quality" | "applicability_misjudgment" | "tool_script_defect" | "cost_redundancy" | "clean_pass_control" | "profile_misconfig" | "enterprise_policy_misconfig" | "enterprise_output_spec_defect";
         /** AttributionView */
         AttributionView: {
+            /** All Categories */
+            all_categories?: string[];
             /** Attribution Type */
             attribution_type: string;
             /** Card Id */
@@ -728,6 +852,94 @@ export interface components {
             root_cause: string;
             /** Sampled For Audit Week */
             sampled_for_audit_week: string | null;
+        };
+        /** AuditCard */
+        AuditCard: {
+            /** All Categories */
+            all_categories?: string[];
+            /**
+             * Analysis Digest
+             * @description Stored attribution digest for this task, if available.
+             */
+            analysis_digest: string | null;
+            /** Attribution Type */
+            attribution_type: string;
+            /** Bwd Snapshot Id */
+            bwd_snapshot_id: string | null;
+            /** Card Id */
+            card_id: string;
+            case_source_type: components["schemas"]["CaseSourceType"];
+            /** Classification Issue */
+            classification_issue: boolean;
+            /** Confidence */
+            confidence: string;
+            /** Correct Approach */
+            correct_approach: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            diff_extract_status: components["schemas"]["DiffExtractStatus"];
+            /** Disposition Verdict */
+            disposition_verdict: string;
+            entry_scenario: components["schemas"]["EntryScenario"];
+            /** Error Fingerprint */
+            error_fingerprint: string;
+            /** Evidence Refs */
+            evidence_refs: {
+                [key: string]: unknown;
+            }[];
+            /** Failed Step */
+            failed_step: string | null;
+            /** Healing Task Id */
+            healing_task_id: string;
+            /** Human Audit Accurate */
+            human_audit_accurate: boolean | null;
+            /** Human Audit Note */
+            human_audit_note: string | null;
+            /** Improvement Target */
+            improvement_target: {
+                [key: string]: unknown;
+            } | null;
+            /** Outer Final Status */
+            outer_final_status: string;
+            /** Outer Verify Gap */
+            outer_verify_gap: string | null;
+            /** Pattern Id */
+            pattern_id: string | null;
+            post_adoption_label: components["schemas"]["PostAdoptionLabel"];
+            /** Primary Category */
+            primary_category: string;
+            /** Product Id */
+            product_id: string;
+            /** Project Id */
+            project_id: string;
+            /** Release Id */
+            release_id: string | null;
+            /** Reused From Card Id */
+            reused_from_card_id: string | null;
+            /** Reviewed Category */
+            reviewed_category: string | null;
+            /** Root Cause */
+            root_cause: string;
+            /** Rounds */
+            rounds: number;
+            /** Sampled For Audit Week */
+            sampled_for_audit_week: string | null;
+            /** Signal Tags */
+            signal_tags: string[];
+            skill_runtime_context: components["schemas"]["SkillRuntimeContext"];
+            /** Skill Version */
+            skill_version: string;
+        };
+        /** AuditSample */
+        AuditSample: {
+            accuracy: components["schemas"]["Accuracy"];
+            /** Items */
+            items: components["schemas"]["AuditCard"][];
+            /** Week Key */
+            week_key: string | null;
         };
         /** BatchDetail */
         BatchDetail: {
@@ -1488,6 +1700,18 @@ export interface components {
             /** Repo Id */
             repo_id: string;
         };
+        /** Grade */
+        Grade: {
+            /**
+             * Expected Analysis Digest
+             * @description Compare with the stored attribution digest when supplied.
+             */
+            expected_analysis_digest?: string | null;
+            /** Human Audit Accurate */
+            human_audit_accurate: boolean;
+            /** Human Audit Note */
+            human_audit_note?: string | null;
+        };
         /** Graph */
         Graph: {
             /** Edges */
@@ -1627,6 +1851,11 @@ export interface components {
             /** Tech */
             tech?: string | null;
         };
+        /**
+         * ImprovementLayer
+         * @enum {string}
+         */
+        ImprovementLayer: "generic_skill" | "enterprise_profile" | "enterprise_policy" | "enterprise_output" | "case_source_config" | "bwd_knowledge";
         /** Item */
         Item: {
             /** Blob Sha */
@@ -1767,6 +1996,13 @@ export interface components {
             next_offset?: number | null;
             /** Snapshot Id */
             snapshot_id: string;
+        };
+        /** Merge */
+        Merge: {
+            /** Source Pattern Id */
+            source_pattern_id: string;
+            /** Target Pattern Id */
+            target_pattern_id: string;
         };
         /** MigrationView */
         MigrationView: {
@@ -1915,6 +2151,62 @@ export interface components {
          * @enum {string}
          */
         OuterFinalStatus: "success" | "failed" | "skip" | "no_receipt" | "not_applicable";
+        /** Overview */
+        Overview: {
+            attribution_accuracy: components["schemas"]["Accuracy"];
+            /** Available Weeks */
+            available_weeks: string[];
+            /** Excluded Counts */
+            excluded_counts: {
+                [key: string]: number;
+            };
+            kpis: components["schemas"]["WeeklyKpis"];
+            /** Release Comparison */
+            release_comparison: components["schemas"]["ReleaseSummary"][];
+            /** Signal Distribution */
+            signal_distribution: components["schemas"]["SignalCount"][];
+            /** Task Count */
+            task_count: number;
+            /** Top Patterns */
+            top_patterns: components["schemas"]["PatternView"][];
+            /** Week Key */
+            week_key: string | null;
+        };
+        /** Patch */
+        Patch: {
+            status?: components["schemas"]["PatternStatus"] | null;
+            /** Title */
+            title?: string | null;
+        };
+        /**
+         * PatternStatus
+         * @enum {string}
+         */
+        PatternStatus: "emerging" | "persistent" | "rising" | "proposed" | "released_observing" | "resolved" | "not_improved" | "regressed" | "ignored";
+        /** PatternView */
+        PatternView: {
+            attribution_type: components["schemas"]["AttributionType"];
+            improvement_layer: components["schemas"]["ImprovementLayer"];
+            /** Linked Release Id */
+            linked_release_id: string | null;
+            /** Merged Into Pattern Id */
+            merged_into_pattern_id: string | null;
+            /** Observation Started At */
+            observation_started_at: string | null;
+            /** Occurrences 4W */
+            occurrences_4w: number;
+            /** Pattern Id */
+            pattern_id: string;
+            /** Primary Category */
+            primary_category: string;
+            /** Priority Score */
+            priority_score: number;
+            /** Representative Fingerprint */
+            representative_fingerprint: string;
+            status: components["schemas"]["PatternStatus"];
+            /** Title */
+            title: string;
+        };
         /** PolicyMigration */
         PolicyMigration: {
             /** Baseline Sample Version */
@@ -1979,6 +2271,15 @@ export interface components {
             /** Url */
             url: string;
         };
+        /** Ratio */
+        Ratio: {
+            /** Denominator */
+            denominator: number;
+            /** Numerator */
+            numerator: number;
+            /** Rate */
+            rate: number | null;
+        };
         /** ReadResult */
         ReadResult: {
             /**
@@ -2027,6 +2328,14 @@ export interface components {
             status: "ready" | "degraded";
             /** Storage */
             storage: boolean;
+        };
+        /** ReleaseSummary */
+        ReleaseSummary: {
+            kpis: components["schemas"]["WeeklyKpis"];
+            /** Release Id */
+            release_id: string | null;
+            /** Task Count */
+            task_count: number;
         };
         /** RepoBaseline */
         RepoBaseline: {
@@ -2266,6 +2575,15 @@ export interface components {
             /** @default draft_unverified */
             status: components["schemas"]["EvalSampleStatus"];
         };
+        /** SignalCount */
+        SignalCount: {
+            /** Count */
+            count: number;
+            /** Primary Category */
+            primary_category: string;
+            /** Signal Tag */
+            signal_tag: string;
+        };
         /** SkillRef */
         SkillRef: {
             /** Enterprise Bundle Sha256 */
@@ -2420,6 +2738,15 @@ export interface components {
         VerifyRepro: {
             /** Sample Version */
             sample_version: number;
+        };
+        /** WeeklyKpis */
+        WeeklyKpis: {
+            excluded: components["schemas"]["Ratio"];
+            multi_round_outer_success: components["schemas"]["Ratio"];
+            outer_success: components["schemas"]["Ratio"];
+            round1_local_pass_outer_fail: components["schemas"]["Ratio"];
+            round1_outer_fail: components["schemas"]["Ratio"];
+            single_round_clean_pass: components["schemas"]["Ratio"];
         };
         /**
          * WikiMigrationBatchStatus
@@ -5982,6 +6309,508 @@ export interface operations {
             };
             /** @description Too Many Requests */
             429: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    audit_api_v1_workbench_audit_sample_get: {
+        parameters: {
+            query?: {
+                week_key?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditSample"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    grade_api_v1_workbench_audit_sample__card_id__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Grade"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditSample"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    weekly_api_v1_workbench_overview_weekly_get: {
+        parameters: {
+            query?: {
+                week_key?: string | null;
+                primary_category?: string | null;
+                release_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Overview"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    patterns_api_v1_workbench_patterns_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatternView"][];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    merge_api_v1_workbench_patterns_merge_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Merge"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatternView"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    patch_api_v1_workbench_patterns__pattern_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pattern_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Patch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatternView"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
                 headers: {
                     "X-Request-ID": string;
                     [name: string]: unknown;

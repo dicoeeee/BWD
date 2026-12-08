@@ -1,0 +1,156 @@
+{
+  "demo_pattern_rows": [
+    {
+      "pattern_id": "PAT-DEMO-001",
+      "status": "emerging",
+      "occurrences_4w": 0,
+      "priority_score": 0.0
+    },
+    {
+      "pattern_id": "PAT-DEMO-002",
+      "status": "emerging",
+      "occurrences_4w": 0,
+      "priority_score": 0.0
+    },
+    {
+      "pattern_id": "PAT-DEMO-003",
+      "status": "emerging",
+      "occurrences_4w": 0,
+      "priority_score": 0.0
+    },
+    {
+      "pattern_id": "PAT-DEMO-004",
+      "status": "persistent",
+      "occurrences_4w": 63,
+      "priority_score": 100.8
+    },
+    {
+      "pattern_id": "PAT-DEMO-005",
+      "status": "rising",
+      "occurrences_4w": 77,
+      "priority_score": 154.0
+    },
+    {
+      "pattern_id": "PAT-DEMO-006",
+      "status": "proposed",
+      "occurrences_4w": 61,
+      "priority_score": 122.0
+    },
+    {
+      "pattern_id": "PAT-DEMO-007",
+      "status": "emerging",
+      "occurrences_4w": 55,
+      "priority_score": 110.0
+    },
+    {
+      "pattern_id": "PAT-DEMO-008",
+      "status": "ignored",
+      "occurrences_4w": 7,
+      "priority_score": 17.5
+    }
+  ],
+  "demo_cards": 363,
+  "default_week": "2026-W48",
+  "available_weeks": [
+    "2026-W48",
+    "2026-W47",
+    "2026-W46",
+    "2026-W45",
+    "2026-W44"
+  ],
+  "week_cohorts": {
+    "2026-W44": {
+      "tasks": 48,
+      "sampled": 20,
+      "accuracy": {
+        "numerator": 2,
+        "denominator": 3,
+        "rate": 0.6666666666666666,
+        "label": "已抽检样本准确率"
+      },
+      "top_patterns": 4
+    },
+    "2026-W45": {
+      "tasks": 62,
+      "sampled": 20,
+      "accuracy": {
+        "numerator": 2,
+        "denominator": 3,
+        "rate": 0.6666666666666666,
+        "label": "已抽检样本准确率"
+      },
+      "top_patterns": 4
+    },
+    "2026-W46": {
+      "tasks": 77,
+      "sampled": 20,
+      "accuracy": {
+        "numerator": 2,
+        "denominator": 3,
+        "rate": 0.6666666666666666,
+        "label": "已抽检样本准确率"
+      },
+      "top_patterns": 4
+    },
+    "2026-W47": {
+      "tasks": 80,
+      "sampled": 20,
+      "accuracy": {
+        "numerator": 2,
+        "denominator": 3,
+        "rate": 0.6666666666666666,
+        "label": "已抽检样本准确率"
+      },
+      "top_patterns": 4
+    },
+    "2026-W48": {
+      "tasks": 96,
+      "sampled": 20,
+      "accuracy": {
+        "numerator": 2,
+        "denominator": 3,
+        "rate": 0.6666666666666666,
+        "label": "已抽检样本准确率"
+      },
+      "top_patterns": 4
+    }
+  },
+  "latest_week_kpis": {
+    "single_round_clean_pass": {
+      "numerator": 60,
+      "denominator": 96,
+      "rate": 0.625
+    },
+    "round1_outer_fail": {
+      "numerator": 15,
+      "denominator": 96,
+      "rate": 0.15625
+    },
+    "round1_local_pass_outer_fail": {
+      "numerator": 10,
+      "denominator": 96,
+      "rate": 0.10416666666666667
+    },
+    "multi_round_outer_success": {
+      "numerator": 10,
+      "denominator": 10,
+      "rate": 1.0
+    },
+    "outer_success": {
+      "numerator": 76,
+      "denominator": 96,
+      "rate": 0.7916666666666666
+    },
+    "excluded": {
+      "numerator": 0,
+      "denominator": 96,
+      "rate": 0.0
+    }
+  },
+  "alpha_audit_source_scopes": [
+    [
+      "alpha",
+      "core"
+    ]
+  ]
+}

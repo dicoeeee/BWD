@@ -1,0 +1,23 @@
+cd backend && uv run --locked pytest -q tests/workbench/test_patterns.py tests/workbench/test_weekly.py tests/workbench/test_rework_cohorts.py -k "single_safety or earlier_discovery or real_release or audit_grade or persisted_task_analysis_digest or short_queue" -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 30 items / 18 deselected / 12 selected
+
+tests/workbench/test_patterns.py::test_single_safety_requires_confirmed_production_finding[none] PASSED [  8%]
+tests/workbench/test_patterns.py::test_single_safety_requires_confirmed_production_finding[policy] PASSED [ 16%]
+tests/workbench/test_patterns.py::test_single_safety_requires_confirmed_production_finding[verdict] PASSED [ 25%]
+tests/workbench/test_patterns.py::test_real_release_and_stale_rollback[in-order] PASSED [ 33%]
+tests/workbench/test_patterns.py::test_real_release_and_stale_rollback[late-R1] PASSED [ 41%]
+tests/workbench/test_weekly.py::test_short_queue_and_reviewer_scope_protect_task_and_evidence PASSED [ 50%]
+tests/workbench/test_weekly.py::test_audit_sample_exposes_only_the_persisted_task_analysis_digest PASSED [ 58%]
+tests/workbench/test_weekly.py::test_stale_audit_grade_after_reattribution_cannot_replace_current_review PASSED [ 66%]
+tests/workbench/test_rework_cohorts.py::test_earlier_discovery_keeps_persistent_state_when_later_week_is_inactive[new-pattern-weeks0] PASSED [ 75%]
+tests/workbench/test_rework_cohorts.py::test_earlier_discovery_keeps_persistent_state_when_later_week_is_inactive[new-pattern-weeks1] PASSED [ 83%]
+tests/workbench/test_rework_cohorts.py::test_earlier_discovery_keeps_persistent_state_when_later_week_is_inactive[existing-pattern-weeks0] PASSED [ 91%]
+tests/workbench/test_rework_cohorts.py::test_earlier_discovery_keeps_persistent_state_when_later_week_is_inactive[existing-pattern-weeks1] PASSED [100%]
+
+====================== 12 passed, 18 deselected in 2.23s =======================

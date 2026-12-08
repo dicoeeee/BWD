@@ -1,0 +1,116 @@
+cd backend && uv run --locked pytest -q tests/workbench -k "revoked or mixed or catchup or rejected_and_blocked or soft_merge_keeps" --tb=line
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert 200 == 409
+     +  where 200 = <Response [200 OK]>.status_code
+     +    where <Response [200 OK]> = <function test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title.<locals>.merge at 0x10e14da80>('PAT-001', 'PAT-002')
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T03:59:29.681555+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "0eb6e0ca611a4f2caf6a8db496e31f79", "pid": 28813}
+{"time": "2026-12-08T03:59:29.681771+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 28813}
+{"time": "2026-12-08T03:59:29.686516+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 409", "request_id": "6529cfbd1fde46a9b2a573b9af5678aa", "pid": 28813}
+{"time": "2026-12-08T03:59:29.686681+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 28813}
+{"time": "2026-12-08T03:59:29.695895+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 200", "request_id": "5be4d1dd4e484ea9872cdb6981ca6c00", "pid": 28813}
+{"time": "2026-12-08T03:59:29.696045+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 28813}
+{"time": "2026-12-08T03:59:29.702074+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 200", "request_id": "96ad60e5108f4c818b60b39816c81a7c", "pid": 28813}
+{"time": "2026-12-08T03:59:29.702188+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 28813}
+{"time": "2026-12-08T03:59:29.705597+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 409", "request_id": "27a65f1ec0e343278cf8433911382922", "pid": 28813}
+{"time": "2026-12-08T03:59:29.705748+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 28813}
+{"time": "2026-12-08T03:59:29.710022+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/workbench/patterns/PAT-002 200", "request_id": "7ca0a2a977e742f0b573835b63ae80e7", "pid": 28813}
+{"time": "2026-12-08T03:59:29.710134+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/workbench/patterns/PAT-002 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 28813}
+{"time": "2026-12-08T03:59:29.730791+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 200", "request_id": "ac0018c115444e3983137177e562ab12", "pid": 28813}
+{"time": "2026-12-08T03:59:29.730926+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 28813}
+{"time": "2026-12-08T03:59:29.733769+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 409", "request_id": "dec98084865c4fed885de274b4b29e4b", "pid": 28813}
+{"time": "2026-12-08T03:59:29.733899+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 28813}
+{"time": "2026-12-08T03:59:29.740457+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 200", "request_id": "2c2d91c906e94005b6839792af890111", "pid": 28813}
+{"time": "2026-12-08T03:59:29.740590+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 28813}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/kb/tools/graph 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/kb/tools/graph "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/patterns/merge 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge "HTTP/1.1 409 Conflict"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/patterns/merge 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/patterns/merge 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/patterns/merge 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge "HTTP/1.1 409 Conflict"
+INFO     bwd.apps.api.main:main.py:119 PATCH /api/v1/workbench/patterns/PAT-002 200
+INFO     httpx2:_client.py:1085 HTTP Request: PATCH http://testserver/api/v1/workbench/patterns/PAT-002 "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/patterns/merge 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/patterns/merge 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge "HTTP/1.1 409 Conflict"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/patterns/merge 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge "HTTP/1.1 200 OK"
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_anti_03_replay.py:58: AssertionError: assert 200 == 409
+E   assert 0 == 1
+     +  where 0 = len([])
+     +    where [] = <workbench_fixtures.RecordingAgent object at 0x10e1ab1d0>.attributions
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T03:59:29.797317+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 28813}
+{"time": "2026-12-08T03:59:29.797396+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 28813}
+{"time": "2026-12-08T03:59:29.802369+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 28813}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_attribution.py:173: assert 0 == 1
+E   AssertionError: assert {'confirmed', 'suspected'} == {'mixed', 'suspected'}
+      
+      Extra items in the left set:
+      'confirmed'
+      Extra items in the right set:
+      'mixed'
+      Use -v to get more diff
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T03:59:30.067156+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 28813}
+{"time": "2026-12-08T03:59:30.067275+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 28813}
+{"time": "2026-12-08T03:59:30.076694+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 28813}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T03:59:30.204829+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/audit-sample 200", "request_id": "b233d81606d0453cac0cfbdb993be6ef", "pid": 28813}
+{"time": "2026-12-08T03:59:30.205008+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/audit-sample \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 28813}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 GET /api/v1/workbench/audit-sample 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/audit-sample "HTTP/1.1 200 OK"
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_attribution.py:186: AssertionError: assert {'confirmed', 'suspected'} == {'mixed', 'suspected'}
+E   AssertionError: assert 'not_improved' == 'regressed'
+      
+      - regressed
+      + not_improved
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T03:59:30.246888+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 28813}
+{"time": "2026-12-08T03:59:30.246974+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 28813}
+{"time": "2026-12-08T03:59:30.251196+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 28813}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_patterns.py:199: AssertionError: assert 'not_improved' == 'regressed'
+E   AssertionError: assert {'rejected': ...': 'proposed'} == {'rejected': ...': 'proposed'}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'gate': 'proposed'} != {'gate': 'persistent'}
+      {'rejected': 'proposed'} != {'rejected': 'persistent'}
+      Use -v to get more diff
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T03:59:30.402876+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 28813}
+{"time": "2026-12-08T03:59:30.402961+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 28813}
+{"time": "2026-12-08T03:59:30.406567+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 28813}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_patterns.py:261: AssertionError: assert {'rejected': ...': 'proposed'} == {'rejected': ...': 'proposed'}
+=========================== short test summary info ============================
+FAILED tests/workbench/test_anti_03_replay.py::test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title
+FAILED tests/workbench/test_attribution.py::test_revoked_grade_and_changed_source_invalidate_ungraded_reuses
+FAILED tests/workbench/test_attribution.py::test_mixed_failures_and_suspected_flaky_stay_eligible
+FAILED tests/workbench/test_patterns.py::test_historical_catchup_observes_drop_before_later_rebound
+FAILED tests/workbench/test_patterns.py::test_rejected_and_blocked_proposals_return_only_the_current_pattern
+5 failed, 15 deselected in 1.98s
+make: *** [test] Error 1

@@ -12,6 +12,7 @@ from urllib.parse import quote, urlsplit
 
 from seed_eval import seed_eval
 from seed_gate import seed_gate
+from seed_workbench import seed_workbench
 from sqlalchemy import Connection, delete, exists, func, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
@@ -21,9 +22,11 @@ from bwd.apps.bootstrap import (
     build_evaluation,
     build_kb,
     build_storage,
+    build_workbench,
     demo_history_tasks,
 )
 from bwd.domains.collector.facade import SYNC_BA_JOB, SYNC_MR_JOB, Collector
+from bwd.domains.workbench.facade import WORKBENCH_LOCK
 from bwd.kernel.db import Base, create_db_engine
 from bwd.kernel.digests import compute_lineage_id
 from bwd.kernel.models.collector import (
@@ -273,6 +276,7 @@ def seed(settings: Settings, reset: bool) -> None:
     samples = settings.fixtures_dir / "ba_and_mr_samples"
     storage = build_storage(settings)
     patterns = json.loads((samples / "patterns.json").read_bytes())
+    patterns.extend(json.loads((settings.fixtures_dir / "workbench_patterns.json").read_bytes()))
     engine = create_db_engine(settings)
     objects = 0
     history = demo_history_tasks(settings)
@@ -281,7 +285,7 @@ def seed(settings: Settings, reset: bool) -> None:
         with engine.begin() as conn:
             conn.exec_driver_sql("SET LOCAL search_path = public")
             conn.exec_driver_sql("SELECT pg_advisory_xact_lock(hashtext('bwd:seed'))")
-            for job in (SYNC_BA_JOB, SYNC_MR_JOB):
+            for job in (WORKBENCH_LOCK, SYNC_BA_JOB, SYNC_MR_JOB):
                 conn.execute(select(func.pg_advisory_xact_lock(func.hashtext(job))))
             if reset:
                 # Fixture timestamps stay fixed. Replay BA after resetting the demo rows.
@@ -309,6 +313,11 @@ def seed(settings: Settings, reset: bool) -> None:
                     collector.refresh_archived_task(db, key, refresh_signals=refresh_signals)
                 keys = [*history, *originals]
                 rounds, mrs, weeks = collector_counts(db, keys)
+                board = build_workbench(
+                    settings.model_copy(update={"agent_runtime_adapter": "stub"}), engine=engine
+                )
+                demo_patterns = {row["pattern_id"] for row in patterns}
+                seed_workbench(db, board, keys, demo_patterns, reset=reset)
             root.mkdir(parents=True, exist_ok=True)
             commits = {}
             for name, subpath in REPOSITORIES.items():

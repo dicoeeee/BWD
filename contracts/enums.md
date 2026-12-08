@@ -50,7 +50,7 @@
   - `POLICY_EXPECTED_HANDOFF` (includes compliant `repair_advised` AND compliant `unresolved` under ban/lookup-only with zero cases)
   - `SINGLE_ROUND_CLEAN_PASS`
 - **`PostAdoptionLabel`**: `ACCEPTED_CLICK` | `SUSPECTED_MANUAL_ADOPT` | `SUSPECTED_HUMAN_MODIFIED` | `SUSPECTED_REPLACED` | `NO_FOLLOWUP` | `N/A`
-- **`DispositionVerdict`**: `valid_handoff` | `degradable_fixable` | `repair_failed` | `compliance_violation` | `efficiency_issue`
+- **`DispositionVerdict`**: `valid_handoff` | `degradable_fixable` | `repair_failed` | `compliance_violation` | `efficiency_issue` | `clean_pass_control`
 - **`AttributionType`**:
   - `knowledge_gap`（知识缺失）
   - `rule_defect`（规则缺陷）
@@ -60,6 +60,7 @@
   - `applicability_misjudgment`（适用性误判）
   - `tool_script_defect`（工具脚本缺陷）
   - `cost_redundancy`（成本冗余）
+  - `clean_pass_control`（单轮干净通过的对照卡）
   - `profile_misconfig`（分类Profile不当）
   - `enterprise_policy_misconfig`（企业策略不当）
   - `enterprise_output_spec_defect`（企业输出规范缺陷）

@@ -28,6 +28,7 @@ from .views import (
     TaskFilter,
     TaskPage,
     TaskView,
+    classification_categories,
 )
 
 _PREVIEW_BYTES = 16 * 1024
@@ -143,5 +144,7 @@ def get_task(
         attribution_card=AttributionView.model_validate(card) if card else None,
         artifact_preview=None,
     )
+    if detail.attribution_card is not None:
+        detail.attribution_card.all_categories = classification_categories(detail.classifications)
     detail.artifact_preview = _preview(detail, query, storage)
     return detail

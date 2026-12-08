@@ -1,0 +1,10 @@
+GET /api/v1/workbench/audit-sample
+POST /api/v1/workbench/audit-sample/{card_id}
+GET /api/v1/workbench/overview/weekly
+GET /api/v1/workbench/patterns
+POST /api/v1/workbench/patterns/merge
+PATCH /api/v1/workbench/patterns/{pattern_id}
+Preserved all 36 existing API paths and operations.
+Existing schema extension: AttributionView.all_categories
+Weekly query: optional week_key, primary_category, release_id; rate: number | null
+Live FastAPI schema == contracts/api/openapi.json; all six routes present in generated TypeScript.

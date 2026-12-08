@@ -1,0 +1,62 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, FastAPI, Request
+
+from bwd.apps import bootstrap
+from bwd.domains.workbench import facade as wb
+from bwd.kernel.auth import TrustedCallerIdentity
+from bwd.kernel.db import create_db_engine
+from bwd.kernel.settings import Settings
+
+
+def workbench_routes(settings: Settings) -> APIRouter:
+    engine = create_db_engine(settings)
+    service = bootstrap.build_workbench(settings, engine=engine)
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        try:
+            yield
+        finally:
+            engine.dispose()
+
+    router = APIRouter(prefix="/api/v1/workbench", lifespan=lifespan)
+    auth = bootstrap.build_auth(settings)
+
+    def caller(request: Request) -> TrustedCallerIdentity:
+        return auth.resolve_caller(request.headers)
+
+    Identity = Annotated[TrustedCallerIdentity, Depends(caller)]
+
+    @router.get("/overview/weekly")
+    def weekly(
+        who: Identity,
+        week_key: wb.WeekKey | None = None,
+        primary_category: str | None = None,
+        release_id: str | None = None,
+    ) -> wb.Overview:
+        return service.overview(who, week_key, primary_category, release_id)
+
+    @router.get("/patterns")
+    def patterns(who: Identity) -> list[wb.PatternView]:
+        return service.list_patterns()
+
+    @router.post("/patterns/merge")
+    def merge(body: wb.Merge, who: Identity) -> wb.PatternView:
+        return service.merge(who, body)
+
+    @router.patch("/patterns/{pattern_id}")
+    def patch(pattern_id: str, body: wb.Patch, who: Identity) -> wb.PatternView:
+        return service.patch(who, pattern_id, body)
+
+    @router.get("/audit-sample")
+    def audit(who: Identity, week_key: wb.WeekKey | None = None) -> wb.AuditSample:
+        return service.audit_sample(who, week_key)
+
+    @router.post("/audit-sample/{card_id}")
+    def grade(card_id: str, body: wb.Grade, who: Identity) -> wb.AuditSample:
+        return service.grade(who, card_id, body)
+
+    return router

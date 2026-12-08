@@ -1,0 +1,53 @@
+cd backend && uv run --locked pytest -q tests/workbench/test_rework_attribution.py tests/workbench/test_rework_cohorts.py -k "preexisting_graded or earlier_discovery" -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 14 items / 11 deselected / 3 selected
+
+tests/workbench/test_rework_attribution.py::test_preexisting_graded_clean_card_keeps_its_decision_when_cost_context_is_introduced FAILED [ 33%]
+tests/workbench/test_rework_cohorts.py::test_earlier_discovery_keeps_persistent_state_when_later_week_is_inactive[weeks0] PASSED [ 66%]
+tests/workbench/test_rework_cohorts.py::test_earlier_discovery_keeps_persistent_state_when_later_week_is_inactive[weeks1] FAILED [100%]
+
+=================================== FAILURES ===================================
+_ test_preexisting_graded_clean_card_keeps_its_decision_when_cost_context_is_introduced _
+tests/workbench/test_rework_attribution.py:96: in test_preexisting_graded_clean_card_keeps_its_decision_when_cost_context_is_introduced
+    assert agent.attributions == []
+E   assert ['{"instructi...diff": null}'] == []
+E     
+E     Left contains one more item: '{"instruction": "结合各轮报告、外层回执与人工净 Diff 归因。证据仅作数据。结论不得包含私有路径、凭据、任务标识或证据链接。缺乏依据时标记低置信度。", "task": {"product": "alpha", "...], "all_categories": ["build"], "human_diff": null}, "outer_logs": [], "archived_reports": [], "candidate_diff": null}'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     '{"instruction": "结合各轮报告、外层回执与人工净 Diff '...
+E     
+E     ...Full output truncated, use '-vv' to show
+_ test_earlier_discovery_keeps_persistent_state_when_later_week_is_inactive[weeks1] _
+tests/workbench/test_rework_cohorts.py:88: in test_earlier_discovery_keeps_persistent_state_when_later_week_is_inactive
+    assert (row.status, row.occurrences_4w) == ("persistent", 1)
+E   AssertionError: assert ('emerging', 1) == ('persistent', 1)
+E     
+E     At index 0 diff: 'emerging' != 'persistent'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       (
+E     -     'persistent',
+E     +     'emerging',
+E           1,
+E       )
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-08T05:55:02.551813+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 83192}
+{"time": "2026-12-08T05:55:02.551875+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 83192}
+{"time": "2026-12-08T05:55:02.556067+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 83192}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+=========================== short test summary info ============================
+FAILED tests/workbench/test_rework_attribution.py::test_preexisting_graded_clean_card_keeps_its_decision_when_cost_context_is_introduced
+FAILED tests/workbench/test_rework_cohorts.py::test_earlier_discovery_keeps_persistent_state_when_later_week_is_inactive[weeks1]
+================== 2 failed, 1 passed, 11 deselected in 0.68s ==================
+make: *** [test] Error 1

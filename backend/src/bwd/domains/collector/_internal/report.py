@@ -114,20 +114,30 @@ def _disposition(own: tuple[str, ...], public: Iterable[str]) -> ClassificationD
     return None
 
 
-def _categories(path: str) -> list[str]:
-    # Keep slash-delimited build categories intact. Numbered Profile paths
-    # retain their parents in final_path and use the leaf code for grouping.
-    categories = []
+def _category_leaves(path: str) -> Iterator[tuple[str, str]]:
+    # Keep slash-delimited build categories intact. Numbered Profile leaves carry
+    # both the stable bucket code and the human-readable cause.
     for branch in re.split(r"[;；、,，]|<br\s*/?>|\s+与\s+", path):
         if "排除" in branch:
             continue
         leaf = re.split(r"→|->", branch.partition("（父级")[0])[-1].strip()
         leaf = leaf.removeprefix("并存").removeprefix("共存").strip()
         code = re.match(r"(?:[A-Za-z]+\.?)?\d+(?:\.\d+)*(?=\s|$)", leaf)
-        category = code[0] if code else leaf
-        if category and category not in categories:
-            categories.append(category)
-    return categories
+        if leaf:
+            yield (code[0], leaf[code.end() :].strip()) if code else (leaf, leaf)
+
+
+def _categories(path: str) -> list[str]:
+    return list(dict.fromkeys(key for key, _ in _category_leaves(path)))
+
+
+def classification_name(primary: str, final_path: str) -> str:
+    """Resolve the named primary leaf, including records that persist only its code."""
+    key, label = next(_category_leaves(primary), ("", ""))
+    if label:
+        return label
+    names = {name for code, name in _category_leaves(final_path) if code == key and name}
+    return names.pop() if len(names) == 1 else primary
 
 
 def _objects(text: str) -> tuple[str, list[tuple[str, str]]]:

@@ -1,0 +1,44 @@
+工单 10 第 1 轮返工逐文件改动
+Git 基线 main@43aa360。A、M 分别表示相对返工前同一工作区新增或修改。
+首次交接文档与日志仍在上一级目录。自动生成的 OpenAPI 和 TypeScript 类型单列在本轮文件中。
+
+代码、测试、契约与工单记录（23 个文件）
+M  backend/src/bwd/adapters/mock/agent_stub.py
+M  backend/src/bwd/apps/api/workbench.py
+M  backend/src/bwd/domains/collector/_internal/report.py
+M  backend/src/bwd/domains/collector/facade.py
+M  backend/src/bwd/domains/workbench/_internal/attribution.py
+A  backend/src/bwd/domains/workbench/_internal/efficiency.py
+M  backend/src/bwd/domains/workbench/_internal/facts.py
+M  backend/src/bwd/domains/workbench/_internal/lifecycle.py
+M  backend/src/bwd/domains/workbench/_internal/patterns.py
+M  backend/src/bwd/domains/workbench/facade.py
+M  backend/src/bwd/kernel/enums.py
+M  backend/tests/workbench/conftest.py
+A  backend/tests/workbench/test_rework_attribution.py
+A  backend/tests/workbench/test_rework_cohorts.py
+A  backend/tests/workbench/test_rework_lifecycle.py
+A  backend/tests/workbench/test_rework_seed.py
+M  contracts/api.md
+M  contracts/api/openapi.json
+M  contracts/enums.md
+M  scripts/seed_workbench.py
+M  tasks/10-workbench-attribution-and-patterns.md
+M  tasks/STATUS.md
+M  web/src/api/schema.d.ts
+
+本轮验收记录（14 个文件）
+A  artifacts/acceptance/10/rework-1/README.md
+A  artifacts/acceptance/10/rework-1/arch-check.log
+A  artifacts/acceptance/10/rework-1/domain.log
+A  artifacts/acceptance/10/rework-1/files.txt
+A  artifacts/acceptance/10/rework-1/openapi.log
+A  artifacts/acceptance/10/rework-1/red-compat.log
+A  artifacts/acceptance/10/rework-1/red-legacy-seed.log
+A  artifacts/acceptance/10/rework-1/red-orphan.log
+A  artifacts/acceptance/10/rework-1/red-reset.log
+A  artifacts/acceptance/10/rework-1/red-seed-week.log
+A  artifacts/acceptance/10/rework-1/red.log
+A  artifacts/acceptance/10/rework-1/targeted.log
+A  artifacts/acceptance/10/rework-1/test.log
+A  artifacts/acceptance/10/rework-1/web-verify.log

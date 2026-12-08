@@ -1,5 +1,6 @@
 """Typed projections of the archived facts, including nullable pre-BWD fields."""
 
+from collections.abc import Iterable
 from datetime import UTC, date, datetime, time
 from typing import Any, Self
 
@@ -17,6 +18,7 @@ from bwd.kernel.enums import (
     SchedulerExitReason,
     SkillRuntimeContext,
 )
+from bwd.kernel.models import RoundClassification
 from bwd.ports.ba import RepoBaseline
 from bwd.ports.common import ReproEnvMeta, TokenUsage
 
@@ -174,7 +176,22 @@ class MrBackfillView(Projection):
     last_synced_at: datetime
 
 
+def classification_categories(
+    rows: Iterable[RoundClassification | ClassificationView],
+) -> list[str]:
+    ordered = sorted(rows, key=lambda r: (-r.round_no, r.failure_object_idx))
+    return list(
+        dict.fromkeys(
+            name.strip()
+            for r in ordered
+            for name in (r.primary_category, *r.all_categories)
+            if name.strip()
+        )
+    )
+
+
 class AttributionView(Projection):
+    all_categories: list[str] = Field(default_factory=list)
     card_id: str
     healing_task_id: str
     pattern_id: str | None

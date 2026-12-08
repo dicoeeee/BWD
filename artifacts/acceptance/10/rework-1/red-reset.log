@@ -1,0 +1,29 @@
+cd backend && uv run --locked pytest -q tests/workbench/test_rework_seed.py -k False -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 2 items / 1 deselected / 1 selected
+
+tests/workbench/test_rework_seed.py::test_reset_removes_demo_analysis_and_restores_only_seed_catalog_memberships[False] FAILED [100%]
+
+=================================== FAILURES ===================================
+_ test_reset_removes_demo_analysis_and_restores_only_seed_catalog_memberships[False] _
+tests/workbench/test_rework_seed.py:62: in test_reset_removes_demo_analysis_and_restores_only_seed_catalog_memberships
+    assert catalog(db) == initial | {shared, "PAT-manual"}
+E   AssertionError: assert {'PAT-0205c30...a4f2b53', ...} == {'PAT-0205c30...EMO-005', ...}
+E     
+E     Extra items in the left set:
+E     'PAT-d113f0feaa7d48e1b966b8ba228bf092'
+E     'PAT-2dc45eaaa920458bb06f89615d052f23'
+E     'PAT-8c494be8906942679d144f61a48f7ea2'
+E     'PAT-7a8f722602904e4ca840b480b5d2e2ec'
+E     'PAT-bcf75ee2acab41a999b816d793d8dc9d'...
+E     
+E     ...Full output truncated, use '-vv' to show
+=========================== short test summary info ============================
+FAILED tests/workbench/test_rework_seed.py::test_reset_removes_demo_analysis_and_restores_only_seed_catalog_memberships[False]
+======================= 1 failed, 1 deselected in 50.76s =======================
+make: *** [test] Error 1

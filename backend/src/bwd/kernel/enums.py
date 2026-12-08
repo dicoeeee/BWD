@@ -112,6 +112,7 @@ class DispositionVerdict(StrEnum):
     REPAIR_FAILED = "repair_failed"
     COMPLIANCE_VIOLATION = "compliance_violation"
     EFFICIENCY_ISSUE = "efficiency_issue"
+    CLEAN_PASS_CONTROL = "clean_pass_control"
 
 
 class AttributionType(StrEnum):
@@ -123,6 +124,7 @@ class AttributionType(StrEnum):
     APPLICABILITY_MISJUDGMENT = "applicability_misjudgment"
     TOOL_SCRIPT_DEFECT = "tool_script_defect"
     COST_REDUNDANCY = "cost_redundancy"
+    CLEAN_PASS_CONTROL = "clean_pass_control"
     PROFILE_MISCONFIG = "profile_misconfig"
     ENTERPRISE_POLICY_MISCONFIG = "enterprise_policy_misconfig"
     ENTERPRISE_OUTPUT_SPEC_DEFECT = "enterprise_output_spec_defect"

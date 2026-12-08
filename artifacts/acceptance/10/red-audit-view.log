@@ -1,0 +1,21 @@
+cd backend && uv run --locked pytest -q tests/workbench/test_attribution.py -k latest_valid --tb=line
+F                                                                        [100%]
+=================================== FAILURES ===================================
+E   AttributeError: 'AttributionView' object has no attribute 'all_categories'
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T04:04:44.996937+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/audit-sample 200", "request_id": "c8e7c46c7b174c23ae916c22e5f7c8eb", "pid": 34819}
+{"time": "2026-12-08T04:04:44.997235+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/audit-sample \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 34819}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 GET /api/v1/workbench/audit-sample 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/audit-sample "HTTP/1.1 200 OK"
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/lib/python3.12/site-packages/pydantic/main.py:1110: AttributeError: 'AttributionView' object has no attribute 'all_categories'
+=============================== warnings summary ===============================
+tests/workbench/test_attribution.py::test_latest_valid_round_multi_object_and_confirmed_force_majeure
+  /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/workbench/_internal/patterns.py:138: SADeprecationWarning: Passing expression to ``distinct`` to generate a DISTINCT ON clause is deprecated. Use instead the ``postgresql.distinct_on`` function as an extension.
+    select(AttributionCard, HealingTask.signal_tags)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/workbench/test_attribution.py::test_latest_valid_round_multi_object_and_confirmed_force_majeure
+1 failed, 7 deselected, 1 warning in 0.32s
+make: *** [test] Error 1

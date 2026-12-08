@@ -1,0 +1,30 @@
+cd backend && uv run --locked pytest -q tests/workbench/test_rework_seed.py -k demo_only_reset -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 3 items / 2 deselected / 1 selected
+
+tests/workbench/test_rework_seed.py::test_demo_only_reset_restores_initial_counts_after_analysis_advances_past_fixture_weeks FAILED [100%]
+
+=================================== FAILURES ===================================
+_ test_demo_only_reset_restores_initial_counts_after_analysis_advances_past_fixture_weeks _
+tests/workbench/test_rework_seed.py:98: in test_demo_only_reset_restores_initial_counts_after_analysis_advances_past_fixture_weeks
+    reset = run_seed(tmp_path, "--reset")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert [('PAT-DEMO-0... 0, 0.0), ...] == [('PAT-DEMO-0...5, 10.0), ...]
+E     
+E     At index 3 diff: ('PAT-DEMO-004', 'persistent', 0, 0.0) != ('PAT-DEMO-004', 'persistent', 5, 8.0)
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E           ('PAT-DEMO-001', 'emerging', 0, 0.0),
+E           ('PAT-DEMO-002', 'emerging', 0, 0.0),...
+E     
+E     ...Full output truncated, use '-vv' to show
+=========================== short test summary info ============================
+FAILED tests/workbench/test_rework_seed.py::test_demo_only_reset_restores_initial_counts_after_analysis_advances_past_fixture_weeks
+======================= 1 failed, 2 deselected in 47.64s =======================
+make: *** [test] Error 1

@@ -1,0 +1,18 @@
+cd backend && uv run --locked pytest -q tests/workbench/test_rework_seed.py -k False --tb=line
+F                                                                        [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert {'PAT-219a9f1...fdcf944', ...} == {'PAT-219a9f1...EMO-005', ...}
+      
+      Extra items in the left set:
+      'PAT-8e4951eb2da9446d809c05fc0c0ac86c'
+      'PAT-82a479f6f04b431eb12753ab9ea7e54f'
+      'PAT-510f6bb4ca3f4cbca2a8235f7fdcf944'
+      'PAT-5afb51f2fd4543e9955630453a470c4c'
+      'PAT-591c614b6c154929bc17e1c18d721bb7'...
+      
+      ...Full output truncated, use '-vv' to show
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_rework_seed.py:70: AssertionError: assert {'PAT-219a9f1...fdcf944', ...} == {'PAT-219a9f1...EMO-005', ...}
+=========================== short test summary info ============================
+FAILED tests/workbench/test_rework_seed.py::test_reset_removes_demo_analysis_and_restores_only_seed_catalog_memberships[False]
+1 failed, 1 deselected in 48.02s
+make: *** [test] Error 1

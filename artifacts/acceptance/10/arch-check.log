@@ -1,0 +1,45 @@
+pnpm --dir web install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 490ms using pnpm v10.33.0
+cd backend && uv run --locked lint-imports
+
+╔══╗─────────▶╔╗ ╔╗      ╔╗◀───┐
+╚╣╠╝◀─────┐  ╔╝╚╗║║────▶╔╝╚╗   │
+ ║║   ╔══╦══╦╩╗╔╝║║  ╔╦═╩╗╔╝╔═╦══╗
+ ║║╔══╣╔╗║╔╗║╔╣║ ║║ ╔╬╣╔╗║║ ║│║╔═╝
+╔╣╠╣║║║╚╝║╚╝║║║╚╗║╚═╝║║║║║╚╗║═╣║
+╚══╩╩╩╣╔═╩══╩╝╚═╝╚═══╩╩╝╚╩═╩╩═╩╝
+  └──▶║║                    ▲ 
+      ╚╝────────────────────┘
+
+
+---------
+Contracts
+---------
+
+Analyzed 194 files, 907 dependencies.
+-------------------------------------
+
+Application, domain, port and kernel layers KEPT
+Domain hierarchy and independent peer domains KEPT
+Only domain facades expose domain internals KEPT
+Apps may reach private domain code via a facade KEPT
+Only bootstrap wires adapters KEPT
+Domains use ports for external infrastructure KEPT
+CLI uses HTTP or MCP KEPT
+
+Contracts: 7 kept, 0 broken.
+cd backend && uv run --locked pytest -q tests/arch
+.......                                                                  [100%]
+7 passed in 0.02s
+cd backend && uv run --locked ruff check src tests alembic ../scripts
+All checks passed!
+cd backend && uv run --locked mypy src alembic/env.py alembic/versions/*.py ../scripts/*.py
+Success: no issues found in 151 source files
+pnpm --dir web lint
+
+> bwd-web@0.1.0 lint /Users/zhujiayi/personal/01_program/02_innersource/BWD/web
+> eslint src --max-warnings=0
+
