@@ -1,0 +1,2 @@
+node_id	reason
+tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data	BWD_RUN_LIVE_ICODE_SMOKE=1

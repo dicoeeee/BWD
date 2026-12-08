@@ -7,10 +7,9 @@ from bwd.kernel.digests import compute_tree_digest
 from bwd.kernel.settings import ROOT
 
 
-def test_seeded_pool_and_fast_batch(eval_client, tmp_path, monkeypatch):
-    monkeypatch.setenv("BWD_DEMO_GIT_DIR", str(tmp_path))
+def test_seeded_pool_and_fast_batch(no_history_eval_client):
     subprocess.run(["make", "seed"], cwd=ROOT, check=True)
-    client = eval_client
+    client = no_history_eval_client
     base = "/api/v1/eval"
 
     def post(path, body):

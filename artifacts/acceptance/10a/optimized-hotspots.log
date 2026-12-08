@@ -1,0 +1,6 @@
+cd backend && uv run --locked pytest -q -p profile_hotspots tests/workbench/test_weekly.py::test_sampling_600_cap_strata_and_rerun_preserves_grades tests/kb/test_admission.py::test_07_kb_ci_rejects_bare_gitlab_token_in_markdown_body tests/kb/test_admission.py::test_07_kb_ci_allows_gitlab_prefix_and_placeholders_at_clean_pin tests/kb/test_offline_models.py
+.........                                                                [100%]
+600-task fixture: explicit Session.flush(): 1202 calls, 0.6188s cumulative
+make kb-ci subprocess: 6 calls, 3.5968s cumulative
+offline ONNX session initialization (including pin checks): 7 calls, 0.0670s cumulative
+9 passed in 7.91s

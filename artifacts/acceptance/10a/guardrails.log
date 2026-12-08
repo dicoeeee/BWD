@@ -1,0 +1,9 @@
+branch main, HEAD = main = ee7f68561fcaa2e2ef9a975d79664c509a08cb1e
+git diff --cached --name-only: empty
+git diff 32a4c80 ee7f685 -- backend scripts Makefile fixtures web: empty
+git diff HEAD -- backend/src backend/alembic backend/pyproject.toml backend/uv.lock Makefile scripts fixtures contracts web: empty
+git diff HEAD -- backend/tests/evaluation/test_finding_review.py: empty
+git diff --check: passed
+Allowed paths only: 17 test files, 2 ticket/tracker files, 25 acceptance files
+Ticket 10a: only status changed to in_review. STATUS.md: only the 10a row changed.
+Acceptance README: 27 relative evidence links checked.

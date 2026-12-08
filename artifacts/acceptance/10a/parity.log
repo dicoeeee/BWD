@@ -1,0 +1,32 @@
+baseline | 773 nodes | real 713.89
+domain	setup_s	call_s	teardown_s	total_s
+arch	0.01	0.00	0.00	0.01
+collector	3.90	4.22	0.31	8.43
+contracts	3.27	24.49	0.72	28.48
+db	0.40	0.21	0.00	0.61
+demo_seed	0.88	178.85	12.32	192.05
+evaluation	8.27	103.62	7.05	118.94
+fixtures	0.06	0.29	0.00	0.35
+integration	0.91	5.43	0.03	6.37
+kb	30.59	119.58	6.84	157.01
+kernel	0.00	0.10	0.00	0.10
+settings	0.00	0.01	0.00	0.01
+workbench	7.91	168.95	10.51	187.37
+worker_logging	0.00	6.77	0.00	6.77
+optimized | 783 nodes | real 413.53
+domain	setup_s	call_s	teardown_s	total_s
+arch	0.01	0.00	0.00	0.01
+collector	1.68	3.81	0.32	5.81
+contracts	3.37	24.63	0.44	28.44
+db	0.38	0.21	0.00	0.59
+demo_seed	0.42	169.03	1.90	171.35
+evaluation	4.82	46.99	1.29	53.10
+fixtures	0.05	0.29	0.00	0.34
+integration	0.76	5.67	0.04	6.47
+kb	8.39	64.32	1.02	73.73
+kernel	0.00	0.10	0.00	0.10
+runtime	0.05	3.34	0.01	3.40
+settings	0.00	0.01	0.00	0.01
+workbench	3.83	54.96	1.51	60.30
+worker_logging	0.00	6.66	0.00	6.66
+773 matched, 10 added, 0 missing or changed

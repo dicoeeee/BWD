@@ -1,6 +1,7 @@
 from uuid import uuid4
 
 import pytest
+from seed_fixtures import configure_seed_copy
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 from test_demo_seed import run_seed
@@ -11,14 +12,20 @@ from bwd.kernel.models import AttributionCard, ProblemPattern, SyncCursor
 from bwd.kernel.settings import Settings
 
 
+@pytest.fixture
+def history_repos(tmp_path, monkeypatch):
+    # Both W47 and W48 include the full scenario cycle, retaining initial and derived memberships.
+    return configure_seed_copy(tmp_path, monkeypatch, weekly_volume=[0, 0, 0, 16, 16])
+
+
 @pytest.mark.parametrize("ordinary_seed", [False, True])
 def test_reset_removes_demo_analysis_and_restores_only_seed_catalog_memberships(
-    demo_targets, tmp_path, ordinary_seed
+    demo_targets, history_repos, ordinary_seed
 ):
     engine, _, _ = demo_targets
 
     def seed(*args):
-        result = run_seed(tmp_path, *args)
+        result = run_seed(history_repos, *args)
         assert result.returncode == 0, result.stderr
 
     def catalog(db):
@@ -45,6 +52,7 @@ def test_reset_removes_demo_analysis_and_restores_only_seed_catalog_memberships(
     with Session(engine) as db, db.begin():
         derived = catalog(db) - initial
         assert len(derived) >= 2
+        print(f"{WEEK}: {len(initial)} curated patterns, {len(derived)} derived patterns")
         # This generated pattern subsequently gains a non-demo member. Preserve its ownership.
         shared = sorted(derived)[0]
         pattern(db, "PAT-manual")
@@ -76,7 +84,7 @@ def test_reset_removes_demo_analysis_and_restores_only_seed_catalog_memberships(
 
 
 def test_demo_only_reset_restores_initial_counts_after_analysis_advances_past_fixture_weeks(
-    demo_targets, tmp_path
+    demo_targets, history_repos
 ):
     engine, _, _ = demo_targets
 
@@ -91,7 +99,7 @@ def test_demo_only_reset_restores_initial_counts_after_analysis_advances_past_fi
                 ).order_by(ProblemPattern.pattern_id)
             ).all()
 
-    seeded = run_seed(tmp_path)
+    seeded = run_seed(history_repos)
     assert seeded.returncode == 0, seeded.stderr
     original = snapshot()
     assert len(original) == 8 and any(count for _, _, count, _ in original)
@@ -110,7 +118,7 @@ def test_demo_only_reset_restores_initial_counts_after_analysis_advances_past_fi
         )
         old.pattern_id = "PAT-" + uuid4().hex
     board.run_week("2026-W52")
-    reset = run_seed(tmp_path, "--reset")
+    reset = run_seed(history_repos, "--reset")
     assert reset.returncode == 0, reset.stderr
     assert snapshot() == original
     with Session(engine) as db:

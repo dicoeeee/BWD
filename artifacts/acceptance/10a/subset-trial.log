@@ -1,0 +1,64 @@
+cd backend && uv run --locked pytest -q -svv -x --durations=10 tests/workbench/test_rework_seed.py tests/kb/test_seed_baseline.py tests/kb/test_seeded_tool_smoke.py tests/evaluation/test_demo_pool.py tests/evaluation/test_rework_cost_wiki_seed.py::test_demo_reset_restores_only_the_demo_gate_review
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/workbench/test_rework_seed.py::test_reset_removes_demo_analysis_and_restores_only_seed_catalog_memberships[False] {"time": "2026-12-08T08:20:11.131568+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 56306}
+{"time": "2026-12-08T08:20:11.131835+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 56306}
+{"time": "2026-12-08T08:20:11.137269+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 56306}
+2026-W48: 8 curated patterns, 6 derived patterns
+PASSED
+tests/workbench/test_rework_seed.py::test_reset_removes_demo_analysis_and_restores_only_seed_catalog_memberships[True] 2026-W48: 8 curated patterns, 6 derived patterns
+PASSED
+tests/workbench/test_rework_seed.py::test_demo_only_reset_restores_initial_counts_after_analysis_advances_past_fixture_weeks FAILED
+
+=================================== FAILURES ===================================
+_ test_demo_only_reset_restores_initial_counts_after_analysis_advances_past_fixture_weeks _
+
+demo_targets = (Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_f287296afcb14f8295f8ccaf1da0a463), <minio.api.Minio object at 0x10bf32930>, 'bwd-test-b8701aaa69b2454484df3cd537caca9c')
+history_repos = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-575/test_demo_only_reset_restores_0/repos')
+
+    def test_demo_only_reset_restores_initial_counts_after_analysis_advances_past_fixture_weeks(
+        demo_targets, history_repos
+    ):
+        engine, _, _ = demo_targets
+    
+        def snapshot():
+            with Session(engine) as db:
+                return db.execute(
+                    select(
+                        ProblemPattern.pattern_id,
+                        ProblemPattern.status,
+                        ProblemPattern.occurrences_4w,
+                        ProblemPattern.priority_score,
+                    ).order_by(ProblemPattern.pattern_id)
+                ).all()
+    
+        seeded = run_seed(history_repos)
+        assert seeded.returncode == 0, seeded.stderr
+        original = snapshot()
+>       assert len(original) == 8 and any(count for _, _, count, _ in original)
+E       AssertionError: assert (8 == 8 and False)
+E        +  where 8 = len([('PAT-DEMO-001', 'emerging', 0, 0.0), ('PAT-DEMO-002', 'emerging', 0, 0.0), ('PAT-DEMO-003', 'emerging', 0, 0.0), ('PAT-DEMO-004', 'persistent', 0, 0.0), ('PAT-DEMO-005', 'rising', 0, 0.0), ('PAT-DEMO-006', 'proposed', 0, 0.0), ...])
+E        +  and   False = any(<generator object test_demo_only_reset_restores_initial_counts_after_analysis_advances_past_fixture_weeks.<locals>.<genexpr> at 0x10bfc34c0>)
+
+tests/workbench/test_rework_seed.py:104: AssertionError
+============================= slowest 10 durations =============================
+17.33s call     tests/workbench/test_rework_seed.py::test_reset_removes_demo_analysis_and_restores_only_seed_catalog_memberships[True]
+16.16s call     tests/workbench/test_rework_seed.py::test_reset_removes_demo_analysis_and_restores_only_seed_catalog_memberships[False]
+5.22s call     tests/workbench/test_rework_seed.py::test_demo_only_reset_restores_initial_counts_after_analysis_advances_past_fixture_weeks
+0.29s setup    tests/workbench/test_rework_seed.py::test_reset_removes_demo_analysis_and_restores_only_seed_catalog_memberships[False]
+0.17s teardown tests/workbench/test_rework_seed.py::test_reset_removes_demo_analysis_and_restores_only_seed_catalog_memberships[False]
+0.15s teardown tests/workbench/test_rework_seed.py::test_demo_only_reset_restores_initial_counts_after_analysis_advances_past_fixture_weeks
+0.12s teardown tests/workbench/test_rework_seed.py::test_reset_removes_demo_analysis_and_restores_only_seed_catalog_memberships[True]
+0.09s setup    tests/workbench/test_rework_seed.py::test_reset_removes_demo_analysis_and_restores_only_seed_catalog_memberships[True]
+0.08s setup    tests/workbench/test_rework_seed.py::test_demo_only_reset_restores_initial_counts_after_analysis_advances_past_fixture_weeks
+=========================== short test summary info ============================
+FAILED tests/workbench/test_rework_seed.py::test_demo_only_reset_restores_initial_counts_after_analysis_advances_past_fixture_weeks
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+========================= 1 failed, 2 passed in 40.04s =========================
+make: *** [test] Error 1

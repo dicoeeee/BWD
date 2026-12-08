@@ -1,10 +1,10 @@
 import shutil
-import subprocess
 
 import httpx
 import pytest
 import yaml
 
+from bwd.adapters.git import git
 from bwd.adapters.mock.kb_git import LocalBareGit
 from bwd.apps import bootstrap
 from bwd.apps.api.main import create_app
@@ -15,37 +15,31 @@ from bwd.kernel.settings import ROOT, Settings
 SHARED, ALPHA, BETA = ("bwd-kb-shared", "bwd-kb-alpha", "bwd-kb-beta")
 
 
-def git(path, *args):
-    return subprocess.check_output(
-        [
-            "git",
-            "-C",
-            path,
-            "-c",
-            "user.name=Test",
-            "-c",
-            "user.email=test@localhost",
-            "-c",
-            "commit.gpgsign=false",
-            *args,
-        ],
-        text=True,
-    ).strip()
-
-
 class Repos:
-    def __init__(self, root):
+    def __init__(self, root, heads):
         self.root = root
         self.host = LocalBareGit(root)
-        self.heads = {}
+        self.heads = heads.copy()
+
+    @classmethod
+    def build(cls, root):
+        heads = {}
         for repo in (SHARED, ALPHA, BETA):
             tree = root / repo
             shutil.copytree(ROOT / "fixtures/kb_repos" / repo, tree)
-            git(tree, "init", "-q", "-b", "main")
+            git(tree, "init", "-q", "--template=", "-b", "main")
             git(tree, "add", ".")
             git(tree, "commit", "-qm", "fixture")
-            self.heads[repo] = git(tree, "rev-parse", "HEAD")
-            git(tree, "clone", "--quiet", "--bare", ".", str(root / f"{repo}.git"))
+            heads[repo] = git(tree, "rev-parse", "HEAD").strip()
+            bare = root / f"{repo}.git"
+            # A path push leaves both repositories standalone (no origin, alternates or gitfile).
+            git(root, "init", "-q", "--template=", "--bare", "-b", "main", str(bare))
+            git(tree, "push", "--quiet", str(bare), "main")
+        return cls(root, heads)
+
+    def copy_to(self, root):
+        shutil.copytree(self.root, root)
+        return Repos(root, self.heads)
 
     def file(self, repo, node):
         return next((self.root / repo).rglob(f"{node}.md"))
@@ -69,13 +63,13 @@ class Repos:
         git(tree, "add", "-A")
         git(tree, "commit", "-qm", "change")
         git(tree, "push", "--quiet", str(self.root / f"{repo}.git"), "main")
-        self.heads[repo] = git(tree, "rev-parse", "HEAD")
+        self.heads[repo] = git(tree, "rev-parse", "HEAD").strip()
         return self.heads[repo]
 
 
 @pytest.fixture
-def repos(tmp_path):
-    return Repos(tmp_path)
+def repos(tmp_path, kb_repo_template):
+    return kb_repo_template.copy_to(tmp_path / "repos")
 
 
 @pytest.fixture

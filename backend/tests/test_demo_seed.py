@@ -1,11 +1,11 @@
 import os
-import shutil
 import subprocess
 import sys
 from io import BytesIO
 from pathlib import Path
 
 import pytest
+from seed_fixtures import assert_full_demo, configure_seed_copy
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -39,9 +39,12 @@ def run_seed(tmp_path: Path, *args: str, mode: str = "mock") -> subprocess.Compl
     )
 
 
-def test_repeat_seed_and_reset_touch_only_managed_main(tmp_path: Path, demo_targets) -> None:
+def test_repeat_seed_and_reset_touch_only_managed_main(
+    tmp_path: Path, demo_targets, monkeypatch
+) -> None:
     engine, client, bucket = demo_targets
-    run_seed(tmp_path).check_returncode()
+    monkeypatch.setenv("BWD_DEMO_GIT_DIR", str(tmp_path))
+    subprocess.run(["make", "seed"], cwd=ROOT, check=True)
     assert sorted(path.name for path in tmp_path.iterdir()) == [
         "bwd-kb-alpha.git",
         "bwd-kb-beta.git",
@@ -55,18 +58,12 @@ def test_repeat_seed_and_reset_touch_only_managed_main(tmp_path: Path, demo_targ
 
     original = call("rev-parse", "main")
     with engine.connect() as conn:
+        assert_full_demo(conn)
         snapshot = conn.exec_driver_sql(
             "SELECT snapshot_id FROM kb_snapshots WHERE is_active_release AND build_status='ready'"
         ).scalar_one()
         patterns = conn.exec_driver_sql("SELECT status FROM problem_patterns").scalars().all()
         assert len(patterns) == 8 and len(set(patterns)) >= 5
-        queues = dict(conn.exec_driver_sql(
-            "SELECT sampled_for_audit_week, count(*) FROM attribution_cards "
-            "WHERE sampled_for_audit_week IS NOT NULL GROUP BY 1"
-        ).all())
-        assert set(queues) == {f"2026-W{week}" for week in range(44, 49)}
-        assert all(15 <= size <= 20 for size in queues.values())
-        assert conn.exec_driver_sql("SELECT count(*) FROM kb_snapshot_blobs").scalar_one() == 49
     settings = Settings(demo_git_dir=tmp_path)
     caller = build_auth(settings).resolve_caller({"x-bwd-user": "alpha"})
     item = build_kb(settings, engine=engine).item(caller, "bwd-kb-shared", "CASE-0001", None)
@@ -115,6 +112,7 @@ def test_repeat_seed_and_reset_touch_only_managed_main(tmp_path: Path, demo_targ
     assert call("rev-parse", "main") == commit
     assert call("rev-parse", "refs/bwd/seed") == original
     with engine.connect() as conn:
+        assert_full_demo(conn)
         assert conn.exec_driver_sql("SELECT snapshot_id FROM kb_snapshots").scalar_one() == snapshot
         assert (
             conn.exec_driver_sql("SELECT DISTINCT skill_version FROM healing_tasks").scalar_one()
@@ -125,6 +123,7 @@ def test_repeat_seed_and_reset_touch_only_managed_main(tmp_path: Path, demo_targ
     assert call("rev-parse", "keep") == commit
     assert call("rev-parse", "main") == original
     with engine.connect() as conn:
+        assert_full_demo(conn)
         assert dict(conn.exec_driver_sql("SELECT job_name, cursor FROM sync_cursors").all()) == {
             "keep": "v1",
             "kb.compose": snapshot,
@@ -134,7 +133,6 @@ def test_repeat_seed_and_reset_touch_only_managed_main(tmp_path: Path, demo_targ
             "IN ('demo-alpha','demo-beta','demo-gamma')"
         ).all()
         assert sorted(roots) == [("alpha", "demo-1"), ("beta", "demo-1"), ("gamma", "demo-1")]
-        assert conn.exec_driver_sql("SELECT count(*) FROM healing_tasks").scalar_one() == 363
         assert (
             conn.exec_driver_sql(
                 "SELECT count(*) FROM healing_tasks WHERE cardinality(signal_tags)=0"
@@ -153,11 +151,6 @@ def test_repeat_seed_and_reset_touch_only_managed_main(tmp_path: Path, demo_targ
             ).scalar_one()
             == 0
         )
-        assert conn.exec_driver_sql("SELECT count(*) FROM healing_rounds").scalar_one() > 363
-        weeks = conn.exec_driver_sql(
-            "SELECT count(*) FROM healing_tasks GROUP BY date_trunc('week', task_started_at)"
-        )
-        assert sorted(weeks.scalars()) == [48, 62, 77, 80, 96]
         tags = conn.exec_driver_sql(
             "SELECT DISTINCT unnest(signal_tags) FROM healing_tasks"
         ).scalars()
@@ -191,7 +184,6 @@ def test_repeat_seed_and_reset_touch_only_managed_main(tmp_path: Path, demo_targ
             ).scalar_one()
             > 0
         )
-        assert conn.exec_driver_sql("SELECT count(*) FROM mr_backfill_events").scalar_one() == 363
         assert dict(conn.exec_driver_sql(
             "SELECT status, count(*) FROM legacy_eval.eval_samples GROUP BY status"
         ).all()) == {"active": 96, "draft_unverified": 2, "suspect_defect": 2, "excluded": 1}
@@ -227,8 +219,12 @@ def test_reset_refuses_unmanaged_repo(tmp_path: Path) -> None:
     assert (unmanaged / "HEAD").is_file()
 
 
-def test_seed_completes_partial_history_without_overwriting_archived_fields(tmp_path, demo_targets):
+def test_seed_completes_partial_history_without_overwriting_archived_fields(
+    tmp_path, demo_targets, monkeypatch
+):
     engine, _, _ = demo_targets
+    # Each 13-record week includes a real rule hit and begins with a click adoption.
+    repos = configure_seed_copy(tmp_path, monkeypatch, weekly_volume=[13, 13])
     settings = Settings()
     history = demo_history_tasks(settings)
     mr_only = next(k for k, hit in history.items() if not hit)
@@ -248,7 +244,7 @@ def test_seed_completes_partial_history_without_overwriting_archived_fields(tmp_
         db.get_one(HealingTask, mr_only).post_adoption_label = "SUSPECTED_HUMAN_MODIFIED"
 
     for _ in range(2):
-        run_seed(tmp_path).check_returncode()
+        run_seed(repos).check_returncode()
         with Session(engine) as db:
             for key in (mr_only, hit_only, both):
                 task = db.get_one(HealingTask, key)
@@ -393,16 +389,11 @@ def test_seed_after_ba_reconciles_adoption_and_preserves_task_fields(
 
 
 def test_seed_and_backfill_observe_complete_open_to_merged_snapshots(
-    tmp_path, demo_targets, ba, monkeypatch
+    no_history_seed, demo_targets, ba
 ):
     engine, _, _ = demo_targets
-    fixtures = tmp_path / "fixtures"
-    shutil.copytree(
-        Settings().fixtures_dir, fixtures, ignore=shutil.ignore_patterns("collector_history.json")
-    )
-    monkeypatch.setenv("BWD_FIXTURES_DIR", str(fixtures))
-    monkeypatch.setenv("BWD_DEMO_GIT_DIR", str(tmp_path / "repos"))
     settings = Settings()
+    fixtures = settings.fixtures_dir
     host, storage = build_code_host(settings), build_storage(settings)
     collector = Collector(engine, ba, storage, host)
     merged = host.get_mr_lifecycle("beta-web", "42")

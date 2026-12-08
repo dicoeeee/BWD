@@ -1,0 +1,10 @@
+tests/runtime/test_concurrent_cleanup.py::test_concurrent_processes_clean_their_own_resources_after_sigint
+tests/runtime/test_databases.py::test_cloned_database_is_empty_at_head_and_isolated
+tests/runtime/test_databases.py::test_failed_migration_drops_only_its_own_database
+tests/runtime/test_kb_repos.py::test_git_copies_have_private_objects_refs_modes_and_worktrees
+tests/runtime/test_minio.py::test_direct_delete_exception_keeps_its_identity[listing]
+tests/runtime/test_minio.py::test_direct_delete_exception_keeps_its_identity[request]
+tests/runtime/test_minio.py::test_non_loopback_bucket_refused_before_creation
+tests/runtime/test_minio.py::test_partial_delete_consumes_every_error_before_reporting
+tests/runtime/test_minio.py::test_recursive_delete_uses_sdk_batching[empty]
+tests/runtime/test_minio.py::test_recursive_delete_uses_sdk_batching[two-batches]

@@ -1,0 +1,24 @@
+cd backend && uv run --locked pytest -q tests/runtime/test_minio.py::test_non_loopback_bucket_refused_before_creation tests/runtime/test_kb_repos.py
+FE                                                                       [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_git_copies_have_private_objects_refs_modes_and_worktrees _
+file /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/runtime/test_kb_repos.py, line 17
+  def test_git_copies_have_private_objects_refs_modes_and_worktrees(kb_repo_template, tmp_path):
+E       fixture 'kb_repo_template' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, ba, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, collector, db_factory, demo_targets, doctest_namespace, engine, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, host, migrated, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, storage, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/runtime/test_kb_repos.py:17
+=================================== FAILURES ===================================
+_______________ test_non_loopback_bucket_refused_before_creation _______________
+
+    def test_non_loopback_bucket_refused_before_creation():
+>       from runtime_resources import local_bucket
+E       ModuleNotFoundError: No module named 'runtime_resources'
+
+tests/runtime/test_minio.py:74: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/runtime/test_minio.py::test_non_loopback_bucket_refused_before_creation
+ERROR tests/runtime/test_kb_repos.py::test_git_copies_have_private_objects_refs_modes_and_worktrees
+1 failed, 1 error in 0.20s
+make: *** [test] Error 1

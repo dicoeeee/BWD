@@ -1,0 +1,22 @@
+cd backend && uv run --locked pytest -q -svv tests/runtime
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 10 items
+
+tests/runtime/test_concurrent_cleanup.py::test_concurrent_processes_clean_their_own_resources_after_sigint SIGINT exit 2 and peer exit 0, both registries cleared: {'databases': ['bwd_test_5bd38a1725324fe4922d397bcaa05d7c', 'bwd_tpl_0e2345e2e7d5402b9234eb5c2d0e5a8c'], 'buckets': ['bwd-test-44d808ae28c144029355c3c658300182', 'bwd-test-b0e7b23802cc4e4281fe005a6e8b727d']} {'databases': ['bwd_test_622c27151b484fa3aa9c8f384f4e8e3f', 'bwd_tpl_efeff92e02964f548639c7d005b96d81'], 'buckets': ['bwd-test-668c71e95b6a4c568c949cc976e5090d', 'bwd-test-6df08b48d83c43bb80141277d1f98064']}
+PASSED
+tests/runtime/test_databases.py::test_cloned_database_is_empty_at_head_and_isolated PASSED
+tests/runtime/test_databases.py::test_failed_migration_drops_only_its_own_database PASSED
+tests/runtime/test_kb_repos.py::test_git_copies_have_private_objects_refs_modes_and_worktrees PASSED
+tests/runtime/test_minio.py::test_recursive_delete_uses_sdk_batching[empty] PASSED
+tests/runtime/test_minio.py::test_recursive_delete_uses_sdk_batching[two-batches] PASSED
+tests/runtime/test_minio.py::test_partial_delete_consumes_every_error_before_reporting PASSED
+tests/runtime/test_minio.py::test_direct_delete_exception_keeps_its_identity[listing] PASSED
+tests/runtime/test_minio.py::test_direct_delete_exception_keeps_its_identity[request] PASSED
+tests/runtime/test_minio.py::test_non_loopback_bucket_refused_before_creation PASSED
+
+============================== 10 passed in 7.22s ==============================

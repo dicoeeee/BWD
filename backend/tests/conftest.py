@@ -1,43 +1,25 @@
 """Live PostgreSQL tests never migrate, truncate or insert into the working database."""
 
 from collections.abc import Iterator
-from contextlib import contextmanager
-from urllib.parse import urlsplit
 from uuid import uuid4
 
-import psycopg
 import pytest
-from alembic import command
-from alembic.config import Config
-from minio import Minio
-from psycopg import sql
-from sqlalchemy import Engine, create_engine, make_url
+from kb_fixtures import Repos
+from runtime_resources import created, disposable_database, local_bucket, migrated_template, upgrade
+from seed_fixtures import configure_seed_copy
+from sqlalchemy import Engine
 
 from bwd.adapters.mock.ba import BaPlatformMock
+from bwd.adapters.mock.storage import MinioStorage
 from bwd.apps.bootstrap import build_ports
 from bwd.domains.collector.facade import Collector
-from bwd.kernel.settings import ROOT, Settings
+from bwd.kernel.settings import Settings
 
 
-@contextmanager
-def disposable_database() -> Iterator[Engine]:
-    settings = Settings()
-    settings.local_database()
-    url = make_url(settings.postgres_dsn)
-    name = f"bwd_test_{uuid4().hex}"
-    with psycopg.connect(settings.postgres_dsn, dbname="postgres", autocommit=True) as admin:
-        admin.execute(sql.SQL("CREATE DATABASE {} TEMPLATE template0").format(sql.Identifier(name)))
-        try:
-            url = url.set(drivername="postgresql+psycopg", database=name, query={})
-            engine = create_engine(url)
-            try:
-                with engine.connect() as conn:
-                    assert conn.exec_driver_sql("SELECT current_database()").scalar_one() == name
-                yield engine
-            finally:
-                engine.dispose()
-        finally:
-            admin.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))
+@pytest.fixture(scope="session", autouse=True)
+def run_resources():
+    yield created
+    created.verify_cleanup()
 
 
 @pytest.fixture(scope="session")
@@ -48,11 +30,24 @@ def db_factory():
 @pytest.fixture(scope="session")
 def migrated() -> Iterator[Engine]:
     with disposable_database() as engine:
-        with engine.connect() as conn:
-            config = Config(ROOT / "backend/alembic.ini")
-            config.attributes["connection"] = conn
-            command.upgrade(config, "head")
+        upgrade(engine)
         yield engine
+
+
+@pytest.fixture(scope="session")
+def migration_template():
+    with migrated_template() as name:
+        yield name
+
+
+@pytest.fixture(scope="session")
+def kb_repo_template(tmp_path_factory):
+    return Repos.build(tmp_path_factory.mktemp("kb-template"))
+
+
+@pytest.fixture
+def no_history_seed(tmp_path, monkeypatch):
+    return configure_seed_copy(tmp_path, monkeypatch)
 
 
 class MemoryStorage:
@@ -76,37 +71,20 @@ class MemoryStorage:
 
 
 @pytest.fixture
-def engine(db_factory):
-    with db_factory() as engine:
-        with engine.connect() as conn:
-            config = Config(ROOT / "backend/alembic.ini")
-            config.attributes["connection"] = conn
-            command.upgrade(config, "head")
+def engine(db_factory, migration_template):
+    with db_factory(template=migration_template) as engine:
         yield engine
 
 
 @pytest.fixture
 def demo_targets(engine, monkeypatch):
-    settings = Settings()
-    endpoint = urlsplit(settings.storage_url)
-    assert endpoint.hostname in ("localhost", "127.0.0.1", "::1")
-    client = Minio(
-        endpoint.netloc,
-        access_key=settings.storage_access_key.get_secret_value(),
-        secret_key=settings.storage_secret_key.get_secret_value(),
-        secure=endpoint.scheme == "https",
-        region=settings.storage_region,
-    )
     bucket = f"bwd-test-{uuid4().hex}"
+    settings = Settings(storage_bucket=bucket)
+    client = MinioStorage(settings).client
     monkeypatch.setenv("BWD_DATABASE_URL", engine.url.render_as_string(hide_password=False))
     monkeypatch.setenv("BWD_STORAGE_BUCKET", bucket)
-    client.make_bucket(bucket)
-    try:
+    with local_bucket(client, settings):
         yield engine, client, bucket
-    finally:
-        for item in client.list_objects(bucket, recursive=True):
-            client.remove_object(bucket, item.object_name)
-        client.remove_bucket(bucket)
 
 
 @pytest.fixture

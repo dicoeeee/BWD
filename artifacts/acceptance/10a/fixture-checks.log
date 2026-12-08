@@ -1,0 +1,15 @@
+cd backend && uv run --locked pytest -q -svv tests/test_demo_seed.py::test_repeat_seed_and_reset_touch_only_managed_main tests/test_demo_seed.py::test_seed_completes_partial_history_without_overwriting_archived_fields
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+tests/test_demo_seed.py::test_repeat_seed_and_reset_touch_only_managed_main cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py
+Seed OK: 4 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; demo-gate-09 PENDING_REVIEW
+PASSED
+tests/test_demo_seed.py::test_seed_completes_partial_history_without_overwriting_archived_fields PASSED
+
+============================== 2 passed in 56.38s ==============================

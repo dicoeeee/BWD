@@ -41,8 +41,7 @@ def serve(settings):
             assert not thread.is_alive()
 
 
-def test_seeded_http_smoke(demo_targets, tmp_path, monkeypatch):
-    monkeypatch.setenv("BWD_DEMO_GIT_DIR", str(tmp_path / "repos"))
+def test_seeded_http_smoke(demo_targets, no_history_seed, monkeypatch):
     seed = subprocess.run(["make", "seed"], cwd=ROOT, capture_output=True, text=True, check=True)
     print(seed.stdout.strip())
     settings = Settings()

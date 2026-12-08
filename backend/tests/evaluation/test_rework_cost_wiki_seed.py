@@ -78,10 +78,10 @@ def test_wiki_receipts_accept_tool_fields_and_reject_blank_identifiers(
 
 
 def test_demo_reset_restores_only_the_demo_gate_review(
-    eval_client, demo_targets, tmp_path, monkeypatch
+    no_history_eval_client, demo_targets
 ):
     engine, _, _ = demo_targets
-    monkeypatch.setenv("BWD_DEMO_GIT_DIR", str(tmp_path))
+    eval_client = no_history_eval_client
     seed = [sys.executable, str(ROOT / "scripts/seed_demo.py")]
     subprocess.run(seed, cwd=ROOT, check=True)
     api = "/api/v1/eval"

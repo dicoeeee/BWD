@@ -9,6 +9,7 @@ from pathlib import Path
 from uuid import uuid4
 
 import pytest
+from runtime_resources import local_bucket
 
 from bwd.apps.bootstrap import build_ports
 from bwd.kernel.db import Base
@@ -16,20 +17,20 @@ from bwd.kernel.settings import Settings
 
 
 @pytest.fixture
-def ports(tmp_path: Path):
-    return build_ports(Settings(demo_git_dir=tmp_path, storage_bucket=f"bwd-test-{uuid4().hex}"))
+def contract_settings(tmp_path: Path):
+    return Settings(demo_git_dir=tmp_path, storage_bucket=f"bwd-test-{uuid4().hex}")
 
 
 @pytest.fixture
-def storage(ports) -> Iterator:
+def ports(contract_settings):
+    return build_ports(contract_settings)
+
+
+@pytest.fixture
+def storage(ports, contract_settings) -> Iterator:
     store = ports.storage
-    store.client.make_bucket(store.bucket)
-    try:
+    with local_bucket(store.client, contract_settings):
         yield store
-    finally:
-        for obj in store.client.list_objects(store.bucket, recursive=True):
-            store.client.remove_object(store.bucket, obj.object_name)
-        store.client.remove_bucket(store.bucket)
 
 
 @pytest.fixture(scope="module")

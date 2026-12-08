@@ -1,4 +1,3 @@
-import shutil
 import subprocess
 import sys
 
@@ -15,11 +14,8 @@ API = "/api/v1/kb"
 
 
 @pytest.fixture
-def kb(demo_targets, tmp_path, monkeypatch):
+def kb(demo_targets, no_history_seed):
     engine, _, _ = demo_targets
-    fixtures = shutil.copytree(ROOT / "fixtures", tmp_path / "fixtures")
-    monkeypatch.setenv("BWD_FIXTURES_DIR", str(fixtures))
-    monkeypatch.setenv("BWD_DEMO_GIT_DIR", str(tmp_path / "bare"))
     return build_kb(Settings(), engine=engine)
 
 

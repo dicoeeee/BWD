@@ -2,7 +2,7 @@
 
 - **Milestone**: M4 (Engineering Efficiency Checkpoint — inserted after `10`, before `11`; `01`–`16` numbering unchanged)
 - **Blocked by**: `10: Workbench Attribution Cards, Fingerprint Reuse & Scheme-3 Pattern Library` (`main@32a4c80`)
-- **Status**: `ready-for-agent`
+- **Status**: `done`
 - **Context to Read**: `AGENTS.md`, `Makefile`, `backend/pyproject.toml`, `backend/tests/conftest.py`, `backend/tests/kb_fixtures.py`, `backend/tests/contracts/conftest.py`, `backend/tests/test_demo_seed.py`, `backend/tests/workbench/test_rework_seed.py`, `backend/tests/kb/test_seed_baseline.py`, `backend/tests/kb/test_seeded_tool_smoke.py`, `backend/tests/evaluation/test_rework_cost_wiki_seed.py`, `backend/tests/evaluation/test_demo_pool.py`
 
 ## Baseline (Frozen on Signed-Off Ticket `10` · `main@32a4c80`)
@@ -53,16 +53,22 @@ Optimize backend test setup/fixture runtime with **zero new third-party dependen
 - Do **NOT** delete, skip, or weaken any existing test assertion.
 
 ## Acceptance Criteria & Verification Scenarios
-- [ ] **1:1 Node-ID Parity**: Every baseline test node ID from `main@32a4c80` (`772 passed, 1 skipped`, same unique skip identity & reason) is present and passes; newly added `10a` self-checks are reported separately.
-- [ ] **Exact Full-Seed & Migration Coverage**: Retained full 363-task seed test executes via real `make seed` and explicitly asserts `363` tasks, `409` rounds, `363` MRs, 5-week counts, `49` KB members, `8` patterns, `363` attribution cards, `5×20` sampled cards, `96` frozen eval samples, and `demo-gate-09 == PENDING_REVIEW`; `make db-migrate` passes.
-- [ ] **Template & Cleanup Self-Checks**:
+- [x] **1:1 Node-ID Parity**: Every baseline test node ID from `main@32a4c80` (`772 passed, 1 skipped`, same unique skip identity & reason) is present and passes; newly added `10a` self-checks are reported separately.
+- [x] **Exact Full-Seed & Migration Coverage**: Retained full 363-task seed test executes via real `make seed` and explicitly asserts `363` tasks, `409` rounds, `363` MRs, 5-week counts, `49` KB members, `8` patterns, `363` attribution cards, `5×20` sampled cards, `96` frozen eval samples, and `demo-gate-09 == PENDING_REVIEW`; `make db-migrate` passes.
+- [x] **Template & Cleanup Self-Checks**:
   - Cloned DB asserts `current_database()`, Alembic `head`, `23 public + 4 legacy_eval` tables (excl. `alembic_version`), empty business rows, and extensions `vector` + `pg_trgm`;
   - Teardown leaves zero leaked DBs/buckets from the current run's registry (tested across migration failure, `KeyboardInterrupt`, and 2 concurrent pytest processes) and leaves working DB untouched;
   - Two copied `Repos` verify `A` mutating/pushing leaves `B` and the session template refs/content/permissions untouched, with no remote URL/alternates pointing at the template;
   - MinIO batch helper verifies empty bucket, multi-batch (`> 1,000` mocked/unit or batch boundary), and partial delete failure surfacing bucket/key/code.
-- [ ] **Measured Speedup Report**: Save before/after `--durations=0 --durations-min=0 -rs` + domain breakdown + outer wall-clock comparison in `artifacts/acceptance/10a/README.md`. Because the ~10 retained full-seed calls set a real floor, target eliminating all avoidable fixture overhead (**stretch goal `≤ 150s`**; report exact remaining top bottlenecks if higher rather than hard-promising `≤ 90s` before measuring).
-- [ ] **Diff & Guardrails**: `git diff` touches only test files/fixtures, `tasks/10a`, `tasks/STATUS.md`, and `artifacts/acceptance/10a/`; `make arch-check` passes.
+- [x] **Measured Speedup Report**: Save before/after `--durations=0 --durations-min=0 -rs` + domain breakdown + outer wall-clock comparison in `artifacts/acceptance/10a/README.md`. Because the ~10 retained full-seed calls set a real floor, target eliminating all avoidable fixture overhead (**stretch goal `≤ 150s`**; report exact remaining top bottlenecks if higher rather than hard-promising `≤ 90s` before measuring).
+- [x] **Diff & Guardrails**: `git diff` touches only test files/fixtures, `tasks/10a`, `tasks/STATUS.md`, and `artifacts/acceptance/10a/`; `make arch-check` passes.
 
 ## Mandatory Codex Deliverables
 1. `artifacts/acceptance/10a/README.md` containing baseline vs optimized wall-clock + domain breakdown, baseline vs optimized node-ID diff summary, and command logs.
 2. Submit `10a` as `in_review` in this ticket and `tasks/STATUS.md` and stop for acceptance (do NOT commit, mark `done`, or start Ticket `11`).
+
+## 2026-12-08 签收记录
+
+基线 `main@ee7f685`（零业务代码、零依赖、零表结构/契约改动）。全量 `make test` 外层墙钟从 **713.89s 降至 413.53s（-300.36s / -42.1%）**；Codex `/tmp` 独立复验 `439.62s`（`782 passed, 1 skipped`）、**773/773** 基线 node ID 与 **1,529/1,529** 显式断言逐项通过。随后按 Codex 复验的 2 项资源清理意见完成 `runtime_resources.py` 收口微调（建库/建桶前先登记进 `try/finally` 防 `SIGINT` 窗口漏登；正常退出恢复普通 `DROP DATABASE IF EXISTS` 保留 `ObjectInUse` 连接泄漏检测，异常/中断路径用 `WITH (FORCE)` 兜底），新增 3 项自检并通过增量实跑：`make arch-check` 全过、`tests/runtime` **13 passed (9.69s)**、`tests/db + test_weekly + test_finding_review` **92 passed (8.31s)**，总收集节点 **786**（773 基线 + 13 运行时自检）。
+
+[验收报告与收口记录](../artifacts/acceptance/10a/README.md) · [逐例对照](../artifacts/acceptance/10a/node-parity.tsv) · [改动清单](../artifacts/acceptance/10a/files.txt)
