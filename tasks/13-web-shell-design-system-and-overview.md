@@ -30,7 +30,7 @@ Build the shared high-craft frontend foundation (`web/src/lib/`, `web/src/api/`,
 
 ## Mandatory Codex Deliverables
 1. `make web-verify` + `make arch-check` full pass logs.
-2. **6 Playwright screenshots saved in `artifacts/acceptance/13-web-shell-overview-audit/`**:
+2. **6 Playwright screenshots saved in `artifacts/acceptance/13-web-shell-overview-audit/`** *(captured against real local backend + seeded DB — follow `web/DESIGN_SYSTEM.md §5`: no `page.route()` mocking on `01`–`06`; put rework `before-*.png` vs `after-*.png` in `rework-N/`; optional simulated extreme states named `mock-*.png` only)*:
    - `01-main-light.png` & `02-main-dark.png` (`1440×900`, Menu ① Overview)
    - `03-interactive-overview-filtered.png` (Menu ① filtered chart / release switch state)
    - `04-interactive-audit-drawer.png` (Menu ⑤ with multi-round 4-layer task drawer + human Diff open)

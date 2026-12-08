@@ -106,11 +106,14 @@ Every frontend ticket (`13`–`16`) must include a Playwright spec under `web/e2
    - `pageerror` (uncaught exceptions) count === `0`
    - Network responses with HTTP status `>= 500` count === `0` (preserve raw listener counts without suppressing errors)
    - All visible charts / AntV G6 canvases have non-zero bounding box (`width > 100 && height > 100`); for G6 graphs, explicitly wait for layout settle & `document.fonts.ready`, assert rendered node count > 0 (including two same-ID nodes across shared & product repos), assert clicking a specific edge displays its declaration file, and assert only 1 main canvas exists after toggling Light ↔ Dark themes.
-2. **Mandatory 6 Screenshot Deliverables** (every frontend ticket `13`–`16` saves **6 PNGs** under `artifacts/acceptance/<ticket-slug>/` using the exact slot prefix `01`–`06` and descriptive filename defined in that ticket):
+2. **Mandatory 6 Screenshot Deliverables** (every frontend ticket `13`–`16` saves **6 PNGs** under `artifacts/acceptance/<ticket-slug>/` using the exact slot prefix `01`–`06` and descriptive filename defined in that ticket — **MUST be captured against the real local backend + seeded database; `page.route()` tampering with business responses is strictly forbidden for `01`–`06`**):
    - `01-main-light.png` (`1440×900`, Light mode, seeded realistic data)
    - `02-main-dark.png` (`1440×900`, Dark mode)
    - `03-interactive-<state1>.png` (key interactive state #1 specified by the ticket)
    - `04-interactive-<state2>.png` (key interactive state #2 specified by the ticket)
    - `05-empty-state.png` (real empty filter/query result proving graceful empty state without triggering HTTP 500)
    - `06-embed-mode.png` (`?embed=1` verifying sidebar & top bar hidden while main workspace renders cleanly)
-3. **Self-Review Requirement**: Codex must verify layout bounding boxes, zero horizontal overflow at `1440×900`, and inspect generated screenshots before marking the ticket `in_review` for 3-way acceptance.
+3. **Rework / Bug-Fix & Optional Extreme-State Screenshots**:
+   - **Rework / UI bug fixes**: save **`before-*.png` vs `after-*.png`** comparison pairs under `artifacts/acceptance/<ticket-slug>/rework-N/`.
+   - **Optional simulated API states**: Playwright route mocking may be used ONLY for hard-to-trigger extreme UI states (e.g., `403`, `409` conflict, `500`/offline error, loading skeleton, extreme text overflow, or zero-denominator views); save strictly under **`mock-*.png`**, explicitly label `"simulated API response — UI presentation only"` in `README.md`, and **NEVER substitute for `01`–`06` real-backend screenshots**.
+4. **Self-Review Requirement**: Codex must verify layout bounding boxes, zero horizontal overflow at `1440×900`, and inspect generated screenshots before marking the ticket `in_review` for 3-way acceptance.

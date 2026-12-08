@@ -29,7 +29,7 @@ Implement Menu ③ `Skill 演进工作台` (`web/src/features/workbench/`), dire
 
 ## Mandatory Codex Deliverables
 1. `make web-verify` + `make arch-check` full pass logs.
-2. **6 Playwright screenshots saved in `artifacts/acceptance/15-web-workbench/`**:
+2. **6 Playwright screenshots saved in `artifacts/acceptance/15-web-workbench/`** *(captured against real local backend + seeded DB — follow `web/DESIGN_SYSTEM.md §5`: no `page.route()` mocking on `01`–`06`; put rework `before-*.png` vs `after-*.png` in `rework-N/`; optional simulated extreme states named `mock-*.png` only)*:
    - `01-main-light.png` & `02-main-dark.png` (`1440×900`, Pattern Library)
    - `03-interactive-proposal-diff-spec-review.png` (Split Git Diff + `NEEDS_SPEC_REVIEW` clause confirmation; Profile disposition-change banner & affected eval samples asserted in Playwright if seeded on a separate proposal)
    - `04-interactive-audit-sampling.png` (Weekly 15–20 attribution audit queue)

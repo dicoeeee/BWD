@@ -29,7 +29,7 @@ Implement Menu ④ `评测与发布中心` (`web/src/features/evaluation/`), com
 
 ## Mandatory Codex Deliverables
 1. `make web-verify` + `make arch-check` + `make test` full end-to-end pass logs.
-2. **6 Playwright screenshots saved in `artifacts/acceptance/16-web-eval-release/`**:
+2. **6 Playwright screenshots saved in `artifacts/acceptance/16-web-eval-release/`** *(captured against real local backend + seeded DB — follow `web/DESIGN_SYSTEM.md §5`: no `page.route()` mocking on `01`–`06`; put rework `before-*.png` vs `after-*.png` in `rework-N/`; optional simulated extreme states named `mock-*.png` only)*:
    - `01-main-light.png` & `02-main-dark.png` (`1440×900`, Paired Gate Report + 5-state replay + Policy Migration)
    - `03-interactive-tag-picker-capacity.png` (Sub-tab 1 multi-tag picker with live `paired_runs / total_executions / container-hours`; Sub-tab 2 Coverage Heatmap asserted separately in Playwright)
    - `04-interactive-pending-manual-confirm.png` (`PENDING_MANUAL_CONFIRM` 2×2 release decision modal over background 2-week live observation trend explicitly selecting historical activated `rel-002` with `release_id` labeled)

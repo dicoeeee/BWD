@@ -27,7 +27,7 @@ Implement Menu ② `知识与案例库` (`web/src/features/kb/`) and the reusabl
 
 ## Mandatory Codex Deliverables
 1. `make web-verify` + `make arch-check` full pass logs.
-2. **6 Playwright screenshots saved in `artifacts/acceptance/14-web-kb-graph-wiki/`**:
+2. **6 Playwright screenshots saved in `artifacts/acceptance/14-web-kb-graph-wiki/`** *(captured against real local backend + seeded DB — follow `web/DESIGN_SYSTEM.md §5`: no `page.route()` mocking on `01`–`06`; put rework `before-*.png` vs `after-*.png` in `rework-N/`; optional simulated extreme states named `mock-*.png` only)*:
    - `01-main-light.png` & `02-main-dark.png` (`1440×900`, KB Search + AntV G6 v5 Graph with Combo boxes)
    - `03-interactive-graph-edge-and-drawer.png` (Edge property popover showing `cross_links.yaml` + right Markdown drawer open)
    - `04-interactive-wiki-3col-conflict.png` (Wiki migration 3-column conflict review)
