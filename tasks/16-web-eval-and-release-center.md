@@ -34,4 +34,4 @@ Implement Menu ④ `评测与发布中心` (`web/src/features/evaluation/`), com
    - `04-interactive-pending-manual-confirm.png` (`PENDING_MANUAL_CONFIRM` release decision modal + 2-week live dashboard)
    - `05-empty-state.png` (real empty tag-filter query result on Eval Dataset tab, zero HTTP 500)
    - `06-embed-mode.png` (`/evaluation?embed=1`)
-3. Update `tasks/STATUS.md` marking `16` as `done` (local mock full-stack build complete; ready for Enterprise Rollout Sign-Offs!).
+3. Submit `16` as `in_review` in this ticket and `tasks/STATUS.md` (with screenshot paths) and stop for three-way acceptance (once signed off, local mock full-stack build is complete and ready for Enterprise Rollout Sign-Offs).

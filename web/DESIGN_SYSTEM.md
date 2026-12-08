@@ -49,7 +49,7 @@ Every route renders inside `web/src/app/Shell.tsx`:
   3. `Skill 演进工作台` (`/workbench`, sub-tabs: 问题模式库 / 待审建议 / 企业配置浏览 / 归因抽检)
   4. `评测与发布中心` (`/evaluation`, sub-tabs: 对比评测与门禁 / 评测集管理 / 发布与回滚记录)
   5. `任务与证据审计` (`/audit`)
-- **Slim top bar (`48px`)**: current breadcrumb, active `release_id` pill (clickable jump to release detail), theme toggle (`Light/Dark`), and global environment badge (`MOCK MODE` amber pill when `/readyz` reports mock adapters — clicking it opens a compact **Demo Scenario Popover** bound to `/api/v1/dev/mock-faults` so presenters can toggle Platform A fault modes live for `PENDING_MANUAL_CONFIRM` demos; hidden completely in enterprise mode).
+- **Slim top bar (`48px`)**: current breadcrumb, active `release_id` pill (clickable jump to release detail / Menu ④ route), theme toggle (`Light/Dark`), and global environment badge (`MOCK MODE` amber pill shown strictly when `/readyz` reports `mock_faults_enabled: true` — clicking it opens a compact **Demo Scenario Popover** bound to `/api/v1/dev/mock-faults` so presenters can toggle Platform A fault modes live for `PENDING_MANUAL_CONFIRM` demos without clobbering `eval_fast_demo_mode`; hidden completely when `mock_faults_enabled` is false).
 - **`?embed=1` Mode**: When URL search param `embed=1` is present, hide sidebar and top bar cleanly, keep full page padding (`16px`), drawer interactions, and theme tokens intact.
 - **Standard Page Skeleton**:
   1. Page Header (title + 1-line subtitle + right-aligned primary actions)
@@ -88,7 +88,7 @@ Encapsulate `@antv/g6` behind a single clean React component taking `{ nodes, ed
     - Top-right mini floating toolbar: Fit View, Zoom +/-, Layout switch (`Force 力导向` default for v1.0 / `Dagre 层次` preview), Node-Type Legend filter.
 
 ### 4.2 Git Diff Viewer (`web/src/components/diff/GitDiffPanel.tsx` — Built in Ticket 13, Reused in 14 & 15)
-- Powered by `@git-diff-view/react` with **explicitly bundled Shiki highlighter & language grammars** (Markdown, YAML, JSON, Java, Python, C/C++, Shell, Diff) for offline air-gapped builds, synchronized to Light/Dark theme.
+- Powered by `@git-diff-view/react` with **explicitly bundled Shiki highlighter & language grammars** (Markdown, YAML, JSON, XML [for `pom.xml`, or explicit local plain-text fallback], Java, Python, C/C++, Shell, Diff) for offline air-gapped builds, synchronized to Light/Dark theme.
 - Always provide toolbar toggle for **Split（分栏） / Unified（单栏）**, file jump list for multi-file diffs, and copy-path button.
 
 ### 4.3 ECharts Wrapper (`web/src/components/charts/EChartBox.tsx`)
@@ -113,4 +113,4 @@ Every frontend ticket (`13`–`16`) must include a Playwright spec under `web/e2
    - `04-interactive-<state2>.png` (key interactive state #2 specified by the ticket)
    - `05-empty-state.png` (real empty filter/query result proving graceful empty state without triggering HTTP 500)
    - `06-embed-mode.png` (`?embed=1` verifying sidebar & top bar hidden while main workspace renders cleanly)
-3. **Self-Review Requirement**: Codex must verify layout bounding boxes, zero horizontal overflow at `1440×900`, and inspect generated screenshots before marking the ticket `done`.
+3. **Self-Review Requirement**: Codex must verify layout bounding boxes, zero horizontal overflow at `1440×900`, and inspect generated screenshots before marking the ticket `in_review` for 3-way acceptance.

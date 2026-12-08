@@ -35,4 +35,4 @@ Implement Menu ③ `Skill 演进工作台` (`web/src/features/workbench/`), dire
    - `04-interactive-audit-sampling.png` (Weekly 15–20 attribution audit queue)
    - `05-empty-state.png` (real empty filter query result on Pattern Library, zero HTTP 500)
    - `06-embed-mode.png` (`/workbench?embed=1`)
-3. Update `tasks/STATUS.md` marking `15` as `done` with screenshot paths.
+3. Submit `15` as `in_review` in this ticket and `tasks/STATUS.md` (with screenshot paths) and stop for three-way acceptance.
