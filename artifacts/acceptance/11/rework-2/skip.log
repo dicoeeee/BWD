@@ -1,0 +1,6 @@
+make test PYTEST_ARGS='-rs tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data'
+cd backend && uv run --locked pytest -q -rs tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data
+s                                                                        [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/contracts/test_agent_runtime.py:243: BWD_RUN_LIVE_ICODE_SMOKE=1
+1 skipped in 0.01s

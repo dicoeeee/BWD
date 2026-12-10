@@ -1,0 +1,26 @@
+make openapi
+pnpm --dir web install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 350ms using pnpm v10.33.0
+cd backend && uv run --locked python ../scripts/export_openapi.py
+contracts/api/openapi.json
+pnpm --dir web openapi
+
+> bwd-web@0.1.0 openapi /Users/zhujiayi/personal/01_program/02_innersource/BWD/web
+> openapi-typescript ../contracts/api/openapi.json -o src/api/schema.d.ts
+
+✨ openapi-typescript 7.10.1
+🚀 ../contracts/api/openapi.json → src/api/schema.d.ts [120.6ms]
+
+Compared with git show 4691a70:contracts/api/openapi.json
+GET /api/v1/workbench/configs
+POST /api/v1/workbench/pipeline/run
+GET /api/v1/workbench/proposals
+POST /api/v1/workbench/proposals
+POST /api/v1/workbench/proposals/{proposal_id}/review
+GET /api/v1/workbench/s8b/receipts
+POST /api/v1/workbench/s8b/verify
+46/46 existing HTTP operations identical. 130/130 prior schema names retained; sole prior schema difference is the BatchSubmit description.
+Standard batch runtime admission now requires the real passed S8b evidence specified in Ticket 11.

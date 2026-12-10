@@ -2,16 +2,15 @@
 
 import argparse
 import json
-import os
-import shutil
-import subprocess
 from pathlib import Path
-from tempfile import TemporaryDirectory, gettempdir
+from tempfile import gettempdir
 from typing import Any
 from urllib.parse import quote, urlsplit
 
 from seed_eval import seed_eval
 from seed_gate import seed_gate
+from seed_git import STAMP, check_repo, prepare_repo
+from seed_proposals import seed_proposals
 from seed_workbench import seed_workbench
 from sqlalchemy import Connection, delete, exists, func, select, update
 from sqlalchemy.dialects.postgresql import insert
@@ -46,90 +45,9 @@ REPOSITORIES = {
     "bwd-kb-alpha": "kb_repos/bwd-kb-alpha",
     "bwd-kb-beta": "kb_repos/bwd-kb-beta",
     "mini_skill_repo": "mini_skill_repo",
+    "enterprise-configs": "enterprise_configs",
 }
 PRODUCTS = ("alpha", "beta", "gamma")
-STAMP = "2026-12-01T00:00:00Z"
-
-
-def git(*args: str | Path, check: bool = True) -> subprocess.CompletedProcess[str]:
-    # Keep the fixture commit reproducible, independent of the user's Git identity and hooks.
-    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-    env.update(
-        GIT_CONFIG_GLOBAL=os.devnull,
-        GIT_CONFIG_NOSYSTEM="1",
-        GIT_AUTHOR_DATE=STAMP,
-        GIT_COMMITTER_DATE=STAMP,
-    )
-    return subprocess.run(
-        [
-            "git",
-            "-c",
-            "user.name=BWD Demo",
-            "-c",
-            "user.email=demo@localhost",
-            "-c",
-            f"core.hooksPath={os.devnull}",
-            *args,
-        ],
-        check=check,
-        capture_output=True,
-        text=True,
-        env=env,
-    )
-
-
-def check_repo(path: Path) -> None:
-    if not path.is_symlink() and not path.exists():
-        return
-    marker = git("--git-dir", path, "config", "--local", "--get", "bwd.demoManaged", check=False)
-    bare = git("--git-dir", path, "rev-parse", "--is-bare-repository", check=False)
-    if path.is_symlink() or marker.stdout.strip() != "true" or bare.stdout.strip() != "true":
-        raise ValueError(f"Expected a BWD-managed bare demo repository at {path}")
-    main = git("--git-dir", path, "symbolic-ref", "--quiet", "refs/heads/main", check=False)
-    if main.returncode == 0:
-        raise ValueError(f"Demo main must not redirect to another ref: {path}")
-
-
-def prepare_repo(source: Path, path: Path, reset: bool) -> str:
-    with TemporaryDirectory(dir=path.parent) as staging:
-        work = Path(staging) / "work"
-        shutil.copytree(source, work, ignore=shutil.ignore_patterns(".DS_Store", "__pycache__"))
-        git("init", "--template=", "--initial-branch=main", work)
-        git("-C", work, "add", "--all")
-        git("-C", work, "commit", "-m", f"Seed {source.name}")
-        sha = git("-C", work, "rev-parse", "HEAD").stdout.strip()
-        target = path if path.exists() else Path(staging) / "new.git"
-        if target != path:
-            git("init", "--bare", "--template=", "--initial-branch=main", target)
-            git("--git-dir", target, "config", "bwd.demoManaged", "true")
-        main = git(
-            "--git-dir",
-            target,
-            "show-ref",
-            "--verify",
-            "--quiet",
-            "refs/heads/main",
-            check=False,
-        )
-        if main.returncode not in (0, 1):
-            main.check_returncode()
-        # Pin the fixture tree even when a maintainer has since edited demo main.
-        refs = ["+refs/heads/main:refs/bwd/seed"]
-        if reset or main.returncode == 1:
-            refs.append("+refs/heads/main:refs/heads/main")
-        git(
-            "--git-dir",
-            target,
-            "fetch",
-            "--atomic",
-            "--no-tags",
-            "--no-write-fetch-head",
-            work,
-            *refs,
-        )
-        if target != path:
-            target.rename(path)
-        return sha
 
 
 def check_config(settings: Settings) -> None:
@@ -139,7 +57,12 @@ def check_config(settings: Settings) -> None:
         raise ValueError("Demo collector replay requires mock BA and Code Host")
     if settings.adapter_modes["eval_service"] != "mock":
         raise ValueError("Demo dataset requires the local mock evaluation service")
-    if settings.local_database() in ("postgres", "template0", "template1", "bwd_migrate_test"):
+    if settings.local_database() in (
+        "postgres",
+        "template0",
+        "template1",
+        "bwd_migrate_test",
+    ):
         raise ValueError("Expected a local demo database")
     if settings.adapter_modes["storage"] != "minio" or urlsplit(
         settings.storage_url
@@ -314,7 +237,8 @@ def seed(settings: Settings, reset: bool) -> None:
                 keys = [*history, *originals]
                 rounds, mrs, weeks = collector_counts(db, keys)
                 board = build_workbench(
-                    settings.model_copy(update={"agent_runtime_adapter": "stub"}), engine=engine
+                    settings.model_copy(update={"agent_runtime_adapter": "stub"}),
+                    engine=engine,
                 )
                 demo_patterns = {row["pattern_id"] for row in patterns}
                 seed_workbench(db, board, keys, demo_patterns, reset=reset)
@@ -339,17 +263,23 @@ def seed(settings: Settings, reset: bool) -> None:
             distribution = conn.execute(
                 select(KbSnapshotBlob.node_type, func.count())
                 .where(KbSnapshotBlob.snapshot_id == snapshot.snapshot_id)
-                .group_by(KbSnapshotBlob.node_type).order_by(KbSnapshotBlob.node_type)
+                .group_by(KbSnapshotBlob.node_type)
+                .order_by(KbSnapshotBlob.node_type)
             )
             counts = {row[0]: row[1] for row in distribution}
             evaluation = build_evaluation(settings, engine=engine)
             size = seed_eval(
-                evaluation.service, storage, settings.fixtures_dir,
-                settings.eval_cross_scenario_tag, reset=reset,
+                evaluation.service,
+                storage,
+                settings.fixtures_dir,
+                settings.eval_cross_scenario_tag,
+                reset=reset,
             )
-            gate = seed_gate(
-                evaluation, settings.fixtures_dir, reset_connection=conn if reset else None
-            )
+            proof = seed_proposals(settings, conn, engine, reset)
+        # Dispatch only after the candidate receipt and its proposal bindings are durable.
+        with engine.begin() as conn:
+            conn.exec_driver_sql("SELECT pg_advisory_xact_lock(hashtext('bwd:seed'))")
+            gate = seed_gate(evaluation, settings.fixtures_dir, proof, conn, reset=reset)
     finally:
         engine.dispose()
     print(
@@ -358,7 +288,8 @@ def seed(settings: Settings, reset: bool) -> None:
         f"{len(weeks)} UTC weeks {weeks}, {len(patterns)} patterns, "
         f"{objects} original fixture objects plus archived collector evidence; "
         f"ready KB snapshot {snapshot.snapshot_id}, {len(commits)} repositories, "
-        f"{sum(counts.values())} members {counts}; ds-v1.0: {size} frozen eval samples; {gate}"
+        f"{sum(counts.values())} members {counts}; ds-v1.0: {size} frozen eval samples; "
+        f"S8b {proof.receipt_id} {proof.candidate_tag}; {gate}"
     )
 
 

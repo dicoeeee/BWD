@@ -6,6 +6,7 @@ from copy import deepcopy
 
 import pytest
 from eval_fixtures import sample
+from s8_fixtures import bind
 
 from bwd.kernel.digests import compute_tree_digest
 from bwd.kernel.settings import ROOT
@@ -30,7 +31,9 @@ from bwd.kernel.settings import ROOT
         "jsonb-negative-zero",
     ],
 )
-def test_batch_replay_checks_nested_json_values(eval_client, arm, original, replacement):
+def test_batch_replay_checks_nested_json_values(
+    verified_candidate, eval_client, arm, original, replacement
+):
     api = "/api/v1/eval"
     sample_body = sample("replay", status="active").model_dump(mode="json")
     assert eval_client.post(f"{api}/samples", json=sample_body).is_success
@@ -47,6 +50,7 @@ def test_batch_replay_checks_nested_json_values(eval_client, arm, original, repl
         "baseline_skill_ref": skill.copy(),
         "candidate_skill_ref": skill.copy(),
     }
+    body = bind(body, verified_candidate)
     ref = f"{arm}_skill_ref"
     config = {"options": [{"value": original, "name": "strict"}], "platform": "mock"}
     body[ref]["skill_download_config"] = config
@@ -79,8 +83,9 @@ def test_batch_replay_checks_nested_json_values(eval_client, arm, original, repl
             "repeat_idx": 1,
             "product_id": "alpha",
             "idempotency_key": key,
-            "expected_enterprise_bundle_sha256": digest,
-            "skill_download_config": config,
+            "expected_enterprise_bundle_sha256": first.json()[ref]["enterprise_bundle_sha256"],
+            "bwd_snapshot_id": first.json()[arm + "_snapshot_id"],
+            "skill_download_config": first.json()[ref]["skill_download_config"],
         },
     )
     assert trial.status_code == 200, trial.text

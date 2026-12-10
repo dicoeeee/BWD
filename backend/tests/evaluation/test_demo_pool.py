@@ -66,6 +66,12 @@ def test_seeded_pool_and_fast_batch(no_history_eval_client):
         "is_standard_release": True,
         "rules": [{"filters": {"custom_tags": "cross_scenario"}}],
     }
+    (receipt,) = client.get("/api/v1/workbench/s8b/receipts").json()
+    data.update(
+        candidate_skill_ref={k: receipt[k] for k in skill},
+        candidate_snapshot_id=receipt["candidate_snapshot_id"],
+        s8b_receipt_id=receipt["receipt_id"],
+    )
     start = time.monotonic()
     manifest = post("/batches", data)
     detail = client.get(base + "/batches/seed-check").json()

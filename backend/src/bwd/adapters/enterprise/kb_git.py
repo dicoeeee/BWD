@@ -1,3 +1,5 @@
+from collections.abc import Sequence
+from contextlib import AbstractContextManager
 from pathlib import Path
 
 from bwd.ports.kb_git import (
@@ -10,6 +12,20 @@ from bwd.ports.kb_git import (
 
 
 class EnterpriseGit:
+    def open_worktree(self, repo_id: str, ref: str) -> AbstractContextManager[Path]:
+        raise NotImplementedError("EnterpriseGit is not configured")
+
+    def verified_enterprise_commit(
+        self, skill_repo: str, skill_commit: str, enterprise_repo: str, enterprise_ref: str
+    ) -> str:
+        raise NotImplementedError("EnterpriseGit is not configured")
+
+    def apply_diff(self, tree: Path, diff: str, allowed: Sequence[str]) -> str:
+        raise NotImplementedError("EnterpriseGit is not configured")
+
+    def commit_files(self, tree: Path, paths: Sequence[str], message: str) -> str:
+        raise NotImplementedError("EnterpriseGit is not configured")
+
     def resolve_commit(self, repo_id: str, ref: str) -> str:
         raise NotImplementedError("EnterpriseGit is not configured")
 

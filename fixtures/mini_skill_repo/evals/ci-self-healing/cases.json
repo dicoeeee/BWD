@@ -1,1 +1,2 @@
-[{"id":"MINI-001","behavior_id":"VERIFY-001","failure":"JDK release version mismatch"}]
+[{"id":"MINI-001","behavior_id":"VERIFY-001","failure":"JDK release version mismatch"},
+ {"id":"MINI-002","behavior_id":"ENTRY-001","failure":"Confirm build tool and module before verification"}]

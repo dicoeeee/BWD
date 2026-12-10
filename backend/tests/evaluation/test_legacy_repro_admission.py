@@ -5,6 +5,7 @@ from urllib.parse import urlsplit
 
 import pytest
 from eval_fixtures import sample
+from s8_fixtures import bind
 from sqlalchemy.orm import Session
 
 from bwd.kernel.digests import compute_tree_digest
@@ -18,7 +19,7 @@ API = "/api/v1/eval"
     "scenario", ["wrong-command", "wrong-fingerprint", "missing-input", "valid"]
 )
 def test_legacy_timestamp_requires_replay_of_exact_migration_baseline(
-    eval_client, demo_targets, scenario
+    verified_candidate, eval_client, demo_targets, scenario
 ):
     engine, store, bucket = demo_targets
     key = "legacy-production"
@@ -69,7 +70,7 @@ def test_legacy_timestamp_requires_replay_of_exact_migration_baseline(
         candidate_skill_ref=skill,
     )
     preview = eval_client.post(f"{API}/samples/query", json=query)
-    batch = eval_client.post(f"{API}/batches", json=submission)
+    batch = eval_client.post(f"{API}/batches", json=bind(submission, verified_candidate))
     detail = eval_client.get(f"{API}/batches/legacy-stamp")
     if scenario == "valid":
         assert preview.status_code == batch.status_code == detail.status_code == 200

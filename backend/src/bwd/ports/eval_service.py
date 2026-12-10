@@ -3,7 +3,7 @@ from collections.abc import Mapping, Sequence
 from datetime import datetime
 from typing import Protocol, Self
 
-from pydantic import AliasChoices, Field, field_validator, model_validator
+from pydantic import AliasChoices, ConfigDict, Field, field_validator, model_validator
 
 from bwd.kernel.dtos import HostVerificationReceipt, Sha256
 from bwd.kernel.enums import (
@@ -126,6 +126,9 @@ class EvalHeatmapResponse(Record):
 
 
 class SampleTagRule(Record):
+    # These same filter objects are accepted in a query and returned on a proposal.
+    model_config = ConfigDict(json_schema_mode_override="validation")
+
     filters: JsonObject = Field(default_factory=dict, validate_default=True)
     repeats: int = Field(default=1, ge=1)
 

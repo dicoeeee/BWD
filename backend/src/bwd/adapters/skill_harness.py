@@ -1,8 +1,11 @@
 """Local offline harness CLI shared by mini_fixture and real_repo."""
 
 import json
+import os
+import re
 import subprocess
 import sys
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
@@ -12,7 +15,11 @@ from bwd.ports.skill_harness import S8HarnessRawResult
 
 
 def run_suite(
-    worktree: Path, sealed: Path, output: Path, args: tuple[str, ...] = ()
+    worktree: Path,
+    sealed: Path,
+    output: Path,
+    args: tuple[str, ...] = (),
+    runtime_config: Mapping[str, str] | None = None,
 ) -> S8HarnessRawResult:
     root = worktree.resolve(strict=True)
     if output.exists() or output.is_symlink():
@@ -44,6 +51,7 @@ def run_suite(
         proc = subprocess.run(
             [sys.executable, "evals/ci-self-healing/eval.py", *command, *args],
             cwd=root,
+            env=os.environ | dict(runtime_config or {}),
             capture_output=True,
             text=True,
             check=False,
@@ -52,7 +60,13 @@ def run_suite(
             catalog_code = proc.returncode
         if proc.returncode:
             message = proc.stderr.strip() or proc.stdout.strip()
-            drift = stage == "catalog" and "requirement sources changed" in message.lower()
+            drift = stage == "catalog" and bool(
+                re.search(
+                    r"^(?:[^\n]*: error: )?requirement sources changed(?:\s*:|$)",
+                    message,
+                    re.IGNORECASE | re.MULTILINE,
+                )
+            )
             return failure(f"{stage}: {message or proc.returncode}", drift=drift)
         try:
             result = json.loads(proc.stdout)

@@ -10,12 +10,12 @@ from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.digests import validate_repo_id
 from bwd.kernel.errors import ForbiddenError, NotFoundError
 from bwd.kernel.models.kb import KbBlob, KbSnapshot, KbSnapshotBlob
-from bwd.ports.kb_git import GitCommitReceipt, KbGitPort, PromotionPrReceipt
+from bwd.ports.kb_git import GitBlob, GitCommitReceipt, KbGitPort, PromotionPrReceipt
 
 from ._internal import graph_query, indexer, items
 from ._internal.budget import BudgetExhausted, DeadlineExceeded
 from ._internal.ci_validator import validate_commits
-from ._internal.documents import SHARED, AdmissionError
+from ._internal.documents import SHARED, AdmissionError, parse_member
 from ._internal.embedding import Models
 from ._internal.graph_query import allowed_repos, narrow, ready_snapshot
 from ._internal.migration_types import BatchRequest, BatchView, Decision, MigrationView
@@ -67,7 +67,16 @@ __all__ = [
     "Snapshot",
     "narrow",
     "validate_commits",
+    "file_access_scopes",
 ]
+
+
+def file_access_scopes(files: Mapping[str, GitBlob], paths: list[str]) -> list[str]:
+    scopes = set()
+    for path in paths:
+        if path in files and (member := parse_member(path, files[path])):
+            scopes.add(member.fields.access_scope)
+    return sorted(scopes)
 
 
 class KnowledgeBase:
@@ -90,7 +99,11 @@ class KnowledgeBase:
         self.models = Models(model_mode, model_dir, encoder_pin, reranker_pin)
 
     def build(
-        self, repo_commits: Mapping[str, str], *, preserve_confirmed_base: bool = False
+        self,
+        repo_commits: Mapping[str, str],
+        *,
+        preserve_confirmed_base: bool = False,
+        expected_base: Mapping[str, str] | None = None,
     ) -> Snapshot:
         return indexer.build(
             self.engine,
@@ -100,6 +113,7 @@ class KnowledgeBase:
             version=self.models.indexer_version,
             models=self.models,
             preserve_confirmed_base=preserve_confirmed_base,
+            expected_base=expected_base,
         )
 
     def request_build(

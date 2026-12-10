@@ -1,0 +1,96 @@
+make test PYTEST_ARGS='tests/workbench/test_round2_*.py --tb=line --show-capture=no'
+cd backend && uv run --locked pytest -q tests/workbench/test_round2_*.py --tb=line --show-capture=no
+FF..FFFFFFFFFFFF........FFF..                                            [100%]
+=================================== FAILURES ===================================
+E   assert (False)
+     +  where False = <bwd.kernel.models.workbench.S8CheckReceipt object at 0x110463ad0>.cache_reused
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_cache.py:33: assert (False)
+E   AssertionError: {"code":"CONFLICT","message":"Current content differs from the passed S8a receipt","detail":{},"request_id":"ac1cf1d3e35e402fa5bb366ceeaa2c1e"}
+    assert 409 == 200
+     +  where 409 = <Response [409 Conflict]>.status_code
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_cache.py:80: AssertionError: {"code":"CONFLICT","message":"Current content differs from the passed S8a receipt","detail":{},"request_id":"ac1cf1d3e35e402fa5bb366ceeaa2c1e"}
+E   assert (False)
+     +  where False = <bwd.kernel.models.workbench.S8CheckReceipt object at 0x11097e7e0>.cache_reused
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_cache.py:94: assert (False)
+E   AssertionError: assert 'persistent' == 'proposed'
+      
+      - proposed
+      + persistent
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_families.py:108: AssertionError: assert 'persistent' == 'proposed'
+E   AssertionError: assert 'persistent' == 'proposed'
+      
+      - proposed
+      + persistent
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_families.py:108: AssertionError: assert 'persistent' == 'proposed'
+E   AssertionError: assert 'persistent' == 'proposed'
+      
+      - proposed
+      + persistent
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_families.py:131: AssertionError: assert 'persistent' == 'proposed'
+E   AssertionError: assert 'proposed' == 'persistent'
+      
+      - persistent
+      + proposed
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_families.py:157: AssertionError: assert 'proposed' == 'persistent'
+E   AssertionError: assert {'rejected-so...sistent', ...} == {'rejected-so...roposed', ...}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'draft-still-open': 'persistent'} != {'draft-still-open': 'proposed'}
+      {'spec-still-open': 'persistent'} != {'spec-still-open': 'proposed'}
+      {'verified-no-block': 'persistent'} != {'verified-no-block': 'proposed'}
+      {'approved-still-open': 'persistent'} != {'approved-still-open': 'proposed'}...
+      
+      ...Full output truncated, use '-vv' to show
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_families.py:196: AssertionError: assert {'rejected-so...sistent', ...} == {'rejected-so...roposed', ...}
+E   AssertionError: Generic Skill contains an MR-only branch constraint in entry-scenarios.md
+    assert 's8a_blocked' == 'pending_review'
+      
+      - pending_review
+      + s8a_blocked
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_skill_profile.py:19: AssertionError: Generic Skill contains an MR-only branch constraint in entry-scenarios.md
+E   ValueError: Generic Skill contains an MR-only branch constraint in reference
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/workbench/_internal/s8_checks.py:110: ValueError: Generic Skill contains an MR-only branch constraint in reference
+E   ValueError: Generic Skill contains an MR-only branch constraint in reference
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/workbench/_internal/s8_checks.py:110: ValueError: Generic Skill contains an MR-only branch constraint in reference
+E   ValueError: Generic Skill contains an MR-only branch constraint in reference
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/workbench/_internal/s8_checks.py:110: ValueError: Generic Skill contains an MR-only branch constraint in reference
+E   ValueError: Generic Skill contains an MR-only branch constraint in reference
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/workbench/_internal/s8_checks.py:110: ValueError: Generic Skill contains an MR-only branch constraint in reference
+E   ValueError: Generic Skill contains an MR-only branch constraint in reference
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/workbench/_internal/s8_checks.py:110: ValueError: Generic Skill contains an MR-only branch constraint in reference
+E   AssertionError: assert (True, 'high') == (False, 'medium')
+      
+      At index 0 diff: True != False
+      Use -v to get more diff
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_skill_profile.py:95: AssertionError: assert (True, 'high') == (False, 'medium')
+E   AssertionError: assert (True, 'high') == (False, 'medium')
+      
+      At index 0 diff: True != False
+      Use -v to get more diff
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_skill_profile.py:95: AssertionError: assert (True, 'high') == (False, 'medium')
+E   AssertionError: assert (True, 'high') == (False, 'medium')
+      
+      At index 0 diff: True != False
+      Use -v to get more diff
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_skill_profile.py:95: AssertionError: assert (True, 'high') == (False, 'medium')
+=========================== short test summary info ============================
+FAILED tests/workbench/test_round2_cache.py::test_enterprise_change_reuses_generic_proof_but_keeps_release_pinned
+FAILED tests/workbench/test_round2_cache.py::test_cached_approval_compares_the_full_generic_proof[enterprise-200]
+FAILED tests/workbench/test_round2_cache.py::test_enterprise_validation_still_runs_on_a_generic_cache_hit
+FAILED tests/workbench/test_round2_families.py::test_negative_sibling_preserves_verified_family_and_release[reject-two]
+FAILED tests/workbench/test_round2_families.py::test_negative_sibling_preserves_verified_family_and_release[edit-one]
+FAILED tests/workbench/test_round2_families.py::test_failed_release_rollback_preserves_sibling_in_review
+FAILED tests/workbench/test_round2_families.py::test_weekly_follows_actual_block_to_survivor_and_rejects_last_viable_sibling
+FAILED tests/workbench/test_round2_families.py::test_weekly_aggregates_all_aliases_and_preserves_manual_proposed
+FAILED tests/workbench/test_round2_skill_profile.py::test_neutral_entry_reference_can_be_approved_and_packaged
+FAILED tests/workbench/test_round2_skill_profile.py::test_entry_lists_are_neutral[- `mr_pipeline` \u2014 \u5408\u5e76\u8bf7\u6c42\n- `local_compile` \u2014 \u672c\u5730\u6784\u5efa\n]
+FAILED tests/workbench/test_round2_skill_profile.py::test_entry_lists_are_neutral[supported = ["local_log_download", "mr_pipeline"]]
+FAILED tests/workbench/test_round2_skill_profile.py::test_entry_lists_are_neutral[\u652f\u6301\u4e09\u79cd\u5165\u53e3\uff1amr_pipeline\u3001local_compile\u3001local_log_download\u3002]
+FAILED tests/workbench/test_round2_skill_profile.py::test_entry_lists_are_neutral[\u5165\u53e3\u5fc5\u987b\u4e3a\u4ee5\u4e0b\u4e4b\u4e00\uff1amr_pipeline \u6216 local_compile\u3002]
+FAILED tests/workbench/test_round2_skill_profile.py::test_entry_lists_are_neutral[Allowed entry scenarios: mr_pipeline or local_compile.\n]
+FAILED tests/workbench/test_round2_skill_profile.py::test_project_risk_uses_the_inherited_effective_policy[create]
+FAILED tests/workbench/test_round2_skill_profile.py::test_project_risk_uses_the_inherited_effective_policy[add-leaf]
+FAILED tests/workbench/test_round2_skill_profile.py::test_project_risk_uses_the_inherited_effective_policy[remove-leaf]
+17 failed, 12 passed in 34.79s
+make: *** [test] Error 1

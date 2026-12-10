@@ -245,6 +245,8 @@ class SkillEvalHarnessPort(Protocol):
   - `last_file_change(repo_id, commit_sha, file_path) -> GitFileChange | None` returns the commit SHA and message of the latest change to that literal path in the pinned commit’s history. A path with no history returns `None`.
   - `list_tracked_files_sha(worktree) -> dict[str, str]` (strictly Git-tracked files, excluding `.DS_Store` & untracked files)
   - `commit_candidate_edit(repo_id, branch, file_path, content, expected_blob_sha: str | None, message, *, expected_base_commit=None, base_repo_id=None) -> GitCommitReceipt` (raises `GitConflictError` on a changed blob, branch head, or supplied CI-validated base). A new product promotion branch can start from the pinned shared repository base so the proposed commit includes only public history.
+  - `verified_enterprise_commit(skill_repo, skill_commit, enterprise_repo, enterprise_ref)` returns an exact enterprise Git commit. A verified candidate supplies its packaged `bundle/enterprise` tree. For an unbundled Skill, the configured verified enterprise ref supplies the baseline.
+  - `open_worktree(repo_id, ref)` owns a detached checkout for the duration of a context manager. `apply_diff(tree, diff, allowed)` verifies the exact changed path set and commits on detached HEAD. `commit_files(tree, paths, message)` pins the reviewed catalog or assembled package. Both return commit IDs for the new detached revisions.
   - `create_immutable_tag(repo_id, ref, tag_name, message) -> GitTagReceipt`
   - `create_promotion_pr(source_repo_id, target_repo_id, branch, title, body, *, expected_head_sha=None) -> PromotionPrReceipt` (when provided, the PR must reference that exact sanitized head).
   - `diff_between_commits(repo_id, file_path, from_sha, to_sha) -> str`

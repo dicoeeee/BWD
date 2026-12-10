@@ -1,0 +1,1 @@
+{"exchanges":[{"method":"POST","path":"/api/v1/workbench/s8b/verify","request":{"proposal_ids":["prop-bc9ad70aa06e41c89fdb4318646365fb"]},"status":409,"response":{"code":"CONFLICT","message":"Merged S8b check failed: Offline stages, skipped checks or regression digest do not match","detail":{},"request_id":"dd2500b5ba6045968b6cedd6c2864212"}}],"facts":{}}

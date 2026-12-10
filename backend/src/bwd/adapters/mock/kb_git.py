@@ -1,11 +1,14 @@
 """Local bare repositories; each candidate edit uses a private index and ref CAS."""
 
 import subprocess
+from collections.abc import Sequence
+from contextlib import AbstractContextManager
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
+from bwd.adapters import git_worktrees
 from bwd.adapters.git import commit_sha, git, git_bytes
 from bwd.kernel.digests import validate_repo_id
 from bwd.kernel.dtos import RepoFileRef
@@ -39,6 +42,25 @@ def _resolve(repo: Path, ref: str) -> str:
 
 
 class LocalBareGit:
+    def verified_enterprise_commit(
+        self, skill_repo: str, skill_commit: str, enterprise_repo: str, enterprise_ref: str
+    ) -> str:
+        return git_worktrees.enterprise_baseline(
+            self.clone_or_fetch(skill_repo),
+            skill_commit,
+            self.clone_or_fetch(enterprise_repo),
+            enterprise_ref,
+        )
+
+    def apply_diff(self, tree: Path, diff: str, allowed: Sequence[str]) -> str:
+        return git_worktrees.apply_diff(tree, diff, allowed)
+
+    def commit_files(self, tree: Path, paths: Sequence[str], message: str) -> str:
+        return git_worktrees.commit_files(tree, paths, message)
+
+    def open_worktree(self, repo_id: str, ref: str) -> AbstractContextManager[Path]:
+        return git_worktrees.detached(self.clone_or_fetch(repo_id), ref)
+
     def __init__(self, directory: Path) -> None:
         self.directory = directory.resolve()
 

@@ -1,0 +1,31 @@
+make test PYTEST_ARGS='-vv --tb=line tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context'
+cd backend && uv run --locked pytest -q -vv --tb=line tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 10 items
+
+tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[errexit] PASSED [ 10%]
+tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[exit-status] FAILED [ 20%]
+tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[early-local-return] FAILED [ 30%]
+tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[list] PASSED [ 40%]
+tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[continued] PASSED [ 50%]
+tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[required-and] PASSED [ 60%]
+tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[and-or] PASSED [ 70%]
+tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[local-first] PASSED [ 80%]
+tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[in-else] PASSED [ 90%]
+tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[after-if] PASSED [100%]
+
+=================================== FAILURES ===================================
+E   Failed: DID NOT RAISE ValueError
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round3_skill_risk.py:138: Failed: DID NOT RAISE ValueError
+E   ValueError: Generic Skill contains an MR-only branch constraint in guard.bash
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/workbench/_internal/s8_checks.py:231: ValueError: Generic Skill contains an MR-only branch constraint in guard.bash
+=========================== short test summary info ============================
+FAILED tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[exit-status]
+FAILED tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[early-local-return]
+========================= 2 failed, 8 passed in 0.27s ==========================
+make: *** [test] Error 1

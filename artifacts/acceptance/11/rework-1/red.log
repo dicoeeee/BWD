@@ -1,0 +1,52 @@
+make test PYTEST_ARGS='tests/workbench/test_round1_*.py --tb=line'
+cd backend && uv run --locked pytest -q tests/workbench/test_round1_*.py --tb=line
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_inputs.py:24: AssertionError: assert 'valid but unapproved\n' == '# 案例查询\n\n按失...依据项目授权读取案例。\n'
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_inputs.py:47: AssertionError: assert GitBlob(blob_...e3\x80\x82\n') == GitBlob(blob_...e3\x80\x82\n')
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_inputs.py:58: AssertionError: assert 200 == 409
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_inputs.py:65: AssertionError: assert ('pending_review' == 's8a_blocked'
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_inputs.py:65: AssertionError: assert ('pending_review' == 's8a_blocked'
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_inputs.py:77: assert (200 == 409)
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/s8_fixtures.py:68: AssertionError: {"code":"CONFLICT","message":"Merged S8b check failed: KB base changed while checking the approved proposals","detail":{},"request_id":"73229971f708400184437841e5cbb689"}
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/s8_fixtures.py:68: AssertionError: {"code":"NOT_FOUND","message":"Not Found","detail":{},"request_id":"f796f9e68b754060bdb98e7b256d16f9"}
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_migrations.py:41: AssertionError: assert [] == ['inherited']
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_migrations.py:74: AssertionError: assert ['core', 'gateway'] == ['core']
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_migrations.py:81: AssertionError: [Errno 2] No such file or directory: '/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/tmpjvhskga1/checkout/projects/alpha/core/classification-profile.json'
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_migrations.py:81: AssertionError: [Errno 2] No such file or directory: '/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/tmp1w6hxbdu/checkout/projects/alpha/core/enterprise-policy.json'
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_migrations.py:95: AssertionError: assert 's8a_blocked' == 'pending_review'
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_migrations.py:95: AssertionError: assert 's8a_blocked' == 'pending_review'
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/workbench/_internal/lifecycle.py:84: bwd.kernel.errors.ConflictError: Pattern has no proposal awaiting release
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_patterns.py:57: assert (200 == 409)
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_patterns.py:57: assert (200 == 409)
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_patterns.py:73: assert (200 == 409)
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_receipts.py:29: AssertionError: assert ('pending_review' == 's8a_blocked'
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_receipts.py:37: assert (200 == 409)
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_receipts.py:62: AssertionError: assert not True
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_receipts.py:77: AssertionError: assert ([{'receipt_id...2cb094', ...}] == []
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_receipts.py:103: assert ([{'proposal_i...locked', ...}] == [{'proposal_i...review', ...}]
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_receipts.py:103: AssertionError: assert ([{'proposal_i...locked', ...}] == [{'proposal_i...REVIEW', ...}]
+FAILED tests/workbench/test_round1_inputs.py::test_enterprise_head_after_approval_cannot_enter_package
+FAILED tests/workbench/test_round1_inputs.py::test_previous_candidate_preserves_enterprise_on_generic_only_change
+FAILED tests/workbench/test_round1_inputs.py::test_approved_pin_cannot_be_replaced_by_another_verified_enterprise_ref
+FAILED tests/workbench/test_round1_inputs.py::test_generic_all_text_extensions_checked[guard.bash]
+FAILED tests/workbench/test_round1_inputs.py::test_generic_all_text_extensions_checked[guard]
+FAILED tests/workbench/test_round1_inputs.py::test_merged_extensionless_text_rechecked
+FAILED tests/workbench/test_round1_inputs.py::test_first_kb_candidate_does_not_become_confirmed_base
+FAILED tests/workbench/test_round1_inputs.py::test_configs_skip_unrelated_files_and_check_project_scope
+FAILED tests/workbench/test_round1_migrations.py::test_inherited_child_executes_both_versions_when_ordinary_tags_miss
+FAILED tests/workbench/test_round1_migrations.py::test_project_profile_excludes_sibling_with_same_product
+FAILED tests/workbench/test_round1_migrations.py::test_first_legal_project_config_is_admitted[classification-profile.json]
+FAILED tests/workbench/test_round1_migrations.py::test_first_legal_project_config_is_admitted[enterprise-policy.json]
+FAILED tests/workbench/test_round1_migrations.py::test_final_merged_project_profile_reconciles_approved_migrations[True]
+FAILED tests/workbench/test_round1_migrations.py::test_final_merged_project_profile_reconciles_approved_migrations[False]
+FAILED tests/workbench/test_round1_patterns.py::test_repaired_blocked_proposal_can_be_registered_for_release
+FAILED tests/workbench/test_round1_patterns.py::test_manual_and_weekly_respect_observation[released_observing]
+FAILED tests/workbench/test_round1_patterns.py::test_manual_and_weekly_respect_observation[resolved]
+FAILED tests/workbench/test_round1_patterns.py::test_merged_pattern_family_dedupes_in_flight_source_across_weeks
+FAILED tests/workbench/test_round1_receipts.py::test_s8a_rejects_undeclared_isolation_skip
+FAILED tests/workbench/test_round1_receipts.py::test_s8b_rejects_undeclared_isolation_skip
+FAILED tests/workbench/test_round1_receipts.py::test_invalid_old_isolation_proof_cannot_be_reused
+FAILED tests/workbench/test_round1_receipts.py::test_list_and_standard_gate_reject_bad_historic_isolation
+FAILED tests/workbench/test_round1_receipts.py::test_approve_409_rolls_back_notes_diff_confirmations_and_receipt[False]
+FAILED tests/workbench/test_round1_receipts.py::test_approve_409_rolls_back_notes_diff_confirmations_and_receipt[True]
+24 failed, 1 passed in 48.28s
+make: *** [test] Error 1

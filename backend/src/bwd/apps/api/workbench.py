@@ -1,5 +1,6 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from functools import cache
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, FastAPI, Request
@@ -8,12 +9,17 @@ from bwd.apps import bootstrap
 from bwd.domains.workbench import facade as wb
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.db import create_db_engine
+from bwd.kernel.errors import ForbiddenError
 from bwd.kernel.settings import Settings
 
 
 def workbench_routes(settings: Settings) -> APIRouter:
     engine = create_db_engine(settings)
     service = bootstrap.build_workbench(settings, engine=engine)
+
+    @cache
+    def queue() -> wb.Proposals:
+        return bootstrap.build_proposals(settings, engine=engine)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
@@ -58,5 +64,37 @@ def workbench_routes(settings: Settings) -> APIRouter:
     @router.post("/audit-sample/{card_id}")
     def grade(card_id: str, body: wb.Grade, who: Identity) -> wb.AuditSample:
         return service.grade(who, card_id, body)
+
+    @router.get("/proposals")
+    def list_proposals(who: Identity, week_key: wb.WeekKey | None = None) -> list[wb.ProposalView]:
+        return queue().listing(who, week_key)
+
+    @router.post("/proposals")
+    def create_proposal(who: Identity, body: wb.ManualProposal) -> wb.ProposalView:
+        return queue().submit(who, body)
+
+    @router.post("/proposals/{proposal_id}/review")
+    def review(who: Identity, proposal_id: str, body: wb.Review) -> wb.ProposalView:
+        return queue().review(who, proposal_id, body)
+
+    @router.get("/s8b/receipts")
+    def receipts(who: Identity) -> list[wb.Candidate]:
+        return queue().receipts(who)
+
+    @router.post("/s8b/verify")
+    def verify(who: Identity, body: wb.Verify) -> wb.Candidate:
+        return queue().verify(who, body.proposal_ids)
+
+    @router.get("/configs")
+    def configs(who: Identity) -> list[wb.ConfigFile]:
+        return queue().configs(who)
+
+    @router.post("/pipeline/run")
+    def pipeline(who: Identity, body: wb.PipelineRun) -> wb.Overview:
+        if not who.is_bwd_reviewer:
+            raise ForbiddenError("Reviewer required")
+        service.run_week(body.week_key)
+        queue().generate(body.week_key, who)
+        return service.overview(who, body.week_key)
 
     return router

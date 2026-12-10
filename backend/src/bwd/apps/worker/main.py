@@ -1,18 +1,28 @@
 import logging
 import os
 import sys
+from datetime import UTC, datetime, timedelta
 from functools import cache
 from typing import Any, TextIO
 
 from celery import Celery, signals
 from celery.apps import worker as celery_worker
 from celery.platforms import current_process
+from celery.schedules import crontab
 from celery.utils.log import get_multiprocessing_logger
 
-from bwd.apps.bootstrap import build_collector, build_evaluation, build_kb, build_migrations
+from bwd.apps.bootstrap import (
+    build_collector,
+    build_evaluation,
+    build_kb,
+    build_migrations,
+    build_proposals,
+    build_workbench,
+)
 from bwd.domains.collector.facade import SYNC_BA_JOB, SYNC_MR_JOB, Collector
 from bwd.domains.evaluation.facade import Evaluation
 from bwd.domains.kb.facade import WikiMigrations
+from bwd.kernel.db import create_db_engine
 from bwd.kernel.logging import JsonFormatter, configure_logging, json_handler, request_id
 from bwd.kernel.settings import Settings
 
@@ -34,12 +44,32 @@ app = Celery(
     "bwd", broker=settings.redis_dsn, fixups=[*Celery.builtin_fixups, configure_pool_logging]
 )
 app.conf.beat_schedule = {
+    "workbench.run_weekly_pipeline": {
+        "task": "workbench.run_weekly_pipeline",
+        "schedule": crontab(day_of_week="monday", hour=2, minute=0),
+    },
     "evaluation.refresh_pending": {"task": "evaluation.refresh_pending", "schedule": 60.0},
     "evaluation.scan_archived": {"task": "evaluation.scan_archived", "schedule": 300.0},
     "kb.wiki.scan": {"task": "kb.wiki.scan", "schedule": 10.0},
     SYNC_BA_JOB: {"task": SYNC_BA_JOB, "schedule": 300.0},
     SYNC_MR_JOB: {"task": SYNC_MR_JOB, "schedule": 86400.0},
 }
+
+
+def _run_weekly_pipeline(week_key: str | None = None) -> None:
+    # Monday's scheduled job processes the last completed UTC week.
+    week = week_key or (datetime.now(UTC) - timedelta(weeks=1)).strftime("%G-W%V")
+    engine = create_db_engine(settings)
+    try:
+        build_workbench(settings, engine=engine).run_week(week)
+        build_proposals(settings, engine=engine).generate(week)
+    finally:
+        engine.dispose()
+
+
+run_weekly_pipeline = app.task(
+    name="workbench.run_weekly_pipeline", ignore_result=True, acks_late=True
+)(_run_weekly_pipeline)
 
 
 @cache

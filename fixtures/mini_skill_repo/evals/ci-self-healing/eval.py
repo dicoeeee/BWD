@@ -25,6 +25,9 @@ def main() -> None:
     if args.command == "catalog":
         if args.mode == "catalog_error":
             parser.error("catalog input unavailable")
+        ids = [case["id"] for case in cases]
+        if len(ids) != len(set(ids)):
+            parser.error("duplicate case ID")
         for item in json.loads((HERE / "behaviors.json").read_bytes()):
             source = REPO / item["source"]
             actual = hashlib.sha256(source.read_bytes()).hexdigest()
@@ -34,7 +37,9 @@ def main() -> None:
     elif args.command == "check":
         if args.mode == "check_fail":
             parser.error("fixture test failed")
-        result = {"passed": len(cases), "failed": 0, "skipped": 0}
+        skipped = [case["id"] for case in cases if case.get("skip") is True]
+        result = {"passed": len(cases) - len(skipped), "failed": 0, "skipped": len(skipped),
+                  "skipped_ids": skipped}
         if args.suite == "isolation":
             if args.output is None or args.output.exists():
                 parser.error("isolation requires a new output directory")

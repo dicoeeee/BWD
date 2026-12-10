@@ -5,7 +5,9 @@ from pathlib import Path
 from sqlalchemy import Connection, update
 from sqlalchemy.orm import Session
 
-from bwd.domains.evaluation.facade import BatchSubmit, Evaluation
+from bwd.apps.s8_gate import bind_candidate
+from bwd.domains.evaluation.facade import BatchInput, Evaluation
+from bwd.domains.workbench.facade import Candidate
 from bwd.kernel.digests import compute_tree_digest
 from bwd.kernel.enums import EvalSampleStatus, ExpectedDisposition, ExpectedRoute
 from bwd.kernel.errors import NotFoundError
@@ -22,7 +24,12 @@ BATCH = "demo-gate-09"
 
 
 def seed_gate(
-    domain: Evaluation, fixtures: Path, reset_connection: Connection | None = None
+    domain: Evaluation,
+    fixtures: Path,
+    receipt: Candidate,
+    conn: Connection,
+    *,
+    reset: bool,
 ) -> str:
     service = domain.service
     try:
@@ -61,44 +68,54 @@ def seed_gate(
     generic = compute_tree_digest(package / "skills/ci-self-healing", packaged=True)
     digest = compute_tree_digest(package, packaged=True)
     skill = dict(enterprise_bundle_sha256=digest, generic_skill_sha256=generic)
-    result = domain.create_batch(
-        BatchSubmit.model_validate(
-            dict(
-                batch_run_id=BATCH,
-                dataset_version=DATASET,
-                dataset_manifest_sha256=release.manifest_sha256,
-                baseline_skill_ref=skill,
-                candidate_skill_ref=skill,
-                s8b_passed=True,
-                s8b_receipt_id="fixture-s8b-" + digest,
-                s8b_generic_skill_sha256=generic,
-                s8b_enterprise_bundle_sha256=digest,
-                gate_rule_version="v1",
-                optimization_goal="efficiency",
-                policy_migrations=[
-                    dict(
-                        sample_id=SAMPLE,
-                        baseline_sample_version=1,
-                        candidate_sample_version=release.sample_manifest[0].sample_version,
-                        confirmed=True,
-                    )
-                ],
-            )
+    # Existing recordings keep their frozen manifest and trials when upgrading a demo.
+    with Session(conn) as db:
+        previous = db.get(EvalBatchManifest, BATCH)
+        batch_id = (
+            BATCH
+            if not previous or previous.s8b_receipt_id == receipt.receipt_id
+            else ("demo-gate-11-" + receipt.receipt_id)
+        )
+    submission = BatchInput.model_validate(
+        dict(
+            batch_run_id=batch_id,
+            dataset_version=DATASET,
+            dataset_manifest_sha256=release.manifest_sha256,
+            baseline_skill_ref=skill,
+            candidate_skill_ref=dict(
+                generic_skill_sha256=receipt.generic_skill_sha256,
+                enterprise_bundle_sha256=receipt.enterprise_bundle_sha256,
+            ),
+            s8b_receipt_id=receipt.receipt_id,
+            gate_rule_version="v1",
+            optimization_goal="efficiency",
+            policy_migrations=[
+                dict(
+                    sample_id=SAMPLE,
+                    baseline_sample_version=1,
+                    candidate_sample_version=release.sample_manifest[0].sample_version,
+                    confirmed=True,
+                )
+            ],
         )
     )
-    if reset_connection is not None:
+    result = domain.create_batch(bind_candidate(submission, receipt))
+    if reset:
         # Match the reviewer's lock order and publish the restored reviews and gate together.
-        with Session(reset_connection) as db, db.begin():
-            db.get_one(EvalBatchManifest, BATCH, with_for_update=True)
+        with Session(conn) as db, db.begin():
+            db.get_one(EvalBatchManifest, batch_id, with_for_update=True)
             db.execute(
                 update(EvalFakeFixFinding)
                 .where(
-                    EvalFakeFixFinding.batch_run_id == BATCH,
+                    EvalFakeFixFinding.batch_run_id == batch_id,
                     EvalFakeFixFinding.source_type == "eval_run",
                 )
                 .values(
-                    state="rule_triggered", reviewed_by=None, reviewed_at=None, waiver_reason=None
+                    state="rule_triggered",
+                    reviewed_by=None,
+                    reviewed_at=None,
+                    waiver_reason=None,
                 )
             )
-            result = domain.refresh_batch(db, BATCH)
+            result = domain.refresh_batch(db, batch_id)
     return f"{result.batch_run_id} {result.gate_status}"

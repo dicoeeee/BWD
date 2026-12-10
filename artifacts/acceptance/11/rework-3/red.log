@@ -1,0 +1,112 @@
+make test PYTEST_ARGS='-vv --tb=line --show-capture=no tests/workbench/test_round3_observation.py tests/workbench/test_round3_skill_risk.py'
+cd backend && uv run --locked pytest -q -vv --tb=line --show-capture=no tests/workbench/test_round3_observation.py tests/workbench/test_round3_skill_risk.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 13 items
+
+tests/workbench/test_round3_observation.py::test_merge_carries_receipt_through_observation_replay_and_rollback[released_observing] FAILED [  7%]
+tests/workbench/test_round3_observation.py::test_merge_carries_receipt_through_observation_replay_and_rollback[resolved] FAILED [ 15%]
+tests/workbench/test_round3_observation.py::test_later_observation_owns_survivor_across_stale_callback_and_rollback[source] FAILED [ 23%]
+tests/workbench/test_round3_observation.py::test_later_observation_owns_survivor_across_stale_callback_and_rollback[target] PASSED [ 30%]
+tests/workbench/test_round3_skill_risk.py::test_mr_predicate_blocks_s8a_and_legacy_approval_at_s8b[test] FAILED [ 38%]
+tests/workbench/test_round3_skill_risk.py::test_mr_predicate_blocks_s8a_and_legacy_approval_at_s8b[bracket] FAILED [ 46%]
+tests/workbench/test_round3_skill_risk.py::test_mr_predicate_blocks_s8a_and_legacy_approval_at_s8b[double-bracket] FAILED [ 53%]
+tests/workbench/test_round3_skill_risk.py::test_explicit_local_branch_passes_both_stages[if-else] PASSED [ 61%]
+tests/workbench/test_round3_skill_risk.py::test_explicit_local_branch_passes_both_stages[multiline-if-elif] PASSED [ 69%]
+tests/workbench/test_round3_skill_risk.py::test_explicit_local_branch_passes_both_stages[alternative-predicates] PASSED [ 76%]
+tests/workbench/test_round3_skill_risk.py::test_neutral_reference_with_quoted_tests_can_be_packaged PASSED [ 84%]
+tests/workbench/test_round3_skill_risk.py::test_policy_and_guide_risk_is_independent_of_target_file_order[add-medium] FAILED [ 92%]
+tests/workbench/test_round3_skill_risk.py::test_policy_and_guide_risk_is_independent_of_target_file_order[remove-high] PASSED [100%]
+
+=================================== FAILURES ===================================
+E   AssertionError: assert ('persistent', None, None) == ('released_ob...timezone.utc))
+      
+      At index 0 diff: 'persistent' != 'released_observing'
+      
+      Full diff: (-: missing in left side, +: extra in left side)
+        (
+      -     'released_observing',
+      -     'release-source',...
+      
+      ...Full output truncated, use '-vv' to show
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round3_observation.py:79: AssertionError: assert ('persistent', None, None) == ('released_ob...timezone.utc))
+E   AssertionError: assert ('persistent', None, None) == ('resolved', ...timezone.utc))
+      
+      At index 0 diff: 'persistent' != 'resolved'
+      
+      Full diff: (-: missing in left side, +: extra in left side)
+        (
+      -     'resolved',
+      -     'release-source',...
+      
+      ...Full output truncated, use '-vv' to show
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round3_observation.py:79: AssertionError: assert ('persistent', None, None) == ('resolved', ...timezone.utc))
+E   AssertionError: assert ('released_ob...timezone.utc)) == ('released_ob...timezone.utc))
+      
+      At index 1 diff: 'release-target' != 'release-source'
+      
+      Full diff: (-: missing in left side, +: extra in left side)
+        (
+            'released_observing',
+      -     'release-source',...
+      
+      ...Full output truncated, use '-vv' to show
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round3_observation.py:132: AssertionError: assert ('released_ob...timezone.utc)) == ('released_ob...timezone.utc))
+E   AssertionError: assert ('pending_review', 200) == ('s8a_blocked', 409)
+      
+      At index 0 diff: 'pending_review' != 's8a_blocked'
+      
+      Full diff: (-: missing in left side, +: extra in left side)
+        (
+      -     's8a_blocked',
+      +     'pending_review',...
+      
+      ...Full output truncated, use '-vv' to show
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round3_skill_risk.py:34: AssertionError: assert ('pending_review', 200) == ('s8a_blocked', 409)
+E   AssertionError: assert ('pending_review', 200) == ('s8a_blocked', 409)
+      
+      At index 0 diff: 'pending_review' != 's8a_blocked'
+      
+      Full diff: (-: missing in left side, +: extra in left side)
+        (
+      -     's8a_blocked',
+      +     'pending_review',...
+      
+      ...Full output truncated, use '-vv' to show
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round3_skill_risk.py:34: AssertionError: assert ('pending_review', 200) == ('s8a_blocked', 409)
+E   AssertionError: assert ('pending_review', 200) == ('s8a_blocked', 409)
+      
+      At index 0 diff: 'pending_review' != 's8a_blocked'
+      
+      Full diff: (-: missing in left side, +: extra in left side)
+        (
+      -     's8a_blocked',
+      +     'pending_review',...
+      
+      ...Full output truncated, use '-vv' to show
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round3_skill_risk.py:34: AssertionError: assert ('pending_review', 200) == ('s8a_blocked', 409)
+E   AssertionError: assert ['low', 'medium'] == ['medium', 'medium']
+      
+      At index 0 diff: 'low' != 'medium'
+      
+      Full diff: (-: missing in left side, +: extra in left side)
+        [
+      -     'medium',
+      +     'low',
+            'medium',
+        ]
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round3_skill_risk.py:97: AssertionError: assert ['low', 'medium'] == ['medium', 'medium']
+=========================== short test summary info ============================
+FAILED tests/workbench/test_round3_observation.py::test_merge_carries_receipt_through_observation_replay_and_rollback[released_observing]
+FAILED tests/workbench/test_round3_observation.py::test_merge_carries_receipt_through_observation_replay_and_rollback[resolved]
+FAILED tests/workbench/test_round3_observation.py::test_later_observation_owns_survivor_across_stale_callback_and_rollback[source]
+FAILED tests/workbench/test_round3_skill_risk.py::test_mr_predicate_blocks_s8a_and_legacy_approval_at_s8b[test]
+FAILED tests/workbench/test_round3_skill_risk.py::test_mr_predicate_blocks_s8a_and_legacy_approval_at_s8b[bracket]
+FAILED tests/workbench/test_round3_skill_risk.py::test_mr_predicate_blocks_s8a_and_legacy_approval_at_s8b[double-bracket]
+FAILED tests/workbench/test_round3_skill_risk.py::test_policy_and_guide_risk_is_independent_of_target_file_order[add-medium]
+========================= 7 failed, 6 passed in 40.15s =========================
+make: *** [test] Error 1

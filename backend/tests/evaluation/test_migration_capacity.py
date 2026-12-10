@@ -17,7 +17,7 @@ API = "/api/v1/eval"
     ids=("slow-baseline-bounds-p95", "total-load-bounds-p95"),
 )
 def test_migration_capacity_matches_dispatched_arms(
-    eval_client, old_minutes, new_minutes, requested_repeats, ordinary_repeats
+    verified_candidate, eval_client, old_minutes, new_minutes, requested_repeats, ordinary_repeats
 ):
     def post(path, data):
         response = eval_client.post(f"{API}/{path}", json=data)
@@ -68,7 +68,8 @@ def test_migration_capacity_matches_dispatched_arms(
             gate_rule_version="v1",
             optimization_goal="efficiency",
             baseline_skill_ref=skill,
-            candidate_skill_ref=skill,
+            candidate_skill_ref={k: verified_candidate[k] for k in skill},
+            s8b_receipt_id=verified_candidate["receipt_id"],
         ),
     )
     runs = eval_client.get(f"{API}/batches/measured").json()["runs"]

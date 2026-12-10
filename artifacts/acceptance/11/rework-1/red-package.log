@@ -1,0 +1,28 @@
+make test PYTEST_ARGS="tests/workbench/test_round1_inputs.py -k 'byte_limit_applies or scans_multibyte' --tb=line"
+cd backend && uv run --locked pytest -q tests/workbench/test_round1_inputs.py -k 'byte_limit_applies or scans_multibyte' --tb=line
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+E   assert (200 == 409)
+     +  where 200 = <Response [200 OK]>.status_code
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T11:39:55.665014+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "33e808bba126480ca11e6f3231d4672e", "pid": 41523}
+{"time": "2026-12-08T11:39:55.665295+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 41523}
+{"time": "2026-12-08T11:39:55.682996+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-24d546476f56405d8a8be2328b4825d6/review 200", "request_id": "32a9ef305ee246c0812560d2a3b57a9d", "pid": 41523}
+{"time": "2026-12-08T11:39:55.683134+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-24d546476f56405d8a8be2328b4825d6/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 41523}
+{"time": "2026-12-08T11:39:57.036498+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/s8b/verify 200", "request_id": "58b2b43f9a3144f9b079ba450ba9e688", "pid": 41523}
+{"time": "2026-12-08T11:39:57.036757+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 41523}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/proposals/prop-24d546476f56405d8a8be2328b4825d6/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-24d546476f56405d8a8be2328b4825d6/review "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/s8b/verify 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify "HTTP/1.1 200 OK"
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_inputs.py:149: assert (200 == 409)
+E   Failed: DID NOT RAISE ValueError
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_inputs.py:159: Failed: DID NOT RAISE ValueError
+=========================== short test summary info ============================
+FAILED tests/workbench/test_round1_inputs.py::test_byte_limit_applies_to_packaged_skill
+FAILED tests/workbench/test_round1_inputs.py::test_generic_scans_multibyte_text_without_a_suffix
+2 failed, 8 deselected in 5.32s
+make: *** [test] Error 1

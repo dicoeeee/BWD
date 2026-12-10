@@ -1,0 +1,21 @@
+git diff --exit-code 4691a70 -- contracts/db/schema.sql backend/src/bwd/kernel/models backend/alembic backend/alembic.ini
+exit 0, empty diff
+git ls-files --others --exclude-standard -- contracts/db/schema.sql backend/src/bwd/kernel/models backend/alembic backend/alembic.ini
+exit 0, no untracked files
+base SHA-256                                                     worktree SHA-256                                                 path
+5f1977d79fc0bbc18fe0d99a4601c7c87a3a54b1b751614f797c1513a2d16af8 5f1977d79fc0bbc18fe0d99a4601c7c87a3a54b1b751614f797c1513a2d16af8 backend/alembic.ini
+d21cae5e6001bb6258df5df07a6f7dd0a2c5805109b51eaf9ce2ae94351b79f3 d21cae5e6001bb6258df5df07a6f7dd0a2c5805109b51eaf9ce2ae94351b79f3 backend/alembic/env.py
+bec6f1e4c483eb483f54dc953af1730e4882900c7731d636390f2bd7542b18f1 bec6f1e4c483eb483f54dc953af1730e4882900c7731d636390f2bd7542b18f1 backend/alembic/script.py.mako
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 backend/alembic/versions/.gitkeep
+db2698968ae1e34198d65e6623c041ea00038b2035d6a3c3752a93aa91710240 db2698968ae1e34198d65e6623c041ea00038b2035d6a3c3752a93aa91710240 backend/alembic/versions/0001_phase1_initial.py
+5bc9aa2f6087f6604ecdae1b3894959b6a0b6c9a44eb854dc546f2e44e7e6ee7 5bc9aa2f6087f6604ecdae1b3894959b6a0b6c9a44eb854dc546f2e44e7e6ee7 backend/alembic/versions/0001_phase1_initial.sql
+686b4f3c4ce16fac3d8eb1d9a805a5fa78cc87a62460602b84ec28ed25a5af3f 686b4f3c4ce16fac3d8eb1d9a805a5fa78cc87a62460602b84ec28ed25a5af3f backend/src/bwd/kernel/models/__init__.py
+c22d202e17058de8856c3449ab9326a88f1dd242c91cf29601b4b133653db01b c22d202e17058de8856c3449ab9326a88f1dd242c91cf29601b4b133653db01b backend/src/bwd/kernel/models/base.py
+d224d4f2a89453b0778a5320762341c19ccdbbe8582cc33b5d0619380826c6ff d224d4f2a89453b0778a5320762341c19ccdbbe8582cc33b5d0619380826c6ff backend/src/bwd/kernel/models/collector.py
+c6e9a6cd22aa6ac71251281c307ecbba5a55d0af690a53e9380e7e607934f653 c6e9a6cd22aa6ac71251281c307ecbba5a55d0af690a53e9380e7e607934f653 backend/src/bwd/kernel/models/evaluation.py
+47848e02d2f6a284b957e675b3682730abbfa8b813b09c184cb3055da4ebde6a 47848e02d2f6a284b957e675b3682730abbfa8b813b09c184cb3055da4ebde6a backend/src/bwd/kernel/models/kb.py
+0f3f71edded05d81abc7d7daa858dea8844f6af2415f06940478e7b5fcfa35ea 0f3f71edded05d81abc7d7daa858dea8844f6af2415f06940478e7b5fcfa35ea backend/src/bwd/kernel/models/legacy_eval.py
+bd6c9ff9126ce4f047acd9023a1c3b4f999445437715fdb2bd797a0f1fe14122 bd6c9ff9126ce4f047acd9023a1c3b4f999445437715fdb2bd797a0f1fe14122 backend/src/bwd/kernel/models/release.py
+944c18652423fe08fd830a432f602297eb8f1353c7712b3e1a5cd172153077c4 944c18652423fe08fd830a432f602297eb8f1353c7712b3e1a5cd172153077c4 backend/src/bwd/kernel/models/workbench.py
+5bc9aa2f6087f6604ecdae1b3894959b6a0b6c9a44eb854dc546f2e44e7e6ee7 5bc9aa2f6087f6604ecdae1b3894959b6a0b6c9a44eb854dc546f2e44e7e6ee7 contracts/db/schema.sql
+15 SQL / ORM / Alembic files byte-identical to 4691a70bb7d239da385cb07d5d828d7d6082cc72.

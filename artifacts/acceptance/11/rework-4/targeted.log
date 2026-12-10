@@ -1,0 +1,22 @@
+BWD_REWORK11_EVIDENCE="$PWD/artifacts/acceptance/11/rework-4" make test PYTEST_ARGS='-vv --tb=short tests/workbench/test_round4_closed_loop.py'
+cd backend && uv run --locked pytest -q -vv --tb=short tests/workbench/test_round4_closed_loop.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 10 items
+
+tests/workbench/test_round4_closed_loop.py::test_newer_release_after_merging_resolved_and_proposed[old-pending] PASSED [ 10%]
+tests/workbench/test_round4_closed_loop.py::test_newer_release_after_merging_resolved_and_proposed[pending-old] PASSED [ 20%]
+tests/workbench/test_round4_closed_loop.py::test_resolved_without_complete_binding_keeps_release_guard[R1-None] PASSED [ 30%]
+tests/workbench/test_round4_closed_loop.py::test_resolved_without_complete_binding_keeps_release_guard[None-start1] PASSED [ 40%]
+tests/workbench/test_round4_closed_loop.py::test_optional_mr_diagnostic_with_errexit[s8a-then-s8b] PASSED [ 50%]
+tests/workbench/test_round4_closed_loop.py::test_optional_mr_diagnostic_with_errexit[s8b-merged] PASSED [ 60%]
+tests/workbench/test_round4_closed_loop.py::test_errexit_still_rejects_required_mr_tests[standalone] PASSED [ 70%]
+tests/workbench/test_round4_closed_loop.py::test_errexit_still_rejects_required_mr_tests[right-hand-test] PASSED [ 80%]
+tests/workbench/test_round4_closed_loop.py::test_errexit_still_rejects_required_mr_tests[last-and-list] PASSED [ 90%]
+tests/workbench/test_round4_closed_loop.py::test_errexit_still_rejects_required_mr_tests[propagated-status] PASSED [100%]
+
+============================= 10 passed in 20.83s ==============================

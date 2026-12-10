@@ -8,6 +8,7 @@ from threading import Event
 import pytest
 from eval_fixtures import sample
 from fastapi.testclient import TestClient
+from s8_fixtures import bind
 
 from bwd.apps import bootstrap
 from bwd.apps.api.main import create_app
@@ -189,7 +190,9 @@ def test_independent_run_claim_and_first_freeze_cannot_share_a_batch_id(calls, m
     assert client.post(f"{API}/batches", json=submission).status_code == 409
 
 
-def test_batch_id_lock_allows_single_connection_per_owner(demo_targets, monkeypatch):
+def test_batch_id_lock_allows_single_connection_per_owner(
+    verified_candidate, demo_targets, monkeypatch
+):
     from sqlalchemy import create_engine
 
     from bwd.apps.api import evaluation as routes
@@ -210,15 +213,18 @@ def test_batch_id_lock_allows_single_connection_per_owner(demo_targets, monkeypa
         skill = {"generic_skill_sha256": digest, "enterprise_bundle_sha256": digest}
         submitted = client.post(
             f"{API}/batches",
-            json={
-                "batch_run_id": "locked",
-                "dataset_version": "single",
-                "dataset_manifest_sha256": release["manifest_sha256"],
-                "optimization_goal": "efficiency",
-                "gate_rule_version": "v1",
-                "baseline_skill_ref": skill,
-                "candidate_skill_ref": skill,
-            },
+            json=bind(
+                {
+                    "batch_run_id": "locked",
+                    "dataset_version": "single",
+                    "dataset_manifest_sha256": release["manifest_sha256"],
+                    "optimization_goal": "efficiency",
+                    "gate_rule_version": "v1",
+                    "baseline_skill_ref": skill,
+                    "candidate_skill_ref": skill,
+                },
+                verified_candidate,
+            ),
         )
         assert submitted.status_code == 200, submitted.text
         assert len(client.get(f"{API}/batches/locked").json()["runs"]) == 2
@@ -229,6 +235,7 @@ def test_batch_id_lock_allows_single_connection_per_owner(demo_targets, monkeypa
     [(None, "INCONCLUSIVE"), ("zero_mod_verified", "BLOCK"), ("manifest_parity_verified", "BLOCK")],
 )
 def test_successful_retry_preserves_executed_hosts_corrupt_receipt(
+    verified_candidate,
     calls,
     engine,
     failed_check,
@@ -239,14 +246,7 @@ def test_successful_retry_preserves_executed_hosts_corrupt_receipt(
     from bwd.kernel.models.legacy_eval import EvalRun
 
     client, service, request, trial = calls
-    candidate = request["candidate_skill_ref"]
-    body = request | {
-        "optimization_goal": "efficiency",
-        "s8b_passed": True,
-        "s8b_receipt_id": "local-fixture",
-        "s8b_generic_skill_sha256": candidate["generic_skill_sha256"],
-        "s8b_enterprise_bundle_sha256": candidate["enterprise_bundle_sha256"],
-    }
+    body = bind(request | {"optimization_goal": "efficiency"}, verified_candidate)
     assert client.post(f"{API}/batches", json=body).is_success
     arms = {r.arm: r.run_uuid for r in service.list_batch_runs("fixed")}
     with Session(engine) as db, db.begin():
@@ -266,8 +266,9 @@ def test_successful_retry_preserves_executed_hosts_corrupt_receipt(
         "sample_version": 2,
         "product_id": "beta",
         "model_id": None,
-        "bwd_snapshot_id": "new-snap",
-        "skill_download_config": {},
+        "bwd_snapshot_id": verified_candidate["candidate_snapshot_id"],
+        "expected_enterprise_bundle_sha256": verified_candidate["enterprise_bundle_sha256"],
+        "skill_download_config": {"candidate_tag": verified_candidate["candidate_tag"]},
         "attempt_seq": 2,
         "retry_of_uuid": prior.run_uuid,
     }

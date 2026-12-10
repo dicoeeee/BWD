@@ -1,0 +1,25 @@
+make openapi
+pnpm --dir web install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 335ms using pnpm v10.33.0
+cd backend && uv run --locked python ../scripts/export_openapi.py
+contracts/api/openapi.json
+pnpm --dir web openapi
+
+> bwd-web@0.1.0 openapi /Users/zhujiayi/personal/01_program/02_innersource/BWD/web
+> openapi-typescript ../contracts/api/openapi.json -o src/api/schema.d.ts
+
+✨ openapi-typescript 7.10.1
+🚀 ../contracts/api/openapi.json → src/api/schema.d.ts [118.8ms]
+Compared 46 original HTTP operations against main@4691a70. All are identical.
+7 new ticket 11 operations:
+GET /api/v1/workbench/configs
+GET /api/v1/workbench/proposals
+GET /api/v1/workbench/s8b/receipts
+POST /api/v1/workbench/pipeline/run
+POST /api/v1/workbench/proposals
+POST /api/v1/workbench/proposals/{proposal_id}/review
+POST /api/v1/workbench/s8b/verify
+Pre-rework and regenerated OpenAPI SHA-256: d3bfb4945fd5831cae5d288f433df6e1943c918817a71fc7e816a57afeb372d3. No HTTP schema change in this round.

@@ -9,6 +9,12 @@ from tempfile import TemporaryDirectory
 from typing import IO
 
 from bwd.kernel.digests import compute_tree_digest
+from bwd.ports.kb_git import KbGitPort
+
+
+def tagged_digest(git: KbGitPort, repo: str, commit: str) -> str:
+    with git.open_worktree(repo, commit) as tree:
+        return compute_tree_digest(tree / "bundle", packaged=True)
 
 
 def _write(root: Path, name: str, mode: int, stream: IO[bytes]) -> None:

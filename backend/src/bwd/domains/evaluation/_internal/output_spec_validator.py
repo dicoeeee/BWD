@@ -43,6 +43,30 @@ class Archive(BaseModel):
     manifest_uri: str | None = None
 
 
+def parse_manifest(spec: OutputSpec, raw: bytes | None) -> set[RepoFileRef] | None:
+    if raw is None:
+        return None
+    try:
+        entries = json.loads(raw)[spec.files_key]
+        if not isinstance(entries, list):
+            return None
+        return {RepoFileRef(repo_id=e[spec.repo_key], path=e[spec.path_key]) for e in entries}
+    except (ValueError, KeyError, TypeError):
+        return None
+
+
+def check_output_spec(
+    spec_bytes: bytes, valid: bytes, empty: bytes, expected: set[RepoFileRef]
+) -> None:
+    spec = OutputSpec.model_validate_json(spec_bytes)
+    if (parse_manifest(spec, valid), parse_manifest(spec, empty), parse_manifest(spec, None)) != (
+        expected,
+        set(),
+        None,
+    ):
+        raise ValueError("Enterprise output spec is incompatible with recorded manifests")
+
+
 def manifest_parity(receipt: HostVerificationReceipt, read: Read) -> bool | None:
     bundle = read(receipt.artifacts_uri)
     if bundle is None:
@@ -58,12 +82,8 @@ def manifest_parity(receipt: HostVerificationReceipt, read: Read) -> bool | None
     raw = read(archive.manifest_uri)
     if raw is None:
         return None
-    try:
-        entries = json.loads(raw)[spec.files_key]
-        if not isinstance(entries, list):
-            return False
-        files = {RepoFileRef(repo_id=e[spec.repo_key], path=e[spec.path_key]) for e in entries}
-    except (ValueError, KeyError, TypeError):
+    files = parse_manifest(spec, raw)
+    if files is None:
         return False
     expected = ManifestParseStatus.VALID if files else ManifestParseStatus.VALID_EMPTY
     return expected == receipt.manifest_parse_status and files == set(

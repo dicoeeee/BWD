@@ -27,7 +27,7 @@ def test_eval_routes_are_exported_and_mock_control_is_local():
     assert controls not in create_app(Settings(adapter_mode="enterprise")).openapi()["paths"]
 
 
-def test_eval_service_http_contract(demo_targets, eval_client):
+def test_eval_service_http_contract(verified_candidate, demo_targets, eval_client):
     _, store, bucket = demo_targets
     from io import BytesIO
 
@@ -103,7 +103,8 @@ def test_eval_service_http_contract(demo_targets, eval_client):
         dataset_manifest_sha256=release["manifest_sha256"],
         optimization_goal="effectiveness",
         baseline_skill_ref=skill,
-        candidate_skill_ref=skill,
+        candidate_skill_ref={k: verified_candidate[k] for k in skill},
+        s8b_receipt_id=verified_candidate["receipt_id"],
         gate_rule_version="v1",
     )
     assert (

@@ -1,0 +1,77 @@
+BWD_REWORK11_EVIDENCE="$PWD/artifacts/acceptance/11/rework-4" make test PYTEST_ARGS='-vv --tb=short tests/workbench/test_round4_closed_loop.py'
+cd backend && uv run --locked pytest -q -vv --tb=short tests/workbench/test_round4_closed_loop.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 10 items
+
+tests/workbench/test_round4_closed_loop.py::test_newer_release_after_merging_resolved_and_proposed[old-pending] PASSED [ 10%]
+tests/workbench/test_round4_closed_loop.py::test_newer_release_after_merging_resolved_and_proposed[pending-old] PASSED [ 20%]
+tests/workbench/test_round4_closed_loop.py::test_resolved_without_complete_binding_keeps_release_guard[R1-None] PASSED [ 30%]
+tests/workbench/test_round4_closed_loop.py::test_resolved_without_complete_binding_keeps_release_guard[None-start1] PASSED [ 40%]
+tests/workbench/test_round4_closed_loop.py::test_optional_mr_diagnostic_with_errexit[s8a-then-s8b] FAILED [ 50%]
+tests/workbench/test_round4_closed_loop.py::test_optional_mr_diagnostic_with_errexit[s8b-merged] FAILED [ 60%]
+tests/workbench/test_round4_closed_loop.py::test_errexit_still_rejects_required_mr_tests[standalone] PASSED [ 70%]
+tests/workbench/test_round4_closed_loop.py::test_errexit_still_rejects_required_mr_tests[right-hand-test] PASSED [ 80%]
+tests/workbench/test_round4_closed_loop.py::test_errexit_still_rejects_required_mr_tests[last-and-list] PASSED [ 90%]
+tests/workbench/test_round4_closed_loop.py::test_errexit_still_rejects_required_mr_tests[propagated-status] PASSED [100%]
+
+=================================== FAILURES ===================================
+____________ test_optional_mr_diagnostic_with_errexit[s8a-then-s8b] ____________
+tests/workbench/test_round4_closed_loop.py:209: in test_optional_mr_diagnostic_with_errexit
+    files = s8_repos.host.read_tree(GENERIC, receipt["candidate_tag"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/adapters/mock/kb_git.py:84: in read_tree
+    raise NotFoundError("Expected an exact Git commit object ID")
+E   bwd.kernel.errors.NotFoundError: Expected an exact Git commit object ID
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-10T04:00:04.490823+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "1fad0990790541f3a45de0a8f4ff728e", "pid": 35765}
+{"time": "2026-12-10T04:00:04.491050+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35765}
+{"time": "2026-12-10T04:00:04.500716+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-425a4c44865c45788ed1921f75c5d825/review 200", "request_id": "1571eb61c09241ac934bac2d650e71b4", "pid": 35765}
+{"time": "2026-12-10T04:00:04.500824+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-425a4c44865c45788ed1921f75c5d825/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35765}
+{"time": "2026-12-10T04:00:05.672003+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/s8b/verify 200", "request_id": "edf6f0c47e9b4c82984fbd03d26f5362", "pid": 35765}
+{"time": "2026-12-10T04:00:05.672219+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35765}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/proposals/prop-425a4c44865c45788ed1921f75c5d825/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-425a4c44865c45788ed1921f75c5d825/review "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/s8b/verify 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify "HTTP/1.1 200 OK"
+_____________ test_optional_mr_diagnostic_with_errexit[s8b-merged] _____________
+tests/workbench/test_round4_closed_loop.py:209: in test_optional_mr_diagnostic_with_errexit
+    files = s8_repos.host.read_tree(GENERIC, receipt["candidate_tag"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/adapters/mock/kb_git.py:84: in read_tree
+    raise NotFoundError("Expected an exact Git commit object ID")
+E   bwd.kernel.errors.NotFoundError: Expected an exact Git commit object ID
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-10T04:00:06.980307+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "c75fafba57ba447f8d141c854148e20b", "pid": 35765}
+{"time": "2026-12-10T04:00:06.980608+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35765}
+{"time": "2026-12-10T04:00:06.995780+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-f9fa9b25dc6e47afb2d3a9fc8abef72f/review 200", "request_id": "0d45014237c8461aa86be2bdf1bc8912", "pid": 35765}
+{"time": "2026-12-10T04:00:06.995963+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-f9fa9b25dc6e47afb2d3a9fc8abef72f/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35765}
+{"time": "2026-12-10T04:00:07.631926+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "cf66485575754c20a1694bac602f8dee", "pid": 35765}
+{"time": "2026-12-10T04:00:07.632173+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35765}
+{"time": "2026-12-10T04:00:07.642452+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-13bc489dfe7440b4884d9fc7ca0be0d2/review 200", "request_id": "b7a7f0e5d21140469ab8de1ba14a2be9", "pid": 35765}
+{"time": "2026-12-10T04:00:07.642576+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-13bc489dfe7440b4884d9fc7ca0be0d2/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35765}
+{"time": "2026-12-10T04:00:08.873778+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/s8b/verify 200", "request_id": "43169dfcddf64bd2a1512cfd661b2fd2", "pid": 35765}
+{"time": "2026-12-10T04:00:08.874015+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35765}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/proposals/prop-f9fa9b25dc6e47afb2d3a9fc8abef72f/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-f9fa9b25dc6e47afb2d3a9fc8abef72f/review "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/proposals/prop-13bc489dfe7440b4884d9fc7ca0be0d2/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-13bc489dfe7440b4884d9fc7ca0be0d2/review "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/s8b/verify 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED tests/workbench/test_round4_closed_loop.py::test_optional_mr_diagnostic_with_errexit[s8a-then-s8b]
+FAILED tests/workbench/test_round4_closed_loop.py::test_optional_mr_diagnostic_with_errexit[s8b-merged]
+========================= 2 failed, 8 passed in 20.57s =========================
+make: *** [test] Error 1

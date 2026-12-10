@@ -84,6 +84,18 @@ class Settings(BaseSettings):
     eval_bundle_dir: Path = ROOT / ".local_runtime/bundles"
     eval_concurrency: int = Field(default=4, ge=1)
     eval_cross_scenario_tag: str = Field(default="cross_scenario", min_length=1)
+    s8_generic_repo: str = "mini_skill_repo"
+    s8_enterprise_repo: str = "enterprise-configs"
+    s8_verified_ref: str = "refs/bwd/seed"
+    s8_verified_enterprise_ref: str = "refs/bwd/seed"
+    s8_verified_eval_ref: str | None = None
+    s8_sealed_path: str = "evals/ci-self-healing/sealed"
+    s8_allowed_skips: tuple[str, ...] = ()
+    s8_runtime_config: dict[str, str] = {}
+    s8_repo_scopes: dict[str, str] = {
+        "bwd-kb-alpha": "project:alpha/core",
+        "bwd-kb-beta": "project:beta/web",
+    }
     pattern_observation_weeks: int = Field(default=2, ge=2, le=4)
     pattern_drop_ratio: float = Field(default=0.5, gt=0, lt=1)
     pattern_rebound_ratio: float = Field(default=0.8, gt=0, le=1)

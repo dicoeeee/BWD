@@ -1,18 +1,24 @@
 from collections.abc import AsyncIterator, Iterator
 from contextlib import asynccontextmanager
+from functools import cache
 
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
 from pydantic import Field
 
 from bwd.apps import bootstrap
+from bwd.apps.s8_gate import bind_candidate
 from bwd.domains.evaluation.facade import (
     BatchDetail,
+    BatchInput,
     BatchManifest,
-    BatchSubmit,
     Finding,
     FindingReview,
     PreviewRequest,
 )
+from bwd.domains.evaluation.facade import (
+    BatchSubmit as CheckedBatch,
+)
+from bwd.domains.workbench.facade import Proposals
 from bwd.kernel.db import create_db_engine
 from bwd.kernel.enums import EvalSampleStatus, FakeFixState, FindingSourceType
 from bwd.kernel.errors import ForbiddenError
@@ -32,6 +38,10 @@ from bwd.ports.eval_service import (
     SampleTagQueryRequest,
     SampleTagQueryResponse,
 )
+
+
+class BatchSubmit(BatchInput):
+    """Standard submissions resolve S8b identity and evidence on the server."""
 
 
 class VerifyRepro(Record):
@@ -114,9 +124,19 @@ def eval_routes(settings: Settings) -> APIRouter:
     def cancel_run(run_uuid: str) -> EvalRunStatusResponse:
         return evaluation.run_status(run_uuid, cancel=True)
 
+    @cache
+    def workbench() -> Proposals:
+        return bootstrap.build_proposals(settings, engine=engine)
+
     @api.post("/batches")
-    def submit_batch(body: BatchSubmit) -> BatchManifest:
-        return evaluation.create_batch(body)
+    def submit_batch(body: BatchSubmit, request: Request) -> BatchManifest:
+        if body.is_standard_release or body.s8b_receipt_id or body.s8b_passed:
+            who = auth.resolve_caller(request.headers)
+            receipt = workbench().lookup(who, body.s8b_receipt_id)
+            checked = bind_candidate(body, receipt)
+        else:
+            checked = CheckedBatch.model_validate(body.model_dump(mode="json"))
+        return evaluation.create_batch(checked)
 
     @api.get("/batches")
     def list_batches() -> list[BatchManifest]:

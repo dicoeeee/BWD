@@ -25,12 +25,15 @@ from bwd.ports.storage import ObjectStoragePort
 from ._internal import attempts, batches, findings, reconcile
 from ._internal.anti_fake_fix import diff_hits
 from ._internal.findings import Finding, FindingReview
-from ._internal.manifests import BatchDetail, BatchManifest, BatchSubmit, PreviewRequest
+from ._internal.manifests import BatchDetail, BatchInput, BatchManifest, BatchSubmit, PreviewRequest
+from ._internal.output_spec_validator import check_output_spec
 from ._internal.selection import select_samples
 
 log = logging.getLogger(__name__)
 
 __all__ = [
+    "check_output_spec",
+    "BatchInput",
     "BatchDetail",
     "BatchManifest",
     "BatchSubmit",

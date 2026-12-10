@@ -1,0 +1,36 @@
+--- a/backend/src/bwd/domains/workbench/_internal/lifecycle.py
++++ b/backend/src/bwd/domains/workbench/_internal/lifecycle.py
+@@ -117,7 +117,13 @@
+         if p and p.linked_release_id != release_id:
+             if p.observation_started_at and p.observation_started_at >= activated_at:
+                 continue
+-            if p.status not in ("proposed", "released_observing"):
++            # A merged family can inherit a resolved release alongside a pending candidate.
++            supersedes_resolved = (
++                p.status == "resolved"
++                and bool(p.linked_release_id)
++                and p.observation_started_at is not None
++            )
++            if p.status not in ("proposed", "released_observing") and not supersedes_resolved:
+                 raise ConflictError("Pattern has no proposal awaiting release")
+             p.status = "released_observing"
+             p.linked_release_id, p.observation_started_at = release_id, activated_at
+--- a/backend/src/bwd/domains/workbench/_internal/s8_checks.py
++++ b/backend/src/bwd/domains/workbench/_internal/s8_checks.py
+@@ -147,13 +147,14 @@
+             operand = _tested_operand(words, ("mr_pipeline",))
+             if operand is not None and operand not in local_exits:
+                 requires_mr = True
++                # A test before && can skip its right-hand command and still reach the next line.
++                if errexit and not alternative and value not in {"&&", "||", "|"}:
++                    return True
+         words.clear()
+         if value in {"||", "|"}:
+             alternative = True
+         elif value != "&&":
+             final_guard = requires_mr and not alternative
+-            if final_guard and errexit:
+-                return True
+             requires_mr = alternative = False
+     return final_guard
+ 

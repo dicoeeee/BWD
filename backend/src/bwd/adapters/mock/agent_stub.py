@@ -92,6 +92,34 @@ def _workbench_example(
     }
 
 
+def _write_proposal(path: Path, prompt: str) -> None:
+    try:
+        task = json.loads(prompt)
+    except ValueError:
+        task = None
+    if not isinstance(task, dict) or task.get("task") != "workbench_git_diff":
+        with path.open("a") as dest:
+            dest.write(prompt + "\n")
+        return
+    reason = task["reason"]
+    if path.name == "SKILL.md" and "确认构建工具" in path.read_text():
+        path.write_text(path.read_text().replace("确认构建工具", "核对构建工具", 1))
+        return
+    if path.suffix != ".json":
+        with path.open("a") as dest:
+            dest.write("\n" + reason + "。\n")
+        return
+    document = json.loads(path.read_bytes())
+    if path.name == "classification-profile.json":
+        document["categories"][-1]["description"] += "。" + reason
+    elif path.name == "enterprise-policy.json":
+        document["ban_rules"].append(reason)
+    elif path.name == "enterprise_output_spec.json":
+        # A plausible mapping change must still pass recorded production manifests.
+        document["files_key"] = "changed_files"
+    path.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n")
+
+
 class AgentStub:
     def run_structured_task(
         self,
@@ -127,6 +155,5 @@ class AgentStub:
                 if file.resolve() != file:
                     raise ValueError("Unsafe agent target")
                 file.parent.mkdir(parents=True, exist_ok=True)
-                with file.open("a") as dest:
-                    dest.write(prompt + "\n")
+                _write_proposal(file, prompt)
             return collect_diff(tree, commit_sha(tree, "HEAD"), allowed_paths, allowed_paths[:1])

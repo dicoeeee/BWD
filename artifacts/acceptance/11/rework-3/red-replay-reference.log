@@ -1,0 +1,38 @@
+make test PYTEST_ARGS='-vv --tb=line --show-capture=no tests/workbench/test_round3_skill_risk.py::test_neutral_reference_with_quoted_tests_can_be_packaged tests/workbench/test_round3_observation.py::test_later_observation_owns_survivor_across_stale_callback_and_rollback'
+cd backend && uv run --locked pytest -q -vv --tb=line --show-capture=no tests/workbench/test_round3_skill_risk.py::test_neutral_reference_with_quoted_tests_can_be_packaged tests/workbench/test_round3_observation.py::test_later_observation_owns_survivor_across_stale_callback_and_rollback
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 4 items
+
+tests/workbench/test_round3_skill_risk.py::test_neutral_reference_with_quoted_tests_can_be_packaged FAILED [ 25%]
+tests/workbench/test_round3_observation.py::test_later_observation_owns_survivor_across_stale_callback_and_rollback[source-True] PASSED [ 50%]
+tests/workbench/test_round3_observation.py::test_later_observation_owns_survivor_across_stale_callback_and_rollback[target-True] PASSED [ 75%]
+tests/workbench/test_round3_observation.py::test_later_observation_owns_survivor_across_stale_callback_and_rollback[target-False] FAILED [100%]
+
+=================================== FAILURES ===================================
+E   AssertionError: Generic Skill contains an MR-only branch constraint in entry.md
+    assert 's8a_blocked' == 'pending_review'
+      
+      - pending_review
+      + s8a_blocked
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round3_skill_risk.py:71: AssertionError: Generic Skill contains an MR-only branch constraint in entry.md
+E   AssertionError: assert ('released_ob...timezone.utc)) == ('proposed', None, None)
+      
+      At index 0 diff: 'released_observing' != 'proposed'
+      
+      Full diff: (-: missing in left side, +: extra in left side)
+        (
+      -     'proposed',
+      -     None,...
+      
+      ...Full output truncated, use '-vv' to show
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round3_observation.py:147: AssertionError: assert ('released_ob...timezone.utc)) == ('proposed', None, None)
+=========================== short test summary info ============================
+FAILED tests/workbench/test_round3_skill_risk.py::test_neutral_reference_with_quoted_tests_can_be_packaged
+FAILED tests/workbench/test_round3_observation.py::test_later_observation_owns_survivor_across_stale_callback_and_rollback[target-False]
+========================= 2 failed, 2 passed in 16.78s =========================
+make: *** [test] Error 1

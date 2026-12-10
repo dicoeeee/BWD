@@ -47,7 +47,7 @@ def library(db: Session) -> dict[str, ProblemPattern]:
     }
 
 
-def _merge_path(patterns: dict[str, ProblemPattern], key: str) -> list[str]:
+def merge_path(patterns: dict[str, ProblemPattern], key: str) -> list[str]:
     visited: dict[str, None] = {}
     while True:
         if key in visited:
@@ -62,21 +62,7 @@ def _merge_path(patterns: dict[str, ProblemPattern], key: str) -> list[str]:
 
 
 def survivor(patterns: dict[str, ProblemPattern], key: str) -> str:
-    return _merge_path(patterns, key)[-1]
-
-
-def merge(patterns: dict[str, ProblemPattern], source: str, target: str) -> ProblemPattern:
-    old = survivor(patterns, source)
-    path = _merge_path(patterns, target)
-    final = path[-1]
-    if source in path:
-        raise ConflictError("A merge cannot point back to its source")
-    if old == final:
-        return patterns[final]
-    if old != source:
-        raise ConflictError("Source already merged into a different pattern")
-    patterns[source].merged_into_pattern_id = final
-    return patterns[final]
+    return merge_path(patterns, key)[-1]
 
 
 def pattern_origin(task_id: str) -> str:
@@ -326,12 +312,16 @@ def refresh(
 
 
 def top(
-    patterns: dict[str, ProblemPattern], rows: Sequence[Facts], end: datetime
+    patterns: dict[str, ProblemPattern],
+    rows: Sequence[Facts],
+    end: datetime,
+    exclude_statuses: tuple[str, ...] = (),
 ) -> list[PatternView]:
     ranked = []
     for key, members in grouped(patterns, rows).items():
         p = patterns[key]
-        if p.status == "ignored" or not any(f.task.task_started_at >= end - WEEK for f in members):
+        this_week = any(f.task.task_started_at >= end - WEEK for f in members)
+        if p.status in ("ignored", *exclude_statuses) or not this_week:
             continue
         stat = frequency(p, members, end)
         view = PatternView.model_validate(p)

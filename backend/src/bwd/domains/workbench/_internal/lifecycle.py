@@ -2,9 +2,9 @@
 
 from datetime import datetime, timedelta
 
-from sqlalchemy import select
-from sqlalchemy.dialects.postgresql import distinct_on
-from sqlalchemy.orm import Session
+from sqlalchemy import Text, cast, select
+from sqlalchemy.dialects.postgresql import ARRAY
+from sqlalchemy.orm import Session, load_only
 
 from bwd.domains.evaluation.facade import latest_gate_statuses
 from bwd.kernel.enums import PatternStatus, ProposalStatus
@@ -12,8 +12,11 @@ from bwd.kernel.errors import ConflictError, NotFoundError
 from bwd.kernel.models import ImprovementProposal, ProblemPattern, Release, S8CheckReceipt
 
 from . import facts
-from .patterns import WEEK, grouped
+from .patterns import WEEK, grouped, library, merge_path, survivor
 from .views import Patch, monday, week_of
+
+OBSERVATION = ("released_observing", "resolved")
+_FAILED = ("rejected", "s8a_blocked")
 
 _MANUAL = {
     "emerging": {"proposed"},
@@ -41,6 +44,39 @@ def patch(db: Session, key: str, change: Patch) -> ProblemPattern:
     if change.title:
         p.title = change.title
     return p
+
+
+def merge(patterns: dict[str, ProblemPattern], source: str, target: str) -> ProblemPattern:
+    old = survivor(patterns, source)
+    path = merge_path(patterns, target)
+    final = path[-1]
+    if source in path:
+        raise ConflictError("A merge cannot point back to its source")
+    if old == final:
+        return patterns[final]
+    if old != source:
+        raise ConflictError("Source already merged into a different pattern")
+    src, dest = patterns[source], patterns[final]
+    src.merged_into_pattern_id = final
+    if src.status == "proposed" and dest.status not in (*OBSERVATION, "ignored"):
+        dest.status = "proposed"
+
+    # The status and clock both belong to the selected release receipt.
+    start = src.observation_started_at
+    if src.status in OBSERVATION and src.linked_release_id and start is not None:
+        same_release_resolved = (
+            src.linked_release_id == dest.linked_release_id
+            and src.status == "resolved"
+            and dest.status == "released_observing"
+        )
+        if (
+            dest.observation_started_at is None
+            or start > dest.observation_started_at
+            or (start == dest.observation_started_at and same_release_resolved)
+        ):
+            dest.status = src.status
+            dest.linked_release_id, dest.observation_started_at = src.linked_release_id, start
+    return dest
 
 
 def _receipt(
@@ -74,13 +110,20 @@ def mark(db: Session, release_id: str, proposal_ids: list[str], activated_at: da
         or release.activated_at != activated_at
     ):
         raise ConflictError("Expected a completed release and its recorded activation time")
+    patterns = library(db)
     for proposal in proposals:
         proposal.status = "released"
-        p = db.get(ProblemPattern, proposal.pattern_id) if proposal.pattern_id else None
+        p = patterns[survivor(patterns, proposal.pattern_id)] if proposal.pattern_id else None
         if p and p.linked_release_id != release_id:
             if p.observation_started_at and p.observation_started_at >= activated_at:
                 continue
-            if p.status not in ("proposed", "released_observing"):
+            # A merged family can inherit a resolved release alongside a pending candidate.
+            supersedes_resolved = (
+                p.status == "resolved"
+                and bool(p.linked_release_id)
+                and p.observation_started_at is not None
+            )
+            if p.status not in ("proposed", "released_observing") and not supersedes_resolved:
                 raise ConflictError("Pattern has no proposal awaiting release")
             p.status = "released_observing"
             p.linked_release_id, p.observation_started_at = release_id, activated_at
@@ -102,65 +145,101 @@ def revert(db: Session, release_id: str, proposal_ids: list[str], target: Propos
         )
         for members in db.scalars(newer):
             reissued.update(members)
-    # Collect every affected member before clearing a shared pattern's release binding.
-    affected: dict[str, ProblemPattern] = {}
+    families = set()
+    patterns = library(db)
     for proposal in proposals:
         if proposal.proposal_id in reissued:
             continue
         if proposal.status == ProposalStatus.RELEASED:
             proposal.status = target
         if proposal.pattern_id:
-            p = db.get(ProblemPattern, proposal.pattern_id)
-            if p is not None and p.linked_release_id == release_id:
-                affected[p.pattern_id] = p
-    for p in affected.values():
-        p.status = "persistent" if target in ("rejected", "s8a_blocked") else "proposed"
+            families.add(survivor(patterns, proposal.pattern_id))
+    # Intermediate survivors can also carry this receipt after a chain of soft merges.
+    owners = {
+        key: owner
+        for key, p in patterns.items()
+        if p.linked_release_id == release_id and (owner := survivor(patterns, key)) in families
+    }
+    outcomes = _family_outcomes(db, patterns, set(owners.values()))
+    for key, owner in owners.items():
+        p = patterns[key]
+        p.status = outcomes[owner]
         p.linked_release_id = p.observation_started_at = None
+    for owner, status in outcomes.items():
+        p = patterns[owner]
+        if not p.linked_release_id and p.status not in (*OBSERVATION, "ignored"):
+            p.status = status
+
+
+def _blocked_candidates(db: Session, verified: set[str]) -> set[str]:
+    if not verified:
+        return set()
+    members = S8CheckReceipt.check_summary_json["proposal_ids"]
+    receipts = db.scalars(
+        select(S8CheckReceipt)
+        .options(load_only(S8CheckReceipt.check_summary_json))
+        .where(
+            S8CheckReceipt.stage == "s8b",
+            S8CheckReceipt.blocking_error.is_(None),
+            members.has_any(cast(sorted(verified), ARRAY(Text))),
+        )
+        .order_by(S8CheckReceipt.created_at.desc(), S8CheckReceipt.receipt_id.desc())
+    )
+    # A proposal can be reverified after rollback. Only its newest completed S8b owns the gate.
+    latest: dict[str, str] = {}
+    for receipt in receipts:
+        for key in receipt.check_summary_json["proposal_ids"]:
+            if key in verified:
+                latest.setdefault(key, receipt.receipt_id)
+    gates = latest_gate_statuses(db, sorted(set(latest.values())))
+    return {key for key, receipt in latest.items() if gates.get(receipt) == "BLOCK"}
+
+
+def _family_outcomes(
+    db: Session, patterns: dict[str, ProblemPattern], targets: set[str]
+) -> dict[str, str]:
+    """A viable sibling keeps its survivor proposed. Families without proposals have no outcome."""
+    if not targets:
+        return {}
+    owners = {key: root for key in patterns if (root := survivor(patterns, key)) in targets}
+    p = ImprovementProposal
+    proposals = db.execute(
+        select(p.pattern_id, p.proposal_id, p.status).where(
+            p.pattern_id.in_(owners), p.status != "released"
+        )
+    ).all()
+    blocked = _blocked_candidates(
+        db, {key for _, key, status in proposals if status == "s8b_verified"}
+    )
+    outcomes: dict[str, str] = {}
+    for pattern_id, key, status in proposals:
+        if pattern_id is None:
+            continue
+        owner = owners[pattern_id]
+        if status in _FAILED or key in blocked:
+            outcomes.setdefault(owner, "persistent")
+        else:
+            outcomes[owner] = "proposed"
+    return outcomes
+
+
+def reflect_status(db: Session, proposal: ImprovementProposal) -> None:
+    if proposal.pattern_id:
+        patterns = library(db)
+        owner = survivor(patterns, proposal.pattern_id)
+        if patterns[owner].status not in OBSERVATION:
+            patterns[owner].status = _family_outcomes(db, patterns, {owner})[owner]
 
 
 def proposal_outcomes(db: Session, patterns: dict[str, ProblemPattern]) -> None:
-    proposed = [
+    targets = {
         key
         for key, p in patterns.items()
-        if p.status == "proposed" and not p.merged_into_pattern_id
-    ]
-    if not proposed:
-        return
-    latest = db.scalars(
-        select(ImprovementProposal)
-        .where(ImprovementProposal.pattern_id.in_(proposed))
-        .ext(distinct_on(ImprovementProposal.pattern_id))
-        .order_by(
-            ImprovementProposal.pattern_id,
-            ImprovementProposal.week_key.desc(),
-            ImprovementProposal.created_at.desc(),
-            ImprovementProposal.proposal_id.desc(),
-        )
-    )
-    verified = {}
-    for proposal in latest:
-        if proposal.pattern_id is None:
-            continue
-        p = patterns[proposal.pattern_id]
-        if proposal.status in ("rejected", "s8a_blocked"):
-            p.status = "persistent"
-        elif proposal.status == "s8b_verified":
-            verified[proposal.proposal_id] = p
-    if not verified:
-        return
-    receipts = list(
-        db.scalars(
-            select(S8CheckReceipt)
-            .where(S8CheckReceipt.stage == "s8b")
-            .order_by(S8CheckReceipt.created_at.desc(), S8CheckReceipt.receipt_id.desc())
-        )
-    )
-    gates = latest_gate_statuses(db, [r.receipt_id for r in receipts])
-    for r in receipts:
-        for proposal_id in r.check_summary_json.get("proposal_ids", []):
-            affected = verified.pop(proposal_id, None)
-            if affected is not None and gates.get(r.receipt_id) == "BLOCK":
-                affected.status = "persistent"
+        if not p.merged_into_pattern_id and p.status not in (*OBSERVATION, "ignored")
+    }
+    for key, status in _family_outcomes(db, patterns, targets).items():
+        if status == "proposed" or patterns[key].status == "proposed":
+            patterns[key].status = status
 
 
 def observe(

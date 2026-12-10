@@ -1,0 +1,45 @@
+工单 11 第 3 轮 · main@4691a70bb7d239da385cb07d5d828d7d6082cc72
+对照第 2 轮留下的未提交工作区。两列为本轮返工前后的 SHA-256。两份新增测试已登记 intent-to-add，暂存区内容差异为空。
+标记  返工前 SHA-256                                                    返工后 SHA-256                                                    路径
+M     b28eb36c4c16517fd972c5afcf0c4564a10611554236b0d75308df6a25d53db3 aed9eba0245ae1436e7b4bcf8624f4bc58f888a82acb4c03f73b244a0bf94a32 backend/src/bwd/domains/workbench/_internal/lifecycle.py
+M     8a8b33db1d06db428266f6c890fa50b5cc7f3674794cd5452312a8e997afbab3 ef9dedb8977b3224079e239a5705529ae086b5a219054cfd4cdb0635819beaef backend/src/bwd/domains/workbench/_internal/patterns.py
+M     4d0f07112548d890b471230f4fe702b4baed75006df96603577f988504405ee1 2911dd50d469b66051b8d203125030b141ba930282596b1bdd2ec25a3764e2db backend/src/bwd/domains/workbench/_internal/policy_migrations.py
+M     7363e1dd73a1c38902860947774ab6acc7d5c9092aa54a7e23233251f41181e5 e0ded185f45937ef89615bab06c7bf8f96dba38e9f92746390194797c251c95e backend/src/bwd/domains/workbench/_internal/s8_checks.py
+M     fce5558fec00e0fc97c33bf79ea7b1123692c55784434889f5600d64360ad1be 7b24b72fb6152eed50a59094ff1f16b19489450c2d5223b4fbf34ac9e46f80e6 backend/src/bwd/domains/workbench/facade.py
+A     -                                                                1237ed0e4735c2a57cbd878640f7b2f8cb17e4a7e9294495a0aaf928dd386f0f backend/tests/workbench/test_round3_observation.py
+A     -                                                                50b8e375a8aa890ed6b7f0202f2d8eb06cf871f03022a6ae1e91cf59db70a2d1 backend/tests/workbench/test_round3_skill_risk.py
+M     6bb0842ab00079ff14dc6800fc944c013dd378809e7dacd3a0f07cb7e5fe0428 4ccd8d9b2ad93a8b9ba66dba22d3fa91373020c1df9b4461bc246b3db634119b tasks/11-workbench-diff-proposals-and-s8.md
+M     9817805f295fd6a3db50388d2ad82d298b59eef5bbbb3edda448d5bc2c6340a8 bc297b3e352b12c71db4962c4b4132e4402d258a415e863fd690386eeeda1876 tasks/STATUS.md
+
+本轮验收目录
+artifacts/acceptance/11/rework-3/README.md
+artifacts/acceptance/11/rework-3/arch-check.log
+artifacts/acceptance/11/rework-3/batch-409-zero-trials.json
+artifacts/acceptance/11/rework-3/capture_seed.py
+artifacts/acceptance/11/rework-3/duplicate-case.json
+artifacts/acceptance/11/rework-3/files.txt
+artifacts/acceptance/11/rework-3/harness.log
+artifacts/acceptance/11/rework-3/merged-released_observing.json
+artifacts/acceptance/11/rework-3/merged-resolved.json
+artifacts/acceptance/11/rework-3/mr-guard-bracket.json
+artifacts/acceptance/11/rework-3/mr-guard-double-bracket.json
+artifacts/acceptance/11/rework-3/mr-guard-test.json
+artifacts/acceptance/11/rework-3/openapi.log
+artifacts/acceptance/11/rework-3/policy-guide-add.json
+artifacts/acceptance/11/rework-3/policy-guide-remove.json
+artifacts/acceptance/11/rework-3/policy-migrations.json
+artifacts/acceptance/11/rework-3/red-context.log
+artifacts/acceptance/11/rework-3/red-exit-status.log
+artifacts/acceptance/11/rework-3/red-replay-reference.log
+artifacts/acceptance/11/rework-3/red.log
+artifacts/acceptance/11/rework-3/s8b-receipt.json
+artifacts/acceptance/11/rework-3/schema-zero-diff.log
+artifacts/acceptance/11/rework-3/seed-report.json
+artifacts/acceptance/11/rework-3/seed.log
+artifacts/acceptance/11/rework-3/shell-local-branch.json
+artifacts/acceptance/11/rework-3/skip.log
+artifacts/acceptance/11/rework-3/source-lines.log
+artifacts/acceptance/11/rework-3/spec-review.json
+artifacts/acceptance/11/rework-3/targeted.log
+artifacts/acceptance/11/rework-3/test.log
+artifacts/acceptance/11/rework-3/web-verify.log

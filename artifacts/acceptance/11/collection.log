@@ -1,0 +1,18 @@
+python -m pytest --collect-only -q
+Collected with the same locked backend interpreter in the exported main@4691a70 test tree and the current backend.
+Baseline 786; current 801; missing 0; added 15.
+tests/workbench/test_s7_pipeline.py::test_reserve_before_agent_cross_week_statuses_and_frozen_evidence
+tests/workbench/test_s7_pipeline.py::test_s9_queue_and_weekly_beat
+tests/workbench/test_s8_checks.py::test_exact_utf8_cap_and_skip_identity
+tests/workbench/test_s8_checks.py::test_fixture_entrypoint_drift_duplicate_and_configs
+tests/workbench/test_s8_gate.py::test_real_receipt_and_non_mustpass_migration
+tests/workbench/test_s8_merged_checks.py::test_merged_approved_changes_cross_byte_limit
+tests/workbench/test_s8_merged_checks.py::test_merged_package_revalidates_actual_enterprise_head[classification-profile.json-{"categories":[]}]
+tests/workbench/test_s8_merged_checks.py::test_merged_package_revalidates_actual_enterprise_head[enterprise_output_spec.json-{"files_key":"other","repo_key":"repo_id","path_key":"path"}]
+tests/workbench/test_s8_merged_checks.py::test_multi_repository_candidate_packages_only_checked_commits
+tests/workbench/test_s8_merged_checks.py::test_real_skipped_case_and_generic_branch_constraint
+tests/workbench/test_s8_merged_checks.py::test_runtime_eval_and_sealed_evidence_miss
+tests/workbench/test_s8_review.py::test_cached_generic_skips_and_enterprise_risk
+tests/workbench/test_s8_review.py::test_kb_admission_snapshot_and_repo_project_permissions
+tests/workbench/test_s8_review.py::test_manual_drift_clauses_and_duplicate_ids
+tests/workbench/test_s8_review.py::test_review_optimistic_edit_merge_and_immutable_tag

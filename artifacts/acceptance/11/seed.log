@@ -1,0 +1,7 @@
+make seed
+cd backend && uv run --locked python ../scripts/seed_demo.py
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-7e1261578bb648158f1d9934d8511d4b candidate-s8-7e1261578bb648158f1d9934d8511d4b; demo-gate-11-s8-7e1261578bb648158f1d9934d8511d4b PENDING_REVIEW
+make seed
+cd backend && uv run --locked python ../scripts/seed_demo.py
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-7e1261578bb648158f1d9934d8511d4b candidate-s8-7e1261578bb648158f1d9934d8511d4b; demo-gate-11-s8-7e1261578bb648158f1d9934d8511d4b PENDING_REVIEW
+backend/.venv/bin/python artifacts/acceptance/11/capture.py --live

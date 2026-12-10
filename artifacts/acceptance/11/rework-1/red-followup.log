@@ -1,0 +1,52 @@
+make test PYTEST_ARGS='tests/workbench/test_round1_receipts.py::test_approval_of_full_and_cached_s8a_requires_valid_isolation tests/workbench/test_round1_patterns.py::test_merge_after_verification_keeps_release_registration --tb=line'
+cd backend && uv run --locked pytest -q tests/workbench/test_round1_receipts.py::test_approval_of_full_and_cached_s8a_requires_valid_isolation tests/workbench/test_round1_patterns.py::test_merge_after_verification_keeps_release_registration --tb=line
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+E   assert [200, 200] == [409, 409]
+      
+      At index 0 diff: 200 != 409
+      Use -v to get more diff
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T11:37:02.558023+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "84dff308549d4c9c8312dd0113a4d21e", "pid": 40520}
+{"time": "2026-12-08T11:37:02.558341+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 40520}
+{"time": "2026-12-08T11:37:03.129248+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "0b997c485d624635bd7bc9c2eba240e1", "pid": 40520}
+{"time": "2026-12-08T11:37:03.129496+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 40520}
+{"time": "2026-12-08T11:37:03.155005+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-c42b4e61a92a482a99f3769442bcd0a3/review 200", "request_id": "67418af4474b4feea1abe780958df224", "pid": 40520}
+{"time": "2026-12-08T11:37:03.155139+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-c42b4e61a92a482a99f3769442bcd0a3/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 40520}
+{"time": "2026-12-08T11:37:03.171677+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-f800d2782a7d4bb5a706e3eab985e2eb/review 200", "request_id": "1cdf34333c3b40da89bdaecb23814537", "pid": 40520}
+{"time": "2026-12-08T11:37:03.171817+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-f800d2782a7d4bb5a706e3eab985e2eb/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 40520}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/proposals/prop-c42b4e61a92a482a99f3769442bcd0a3/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-c42b4e61a92a482a99f3769442bcd0a3/review "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/proposals/prop-f800d2782a7d4bb5a706e3eab985e2eb/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-f800d2782a7d4bb5a706e3eab985e2eb/review "HTTP/1.1 200 OK"
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round1_receipts.py:143: assert [200, 200] == [409, 409]
+E   bwd.kernel.errors.ConflictError: Pattern has no proposal awaiting release
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-08T11:37:04.449310+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "44c4c25ed59c47878500d6601b3fda52", "pid": 40520}
+{"time": "2026-12-08T11:37:04.449580+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 40520}
+{"time": "2026-12-08T11:37:04.464190+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-c34501b2e5ee43f687b770c1b19dc9a0/review 200", "request_id": "323186fe34be423d94c6d26db087a09b", "pid": 40520}
+{"time": "2026-12-08T11:37:04.464335+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-c34501b2e5ee43f687b770c1b19dc9a0/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 40520}
+{"time": "2026-12-08T11:37:05.872486+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/s8b/verify 200", "request_id": "9b2dff53b9934cf980fc6fc5aa1af40a", "pid": 40520}
+{"time": "2026-12-08T11:37:05.872769+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 40520}
+{"time": "2026-12-08T11:37:05.905044+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 200", "request_id": "a9945529a7ae48d48667d00450ffc819", "pid": 40520}
+{"time": "2026-12-08T11:37:05.905202+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 40520}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/proposals/prop-c34501b2e5ee43f687b770c1b19dc9a0/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-c34501b2e5ee43f687b770c1b19dc9a0/review "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/s8b/verify 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/patterns/merge 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge "HTTP/1.1 200 OK"
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/workbench/_internal/lifecycle.py:85: bwd.kernel.errors.ConflictError: Pattern has no proposal awaiting release
+=========================== short test summary info ============================
+FAILED tests/workbench/test_round1_receipts.py::test_approval_of_full_and_cached_s8a_requires_valid_isolation
+FAILED tests/workbench/test_round1_patterns.py::test_merge_after_verification_keeps_release_registration
+2 failed in 6.45s
+make: *** [test] Error 1

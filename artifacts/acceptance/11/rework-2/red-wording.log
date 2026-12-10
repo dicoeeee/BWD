@@ -1,0 +1,19 @@
+make test PYTEST_ARGS='tests/workbench/test_round2_skill_profile.py -k own_statement --tb=line --show-capture=no'
+cd backend && uv run --locked pytest -q tests/workbench/test_round2_skill_profile.py -k own_statement --tb=line --show-capture=no
+........FFFF..                                                           [100%]
+=================================== FAILURES ===================================
+E   ValueError: Generic Skill contains an MR-only branch constraint in entry
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/workbench/_internal/s8_checks.py:157: ValueError: Generic Skill contains an MR-only branch constraint in entry
+E   ValueError: Generic Skill contains an MR-only branch constraint in entry
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/workbench/_internal/s8_checks.py:157: ValueError: Generic Skill contains an MR-only branch constraint in entry
+E   Failed: DID NOT RAISE ValueError
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_skill_profile.py:132: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_skill_profile.py:132: Failed: DID NOT RAISE ValueError
+=========================== short test summary info ============================
+FAILED tests/workbench/test_round2_skill_profile.py::test_entry_constraints_are_scoped_to_their_own_statement[text8-False]
+FAILED tests/workbench/test_round2_skill_profile.py::test_entry_constraints_are_scoped_to_their_own_statement[entry_scenario: mr_pipeline | local_compile | local_log_download\n\u901a\u7528\u5de5\u5177\u4e0d\u4f9d\u8d56 MR\uff0c\u4e5f\u5e76\u975e\u4ec5\u9002\u7528\u4e8e MR\u3002-False]
+FAILED tests/workbench/test_round2_skill_profile.py::test_entry_constraints_are_scoped_to_their_own_statement[text10-True]
+FAILED tests/workbench/test_round2_skill_profile.py::test_entry_constraints_are_scoped_to_their_own_statement[entry_scenario: mr_pipeline | local_compile | local_log_download\n\u4ec5\u5728 mr_pipeline \u4e0b\u6267\u884c\u3002-True]
+4 failed, 10 passed, 19 deselected in 0.81s
+make: *** [test] Error 1

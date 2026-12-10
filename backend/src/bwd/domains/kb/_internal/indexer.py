@@ -8,7 +8,7 @@ from sqlalchemy import Engine, delete, exists, func, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session, aliased
 
-from bwd.kernel.errors import NotFoundError
+from bwd.kernel.errors import ConflictError, NotFoundError
 from bwd.kernel.models import (
     KbBlob,
     KbBlobEdge,
@@ -128,6 +128,8 @@ def _populate(
 def _confirmed_base(db: Session) -> KbSnapshot | None:
     checkpoint = db.get(SyncCursor, COMPOSITION_CURSOR)
     if checkpoint is not None:
+        if checkpoint.cursor is None:
+            return None
         return db.scalars(
             select(KbSnapshot).where(
                 KbSnapshot.snapshot_id == checkpoint.cursor,
@@ -167,7 +169,8 @@ def _initialize_seed_base(
     db: Session, git: KbGitPort, previous: KbSnapshot | None, fixture_id: str
 ) -> None:
     """Called under the compose lock. A normal seed only initializes a missing cursor."""
-    if db.get(SyncCursor, COMPOSITION_CURSOR) is not None:
+    checkpoint = db.get(SyncCursor, COMPOSITION_CURSOR)
+    if checkpoint is not None and checkpoint.cursor is not None:
         return
     if previous is not None and previous.snapshot_id != fixture_id:
         # Preserve the effective tip of a pre-cursor database if it still passes admission.
@@ -235,6 +238,7 @@ def build(
     version: str = INDEXER_VERSION,
     *,
     preserve_confirmed_base: bool = False,
+    expected_base: Mapping[str, str] | None = None,
     models: Models = STUB_MODELS,
 ) -> Snapshot:
     check_commits(changes)
@@ -250,6 +254,24 @@ def build(
             # Read the confirmed base in a transaction started after lock acquisition.
             with db.begin():
                 parent = _confirmed_base(db)
+                if expected_base is not None:
+                    current = {
+                        repo: parent.repo_commits[repo]["commit_sha"]
+                        if parent and repo in parent.repo_commits
+                        else git.resolve_commit(repo, "refs/heads/main")
+                        for repo in registry
+                    }
+                    if current != expected_base:
+                        raise ConflictError("KB base changed while checking the approved proposals")
+                    # Record the pre-candidate base before creating the first ready candidate.
+                    # A NULL cursor represents a fresh database whose base is still Git main.
+                    if db.get(SyncCursor, COMPOSITION_CURSOR) is None:
+                        db.add(
+                            SyncCursor(
+                                job_name=COMPOSITION_CURSOR,
+                                cursor=parent.snapshot_id if parent else None,
+                            )
+                        )
                 commits = _compose_commits(git, registry, changes, parent)
                 snapshot = _claim(db, commits, version, parent)
             snapshot_id = snapshot.snapshot_id
@@ -264,7 +286,7 @@ def build(
                         snapshot.build_status = "ready"
                     if preserve_confirmed_base:
                         _initialize_seed_base(db, git, parent, snapshot_id)
-                    else:
+                    elif expected_base is None:
                         _confirm_ready(db, snapshot_id)
             except Exception as error:
                 # A disconnected worker leaves a reclaimable building row. A replacement

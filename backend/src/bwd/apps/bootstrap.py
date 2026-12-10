@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from sqlalchemy import Engine
+from sqlalchemy import Connection, Engine
 
 from bwd.adapters.enterprise.auth import EnterpriseSso
 from bwd.adapters.enterprise.ba import EnterpriseBa
@@ -28,7 +28,7 @@ from bwd.adapters.readiness import InfrastructureProbes
 from bwd.domains.collector.facade import Collector
 from bwd.domains.evaluation.facade import Evaluation
 from bwd.domains.kb.facade import KnowledgeBase, Retrieval, WikiMigrations
-from bwd.domains.workbench.facade import Workbench
+from bwd.domains.workbench.facade import Proposals, S8Runner, Workbench
 from bwd.kernel.db import create_db_engine
 from bwd.kernel.settings import Settings
 from bwd.ports.agent_runtime import AgentRuntimePort
@@ -129,9 +129,32 @@ def build_agent(settings: Settings) -> AgentRuntimePort:
 
 def build_workbench(settings: Settings, *, engine: Engine | None = None) -> Workbench:
     return Workbench(
-        engine or create_db_engine(settings), build_agent(settings), build_storage(settings),
+        engine or create_db_engine(settings),
+        build_agent(settings),
+        build_storage(settings),
         observation_weeks=settings.pattern_observation_weeks,
-        drop_ratio=settings.pattern_drop_ratio, rebound_ratio=settings.pattern_rebound_ratio,
+        drop_ratio=settings.pattern_drop_ratio,
+        rebound_ratio=settings.pattern_rebound_ratio,
+    )
+
+
+def build_harness(settings: Settings) -> SkillEvalHarnessPort:
+    return (
+        MiniFixtureHarness(settings.s8_runtime_config)
+        if settings.adapter_modes["skill_harness"] == "mini_fixture"
+        else RealRepoHarness(settings.s8_runtime_config)
+    )
+
+
+def build_proposals(
+    settings: Settings, *, engine: Engine, connection: Connection | None = None
+) -> Proposals:
+    kb = build_kb(settings, engine=engine)
+    samples = build_eval_service(settings, engine, build_storage(settings))
+    return Proposals(
+        connection if connection is not None else engine,
+        build_agent(settings),
+        S8Runner(settings, kb, build_harness(settings), samples),
     )
 
 
@@ -162,6 +185,8 @@ def build_eval_service(
             settings.eval_bundle_dir,
             settings.eval_concurrency,
             cross_scenario_tag=settings.eval_cross_scenario_tag,
+            candidate_git=build_kb_git(settings),
+            candidate_repo=settings.s8_generic_repo,
         )
         service.fast_demo_mode = settings.eval_fast_demo_mode
         return service
@@ -199,9 +224,7 @@ def build_ports(settings: Settings, *, engine: Engine | None = None) -> Ports:
         storage=storage,
         eval_service=build_eval_service(settings, engine or create_db_engine(settings), storage),
         agent_runtime=build_agent(settings),
-        skill_harness=MiniFixtureHarness()
-        if modes["skill_harness"] == "mini_fixture"
-        else RealRepoHarness(),
+        skill_harness=build_harness(settings),
         kb_git=build_kb_git(settings),
         auth=build_auth(settings),
     )

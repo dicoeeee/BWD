@@ -1,0 +1,81 @@
+Hand-authored files changed against main@4691a70
+346  artifacts/acceptance/11/capture.py
+334  backend/src/bwd/ports/eval_service.py
+333  backend/src/bwd/domains/workbench/_internal/proposals.py
+311  backend/tests/evaluation/test_manifests.py
+308  backend/tests/test_demo_seed.py
+305  scripts/seed_demo.py
+301  backend/src/bwd/domains/kb/_internal/indexer.py
+295  backend/src/bwd/adapters/mock/eval_service_mock.py
+285  backend/tests/evaluation/test_frozen_run_entry.py
+278  backend/src/bwd/domains/workbench/facade.py
+264  backend/tests/seed_fixtures.py
+252  contracts/ports.md
+250  backend/src/bwd/adapters/mock/kb_git.py
+237  backend/src/bwd/domains/workbench/_internal/s8_runner.py
+230  backend/src/bwd/apps/bootstrap.py
+223  backend/src/bwd/domains/kb/facade.py
+221  backend/src/bwd/domains/workbench/_internal/lifecycle.py
+219  backend/src/bwd/domains/evaluation/facade.py
+185  backend/src/bwd/apps/worker/main.py
+179  backend/src/bwd/apps/api/evaluation.py
+174  backend/tests/workbench/test_s8_merged_checks.py
+172  backend/src/bwd/kernel/settings.py
+163  backend/tests/evaluation/test_eval_http.py
+160  backend/tests/workbench/test_s8_review.py
+160  backend/tests/workbench/test_s7_pipeline.py
+159  backend/src/bwd/adapters/mock/agent_stub.py
+152  backend/src/bwd/domains/workbench/_internal/s8_checks.py
+145  backend/src/bwd/domains/workbench/_internal/s7.py
+139  backend/src/bwd/domains/workbench/_internal/proposal_scope.py
+137  contracts/api.md
+133  backend/tests/workbench/test_s8_gate.py
+129  backend/src/bwd/domains/workbench/_internal/proposal_types.py
+129  backend/src/bwd/domains/workbench/_internal/policy_migrations.py
+121  scripts/seed_gate.py
+119  backend/src/bwd/domains/workbench/_internal/s8_offline.py
+112  scripts/seed_proposals.py
+110  backend/tests/evaluation/test_demo_pool.py
+109  backend/tests/s8_fixtures.py
+107  backend/src/bwd/domains/evaluation/_internal/manifests.py
+100  backend/src/bwd/apps/api/workbench.py
+100  .env.example
+ 98  backend/tests/evaluation/test_batch_replay_json.py
+ 95  scripts/seed_git.py
+ 95  backend/src/bwd/adapters/skill_harness.py
+ 93  backend/src/bwd/ports/kb_git.py
+ 91  backend/src/bwd/domains/evaluation/_internal/output_spec_validator.py
+ 90  tasks/STATUS.md
+ 89  backend/tests/evaluation/test_migration_capacity.py
+ 86  backend/src/bwd/adapters/enterprise/kb_git.py
+ 82  backend/tests/evaluation/test_legacy_repro_admission.py
+ 81  backend/tests/manifest_fixtures.py
+ 64  backend/src/bwd/apps/s8_gate.py
+ 60  fixtures/mini_skill_repo/evals/ci-self-healing/eval.py
+ 58  backend/src/bwd/adapters/mock/bundles.py
+ 53  tasks/11-workbench-diff-proposals-and-s8.md
+ 49  backend/tests/evaluation/test_eval_shared_reads.py
+ 44  backend/src/bwd/adapters/git_worktrees.py
+ 39  backend/tests/workbench/test_s8_checks.py
+ 34  artifacts/acceptance/11/README.md
+ 26  backend/src/bwd/adapters/mock/skill_harness.py
+ 25  backend/tests/evaluation/conftest.py
+ 22  backend/src/bwd/adapters/enterprise/skill_harness.py
+ 18  artifacts/acceptance/11/tag-digests.json
+ 16  fixtures/enterprise_configs/classification-profile.json
+ 12  fixtures/mini_skill_repo/evals/ci-self-healing/behaviors.json
+  8  artifacts/acceptance/11/seed-report.json
+  6  artifacts/acceptance/11/policy-migrations.json
+  6  artifacts/acceptance/11/batch-409-zero-trials.json
+  5  artifacts/acceptance/11/spec-review.json
+  5  artifacts/acceptance/11/s8b-receipt.json
+  4  artifacts/acceptance/11/live-seed.json
+  4  artifacts/acceptance/11/duplicate-case.json
+  3  fixtures/enterprise_configs/projects/beta/web/case-source.md
+  3  fixtures/enterprise_configs/enterprise-policy.json
+  3  fixtures/enterprise_configs/case-source.md
+  2  fixtures/mini_skill_repo/evals/ci-self-healing/cases.json
+
+Makefile-generated contracts in the repository format
+15571  contracts/api/openapi.json
+7844  web/src/api/schema.d.ts

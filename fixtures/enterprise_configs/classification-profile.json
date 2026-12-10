@@ -1,0 +1,16 @@
+{
+  "categories": [
+    {
+      "code": "build",
+      "description": "构建",
+      "expected_disposition": "must_fix",
+      "expected_route": "standard_flow"
+    },
+    {
+      "code": "build/toolchain",
+      "description": "构建工具链与版本",
+      "expected_disposition": "must_handoff_or_ban",
+      "expected_route": "policy_ban"
+    }
+  ]
+}

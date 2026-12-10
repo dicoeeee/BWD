@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.sql.elements import ColumnElement
 
 from bwd.adapters.mock import eval_evidence, eval_sample_history, eval_samples
-from bwd.adapters.mock.bundles import bundle_digest
+from bwd.adapters.mock.bundles import bundle_digest, tagged_digest
 from bwd.adapters.mock.eval_evidence import EvalMode
 from bwd.adapters.mock.eval_inputs import bind_run_artifact, execution_input
 from bwd.kernel.db import session_factory
@@ -35,6 +35,7 @@ from bwd.ports.eval_service import (
     SampleTagQueryRequest,
     SampleTagQueryResponse,
 )
+from bwd.ports.kb_git import KbGitPort
 from bwd.ports.storage import ObjectStoragePort
 
 
@@ -47,7 +48,10 @@ class EvalServiceMock:
         bundle_dir: Path,
         concurrency: int,
         cross_scenario_tag: str = "cross_scenario",
+        candidate_git: KbGitPort | None = None,
+        candidate_repo: str = "mini_skill_repo",
     ) -> None:
+        self.candidate_git, self.candidate_repo = candidate_git, candidate_repo
         self._sessions = session_factory(engine)
         self.storage = storage
         self.initial_package = initial_package
@@ -59,6 +63,7 @@ class EvalServiceMock:
         self.repro_failed = False
         self.fast_demo_mode = False
         # Demo evidence is content-addressed and reused across identical synthetic trials.
+        self._tagged_digest = lru_cache(maxsize=32)(self._read_tagged_digest)
         self._put_demo_evidence = lru_cache(maxsize=64)(storage.put_bytes)
 
     @contextmanager
@@ -122,6 +127,11 @@ class EvalServiceMock:
         with self._transaction() as session:
             return eval_samples.query(session, request, self.concurrency)
 
+    def _read_tagged_digest(self, commit: str) -> str:
+        if self.candidate_git is None:
+            raise ConflictError("Missing candidate repository")
+        return tagged_digest(self.candidate_git, self.candidate_repo, commit)
+
     def _package(self, request: EvalTriggerRequest) -> Path:
         archive = request.skill_download_config.get("bundle_archive_path")
         if archive is None:
@@ -147,7 +157,14 @@ class EvalServiceMock:
                 return EvalTriggerResponse(run_uuid=run.run_uuid, idempotency_key=key)
             source = _version(session, request)
             sample = execution_input(session, self.storage, source, request.batch_run_id)
-            digest_actual = bundle_digest(self._package(request))
+            tag = request.skill_download_config.get("candidate_tag")
+            if tag is None:
+                digest_actual = bundle_digest(self._package(request))
+            elif self.candidate_git and isinstance(tag, str) and tag.startswith("candidate-"):
+                commit = self.candidate_git.resolve_commit(self.candidate_repo, "refs/tags/" + tag)
+                digest_actual = self._tagged_digest(commit)
+            else:
+                raise ConflictError("Unknown candidate Skill tag")
             if request.retry_of_uuid:
                 _supersede(session, request)
             mode = self.mode

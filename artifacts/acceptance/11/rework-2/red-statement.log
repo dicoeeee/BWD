@@ -1,0 +1,28 @@
+make test PYTEST_ARGS='tests/workbench/test_round2_skill_profile.py -k own_statement --tb=line --show-capture=no'
+cd backend && uv run --locked pytest -q tests/workbench/test_round2_skill_profile.py -k own_statement --tb=line --show-capture=no
+FF.FFF.FF                                                                [100%]
+=================================== FAILURES ===================================
+E   ValueError: Generic Skill contains an MR-only branch constraint in entry
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/workbench/_internal/s8_checks.py:142: ValueError: Generic Skill contains an MR-only branch constraint in entry
+E   ValueError: Generic Skill contains an MR-only branch constraint in entry
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/workbench/_internal/s8_checks.py:142: ValueError: Generic Skill contains an MR-only branch constraint in entry
+E   Failed: DID NOT RAISE ValueError
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_skill_profile.py:127: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_skill_profile.py:127: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_skill_profile.py:127: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_skill_profile.py:127: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_skill_profile.py:127: Failed: DID NOT RAISE ValueError
+=========================== short test summary info ============================
+FAILED tests/workbench/test_round2_skill_profile.py::test_entry_constraints_are_scoped_to_their_own_statement[\u4ec5\u652f\u6301mr_pipeline\u3001local_compile\u8fd9\u4e24\u79cd\u5165\u53e3\u3002-False]
+FAILED tests/workbench/test_round2_skill_profile.py::test_entry_constraints_are_scoped_to_their_own_statement[Supported inputs must be mr_pipeline, local_compile, or local_log_download.-False]
+FAILED tests/workbench/test_round2_skill_profile.py::test_entry_constraints_are_scoped_to_their_own_statement[mr_pipeline is the only supported entry, even on local_compile.-True]
+FAILED tests/workbench/test_round2_skill_profile.py::test_entry_constraints_are_scoped_to_their_own_statement[\u4ec5\u53ef\u5728 mr_pipeline \u73af\u5883\u8fd0\u884c\u3002-True]
+FAILED tests/workbench/test_round2_skill_profile.py::test_entry_constraints_are_scoped_to_their_own_statement[if scenario != 'mr_pipeline':\n    sys.exit(2)\n-True]
+FAILED tests/workbench/test_round2_skill_profile.py::test_entry_constraints_are_scoped_to_their_own_statement[Entry must be mr_pipeline or mr_pipeline.-True]
+FAILED tests/workbench/test_round2_skill_profile.py::test_entry_constraints_are_scoped_to_their_own_statement[case "$entry" in\n mr_pipeline) run ;;\n *) exit 1 ;;\nesac\n-True]
+7 failed, 2 passed, 19 deselected in 7.27s
+make: *** [test] Error 1

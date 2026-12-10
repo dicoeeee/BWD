@@ -1,0 +1,18 @@
+{
+  "receipt_id": "s8-7e1261578bb648158f1d9934d8511d4b",
+  "candidate_repo": "mini_skill_repo",
+  "immutable_ref": "refs/tags/candidate-s8-7e1261578bb648158f1d9934d8511d4b",
+  "resolved_commit": "f54368ccc870b4d7aa58f3df6dd90f0d0b2da5b0",
+  "receipt_digests": {
+    "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+    "enterprise_bundle_sha256": "3320f8ad0d0d288f2bb478625ef361df3c1229aa1af729c25741d4fc703f0a63"
+  },
+  "from_clean_tag": {
+    "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+    "enterprise_bundle_sha256": "3320f8ad0d0d288f2bb478625ef361df3c1229aa1af729c25741d4fc703f0a63"
+  },
+  "after_DS_Store": {
+    "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+    "enterprise_bundle_sha256": "3320f8ad0d0d288f2bb478625ef361df3c1229aa1af729c25741d4fc703f0a63"
+  }
+}

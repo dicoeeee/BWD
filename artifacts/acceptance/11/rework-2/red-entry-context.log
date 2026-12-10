@@ -1,0 +1,16 @@
+make test PYTEST_ARGS='tests/workbench/test_round2_skill_profile.py -k own_statement --tb=line --show-capture=no'
+cd backend && uv run --locked pytest -q tests/workbench/test_round2_skill_profile.py -k own_statement --tb=line --show-capture=no
+.............FFF.                                                        [100%]
+=================================== FAILURES ===================================
+E   Failed: DID NOT RAISE ValueError
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_skill_profile.py:135: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_skill_profile.py:135: Failed: DID NOT RAISE ValueError
+E   ValueError: Generic Skill contains an MR-only branch constraint in entry
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/workbench/_internal/s8_checks.py:168: ValueError: Generic Skill contains an MR-only branch constraint in entry
+=========================== short test summary info ============================
+FAILED tests/workbench/test_round2_skill_profile.py::test_entry_constraints_are_scoped_to_their_own_statement[text13-True]
+FAILED tests/workbench/test_round2_skill_profile.py::test_entry_constraints_are_scoped_to_their_own_statement[text14-True]
+FAILED tests/workbench/test_round2_skill_profile.py::test_entry_constraints_are_scoped_to_their_own_statement[text15-False]
+3 failed, 14 passed, 20 deselected in 0.96s
+make: *** [test] Error 1

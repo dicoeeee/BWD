@@ -4,91 +4,23 @@ from concurrent.futures import ThreadPoolExecutor
 from uuid import uuid4
 
 import pytest
+from manifest_fixtures import databases, sample, setup, submission
 from pydantic import ValidationError
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from bwd.adapters.mock.eval_service_mock import EvalServiceMock
 from bwd.domains.evaluation.facade import BatchSubmit, Evaluation, PreviewRequest
-from bwd.kernel.db import Base
-from bwd.kernel.digests import compute_tree_digest
 from bwd.kernel.errors import ConflictError, NotFoundError
-from bwd.kernel.models.evaluation import EvalBatchManifest, EvalFakeFixFinding
-from bwd.kernel.models.kb import KbSnapshot
+from bwd.kernel.models.evaluation import EvalBatchManifest
 from bwd.kernel.models.legacy_eval import EvalRun
-from bwd.kernel.settings import ROOT
 from bwd.ports.eval_service import (
-    DatasetFreezeRequest,
-    EvalSampleUpsertRequest,
     SampleTagQueryRequest,
 )
 
-
-@pytest.fixture(scope="module")
-def databases(db_factory):
-    with db_factory() as public, db_factory() as legacy:
-        for table in (EvalBatchManifest, EvalFakeFixFinding, KbSnapshot):
-            table.__table__.create(public)
-        with legacy.begin() as conn:
-            conn.exec_driver_sql("CREATE SCHEMA legacy_eval")
-            tables = [t for t in Base.metadata.tables.values() if t.schema == "legacy_eval"]
-            Base.metadata.create_all(conn, tables=tables)
-        yield public, legacy
+__all__ = ["databases", "setup"]
 
 
-@pytest.fixture
-def setup(databases, tmp_path, storage):
-    public, legacy = databases
-    fixture = ROOT / "fixtures/mini_skill_repo"
-    service = EvalServiceMock(legacy, storage, fixture, tmp_path, 4, cross_scenario_tag="cross")
-    return Evaluation(public, service, "cross", storage=storage), service
-
-
-def sample(service, key, **fields):
-    defaults = {
-        "sample_id": key,
-        "lineage_id": key,
-        "product_id": "alpha",
-        "language": "java",
-        "build_tool": "maven",
-        "eval_category_code": "dependency",
-        "difficulty": "easy",
-        "entry_scenario": "mr_pipeline",
-        "skill_runtime_context": "inline_ci_job",
-        "expected_disposition": "must_fix",
-        "expected_route": "standard_flow",
-        "problem_input_uri": "s3://inputs/java",
-        "scoring_spec_json": {},
-        "status": "active",
-    }
-    return service.upsert_sample(EvalSampleUpsertRequest.model_validate(defaults | fields))
-
-
-def submission(service, ids, **fields):
-    release = service.freeze_dataset_release(
-        DatasetFreezeRequest(dataset_version=uuid4().hex, sample_ids=ids)
-    )
-    digest = compute_tree_digest(ROOT / "fixtures/mini_skill_repo")
-    skill = {"generic_skill_sha256": "1" * 64, "enterprise_bundle_sha256": digest}
-    defaults = {
-        "batch_run_id": uuid4().hex,
-        "dataset_version": release.dataset_version,
-        "dataset_manifest_sha256": release.manifest_sha256,
-        "optimization_goal": "effectiveness",
-        "baseline_skill_ref": skill,
-        "candidate_skill_ref": skill,
-        "gate_rule_version": "v1",
-        "baseline_snapshot_id": "baseline",
-        "candidate_snapshot_id": "candidate",
-        "s8b_receipt_id": "rcpt",
-        "s8b_passed": True,
-        "s8b_generic_skill_sha256": "1" * 64,
-        "s8b_enterprise_bundle_sha256": digest,
-    }
-    return BatchSubmit.model_validate(defaults | fields)
-
-
-def test_full_mustpass_cross_scenario_and_preview_capacity(setup):
+def test_full_mustpass_cross_scenario_and_preview_capacity(setup, verified_candidate, s8_repos):
     domain, service = setup
     prefix = uuid4().hex
     java, must, cross, other = [f"{prefix}-{name}" for name in ("java", "must", "cross", "other")]
@@ -96,9 +28,18 @@ def test_full_mustpass_cross_scenario_and_preview_capacity(setup):
     sample(service, must, language="python", is_must_pass=True)
     sample(service, cross, language="go", custom_tags=["cross"], entry_scenario="local_compile")
     sample(service, other, language="cpp")
+    service.candidate_git = s8_repos.host
+    proof = verified_candidate
+    skill = {k: proof[k] for k in ("generic_skill_sha256", "enterprise_bundle_sha256")}
+    skill["skill_download_config"] = {"candidate_tag": proof["candidate_tag"]}
     request = submission(
         service,
         [java, must, cross, other],
+        baseline_skill_ref=skill,
+        candidate_skill_ref=skill,
+        s8b_receipt_id=proof["receipt_id"],
+        s8b_generic_skill_sha256=proof["generic_skill_sha256"],
+        s8b_enterprise_bundle_sha256=proof["enterprise_bundle_sha256"],
         rules=[
             {"filters": {"language": "java"}, "repeats": 3},
             {"filters": {"sample_id": java}, "repeats": 2},

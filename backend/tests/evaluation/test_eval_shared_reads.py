@@ -1,10 +1,13 @@
 from eval_fixtures import sample
+from s8_fixtures import bind
 
 from bwd.kernel.digests import compute_tree_digest
 from bwd.kernel.settings import ROOT
 
 
-def test_evaluation_reads_are_shared_and_governance_writes_require_reviewer(eval_client):
+def test_evaluation_reads_are_shared_and_governance_writes_require_reviewer(
+    verified_candidate, eval_client
+):
     api = "/api/v1/eval"
     payload = sample("beta-case", product_id="beta", status="active").model_dump(mode="json")
     assert eval_client.post(f"{api}/samples", json=payload).is_success
@@ -28,7 +31,7 @@ def test_evaluation_reads_are_shared_and_governance_writes_require_reviewer(eval
         "baseline_skill_ref": skill,
         "candidate_skill_ref": skill,
     }
-    assert eval_client.post(f"{api}/batches", json=batch).is_success
+    assert eval_client.post(f"{api}/batches", json=bind(batch, verified_candidate)).is_success
     assert eval_client.get(f"{api}/batches", headers=alpha).json()[0]["batch_run_id"] == "shared"
     runs = eval_client.get(f"{api}/batches/shared", headers=alpha).json()["runs"]
     run_uuid = runs[0]["run_uuid"]

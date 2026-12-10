@@ -1,0 +1,34 @@
+backend/.venv/bin/python artifacts/acceptance/11/rework-2/capture_seed.py
+make seed
+cd backend && uv run --locked python ../scripts/seed_demo.py
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-0e0c2ec4353f4800bd405a632a8a1534 candidate-s8-0e0c2ec4353f4800bd405a632a8a1534; demo-gate-09 PENDING_REVIEW
+make seed
+cd backend && uv run --locked python ../scripts/seed_demo.py
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-0e0c2ec4353f4800bd405a632a8a1534 candidate-s8-0e0c2ec4353f4800bd405a632a8a1534; demo-gate-09 PENDING_REVIEW
+make demo-reset
+cd backend && uv run --locked python ../scripts/seed_demo.py --check-config
+/Applications/Xcode.app/Contents/Developer/usr/bin/make up
+sh scripts/prepare_minio.sh docker compose
+docker compose up -d --wait pg redis minio
+ Container bwd-pg-1 Running 
+ Container bwd-redis-1 Running 
+ Container bwd-minio-1 Running 
+ Container bwd-minio-1 Waiting 
+ Container bwd-pg-1 Waiting 
+ Container bwd-redis-1 Waiting 
+ Container bwd-redis-1 Healthy 
+ Container bwd-minio-1 Healthy 
+ Container bwd-pg-1 Healthy 
+docker compose run --rm --no-deps minio-init
+ Container bwd-minio-init-run-65c998d1effa Creating 
+ Container bwd-minio-init-run-65c998d1effa Created 
+Added `bwd` successfully.
+Bucket created successfully `bwd/bwd-11-fee7989058fb41cdb9a67ad7269c59eb`.
+/Applications/Xcode.app/Contents/Developer/usr/bin/make db-upgrade
+cd backend && uv run --locked alembic upgrade head
+cd backend && uv run --locked alembic current
+0001_phase1_initial (head)
+cd backend && uv run --locked python ../scripts/seed_demo.py --reset
+Reset OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-0e0c2ec4353f4800bd405a632a8a1534 candidate-s8-0e0c2ec4353f4800bd405a632a8a1534; demo-gate-09 PENDING_REVIEW
+Repeated seed preserved all four proposals and their receipts. Reset restored the rejected demo proposal and retained the immutable candidate.
+Real S8b gate accepted one old/new pair. An S8a ID returned 409 with zero manifest rows and zero trials.

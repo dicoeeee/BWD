@@ -1,0 +1,49 @@
+make test PYTEST_ARGS='tests/contracts/test_skill_harness.py tests/workbench/test_s8_checks.py tests/workbench/test_s7_pipeline.py tests/workbench/test_s8_review.py tests/workbench/test_s8_gate.py'
+节选实际命令、首次失败和 pytest 汇总。完整原始终端输出保存在 red-full.log.gz。
+cd backend && uv run --locked pytest -q tests/contracts/test_skill_harness.py tests/workbench/test_s8_checks.py tests/workbench/test_s7_pipeline.py tests/workbench/test_s8_review.py tests/workbench/test_s8_gate.py
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/zhujiayi/personal/01_program/02_innersource/BWD/fixtures/enterprise_configs'
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/zhujiayi/personal/01_program/02_innersource/BWD/fixtures/enterprise_configs'
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/zhujiayi/personal/01_program/02_innersource/BWD/fixtures/enterprise_configs'
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/zhujiayi/personal/01_program/02_innersource/BWD/fixtures/enterprise_configs'
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/zhujiayi/personal/01_program/02_innersource/BWD/fixtures/enterprise_configs'
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/zhujiayi/personal/01_program/02_innersource/BWD/fixtures/enterprise_configs'
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/zhujiayi/personal/01_program/02_innersource/BWD/fixtures/enterprise_configs'
+E       ModuleNotFoundError: No module named 'bwd.domains.workbench._internal.s8_checks'
+FAILED tests/workbench/test_s8_checks.py::test_fixture_entrypoint_drift_duplicate_and_configs
+FAILED tests/workbench/test_s8_checks.py::test_exact_utf8_cap_and_skip_identity
+ERROR tests/workbench/test_s7_pipeline.py::test_reserve_before_agent_cross_week_statuses_and_frozen_evidence
+ERROR tests/workbench/test_s7_pipeline.py::test_s9_queue_and_weekly_beat - Fi...
+ERROR tests/workbench/test_s8_review.py::test_manual_drift_clauses_and_duplicate_ids
+ERROR tests/workbench/test_s8_review.py::test_review_optimistic_edit_merge_and_immutable_tag
+ERROR tests/workbench/test_s8_review.py::test_cached_generic_skips_and_enterprise_risk
+ERROR tests/workbench/test_s8_review.py::test_kb_admission_snapshot_and_repo_project_permissions
+ERROR tests/workbench/test_s8_gate.py::test_real_receipt_and_non_mustpass_migration
+2 failed, 7 passed, 7 errors in 2.40s
+make: *** [test] Error 1
+After supplying the source and enterprise fixtures, repeat the command on line 1:
+cd backend && uv run --locked pytest -q tests/contracts/test_skill_harness.py tests/workbench/test_s8_checks.py tests/workbench/test_s7_pipeline.py tests/workbench/test_s8_review.py tests/workbench/test_s8_gate.py
+E       ModuleNotFoundError: No module named 'bwd.domains.workbench._internal.s8_checks'
+E       AssertionError: {"code":"HTTP_404","message":"Not Found","detail":{},"request_id":"07793e53574647189a0819007a2d24b2"}
+E       AssertionError: {"code":"HTTP_404","message":"Not Found","detail":{},"request_id":"6ebe866ce23440bb8de1de1185541edd"}
+E       AssertionError: {"code":"HTTP_404","message":"Not Found","detail":{},"request_id":"fe2d0df33f644bc4b5b7842d6d089792"}
+E       AssertionError: {"code":"HTTP_404","message":"Not Found","detail":{},"request_id":"1e06f3c7adbf4b02bd0195c4adda4ba0"}
+E       AssertionError: {"code":"HTTP_404","message":"Not Found","detail":{},"request_id":"a8906d1866244ea09eaa8b0d19bf434d"}
+E       AssertionError: {"code":"HTTP_404","message":"Not Found","detail":{},"request_id":"32fc9243379042a593dc93d560b8a990"}
+FAILED tests/workbench/test_s8_checks.py::test_exact_utf8_cap_and_skip_identity
+FAILED tests/workbench/test_s7_pipeline.py::test_reserve_before_agent_cross_week_statuses_and_frozen_evidence
+FAILED tests/workbench/test_s7_pipeline.py::test_s9_queue_and_weekly_beat - A...
+FAILED tests/workbench/test_s8_review.py::test_manual_drift_clauses_and_duplicate_ids
+FAILED tests/workbench/test_s8_review.py::test_review_optimistic_edit_merge_and_immutable_tag
+FAILED tests/workbench/test_s8_review.py::test_cached_generic_skips_and_enterprise_risk
+FAILED tests/workbench/test_s8_review.py::test_kb_admission_snapshot_and_repo_project_permissions
+FAILED tests/workbench/test_s8_gate.py::test_real_receipt_and_non_mustpass_migration
+8 failed, 8 passed in 12.24s
+make: *** [test] Error 1
+make test PYTEST_ARGS='--tb=line tests/workbench/test_s8_merged_checks.py'
+cd backend && uv run --locked pytest -q --tb=line tests/workbench/test_s8_merged_checks.py
+E   AssertionError: assert (409 == 409 and '3%' in 'Merged S8b check failed: Confirmed requirement source changed again')
+E   AssertionError: assert ('pending_review' == 's8a_blocked'
+FAILED tests/workbench/test_s8_merged_checks.py::test_merged_approved_changes_cross_byte_limit
+FAILED tests/workbench/test_s8_merged_checks.py::test_real_skipped_case_and_generic_branch_constraint
+2 failed, 3 passed in 12.22s
+make: *** [test] Error 1

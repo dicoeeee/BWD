@@ -1,0 +1,19 @@
+make test PYTEST_ARGS='-vv tests/contracts/test_skill_harness.py'
+cd backend && uv run --locked pytest -q -vv tests/contracts/test_skill_harness.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/contracts/test_skill_harness.py::test_four_stages_and_regression_alias[mini_fixture] PASSED [ 14%]
+tests/contracts/test_skill_harness.py::test_four_stages_and_regression_alias[real_repo] PASSED [ 28%]
+tests/contracts/test_skill_harness.py::test_explicit_drift_only[drift-True-catalog] PASSED [ 42%]
+tests/contracts/test_skill_harness.py::test_explicit_drift_only[catalog_error-False-catalog] PASSED [ 57%]
+tests/contracts/test_skill_harness.py::test_explicit_drift_only[check_fail-False-check] PASSED [ 71%]
+tests/contracts/test_skill_harness.py::test_missing_sealed_source_blocks_regression PASSED [ 85%]
+tests/contracts/test_skill_harness.py::test_real_repo_reported_digest_must_match PASSED [100%]
+
+============================== 7 passed in 1.43s ===============================

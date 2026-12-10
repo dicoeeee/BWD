@@ -1,0 +1,50 @@
+工单 11 第 2 轮 · main@4691a70bb7d239da385cb07d5d828d7d6082cc72
+文件与收到本轮指令时的未提交工作区比对。两列分别为返工前和交接时的 SHA-256。
+三个新增测试文件用 intent-to-add 纳入 git diff 4691a70，暂存内容差异为空。
+变更  返工前 SHA-256                                                    返工后 SHA-256                                                    路径
+M     6168fa6914e5a36a80926f738ff301d581473c1509481afc6127d5bffba8efbb b28eb36c4c16517fd972c5afcf0c4564a10611554236b0d75308df6a25d53db3 backend/src/bwd/domains/workbench/_internal/lifecycle.py
+M     4cc9d0e536e670d568a278ae70f16f54a7d8f767098ea5e9c72c0f88d839440f 4d0f07112548d890b471230f4fe702b4baed75006df96603577f988504405ee1 backend/src/bwd/domains/workbench/_internal/policy_migrations.py
+M     ace0f319b1e802919502cca81bc65ba74b0040596d473f02ad0f9bdc67753fb6 ca6d2ad2b46badd536231e5ea431dc27da4e40efd0258f5c515c5168a3ce0463 backend/src/bwd/domains/workbench/_internal/proposals.py
+M     36cdfe7ef6388b23faeeb0f71aadff0602e8bf9d386ffc1ef954ec353e111497 da94a444c1e750a2ebd0c3230bb32b77b6117b6f8746b26c99fbd498372c3366 backend/src/bwd/domains/workbench/_internal/s7.py
+M     9ba087fca7441dcec939b56c4da02c67c580a004682d8592727ad0c31d996372 7363e1dd73a1c38902860947774ab6acc7d5c9092aa54a7e23233251f41181e5 backend/src/bwd/domains/workbench/_internal/s8_checks.py
+M     960269980be16f70ac64681a2b803e5b6e4377ffe244730a43df172d9992c54e 5916a7670652dc5fd97cf3ac18de49b79d2e50a8ae146545e35ee46463742fb8 backend/src/bwd/domains/workbench/_internal/s8_offline.py
+A     -                                                                0cfb5bf83ddd2a76cd8b1595a33301041818dd1dba67b2b0a3ef459e37f7f0df backend/tests/workbench/test_round2_cache.py
+A     -                                                                a36c44cb2a1c9267a4d6e42680a87cc6b26da4806514d61da313acea0136e439 backend/tests/workbench/test_round2_families.py
+A     -                                                                43295406c1ef784efff784803f22fc47889f082d590e69133fb1a846520645f7 backend/tests/workbench/test_round2_skill_profile.py
+M     1128c59788dff5a7f6026a808ace9d8f812cc038a409adc9d8d0b4e356ded7e5 1d650b6a4ec0ebd73efef34fc935d25c9390ef205f83f1dc3b1b2192f3d427f3 contracts/api.md
+M     9b578736700af8ae5a33b01c4bc3836eed3e626b95f7edc3960618c36f7edeff 6bb0842ab00079ff14dc6800fc944c013dd378809e7dacd3a0f07cb7e5fe0428 tasks/11-workbench-diff-proposals-and-s8.md
+M     040cefab875c1bade931d2d5404bf7d21ebc125568c4e3b01c1cf6fb48310975 9817805f295fd6a3db50388d2ad82d298b59eef5bbbb3edda448d5bc2c6340a8 tasks/STATUS.md
+
+本轮验收目录
+artifacts/acceptance/11/rework-2/README.md
+artifacts/acceptance/11/rework-2/arch-check.log
+artifacts/acceptance/11/rework-2/batch-409-zero-trials.json
+artifacts/acceptance/11/rework-2/cached-invalid-enterprise.json
+artifacts/acceptance/11/rework-2/capture_seed.py
+artifacts/acceptance/11/rework-2/duplicate-case.json
+artifacts/acceptance/11/rework-2/family-edit.json
+artifacts/acceptance/11/rework-2/family-gate.json
+artifacts/acceptance/11/rework-2/family-reject.json
+artifacts/acceptance/11/rework-2/files.txt
+artifacts/acceptance/11/rework-2/generic-cache.json
+artifacts/acceptance/11/rework-2/harness.log
+artifacts/acceptance/11/rework-2/inherited-project-profile.json
+artifacts/acceptance/11/rework-2/neutral-entries.json
+artifacts/acceptance/11/rework-2/openapi.log
+artifacts/acceptance/11/rework-2/policy-migrations.json
+artifacts/acceptance/11/rework-2/red-entry-context.log
+artifacts/acceptance/11/rework-2/red-family-replay.log
+artifacts/acceptance/11/rework-2/red-mixed-profile.log
+artifacts/acceptance/11/rework-2/red-statement.log
+artifacts/acceptance/11/rework-2/red-wording.log
+artifacts/acceptance/11/rework-2/red.log
+artifacts/acceptance/11/rework-2/s8b-receipt.json
+artifacts/acceptance/11/rework-2/schema-zero-diff.log
+artifacts/acceptance/11/rework-2/seed-report.json
+artifacts/acceptance/11/rework-2/seed.log
+artifacts/acceptance/11/rework-2/skip.log
+artifacts/acceptance/11/rework-2/source-lines.log
+artifacts/acceptance/11/rework-2/spec-review.json
+artifacts/acceptance/11/rework-2/targeted.log
+artifacts/acceptance/11/rework-2/test.log
+artifacts/acceptance/11/rework-2/web-verify.log

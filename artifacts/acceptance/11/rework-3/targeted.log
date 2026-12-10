@@ -1,0 +1,36 @@
+BWD_REWORK11_EVIDENCE="$PWD/artifacts/acceptance/11/rework-3" make test PYTEST_ARGS='-vv --tb=short tests/workbench/test_round3_observation.py tests/workbench/test_round3_skill_risk.py'
+cd backend && uv run --locked pytest -q -vv --tb=short tests/workbench/test_round3_observation.py tests/workbench/test_round3_skill_risk.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 24 items
+
+tests/workbench/test_round3_observation.py::test_merge_carries_receipt_through_observation_replay_and_rollback[released_observing] PASSED [  4%]
+tests/workbench/test_round3_observation.py::test_merge_carries_receipt_through_observation_replay_and_rollback[resolved] PASSED [  8%]
+tests/workbench/test_round3_observation.py::test_later_observation_owns_survivor_across_stale_callback_and_rollback[source-True] PASSED [ 12%]
+tests/workbench/test_round3_observation.py::test_later_observation_owns_survivor_across_stale_callback_and_rollback[target-True] PASSED [ 16%]
+tests/workbench/test_round3_observation.py::test_later_observation_owns_survivor_across_stale_callback_and_rollback[target-False] PASSED [ 20%]
+tests/workbench/test_round3_skill_risk.py::test_mr_predicate_blocks_s8a_and_legacy_approval_at_s8b[test] PASSED [ 25%]
+tests/workbench/test_round3_skill_risk.py::test_mr_predicate_blocks_s8a_and_legacy_approval_at_s8b[bracket] PASSED [ 29%]
+tests/workbench/test_round3_skill_risk.py::test_mr_predicate_blocks_s8a_and_legacy_approval_at_s8b[double-bracket] PASSED [ 33%]
+tests/workbench/test_round3_skill_risk.py::test_explicit_local_branch_passes_both_stages[if-else] PASSED [ 37%]
+tests/workbench/test_round3_skill_risk.py::test_explicit_local_branch_passes_both_stages[multiline-if-elif] PASSED [ 41%]
+tests/workbench/test_round3_skill_risk.py::test_explicit_local_branch_passes_both_stages[alternative-predicates] PASSED [ 45%]
+tests/workbench/test_round3_skill_risk.py::test_neutral_reference_with_quoted_tests_can_be_packaged PASSED [ 50%]
+tests/workbench/test_round3_skill_risk.py::test_policy_and_guide_risk_is_independent_of_target_file_order[add-medium] PASSED [ 54%]
+tests/workbench/test_round3_skill_risk.py::test_policy_and_guide_risk_is_independent_of_target_file_order[remove-high] PASSED [ 58%]
+tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[errexit] PASSED [ 62%]
+tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[exit-status] PASSED [ 66%]
+tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[early-local-return] PASSED [ 70%]
+tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[list] PASSED [ 75%]
+tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[continued] PASSED [ 79%]
+tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[required-and] PASSED [ 83%]
+tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[and-or] PASSED [ 87%]
+tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[local-first] PASSED [ 91%]
+tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[in-else] PASSED [ 95%]
+tests/workbench/test_round3_skill_risk.py::test_shell_guard_respects_command_context[after-if] PASSED [100%]
+
+============================= 24 passed in 44.77s ==============================

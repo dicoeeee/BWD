@@ -1,0 +1,37 @@
+工单 11 第 4 轮 · main@4691a70bb7d239da385cb07d5d828d7d6082cc72
+两列 SHA-256 分别来自第 3 轮交接工作区和本轮交接工作区。新增专项测试已登记 intent-to-add，暂存内容差异为空。
+标记  返工前 SHA-256                                                    返工后 SHA-256                                                    路径
+M     aed9eba0245ae1436e7b4bcf8624f4bc58f888a82acb4c03f73b244a0bf94a32 ff8929ce531355ce68abcec7145b79519f84d0d4b8ec043c91d10393d3bae36e backend/src/bwd/domains/workbench/_internal/lifecycle.py
+M     e0ded185f45937ef89615bab06c7bf8f96dba38e9f92746390194797c251c95e c8ab31eafa5ddfe1ae3a0e5b54a4b2ee1b08f2be2ac8ceb3b9c4542ada216596 backend/src/bwd/domains/workbench/_internal/s8_checks.py
+A     -                                                                48a8088b72d8d49e85b2f925c77e0a66f711ab22a90e1ef19661b8e9bb4fea54 backend/tests/workbench/test_round4_closed_loop.py
+M     4ccd8d9b2ad93a8b9ba66dba22d3fa91373020c1df9b4461bc246b3db634119b b0bd073139a7e4e0a1cfc5ec7f48f5713184ce9c4e150a294aa7164a36d93445 tasks/11-workbench-diff-proposals-and-s8.md
+M     bc297b3e352b12c71db4962c4b4132e4402d258a415e863fd690386eeeda1876 6e67c75eaecbb354759e2cb8014708b8ce3e70de2a2cda9559788f3da08b0ec5 tasks/STATUS.md
+
+本轮验收目录
+artifacts/acceptance/11/rework-4/README.md
+artifacts/acceptance/11/rework-4/arch-check.log
+artifacts/acceptance/11/rework-4/batch-409-zero-trials.json
+artifacts/acceptance/11/rework-4/capture_seed.py
+artifacts/acceptance/11/rework-4/compatibility.log
+artifacts/acceptance/11/rework-4/duplicate-case.json
+artifacts/acceptance/11/rework-4/files.txt
+artifacts/acceptance/11/rework-4/harness.log
+artifacts/acceptance/11/rework-4/openapi.log
+artifacts/acceptance/11/rework-4/optional-log-merged.json
+artifacts/acceptance/11/rework-4/optional-log-single.json
+artifacts/acceptance/11/rework-4/policy-migrations.json
+artifacts/acceptance/11/rework-4/production.diff
+artifacts/acceptance/11/rework-4/red.log
+artifacts/acceptance/11/rework-4/release-old-to-pending.json
+artifacts/acceptance/11/rework-4/release-pending-to-old.json
+artifacts/acceptance/11/rework-4/s8b-receipt.json
+artifacts/acceptance/11/rework-4/schema-zero-diff.log
+artifacts/acceptance/11/rework-4/seed-report.json
+artifacts/acceptance/11/rework-4/seed.log
+artifacts/acceptance/11/rework-4/skip.log
+artifacts/acceptance/11/rework-4/source-lines.log
+artifacts/acceptance/11/rework-4/spec-review.json
+artifacts/acceptance/11/rework-4/tag-readback.log
+artifacts/acceptance/11/rework-4/targeted.log
+artifacts/acceptance/11/rework-4/test.log
+artifacts/acceptance/11/rework-4/web-verify.log

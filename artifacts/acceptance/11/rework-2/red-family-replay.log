@@ -1,0 +1,15 @@
+make test PYTEST_ARGS='tests/workbench/test_round2_families.py -k aggregates --tb=line --show-capture=no'
+cd backend && uv run --locked pytest -q tests/workbench/test_round2_families.py -k aggregates --tb=line --show-capture=no
+F                                                                        [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert {'rejected-so...roposed', ...} == {'rejected-so...roposed', ...}
+      
+      Omitting 9 identical items, use -vv to show
+      Differing items:
+      {'viable-rising': 'rising'} != {'viable-rising': 'proposed'}
+      Use -v to get more diff
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_families.py:198: AssertionError: assert {'rejected-so...roposed', ...} == {'rejected-so...roposed', ...}
+=========================== short test summary info ============================
+FAILED tests/workbench/test_round2_families.py::test_weekly_aggregates_all_aliases_and_preserves_manual_proposed
+1 failed, 5 deselected in 0.38s
+make: *** [test] Error 1

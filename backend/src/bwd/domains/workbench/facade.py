@@ -20,6 +20,17 @@ from bwd.ports.storage import ObjectStoragePort
 from ._internal import attribution, facts, lifecycle, patterns, weekly
 from ._internal.facts import WORKBENCH_LOCK
 from ._internal.patterns import pattern_origin
+from ._internal.proposal_types import (
+    Candidate,
+    ConfigFile,
+    ManualProposal,
+    PipelineRun,
+    ProposalView,
+    Review,
+    Verify,
+)
+from ._internal.proposals import Proposals
+from ._internal.s8_runner import S8Runner
 from ._internal.views import (
     AuditSample,
     Grade,
@@ -33,6 +44,15 @@ from ._internal.views import (
 )
 
 __all__ = [
+    "Proposals",
+    "S8Runner",
+    "Candidate",
+    "ConfigFile",
+    "ManualProposal",
+    "PipelineRun",
+    "ProposalView",
+    "Review",
+    "Verify",
     "ANALYSIS_WEEK_JOB",
     "WORKBENCH_LOCK",
     "AuditSample",
@@ -197,7 +217,7 @@ class Workbench:
         with self._write.begin() as db:
             facts.write_lock(db)
             library = patterns.library(db)
-            target = patterns.merge(library, body.source_pattern_id, body.target_pattern_id)
+            target = lifecycle.merge(library, body.source_pattern_id, body.target_pattern_id)
             cursor = db.get(SyncCursor, ANALYSIS_WEEK_JOB)
             stamp = db.scalar(select(func.max(HealingTask.task_started_at)).join(AttributionCard))
             key = cursor.cursor if cursor and cursor.cursor else week_of(stamp) if stamp else None

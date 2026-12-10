@@ -3,5 +3,10 @@
     "id": "VERIFY-001",
     "source": "skills/ci-self-healing/references/verification.md",
     "sha256": "5b3e8b6e5366709300095230151ffca92e9fcaa717803f0b50fff84b142d424c"
+  },
+  {
+    "id": "ENTRY-001",
+    "source": "skills/ci-self-healing/SKILL.md",
+    "sha256": "c115b9b94131023db472560f8d884c4ebcc30e2cb7b9c8e4d15f59e8d6797436"
   }
 ]

@@ -1,0 +1,6 @@
+{
+  "request": {"method": "POST", "path": "/api/v1/eval/batches", "body": {"batch_run_id": "acceptance-11-rejected", "dataset_version": "acceptance-11", "dataset_manifest_sha256": "11de53b06966507692384ce3d920cb61a65b7ff1985da51d23b115059d68e5ca", "optimization_goal": "efficiency", "gate_rule_version": "v1", "baseline_skill_ref": {"generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91", "enterprise_bundle_sha256": "1baf4fa4f7dcfa9506f51abb69dc7e6c17cfd7f7a518e0ee8cea1907445324be", "skill_download_config": {"candidate_tag": "candidate-s8-6974c8df518f42e29434f5cb338e6b3b"}}, "candidate_skill_ref": {"generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91", "enterprise_bundle_sha256": "1baf4fa4f7dcfa9506f51abb69dc7e6c17cfd7f7a518e0ee8cea1907445324be"}, "rules": [{"filters": {"language": "rust"}}], "s8b_receipt_id": "s8-b74ec85e776a487789b745838ed4d258"}},
+  "response": {"status": 409, "request_id": "ce27ffe063f848f295d64e27a8dded05", "body": {"code": "CONFLICT", "message": "A passed S8b receipt for this candidate is required", "detail": {}, "request_id": "ce27ffe063f848f295d64e27a8dded05"}},
+  "before": {"trials": 0, "manifests": 0},
+  "after": {"trials": 0, "manifests": 0}
+}

@@ -1,0 +1,61 @@
+make test PYTEST_ARGS='-vv --tb=short --show-capture=no tests/workbench/test_round4_closed_loop.py'
+cd backend && uv run --locked pytest -q -vv --tb=short --show-capture=no tests/workbench/test_round4_closed_loop.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 10 items
+
+tests/workbench/test_round4_closed_loop.py::test_newer_release_after_merging_resolved_and_proposed[old-pending] FAILED [ 10%]
+tests/workbench/test_round4_closed_loop.py::test_newer_release_after_merging_resolved_and_proposed[pending-old] FAILED [ 20%]
+tests/workbench/test_round4_closed_loop.py::test_resolved_without_complete_binding_keeps_release_guard[R1-None] PASSED [ 30%]
+tests/workbench/test_round4_closed_loop.py::test_resolved_without_complete_binding_keeps_release_guard[None-start1] PASSED [ 40%]
+tests/workbench/test_round4_closed_loop.py::test_optional_mr_diagnostic_with_errexit[s8a-then-s8b] FAILED [ 50%]
+tests/workbench/test_round4_closed_loop.py::test_optional_mr_diagnostic_with_errexit[s8b-merged] FAILED [ 60%]
+tests/workbench/test_round4_closed_loop.py::test_errexit_still_rejects_required_mr_tests[standalone] PASSED [ 70%]
+tests/workbench/test_round4_closed_loop.py::test_errexit_still_rejects_required_mr_tests[right-hand-test] PASSED [ 80%]
+tests/workbench/test_round4_closed_loop.py::test_errexit_still_rejects_required_mr_tests[last-and-list] PASSED [ 90%]
+tests/workbench/test_round4_closed_loop.py::test_errexit_still_rejects_required_mr_tests[propagated-status] PASSED [100%]
+
+=================================== FAILURES ===================================
+_____ test_newer_release_after_merging_resolved_and_proposed[old-pending] ______
+tests/workbench/test_round4_closed_loop.py:100: in test_newer_release_after_merging_resolved_and_proposed
+    mark_released(rid, ids, start, engine=engine)
+src/bwd/domains/workbench/facade.py:253: in mark_released
+    lifecycle.mark(db, release_id, proposal_ids, activated_at)
+src/bwd/domains/workbench/_internal/lifecycle.py:121: in mark
+    raise ConflictError("Pattern has no proposal awaiting release")
+E   bwd.kernel.errors.ConflictError: Pattern has no proposal awaiting release
+_____ test_newer_release_after_merging_resolved_and_proposed[pending-old] ______
+tests/workbench/test_round4_closed_loop.py:100: in test_newer_release_after_merging_resolved_and_proposed
+    mark_released(rid, ids, start, engine=engine)
+src/bwd/domains/workbench/facade.py:253: in mark_released
+    lifecycle.mark(db, release_id, proposal_ids, activated_at)
+src/bwd/domains/workbench/_internal/lifecycle.py:121: in mark
+    raise ConflictError("Pattern has no proposal awaiting release")
+E   bwd.kernel.errors.ConflictError: Pattern has no proposal awaiting release
+____________ test_optional_mr_diagnostic_with_errexit[s8a-then-s8b] ____________
+tests/workbench/test_round4_closed_loop.py:202: in test_optional_mr_diagnostic_with_errexit
+    assert p["status"] == "pending_review", p["blocking_error"]
+E   AssertionError: Generic Skill contains an MR-only branch constraint in check-entry
+E   assert 's8a_blocked' == 'pending_review'
+E     
+E     - pending_review
+E     + s8a_blocked
+_____________ test_optional_mr_diagnostic_with_errexit[s8b-merged] _____________
+tests/workbench/test_round4_closed_loop.py:207: in test_optional_mr_diagnostic_with_errexit
+    receipt = checked(merged)
+              ^^^^^^^^^^^^^^^
+tests/s8_fixtures.py:68: in checked
+    assert response.is_success, response.text
+           ^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"CONFLICT","message":"Merged S8b check failed: Generic Skill contains an MR-only branch constraint in check-entry","detail":{},"request_id":"ff5adac40f924a649683d8c551c8db33"}
+=========================== short test summary info ============================
+FAILED tests/workbench/test_round4_closed_loop.py::test_newer_release_after_merging_resolved_and_proposed[old-pending]
+FAILED tests/workbench/test_round4_closed_loop.py::test_newer_release_after_merging_resolved_and_proposed[pending-old]
+FAILED tests/workbench/test_round4_closed_loop.py::test_optional_mr_diagnostic_with_errexit[s8a-then-s8b]
+FAILED tests/workbench/test_round4_closed_loop.py::test_optional_mr_diagnostic_with_errexit[s8b-merged]
+========================= 4 failed, 6 passed in 26.03s =========================
+make: *** [test] Error 1

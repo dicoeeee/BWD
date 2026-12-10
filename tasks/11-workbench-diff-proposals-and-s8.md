@@ -2,7 +2,7 @@
 
 - **Milestone**: M4 · Skill Evolution Workbench & Release
 - **Blocked by**: `10: Workbench Attribution Cards, Fingerprint Reuse & Scheme-3 Pattern Library`, `09: Verifiers, Anti-Fake-Fix 3-State Engine, Paired Gate & ANTI-01`
-- **Status**: `ready-for-agent`
+- **Status**: `done`
 - **Context to Read**: `AGENTS.md`, `contracts/db/schema.sql` (§4), `contracts/enums.md` (§2), `contracts/ports.md` (§0, §6, §7, §8), `contracts/api.md` (§5), `01_phase1_design/BWD_自愈Skill演进工作台设计方案.md` (§3, §4.4, §6)
 
 ## What to Build
@@ -30,18 +30,48 @@ Implement S7–S9 proposal generation, review linkage, and the 2-stage S8a/S8b o
 - Do NOT add new tables/columns (no delivery-event table, no multi-repo revision history subtable) or auto-rewrite `legacy_eval` sample expectations.
 
 ## Acceptance Criteria & Verification Scenarios
-- [ ] Against updated `fixtures/mini_skill_repo` (with all 7 existing harness contract tests still green):
+- [x] Against updated `fixtures/mini_skill_repo` (with all 7 existing harness contract tests still green):
   1. Editing managed `SKILL.md` triggers explicit `requirement sources changed` → `status='NEEDS_SPEC_REVIEW'` with impacted clause list; reviewer confirmation & updated digests persist in `spec_review_items`;
   2. Injecting duplicate case ID (also exit code 2!) triggers `status='s8a_blocked'` (NOT `NEEDS_SPEC_REVIEW`);
   3. Placing `.DS_Store` in the workspace does NOT alter `generic_skill_sha256` (`packaged=False`) or `enterprise_bundle_sha256` (`packaged=True`), and recalculating from the immutable Git Tag matches;
   4. Pure KB/enterprise proposal matching `verified_baseline_json` (incl. `allowed_skips` & sealed evidence digest) reuses S8a generic cache (`cache_reused=True`), whereas generic source change or cache miss runs all 4 steps in full; S8b executes all 4 steps + Profile/3%-cap/branch/enterprise package checks + Ticket `06` KB static admission on merged approved content (recording `candidate_snapshot_id`, `proposal_ids[]`, and `candidate_tag` in `check_summary_json`) and blocks on merge conflict or un-rechecked edit.
-- [ ] **S8b → Gate End-to-End & Real Receipt Verification Test**: HTTP `POST /api/v1/eval/batches` for a standard release with a real passed `s8b` receipt populates manifest S8b fields server-side and passes Gate Item 1; nonexistent `s8b_receipt_id`, `s8a` receipt masquerade, failed receipt, or candidate/digest mismatch all return **`409`** with **0 trials dispatched**; direct `Evaluation` domain call / historical manifest row with missing S8b receipt or mismatched digest still yields `BLOCK` at Gate.
-- [ ] **Manual creation, optimistic approval, risk level & Profile policy-migration handoff tests**: `POST /api/v1/workbench/proposals` creates standalone (`pattern_id=NULL`) directed-revision / hotfix proposals running S8a and rejects non-reviewers (`403`); edited Diff requires S8a rerun before approval; approving `s8a_blocked` is blocked; approving with stale `expected_diff_sha256` / `expected_s8a_receipt_id` returns `409`; `GET /api/v1/workbench/s8b/receipts` exposes passed candidate receipts incl. `proposal_ids[]`; proposal `evidence_cards[]` remain frozen across weeks and drop unauthorized product/project tasks; plain Profile text edit vs disposition column edit produces distinct `risk_level` (`high` for disposition/ban-relaxation/output-spec); a non-MustPass migrated sample not matching ordinary `recommended_eval_tags` still exposes & hands off confirmed `policy_migrations[]` `(baseline_sample_version, candidate_sample_version)` and runs **1 pair (old vs new)**.
-- [ ] **Dedup, scoping & S9 E2E tests**: cross-week active proposal skips duplicate creation (concurrent trigger reserves atomically before calling `AgentRuntimePort`); same-week `rejected` proposal is skipped by automatic rerun unless explicitly manually resubmitted; product A caller cannot list, read, or review a private product B proposal (or read private product B config); triggering `POST /api/v1/workbench/pipeline/run` populates both the weekly report and review queue under the same `week_key` covering `pending_review`, `NEEDS_SPEC_REVIEW`, and `s8a_blocked`.
-- [ ] `make arch-check`, `make test`, and `make openapi` pass.
+- [x] **S8b → Gate End-to-End & Real Receipt Verification Test**: HTTP `POST /api/v1/eval/batches` for a standard release with a real passed `s8b` receipt populates manifest S8b fields server-side and passes Gate Item 1; nonexistent `s8b_receipt_id`, `s8a` receipt masquerade, failed receipt, or candidate/digest mismatch all return **`409`** with **0 trials dispatched**; direct `Evaluation` domain call / historical manifest row with missing S8b receipt or mismatched digest still yields `BLOCK` at Gate.
+- [x] **Manual creation, optimistic approval, risk level & Profile policy-migration handoff tests**: `POST /api/v1/workbench/proposals` creates standalone (`pattern_id=NULL`) directed-revision / hotfix proposals running S8a and rejects non-reviewers (`403`); edited Diff requires S8a rerun before approval; approving `s8a_blocked` is blocked; approving with stale `expected_diff_sha256` / `expected_s8a_receipt_id` returns `409`; `GET /api/v1/workbench/s8b/receipts` exposes passed candidate receipts incl. `proposal_ids[]`; proposal `evidence_cards[]` remain frozen across weeks and drop unauthorized product/project tasks; plain Profile text edit vs disposition column edit produces distinct `risk_level` (`high` for disposition/ban-relaxation/output-spec); a non-MustPass migrated sample not matching ordinary `recommended_eval_tags` still exposes & hands off confirmed `policy_migrations[]` `(baseline_sample_version, candidate_sample_version)` and runs **1 pair (old vs new)**.
+- [x] **Dedup, scoping & S9 E2E tests**: cross-week active proposal skips duplicate creation (concurrent trigger reserves atomically before calling `AgentRuntimePort`); same-week `rejected` proposal is skipped by automatic rerun unless explicitly manually resubmitted; product A caller cannot list, read, or review a private product B proposal (or read private product B config); triggering `POST /api/v1/workbench/pipeline/run` populates both the weekly report and review queue under the same `week_key` covering `pending_review`, `NEEDS_SPEC_REVIEW`, and `s8a_blocked`.
+- [x] `make arch-check`, `make test`, and `make openapi` pass.
 
 ## Mandatory Codex Deliverables
 1. Evidence bundle under **`artifacts/acceptance/11/`** (rework rounds under `rework-N/`): `README.md`, `files.txt`, red→green logs (`red.log` vs `targeted.log`, exact command on line 1), `arch-check.log`, `openapi.log` (noting new routes & zero breaking change to existing routes), **`web-verify.log`** (confirming regenerated `schema.d.ts` builds cleanly), `test.log`, zero-diff proof for `schema.sql` / ORM / Alembic, `seed.log`, and **real request/response JSON snapshots** (`seed-report.json`, `NEEDS_SPEC_REVIEW` clause list, real `s8b` receipt, `policy_migrations[]`, and `POST /batches` `409` / 0-trial rejection payload).
 2. `pytest` pass report proving: all 7 existing `mini_skill_repo` harness contract tests green (exact count), drift vs duplicate-ID checks, S8a cache hit/miss & `allowed_skips`, 3% `SKILL.md` UTF-8 byte-growth boundary, `packaged=False/True` + `.DS_Store` immunity + Tag parity, S8b merged re-check (Profile/3%-cap/KB snapshot/`proposal_ids[]`/`candidate_tag`/`409` conflict guard), `GET /api/v1/workbench/s8b/receipts`, `POST /api/v1/workbench/proposals` manual creation (incl. non-reviewer `403`), optimistic approval (`expected_diff_sha256` / `expected_s8a_receipt_id` `409` & `s8a_blocked` `409`), frozen authorized `evidence_cards[]`, real S8b receipt L4 lookup (`409` / 0 trials) vs domain `BLOCK`, edit-and-approve re-check, `risk_level`, Profile `policy_migrations[]` dual-arm handoff, cross-week 6-state dedup (`WORKBENCH_LOCK`) / rejected rerun semantics, product/project scoping, and S9 `pipeline/run` E2E.
 3. Extended `scripts/seed_demo.py` seeding pending Diff proposals (**including 1 `NEEDS_SPEC_REVIEW`, 1 Profile-disposition change, and 1 real passed `s8b` receipt** reused by `scripts/seed_gate.py` and Tickets `12`/`16`), verifying `make seed` idempotency and `make demo-reset` restoration.
 4. Submit `11` as `in_review` in this ticket and `tasks/STATUS.md` and stop for three-way acceptance.
+
+## 实现方交接 · 2026-12-08
+
+基于 `main@4691a70` 完成 S7 提案生成、人工建单与审批、S8a 与 S8b 复检、Celery 周任务，以及标准批次提交前的真实回执绑定。演示种子通过真实审核和合并路径生成候选。数据库结构沿用基线，所有新增或修改的手写文件均在 350 行以内。[改动清单](../artifacts/acceptance/11/files.txt) · [零改表证明](../artifacts/acceptance/11/schema-zero-diff.log)
+
+`make arch-check` 通过 7 项架构契约、7 条架构测试及静态检查。`make openapi` 与 `make web-verify` 通过。`make test` 通过 800 条，跳过 1 条可选 live iCode smoke。定向回归 87 条通过，原有 harness 契约 7/7 通过。普通 `make seed` 重跑保持幂等，隔离环境的 `make demo-reset` 恢复了人工驳回的演示提案。当前等待三方验收。[验收报告、精确命令与 HTTP 快照](../artifacts/acceptance/11/README.md)
+
+## 第 1 轮返工交接 · 2026-12-08
+
+本轮在 `main@4691a70` 的未提交实现上修复了八项审查意见。S8a/S8b 钉死企业配置版本，复检最终包与两套跳过清单。Profile 迁移按分类继承和项目归属计算，合并后的确认冲突返回 409。另已修复首份 KB 候选的基线隔离、模式状态与软合并后的去重、审批 409 的事务回滚和配置浏览。标准批次省略 `rules` 时的推荐标签行为已写入接口契约。[本轮文件清单](../artifacts/acceptance/11/rework-1/files.txt)
+
+`make arch-check` 通过 7 项导入契约、7 条架构测试和静态检查。`make openapi` 与 `make web-verify` 通过。专项 117 条通过，原有 7 条 harness 契约单独复跑通过。`make test` 为 830 passed、1 skipped（可选 live iCode smoke）。15 份 SQL、ORM 与 Alembic 文件逐字节一致。状态保持 `in_review`，等待收口复验。[验收记录与真实 HTTP 快照](../artifacts/acceptance/11/rework-1/README.md)
+
+## 第 2 轮收口返工交接 · 2026-12-09
+
+模式状态按软合并家族聚合。驳回、预检阻断、发布回滚与周重跑都会检查兄弟提案和已验证候选的最新标准 Gate。S8a 复用通用离线证明时独立校验本次企业配置提交，S8b 继续绑定完整审批基线。通用 Skill 区分多入口并列声明与 MR 排他约束。项目 Profile 以处置和路由的有效值决定风险及迁移。[本轮改动清单](../artifacts/acceptance/11/rework-2/files.txt)
+
+本轮 49 条专项及单独运行的 7 条原有 harness 契约均通过。`make arch-check` 通过 7 项导入契约、7 条架构测试和静态检查。`make openapi` 与 `make web-verify` 通过。`make test` 为 879 passed、1 skipped（可选 live iCode smoke）。15 份 SQL、ORM 与 Alembic 文件与基线逐字节相同。工单保持 `in_review`，等待收口复验。[验收记录、命令与真实请求响应](../artifacts/acceptance/11/rework-2/README.md)
+
+## 第 3 轮收口返工交接 · 2026-12-09
+
+S8a 与 S8b 均拦截以 Shell 比较退出状态限定 MR 的通用脚本，多入口参考文档和显式本地分支可通过。软合并时保留模式继承有效的发布观察状态、发布 ID 与观察起点，已有较新绑定时保留较新者。已验证跨两次合并的建单隔离、回执重放、两周观察和回滚。企业 Policy 与案例指南合提时，两种文件顺序的风险评级相同，新增禁修规则为 `medium`，放宽规则为 `high`。[本轮改动清单](../artifacts/acceptance/11/rework-3/files.txt)
+
+本轮专项 24 条通过，原有 harness 契约单独复跑 7/7 通过。`make arch-check` 通过 7 项导入契约、7 条架构测试和静态检查。`make openapi` 与 `make web-verify` 通过。`make test` 为 903 passed、1 skipped（可选 live iCode smoke）。15 份 SQL、ORM 与 Alembic 文件和基线逐字节一致。工单保持 `in_review`，等待收口复验。[验收记录、红绿日志与真实请求响应](../artifacts/acceptance/11/rework-3/README.md)
+
+## 第 4 轮纯闭环复验交接 · 2026-12-09
+
+软合并保留模式后，已完成且时间更新的发布可接续旧的 `resolved` 观察。两种合并方向均验证了新提案转为 `released`、新旧回执重放、观察起点更新及回滚。通用 Skill 的 `set -e` 检查按比较命令在 `&&` 中的位置判断。三个入口均可完成公共校验并退出 0，整份提交和分开审批后的合并均通过 S8b，末尾 MR 专属退出仍受拦截。[本轮生产差异](../artifacts/acceptance/11/rework-4/production.diff) · [文件清单](../artifacts/acceptance/11/rework-4/files.txt)
+
+本轮专项从 4 条失败、6 条对照通过转为 10 条全部通过，既有相关回归 73 条及原有 harness 契约 7 条通过。`make arch-check` 通过 7 项导入契约、7 条架构测试和静态检查。`make openapi`、`make web-verify` 通过。`make test` 为 913 passed、1 skipped（可选 live iCode smoke）。15 份 SQL、ORM 与 Alembic 文件和基线逐字节一致。工单保持 `in_review`，等待纯闭环复验。[验收记录与真实请求响应](../artifacts/acceptance/11/rework-4/README.md)

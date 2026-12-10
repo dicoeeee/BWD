@@ -1,0 +1,69 @@
+第 1 轮返工 · BWD main@4691a70bb7d239da385cb07d5d828d7d6082cc72
+与收到返工指令时的未提交工作区逐文件比对。SHA-256 列依次为返工前和交接时。
+变更   返工前 SHA-256                                                    返工后 SHA-256                                                    路径
+M      fe8f976e0d7c261d00fba6fe16251b7a28ba29ccf8d2f12352f394b1f157d67f 1540ea5181f5f35ad68ba12b25f4a6126c4f77dfeaef4daa78b15e1c6e6df399 .env.example
+M      bd10d2ce714184709846939e9555d8806238c6ed7baa87d7cf66867aab74da10 888e99f1bc5df2bcda568bfe956272012d68bef78490e47ca469b5b93f5daeb7 backend/src/bwd/adapters/enterprise/kb_git.py
+M      85c06598781e1717136f9cd81a737ba235bcdefad1ecc76fd5e4c973f1199dee 2be168fc39bebe9c4b670d5c3db8e9e4d017cbf435cadb8536cc16787a694d3c backend/src/bwd/adapters/git_worktrees.py
+M      1ab06fb68b0f8a64c08007428f1987143617e19afb16846980d2371590924c3c bd0d7fa38b0aed1861e98b82885ce45ea1f09f090d49eeb8c1592ffea15a09c0 backend/src/bwd/adapters/mock/kb_git.py
+M      1578a4012c7eda77c6a58f1f97647ef686c2feb55a94d60e5768e6c5037a897e ce7a48c958cb3284980a032ade309b348c943ab89686544c2f83c277eb6ccac2 backend/src/bwd/domains/kb/_internal/indexer.py
+M      a4f8ae2c8d94537d5db2c51214b59973628b98e5a2195a9c5484158eeb304ded 6168fa6914e5a36a80926f738ff301d581473c1509481afc6127d5bffba8efbb backend/src/bwd/domains/workbench/_internal/lifecycle.py
+M      9641dd6a14938a731f7cfce0e81e8298b166c02e06066115ad374e61f62adbe1 8a8b33db1d06db428266f6c890fa50b5cc7f3674794cd5452312a8e997afbab3 backend/src/bwd/domains/workbench/_internal/patterns.py
+M      16acb535b82cbe44a2c0e15d2f52b557bf98168841573d050226914f8f7eb364 4cc9d0e536e670d568a278ae70f16f54a7d8f767098ea5e9c72c0f88d839440f backend/src/bwd/domains/workbench/_internal/policy_migrations.py
+M      5fb04a30f613c305458b7d19f2e7415533077c4c28e6dd8715a339a4897f2890 2d2316b6b0ea15c105a029d73e2e9420482d651da37fb701d99659806c2b1bd0 backend/src/bwd/domains/workbench/_internal/proposal_scope.py
+M      419f8217a5d970b79cbe1451037e9ba9ed0b1f6a4f1afc141b2af72562001f7e ace0f319b1e802919502cca81bc65ba74b0040596d473f02ad0f9bdc67753fb6 backend/src/bwd/domains/workbench/_internal/proposals.py
+M      94ddf47f442d97f3cbde73f55ab5c81d633aeb0201f96b8f4d6511e0b53533a1 36cdfe7ef6388b23faeeb0f71aadff0602e8bf9d386ffc1ef954ec353e111497 backend/src/bwd/domains/workbench/_internal/s7.py
+M      c5277a3b6a6a645d27af45c330f3158ac4e402292fb9643b0f0dd1af334bcef7 9ba087fca7441dcec939b56c4da02c67c580a004682d8592727ad0c31d996372 backend/src/bwd/domains/workbench/_internal/s8_checks.py
+M      ce1c42d75e50ae61e17fe11213e535112e00c5b342061b091cdb14ed1222b404 960269980be16f70ac64681a2b803e5b6e4377ffe244730a43df172d9992c54e backend/src/bwd/domains/workbench/_internal/s8_offline.py
+M      e44f2c8f418ec494cbd3a13bd3edbb01f9ede0db6346422839bad0d1aab8ccd2 66aa46d628654e0195f84fdd1f04c62a0322bd8656549f37c533af62579e90e5 backend/src/bwd/domains/workbench/_internal/s8_runner.py
+M      cd0d082f011732f9483cc0417124a2cd16e15dacef57ec2c2e811d1c6415b963 ec2b5c2f7350c42022cd4685890b810e5860566df17641a94f8f16e6d78d82a4 backend/src/bwd/kernel/settings.py
+M      b4f50f0f06022b29fdf2861c003bba923d509cbf3c041447146c0c78d338d27c ae723721eb4ff3b3077f95bbeb32290839bf8b5f45543a5c0673765923179dd4 backend/src/bwd/ports/kb_git.py
+A      -                                                                b33e812b41bfd1bd45f345579174a1fc2b68a4538c52e6337030176e962ff9e6 backend/tests/rework11_fixtures.py
+A      -                                                                22f50d87ced1a95af221bd138450b1d980b3c45848b31a283f9348d31a1cdcdc backend/tests/workbench/test_round1_inputs.py
+A      -                                                                89e0996fd0c71b92ba24dfd915a29872ef0ad5b477af64103cd2fdcf83d2c698 backend/tests/workbench/test_round1_migrations.py
+A      -                                                                e54a443b9f1f44a733c633ae799d9ca8d55655ed43d310ec7d5395c92679f0fb backend/tests/workbench/test_round1_patterns.py
+A      -                                                                8d477913a763b77c2ecfa86f4aa609085514576e6add41f5085f7defb497438c backend/tests/workbench/test_round1_receipts.py
+M      a7ee45f871633a3735d8bf110af9700a0b7a4d1bec0ba36457826be3d678a093 f6d14fdb622850d5ca3ee1af5721a67e8af728eece9c16d2444b9ebb2806418d backend/tests/workbench/test_s8_merged_checks.py
+M      69ad49da8d9c4a485142bf827b7d78138855492dd5bf06feec7dcb0305e7d14e 1128c59788dff5a7f6026a808ace9d8f812cc038a409adc9d8d0b4e356ded7e5 contracts/api.md
+M      9fd0741f65a236430f75178d84b5f0dd08f659bc525e8814b7300134348417b2 8ac4265e766239be957aea2f07b87aced08de3ebf05a16dac1e71601ff846ca0 contracts/ports.md
+M      7555599a847ffc506cf1615d776e6002c67cc2b6dd2aeacf39da5f57825104bd 9b578736700af8ae5a33b01c4bc3836eed3e626b95f7edc3960618c36f7edeff tasks/11-workbench-diff-proposals-and-s8.md
+M      a9a078655a52d7596fbc997d6978174c976fc800bc59382ed99b76285b9ce996 040cefab875c1bade931d2d5404bf7d21ebc125568c4e3b01c1cf6fb48310975 tasks/STATUS.md
+
+本轮验收记录
+artifacts/acceptance/11/rework-1/README.md
+artifacts/acceptance/11/rework-1/arch-check.log
+artifacts/acceptance/11/rework-1/batch-409-zero-trials.json
+artifacts/acceptance/11/rework-1/capture_seed.py
+artifacts/acceptance/11/rework-1/configs-visible.json
+artifacts/acceptance/11/rework-1/duplicate-case.json
+artifacts/acceptance/11/rework-1/enterprise-pin.json
+artifacts/acceptance/11/rework-1/files.txt
+artifacts/acceptance/11/rework-1/fresh-kb.json
+artifacts/acceptance/11/rework-1/harness.log
+artifacts/acceptance/11/rework-1/inherited-migration-batch.json
+artifacts/acceptance/11/rework-1/isolation-read-gate.json
+artifacts/acceptance/11/rework-1/isolation-s8b.json
+artifacts/acceptance/11/rework-1/merged-profile-consistent.json
+artifacts/acceptance/11/rework-1/merged-profile-overridden.json
+artifacts/acceptance/11/rework-1/openapi.log
+artifacts/acceptance/11/rework-1/pattern-family.json
+artifacts/acceptance/11/rework-1/pattern-release.json
+artifacts/acceptance/11/rework-1/pattern-released_observing.json
+artifacts/acceptance/11/rework-1/pattern-resolved.json
+artifacts/acceptance/11/rework-1/policy-migrations.json
+artifacts/acceptance/11/rework-1/previous-tag.json
+artifacts/acceptance/11/rework-1/red-followup.log
+artifacts/acceptance/11/rework-1/red-full.log.gz
+artifacts/acceptance/11/rework-1/red-package.log
+artifacts/acceptance/11/rework-1/red.log
+artifacts/acceptance/11/rework-1/review-rollback-edit.json
+artifacts/acceptance/11/rework-1/review-rollback-spec.json
+artifacts/acceptance/11/rework-1/s8b-receipt.json
+artifacts/acceptance/11/rework-1/schema-zero-diff.log
+artifacts/acceptance/11/rework-1/seed-report.json
+artifacts/acceptance/11/rework-1/seed.log
+artifacts/acceptance/11/rework-1/skip.log
+artifacts/acceptance/11/rework-1/source-lines.log
+artifacts/acceptance/11/rework-1/spec-review.json
+artifacts/acceptance/11/rework-1/targeted.log
+artifacts/acceptance/11/rework-1/test.log
+artifacts/acceptance/11/rework-1/web-verify.log

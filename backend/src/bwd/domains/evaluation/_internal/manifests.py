@@ -49,7 +49,7 @@ class BatchEvidence(Record):
     gate_rule_version: Identifier
 
 
-class BatchSubmit(BatchEvidence):
+class BatchInput(BatchEvidence):
     dataset_manifest_sha256: Sha256
     baseline_skill_ref: SkillRef
     candidate_skill_ref: SkillRef
@@ -59,6 +59,8 @@ class BatchSubmit(BatchEvidence):
     )
     policy_migrations: tuple[PolicyMigration, ...] = ()
 
+
+class BatchSubmit(BatchInput):
     @model_validator(mode="after")
     def check_s8b_receipt(self) -> Self:
         receipt = (

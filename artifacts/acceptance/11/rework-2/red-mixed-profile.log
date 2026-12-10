@@ -1,0 +1,13 @@
+make test PYTEST_ARGS='tests/workbench/test_round2_skill_profile.py -k mixed_proposal --tb=line --show-capture=no'
+cd backend && uv run --locked pytest -q tests/workbench/test_round2_skill_profile.py -k mixed_proposal --tb=line --show-capture=no
+F                                                                        [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert (not False and 'low' == 'medium'
+      
+      - medium
+      + low)
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/workbench/test_round2_skill_profile.py:156: AssertionError: assert (not False and 'low' == 'medium'
+=========================== short test summary info ============================
+FAILED tests/workbench/test_round2_skill_profile.py::test_neutral_project_profile_sets_medium_risk_in_a_mixed_proposal
+1 failed, 33 deselected in 4.64s
+make: *** [test] Error 1
