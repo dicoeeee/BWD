@@ -6,9 +6,29 @@ from typing import Literal, Self
 from pydantic import AliasChoices, Field, model_validator
 
 from bwd.kernel.dtos import Sha256
-from bwd.kernel.enums import EvalOptimizationGoal, EvalP95EstimationBasis, GateStatus
+from bwd.kernel.enums import (
+    EntryScenario,
+    EvalOptimizationGoal,
+    EvalP95EstimationBasis,
+    GateStatus,
+    SampleGrade,
+    SampleTier,
+)
+from bwd.kernel.skills import DEFAULT_SKILL
 from bwd.ports.common import Identifier, JsonObject, Record
-from bwd.ports.eval_service import EvalRunStatusResponse, SampleTagQueryRequest, SampleTagRule
+from bwd.ports.eval_service import EvalRunStatusResponse, SampleQuery, SampleRef, SampleTagRule
+
+
+class FrozenPolicy(Record):
+    policy_version: Literal["v2"]
+    skill_id: Identifier
+    supported_entry_scenarios: tuple[EntryScenario, ...] = Field(min_length=1, max_length=4)
+    binding_digest: Sha256
+    target_refs: tuple[SampleRef, ...]
+    required_generic_p0_refs: tuple[SampleRef, ...]
+    required_scoped_p0_refs: tuple[SampleRef, ...]
+    cross_scenario_refs: tuple[SampleRef, ...]
+    migration_refs: tuple[SampleRef, ...]
 
 
 class PolicyMigration(Record):
@@ -24,7 +44,9 @@ class PolicyMigration(Record):
         return self
 
 
-class PreviewRequest(SampleTagQueryRequest):
+class PreviewRequest(SampleQuery):
+    skill_id: Identifier = DEFAULT_SKILL
+    optimization_goal: EvalOptimizationGoal | None = None
     policy_migrations: tuple[PolicyMigration, ...] = ()
 
 
@@ -36,6 +58,7 @@ class SkillRef(Record):
 
 
 class BatchEvidence(Record):
+    skill_id: Identifier = DEFAULT_SKILL
     batch_run_id: Identifier
     dataset_version: Identifier
     is_standard_release: bool = True
@@ -80,12 +103,17 @@ class FrozenSample(Record):
     repeats: int
     is_policy_migrated: bool
     is_must_pass: bool
+    sample_tier: SampleTier | None = None
+    sample_grade: SampleGrade | None = None
+    entry_scenario: EntryScenario | None = None
+    inclusion_reasons: tuple[str, ...] = ()
     # Older stored manifests can be inspected even when they lack dispatch metadata.
     product_id: str | None = None
     baseline_product_id: str | None = None
 
 
 class BatchManifest(BatchEvidence):
+    selection_policy_json: JsonObject | None = None
     dataset_manifest_sha256: str
     baseline_skill_ref: JsonObject
     candidate_skill_ref: JsonObject

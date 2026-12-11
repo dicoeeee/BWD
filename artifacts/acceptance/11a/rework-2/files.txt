@@ -1,0 +1,51 @@
+11a rework-2. A/M relative to the incoming uncommitted checkout on main@8dc3bcd.
+
+Implementation, regressions, contracts, types and tracking (23 files)
+M backend/src/bwd/adapters/skill_harness.py
+M backend/src/bwd/apps/api/evaluation.py
+M backend/src/bwd/apps/api/skills.py
+M backend/src/bwd/apps/bootstrap.py
+M backend/src/bwd/domains/collector/_internal/ingest.py
+M backend/src/bwd/domains/collector/_internal/signals.py
+M backend/src/bwd/domains/evaluation/_internal/batches.py
+M backend/src/bwd/domains/evaluation/_internal/tiered.py
+M backend/src/bwd/domains/evaluation/facade.py
+M backend/src/bwd/domains/workbench/_internal/registry.py
+M backend/src/bwd/domains/workbench/_internal/s8_runner.py
+M backend/src/bwd/kernel/skill_queries.py
+M backend/src/bwd/kernel/skills.py
+M backend/src/bwd/ports/skill_harness.py
+A backend/tests/ticket11a/test_rework2_outer.py
+A backend/tests/ticket11a/test_rework2_registry.py
+A backend/tests/ticket11a/test_rework2_replay.py
+M contracts/api.md
+M contracts/api/openapi.json
+M contracts/ports.md
+M tasks/11a-multi-skill-registry-schema-and-tiered-eval.md
+M tasks/STATUS.md
+M web/src/api/schema.d.ts
+
+Round evidence (23 files)
+A artifacts/acceptance/11a/rework-2/README.md
+A artifacts/acceptance/11a/rework-2/arch-check.log
+A artifacts/acceptance/11a/rework-2/compatibility.log
+A artifacts/acceptance/11a/rework-2/db-migrate.log
+A artifacts/acceptance/11a/rework-2/files.txt
+A artifacts/acceptance/11a/rework-2/frozen-boundaries.log
+A artifacts/acceptance/11a/rework-2/historical-replay-denied.json
+A artifacts/acceptance/11a/rework-2/legacy-eval-isolation.log
+A artifacts/acceptance/11a/rework-2/legacy-registry-collector.json
+A artifacts/acceptance/11a/rework-2/legacy-registry-list.json
+A artifacts/acceptance/11a/rework-2/legacy-registry-preview.json
+A artifacts/acceptance/11a/rework-2/legacy-registry-resolve.json
+A artifacts/acceptance/11a/rework-2/openapi.log
+A artifacts/acceptance/11a/rework-2/preliminary-test.log
+A artifacts/acceptance/11a/rework-2/red.log
+A artifacts/acceptance/11a/rework-2/replay-completed.json
+A artifacts/acceptance/11a/rework-2/replay-partial.json
+A artifacts/acceptance/11a/rework-2/seed-reset.log
+A artifacts/acceptance/11a/rework-2/source-lines.log
+A artifacts/acceptance/11a/rework-2/targeted.log
+A artifacts/acceptance/11a/rework-2/test.log
+A artifacts/acceptance/11a/rework-2/web-verify.log
+A artifacts/acceptance/11a/rework-2/whitespace-outer-receipt.json

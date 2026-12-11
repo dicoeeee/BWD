@@ -1,0 +1,80 @@
+[
+  {
+    "http": {
+      "method": "POST",
+      "url": "http://testserver/api/v1/eval/batches",
+      "request": {
+        "dataset_version": "missing-generic",
+        "dataset_manifest_sha256": "3e135097904a365ce5552bd394c398e5c61d5c8e036f723d9391460892c949d4",
+        "batch_run_id": "reject-generic",
+        "optimization_goal": "efficiency",
+        "gate_rule_version": "v1",
+        "baseline_skill_ref": {
+          "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+          "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+        },
+        "s8b_receipt_id": "s8-463a0cab74794ac88a8c0894cca31ea5",
+        "candidate_skill_ref": {
+          "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+          "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+        },
+        "candidate_snapshot_id": "kb-2aceda53d8d86d98b0910987531b3b0d4db6e0729e7dd3ef59c4d40a5ec76072"
+      },
+      "status": 409,
+      "response": {
+        "code": "CONFLICT",
+        "message": "Frozen dataset is missing required P0 sample versions",
+        "detail": {
+          "generic_p0": [
+            {
+              "sample_id": "generic",
+              "sample_version": 1
+            }
+          ],
+          "scoped_p0": []
+        },
+        "request_id": "b432522c4c954df78fed64dd824b5296"
+      }
+    },
+    "trials": 0
+  },
+  {
+    "http": {
+      "method": "POST",
+      "url": "http://testserver/api/v1/eval/batches",
+      "request": {
+        "dataset_version": "missing-alpha-mr",
+        "dataset_manifest_sha256": "57b7c7453ba3be6861603b0a4fa4b76802f456dc5dd94614891956691aebdf61",
+        "batch_run_id": "reject-alpha-mr",
+        "optimization_goal": "efficiency",
+        "gate_rule_version": "v1",
+        "baseline_skill_ref": {
+          "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+          "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+        },
+        "s8b_receipt_id": "s8-463a0cab74794ac88a8c0894cca31ea5",
+        "candidate_skill_ref": {
+          "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+          "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+        },
+        "candidate_snapshot_id": "kb-2aceda53d8d86d98b0910987531b3b0d4db6e0729e7dd3ef59c4d40a5ec76072"
+      },
+      "status": 409,
+      "response": {
+        "code": "CONFLICT",
+        "message": "Frozen dataset is missing required P0 sample versions",
+        "detail": {
+          "generic_p0": [],
+          "scoped_p0": [
+            {
+              "sample_id": "alpha-mr",
+              "sample_version": 1
+            }
+          ]
+        },
+        "request_id": "77e86e5398a247c6965ed196251c1f03"
+      }
+    },
+    "trials": 0
+  }
+]

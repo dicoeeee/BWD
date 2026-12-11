@@ -1,9 +1,9 @@
 -- ============================================================================
--- BWD Phase 1 Canonical PostgreSQL 16 + pgvector Schema (v1.2 · 27 Tables)
+-- BWD Phase 1 Canonical PostgreSQL 16 + pgvector Schema (v1.2 · 29 Tables)
 -- Source of Truth: contracts/db/schema.sql
 -- Locked Embedding Dimension: vector(512) -> BAAI/bge-small-zh-v1.5 (+ 512d stub)
 -- Ownership Split:
---   * BWD Owned (`public` schema): 23 tables
+--   * BWD Owned (`public` schema): 25 tables
 --   * Existing Eval Service Owned (`legacy_eval` schema in Dev Mock; separate DB
 --     in Enterprise Stage 1-2a; merged into BWD in Stage 2b): 4 tables
 --     (ZERO cross-boundary foreign keys between `public` and `legacy_eval`!)
@@ -15,8 +15,56 @@ CREATE EXTENSION IF NOT EXISTS pg_trgm;
 CREATE SCHEMA IF NOT EXISTS legacy_eval;
 
 -- ============================================================================
--- 0. SHARED SYNC STATE (1 Table · BWD `public`)
+-- 0. SKILL REGISTRY AND SHARED SYNC STATE (3 Tables · BWD `public`)
 -- ============================================================================
+
+CREATE TABLE skills (
+    skill_id TEXT PRIMARY KEY,
+    display_name TEXT NOT NULL,
+    platform_a_name TEXT NOT NULL UNIQUE,
+    git_repo_id TEXT NOT NULL,
+    skill_dir TEXT NOT NULL,
+    verified_ref TEXT NOT NULL DEFAULT 'refs/bwd/seed',
+    eval_dir TEXT,
+    sealed_evidence_path TEXT,
+    verified_eval_ref TEXT,
+    enterprise_repo_id TEXT,
+    verified_enterprise_ref TEXT,
+    allowed_skips TEXT[] NOT NULL DEFAULT '{}',
+    runtime_config_json JSONB NOT NULL DEFAULT '{}'::jsonb,
+    supported_entry_scenarios TEXT[] NOT NULL,
+    applicable_languages TEXT[] NOT NULL DEFAULT '{}',
+    applicable_build_tools TEXT[] NOT NULL DEFAULT '{}',
+    access_scope TEXT NOT NULL DEFAULT 'internal-public',
+    status TEXT NOT NULL DEFAULT 'active',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    CONSTRAINT chk_skill_entries CHECK (cardinality(supported_entry_scenarios) BETWEEN 1 AND 4 AND array_ndims(supported_entry_scenarios) = 1 AND array_position(supported_entry_scenarios, NULL) IS NULL AND supported_entry_scenarios <@ ARRAY['mr_pipeline', 'local_compile', 'local_log_download', 'version_pipeline']::text[] AND cardinality(supported_entry_scenarios) = ('mr_pipeline' = ANY(supported_entry_scenarios))::int + ('local_compile' = ANY(supported_entry_scenarios))::int + ('local_log_download' = ANY(supported_entry_scenarios))::int + ('version_pipeline' = ANY(supported_entry_scenarios))::int),
+    CONSTRAINT chk_skill_eval_paths CHECK ((eval_dir IS NULL) = (sealed_evidence_path IS NULL) AND (verified_eval_ref IS NULL OR eval_dir IS NOT NULL)),
+    CONSTRAINT chk_skill_enterprise_ref CHECK (enterprise_repo_id IS NOT NULL OR verified_enterprise_ref IS NULL),
+    CONSTRAINT chk_skill_access_scope CHECK (access_scope ~ '^(internal-public|product:[[:alnum:]_-][[:alnum:]_.-]*|project:[[:alnum:]_-][[:alnum:]_.-]*/[[:alnum:]_-][[:alnum:]_.-]*)$'),
+    CONSTRAINT chk_skill_status CHECK (status IN ('active','archived'))
+);
+
+CREATE TABLE skill_bindings (
+    binding_id TEXT PRIMARY KEY,
+    skill_id TEXT NOT NULL REFERENCES skills(skill_id) ON DELETE RESTRICT,
+    entry_scenario TEXT NOT NULL,
+    scope_level TEXT NOT NULL,
+    product_id TEXT,
+    project_id TEXT,
+    repo_id TEXT,
+    status TEXT NOT NULL DEFAULT 'active',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    CONSTRAINT chk_binding_entry CHECK (entry_scenario IN ('mr_pipeline', 'local_compile', 'local_log_download', 'version_pipeline')),
+    CONSTRAINT chk_binding_status CHECK (status IN ('active','inactive')),
+    CONSTRAINT chk_binding_scope CHECK ((scope_level = 'global' AND product_id IS NULL AND project_id IS NULL AND repo_id IS NULL) OR (scope_level = 'product' AND product_id IS NOT NULL AND product_id <> '' AND project_id IS NULL AND repo_id IS NULL) OR (scope_level = 'project' AND product_id IS NOT NULL AND product_id <> '' AND project_id IS NOT NULL AND project_id <> '' AND repo_id IS NULL) OR (scope_level = 'repo' AND product_id IS NOT NULL AND product_id <> '' AND project_id IS NOT NULL AND project_id <> '' AND repo_id IS NOT NULL AND repo_id <> ''))
+);
+
+CREATE UNIQUE INDEX idx_skill_bindings_unique_active ON skill_bindings
+    (entry_scenario, scope_level, product_id, project_id, repo_id) NULLS NOT DISTINCT
+    WHERE status = 'active';
 
 CREATE TABLE sync_cursors (
     job_name                TEXT PRIMARY KEY, -- e.g. 'collector.sync_ba', 'collector.sync_mr_backfill'
@@ -33,7 +81,7 @@ CREATE TABLE healing_tasks (
     product_id              TEXT NOT NULL,
     project_id              TEXT NOT NULL,
     lineage_id              TEXT NOT NULL, -- canonical lin_<sha256[:12]> or lin_unk_<task_id>
-    entry_scenario          TEXT NOT NULL, -- mr_pipeline | local_compile | local_log_download
+    entry_scenario          TEXT NOT NULL, -- mr_pipeline | local_compile | local_log_download | version_pipeline
     log_source              TEXT NOT NULL,
     skill_runtime_context   TEXT NOT NULL, -- inline_ci_job | local_checkout | terminal_repair
     repo_id                 TEXT,          -- canonical primary repo identifier (paired with mr_iid)
@@ -64,8 +112,13 @@ CREATE TABLE healing_tasks (
         CHECK (
             (diff_extract_status = 'extracted' AND candidate_diff_uri IS NOT NULL)
             OR (diff_extract_status IN ('not_applicable_skip', 'failed_missing') AND candidate_diff_uri IS NULL)
-        )
+        ),
+    skill_id TEXT NOT NULL DEFAULT 'ci-self-healing' REFERENCES skills(skill_id) ON DELETE RESTRICT,
+    skill_resolution_source TEXT NOT NULL DEFAULT 'legacy_default',
+    binding_snapshot_ref TEXT,
+    CONSTRAINT chk_skill_resolution CHECK (skill_resolution_source IN ('ba_explicit','binding_resolved','legacy_default'))
 );
+CREATE INDEX idx_healing_tasks_skill_id ON healing_tasks (skill_id);
 
 CREATE INDEX idx_healing_tasks_release ON healing_tasks (release_id, task_started_at);
 CREATE INDEX idx_healing_tasks_product ON healing_tasks (product_id, task_started_at DESC);
@@ -349,7 +402,13 @@ CREATE TABLE legacy_eval.eval_samples (
     repro_verified_at       TIMESTAMPTZ,
     avg_duration_min        DOUBLE PRECISION NOT NULL DEFAULT 25.0,
     created_at              TIMESTAMPTZ NOT NULL DEFAULT now(),
-    updated_at              TIMESTAMPTZ NOT NULL DEFAULT now()
+    updated_at              TIMESTAMPTZ NOT NULL DEFAULT now(),
+    sample_tier TEXT NOT NULL DEFAULT 'product',
+    sample_grade TEXT NOT NULL DEFAULT 'p1_core',
+    project_id TEXT,
+    repo_id TEXT,
+    CONSTRAINT chk_sample_grade CHECK (sample_grade IN ('p0_must_pass','p1_core','p2_extended') AND (sample_grade = 'p0_must_pass') = is_must_pass),
+    CONSTRAINT chk_sample_tier CHECK ((sample_tier = 'generic' AND product_id = 'shared' AND project_id IS NULL AND repo_id IS NULL) OR (sample_tier = 'product' AND product_id <> 'shared' AND product_id <> '' AND project_id IS NULL AND repo_id IS NULL) OR (sample_tier = 'project' AND product_id <> 'shared' AND product_id <> '' AND project_id IS NOT NULL AND project_id <> '' AND repo_id IS NULL) OR (sample_tier = 'repo' AND product_id <> 'shared' AND product_id <> '' AND project_id IS NOT NULL AND project_id <> '' AND repo_id IS NOT NULL AND repo_id <> ''))
 );
 
 CREATE INDEX idx_eval_samples_dims ON legacy_eval.eval_samples (status, language, build_tool, eval_category_code, difficulty, product_id);
@@ -429,7 +488,7 @@ CREATE TABLE eval_batch_manifests (
     batch_run_id                    TEXT PRIMARY KEY,
     dataset_version                 TEXT NOT NULL, -- verified via EvalServicePort (NO cross-DB FK!)
     dataset_manifest_sha256         TEXT NOT NULL,
-    is_standard_release             BOOLEAN NOT NULL DEFAULT TRUE, -- when TRUE, auto-includes all active MustPass
+    is_standard_release             BOOLEAN NOT NULL DEFAULT TRUE, -- standard v2 batches require the Skill-specific generic and scoped P0 sets
     optimization_goal               TEXT NOT NULL CHECK (optimization_goal IN ('effectiveness', 'efficiency', 'delivery_reliability')),
     baseline_skill_ref              JSONB NOT NULL,
     candidate_skill_ref             JSONB NOT NULL,
@@ -441,7 +500,7 @@ CREATE TABLE eval_batch_manifests (
     candidate_snapshot_id           TEXT,
     gate_rule_version               TEXT NOT NULL,
     tag_query_rules                 JSONB NOT NULL,
-    frozen_samples                  JSONB NOT NULL, -- deduped [{sample_id, baseline_sample_version, candidate_sample_version, repeats, is_policy_migrated, is_must_pass}]
+    frozen_samples                  JSONB NOT NULL, -- includes per-arm versions, repeats, entry, tier, grade and inclusion reasons
     paired_runs                     INTEGER NOT NULL,
     total_executions                INTEGER NOT NULL,
     estimated_container_hours       DOUBLE PRECISION NOT NULL,
@@ -451,8 +510,11 @@ CREATE TABLE eval_batch_manifests (
     gate_status                     TEXT CHECK (gate_status IS NULL OR gate_status IN ('PASS', 'PENDING_REVIEW', 'BLOCK', 'INCONCLUSIVE')),
     gate_report_json                JSONB, -- includes gate_reasons[] preserving ALL simultaneous triggers
     created_at                      TIMESTAMPTZ NOT NULL DEFAULT now(),
-    completed_at                    TIMESTAMPTZ
+    completed_at                    TIMESTAMPTZ,
+    skill_id TEXT NOT NULL DEFAULT 'ci-self-healing' REFERENCES skills(skill_id) ON DELETE RESTRICT,
+    selection_policy_json JSONB
 );
+CREATE INDEX idx_eval_batch_manifests_skill_id ON eval_batch_manifests (skill_id);
 
 CREATE TABLE eval_fake_fix_findings (
     finding_id                  TEXT PRIMARY KEY,
@@ -494,8 +556,10 @@ CREATE TABLE problem_patterns (
     linked_release_id           TEXT,
     observation_started_at      TIMESTAMPTZ,
     created_at                  TIMESTAMPTZ NOT NULL DEFAULT now(),
-    updated_at                  TIMESTAMPTZ NOT NULL DEFAULT now()
+    updated_at                  TIMESTAMPTZ NOT NULL DEFAULT now(),
+    skill_id TEXT NOT NULL DEFAULT 'ci-self-healing' REFERENCES skills(skill_id) ON DELETE RESTRICT
 );
+CREATE INDEX idx_problem_patterns_skill_id ON problem_patterns (skill_id);
 
 CREATE INDEX idx_patterns_cat_status ON problem_patterns (primary_category, status);
 
@@ -543,8 +607,10 @@ CREATE TABLE improvement_proposals (
     spec_review_items               JSONB,
     reviewer_note                   TEXT,
     created_at                      TIMESTAMPTZ NOT NULL DEFAULT now(),
-    updated_at                      TIMESTAMPTZ NOT NULL DEFAULT now()
+    updated_at                      TIMESTAMPTZ NOT NULL DEFAULT now(),
+    skill_id TEXT NOT NULL DEFAULT 'ci-self-healing' REFERENCES skills(skill_id) ON DELETE RESTRICT
 );
+CREATE INDEX idx_improvement_proposals_skill_id ON improvement_proposals (skill_id);
 
 CREATE UNIQUE INDEX idx_proposals_unique_active_week
     ON improvement_proposals (pattern_id, week_key)
@@ -562,8 +628,10 @@ CREATE TABLE s8_check_receipts (
     drift_detected                  BOOLEAN NOT NULL DEFAULT FALSE,
     blocking_error                  TEXT,
     check_summary_json              JSONB NOT NULL,
-    created_at                      TIMESTAMPTZ NOT NULL DEFAULT now()
+    created_at                      TIMESTAMPTZ NOT NULL DEFAULT now(),
+    skill_id TEXT NOT NULL DEFAULT 'ci-self-healing' REFERENCES skills(skill_id) ON DELETE RESTRICT
 );
+CREATE INDEX idx_s8_check_receipts_skill_id ON s8_check_receipts (skill_id);
 
 CREATE TABLE releases (
     release_id                      TEXT PRIMARY KEY,
@@ -590,8 +658,11 @@ CREATE TABLE releases (
     created_by                      TEXT NOT NULL,
     created_at                      TIMESTAMPTZ NOT NULL DEFAULT now(),
     activated_at                    TIMESTAMPTZ,
-    completed_at                    TIMESTAMPTZ
+    completed_at                    TIMESTAMPTZ,
+    skill_id TEXT REFERENCES skills(skill_id) ON DELETE RESTRICT,
+    CONSTRAINT chk_release_skill CHECK ((release_kind <> 'standard' OR skill_id IS NOT NULL) AND (release_kind NOT IN ('kb_cold_start','kb_emergency_disable') OR skill_id IS NULL))
 );
+CREATE INDEX idx_releases_skill_id ON releases (skill_id);
 
 -- Persistent DB-enforced single-open-release lock (covers activations AND active rollbacks!)
 CREATE UNIQUE INDEX idx_releases_single_open

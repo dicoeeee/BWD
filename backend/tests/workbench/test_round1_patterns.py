@@ -50,6 +50,7 @@ def test_repaired_blocked_proposal_can_be_registered_for_release(
     with Session(engine) as db, db.begin():
         db.add(
             Release(
+                skill_id="ci-self-healing",
                 release_id="released",
                 release_kind="standard",
                 status="completed",
@@ -111,6 +112,7 @@ def test_merge_after_verification_keeps_release_registration(
         pattern(db, "release-target")
         db.add(
             Release(
+                skill_id="ci-self-healing",
                 release_id="merged",
                 release_kind="standard",
                 status="completed",

@@ -19,12 +19,19 @@ from bwd.kernel._eval_enums import FindingSourceType as FindingSourceType
 from bwd.kernel._eval_enums import GateStatus as GateStatus
 from bwd.kernel._eval_enums import ManifestParseStatus as ManifestParseStatus
 from bwd.kernel._eval_enums import PairedReplayCategory as PairedReplayCategory
+from bwd.kernel._skill_enums import BindingLevel as BindingLevel
+from bwd.kernel._skill_enums import BindingStatus as BindingStatus
+from bwd.kernel._skill_enums import SampleGrade as SampleGrade
+from bwd.kernel._skill_enums import SampleTier as SampleTier
+from bwd.kernel._skill_enums import SkillResolutionSource as SkillResolutionSource
+from bwd.kernel._skill_enums import SkillStatus as SkillStatus
 
 
 class EntryScenario(StrEnum):
     MR_PIPELINE = "mr_pipeline"
     LOCAL_COMPILE = "local_compile"
     LOCAL_LOG_DOWNLOAD = "local_log_download"
+    VERSION_PIPELINE = "version_pipeline"
 
 
 class SkillRuntimeContext(StrEnum):

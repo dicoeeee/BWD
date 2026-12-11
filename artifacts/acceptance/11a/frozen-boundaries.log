@@ -1,0 +1,40 @@
+git rev-parse HEAD
+8dc3bcdeb72d417118bd31dfa6696ce6014eeac7
+
+backend/alembic/versions/0001_phase1_initial.sql
+main@8dc3bcd SHA-256  5bc9aa2f6087f6604ecdae1b3894959b6a0b6c9a44eb854dc546f2e44e7e6ee7
+working tree SHA-256 5bc9aa2f6087f6604ecdae1b3894959b6a0b6c9a44eb854dc546f2e44e7e6ee7
+
+backend/alembic/versions/0001_phase1_initial.py
+main@8dc3bcd SHA-256  db2698968ae1e34198d65e6623c041ea00038b2035d6a3c3752a93aa91710240
+working tree SHA-256 db2698968ae1e34198d65e6623c041ea00038b2035d6a3c3752a93aa91710240
+
+backend/src/bwd/ports/platform_a.py
+main@8dc3bcd SHA-256  e982886c8dd2a92f9ea4cc4709f9b29194a6255dcd174012fc5aaf29ce77d6f5
+working tree SHA-256 e982886c8dd2a92f9ea4cc4709f9b29194a6255dcd174012fc5aaf29ce77d6f5
+git diff --exit-code 8dc3bcd -- backend/src/bwd/domains/kb  [exit 0, no untracked files]
+git diff --exit-code 8dc3bcd -- backend/src/bwd/domains/release  [exit 0, no untracked files]
+git diff --exit-code 8dc3bcd -- backend/src/bwd/apps/cli  [exit 0, no untracked files]
+git diff --exit-code 8dc3bcd -- backend/tests/arch  [exit 0, no untracked files]
+git diff --exit-code 8dc3bcd -- backend/pyproject.toml  [exit 0, no untracked files]
+git diff --exit-code 8dc3bcd -- tasks/11b-multi-skill-workbench-s8-and-demo-seed.md  [exit 0, no untracked files]
+16 KB OpenAPI path definitions compare equal
+
+make test PYTEST_ARGS='-vv -s --tb=short tests/db/test_schema.py tests/ticket11a/test_migration.py'
+cd backend && uv run --locked pytest -q -vv -s --tb=short tests/db/test_schema.py tests/ticket11a/test_migration.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 3 items
+
+tests/db/test_schema.py::test_migration_matches_29_table_contract Catalog matches: 25 public + 4 legacy_eval, 0 cross-schema FKs, vector(512), {'columns': 442, 'constraints': 124, 'indexes': 73}
+PASSED
+tests/db/test_schema.py::test_orm_matches_29_table_contract Catalog matches: 25 public + 4 legacy_eval, 0 cross-schema FKs, vector(512), {'columns': 442, 'constraints': 124, 'indexes': 73}
+PASSED
+tests/ticket11a/test_migration.py::test_populated_0001_upgrade 0001 → head: ('ci-self-healing', 'legacy_default') ['local_compile', 'local_log_download', 'mr_pipeline'] version before/after: ('017b2273706c6974223a202272656772657373696f6e222c20226c616e6775616765223a20226a617661222c202273616d706c655f6964223a202253222c20226275696c645f746f6f6c2 ... (594 characters truncated) ... 87065637465645f646973706f736974696f6e223a20226d7573745f666978222c2022736b696c6c5f72756e74696d655f636f6e74657874223a2022696e6c696e655f63695f6a6f62227d', 'c10d2128e23607e0e92fb51bffe43468333dd23d469198f861efead4021ce757') ('017b2273706c6974223a202272656772657373696f6e222c20226c616e6775616765223a20226a617661222c202273616d706c655f6964223a202253222c20226275696c645f746f6f6c2 ... (594 characters truncated) ... 87065637465645f646973706f736974696f6e223a20226d7573745f666978222c2022736b696c6c5f72756e74696d655f636f6e74657874223a2022696e6c696e655f63695f6a6f62227d', 'c10d2128e23607e0e92fb51bffe43468333dd23d469198f861efead4021ce757')
+PASSED
+
+============================== 3 passed in 0.93s ===============================

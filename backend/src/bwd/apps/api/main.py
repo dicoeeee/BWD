@@ -17,6 +17,7 @@ from starlette.middleware.base import RequestResponseEndpoint
 from bwd.apps.api.collector import collector_routes
 from bwd.apps.api.evaluation import eval_routes
 from bwd.apps.api.kb import kb_routes
+from bwd.apps.api.skills import skill_routes
 from bwd.apps.api.workbench import workbench_routes
 from bwd.apps.bootstrap import build_probes
 from bwd.domains.kb.facade import AdmissionError, BudgetExhausted, DeadlineExceeded
@@ -103,6 +104,9 @@ def create_app(settings: Settings | None = None, probes: ReadinessProbes | None 
         responses={status: error_schema for status in (404, 405, 422, 500)},
     )
     api.include_router(collector_routes(config), responses={403: error_schema})
+    api.include_router(
+        skill_routes(config), responses={403: error_schema, 404: error_schema, 409: error_schema}
+    )
     api.include_router(workbench_routes(config), responses={403: error_schema, 409: error_schema})
     api.include_router(eval_routes(config), responses={403: error_schema, 409: error_schema})
     api.include_router(
@@ -151,7 +155,7 @@ def create_app(settings: Settings | None = None, probes: ReadinessProbes | None 
 
     @api.exception_handler(ConflictError)
     async def conflict(request: Request, exc: ConflictError) -> JSONResponse:
-        return error_response(request, 409, exc.code, exc.message, {})
+        return error_response(request, 409, exc.code, exc.message, exc.detail)
 
     @api.exception_handler(BudgetExhausted)
     @api.exception_handler(DeadlineExceeded)

@@ -11,7 +11,33 @@ from typing import Any
 
 from bwd.adapters.git import git
 from bwd.kernel.digests import compute_tree_digest
+from bwd.kernel.errors import ConflictError, NotFoundError
+from bwd.kernel.skills import SkillView, check_tree_path
+from bwd.ports.kb_git import KbGitPort
 from bwd.ports.skill_harness import S8HarnessRawResult
+
+
+def check_skill_paths(config: SkillView, git: KbGitPort, allowed_repos: set[str]) -> None:
+    repos = {config.git_repo_id}
+    if config.enterprise_repo_id:
+        repos.add(config.enterprise_repo_id)
+    if not repos <= allowed_repos:
+        raise ConflictError("Repository is outside the configured Skill allowlist")
+    paths_by_ref = {config.verified_ref: [config.skill_dir]}
+    if config.eval_dir and config.sealed_evidence_path:
+        paths_by_ref.setdefault(config.verified_eval_ref or config.verified_ref, []).extend(
+            [config.eval_dir, config.sealed_evidence_path]
+        )
+    try:
+        if config.enterprise_repo_id and config.verified_enterprise_ref:
+            git.resolve_commit(config.enterprise_repo_id, config.verified_enterprise_ref)
+        for ref, paths in paths_by_ref.items():
+            pin = git.resolve_commit(config.git_repo_id, ref)
+            with git.open_worktree(config.git_repo_id, pin) as root:
+                for path in paths:
+                    check_tree_path(root, path)
+    except (NotFoundError, ValueError) as exc:
+        raise ConflictError(str(exc)) from exc
 
 
 def run_suite(

@@ -1,0 +1,5 @@
+make db-migrate
+cd backend && uv run --locked python ../scripts/migrate_scratch.py
+bwd_migrate_test: upgrade head OK (public=25, legacy_eval=4)
+bwd_migrate_test: downgrade base OK (public=0, legacy_eval=0)
+bwd_migrate_test: upgrade head OK (public=25, legacy_eval=4)

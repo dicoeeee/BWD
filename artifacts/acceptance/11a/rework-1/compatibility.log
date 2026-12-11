@@ -1,0 +1,42 @@
+make test PYTEST_ARGS='-vv --tb=short tests/ticket11a/test_gate.py tests/ticket11a/test_consumers.py tests/ticket11a/test_registry.py tests/ticket11a/test_migration.py tests/db/test_schema.py tests/collector/test_entries.py tests/integration/test_anti_02.py tests/workbench/test_s8_gate.py'
+cd backend && uv run --locked pytest -q -vv --tb=short tests/ticket11a/test_gate.py tests/ticket11a/test_consumers.py tests/ticket11a/test_registry.py tests/ticket11a/test_migration.py tests/db/test_schema.py tests/collector/test_entries.py tests/integration/test_anti_02.py tests/workbench/test_s8_gate.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 30 items
+
+tests/ticket11a/test_gate.py::test_declared_entry_needs_final_candidate_pass[host] PASSED [  3%]
+tests/ticket11a/test_gate.py::test_declared_entry_needs_final_candidate_pass[both_failed] PASSED [  6%]
+tests/ticket11a/test_gate.py::test_corrupt_new_standard_policy_never_passes[null] PASSED [ 10%]
+tests/ticket11a/test_gate.py::test_corrupt_new_standard_policy_never_passes[unknown] PASSED [ 13%]
+tests/ticket11a/test_gate.py::test_corrupt_new_standard_policy_never_passes[incomplete] PASSED [ 16%]
+tests/ticket11a/test_gate.py::test_http_report_uses_persisted_host_verification PASSED [ 20%]
+tests/ticket11a/test_consumers.py::test_parameterless_worker_uses_only_default_skill PASSED [ 23%]
+tests/ticket11a/test_consumers.py::test_missing_route_rolls_back_page_cursor[unknown] PASSED [ 26%]
+tests/ticket11a/test_consumers.py::test_missing_route_rolls_back_page_cursor[None] PASSED [ 30%]
+tests/ticket11a/test_consumers.py::test_version_task_uses_primary_repo_and_pins_route PASSED [ 33%]
+tests/ticket11a/test_consumers.py::test_late_first_ingest_prefers_explicit_skill_and_audit_filter PASSED [ 36%]
+tests/ticket11a/test_registry.py::test_binding_visibility_resolution_and_validation PASSED [ 40%]
+tests/ticket11a/test_registry.py::test_activate_races_skill_change[change0] PASSED [ 43%]
+tests/ticket11a/test_registry.py::test_activate_races_skill_change[change1] PASSED [ 46%]
+tests/ticket11a/test_registry.py::test_activate_races_skill_change[change2] PASSED [ 50%]
+tests/ticket11a/test_registry.py::test_concurrent_null_scope_and_database_checks PASSED [ 53%]
+tests/ticket11a/test_registry.py::test_registry_rejects_reused_platform_name_and_unsafe_baseline PASSED [ 56%]
+tests/ticket11a/test_registry.py::test_active_private_project_never_binds_to_sibling_or_ancestor PASSED [ 60%]
+tests/ticket11a/test_migration.py::test_0002_reads_sql_as_utf8 PASSED    [ 63%]
+tests/ticket11a/test_migration.py::test_populated_0001_upgrade PASSED    [ 66%]
+tests/db/test_schema.py::test_migration_matches_29_table_contract PASSED [ 70%]
+tests/db/test_schema.py::test_orm_matches_29_table_contract PASSED       [ 73%]
+tests/collector/test_entries.py::test_scoping_applies_before_pagination_detail_and_preview PASSED [ 76%]
+tests/collector/test_entries.py::test_scoped_list_filters_and_stable_order PASSED [ 80%]
+tests/collector/test_entries.py::test_global_trigger_is_reviewer_only_with_no_caller_control PASSED [ 83%]
+tests/collector/test_entries.py::test_celery_periodic_task_serializes_overlapping_triggers PASSED [ 86%]
+tests/collector/test_entries.py::test_celery_retries_a_transient_fetch_failure PASSED [ 90%]
+tests/collector/test_entries.py::test_reviewer_mr_backfill_queues_job_and_serves_archived_diff PASSED [ 93%]
+tests/integration/test_anti_02.py::test_wiki_timeout_archive_and_late_merge_update_original_task PASSED [ 96%]
+tests/workbench/test_s8_gate.py::test_real_receipt_and_non_mustpass_migration PASSED [100%]
+
+============================= 30 passed in 19.31s ==============================

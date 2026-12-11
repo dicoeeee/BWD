@@ -6,6 +6,8 @@ from bwd.kernel.errors import ConflictError
 
 
 def bind_candidate(body: BatchInput, receipt: Candidate) -> BatchSubmit:
+    if receipt.skill_id != body.skill_id:
+        raise ConflictError("S8b receipt belongs to a different Skill")
     skill = body.candidate_skill_ref
     config = dict(skill.skill_download_config)
     if (

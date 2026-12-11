@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from threading import Event
 
 import pytest
-from eval_fixtures import sample
+from eval_fixtures import REVIEWER, sample
 from fastapi.testclient import TestClient
 from s8_fixtures import bind
 
@@ -46,10 +46,11 @@ def calls(demo_targets, monkeypatch):
             product_id="alpha",
             status="active",
             expected_disposition="must_handoff_or_ban",
-        )
+        ),
+        actor=REVIEWER,
     )
-    service.upsert_sample(sample("member", product_id="beta", status="active"))
-    service.upsert_sample(sample("other", status="active"))
+    service.upsert_sample(sample("member", product_id="beta", status="active"), actor=REVIEWER)
+    service.upsert_sample(sample("other", status="active"), actor=REVIEWER)
     release = service.freeze_dataset_release(DatasetFreezeRequest(dataset_version="ds"))
     digest = compute_tree_digest(ROOT / "fixtures/mini_skill_repo")
     skill = {"generic_skill_sha256": digest, "enterprise_bundle_sha256": digest}

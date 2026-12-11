@@ -30,7 +30,7 @@ def anyio_backend():
 
 @pytest.fixture
 async def client(collector, monkeypatch):
-    monkeypatch.setattr(bootstrap, "build_collector", lambda settings: collector)
+    monkeypatch.setattr(bootstrap, "build_collector", lambda settings, *, engine: collector)
     transport = httpx.ASGITransport(app=create_app())
     async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
         yield client

@@ -10,6 +10,7 @@ from bwd.domains.evaluation.facade import latest_gate_statuses
 from bwd.kernel.enums import PatternStatus, ProposalStatus
 from bwd.kernel.errors import ConflictError, NotFoundError
 from bwd.kernel.models import ImprovementProposal, ProblemPattern, Release, S8CheckReceipt
+from bwd.kernel.skills import DEFAULT_SKILL
 
 from . import facts
 from .patterns import WEEK, grouped, library, merge_path, survivor
@@ -31,6 +32,8 @@ _MANUAL = {
 
 def patch(db: Session, key: str, change: Patch) -> ProblemPattern:
     p = db.get(ProblemPattern, key)
+    if p and p.skill_id != DEFAULT_SKILL:
+        raise ConflictError("Pattern belongs to a different Skill")
     if p is None:
         raise NotFoundError("Unknown pattern")
     if change.status is not None:
@@ -86,6 +89,7 @@ def _receipt(
     ids = set(proposal_ids)
     if (
         release is None
+        or release.skill_id != DEFAULT_SKILL
         or release.release_kind != "standard"
         or not ids.issubset(release.proposal_ids)
     ):
@@ -93,7 +97,10 @@ def _receipt(
     proposals = list(
         db.scalars(
             select(ImprovementProposal)
-            .where(ImprovementProposal.proposal_id.in_(ids))
+            .where(
+                ImprovementProposal.proposal_id.in_(ids),
+                ImprovementProposal.skill_id == DEFAULT_SKILL,
+            )
             .with_for_update()
         )
     )
@@ -137,6 +144,7 @@ def revert(db: Session, release_id: str, proposal_ids: list[str], target: Propos
     reissued: set[str] = set()
     if release.activated_at is not None:
         newer = select(Release.proposal_ids).where(
+            Release.skill_id == DEFAULT_SKILL,
             Release.release_id != release_id,
             Release.release_kind == "standard",
             Release.status == "completed",
@@ -179,6 +187,7 @@ def _blocked_candidates(db: Session, verified: set[str]) -> set[str]:
         select(S8CheckReceipt)
         .options(load_only(S8CheckReceipt.check_summary_json))
         .where(
+            S8CheckReceipt.skill_id == DEFAULT_SKILL,
             S8CheckReceipt.stage == "s8b",
             S8CheckReceipt.blocking_error.is_(None),
             members.has_any(cast(sorted(verified), ARRAY(Text))),
@@ -191,7 +200,7 @@ def _blocked_candidates(db: Session, verified: set[str]) -> set[str]:
         for key in receipt.check_summary_json["proposal_ids"]:
             if key in verified:
                 latest.setdefault(key, receipt.receipt_id)
-    gates = latest_gate_statuses(db, sorted(set(latest.values())))
+    gates = latest_gate_statuses(db, sorted(set(latest.values())), DEFAULT_SKILL)
     return {key for key, receipt in latest.items() if gates.get(receipt) == "BLOCK"}
 
 
@@ -205,7 +214,7 @@ def _family_outcomes(
     p = ImprovementProposal
     proposals = db.execute(
         select(p.pattern_id, p.proposal_id, p.status).where(
-            p.pattern_id.in_(owners), p.status != "released"
+            p.skill_id == DEFAULT_SKILL, p.pattern_id.in_(owners), p.status != "released"
         )
     ).all()
     blocked = _blocked_candidates(

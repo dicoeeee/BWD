@@ -1,0 +1,61 @@
+{
+  "update": {
+    "method": "PATCH",
+    "url": "http://testserver/api/v1/skills/ci-self-healing",
+    "request": {
+      "display_name": "Old file suite"
+    },
+    "status": 409,
+    "response": {
+      "code": "CONFLICT",
+      "message": "Expected a directory in the verified Skill repository: evals/ci-self-healing/cases.json",
+      "detail": {},
+      "request_id": "62443f6300ed42e5aa549c45d1294c62"
+    }
+  },
+  "s8b": {
+    "method": "POST",
+    "url": "http://testserver/api/v1/workbench/s8b/verify",
+    "request": {
+      "proposal_ids": [
+        "prop-71c324625312480d9eaa541bcf4094b5"
+      ]
+    },
+    "status": 409,
+    "response": {
+      "code": "CONFLICT",
+      "message": "Expected a directory in the verified Skill repository: evals/ci-self-healing/cases.json",
+      "detail": {},
+      "request_id": "eae56da486974df38c7ad44ecbbc4aaf"
+    }
+  },
+  "batch": {
+    "method": "POST",
+    "url": "http://testserver/api/v1/eval/batches",
+    "request": {
+      "dataset_version": "suite-ds",
+      "dataset_manifest_sha256": "f30c8a1205fbfe46e60ab07f65fbb5e37c90e8d73c6fc806d8759c23d9b6a966",
+      "batch_run_id": "file-suite",
+      "optimization_goal": "efficiency",
+      "gate_rule_version": "v1",
+      "baseline_skill_ref": {
+        "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+        "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+      },
+      "s8b_receipt_id": "s8-4abd8a3cd5194b8197d3f4132232e23f",
+      "candidate_skill_ref": {
+        "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+        "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+      },
+      "candidate_snapshot_id": "kb-0796285365522ebc05ea3dc6b3639cf179c07a33fd998fba5de7d04ef4cdc205"
+    },
+    "status": 409,
+    "response": {
+      "code": "CONFLICT",
+      "message": "Expected a directory in the verified Skill repository: evals/ci-self-healing/cases.json",
+      "detail": {},
+      "request_id": "1d67db4231a245e987e298087d57dde6"
+    }
+  },
+  "trials": 0
+}

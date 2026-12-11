@@ -35,7 +35,13 @@ class BaPlatformPort(Protocol):
     def get_task_bundle(self, healing_task_id: str) -> BaTaskBundle:
         """Returns task metadata (nullable release_id/bwd_snapshot_id, case_source_type,
         repo_id, mr_iid, outer_final_status, diff_extract_status, click_apply_event,
-        optional repro_env_meta) and all rounds with artifact_refs."""
+        optional repro_env_meta) and all rounds with artifact_refs. BaTaskBundle.skill_id is optional.
+        When absent, BWD resolves the primary task repo at ingestion and pins that binding.
+        An unknown explicit ID or unresolved route rolls back the page before checkpoint.
+        Round updates may omit unchanged fields. A new outer_verify_run_id starts a new receipt.
+        Its outer_verify_status stays unknown until BA supplies the result for that run.
+        An explicit null, empty or whitespace-only ID clears the receipt. Version pipelines
+        retain a status-only update only when the round already has a nonblank run ID."""
         ...
 
     def fetch_artifact_bytes(self, artifact_ref: str) -> bytes:
@@ -116,8 +122,8 @@ class EvalServicePort(Protocol):
         ...
 
     def get_dataset_release(self, dataset_version: str) -> DatasetReleaseRecord: ...
-    def upsert_sample(self, request: EvalSampleUpsertRequest) -> EvalSampleVersionRecord: ...
-    def patch_sample(self, sample_id: str, request: EvalSamplePatchRequest) -> EvalSampleVersionRecord: ...
+    def upsert_sample(self, request: EvalSampleUpsertRequest, *, actor: SampleWriteScope | None = None) -> EvalSampleVersionRecord: ...
+    def patch_sample(self, sample_id: str, request: EvalSamplePatchRequest, *, actor: SampleWriteScope | None = None) -> EvalSampleVersionRecord: ...
     def get_sample_version(self, sample_id: str, sample_version: int) -> EvalSampleVersionDetail:
         """Return that immutable version's content and duration, the sample's production
         provenance and a repro_verified flag backed by evidence for this exact version.
@@ -153,6 +159,14 @@ class EvalServicePort(Protocol):
         """Cancel this attempt and atomically restore the trial's highest non-canceled attempt."""
         ...
 ```
+
+The service intersects every tag rule with the exact `eligible_refs` supplied by BWD. An omitted fence preserves legacy API 3. An empty array returns zero members. Duplicate matches take the maximum repeat count. BWD obtains the current active pool separately from frozen dataset members, then computes routing and P0 obligations in its own evaluation domain. The mock uses only the four `legacy_eval` tables, including when the registry lives in a different database.
+
+Sample writes receive `SampleWriteScope` from the authenticated server or an explicit trusted seed caller. A missing actor fails with 403. The sample writer locks the sample ID before reading its head, validates existing and requested ownership against product and project grants and protects existing P0 and generic samples on every edit. Reproduction approval, dataset freeze and cancellation remain reviewer operations. BWD verifies a supplied production source through the collector before calling this port.
+
+For generic versions the host derives KB access from the frozen sample, limits retrieval to `internal-public` in `bwd-kb-shared` and records that scope in its case sources. Batch replay checks each arm against its own frozen sample version. Enterprise adapters implement the same constraints with service-local authorization.
+
+The service can still return a completed run while its exact sample version is unavailable. BWD retains the raw service receipt, reports missing verification evidence on refresh, and counts an entry or P0 pass only after it can verify that version.
 
 ### Compact Versioned `HostVerificationReceipt` (`receipt_schema_version = "1.0"`)
 Large build logs & full diffs stay in `ObjectStoragePort` referenced by URI; the receipt inside API 2 carries structured verifiable facts:

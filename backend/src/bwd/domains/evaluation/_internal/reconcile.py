@@ -10,17 +10,18 @@ from sqlalchemy.orm import Session
 from bwd.domains.kb.facade import visible_lineage_case
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.enums import FindingSourceType, GateStatus
-from bwd.kernel.errors import NotFoundError
+from bwd.kernel.errors import ConflictError, NotFoundError
 from bwd.kernel.models.evaluation import EvalBatchManifest
 from bwd.ports.eval_service import (
     EvalSampleVersionRecord,
     EvalServicePort,
+    SampleRef,
     SampleTagQueryRequest,
     SampleTagRule,
 )
 from bwd.ports.storage import ObjectStoragePort
 
-from . import attempts, findings, gate, replay
+from . import attempts, findings, gate, policy_gate, replay
 from .manifests import BatchDetail, BatchManifest
 from .output_spec_validator import evidence_reader
 from .verifiers import NOISE
@@ -58,7 +59,8 @@ def _pairs(
                 required = (
                     side == "candidate"
                     if member.is_policy_migrated
-                    else member.is_must_pass or member.sample_id in must
+                    else member.sample_id in must
+                    or (manifest.selection_policy_json is None and member.is_must_pass)
                 )
                 ref = f"{member.sample_id}/{repeat}/{side}"
                 if (
@@ -138,11 +140,40 @@ def refresh(
     members = {f.sample_id: f for f in m.frozen_samples}
     versions: dict[tuple[str, int], EvalSampleVersionRecord] = {}
     must, targets = set[str](), set[str]()
+    policy = policy_gate.policy_for(m, reasons)
+    if policy:
+        must.update(
+            r.sample_id for r in (*policy.required_generic_p0_refs, *policy.required_scoped_p0_refs)
+        )
+        for ref in policy.target_refs:
+            member = members.get(ref.sample_id)
+            if member is None:
+                continue
+            if (
+                m.optimization_goal == "delivery_reliability"
+                and member.entry_scenario != "mr_pipeline"
+            ):
+                continue
+            if m.optimization_goal == "effectiveness" and member.is_policy_migrated:
+                continue
+            targets.add(ref.sample_id)
     rules = [SampleTagRule.model_validate(r) for r in m.tag_query_rules]
     try:
-        frozen = service.query_samples(SampleTagQueryRequest(dataset_version=m.dataset_version))
+        refs = (
+            tuple(
+                SampleRef(sample_id=s.sample_id, sample_version=s.candidate_sample_version)
+                for s in m.frozen_samples
+            )
+            if policy
+            else None
+        )
+        frozen = service.query_samples(
+            SampleTagQueryRequest(dataset_version=m.dataset_version, eligible_refs=refs)
+        )
         for sample in frozen.deduped_samples:
             versions[sample.sample_id, sample.sample_version] = sample
+            if policy is not None:
+                continue
             if sample.is_must_pass and m.is_standard_release:
                 must.add(sample.sample_id)
                 member = members.get(sample.sample_id)
@@ -159,14 +190,17 @@ def refresh(
                 continue
             if any(rule.matches(sample) for rule in rules):
                 targets.add(sample.sample_id)
-    except NotFoundError:
+    except (NotFoundError, ConflictError):
         reasons.add(UNKNOWN, "DATASET_EVIDENCE")
 
     read = evidence_reader(storage)
 
     @lru_cache(maxsize=256)
     def lookup(snapshot: str, lineage: str, product: str) -> bool | None:
-        who = TrustedCallerIdentity(user_id="evaluation", allowed_products=frozenset({product}))
+        who = TrustedCallerIdentity(
+            user_id="evaluation",
+            allowed_products=frozenset() if product == "shared" else frozenset({product}),
+        )
         return visible_lineage_case(db, snapshot, lineage, who)
 
     runs = service.list_batch_runs(m.batch_run_id)
@@ -187,7 +221,7 @@ def refresh(
         if key not in versions:
             try:
                 versions[key] = service.get_sample_version(*key)
-            except NotFoundError:
+            except (NotFoundError, ConflictError):
                 reasons.add(UNKNOWN, "SAMPLE_EVIDENCE", run.sample_id)
                 continue
         arm = attempts.inspect(db, m, run, versions[key], read, reasons)
@@ -229,9 +263,6 @@ def refresh(
             reasons.add(UNKNOWN, "VERDICT_EVIDENCE", run.run_uuid)
     pairs, counts = _pairs(m, effective, must, reasons, lookup)
     report = counts | gate.metrics(m, pairs, targets, reasons)
-    report["gate_reasons"] = reasons.json()
-    row.gate_report_json = report
-    row.gate_status = reasons.status()
     if (
         not any(r.execution_status in ("running", "queued") for r in runs)
         and len(effective) == m.total_executions
@@ -245,10 +276,14 @@ def refresh(
             arm = inspected[run.run_uuid]
             view = attempts.view(run, arm.facts, arm.version_ok, hits[run.run_uuid])
         else:
-            view = run.model_copy(
-                update={"fake_fix_findings": attempts.public_hits(hits[run.run_uuid])}
-            )
+            view = attempts.view(run, None, False, hits[run.run_uuid])
         views.append(view)
+    if policy:
+        inspected_views = [r for r in views if r.run_uuid in inspected]
+        report.update(policy_gate.coverage(m, policy, inspected_views, reasons))
+    report["gate_reasons"] = reasons.json()
+    row.gate_report_json = report
+    row.gate_status = reasons.status()
     for migration in report["policy_migrations"]:
         migration["candidate_verdicts"] = [
             {

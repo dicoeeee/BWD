@@ -1,0 +1,47 @@
+{
+  "http": {
+    "method": "POST",
+    "url": "http://testserver/api/v1/eval/batches",
+    "request": {
+      "dataset_version": "all",
+      "dataset_manifest_sha256": "6fb8356a10b57ca7f0f75b615f6acf89db54cebdeb3e1d9e5b3a4e72f1a62f6f",
+      "batch_run_id": "wrong",
+      "optimization_goal": "efficiency",
+      "gate_rule_version": "v1",
+      "baseline_skill_ref": {
+        "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+        "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+      },
+      "skill_id": "beta",
+      "s8b_receipt_id": "s8-463a0cab74794ac88a8c0894cca31ea5",
+      "candidate_skill_ref": {
+        "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+        "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+      },
+      "candidate_snapshot_id": "kb-2aceda53d8d86d98b0910987531b3b0d4db6e0729e7dd3ef59c4d40a5ec76072"
+    },
+    "status": 409,
+    "response": {
+      "code": "CONFLICT",
+      "message": "S8b receipt belongs to a different Skill",
+      "detail": {},
+      "request_id": "4d1beec005694d79bf89d8a1ada55c0d"
+    }
+  },
+  "trials": 0,
+  "receipt": {
+    "skill_id": "ci-self-healing",
+    "receipt_id": "s8-463a0cab74794ac88a8c0894cca31ea5",
+    "candidate_tag": "candidate-s8-463a0cab74794ac88a8c0894cca31ea5",
+    "candidate_repo": "mini_skill_repo",
+    "candidate_commit": "3f75ee21aedfdaea9dd57951499fd67debc33bdb",
+    "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+    "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122",
+    "candidate_snapshot_id": "kb-2aceda53d8d86d98b0910987531b3b0d4db6e0729e7dd3ef59c4d40a5ec76072",
+    "proposal_ids": [
+      "prop-67117e6ef7d04dd3b7779e054f478136"
+    ],
+    "recommended_eval_tags": [],
+    "policy_migrations": []
+  }
+}

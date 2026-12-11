@@ -1,0 +1,60 @@
+make test PYTEST_ARGS='-v --tb=short --show-capture=no tests/ticket11a/test_rework1_registry.py::test_file_suite_cannot_unlock_s8b_or_standard_dispatch tests/ticket11a/test_rework1_evidence.py::test_standalone_missing_sample_keeps_visible_host_denials'
+cd backend && uv run --locked pytest -q -v --tb=short --show-capture=no tests/ticket11a/test_rework1_registry.py::test_file_suite_cannot_unlock_s8b_or_standard_dispatch tests/ticket11a/test_rework1_evidence.py::test_standalone_missing_sample_keeps_visible_host_denials
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 4 items
+
+tests/ticket11a/test_rework1_registry.py FF                              [ 50%]
+tests/ticket11a/test_rework1_evidence.py FF                              [100%]
+
+=================================== FAILURES ===================================
+_____ test_file_suite_cannot_unlock_s8b_or_standard_dispatch[registration] _____
+tests/ticket11a/test_rework1_registry.py:56: in test_file_suite_cannot_unlock_s8b_or_standard_dispatch
+    assert (patch.status_code, verify.status_code, batch.status_code, count) == (409, 409, 409, 0)
+E   assert (200, 200, 200, 2) == (409, 409, 409, 0)
+E     
+E     At index 0 diff: 200 != 409
+E     Use -v to get more diff
+______ test_file_suite_cannot_unlock_s8b_or_standard_dispatch[old-record] ______
+tests/ticket11a/test_rework1_registry.py:56: in test_file_suite_cannot_unlock_s8b_or_standard_dispatch
+    assert (patch.status_code, verify.status_code, batch.status_code, count) == (409, 409, 409, 0)
+E   assert (200, 200, 200, 2) == (409, 409, 409, 0)
+E     
+E     At index 0 diff: 200 != 409
+E     Use -v to get more diff
+_______ test_standalone_missing_sample_keeps_visible_host_denials[False] _______
+tests/ticket11a/test_rework1_evidence.py:105: in test_standalone_missing_sample_keeps_visible_host_denials
+    status = b.domain.run_status(run_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/evaluation/facade.py:112: in run_status
+    return attempts.standalone(db, self.service, self._storage, run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/evaluation/_internal/attempts.py:118: in standalone
+    sample = service.get_sample_version(run.sample_id, run.sample_version)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/ticket11a/test_rework1_evidence.py:102: in missing_version
+    raise NotFoundError("Exact sample version temporarily unavailable")
+E   bwd.kernel.errors.NotFoundError: Exact sample version temporarily unavailable
+_______ test_standalone_missing_sample_keeps_visible_host_denials[True] ________
+tests/ticket11a/test_rework1_evidence.py:105: in test_standalone_missing_sample_keeps_visible_host_denials
+    status = b.domain.run_status(run_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/evaluation/facade.py:112: in run_status
+    return attempts.standalone(db, self.service, self._storage, run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/evaluation/_internal/attempts.py:118: in standalone
+    sample = service.get_sample_version(run.sample_id, run.sample_version)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/ticket11a/test_rework1_evidence.py:102: in missing_version
+    raise NotFoundError("Exact sample version temporarily unavailable")
+E   bwd.kernel.errors.NotFoundError: Exact sample version temporarily unavailable
+=========================== short test summary info ============================
+FAILED tests/ticket11a/test_rework1_registry.py::test_file_suite_cannot_unlock_s8b_or_standard_dispatch[registration]
+FAILED tests/ticket11a/test_rework1_registry.py::test_file_suite_cannot_unlock_s8b_or_standard_dispatch[old-record]
+FAILED tests/ticket11a/test_rework1_evidence.py::test_standalone_missing_sample_keeps_visible_host_denials[False]
+FAILED tests/ticket11a/test_rework1_evidence.py::test_standalone_missing_sample_keeps_visible_host_denials[True]
+============================== 4 failed in 11.16s ==============================
+make: *** [test] Error 1

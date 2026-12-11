@@ -23,6 +23,7 @@ from bwd.kernel.models.kb import (
 )
 from bwd.kernel.models.legacy_eval import EvalDatasetRelease, EvalRun, EvalSample, EvalSampleVersion
 from bwd.kernel.models.release import Release, ReleaseAuditEvent
+from bwd.kernel.models.skills import Skill, SkillBinding
 from bwd.kernel.models.workbench import (
     AttributionCard,
     ImprovementProposal,
@@ -58,5 +59,7 @@ __all__ = [
     "RoundAttempt",
     "RoundClassification",
     "S8CheckReceipt",
+    "Skill",
+    "SkillBinding",
     "SyncCursor",
 ]

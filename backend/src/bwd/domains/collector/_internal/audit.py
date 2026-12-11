@@ -56,6 +56,10 @@ def _scope(caller: TrustedCallerIdentity, query: ScopeFilter) -> Select[HealingT
 
 def list_tasks(db: Session, caller: TrustedCallerIdentity, query: TaskFilter) -> TaskPage:
     stmt = _scope(caller, query)
+    if query.skill_id is not None:
+        stmt = stmt.where(HealingTask.skill_id == query.skill_id)
+    if query.entry_scenario is not None:
+        stmt = stmt.where(HealingTask.entry_scenario == query.entry_scenario)
     if query.release_id is not None:
         stmt = stmt.where(HealingTask.release_id == query.release_id)
     if query.case_source_type is not None:

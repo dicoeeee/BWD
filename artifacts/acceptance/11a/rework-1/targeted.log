@@ -1,0 +1,26 @@
+BWD_11A_EVIDENCE="$PWD/artifacts/acceptance/11a/rework-1" make test PYTEST_ARGS='-vv --tb=short --show-capture=no tests/ticket11a/test_rework1_evidence.py tests/ticket11a/test_rework1_registry.py tests/ticket11a/test_migration.py::test_0002_reads_sql_as_utf8'
+cd backend && uv run --locked pytest -q -vv --tb=short --show-capture=no tests/ticket11a/test_rework1_evidence.py tests/ticket11a/test_rework1_registry.py tests/ticket11a/test_migration.py::test_0002_reads_sql_as_utf8
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 14 items
+
+tests/ticket11a/test_rework1_evidence.py::test_missing_exact_versions_cannot_supply_host_pass PASSED [  7%]
+tests/ticket11a/test_rework1_evidence.py::test_standalone_missing_sample_keeps_visible_host_denials[False] PASSED [ 14%]
+tests/ticket11a/test_rework1_evidence.py::test_standalone_missing_sample_keeps_visible_host_denials[True] PASSED [ 21%]
+tests/ticket11a/test_rework1_evidence.py::test_replacing_outer_run_drops_only_the_old_receipt PASSED [ 28%]
+tests/ticket11a/test_rework1_registry.py::test_files_are_rejected_on_skill_create_and_update[skill_dir-skills/ci-self-healing/SKILL.md] PASSED [ 35%]
+tests/ticket11a/test_rework1_registry.py::test_files_are_rejected_on_skill_create_and_update[eval_dir-evals/ci-self-healing/cases.json] PASSED [ 42%]
+tests/ticket11a/test_rework1_registry.py::test_files_are_rejected_on_skill_create_and_update[sealed_evidence_path-evals/ci-self-healing/sealed/result.json] PASSED [ 50%]
+tests/ticket11a/test_rework1_registry.py::test_linked_directories_in_verified_git_tree_are_rejected PASSED [ 57%]
+tests/ticket11a/test_rework1_registry.py::test_file_suite_cannot_unlock_s8b_or_standard_dispatch[registration] PASSED [ 64%]
+tests/ticket11a/test_rework1_registry.py::test_file_suite_cannot_unlock_s8b_or_standard_dispatch[old-record] PASSED [ 71%]
+tests/ticket11a/test_rework1_registry.py::test_registration_rejects_unaddressable_ids[skill] PASSED [ 78%]
+tests/ticket11a/test_rework1_registry.py::test_registration_rejects_unaddressable_ids[binding] PASSED [ 85%]
+tests/ticket11a/test_rework1_registry.py::test_valid_registry_ids_round_trip_through_http PASSED [ 92%]
+tests/ticket11a/test_migration.py::test_0002_reads_sql_as_utf8 PASSED    [100%]
+
+============================= 14 passed in 18.53s ==============================

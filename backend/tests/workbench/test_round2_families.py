@@ -48,6 +48,7 @@ def record_release(engine, candidate, pid):
     with Session(engine) as db, db.begin():
         db.add(
             Release(
+                skill_id="ci-self-healing",
                 release_id="release",
                 release_kind="standard",
                 status="completed",

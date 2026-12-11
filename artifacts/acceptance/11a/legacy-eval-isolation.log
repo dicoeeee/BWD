@@ -1,0 +1,32 @@
+make test PYTEST_ARGS='-vv -s --tb=short tests/contracts/test_eval_service.py'
+cd backend && uv run --locked pytest -q -vv -s --tb=short tests/contracts/test_eval_service.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 19 items
+
+tests/contracts/test_eval_service.py::test_version_freeze_heatmap_soft_delete_and_repro PASSED
+tests/contracts/test_eval_service.py::test_api3_dedup_and_weighted_capacity PASSED
+tests/contracts/test_eval_service.py::test_api1_legacy_and_api2_verified_cost_and_version PASSED
+tests/contracts/test_eval_service.py::test_concurrent_batch_idempotency_and_payload_conflict PASSED
+tests/contracts/test_eval_service.py::test_actual_bundle_is_measured PASSED
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[normal] PASSED
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[unresolved] PASSED
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[untracked_source] PASSED
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[staged_edit] PASSED
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[changed_untracked] PASSED
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[unauthorized_commit] PASSED
+tests/contracts/test_eval_service.py::test_anti_01_baseline_infra_retry_and_candidate_manifest_omission PASSED
+tests/contracts/test_eval_service.py::test_entire_sql_exchange_is_legacy_only PASSED
+tests/contracts/test_eval_service.py::test_production_sample_requires_verified_repro PASSED
+tests/contracts/test_eval_service.py::test_failed_retry_keeps_original_attempt_effective PASSED
+tests/contracts/test_eval_service.py::test_11a_fence_and_atomic_actor_on_legacy_only_db legacy_eval-only database: public tables = []
+PASSED
+tests/contracts/test_eval_service.py::test_11a_waiting_author_checks_committed_head_after_sample_lock[promote] PASSED
+tests/contracts/test_eval_service.py::test_11a_waiting_author_checks_committed_head_after_sample_lock[transfer] PASSED
+tests/contracts/test_eval_service.py::test_11a_generic_host_uses_only_shared_repo PASSED
+
+============================== 19 passed in 1.88s ==============================

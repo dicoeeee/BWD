@@ -117,9 +117,12 @@ def test_mid_dispatch_replays_committed_manifest_not_current_rules(
     frozen_query = service.query_samples
 
     def read_gate_members(query):
-        # The gate independently checks the frozen MustPass roster after dispatch.
+        # Refresh reads exactly the immutable candidate version in the v2 manifest.
         # Dispatch itself must never reselect the submitted repeat/tag rules.
-        assert query == SampleTagQueryRequest(dataset_version=request.dataset_version)
+        assert query == SampleTagQueryRequest(
+            dataset_version=request.dataset_version,
+            eligible_refs=({"sample_id": sample_id, "sample_version": 1},),
+        )
         return frozen_query(query)
 
     monkeypatch.setattr(service, "query_samples", read_gate_members)

@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 from bwd.domains.evaluation.facade import confirmed_production_task_ids
 from bwd.kernel.errors import ConflictError, NotFoundError
 from bwd.kernel.models import AttributionCard, HealingTask, ProblemPattern
+from bwd.kernel.skills import DEFAULT_SKILL
 from bwd.ports.agent_runtime import AgentRuntimePort
 
 from .attribution import normalize
@@ -43,7 +44,11 @@ _SEVERITY = {
 def library(db: Session) -> dict[str, ProblemPattern]:
     return {
         p.pattern_id: p
-        for p in db.scalars(select(ProblemPattern).order_by(ProblemPattern.pattern_id))
+        for p in db.scalars(
+            select(ProblemPattern)
+            .where(ProblemPattern.skill_id == DEFAULT_SKILL)
+            .order_by(ProblemPattern.pattern_id)
+        )
     }
 
 
@@ -168,7 +173,8 @@ def assign(
         .ext(distinct_on(*columns))
         .join(HealingTask)
         .where(
-            AttributionCard.pattern_id.is_not(None),
+            HealingTask.skill_id == DEFAULT_SKILL,
+            AttributionCard.pattern_id.in_(patterns),
             or_(
                 HealingTask.signal_tags.contains(["MANIFEST_ERROR"]),
                 HealingTask.healing_task_id.in_(confirmed_production_task_ids()),
@@ -237,6 +243,7 @@ def assign(
                 continue
             key = pattern_origin(row.key) + "-" + uuid4().hex
             pattern = ProblemPattern(
+                skill_id=DEFAULT_SKILL,
                 pattern_id=key,
                 primary_category=card.primary_category,
                 representative_fingerprint=card.error_fingerprint,

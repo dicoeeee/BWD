@@ -14,6 +14,7 @@ from bwd.kernel.enums import ProposalStatus
 from bwd.kernel.errors import ForbiddenError
 from bwd.kernel.models import AttributionCard, HealingTask, ProblemPattern, SyncCursor
 from bwd.kernel.settings import Settings
+from bwd.kernel.skills import DEFAULT_SKILL
 from bwd.ports.agent_runtime import AgentRuntimePort
 from bwd.ports.storage import ObjectStoragePort
 
@@ -30,6 +31,7 @@ from ._internal.proposal_types import (
     Verify,
 )
 from ._internal.proposals import Proposals
+from ._internal.registry import SkillRegistry
 from ._internal.s8_runner import S8Runner
 from ._internal.views import (
     AuditSample,
@@ -40,10 +42,13 @@ from ._internal.views import (
     PatternView,
     WeekKey,
     monday,
+    require_default_skill,
     week_of,
 )
 
 __all__ = [
+    "SkillRegistry",
+    "require_default_skill",
     "Proposals",
     "S8Runner",
     "Candidate",
@@ -200,9 +205,9 @@ class Workbench:
             return [
                 PatternView.model_validate(p)
                 for p in db.scalars(
-                    select(ProblemPattern).order_by(
-                        ProblemPattern.priority_score.desc(), ProblemPattern.pattern_id
-                    )
+                    select(ProblemPattern)
+                    .where(ProblemPattern.skill_id == DEFAULT_SKILL)
+                    .order_by(ProblemPattern.priority_score.desc(), ProblemPattern.pattern_id)
                 )
             ]
 
@@ -219,7 +224,11 @@ class Workbench:
             library = patterns.library(db)
             target = lifecycle.merge(library, body.source_pattern_id, body.target_pattern_id)
             cursor = db.get(SyncCursor, ANALYSIS_WEEK_JOB)
-            stamp = db.scalar(select(func.max(HealingTask.task_started_at)).join(AttributionCard))
+            stamp = db.scalar(
+                select(func.max(HealingTask.task_started_at))
+                .join(AttributionCard)
+                .where(HealingTask.skill_id == DEFAULT_SKILL)
+            )
             key = cursor.cursor if cursor and cursor.cursor else week_of(stamp) if stamp else None
             if key:
                 end = monday(key) + patterns.WEEK
@@ -272,7 +281,7 @@ def pattern_titles(engine: Engine, ids: list[str]) -> dict[str, str]:
             key: title
             for key, title in db.execute(
                 select(ProblemPattern.pattern_id, ProblemPattern.title).where(
-                    ProblemPattern.pattern_id.in_(ids)
+                    ProblemPattern.skill_id == DEFAULT_SKILL, ProblemPattern.pattern_id.in_(ids)
                 )
             )
         }

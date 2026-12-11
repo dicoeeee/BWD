@@ -1,0 +1,41 @@
+{
+  "first": [
+    "A",
+    "success",
+    [
+      "MANIFEST_ERROR",
+      "SINGLE_ROUND_CLEAN_PASS"
+    ]
+  ],
+  "same": [
+    "A",
+    "success",
+    [
+      "MANIFEST_ERROR",
+      "SINGLE_ROUND_CLEAN_PASS"
+    ]
+  ],
+  "replacement": [
+    "B",
+    null,
+    [
+      "MANIFEST_ERROR"
+    ]
+  ],
+  "late": [
+    "B",
+    "success",
+    [
+      "MANIFEST_ERROR",
+      "SINGLE_ROUND_CLEAN_PASS"
+    ]
+  ],
+  "failed": [
+    "C",
+    "failed",
+    [
+      "MANIFEST_ERROR",
+      "LOCAL_PASS_OUTER_FAIL@round1"
+    ]
+  ]
+}

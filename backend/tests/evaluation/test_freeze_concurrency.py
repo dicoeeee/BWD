@@ -6,7 +6,7 @@ from threading import Event, get_ident
 from time import monotonic
 
 import pytest
-from eval_fixtures import sample
+from eval_fixtures import REVIEWER, sample
 from sqlalchemy import event, text
 from sqlalchemy.orm import Session
 
@@ -20,8 +20,8 @@ from bwd.ports.eval_service import DatasetFreezeRequest, EvalSamplePatchRequest
 @pytest.fixture
 def service(engine, storage, tmp_path):
     api = EvalServiceMock(engine, storage, ROOT / "fixtures/mini_skill_repo", tmp_path, 4)
-    api.upsert_sample(sample("A", status="active"))
-    api.upsert_sample(sample("B", status="excluded"))
+    api.upsert_sample(sample("A", status="active"), actor=REVIEWER)
+    api.upsert_sample(sample("B", status="excluded"), actor=REVIEWER)
     return api
 
 
@@ -81,9 +81,9 @@ def freeze_before_excluding_a(engine, service):
 
 
 def test_full_freeze_never_omits_both_exchanged_active_members(engine, service):
-    service.upsert_sample(sample("C", status="active"))
+    service.upsert_sample(sample("C", status="active"), actor=REVIEWER)
     with freeze_before_excluding_a(engine, service) as pending:
-        service.patch_sample("B", EvalSamplePatchRequest(status="active"))
+        service.patch_sample("B", EvalSamplePatchRequest(status="active"), actor=REVIEWER)
 
     release = pending.result()
     assert members(release) in (
@@ -101,15 +101,17 @@ def test_full_freeze_does_not_borrow_repro_from_replacement_head(engine, service
     bad_meta = production.repro_env_meta.model_copy(
         update={"expected_failure_fingerprint": "other"}
     )
-    service.upsert_sample(production.model_copy(update={"repro_env_meta": bad_meta}))
+    service.upsert_sample(
+        production.model_copy(update={"repro_env_meta": bad_meta}), actor=REVIEWER
+    )
     assert not service.verify_sample_repro("C", 1).verified
     # An older writer left an invalid production version active without a passing receipt.
     with Session(engine) as db, db.begin():
         db.get_one(EvalSample, "C").status = "active"
 
     with freeze_before_excluding_a(engine, service) as pending:
-        service.patch_sample("B", EvalSamplePatchRequest(status="active"))
-        corrected = service.upsert_sample(production)
+        service.patch_sample("B", EvalSamplePatchRequest(status="active"), actor=REVIEWER)
+        corrected = service.upsert_sample(production, actor=REVIEWER)
         assert corrected.sample_version == 2
         assert service.verify_sample_repro("C", 2).verified
 

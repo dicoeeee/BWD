@@ -3,6 +3,7 @@
 from uuid import uuid4
 
 import pytest
+from eval_fixtures import REVIEWER
 
 from bwd.adapters.mock.eval_service_mock import EvalServiceMock
 from bwd.domains.evaluation.facade import BatchSubmit, Evaluation
@@ -10,6 +11,7 @@ from bwd.kernel.db import Base
 from bwd.kernel.digests import compute_tree_digest
 from bwd.kernel.models.evaluation import EvalBatchManifest, EvalFakeFixFinding
 from bwd.kernel.models.kb import KbSnapshot
+from bwd.kernel.models.skills import Skill, SkillBinding
 from bwd.kernel.settings import ROOT
 from bwd.ports.eval_service import (
     DatasetFreezeRequest,
@@ -17,11 +19,24 @@ from bwd.ports.eval_service import (
 )
 
 
-@pytest.fixture(scope="module")
+@pytest.fixture
 def databases(db_factory):
     with db_factory() as public, db_factory() as legacy:
-        for table in (EvalBatchManifest, EvalFakeFixFinding, KbSnapshot):
+        for table in (Skill, SkillBinding, EvalBatchManifest, EvalFakeFixFinding, KbSnapshot):
             table.__table__.create(public)
+        with public.begin() as conn:
+            conn.exec_driver_sql(
+                "INSERT INTO skills "
+                "(skill_id,display_name,platform_a_name,git_repo_id,skill_dir, "
+                "eval_dir,sealed_evidence_path,supported_entry_scenarios) "
+                "VALUES "
+                "('ci-self-healing','CI','CI','r','skill','eval','eval/sealed',"
+                "ARRAY['mr_pipeline','local_compile','local_log_download'])"
+            )
+            conn.exec_driver_sql(
+                "INSERT INTO skill_bindings (binding_id,skill_id,scope_level,entry_scenario) "
+                "SELECT e,skill_id,'global',e FROM skills,unnest(supported_entry_scenarios) e"
+            )
         with legacy.begin() as conn:
             conn.exec_driver_sql("CREATE SCHEMA legacy_eval")
             tables = [t for t in Base.metadata.tables.values() if t.schema == "legacy_eval"]
@@ -54,7 +69,9 @@ def sample(service, key, **fields):
         "scoring_spec_json": {},
         "status": "active",
     }
-    return service.upsert_sample(EvalSampleUpsertRequest.model_validate(defaults | fields))
+    return service.upsert_sample(
+        EvalSampleUpsertRequest.model_validate(defaults | fields), actor=REVIEWER
+    )
 
 
 def submission(service, ids, **fields):

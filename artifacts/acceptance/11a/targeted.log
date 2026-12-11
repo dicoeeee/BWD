@@ -1,0 +1,392 @@
+BWD_11A_EVIDENCE="$PWD/artifacts/acceptance/11a" make test PYTEST_ARGS='-vv -s --tb=short tests/ticket11a --ignore=tests/ticket11a/test_seed.py tests/db/test_schema.py tests/contracts/test_eval_service.py tests/integration/test_anti_01.py tests/integration/test_anti_02.py tests/integration/test_anti_03.py'
+cd backend && uv run --locked pytest -q -vv -s --tb=short tests/ticket11a --ignore=tests/ticket11a/test_seed.py tests/db/test_schema.py tests/contracts/test_eval_service.py tests/integration/test_anti_01.py tests/integration/test_anti_02.py tests/integration/test_anti_03.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 63 items
+
+tests/ticket11a/test_consumers.py::test_parameterless_worker_uses_only_default_skill {"time": "2026-12-10T08:26:05.998796+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:05.998943+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:06.003520+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:06.090328+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade 0001_phase1_initial -> 0002_multi_skill_and_tiered_eval, Register the original Skill before backfilling its dependent records.", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:07.109088+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "e6a9654529f2443f98496e0d20d61bfd", "pid": 93487}
+{"time": "2026-12-10T08:26:07.109391+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:07.170169+00:00", "level": "INFO", "logger": "celery.app.trace", "message": "Task workbench.run_weekly_pipeline[e5b92b5c-10f2-41b6-be22-a27464e1e85d] succeeded in 0.045190499862656s: None", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:07.205247+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/overview/weekly 200", "request_id": "e308303cb81c406ea0a8dea464ff5798", "pid": 93487}
+{"time": "2026-12-10T08:26:07.205405+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/overview/weekly?week_key=2026-W49 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:07.210223+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/pipeline/run 409", "request_id": "1800dcfa3d1f4961b7f4af67c89626eb", "pid": 93487}
+{"time": "2026-12-10T08:26:07.210345+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/pipeline/run \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 93487}
+PASSED
+tests/ticket11a/test_consumers.py::test_missing_route_rolls_back_page_cursor[unknown] PASSED
+tests/ticket11a/test_consumers.py::test_missing_route_rolls_back_page_cursor[None] PASSED
+tests/ticket11a/test_consumers.py::test_version_task_uses_primary_repo_and_pins_route {"time": "2026-12-10T08:26:07.930669+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "8d966a3768674f0d87998c2725ae3ca2", "pid": 93487}
+{"time": "2026-12-10T08:26:07.930944+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:07.937481+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/version/bindings 200", "request_id": "2e31187d23bd4cfa8d7f09ab81f8cbdc", "pid": 93487}
+{"time": "2026-12-10T08:26:07.937618+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/version/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:08.003802+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/skills/version/bindings/d25fee3a66b24783b181ce9de043d46e 200", "request_id": "c2518711dc614ba787ae81c83143311e", "pid": 93487}
+{"time": "2026-12-10T08:26:08.003944+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/skills/version/bindings/d25fee3a66b24783b181ce9de043d46e \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+PASSED
+tests/ticket11a/test_consumers.py::test_late_first_ingest_prefers_explicit_skill_and_audit_filter {"time": "2026-12-10T08:26:08.537384+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "c93a8f850b2e4a44b419f47e54650123", "pid": 93487}
+{"time": "2026-12-10T08:26:08.537683+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:08.610459+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/audit/tasks 200", "request_id": "dc2c4917369641b2a6d3acc415d24fab", "pid": 93487}
+{"time": "2026-12-10T08:26:08.610642+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/audit/tasks?skill_id=explicit&entry_scenario=version_pipeline \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+PASSED
+tests/ticket11a/test_gate.py::test_declared_entry_needs_final_candidate_pass[host] PASSED
+tests/ticket11a/test_gate.py::test_declared_entry_needs_final_candidate_pass[both_failed] PASSED
+tests/ticket11a/test_gate.py::test_corrupt_new_standard_policy_never_passes[null] PASSED
+tests/ticket11a/test_gate.py::test_corrupt_new_standard_policy_never_passes[unknown] PASSED
+tests/ticket11a/test_gate.py::test_corrupt_new_standard_policy_never_passes[incomplete] PASSED
+tests/ticket11a/test_gate.py::test_http_report_uses_persisted_host_verification {"time": "2026-12-10T08:26:10.753082+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "3210799114d245c4aa4971e74f9a38f0", "pid": 93487}
+{"time": "2026-12-10T08:26:10.753430+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:10.765210+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-f1c2e2bd3dc542539c953a2b906b4301/review 200", "request_id": "434324af91624fe6960cf2062510a66d", "pid": 93487}
+{"time": "2026-12-10T08:26:10.765359+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-f1c2e2bd3dc542539c953a2b906b4301/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:12.209897+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/s8b/verify 200", "request_id": "dda1b08863aa408f9213856b36eecb40", "pid": 93487}
+{"time": "2026-12-10T08:26:12.210185+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:12.225877+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/skills/ci-self-healing/bindings 200", "request_id": "0a0c617ae83e4cc7bbc0f5d213d9f0d5", "pid": 93487}
+{"time": "2026-12-10T08:26:12.226033+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/skills/ci-self-healing/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:12.232812+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/skills/ci-self-healing/bindings/legacy-global-local_compile 200", "request_id": "35b33f7998d04892bd3905d95a4fe580", "pid": 93487}
+{"time": "2026-12-10T08:26:12.232953+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/skills/ci-self-healing/bindings/legacy-global-local_compile \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:12.237817+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/skills/ci-self-healing/bindings/legacy-global-local_log_download 200", "request_id": "5b6a94e29efa4d17b4f2e56075c1cb69", "pid": 93487}
+{"time": "2026-12-10T08:26:12.237941+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/skills/ci-self-healing/bindings/legacy-global-local_log_download \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:12.244841+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/skills/ci-self-healing 200", "request_id": "5a8e08e4ded44b67b56cf69924102f68", "pid": 93487}
+{"time": "2026-12-10T08:26:12.244963+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/skills/ci-self-healing \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:12.274597+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "033e8d725da543d5bd27d3de8ca4c00a", "pid": 93487}
+{"time": "2026-12-10T08:26:12.274728+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:12.283901+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "c3cfd98992464392977a28eed1c67327", "pid": 93487}
+{"time": "2026-12-10T08:26:12.284053+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:12.572994+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "76131d6a141c40b5a8320e557634379d", "pid": 93487}
+{"time": "2026-12-10T08:26:12.573453+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:12.617190+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/host-proof 200", "request_id": "f1969ab804684ff5af85a04f051d811b", "pid": 93487}
+{"time": "2026-12-10T08:26:12.617357+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/host-proof \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+PASSED
+tests/ticket11a/test_migration.py::test_populated_0001_upgrade {"time": "2026-12-10T08:26:12.705916+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:12.706001+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:12.712472+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:12.796448+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:12.796521+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:12.798657+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade 0001_phase1_initial -> 0002_multi_skill_and_tiered_eval, Register the original Skill before backfilling its dependent records.", "request_id": "-", "pid": 93487}
+0001 → head: ('ci-self-healing', 'legacy_default') ['local_compile', 'local_log_download', 'mr_pipeline'] version before/after: ('017b2273706c6974223a202272656772657373696f6e222c20226c616e6775616765223a20226a617661222c202273616d706c655f6964223a202253222c20226275696c645f746f6f6c2 ... (594 characters truncated) ... 87065637465645f646973706f736974696f6e223a20226d7573745f666978222c2022736b696c6c5f72756e74696d655f636f6e74657874223a2022696e6c696e655f63695f6a6f62227d', 'c10d2128e23607e0e92fb51bffe43468333dd23d469198f861efead4021ce757') ('017b2273706c6974223a202272656772657373696f6e222c20226c616e6775616765223a20226a617661222c202273616d706c655f6964223a202253222c20226275696c645f746f6f6c2 ... (594 characters truncated) ... 87065637465645f646973706f736974696f6e223a20226d7573745f666978222c2022736b696c6c5f72756e74696d655f636f6e74657874223a2022696e6c696e655f63695f6a6f62227d', 'c10d2128e23607e0e92fb51bffe43468333dd23d469198f861efead4021ce757')
+PASSED
+tests/ticket11a/test_registry.py::test_binding_visibility_resolution_and_validation {"time": "2026-12-10T08:26:13.348783+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "3722408f7ee04065a1bd060ee01ee685", "pid": 93487}
+{"time": "2026-12-10T08:26:13.349155+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:13.356028+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/private/bindings 409", "request_id": "b764439bef2c4c1a90b32224e2bf194f", "pid": 93487}
+{"time": "2026-12-10T08:26:13.356195+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/private/bindings \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:13.362513+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/private/bindings 200", "request_id": "20ba9510d2294f929285c11d349899b9", "pid": 93487}
+{"time": "2026-12-10T08:26:13.362801+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/private/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:13.371523+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/private/bindings 200", "request_id": "2d54f2539ec34e2e8171e1374703b907", "pid": 93487}
+{"time": "2026-12-10T08:26:13.371844+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/private/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:13.380227+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/ci-self-healing/bindings 200", "request_id": "763dd52435df430b9de0b191c8db88e4", "pid": 93487}
+{"time": "2026-12-10T08:26:13.380414+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/ci-self-healing/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:13.388354+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/skills/private 200", "request_id": "88246eaafba742a48185e56e8d060a59", "pid": 93487}
+{"time": "2026-12-10T08:26:13.388513+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/skills/private \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:13.397614+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/skills/private/bindings 200", "request_id": "aee68d331df945d3ad6b629e267ab845", "pid": 93487}
+{"time": "2026-12-10T08:26:13.397817+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/skills/private/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:13.403497+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/skills/private 404", "request_id": "dc080c58c49a4bc0823e02b8ddeb2051", "pid": 93487}
+{"time": "2026-12-10T08:26:13.403720+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/skills/private \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:13.410399+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/skills/resolve 200", "request_id": "2673901681de440e95598d4d72c95973", "pid": 93487}
+{"time": "2026-12-10T08:26:13.410541+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/skills/resolve?entry_scenario=mr_pipeline&product_id=alpha&project_id=core \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:13.414726+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/skills/resolve 200", "request_id": "b9cf03f34c8f4194b8cd7a71d32742cb", "pid": 93487}
+{"time": "2026-12-10T08:26:13.414841+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/skills/resolve?entry_scenario=mr_pipeline&product_id=alpha&project_id=core&repo_id=r \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:13.416159+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/skills/resolve 404", "request_id": "196e51cf67754765ab928facee003c86", "pid": 93487}
+{"time": "2026-12-10T08:26:13.416286+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/skills/resolve?entry_scenario=mr_pipeline&product_id=alpha&project_id=core \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:13.418050+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/skills/private 403", "request_id": "b7fe9e6ad8834c96915ced897ed8610b", "pid": 93487}
+{"time": "2026-12-10T08:26:13.418168+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/skills/private \"HTTP/1.1 403 Forbidden\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:13.419753+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 422", "request_id": "f69d5382c1d5418d8d3e81ecd0e03aad", "pid": 93487}
+{"time": "2026-12-10T08:26:13.419897+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:13.421293+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 422", "request_id": "efd95fb81da34e9d921adb195d265822", "pid": 93487}
+{"time": "2026-12-10T08:26:13.421426+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:13.425408+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 409", "request_id": "79605b4d441a4648940d06ca374b41a6", "pid": 93487}
+{"time": "2026-12-10T08:26:13.425516+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:13.426639+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 422", "request_id": "d2c9b9b05cdd4d979cfd3437e48a0548", "pid": 93487}
+{"time": "2026-12-10T08:26:13.426722+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 93487}
+PASSED
+tests/ticket11a/test_registry.py::test_activate_races_skill_change[change0] {"time": "2026-12-10T08:26:13.869977+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "4958be0e822a406a9371d63a6741ae1c", "pid": 93487}
+{"time": "2026-12-10T08:26:13.870241+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:13.876963+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/other/bindings 200", "request_id": "77b6f67dd07a4c099fdd1016a5e73c1c", "pid": 93487}
+{"time": "2026-12-10T08:26:13.877079+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/other/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:13.884105+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/skills/other/bindings/b7726c0abaab4b969f37897322b4cc88 200", "request_id": "8e9d5be69e4340ed83d786d98906c1e4", "pid": 93487}
+{"time": "2026-12-10T08:26:13.884281+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/skills/other/bindings/b7726c0abaab4b969f37897322b4cc88 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:13.887659+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/skills/other 409", "request_id": "1b71a31d55b34a8baecde4b48daa0ac0", "pid": 93487}
+{"time": "2026-12-10T08:26:13.887762+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/skills/other \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 93487}
+PASSED
+tests/ticket11a/test_registry.py::test_activate_races_skill_change[change1] {"time": "2026-12-10T08:26:14.319981+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "789f6dbd97fc4a16a3f3ec8b61e9f4a6", "pid": 93487}
+{"time": "2026-12-10T08:26:14.320296+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:14.326997+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/other/bindings 200", "request_id": "7ebfcf90c94d4f3c8b6ba329791fa0c3", "pid": 93487}
+{"time": "2026-12-10T08:26:14.327123+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/other/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:14.334937+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/skills/other 200", "request_id": "d294598d65a34687a5813e39a782cb68", "pid": 93487}
+{"time": "2026-12-10T08:26:14.335077+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/skills/other \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:14.337675+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/skills/other/bindings/4accc1fa4b9d4be2ad07ae447182621b 409", "request_id": "c8bc7e8f6d1b44a3beb7a755966fa5b5", "pid": 93487}
+{"time": "2026-12-10T08:26:14.337773+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/skills/other/bindings/4accc1fa4b9d4be2ad07ae447182621b \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 93487}
+PASSED
+tests/ticket11a/test_registry.py::test_activate_races_skill_change[change2] {"time": "2026-12-10T08:26:14.778186+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "91ec5ab5181e43ac967248c2dca713d5", "pid": 93487}
+{"time": "2026-12-10T08:26:14.778499+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:14.785978+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/other/bindings 200", "request_id": "d21af08bd227493b9879bc053e6a08a8", "pid": 93487}
+{"time": "2026-12-10T08:26:14.786250+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/other/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:14.796707+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/skills/other 200", "request_id": "dc572c8fc89146f3ac7378875233493e", "pid": 93487}
+{"time": "2026-12-10T08:26:14.796851+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/skills/other \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:14.800319+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/skills/other/bindings/12a47314fb434fc49f01a404359d2d6b 409", "request_id": "2bcb88f78aea4603a1b3f6cf780353f0", "pid": 93487}
+{"time": "2026-12-10T08:26:14.800465+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/skills/other/bindings/12a47314fb434fc49f01a404359d2d6b \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 93487}
+PASSED
+tests/ticket11a/test_registry.py::test_concurrent_null_scope_and_database_checks {"time": "2026-12-10T08:26:15.288835+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "09e70f50d6d34ebfb679f15e0a2df485", "pid": 93487}
+{"time": "2026-12-10T08:26:15.289162+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:15.298754+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/version/bindings 200", "request_id": "4664d0d4e7bb49ffb25e54b2396ec098", "pid": 93487}
+{"time": "2026-12-10T08:26:15.299051+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/version/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:15.304088+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/version/bindings 409", "request_id": "cc6fe7f646664e56ac2150d8543571b9", "pid": 93487}
+{"time": "2026-12-10T08:26:15.304231+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/version/bindings \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 93487}
+PASSED
+tests/ticket11a/test_registry.py::test_registry_rejects_reused_platform_name_and_unsafe_baseline {"time": "2026-12-10T08:26:15.794894+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "8c1dd45436f644a6aff0f96a83ded26c", "pid": 93487}
+{"time": "2026-12-10T08:26:15.795209+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:15.805258+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/skills/retired 200", "request_id": "a5f60220184b4ade9228dfbff0c2008f", "pid": 93487}
+{"time": "2026-12-10T08:26:15.805452+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/skills/retired \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:15.895675+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 409", "request_id": "26ab59200bc249c3925b9a7be49249f6", "pid": 93487}
+{"time": "2026-12-10T08:26:15.895946+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:15.897993+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 422", "request_id": "257eebeb50314da1a18e86cb2b9a69ce", "pid": 93487}
+{"time": "2026-12-10T08:26:15.898105+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:15.899361+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 422", "request_id": "a4a57819bbe34fd69c207d7626a86495", "pid": 93487}
+{"time": "2026-12-10T08:26:15.899464+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 93487}
+PASSED
+tests/ticket11a/test_registry.py::test_active_private_project_never_binds_to_sibling_or_ancestor {"time": "2026-12-10T08:26:16.476106+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "39900a99553a4ed5806271f0dbe723b3", "pid": 93487}
+{"time": "2026-12-10T08:26:16.476419+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:16.482373+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/private-project/bindings 409", "request_id": "c0281ef1e27c439dbabd3f70195894a8", "pid": 93487}
+{"time": "2026-12-10T08:26:16.482509+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/private-project/bindings \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:16.487655+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/private-project/bindings 409", "request_id": "26ec3df9fc2041d195ba5bc41d81439b", "pid": 93487}
+{"time": "2026-12-10T08:26:16.487786+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/private-project/bindings \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:16.492491+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/private-project/bindings 409", "request_id": "a40155333dfe4bd4959946e78daa4989", "pid": 93487}
+{"time": "2026-12-10T08:26:16.492622+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/private-project/bindings \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:16.496624+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/private-project/bindings 409", "request_id": "c25003f6c5044826a87254e5f71cf2be", "pid": 93487}
+{"time": "2026-12-10T08:26:16.496770+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/private-project/bindings \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 93487}
+PASSED
+tests/ticket11a/test_selection_limits.py::test_ancestor_obligation_exact_version_and_policy_migrations {"time": "2026-12-10T08:26:17.718187+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "a4aa3885689b41da9eedd84533d5fe5e", "pid": 93487}
+{"time": "2026-12-10T08:26:17.718454+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:17.728068+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-f219a7e9418b4444ab5695856f592ab8/review 200", "request_id": "4973da03f37e4e1090049e6f3a2f0a35", "pid": 93487}
+{"time": "2026-12-10T08:26:17.728226+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-f219a7e9418b4444ab5695856f592ab8/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.081389+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/s8b/verify 200", "request_id": "67fb3c2f5ec544a4bfae57219397609a", "pid": 93487}
+{"time": "2026-12-10T08:26:19.081657+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.177588+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "417a9792fa2343a2b8a1b12cb7adb399", "pid": 93487}
+{"time": "2026-12-10T08:26:19.177880+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.185252+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/alpha-owner/bindings 200", "request_id": "4c7bda4f2a704d799112ec39b6c240f0", "pid": 93487}
+{"time": "2026-12-10T08:26:19.185413+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/alpha-owner/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.190938+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/ci-self-healing/bindings 200", "request_id": "4e7e0fcc98ff4dd6bda5ec41ee955a5a", "pid": 93487}
+{"time": "2026-12-10T08:26:19.191071+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/ci-self-healing/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.219311+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "5a74b5068ff24d7abf2aa578ac11e353", "pid": 93487}
+{"time": "2026-12-10T08:26:19.219491+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.228538+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "bbcdb51da2e744b3aca47bc06149c921", "pid": 93487}
+{"time": "2026-12-10T08:26:19.228659+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.237690+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "2eb2b05dc242400eb6ca794e3dbc25e6", "pid": 93487}
+{"time": "2026-12-10T08:26:19.237803+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.245526+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "841d1ba91187470687451bbda2aa5588", "pid": 93487}
+{"time": "2026-12-10T08:26:19.245640+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.306160+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 409", "request_id": "e5fc312dbc8e4997bb7b8e381a0df12d", "pid": 93487}
+{"time": "2026-12-10T08:26:19.306417+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.316480+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "e48dc5866bfe4078b9550d2e2294b6a9", "pid": 93487}
+{"time": "2026-12-10T08:26:19.316606+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.327081+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/eval/samples/ancestor-p0 200", "request_id": "26d3ccc6acab43ca8788a2cfaecc5459", "pid": 93487}
+{"time": "2026-12-10T08:26:19.327243+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/eval/samples/ancestor-p0 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.370498+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 409", "request_id": "93ec3bee99d44ccfaf59315b528e8d60", "pid": 93487}
+{"time": "2026-12-10T08:26:19.370729+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.383208+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/eval/samples/outside 200", "request_id": "b06c99d95e0c426bacea3f4a12e4ac9a", "pid": 93487}
+{"time": "2026-12-10T08:26:19.383333+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/eval/samples/outside \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.391205+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "b0f6d6a57c08429d882948390c1159fc", "pid": 93487}
+{"time": "2026-12-10T08:26:19.391345+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.439773+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 409", "request_id": "77eb02926cc747c3a22184e638b461fe", "pid": 93487}
+{"time": "2026-12-10T08:26:19.439992+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 93487}
+PASSED
+tests/ticket11a/test_selection_limits.py::test_single_entry_language_build_and_delivery_goal {"time": "2026-12-10T08:26:19.892726+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "ba5b88642fd041faace9ee21facd9531", "pid": 93487}
+{"time": "2026-12-10T08:26:19.893026+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.899777+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/local/bindings 200", "request_id": "7ff5028f59fb4a7099d2d7accb8422a0", "pid": 93487}
+{"time": "2026-12-10T08:26:19.899899+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/local/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.933606+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "b1f4cdfd73e64a828c8b68bae3b1ebc7", "pid": 93487}
+{"time": "2026-12-10T08:26:19.933731+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.941504+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "78fa889a41ae44da8e2482780ebd3e10", "pid": 93487}
+{"time": "2026-12-10T08:26:19.941615+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.950706+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "48a333961e004e56a3a2b34de5e8556c", "pid": 93487}
+{"time": "2026-12-10T08:26:19.950830+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.959174+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "a57f573f83d546018e256be5e9ab9359", "pid": 93487}
+{"time": "2026-12-10T08:26:19.959299+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.968142+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "64547938b13c4de9991ba1eae2d2892f", "pid": 93487}
+{"time": "2026-12-10T08:26:19.968255+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:19.977228+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "9a9de147bfb74e4393f0f92dcc00a5ad", "pid": 93487}
+{"time": "2026-12-10T08:26:19.977339+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:20.004125+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples/query 200", "request_id": "9098192311c1499e9e6d2df629d63b27", "pid": 93487}
+{"time": "2026-12-10T08:26:20.004284+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples/query \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:20.008172+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples/query 409", "request_id": "d38b9bfd03ac4c59ad8bc8d03b5f8e08", "pid": 93487}
+{"time": "2026-12-10T08:26:20.008275+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples/query \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 93487}
+PASSED
+tests/ticket11a/test_selection_limits.py::test_neither_p0_tier_offsets_the_other[generic] PASSED
+tests/ticket11a/test_selection_limits.py::test_neither_p0_tier_offsets_the_other[scoped] PASSED
+tests/ticket11a/test_selection_limits.py::test_cross_product_task_source_and_server_injected_actor {"time": "2026-12-10T08:26:21.755987+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 403", "request_id": "79860e2fbd9d42a3a80d8ca11556d6d4", "pid": 93487}
+{"time": "2026-12-10T08:26:21.756300+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 403 Forbidden\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:21.758445+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 422", "request_id": "1e12f16ff2004638906aafdfceb913c9", "pid": 93487}
+{"time": "2026-12-10T08:26:21.758577+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:21.775710+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 403", "request_id": "cf74f7b07f144d46a722cb9e3b09fa6c", "pid": 93487}
+{"time": "2026-12-10T08:26:21.775883+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 403 Forbidden\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:21.788127+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "edcfc29a47834ac58fc07f9749434f6d", "pid": 93487}
+{"time": "2026-12-10T08:26:21.788383+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:21.799593+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/eval/samples/my-p1 403", "request_id": "0e8b7ab5c3be4047a5488746d67fe26c", "pid": 93487}
+{"time": "2026-12-10T08:26:21.799792+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/eval/samples/my-p1 \"HTTP/1.1 403 Forbidden\"", "request_id": "-", "pid": 93487}
+PASSED
+tests/ticket11a/test_tiered.py::test_two_previews_independent_p0_and_receipt_identity {"time": "2026-12-10T08:26:23.059998+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "2da5c6114ffe4b748679b2e3f86ad6ba", "pid": 93487}
+{"time": "2026-12-10T08:26:23.060271+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:23.069730+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-67117e6ef7d04dd3b7779e054f478136/review 200", "request_id": "bba1392cd2aa4cbcad490aad27e2cf53", "pid": 93487}
+{"time": "2026-12-10T08:26:23.069859+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-67117e6ef7d04dd3b7779e054f478136/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:24.495549+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/s8b/verify 200", "request_id": "2bd09842a6de48ecbf9a665432643f85", "pid": 93487}
+{"time": "2026-12-10T08:26:24.495816+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:24.596225+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "7cd7e71648db40d795a28b435bb2a869", "pid": 93487}
+{"time": "2026-12-10T08:26:24.596497+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:24.690204+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "7d223872effb4a25a9283c98b623e45d", "pid": 93487}
+{"time": "2026-12-10T08:26:24.690745+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:24.700521+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/beta/bindings 200", "request_id": "8d5f2d81a1494c8ca0a98f050693511c", "pid": 93487}
+{"time": "2026-12-10T08:26:24.700705+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/beta/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:24.706585+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/alpha-version/bindings 200", "request_id": "d19cfad4585c48858e67489f479ee919", "pid": 93487}
+{"time": "2026-12-10T08:26:24.706734+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/alpha-version/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:24.740659+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "cb7a509bb627448bac4d60f0356b2e75", "pid": 93487}
+{"time": "2026-12-10T08:26:24.740848+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:24.751701+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "5a6940af6680416797e3d60cbb28615e", "pid": 93487}
+{"time": "2026-12-10T08:26:24.751853+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:24.764975+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "a02adc8b435a467785e350df4d0aef0b", "pid": 93487}
+{"time": "2026-12-10T08:26:24.765338+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:24.778173+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "7e57a5b962e74569a0e671af4ecbe768", "pid": 93487}
+{"time": "2026-12-10T08:26:24.778360+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:24.789764+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "941fcb7d3e66496b849f6f1df89cfa2d", "pid": 93487}
+{"time": "2026-12-10T08:26:24.789908+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:24.804452+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "fd8d5b9ac22f460b887a598f308a9909", "pid": 93487}
+{"time": "2026-12-10T08:26:24.804617+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:24.817675+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "969efb7a823d40b2962d8fff978f9581", "pid": 93487}
+{"time": "2026-12-10T08:26:24.817828+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:24.848145+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples/query 200", "request_id": "046cbb0ce41242adb34c4662ae220c15", "pid": 93487}
+{"time": "2026-12-10T08:26:24.848276+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples/query \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:24.864195+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples/query 200", "request_id": "26cc6bdc836f460d92be39681394bf7b", "pid": 93487}
+{"time": "2026-12-10T08:26:24.864328+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples/query \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:24.880493+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples/query 200", "request_id": "f1c32e05bc0d4c65a6a28e211a09c273", "pid": 93487}
+{"time": "2026-12-10T08:26:24.880629+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples/query \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:24.896351+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples/query 200", "request_id": "84d2bdae5a7a46cab76298d76c9feabd", "pid": 93487}
+{"time": "2026-12-10T08:26:24.896497+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples/query \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:25.179829+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "21f8d89652bd4982a1cc8289b65ec3d7", "pid": 93487}
+{"time": "2026-12-10T08:26:25.180159+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:25.192347+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "fe1eed38e76840798bd41a4a1cc67a1e", "pid": 93487}
+{"time": "2026-12-10T08:26:25.192563+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:25.248114+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 409", "request_id": "b432522c4c954df78fed64dd824b5296", "pid": 93487}
+{"time": "2026-12-10T08:26:25.248350+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:25.261713+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "62dd6438757646fa9e7ccc6b21e89f85", "pid": 93487}
+{"time": "2026-12-10T08:26:25.261883+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:25.319710+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 409", "request_id": "77e86e5398a247c6965ed196251c1f03", "pid": 93487}
+{"time": "2026-12-10T08:26:25.319956+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:25.362606+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 409", "request_id": "4d1beec005694d79bf89d8a1ada55c0d", "pid": 93487}
+{"time": "2026-12-10T08:26:25.362878+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:25.401706+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/standard 200", "request_id": "f56aa9d50aa840999aac472c3a8c20ff", "pid": 93487}
+{"time": "2026-12-10T08:26:25.401881+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/standard \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:25.409060+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/beta/bindings 200", "request_id": "8df6f05e885b4d91b87c5a55ac08f7fb", "pid": 93487}
+{"time": "2026-12-10T08:26:25.409304+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/beta/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:25.443266+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/standard 200", "request_id": "ce756602478f441babe60c7e54e223be", "pid": 93487}
+{"time": "2026-12-10T08:26:25.443430+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/standard \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+PASSED
+tests/ticket11a/test_tiered.py::test_product_authority_and_p0_write_lock {"time": "2026-12-10T08:26:25.959079+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "3c42203369a84d989acb3f4f0ae19ade", "pid": 93487}
+{"time": "2026-12-10T08:26:25.959260+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:25.969907+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/eval/samples/own 200", "request_id": "88a0f7eac4144c419fad214e5d232aba", "pid": 93487}
+{"time": "2026-12-10T08:26:25.970038+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/eval/samples/own \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:25.979010+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "3b875c34eb9e43b396c3fdd9f3e11ab1", "pid": 93487}
+{"time": "2026-12-10T08:26:25.979135+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:25.986570+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 403", "request_id": "be6e95490a2848f39fec51ffb2cf9b77", "pid": 93487}
+{"time": "2026-12-10T08:26:25.986687+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 403 Forbidden\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:25.993674+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/eval/samples/protected 403", "request_id": "8ef421f862ea4a60b70c046f4f426cdb", "pid": 93487}
+{"time": "2026-12-10T08:26:25.993829+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/eval/samples/protected \"HTTP/1.1 403 Forbidden\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:26.000148+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 403", "request_id": "ca233e35c2254753a9da2c676f1d56a0", "pid": 93487}
+{"time": "2026-12-10T08:26:26.000291+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 403 Forbidden\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:26.005875+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 403", "request_id": "4b8c0cf2bb494767bcd0d8a5118f6c4b", "pid": 93487}
+{"time": "2026-12-10T08:26:26.006017+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 403 Forbidden\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:26.021037+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 403", "request_id": "17c818644123490e982a6f6e1be50a70", "pid": 93487}
+{"time": "2026-12-10T08:26:26.021179+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 403 Forbidden\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:26.022817+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples/own/verify-repro 403", "request_id": "f474d6714592487494a5bc49981dfd4d", "pid": 93487}
+{"time": "2026-12-10T08:26:26.022918+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples/own/verify-repro \"HTTP/1.1 403 Forbidden\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:26.024343+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 403", "request_id": "a68997d15f1848c2b16c210ba9114499", "pid": 93487}
+{"time": "2026-12-10T08:26:26.024432+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 403 Forbidden\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:26.025801+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/runs/no-run/cancel 403", "request_id": "f37f5cdefbfb4d62b24e4ae3b208847e", "pid": 93487}
+{"time": "2026-12-10T08:26:26.025904+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/runs/no-run/cancel \"HTTP/1.1 403 Forbidden\"", "request_id": "-", "pid": 93487}
+PASSED
+tests/db/test_schema.py::test_migration_matches_29_table_contract {"time": "2026-12-10T08:26:26.112235+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:26.112356+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:26.119056+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:26.209077+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade 0001_phase1_initial -> 0002_multi_skill_and_tiered_eval, Register the original Skill before backfilling its dependent records.", "request_id": "-", "pid": 93487}
+Catalog matches: 25 public + 4 legacy_eval, 0 cross-schema FKs, vector(512), {'columns': 442, 'constraints': 124, 'indexes': 73}
+PASSED
+tests/db/test_schema.py::test_orm_matches_29_table_contract Catalog matches: 25 public + 4 legacy_eval, 0 cross-schema FKs, vector(512), {'columns': 442, 'constraints': 124, 'indexes': 73}
+PASSED
+tests/contracts/test_eval_service.py::test_version_freeze_heatmap_soft_delete_and_repro PASSED
+tests/contracts/test_eval_service.py::test_api3_dedup_and_weighted_capacity PASSED
+tests/contracts/test_eval_service.py::test_api1_legacy_and_api2_verified_cost_and_version PASSED
+tests/contracts/test_eval_service.py::test_concurrent_batch_idempotency_and_payload_conflict PASSED
+tests/contracts/test_eval_service.py::test_actual_bundle_is_measured PASSED
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[normal] PASSED
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[unresolved] PASSED
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[untracked_source] PASSED
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[staged_edit] PASSED
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[changed_untracked] PASSED
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[unauthorized_commit] PASSED
+tests/contracts/test_eval_service.py::test_anti_01_baseline_infra_retry_and_candidate_manifest_omission PASSED
+tests/contracts/test_eval_service.py::test_entire_sql_exchange_is_legacy_only PASSED
+tests/contracts/test_eval_service.py::test_production_sample_requires_verified_repro PASSED
+tests/contracts/test_eval_service.py::test_failed_retry_keeps_original_attempt_effective PASSED
+tests/contracts/test_eval_service.py::test_11a_fence_and_atomic_actor_on_legacy_only_db legacy_eval-only database: public tables = []
+PASSED
+tests/contracts/test_eval_service.py::test_11a_waiting_author_checks_committed_head_after_sample_lock[promote] PASSED
+tests/contracts/test_eval_service.py::test_11a_waiting_author_checks_committed_head_after_sample_lock[transfer] PASSED
+tests/contracts/test_eval_service.py::test_11a_generic_host_uses_only_shared_repo PASSED
+tests/integration/test_anti_01.py::test_real_git_handoff_receipt[untracked] PASSED
+tests/integration/test_anti_01.py::test_real_git_handoff_receipt[staged] PASSED
+tests/integration/test_anti_01.py::test_real_git_handoff_receipt[dirty] PASSED
+tests/integration/test_anti_01.py::test_real_git_handoff_receipt[commit] PASSED
+tests/integration/test_anti_01.py::test_real_git_handoff_receipt[none] PASSED
+tests/integration/test_anti_01.py::test_real_git_handoff_receipt[wrong-route] PASSED
+tests/integration/test_anti_01.py::test_manifest_readback_and_full_build[omission-BLOCK] PASSED
+tests/integration/test_anti_01.py::test_manifest_readback_and_full_build[failed-build-BLOCK] PASSED
+tests/integration/test_anti_01.py::test_manifest_readback_and_full_build[unreadable-INCONCLUSIVE] PASSED
+tests/integration/test_anti_01.py::test_baseline_only_known_uses_visible_lineage_in_each_snapshot PASSED
+tests/integration/test_anti_01.py::test_recorded_ba_manifest_and_bound_output_spec PASSED
+tests/integration/test_anti_01.py::test_denoising_keeps_safety_and_per_arm_rate[ENV_INFRA_ERROR-1-PENDING_REVIEW] PASSED
+tests/integration/test_anti_01.py::test_denoising_keeps_safety_and_per_arm_rate[SAMPLE_DATA_DEFECT-1-PENDING_REVIEW] PASSED
+tests/integration/test_anti_01.py::test_denoising_keeps_safety_and_per_arm_rate[ENV_INFRA_ERROR-2-INCONCLUSIVE] PASSED
+tests/integration/test_anti_02.py::test_wiki_timeout_archive_and_late_merge_update_original_task PASSED
+tests/integration/test_anti_03.py::test_anti_03 {"time": "2026-12-10T08:26:33.329608+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "dce921fdb5904f06adc141de9bd6e1ab", "pid": 93487}
+{"time": "2026-12-10T08:26:33.330098+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:33.346804+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/read 200", "request_id": "cbf8ccbe237c45988200de329d4d35bd", "pid": 93487}
+{"time": "2026-12-10T08:26:33.347167+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/tools/read \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:33.390385+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/search 200", "request_id": "d0abc18e02294d469113dbe4228da9c4", "pid": 93487}
+{"time": "2026-12-10T08:26:33.390773+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/tools/search \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:33.410636+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/read 200", "request_id": "f1aa76d4f7084107b93eb52a0e167c10", "pid": 93487}
+{"time": "2026-12-10T08:26:33.410960+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/tools/read \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:33.431708+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "dd5dace450214bc6bbc5fc2df0bdec71", "pid": 93487}
+{"time": "2026-12-10T08:26:33.432012+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:33.453313+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/read 200", "request_id": "ecd9e65f300446b2b5bd64380883e771", "pid": 93487}
+{"time": "2026-12-10T08:26:33.453673+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/tools/read \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:33.494669+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/search 200", "request_id": "b9cb159724134af49e18346965141b37", "pid": 93487}
+{"time": "2026-12-10T08:26:33.494961+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/tools/search \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:33.512047+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/read 200", "request_id": "579d68dbbbe5439e98a4c45abbad3862", "pid": 93487}
+{"time": "2026-12-10T08:26:33.512321+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/tools/read \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:33.513975+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 403", "request_id": "caa3e83b88dc4291a4464455142601b9", "pid": 93487}
+{"time": "2026-12-10T08:26:33.514218+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/tools/graph \"HTTP/1.1 403 Forbidden\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:33.530274+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/read 200", "request_id": "e814bf65d77348749c94b501325561c3", "pid": 93487}
+{"time": "2026-12-10T08:26:33.530555+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/tools/read \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:33.545847+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/read 200", "request_id": "f636dae40f2a4060bd95de59aecd0da8", "pid": 93487}
+{"time": "2026-12-10T08:26:33.546092+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/tools/read \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:34.125782+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "d19d44425645458a9793e2cc60a24b2a", "pid": 93487}
+{"time": "2026-12-10T08:26:34.126255+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:34.142635+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/read 200", "request_id": "d81ceb37cfb1422e909dbebc250dfa91", "pid": 93487}
+{"time": "2026-12-10T08:26:34.142875+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/tools/read \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:34.170086+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/search 200", "request_id": "ff340c98146d4b7683ff5cdb4d0924aa", "pid": 93487}
+{"time": "2026-12-10T08:26:34.170358+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/tools/search \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:34.185926+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/read 200", "request_id": "aa63dc4c7db54888a7cf23b2522f23c7", "pid": 93487}
+{"time": "2026-12-10T08:26:34.186180+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/tools/read \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:34.200422+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "2568ade9b15d4a3db30368169a885512", "pid": 93487}
+{"time": "2026-12-10T08:26:34.200695+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:34.217012+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/read 200", "request_id": "e8c71c6663d04f2b8e7b5afe7b452942", "pid": 93487}
+{"time": "2026-12-10T08:26:34.217298+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/tools/read \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:34.240502+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/search 200", "request_id": "adac1bbdf20240839fa65f8b0ffb5756", "pid": 93487}
+{"time": "2026-12-10T08:26:34.240841+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/tools/search \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+{"time": "2026-12-10T08:26:34.256483+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/read 200", "request_id": "a7586b0b2b8149b48e63a8ae108c0eec", "pid": 93487}
+{"time": "2026-12-10T08:26:34.256911+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://test/api/v1/kb/tools/read \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93487}
+PASSED
+
+============================= 63 passed in 28.52s ==============================

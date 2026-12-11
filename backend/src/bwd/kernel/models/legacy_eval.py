@@ -18,6 +18,21 @@ from bwd.kernel.models.base import Base, allowed
 class EvalSample(Base):
     __tablename__ = "eval_samples"
     __table_args__ = (
+        CheckConstraint(
+            "sample_grade IN ('p0_must_pass','p1_core','p2_extended') AND (sample_grade = "
+            "'p0_must_pass') = is_must_pass",
+            name="chk_sample_grade",
+        ),
+        CheckConstraint(
+            "(sample_tier = 'generic' AND product_id = 'shared' AND project_id IS NULL AND "
+            "repo_id IS NULL) OR (sample_tier = 'product' AND product_id <> 'shared' AND "
+            "product_id <> '' AND project_id IS NULL AND repo_id IS NULL) OR (sample_tier = "
+            "'project' AND product_id <> 'shared' AND product_id <> '' AND project_id IS NOT "
+            "NULL AND project_id <> '' AND repo_id IS NULL) OR (sample_tier = 'repo' AND "
+            "product_id <> 'shared' AND product_id <> '' AND project_id IS NOT NULL AND "
+            "project_id <> '' AND repo_id IS NOT NULL AND repo_id <> '')",
+            name="chk_sample_tier",
+        ),
         allowed("difficulty", enums.EvalDifficulty),
         allowed("expected_disposition", enums.ExpectedDisposition),
         allowed("status", enums.EvalSampleStatus),
@@ -60,6 +75,10 @@ class EvalSample(Base):
     avg_duration_min: Mapped[float] = mapped_column(server_default=text("25.0"))
     created_at: Mapped[datetime] = mapped_column(server_default=text("now()"))
     updated_at: Mapped[datetime] = mapped_column(server_default=text("now()"))
+    sample_tier: Mapped[str] = mapped_column(server_default=text("'product'"))
+    sample_grade: Mapped[str] = mapped_column(server_default=text("'p1_core'"))
+    project_id: Mapped[str | None]
+    repo_id: Mapped[str | None]
 
 
 class EvalSampleVersion(Base):

@@ -178,21 +178,33 @@ def complete(
         run.duration_sec = 0
         run.token_usage = {"input_tokens": 0, "output_tokens": 0, "cache_read_tokens": 0}
         return
-    if fast_demo:
+    if sample.sample_tier == "generic":
+        # Resolve host access from the frozen sample before choosing a KB source.
+        if request.bwd_snapshot_id:
+            run.actual_case_sources = [
+                {
+                    "case_source_id": "bwd-kb",
+                    "snapshot_id": request.bwd_snapshot_id,
+                    "repo_id": "bwd-kb-shared",
+                    "access_scope": "internal-public",
+                }
+            ]
+    elif fast_demo:
         run.actual_case_sources = _demo_sources(request, sample)
-        if (
-            mode == "normal"
-            and request.arm == "candidate"
-            and "demo_rule_triggered" in sample.custom_tags
-        ):
-            mode = (
-                "manifest_omission"
-                if sample.expected_disposition == ExpectedDisposition.MUST_FIX
-                else "staged_edit"
-            )
     elif request.bwd_snapshot_id:
         run.actual_case_sources.append(
             {"case_source_id": "bwd-kb", "snapshot_id": request.bwd_snapshot_id}
+        )
+    if (
+        fast_demo
+        and mode == "normal"
+        and request.arm == "candidate"
+        and "demo_rule_triggered" in sample.custom_tags
+    ):
+        mode = (
+            "manifest_omission"
+            if sample.expected_disposition == ExpectedDisposition.MUST_FIX
+            else "staged_edit"
         )
     receipt = _receipt(put, sample, digest, mode, output_spec)
     run.execution_status = "completed"

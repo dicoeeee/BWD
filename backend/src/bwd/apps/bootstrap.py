@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from functools import partial
 
 from sqlalchemy import Connection, Engine
 
@@ -25,6 +26,7 @@ from bwd.adapters.mock.platform_a import PlatformAMock
 from bwd.adapters.mock.skill_harness import MiniFixtureHarness
 from bwd.adapters.mock.storage import MinioStorage
 from bwd.adapters.readiness import InfrastructureProbes
+from bwd.adapters.skill_harness import check_skill_paths
 from bwd.domains.collector.facade import Collector
 from bwd.domains.evaluation.facade import Evaluation
 from bwd.domains.kb.facade import KnowledgeBase, Retrieval, WikiMigrations
@@ -40,7 +42,7 @@ from bwd.ports.eval_service import EvalServicePort
 from bwd.ports.kb_git import KbGitPort
 from bwd.ports.platform_a import PlatformAPort
 from bwd.ports.readiness import ReadinessProbes
-from bwd.ports.skill_harness import SkillEvalHarnessPort
+from bwd.ports.skill_harness import SkillEvalHarnessPort, SkillPathCheck
 from bwd.ports.storage import ObjectStoragePort
 
 
@@ -146,6 +148,14 @@ def build_harness(settings: Settings) -> SkillEvalHarnessPort:
     )
 
 
+def build_skill_path_check(settings: Settings, git: KbGitPort | None = None) -> SkillPathCheck:
+    return partial(
+        check_skill_paths,
+        git=git or build_kb_git(settings),
+        allowed_repos=settings.allowed_skill_repos,
+    )
+
+
 def build_proposals(
     settings: Settings, *, engine: Engine, connection: Connection | None = None
 ) -> Proposals:
@@ -154,7 +164,9 @@ def build_proposals(
     return Proposals(
         connection if connection is not None else engine,
         build_agent(settings),
-        S8Runner(settings, kb, build_harness(settings), samples),
+        S8Runner(
+            settings, kb, build_harness(settings), samples, build_skill_path_check(settings, kb.git)
+        ),
     )
 
 
@@ -199,7 +211,13 @@ def build_evaluation(
     db = engine or create_db_engine(settings)
     storage = build_storage(settings)
     service = build_eval_service(settings, service_engine or db, storage)
-    return Evaluation(db, service, settings.eval_cross_scenario_tag, storage=storage)
+    return Evaluation(
+        db,
+        service,
+        settings.eval_cross_scenario_tag,
+        storage=storage,
+        validate_suite=build_skill_path_check(settings),
+    )
 
 
 def eval_demo_mode(service: EvalServicePort, enabled: bool | None = None) -> bool:

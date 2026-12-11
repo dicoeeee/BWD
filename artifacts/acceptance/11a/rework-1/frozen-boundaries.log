@@ -1,0 +1,28 @@
+git rev-parse HEAD = main = 8dc3bcdeb72d417118bd31dfa6696ce6014eeac7
+git diff --cached --name-only: empty
+backend/alembic/versions/0001_phase1_initial.sql
+  8dc3bcd   5bc9aa2f6087f6604ecdae1b3894959b6a0b6c9a44eb854dc546f2e44e7e6ee7
+  worktree 5bc9aa2f6087f6604ecdae1b3894959b6a0b6c9a44eb854dc546f2e44e7e6ee7
+backend/alembic/versions/0001_phase1_initial.py
+  8dc3bcd   db2698968ae1e34198d65e6623c041ea00038b2035d6a3c3752a93aa91710240
+  worktree db2698968ae1e34198d65e6623c041ea00038b2035d6a3c3752a93aa91710240
+backend/src/bwd/ports/platform_a.py
+  8dc3bcd   e982886c8dd2a92f9ea4cc4709f9b29194a6255dcd174012fc5aaf29ce77d6f5
+  worktree e982886c8dd2a92f9ea4cc4709f9b29194a6255dcd174012fc5aaf29ce77d6f5
+backend/src/bwd/domains/kb: 20 tracked files byte-identical to 8dc3bcd, zero added or untracked files
+backend/tests/arch: 1 tracked files byte-identical to 8dc3bcd, zero added or untracked files
+backend/pyproject.toml: 1 tracked files byte-identical to 8dc3bcd, zero added or untracked files
+tasks/11b-multi-skill-workbench-s8-and-demo-seed.md: 1 tracked files byte-identical to 8dc3bcd, zero added or untracked files
+backend/alembic/versions/0002_multi_skill_and_tiered_eval.sql: round-start SHA-256 = current SHA-256 = a6abfc4ec33f682b38de83a31cdbf0e4f286e8076a9164e55a5ff7770af6d73d
+contracts/db/schema.sql: round-start SHA-256 = current SHA-256 = f8fea11ceb6015588c754456158a4e37e42313eebe9d710238c68645d509e127
+contracts/enums.md: round-start SHA-256 = current SHA-256 = 1d85b37cb4c17ca86235a236e40d42ecf873443a2d27dc591dde8700e5daf6ea
+backend/tests/db/test_schema.py: round-start SHA-256 = current SHA-256 = 93d2556f50382fdde6f5c75d2a0c580f3e021e0a126b38ac445bfbdca85c63e4
+OpenAPI: 16 KB paths and 45 unique transitive schema references identical to 8dc3bcd.
+OpenAPI: 5 registry ID fields and all 6 path parameter occurrences share validation. Reserved segments ['.', '..', 'resolve', 'bindings'].
+  GET /api/v1/skills/{skill_id} skill_id
+  PATCH /api/v1/skills/{skill_id} skill_id
+  GET /api/v1/skills/{skill_id}/bindings skill_id
+  POST /api/v1/skills/{skill_id}/bindings skill_id
+  PATCH /api/v1/skills/{skill_id}/bindings/{binding_id} skill_id
+  PATCH /api/v1/skills/{skill_id}/bindings/{binding_id} binding_id
+Final handoff: both 11a status records are in_review. All other task status rows match 8dc3bcd. The incoming-to-final file list matches all 20 delivery paths and 21 acceptance artifacts.

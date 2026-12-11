@@ -8,6 +8,7 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from bwd.kernel import skill_queries
 from bwd.kernel.digests import compute_lineage_id
 from bwd.kernel.enums import PostAdoptionLabel, SchedulerExitReason, SignalTagBase
 from bwd.kernel.errors import ConflictError, NotFoundError
@@ -18,12 +19,13 @@ from bwd.kernel.models.collector import (
     RoundAttempt,
     RoundClassification,
 )
+from bwd.kernel.skills import match_binding
 from bwd.ports.ba import BaPlatformPort, BaRound, BaTaskBundle
 from bwd.ports.storage import ObjectStoragePort
 
 from .backfill import refresh_ba_observation
 from .report import parse_report
-from .signals import refresh_tags
+from .signals import outer_run_id, refresh_tags
 from .views import Attempt, Classification
 
 
@@ -105,7 +107,8 @@ def _save_classifications(
         db.delete(obsolete)
 
 
-def _save_round(db: Session, archive: Archive, task_id: str, item: BaRound) -> None:
+def _save_round(db: Session, archive: Archive, task: HealingTask, item: BaRound) -> None:
+    task_id = task.healing_task_id
     row = db.get(HealingRound, (task_id, item.round_no))
     if row and row.invocation_id != item.invocation_id:
         raise ConflictError("BA changed the invocation of an archived round")
@@ -138,6 +141,15 @@ def _save_round(db: Session, archive: Archive, task_id: str, item: BaRound) -> N
     values = item.model_dump(
         mode="json", exclude_unset=True, exclude={"artifact_refs", "agent_report_outcome"}
     )
+    stored_id = row.outer_verify_run_id if row else None
+    previous_id = outer_run_id(stored_id)
+    run_id = outer_run_id(values.get("outer_verify_run_id", previous_id))
+    if "outer_verify_run_id" in values or stored_id != run_id:
+        values["outer_verify_run_id"] = run_id
+    if run_id is None and (task.entry_scenario == "version_pipeline" or previous_id is not None):
+        values["outer_verify_status"] = None
+    elif previous_id != run_id:
+        values["outer_verify_status"] = item.outer_verify_status
     values.update(artifacts_uris=uris, report_missing="report" not in uris)
     if report is not None:
         values.update(
@@ -160,6 +172,36 @@ def _save_round(db: Session, archive: Archive, task_id: str, item: BaRound) -> N
             attempts = report.attempts(row.candidate_fingerprint, uris["report"])
     if attempts is not None:
         _save_attempts(db, item.invocation_id, attempts)
+
+
+def _resolve_skill(db: Session, storage: ObjectStoragePort, bundle: BaTaskBundle) -> dict[str, str]:
+    if bundle.skill_id is not None:
+        try:
+            skill_queries.skill(db, bundle.skill_id)
+        except NotFoundError as exc:
+            raise ConflictError(f"Unknown BA Skill: {bundle.skill_id}") from exc
+        return dict(skill_id=bundle.skill_id, skill_resolution_source="ba_explicit")
+
+    task = bundle.task
+    binding = match_binding(
+        skill_queries.bindings(db),
+        task.entry_scenario,
+        task.product_id,
+        task.project_id,
+        task.repo_id,
+    )
+    if binding is None:
+        raise ConflictError(
+            f"No Skill binding for BA task {task.healing_task_id} on {task.entry_scenario}"
+        )
+    snapshot = binding.model_dump_json().encode()
+    digest = hashlib.sha256(snapshot).hexdigest()
+    ref = storage.put_bytes(f"collector/bindings/{digest}.json", snapshot)
+    return dict(
+        skill_id=binding.skill_id,
+        skill_resolution_source="binding_resolved",
+        binding_snapshot_ref=ref,
+    )
 
 
 def save_bundle(
@@ -199,7 +241,7 @@ def save_bundle(
     )
     event = db.get(MrBackfillEvent, key) if row is not None else None
     if row is None:
-        row = HealingTask(**values)
+        row = HealingTask(**values, **_resolve_skill(db, storage, bundle))
         db.add(row)
     else:
         if event and (event.repo_id, event.mr_iid) != (task.repo_id, task.mr_iid):
@@ -210,7 +252,7 @@ def save_bundle(
         _assign(row, values)
     db.flush()
     for item in bundle.rounds:
-        _save_round(db, archive, key, item)
+        _save_round(db, archive, row, item)
     refresh_tags(db, row, manifest_error=manifest_error)
     if event is not None:
         refresh_ba_observation(

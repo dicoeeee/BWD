@@ -592,6 +592,94 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/skills": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listing */
+        get: operations["listing_api_v1_skills_get"];
+        put?: never;
+        /** Create */
+        post: operations["create_api_v1_skills_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/skills/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Resolve */
+        get: operations["resolve_api_v1_skills_resolve_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/skills/{skill_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detail */
+        get: operations["detail_api_v1_skills__skill_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update */
+        patch: operations["update_api_v1_skills__skill_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/skills/{skill_id}/bindings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bindings */
+        get: operations["bindings_api_v1_skills__skill_id__bindings_get"];
+        put?: never;
+        /** Create Binding */
+        post: operations["create_binding_api_v1_skills__skill_id__bindings_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/skills/{skill_id}/bindings/{binding_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Binding */
+        patch: operations["update_binding_api_v1_skills__skill_id__bindings__binding_id__patch"];
+        trace?: never;
+    };
     "/api/v1/workbench/audit-sample": {
         parameters: {
             query?: never;
@@ -1102,6 +1190,13 @@ export interface components {
             s8b_passed: boolean;
             /** S8B Receipt Id */
             s8b_receipt_id?: string | null;
+            /** Selection Policy Json */
+            selection_policy_json?: unknown | null;
+            /**
+             * Skill Id
+             * @default ci-self-healing
+             */
+            skill_id: string;
             /** Tag Query Rules */
             tag_query_rules: unknown[];
             /** Total Executions */
@@ -1163,6 +1258,13 @@ export interface components {
             s8b_passed: boolean;
             /** S8B Receipt Id */
             s8b_receipt_id?: string | null;
+            /** Selection Policy Json */
+            selection_policy_json?: unknown | null;
+            /**
+             * Skill Id
+             * @default ci-self-healing
+             */
+            skill_id: string;
             /** Tag Query Rules */
             tag_query_rules: unknown[];
             /** Total Executions */
@@ -1226,6 +1328,11 @@ export interface components {
             s8b_passed: boolean;
             /** S8B Receipt Id */
             s8b_receipt_id?: string | null;
+            /**
+             * Skill Id
+             * @default ci-self-healing
+             */
+            skill_id: string;
         };
         /** BatchView */
         BatchView: {
@@ -1244,6 +1351,73 @@ export interface components {
             status: components["schemas"]["WikiMigrationBatchStatus"];
             /** Total Pages */
             total_pages: number;
+        };
+        /** BindingDefinition */
+        BindingDefinition: {
+            /**
+             * Binding Id
+             * @description One URL path segment. The names resolve, bindings, . and .. are reserved.
+             */
+            binding_id?: string;
+            entry_scenario: components["schemas"]["EntryScenario"];
+            /** Product Id */
+            product_id?: string | null;
+            /** Project Id */
+            project_id?: string | null;
+            /** Repo Id */
+            repo_id?: string | null;
+            scope_level: components["schemas"]["BindingLevel"];
+            /** @default active */
+            status: components["schemas"]["BindingStatus"];
+        };
+        /**
+         * BindingLevel
+         * @enum {string}
+         */
+        BindingLevel: "global" | "product" | "project" | "repo";
+        /** BindingPatch */
+        BindingPatch: {
+            entry_scenario?: components["schemas"]["EntryScenario"] | null;
+            /** Product Id */
+            product_id?: string | null;
+            /** Project Id */
+            project_id?: string | null;
+            /** Repo Id */
+            repo_id?: string | null;
+            scope_level?: components["schemas"]["BindingLevel"] | null;
+            status?: components["schemas"]["BindingStatus"] | null;
+        };
+        /**
+         * BindingStatus
+         * @enum {string}
+         */
+        BindingStatus: "active" | "inactive";
+        /** BindingView */
+        BindingView: {
+            /** Binding Id */
+            binding_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            entry_scenario: components["schemas"]["EntryScenario"];
+            /** Product Id */
+            product_id?: string | null;
+            /** Project Id */
+            project_id?: string | null;
+            /** Repo Id */
+            repo_id?: string | null;
+            scope_level: components["schemas"]["BindingLevel"];
+            /** Skill Id */
+            skill_id: string;
+            /** @default active */
+            status: components["schemas"]["BindingStatus"];
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
         };
         /** Candidate */
         Candidate: {
@@ -1267,6 +1441,8 @@ export interface components {
             receipt_id: string;
             /** Recommended Eval Tags */
             recommended_eval_tags: components["schemas"]["SampleTagRule"][];
+            /** Skill Id */
+            skill_id: string;
         };
         /** Card */
         Card: {
@@ -1438,7 +1614,7 @@ export interface components {
          * EntryScenario
          * @enum {string}
          */
-        EntryScenario: "mr_pipeline" | "local_compile" | "local_log_download";
+        EntryScenario: "mr_pipeline" | "local_compile" | "local_log_download" | "version_pipeline";
         /**
          * EvalArm
          * @enum {string}
@@ -1554,7 +1730,13 @@ export interface components {
             problem_input_uri?: string | null;
             /** Product Id */
             product_id?: string | null;
+            /** Project Id */
+            project_id?: string | null;
+            /** Repo Id */
+            repo_id?: string | null;
             repro_env_meta?: components["schemas"]["ReproEnvMeta"] | null;
+            sample_grade?: components["schemas"]["SampleGrade"] | null;
+            sample_tier?: components["schemas"]["SampleTier"] | null;
             /** Scoring Spec Json */
             scoring_spec_json?: {
                 [key: string]: unknown;
@@ -1603,9 +1785,17 @@ export interface components {
             problem_input_uri: string;
             /** Product Id */
             product_id: string;
+            /** Project Id */
+            project_id?: string | null;
+            /** Repo Id */
+            repo_id?: string | null;
             repro_env_meta?: components["schemas"]["ReproEnvMeta"] | null;
+            /** @default p1_core */
+            sample_grade: components["schemas"]["SampleGrade"];
             /** Sample Id */
             sample_id: string;
+            /** @default product */
+            sample_tier: components["schemas"]["SampleTier"];
             /** Scoring Spec Json */
             scoring_spec_json: {
                 [key: string]: unknown;
@@ -1653,9 +1843,17 @@ export interface components {
             problem_input_uri: string;
             /** Product Id */
             product_id: string;
+            /** Project Id */
+            project_id?: string | null;
+            /** Repo Id */
+            repo_id?: string | null;
             repro_env_meta?: components["schemas"]["ReproEnvMeta"] | null;
+            /** @default p1_core */
+            sample_grade: components["schemas"]["SampleGrade"];
             /** Sample Id */
             sample_id: string;
+            /** @default product */
+            sample_tier: components["schemas"]["SampleTier"];
             /** Sample Version */
             sample_version: number;
             /** Scoring Spec Json */
@@ -1822,6 +2020,12 @@ export interface components {
             baseline_sample_version: number;
             /** Candidate Sample Version */
             candidate_sample_version: number;
+            entry_scenario?: components["schemas"]["EntryScenario"] | null;
+            /**
+             * Inclusion Reasons
+             * @default []
+             */
+            inclusion_reasons: string[];
             /** Is Must Pass */
             is_must_pass: boolean;
             /** Is Policy Migrated */
@@ -1830,8 +2034,10 @@ export interface components {
             product_id?: string | null;
             /** Repeats */
             repeats: number;
+            sample_grade?: components["schemas"]["SampleGrade"] | null;
             /** Sample Id */
             sample_id: string;
+            sample_tier?: components["schemas"]["SampleTier"] | null;
         };
         /**
          * GateStatus
@@ -1862,6 +2068,11 @@ export interface components {
             human_audit_accurate: boolean;
             /** Human Audit Note */
             human_audit_note?: string | null;
+            /**
+             * Skill Id
+             * @default ci-self-healing
+             */
+            skill_id: string;
         };
         /** Graph */
         Graph: {
@@ -2141,6 +2352,11 @@ export interface components {
             recommended_eval_tags: components["schemas"]["SampleTagRule"][];
             /** Revision Reason */
             revision_reason?: string | null;
+            /**
+             * Skill Id
+             * @default ci-self-healing
+             */
+            skill_id: string;
             /** Target Files */
             target_files: string[];
             /** Target Repo */
@@ -2177,6 +2393,11 @@ export interface components {
         };
         /** Merge */
         Merge: {
+            /**
+             * Skill Id
+             * @default ci-self-healing
+             */
+            skill_id: string;
             /** Source Pattern Id */
             source_pattern_id: string;
             /** Target Pattern Id */
@@ -2370,6 +2591,11 @@ export interface components {
         };
         /** Patch */
         Patch: {
+            /**
+             * Skill Id
+             * @default ci-self-healing
+             */
+            skill_id: string;
             status?: components["schemas"]["PatternStatus"] | null;
             /** Title */
             title?: string | null;
@@ -2405,6 +2631,11 @@ export interface components {
         };
         /** PipelineRun */
         PipelineRun: {
+            /**
+             * Skill Id
+             * @default ci-self-healing
+             */
+            skill_id: string;
             /** Week Key */
             week_key: string;
         };
@@ -2436,6 +2667,7 @@ export interface components {
              * @default false
              */
             is_standard_release: boolean;
+            optimization_goal?: components["schemas"]["EvalOptimizationGoal"] | null;
             /**
              * Policy Migrations
              * @default []
@@ -2443,6 +2675,11 @@ export interface components {
             policy_migrations: components["schemas"]["PolicyMigration"][];
             /** Rules */
             rules?: components["schemas"]["SampleTagRule"][];
+            /**
+             * Skill Id
+             * @default ci-self-healing
+             */
+            skill_id: string;
             /** @default active */
             status: components["schemas"]["EvalSampleStatus"] | null;
         };
@@ -2652,6 +2889,11 @@ export interface components {
             migration_versions: components["schemas"]["VersionPair"][];
             /** Reviewer Note */
             reviewer_note?: string | null;
+            /**
+             * Skill Id
+             * @default ci-self-healing
+             */
+            skill_id: string;
         };
         /**
          * RiskLevel
@@ -2710,6 +2952,11 @@ export interface components {
             rule_code: components["schemas"]["FakeFixRuleCode"];
             state: components["schemas"]["FakeFixState"];
         };
+        /**
+         * SampleGrade
+         * @enum {string}
+         */
+        SampleGrade: "p0_must_pass" | "p1_core" | "p2_extended";
         /** SampleRef */
         SampleRef: {
             /** Sample Id */
@@ -2759,6 +3006,11 @@ export interface components {
              */
             repeats: number;
         };
+        /**
+         * SampleTier
+         * @enum {string}
+         */
+        SampleTier: "generic" | "product" | "project" | "repo";
         /**
          * SchedulerExitReason
          * @enum {string}
@@ -2845,11 +3097,19 @@ export interface components {
             problem_input_uri: string;
             /** Product Id */
             product_id: string;
+            /** Project Id */
+            project_id?: string | null;
             /** Repeats */
             repeats: number;
+            /** Repo Id */
+            repo_id?: string | null;
             repro_env_meta?: components["schemas"]["ReproEnvMeta"] | null;
+            /** @default p1_core */
+            sample_grade: components["schemas"]["SampleGrade"];
             /** Sample Id */
             sample_id: string;
+            /** @default product */
+            sample_tier: components["schemas"]["SampleTier"];
             /** Sample Version */
             sample_version: number;
             /** Scoring Spec Json */
@@ -2871,6 +3131,159 @@ export interface components {
             /** Signal Tag */
             signal_tag: string;
         };
+        /** SkillDefinition */
+        SkillDefinition: {
+            /**
+             * Access Scope
+             * @default internal-public
+             */
+            access_scope: string;
+            /**
+             * Allowed Skips
+             * @default []
+             */
+            allowed_skips: string[];
+            /**
+             * Applicable Build Tools
+             * @default []
+             */
+            applicable_build_tools: string[];
+            /**
+             * Applicable Languages
+             * @default []
+             */
+            applicable_languages: string[];
+            /** Display Name */
+            display_name: string;
+            /** Enterprise Repo Id */
+            enterprise_repo_id?: string | null;
+            /** Eval Dir */
+            eval_dir?: string | null;
+            /** Git Repo Id */
+            git_repo_id: string;
+            /** Platform A Name */
+            platform_a_name: string;
+            /** Runtime Config Json */
+            runtime_config_json?: {
+                [key: string]: unknown;
+            };
+            /** Sealed Evidence Path */
+            sealed_evidence_path?: string | null;
+            /** Skill Dir */
+            skill_dir: string;
+            /**
+             * Skill Id
+             * @description One URL path segment. The names resolve, bindings, . and .. are reserved.
+             */
+            skill_id: string;
+            /** @default active */
+            status: components["schemas"]["SkillStatus"];
+            /** Supported Entry Scenarios */
+            supported_entry_scenarios: components["schemas"]["EntryScenario"][];
+            /** Verified Enterprise Ref */
+            verified_enterprise_ref?: string | null;
+            /** Verified Eval Ref */
+            verified_eval_ref?: string | null;
+            /**
+             * Verified Ref
+             * @default refs/bwd/seed
+             */
+            verified_ref: string;
+        };
+        /** SkillDetail */
+        SkillDetail: {
+            /**
+             * Access Scope
+             * @default internal-public
+             */
+            access_scope: string;
+            /**
+             * Allowed Skips
+             * @default []
+             */
+            allowed_skips: string[];
+            /**
+             * Applicable Build Tools
+             * @default []
+             */
+            applicable_build_tools: string[];
+            /**
+             * Applicable Languages
+             * @default []
+             */
+            applicable_languages: string[];
+            /** Bindings */
+            bindings: components["schemas"]["BindingView"][];
+            /** Display Name */
+            display_name: string;
+            /** Enterprise Repo Id */
+            enterprise_repo_id?: string | null;
+            /** Eval Dir */
+            eval_dir?: string | null;
+            /** Git Repo Id */
+            git_repo_id: string;
+            /** Platform A Name */
+            platform_a_name: string;
+            /** Runtime Config Json */
+            runtime_config_json?: {
+                [key: string]: unknown;
+            };
+            /** Sealed Evidence Path */
+            sealed_evidence_path?: string | null;
+            /** Skill Dir */
+            skill_dir: string;
+            /** Skill Id */
+            skill_id: string;
+            /** @default active */
+            status: components["schemas"]["SkillStatus"];
+            /** Supported Entry Scenarios */
+            supported_entry_scenarios: components["schemas"]["EntryScenario"][];
+            /** Verified Enterprise Ref */
+            verified_enterprise_ref?: string | null;
+            /** Verified Eval Ref */
+            verified_eval_ref?: string | null;
+            /**
+             * Verified Ref
+             * @default refs/bwd/seed
+             */
+            verified_ref: string;
+        };
+        /** SkillPatch */
+        SkillPatch: {
+            /** Access Scope */
+            access_scope?: string | null;
+            /** Allowed Skips */
+            allowed_skips?: string[] | null;
+            /** Applicable Build Tools */
+            applicable_build_tools?: string[] | null;
+            /** Applicable Languages */
+            applicable_languages?: string[] | null;
+            /** Display Name */
+            display_name?: string | null;
+            /** Enterprise Repo Id */
+            enterprise_repo_id?: string | null;
+            /** Eval Dir */
+            eval_dir?: string | null;
+            /** Git Repo Id */
+            git_repo_id?: string | null;
+            /** Runtime Config Json */
+            runtime_config_json?: {
+                [key: string]: unknown;
+            } | null;
+            /** Sealed Evidence Path */
+            sealed_evidence_path?: string | null;
+            /** Skill Dir */
+            skill_dir?: string | null;
+            status?: components["schemas"]["SkillStatus"] | null;
+            /** Supported Entry Scenarios */
+            supported_entry_scenarios?: components["schemas"]["EntryScenario"][] | null;
+            /** Verified Enterprise Ref */
+            verified_enterprise_ref?: string | null;
+            /** Verified Eval Ref */
+            verified_eval_ref?: string | null;
+            /** Verified Ref */
+            verified_ref?: string | null;
+        };
         /** SkillRef */
         SkillRef: {
             /** Enterprise Bundle Sha256 */
@@ -2885,10 +3298,76 @@ export interface components {
             };
         };
         /**
+         * SkillResolutionSource
+         * @enum {string}
+         */
+        SkillResolutionSource: "ba_explicit" | "binding_resolved" | "legacy_default";
+        /**
          * SkillRuntimeContext
          * @enum {string}
          */
         SkillRuntimeContext: "inline_ci_job" | "local_checkout" | "terminal_repair";
+        /**
+         * SkillStatus
+         * @enum {string}
+         */
+        SkillStatus: "active" | "archived";
+        /** SkillView */
+        SkillView: {
+            /**
+             * Access Scope
+             * @default internal-public
+             */
+            access_scope: string;
+            /**
+             * Allowed Skips
+             * @default []
+             */
+            allowed_skips: string[];
+            /**
+             * Applicable Build Tools
+             * @default []
+             */
+            applicable_build_tools: string[];
+            /**
+             * Applicable Languages
+             * @default []
+             */
+            applicable_languages: string[];
+            /** Display Name */
+            display_name: string;
+            /** Enterprise Repo Id */
+            enterprise_repo_id?: string | null;
+            /** Eval Dir */
+            eval_dir?: string | null;
+            /** Git Repo Id */
+            git_repo_id: string;
+            /** Platform A Name */
+            platform_a_name: string;
+            /** Runtime Config Json */
+            runtime_config_json?: {
+                [key: string]: unknown;
+            };
+            /** Sealed Evidence Path */
+            sealed_evidence_path?: string | null;
+            /** Skill Dir */
+            skill_dir: string;
+            /** Skill Id */
+            skill_id: string;
+            /** @default active */
+            status: components["schemas"]["SkillStatus"];
+            /** Supported Entry Scenarios */
+            supported_entry_scenarios: components["schemas"]["EntryScenario"][];
+            /** Verified Enterprise Ref */
+            verified_enterprise_ref?: string | null;
+            /** Verified Eval Ref */
+            verified_eval_ref?: string | null;
+            /**
+             * Verified Ref
+             * @default refs/bwd/seed
+             */
+            verified_ref: string;
+        };
         /** Snapshot */
         Snapshot: {
             build_status: components["schemas"]["KbSnapshotBuildStatus"];
@@ -2959,6 +3438,8 @@ export interface components {
             ba_source_id: string | null;
             /** Ba Updated At */
             ba_updated_at: string | null;
+            /** Binding Snapshot Ref */
+            binding_snapshot_ref: string | null;
             /** Bwd Snapshot Id */
             bwd_snapshot_id: string | null;
             /** Candidate Diff Uri */
@@ -2996,6 +3477,9 @@ export interface components {
             repro_env_meta: components["schemas"]["ReproEnvMeta"] | null;
             /** Signal Tags */
             signal_tags: string[];
+            /** Skill Id */
+            skill_id: string;
+            skill_resolution_source: components["schemas"]["SkillResolutionSource"];
             skill_runtime_context: components["schemas"]["SkillRuntimeContext"];
             /** Skill Version */
             skill_version: string;
@@ -3025,6 +3509,11 @@ export interface components {
         Verify: {
             /** Proposal Ids */
             proposal_ids: string[];
+            /**
+             * Skill Id
+             * @default ci-self-healing
+             */
+            skill_id: string;
         };
         /** VerifyRepro */
         VerifyRepro: {
@@ -3134,6 +3623,8 @@ export interface operations {
             query?: {
                 product_id?: string | null;
                 project_id?: string | null;
+                skill_id?: string | null;
+                entry_scenario?: components["schemas"]["EntryScenario"] | null;
                 limit?: number;
                 offset?: number;
                 release_id?: string | null;
@@ -6630,10 +7121,689 @@ export interface operations {
             };
         };
     };
+    listing_api_v1_skills_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SkillView"][];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    create_api_v1_skills_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SkillDefinition"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SkillDefinition"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    resolve_api_v1_skills_resolve_get: {
+        parameters: {
+            query: {
+                entry_scenario: components["schemas"]["EntryScenario"];
+                product_id?: string | null;
+                project_id?: string | null;
+                repo_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BindingView"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    detail_api_v1_skills__skill_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description One URL path segment. The names resolve, bindings, . and .. are reserved. */
+                skill_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SkillDetail"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    update_api_v1_skills__skill_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description One URL path segment. The names resolve, bindings, . and .. are reserved. */
+                skill_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SkillPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SkillView"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    bindings_api_v1_skills__skill_id__bindings_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description One URL path segment. The names resolve, bindings, . and .. are reserved. */
+                skill_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BindingView"][];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    create_binding_api_v1_skills__skill_id__bindings_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description One URL path segment. The names resolve, bindings, . and .. are reserved. */
+                skill_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BindingDefinition"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BindingView"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    update_binding_api_v1_skills__skill_id__bindings__binding_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description One URL path segment. The names resolve, bindings, . and .. are reserved. */
+                skill_id: string;
+                /** @description One URL path segment. The names resolve, bindings, . and .. are reserved. */
+                binding_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BindingPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BindingView"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
     audit_api_v1_workbench_audit_sample_get: {
         parameters: {
             query?: {
                 week_key?: string | null;
+                skill_id?: string;
             };
             header?: never;
             path?: never;
@@ -6714,7 +7884,9 @@ export interface operations {
     };
     grade_api_v1_workbench_audit_sample__card_id__post: {
         parameters: {
-            query?: never;
+            query?: {
+                skill_id?: string;
+            };
             header?: never;
             path: {
                 card_id: string;
@@ -6800,7 +7972,9 @@ export interface operations {
     };
     configs_api_v1_workbench_configs_get: {
         parameters: {
-            query?: never;
+            query?: {
+                skill_id?: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -6884,6 +8058,7 @@ export interface operations {
                 week_key?: string | null;
                 primary_category?: string | null;
                 release_id?: string | null;
+                skill_id?: string;
             };
             header?: never;
             path?: never;
@@ -6964,7 +8139,9 @@ export interface operations {
     };
     patterns_api_v1_workbench_patterns_get: {
         parameters: {
-            query?: never;
+            query?: {
+                skill_id?: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -7044,7 +8221,9 @@ export interface operations {
     };
     merge_api_v1_workbench_patterns_merge_post: {
         parameters: {
-            query?: never;
+            query?: {
+                skill_id?: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -7128,7 +8307,9 @@ export interface operations {
     };
     patch_api_v1_workbench_patterns__pattern_id__patch: {
         parameters: {
-            query?: never;
+            query?: {
+                skill_id?: string;
+            };
             header?: never;
             path: {
                 pattern_id: string;
@@ -7214,7 +8395,9 @@ export interface operations {
     };
     pipeline_api_v1_workbench_pipeline_run_post: {
         parameters: {
-            query?: never;
+            query?: {
+                skill_id?: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -7300,6 +8483,7 @@ export interface operations {
         parameters: {
             query?: {
                 week_key?: string | null;
+                skill_id?: string;
             };
             header?: never;
             path?: never;
@@ -7380,7 +8564,9 @@ export interface operations {
     };
     create_proposal_api_v1_workbench_proposals_post: {
         parameters: {
-            query?: never;
+            query?: {
+                skill_id?: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -7464,7 +8650,9 @@ export interface operations {
     };
     review_api_v1_workbench_proposals__proposal_id__review_post: {
         parameters: {
-            query?: never;
+            query?: {
+                skill_id?: string;
+            };
             header?: never;
             path: {
                 proposal_id: string;
@@ -7550,7 +8738,9 @@ export interface operations {
     };
     receipts_api_v1_workbench_s8b_receipts_get: {
         parameters: {
-            query?: never;
+            query?: {
+                skill_id?: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -7630,7 +8820,9 @@ export interface operations {
     };
     verify_api_v1_workbench_s8b_verify_post: {
         parameters: {
-            query?: never;
+            query?: {
+                skill_id?: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;

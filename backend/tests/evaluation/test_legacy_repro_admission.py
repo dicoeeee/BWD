@@ -23,6 +23,10 @@ def test_legacy_timestamp_requires_replay_of_exact_migration_baseline(
 ):
     engine, store, bucket = demo_targets
     key = "legacy-production"
+    from workbench_fixtures import task
+
+    with Session(engine) as db, db.begin():
+        task(db, "production-task")
     request = sample(key, source_task_id="production-task").model_dump(mode="json")
     if scenario == "wrong-command":
         request["repro_env_meta"]["repro_build_cmd"] = "gradle test"

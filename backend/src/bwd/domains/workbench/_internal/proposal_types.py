@@ -9,10 +9,10 @@ from bwd.kernel.enums import ExpectedDisposition, ExpectedRoute, ProposalStatus,
 from bwd.ports.common import Identifier, Record
 from bwd.ports.eval_service import SampleTagRule
 
-from .views import WeekKey
+from .views import WeekKey, WorkbenchWrite
 
 
-class ManualProposal(Record):
+class ManualProposal(WorkbenchWrite):
     target_repo: Identifier
     target_files: tuple[Identifier, ...] = Field(min_length=1)
     base_version: Identifier
@@ -42,7 +42,7 @@ class VersionPair(Record):
     candidate_sample_version: int = Field(ge=1)
 
 
-class Review(Record):
+class Review(WorkbenchWrite):
     action: Literal["approve", "edit", "reject"]
     expected_diff_sha256: Sha256 | None = None
     expected_s8a_receipt_id: str | None = None
@@ -102,6 +102,7 @@ class ProposalView(BaseModel):
 
 
 class Candidate(BaseModel):
+    skill_id: str
     receipt_id: str
     candidate_tag: str
     candidate_repo: str
@@ -121,9 +122,9 @@ class ConfigFile(BaseModel):
     content: str
 
 
-class Verify(Record):
+class Verify(WorkbenchWrite):
     proposal_ids: tuple[Identifier, ...] = Field(min_length=1)
 
 
-class PipelineRun(Record):
+class PipelineRun(WorkbenchWrite):
     week_key: WeekKey

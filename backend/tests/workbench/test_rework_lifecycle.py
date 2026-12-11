@@ -68,6 +68,7 @@ def test_rollback_restores_receipt_proposals_independently_of_current_pattern_ow
         for n, ids in [(1, ["alone", "old", "reissued"]), (2, ["new", "reissued"])]:
             db.add(
                 Release(
+                    skill_id="ci-self-healing",
                     release_id=f"R{n}",
                     release_kind="standard",
                     status="completed",

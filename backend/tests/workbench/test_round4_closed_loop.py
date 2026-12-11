@@ -23,6 +23,7 @@ def completed_release(engine, rid, candidate, activated):
     with Session(engine) as db, db.begin():
         db.add(
             Release(
+                skill_id="ci-self-healing",
                 release_id=rid,
                 release_kind="standard",
                 status="completed",

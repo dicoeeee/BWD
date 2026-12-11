@@ -148,6 +148,7 @@ def test_real_release_and_stale_rollback(engine, order):
             )
             db.add(
                 Release(
+                    skill_id="ci-self-healing",
                     release_id=f"R{n}",
                     release_kind="standard",
                     target_snapshot_id="S",

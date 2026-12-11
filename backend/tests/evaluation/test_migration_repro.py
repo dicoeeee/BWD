@@ -1,7 +1,7 @@
 """A production must-fix baseline carries the admission proof of its exact version."""
 
 import pytest
-from eval_fixtures import sample
+from eval_fixtures import REVIEWER, sample
 from sqlalchemy.orm import Session
 
 from bwd.adapters.mock.eval_service_mock import EvalServiceMock
@@ -33,7 +33,7 @@ def test_migrated_baseline_requires_version_specific_production_repro(
     base = sample(key, source_task_id="original-task")
     if scenario == "missing-meta":
         base = base.model_copy(update={"repro_env_meta": None})
-    baseline = service.upsert_sample(base)
+    baseline = service.upsert_sample(base, actor=REVIEWER)
     if scenario in ("verified", "different-version-verified", "historical-source-lost"):
         assert service.verify_sample_repro(key, baseline.sample_version).verified
     if scenario == "failed":
@@ -42,7 +42,7 @@ def test_migrated_baseline_requires_version_specific_production_repro(
         service.repro_failed = False
     if scenario in ("different-version-verified", "historical-source-lost"):
         baseline = service.upsert_sample(
-            sample(key, source_task_id="original-task", language="cpp")
+            sample(key, source_task_id="original-task", language="cpp"), actor=REVIEWER
         )
 
     candidate = service.upsert_sample(
@@ -52,7 +52,8 @@ def test_migrated_baseline_requires_version_specific_production_repro(
             expected_disposition="must_handoff_or_ban",
             expected_route="policy_ban",
             status="active",
-        )
+        ),
+        actor=REVIEWER,
     )
     # A passing check on the newer head must never authorize an older version.
     assert service.verify_sample_repro(key, candidate.sample_version).verified

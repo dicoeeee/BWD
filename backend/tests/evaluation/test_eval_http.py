@@ -28,7 +28,12 @@ def test_eval_routes_are_exported_and_mock_control_is_local():
 
 
 def test_eval_service_http_contract(verified_candidate, demo_targets, eval_client):
-    _, store, bucket = demo_targets
+    engine, store, bucket = demo_targets
+    from sqlalchemy.orm import Session
+    from workbench_fixtures import task
+
+    with Session(engine) as db, db.begin():
+        task(db, "task")
     from io import BytesIO
 
     log = b"$ mvn verify\nrelease version 17 not supported\nexit=1\n"

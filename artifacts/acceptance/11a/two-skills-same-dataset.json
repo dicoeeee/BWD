@@ -1,0 +1,685 @@
+{
+  "previews": {
+    "ci-self-healing": {
+      "method": "POST",
+      "url": "http://testserver/api/v1/eval/samples/query",
+      "request": {
+        "skill_id": "ci-self-healing",
+        "dataset_version": "all",
+        "is_standard_release": true
+      },
+      "status": 200,
+      "response": {
+        "deduped_samples": [
+          {
+            "sample_tier": "product",
+            "sample_grade": "p0_must_pass",
+            "project_id": null,
+            "repo_id": null,
+            "product_id": "alpha",
+            "language": "java",
+            "build_tool": "maven",
+            "eval_category_code": "build/dependency",
+            "difficulty": "medium",
+            "entry_scenario": "mr_pipeline",
+            "skill_runtime_context": "inline_ci_job",
+            "expected_disposition": "must_fix",
+            "expected_route": "standard_flow",
+            "is_must_pass": true,
+            "custom_tags": [
+              "smoke"
+            ],
+            "sample_id": "alpha-mr",
+            "lineage_id": "lin_unk_alpha-mr",
+            "source_task_id": null,
+            "split": "regression",
+            "avg_duration_min": 25.0,
+            "problem_input_uri": "s3://bwd-test-abce76417b064d5b81521a93ab6e0fd3/legacy_eval/inputs/sha256/2f4604f08cbbbef206cc5754b7e471fae2e7ba4ae6e88e9c773941a9366d2316",
+            "scoring_spec_json": {
+              "suite": [
+                "unit"
+              ],
+              "expected_route": "standard_flow",
+              "expected_disposition": "must_fix"
+            },
+            "repro_env_meta": {
+              "container_image_ref": "jdk11",
+              "repro_build_cmd": "mvn verify",
+              "expected_failure_fingerprint": "compiler",
+              "preexisting_dirty_files": []
+            },
+            "status": "active",
+            "sample_version": 1,
+            "content_sha256": "945b4d78a9cdca458e548f3c0f00befc10414b8158d133faa53303ac98e4c89b",
+            "repeats": 1
+          },
+          {
+            "sample_tier": "generic",
+            "sample_grade": "p0_must_pass",
+            "project_id": null,
+            "repo_id": null,
+            "product_id": "shared",
+            "language": "java",
+            "build_tool": "maven",
+            "eval_category_code": "build/dependency",
+            "difficulty": "medium",
+            "entry_scenario": "mr_pipeline",
+            "skill_runtime_context": "inline_ci_job",
+            "expected_disposition": "must_fix",
+            "expected_route": "standard_flow",
+            "is_must_pass": true,
+            "custom_tags": [
+              "smoke"
+            ],
+            "sample_id": "generic",
+            "lineage_id": "lin_unk_generic",
+            "source_task_id": null,
+            "split": "regression",
+            "avg_duration_min": 25.0,
+            "problem_input_uri": "s3://bwd-test-abce76417b064d5b81521a93ab6e0fd3/legacy_eval/inputs/sha256/2f4604f08cbbbef206cc5754b7e471fae2e7ba4ae6e88e9c773941a9366d2316",
+            "scoring_spec_json": {
+              "suite": [
+                "unit"
+              ],
+              "expected_route": "standard_flow",
+              "expected_disposition": "must_fix"
+            },
+            "repro_env_meta": {
+              "container_image_ref": "jdk11",
+              "repro_build_cmd": "mvn verify",
+              "expected_failure_fingerprint": "compiler",
+              "preexisting_dirty_files": []
+            },
+            "status": "active",
+            "sample_version": 1,
+            "content_sha256": "265aca2638ca4cc789083ddb3484c6b0e6dc78ae37917e0d41df817d264b9d5b",
+            "repeats": 1
+          }
+        ],
+        "dimension_distribution": {
+          "sample_tier": {
+            "product": 1,
+            "generic": 1
+          },
+          "sample_grade": {
+            "p0_must_pass": 2
+          },
+          "project_id": {
+            "None": 2
+          },
+          "repo_id": {
+            "None": 2
+          },
+          "product_id": {
+            "alpha": 1,
+            "shared": 1
+          },
+          "language": {
+            "java": 2
+          },
+          "build_tool": {
+            "maven": 2
+          },
+          "eval_category_code": {
+            "build/dependency": 2
+          },
+          "difficulty": {
+            "medium": 2
+          },
+          "entry_scenario": {
+            "mr_pipeline": 2
+          },
+          "skill_runtime_context": {
+            "inline_ci_job": 2
+          },
+          "expected_disposition": {
+            "must_fix": 2
+          },
+          "expected_route": {
+            "standard_flow": 2
+          },
+          "is_must_pass": {
+            "true": 2
+          },
+          "custom_tags": {
+            "smoke": 2
+          },
+          "status": {
+            "active": 2
+          }
+        },
+        "paired_runs": 2,
+        "total_executions": 4,
+        "estimated_container_hours": 1.6666666666666667,
+        "available_concurrency": 4,
+        "estimated_p95_minutes": 30,
+        "p95_estimation_basis": "heuristic_from_avg"
+      }
+    },
+    "alpha-version": {
+      "method": "POST",
+      "url": "http://testserver/api/v1/eval/samples/query",
+      "request": {
+        "skill_id": "alpha-version",
+        "dataset_version": "all",
+        "is_standard_release": true
+      },
+      "status": 200,
+      "response": {
+        "deduped_samples": [
+          {
+            "sample_tier": "product",
+            "sample_grade": "p0_must_pass",
+            "project_id": null,
+            "repo_id": null,
+            "product_id": "alpha",
+            "language": "java",
+            "build_tool": "maven",
+            "eval_category_code": "build/dependency",
+            "difficulty": "medium",
+            "entry_scenario": "version_pipeline",
+            "skill_runtime_context": "inline_ci_job",
+            "expected_disposition": "must_fix",
+            "expected_route": "standard_flow",
+            "is_must_pass": true,
+            "custom_tags": [
+              "smoke"
+            ],
+            "sample_id": "ancestor",
+            "lineage_id": "lin_unk_ancestor",
+            "source_task_id": null,
+            "split": "regression",
+            "avg_duration_min": 25.0,
+            "problem_input_uri": "s3://bwd-test-abce76417b064d5b81521a93ab6e0fd3/legacy_eval/inputs/sha256/2f4604f08cbbbef206cc5754b7e471fae2e7ba4ae6e88e9c773941a9366d2316",
+            "scoring_spec_json": {
+              "suite": [
+                "unit"
+              ],
+              "expected_route": "standard_flow",
+              "expected_disposition": "must_fix"
+            },
+            "repro_env_meta": {
+              "container_image_ref": "jdk11",
+              "repro_build_cmd": "mvn verify",
+              "expected_failure_fingerprint": "compiler",
+              "preexisting_dirty_files": []
+            },
+            "status": "active",
+            "sample_version": 1,
+            "content_sha256": "a1093b6018ae3d3ab608ec601261733f7e3ef7720357d08a2409b12b6532adb1",
+            "repeats": 1
+          },
+          {
+            "sample_tier": "generic",
+            "sample_grade": "p0_must_pass",
+            "project_id": null,
+            "repo_id": null,
+            "product_id": "shared",
+            "language": "java",
+            "build_tool": "maven",
+            "eval_category_code": "build/dependency",
+            "difficulty": "medium",
+            "entry_scenario": "mr_pipeline",
+            "skill_runtime_context": "inline_ci_job",
+            "expected_disposition": "must_fix",
+            "expected_route": "standard_flow",
+            "is_must_pass": true,
+            "custom_tags": [
+              "smoke"
+            ],
+            "sample_id": "generic",
+            "lineage_id": "lin_unk_generic",
+            "source_task_id": null,
+            "split": "regression",
+            "avg_duration_min": 25.0,
+            "problem_input_uri": "s3://bwd-test-abce76417b064d5b81521a93ab6e0fd3/legacy_eval/inputs/sha256/2f4604f08cbbbef206cc5754b7e471fae2e7ba4ae6e88e9c773941a9366d2316",
+            "scoring_spec_json": {
+              "suite": [
+                "unit"
+              ],
+              "expected_route": "standard_flow",
+              "expected_disposition": "must_fix"
+            },
+            "repro_env_meta": {
+              "container_image_ref": "jdk11",
+              "repro_build_cmd": "mvn verify",
+              "expected_failure_fingerprint": "compiler",
+              "preexisting_dirty_files": []
+            },
+            "status": "active",
+            "sample_version": 1,
+            "content_sha256": "265aca2638ca4cc789083ddb3484c6b0e6dc78ae37917e0d41df817d264b9d5b",
+            "repeats": 1
+          },
+          {
+            "sample_tier": "repo",
+            "sample_grade": "p1_core",
+            "project_id": "core",
+            "repo_id": "r",
+            "product_id": "alpha",
+            "language": "java",
+            "build_tool": "maven",
+            "eval_category_code": "build/dependency",
+            "difficulty": "medium",
+            "entry_scenario": "version_pipeline",
+            "skill_runtime_context": "inline_ci_job",
+            "expected_disposition": "must_fix",
+            "expected_route": "standard_flow",
+            "is_must_pass": false,
+            "custom_tags": [
+              "smoke"
+            ],
+            "sample_id": "ordinary",
+            "lineage_id": "lin_unk_ordinary",
+            "source_task_id": null,
+            "split": "regression",
+            "avg_duration_min": 25.0,
+            "problem_input_uri": "s3://bwd-test-abce76417b064d5b81521a93ab6e0fd3/legacy_eval/inputs/sha256/2f4604f08cbbbef206cc5754b7e471fae2e7ba4ae6e88e9c773941a9366d2316",
+            "scoring_spec_json": {
+              "suite": [
+                "unit"
+              ],
+              "expected_route": "standard_flow",
+              "expected_disposition": "must_fix"
+            },
+            "repro_env_meta": {
+              "container_image_ref": "jdk11",
+              "repro_build_cmd": "mvn verify",
+              "expected_failure_fingerprint": "compiler",
+              "preexisting_dirty_files": []
+            },
+            "status": "active",
+            "sample_version": 1,
+            "content_sha256": "6834894845f5619be771ea1adad99eb91edcb863e0f0b575f1d9927118041d4b",
+            "repeats": 1
+          },
+          {
+            "sample_tier": "project",
+            "sample_grade": "p0_must_pass",
+            "project_id": "core",
+            "repo_id": null,
+            "product_id": "alpha",
+            "language": "java",
+            "build_tool": "maven",
+            "eval_category_code": "build/dependency",
+            "difficulty": "medium",
+            "entry_scenario": "version_pipeline",
+            "skill_runtime_context": "inline_ci_job",
+            "expected_disposition": "must_fix",
+            "expected_route": "standard_flow",
+            "is_must_pass": true,
+            "custom_tags": [
+              "smoke"
+            ],
+            "sample_id": "project-ancestor",
+            "lineage_id": "lin_unk_project-ancestor",
+            "source_task_id": null,
+            "split": "regression",
+            "avg_duration_min": 25.0,
+            "problem_input_uri": "s3://bwd-test-abce76417b064d5b81521a93ab6e0fd3/legacy_eval/inputs/sha256/2f4604f08cbbbef206cc5754b7e471fae2e7ba4ae6e88e9c773941a9366d2316",
+            "scoring_spec_json": {
+              "suite": [
+                "unit"
+              ],
+              "expected_route": "standard_flow",
+              "expected_disposition": "must_fix"
+            },
+            "repro_env_meta": {
+              "container_image_ref": "jdk11",
+              "repro_build_cmd": "mvn verify",
+              "expected_failure_fingerprint": "compiler",
+              "preexisting_dirty_files": []
+            },
+            "status": "active",
+            "sample_version": 1,
+            "content_sha256": "a510134575cc4c20f7475211eac378f1dc9ab35f2af9aea49176ae2e3192e479",
+            "repeats": 1
+          }
+        ],
+        "dimension_distribution": {
+          "sample_tier": {
+            "product": 1,
+            "generic": 1,
+            "repo": 1,
+            "project": 1
+          },
+          "sample_grade": {
+            "p0_must_pass": 3,
+            "p1_core": 1
+          },
+          "project_id": {
+            "None": 2,
+            "core": 2
+          },
+          "repo_id": {
+            "None": 3,
+            "r": 1
+          },
+          "product_id": {
+            "alpha": 3,
+            "shared": 1
+          },
+          "language": {
+            "java": 4
+          },
+          "build_tool": {
+            "maven": 4
+          },
+          "eval_category_code": {
+            "build/dependency": 4
+          },
+          "difficulty": {
+            "medium": 4
+          },
+          "entry_scenario": {
+            "version_pipeline": 3,
+            "mr_pipeline": 1
+          },
+          "skill_runtime_context": {
+            "inline_ci_job": 4
+          },
+          "expected_disposition": {
+            "must_fix": 4
+          },
+          "expected_route": {
+            "standard_flow": 4
+          },
+          "is_must_pass": {
+            "true": 3,
+            "false": 1
+          },
+          "custom_tags": {
+            "smoke": 4
+          },
+          "status": {
+            "active": 4
+          }
+        },
+        "paired_runs": 4,
+        "total_executions": 8,
+        "estimated_container_hours": 3.3333333333333335,
+        "available_concurrency": 4,
+        "estimated_p95_minutes": 60,
+        "p95_estimation_basis": "heuristic_from_avg"
+      }
+    }
+  },
+  "submit": {
+    "method": "POST",
+    "url": "http://testserver/api/v1/eval/batches",
+    "request": {
+      "dataset_version": "all",
+      "dataset_manifest_sha256": "6fb8356a10b57ca7f0f75b615f6acf89db54cebdeb3e1d9e5b3a4e72f1a62f6f",
+      "batch_run_id": "standard",
+      "optimization_goal": "efficiency",
+      "gate_rule_version": "v1",
+      "baseline_skill_ref": {
+        "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+        "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+      },
+      "skill_id": "ci-self-healing",
+      "s8b_receipt_id": "s8-463a0cab74794ac88a8c0894cca31ea5",
+      "candidate_skill_ref": {
+        "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+        "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+      },
+      "candidate_snapshot_id": "kb-2aceda53d8d86d98b0910987531b3b0d4db6e0729e7dd3ef59c4d40a5ec76072"
+    },
+    "status": 200,
+    "response": {
+      "skill_id": "ci-self-healing",
+      "batch_run_id": "standard",
+      "dataset_version": "all",
+      "is_standard_release": true,
+      "optimization_goal": "efficiency",
+      "baseline_snapshot_id": null,
+      "candidate_snapshot_id": "kb-2aceda53d8d86d98b0910987531b3b0d4db6e0729e7dd3ef59c4d40a5ec76072",
+      "s8b_receipt_id": "s8-463a0cab74794ac88a8c0894cca31ea5",
+      "s8b_passed": true,
+      "s8b_generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+      "s8b_enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122",
+      "gate_rule_version": "v1",
+      "selection_policy_json": {
+        "skill_id": "ci-self-healing",
+        "target_refs": [
+          {
+            "sample_id": "alpha-mr",
+            "sample_version": 1
+          },
+          {
+            "sample_id": "generic",
+            "sample_version": 1
+          }
+        ],
+        "binding_digest": "6e4ab403becf7196065aa77258e3423c6fe3d034a420642599a44e4be5ef883f",
+        "migration_refs": [],
+        "policy_version": "v2",
+        "cross_scenario_refs": [],
+        "required_scoped_p0_refs": [
+          {
+            "sample_id": "alpha-mr",
+            "sample_version": 1
+          }
+        ],
+        "required_generic_p0_refs": [
+          {
+            "sample_id": "generic",
+            "sample_version": 1
+          }
+        ],
+        "supported_entry_scenarios": [
+          "mr_pipeline",
+          "local_compile",
+          "local_log_download"
+        ]
+      },
+      "dataset_manifest_sha256": "6fb8356a10b57ca7f0f75b615f6acf89db54cebdeb3e1d9e5b3a4e72f1a62f6f",
+      "baseline_skill_ref": {
+        "model_id": null,
+        "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+        "skill_download_config": {},
+        "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+      },
+      "candidate_skill_ref": {
+        "model_id": null,
+        "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+        "skill_download_config": {
+          "candidate_tag": "candidate-s8-463a0cab74794ac88a8c0894cca31ea5"
+        },
+        "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+      },
+      "tag_query_rules": [
+        {
+          "filters": {},
+          "repeats": 1
+        }
+      ],
+      "frozen_samples": [
+        {
+          "sample_id": "alpha-mr",
+          "baseline_sample_version": 1,
+          "candidate_sample_version": 1,
+          "repeats": 1,
+          "is_policy_migrated": false,
+          "is_must_pass": true,
+          "sample_tier": "product",
+          "sample_grade": "p0_must_pass",
+          "entry_scenario": "mr_pipeline",
+          "inclusion_reasons": [
+            "target",
+            "scoped_p0"
+          ],
+          "product_id": "alpha",
+          "baseline_product_id": "alpha"
+        },
+        {
+          "sample_id": "generic",
+          "baseline_sample_version": 1,
+          "candidate_sample_version": 1,
+          "repeats": 1,
+          "is_policy_migrated": false,
+          "is_must_pass": true,
+          "sample_tier": "generic",
+          "sample_grade": "p0_must_pass",
+          "entry_scenario": "mr_pipeline",
+          "inclusion_reasons": [
+            "target",
+            "generic_p0"
+          ],
+          "product_id": "shared",
+          "baseline_product_id": "shared"
+        }
+      ],
+      "paired_runs": 2,
+      "total_executions": 4,
+      "estimated_container_hours": 1.6666666666666667,
+      "available_concurrency": 4,
+      "estimated_p95_minutes": 30,
+      "p95_estimation_basis": "heuristic_from_avg",
+      "gate_status": "BLOCK",
+      "gate_report_json": {
+        "planned_pairs": 2,
+        "effective_pairs": 0,
+        "excluded_pair_count": 2,
+        "excluded_pairs": {
+          "UNVERIFIED": 2
+        },
+        "infra_by_arm": {
+          "baseline": {
+            "errors": 0,
+            "attempts": 2
+          },
+          "candidate": {
+            "errors": 0,
+            "attempts": 2
+          }
+        },
+        "gate_rule_version": "v1",
+        "tolerances": {
+          "minimum_pairs": 1,
+          "minimum_target_fraction": 0.5,
+          "regression_points": 0.0,
+          "efficiency_drop": 0.1,
+          "cost_growth": 0.1
+        },
+        "optimization_goal": "efficiency",
+        "target_planned_pairs": 2,
+        "target_effective_pairs": 0,
+        "replay": {
+          "both_known": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "candidate_only_known": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "baseline_only_known": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "both_novel": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "source_unknown": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          }
+        },
+        "target_by_disposition": {
+          "must_fix": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "must_handoff_or_ban": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          }
+        },
+        "slices": {},
+        "uncovered_slices": [
+          "local_compile",
+          "local_log_download"
+        ],
+        "policy_migrations": [],
+        "cost_means": {},
+        "target_cost_means": {},
+        "tier_breakdown": {
+          "generic": {
+            "required": 1,
+            "passed": 1
+          },
+          "scoped": {
+            "required": 1,
+            "passed": 1
+          },
+          "entry_pass_counts": {
+            "mr_pipeline": 2,
+            "local_compile": 0,
+            "local_log_download": 0
+          },
+          "not_applicable": [
+            "version_pipeline"
+          ]
+        },
+        "gate_reasons": [
+          {
+            "status": "BLOCK",
+            "code": "NO_PASSING_ENTRY",
+            "ref": "local_compile"
+          },
+          {
+            "status": "BLOCK",
+            "code": "NO_PASSING_ENTRY",
+            "ref": "local_log_download"
+          },
+          {
+            "status": "INCONCLUSIVE",
+            "code": "INSUFFICIENT_TARGET_PAIRS",
+            "ref": ""
+          },
+          {
+            "status": "INCONCLUSIVE",
+            "code": "UNVERIFIED_ATTEMPT",
+            "ref": "alpha-mr/1/baseline"
+          },
+          {
+            "status": "INCONCLUSIVE",
+            "code": "UNVERIFIED_ATTEMPT",
+            "ref": "generic/1/baseline"
+          },
+          {
+            "status": "INCONCLUSIVE",
+            "code": "VERDICT_EVIDENCE",
+            "ref": "1155501a-a1f1-453f-b681-b9abe5cca7e5"
+          },
+          {
+            "status": "INCONCLUSIVE",
+            "code": "VERDICT_EVIDENCE",
+            "ref": "b9015c6e-ae40-4839-a9a6-7ab6b4f30d19"
+          },
+          {
+            "status": "INCONCLUSIVE",
+            "code": "VERSION_MISMATCH",
+            "ref": "1155501a-a1f1-453f-b681-b9abe5cca7e5"
+          },
+          {
+            "status": "INCONCLUSIVE",
+            "code": "VERSION_MISMATCH",
+            "ref": "b9015c6e-ae40-4839-a9a6-7ab6b4f30d19"
+          }
+        ]
+      },
+      "created_at": "2026-12-10T08:26:24.859363Z",
+      "completed_at": "2026-12-10T08:26:25.176741Z"
+    }
+  }
+}

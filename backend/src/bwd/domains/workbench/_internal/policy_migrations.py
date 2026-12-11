@@ -6,11 +6,13 @@ from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from bwd.domains.evaluation.facade import skill_sample_pool
 from bwd.kernel.enums import ExpectedDisposition, ExpectedRoute
 from bwd.kernel.errors import ConflictError, NotFoundError
 from bwd.kernel.models import HealingTask, ImprovementProposal
+from bwd.kernel.skills import DEFAULT_SKILL
 from bwd.ports.common import JsonObject
-from bwd.ports.eval_service import EvalSampleVersionRecord, EvalServicePort, SampleTagQueryRequest
+from bwd.ports.eval_service import EvalSampleVersionRecord, EvalServicePort
 
 from . import s8_checks as sc
 from .proposal_types import Migration, VersionPair
@@ -62,6 +64,8 @@ def _project(sample: EvalSampleVersionRecord, tasks: dict[str, Project]) -> Scop
     if sample.source_task_id:
         project = tasks.get(sample.source_task_id)
         return project if project and project[0] == sample.product_id else None
+    if sample.project_id is not None:
+        return sample.product_id, sample.project_id
     # Curated fixtures carry their project in scoring metadata. Production scope is collector-owned.
     scoring = sample.scoring_spec_json
     name = scoring.get("project_id", scoring.get("project", scoring.get("module")))
@@ -105,7 +109,7 @@ def plan(
         for code in before.codes(scope) | after.codes(scope)
     ):
         return False, {}
-    samples = service.query_samples(SampleTagQueryRequest()).deduped_samples
+    samples = skill_sample_pool(db, service, DEFAULT_SKILL)
     sources = {s.source_task_id for s in samples if s.source_task_id}
     tasks = (
         {
@@ -113,7 +117,9 @@ def plan(
             for key, product, project in db.execute(
                 select(
                     HealingTask.healing_task_id, HealingTask.product_id, HealingTask.project_id
-                ).where(HealingTask.healing_task_id.in_(sources))
+                ).where(
+                    HealingTask.healing_task_id.in_(sources), HealingTask.skill_id == DEFAULT_SKILL
+                )
             )
         }
         if sources

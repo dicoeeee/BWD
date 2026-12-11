@@ -13,6 +13,10 @@ API = "/api/v1/eval"
 @pytest.mark.parametrize("status", ["excluded", "suspect_defect"])
 def test_status_patch_and_lists_share_recovered_source(eval_client, engine, status):
     key = "production"
+    from workbench_fixtures import task
+
+    with Session(engine) as db, db.begin():
+        task(db, "original-task")
     original = sample(key, source_task_id="original-task")
     assert eval_client.post(f"{API}/samples", json=original.model_dump(mode="json")).is_success
     changed = eval_client.patch(f"{API}/samples/{key}", json={"language": "cpp"})

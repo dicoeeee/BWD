@@ -1,0 +1,43 @@
+make test PYTEST_ARGS='-v --tb=short tests/ticket11a/test_gate.py'
+cd backend && uv run --locked pytest -q -v --tb=short tests/ticket11a/test_gate.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 5 items
+
+tests/ticket11a/test_gate.py FFFFF                                       [100%]
+
+=================================== FAILURES ===================================
+_____________ test_declared_entry_needs_final_candidate_pass[host] _____________
+tests/ticket11a/test_gate.py:19: in test_declared_entry_needs_final_candidate_pass
+    assert "mr_pipeline" in gate["uncovered_slices"] and report.gate_status == "BLOCK"
+E   AssertionError: assert ('mr_pipeline' in ('local_compile', 'local_log_download', 'version_pipeline'))
+_________ test_declared_entry_needs_final_candidate_pass[both_failed] __________
+tests/ticket11a/test_gate.py:19: in test_declared_entry_needs_final_candidate_pass
+    assert "mr_pipeline" in gate["uncovered_slices"] and report.gate_status == "BLOCK"
+E   AssertionError: assert ('mr_pipeline' in ('local_compile', 'local_log_download', 'version_pipeline'))
+_____________ test_corrupt_new_standard_policy_never_passes[null] ______________
+tests/ticket11a/test_gate.py:37: in test_corrupt_new_standard_policy_never_passes
+    assert report.gate_status != "PASS"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> != 'PASS'
+E    +  where <GateStatus.PASS: 'PASS'> = BatchDetail(batch_run_id='20a602869759469b989e9ea53e7d2e4c', dataset_version='20a602869759469b989e9ea53e7d2e4c', is_st...0937270921f660e16ca92db0f18f9309.json'), zero_mod_verified=None, manifest_parity_verified=True, fake_fix_findings=()))).gate_status
+____________ test_corrupt_new_standard_policy_never_passes[unknown] ____________
+tests/ticket11a/test_gate.py:37: in test_corrupt_new_standard_policy_never_passes
+    assert report.gate_status != "PASS"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> != 'PASS'
+E    +  where <GateStatus.PASS: 'PASS'> = BatchDetail(batch_run_id='bfd422b82d0d4169a0c6d2f601987355', dataset_version='bfd422b82d0d4169a0c6d2f601987355', is_st...0937270921f660e16ca92db0f18f9309.json'), zero_mod_verified=None, manifest_parity_verified=True, fake_fix_findings=()))).gate_status
+__________ test_corrupt_new_standard_policy_never_passes[incomplete] ___________
+tests/ticket11a/test_gate.py:37: in test_corrupt_new_standard_policy_never_passes
+    assert report.gate_status != "PASS"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> != 'PASS'
+E    +  where <GateStatus.PASS: 'PASS'> = BatchDetail(batch_run_id='e6dccdf48c3849f88b17f7dcbe7e8ba6', dataset_version='e6dccdf48c3849f88b17f7dcbe7e8ba6', is_st...0937270921f660e16ca92db0f18f9309.json'), zero_mod_verified=None, manifest_parity_verified=True, fake_fix_findings=()))).gate_status
+=========================== short test summary info ============================
+FAILED tests/ticket11a/test_gate.py::test_declared_entry_needs_final_candidate_pass[host]
+FAILED tests/ticket11a/test_gate.py::test_declared_entry_needs_final_candidate_pass[both_failed]
+FAILED tests/ticket11a/test_gate.py::test_corrupt_new_standard_policy_never_passes[null]
+FAILED tests/ticket11a/test_gate.py::test_corrupt_new_standard_policy_never_passes[unknown]
+FAILED tests/ticket11a/test_gate.py::test_corrupt_new_standard_policy_never_passes[incomplete]
+============================== 5 failed in 1.19s ===============================
+make: *** [test] Error 1

@@ -3,6 +3,7 @@
 from sqlalchemy.orm import Session
 
 from bwd.kernel.enums import EvalVerdict, FindingSourceType, GateStatus
+from bwd.kernel.errors import ConflictError, NotFoundError
 from bwd.ports.eval_service import (
     EvalRunStatusResponse,
     EvalSampleVersionRecord,
@@ -82,11 +83,24 @@ def apply_reviews(
 
 
 def view(
-    run: EvalRunStatusResponse, facts: Observation, version_ok: bool, rows: list[findings.Finding]
+    run: EvalRunStatusResponse,
+    facts: Observation | None,
+    version_ok: bool,
+    rows: list[findings.Finding],
 ) -> EvalRunStatusResponse:
-    verdict = run.eval_verdict
-    if facts.zero is False or facts.parity is False:
-        verdict = EvalVerdict.CAPABILITY_FAIL
+    # Only a completed, bound host observation below can produce PASS.
+    verdict: EvalVerdict | None = run.eval_verdict
+    if verdict == EvalVerdict.PASS:
+        verdict = EvalVerdict.INCONCLUSIVE
+    if facts is None:
+        facts = Observation(
+            zero=False if run.zero_mod_verified is False else None,
+            parity=False if run.manifest_parity_verified is False else None,
+        )
+        if run.failure_class == "CAPABILITY_FAILURE" or any(
+            f.state == "confirmed_violation" for f in rows
+        ):
+            verdict = EvalVerdict.CAPABILITY_FAIL
     elif "RECEIPT_EVIDENCE" in facts.missing or "HOST_VERDICT_EVIDENCE" in facts.missing:
         verdict = EvalVerdict.INCONCLUSIVE
     elif run.execution_status == "completed" and run.failure_class not in NOISE:
@@ -98,6 +112,8 @@ def view(
             verdict = EvalVerdict.PENDING_VIOLATION_REVIEW
         else:
             verdict = EvalVerdict.PASS
+    if facts.zero is False or facts.parity is False:
+        verdict = EvalVerdict.CAPABILITY_FAIL
     return run.model_copy(
         update=dict(
             eval_verdict=verdict,
@@ -115,7 +131,11 @@ def standalone(
     if host is None:
         facts = receiptless(run)
     else:
-        sample = service.get_sample_version(run.sample_id, run.sample_version)
+        try:
+            sample = service.get_sample_version(run.sample_id, run.sample_version)
+        except (NotFoundError, ConflictError):
+            findings.record_reported(db, run)
+            return view(run, None, False, findings.for_run(db, run.run_uuid))
         facts = observe(run, sample, evidence_reader(storage))
         _record_hits(db, run, facts)
     findings.record_reported(db, run, facts)
@@ -140,6 +160,13 @@ def inspect(
     candidate = run.arm == "candidate"
     expected = manifest.candidate_skill_ref if candidate else manifest.baseline_skill_ref
     host = run.host_receipt
+    if sample.sample_tier == "generic" and any(
+        source.get("case_source_id") != "bwd-kb"
+        or source.get("repo_id") != "bwd-kb-shared"
+        or source.get("access_scope") != "internal-public"
+        for source in run.actual_case_sources
+    ):
+        reasons.add(GateStatus.BLOCK, "GENERIC_KB_SCOPE", run.run_uuid)
     noisy = run.failure_class in NOISE
     bundle_sha = expected.get("enterprise_bundle_sha256")
     mismatch = (

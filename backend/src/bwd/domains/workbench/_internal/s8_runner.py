@@ -15,12 +15,14 @@ from bwd.domains.kb.facade import (
     file_access_scopes,
     validate_commits,
 )
+from bwd.kernel import skill_queries
 from bwd.kernel.digests import compute_tree_digest
 from bwd.kernel.errors import ConflictError, NotFoundError
 from bwd.kernel.models import ImprovementProposal, KbSnapshot, S8CheckReceipt, SyncCursor
 from bwd.kernel.settings import Settings
+from bwd.kernel.skills import DEFAULT_SKILL
 from bwd.ports.eval_service import EvalServicePort
-from bwd.ports.skill_harness import SkillEvalHarnessPort
+from bwd.ports.skill_harness import SkillEvalHarnessPort, SkillPathCheck
 
 from . import policy_migrations, s8_offline
 from . import s8_checks as sc
@@ -43,9 +45,17 @@ class S8Runner:
         kb: KnowledgeBase,
         harness: SkillEvalHarnessPort,
         samples: EvalServicePort,
+        check_paths: SkillPathCheck,
     ):
         self.config, self.kb, self.git = settings, kb, kb.git
         self.harness, self.samples = harness, samples
+        self.check_paths = check_paths
+
+    def require_suite(self, db: Session) -> None:
+        skill = skill_queries.skill(db, DEFAULT_SKILL)
+        if skill.eval_dir is None:
+            raise ConflictError("S8b requires a registered offline suite")
+        self.check_paths(skill)
 
     def enterprise_pin(self, skill_commit: str) -> str:
         cfg = self.config
@@ -72,6 +82,8 @@ class S8Runner:
         receipt_id: str | None = None,
     ) -> S8CheckReceipt:
         cfg, git = self.config, self.git
+        if any(row.skill_id != DEFAULT_SKILL for row in rows):
+            raise ConflictError("S8 is enabled only for the default Skill")
         generic_id, enterprise_id = cfg.s8_generic_repo, cfg.s8_enterprise_repo
         key = receipt_id or "s8-" + uuid4().hex
         pin = git.resolve_commit(generic_id, cfg.s8_verified_ref)
@@ -81,6 +93,7 @@ class S8Runner:
             else pin
         )
         r = S8CheckReceipt(
+            skill_id=DEFAULT_SKILL,
             receipt_id=key,
             stage="s8b" if merged else "s8a",
             cache_reused=False,
@@ -126,7 +139,11 @@ class S8Runner:
                     repo, base = meta["target_repo"], meta["base_version"]
                     if merged:
                         proof = db.get(S8CheckReceipt, row.s8a_receipt_id)
-                        if not proof or proof.verified_baseline_json != r.verified_baseline_json:
+                        if (
+                            not proof
+                            or proof.skill_id != row.skill_id
+                            or proof.verified_baseline_json != r.verified_baseline_json
+                        ):
                             raise ConflictError("Verified baseline changed since S8a approval")
                     if (merged or repo == enterprise_id) and pins[repo] != base:
                         raise ConflictError(

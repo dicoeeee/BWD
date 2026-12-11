@@ -22,8 +22,11 @@ from bwd.ports.eval_service import (
     EvalServicePort,
     SampleTagQueryRequest,
     SampleTagRule,
+    SampleWriteScope,
 )
 from bwd.ports.storage import ObjectStoragePort
+
+REVIEWER = SampleWriteScope(is_bwd_reviewer=True)
 
 DATASET = "ds-v1.0"
 BUILD_TOOLS = {"java": "maven", "cpp": "cmake", "python": "uv", "go": "go"}
@@ -138,7 +141,8 @@ def seed_eval(
                     status,
                     storage,
                     cross_scenario_tag,
-                )
+                ),
+                actor=REVIEWER,
             )
     if release is None:
         release = service.freeze_dataset_release(

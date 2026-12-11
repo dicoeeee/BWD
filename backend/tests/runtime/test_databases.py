@@ -36,9 +36,18 @@ def test_cloned_database_is_empty_at_head_and_isolated(
             for table in inspect(conn).get_table_names(schema=schema)
             if table != "alembic_version"
         ]
-        assert Counter(schema for schema, _ in tables) == {"public": 23, "legacy_eval": 4}
+        assert Counter(schema for schema, _ in tables) == {"public": 25, "legacy_eval": 4}
         for table in Base.metadata.sorted_tables:
-            assert not conn.scalar(select(select(table).exists())), table.fullname
+            if table.name == "skills":
+                assert conn.execute(select(table.c.skill_id)).scalars().all() == ["ci-self-healing"]
+            elif table.name == "skill_bindings":
+                assert sorted(conn.execute(select(table.c.entry_scenario)).scalars()) == [
+                    "local_compile",
+                    "local_log_download",
+                    "mr_pipeline",
+                ]
+            else:
+                assert not conn.scalar(select(select(table).exists())), table.fullname
         extensions = conn.exec_driver_sql("SELECT extname FROM pg_extension").scalars()
         assert {"vector", "pg_trgm"} <= set(extensions)
         conn.exec_driver_sql("INSERT INTO sync_cursors (job_name, cursor) VALUES ('copy-a', '1')")

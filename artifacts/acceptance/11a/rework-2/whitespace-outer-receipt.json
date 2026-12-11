@@ -1,0 +1,39 @@
+{
+  "first": [
+    "A",
+    "success",
+    [
+      "MANIFEST_ERROR",
+      "SINGLE_ROUND_CLEAN_PASS"
+    ]
+  ],
+  "cleared": [
+    null,
+    null,
+    [
+      "MANIFEST_ERROR"
+    ]
+  ],
+  "stale": [
+    null,
+    null,
+    [
+      "MANIFEST_ERROR"
+    ]
+  ],
+  "sparse": [
+    null,
+    null,
+    [
+      "MANIFEST_ERROR"
+    ]
+  ],
+  "renewed": [
+    "B",
+    "success",
+    [
+      "MANIFEST_ERROR",
+      "SINGLE_ROUND_CLEAN_PASS"
+    ]
+  ]
+}

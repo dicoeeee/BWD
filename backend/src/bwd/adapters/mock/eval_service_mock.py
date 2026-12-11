@@ -34,6 +34,7 @@ from bwd.ports.eval_service import (
     SampleReproResult,
     SampleTagQueryRequest,
     SampleTagQueryResponse,
+    SampleWriteScope,
 )
 from bwd.ports.kb_git import KbGitPort
 from bwd.ports.storage import ObjectStoragePort
@@ -77,16 +78,22 @@ class EvalServiceMock:
                 raise ConflictError("Legacy eval record already exists") from error
             raise
 
-    def upsert_sample(self, request: EvalSampleUpsertRequest) -> EvalSampleVersionRecord:
+    def upsert_sample(
+        self, request: EvalSampleUpsertRequest, *, actor: SampleWriteScope | None = None
+    ) -> EvalSampleVersionRecord:
         with self._transaction() as session:
-            return eval_sample_history.upsert(session, request, self.storage, self.fixtures)
+            return eval_sample_history.upsert(session, request, self.storage, self.fixtures, actor)
 
     def patch_sample(
-        self, sample_id: str, request: EvalSamplePatchRequest
+        self,
+        sample_id: str,
+        request: EvalSamplePatchRequest,
+        *,
+        actor: SampleWriteScope | None = None,
     ) -> EvalSampleVersionRecord:
         with self._transaction() as session:
             return eval_sample_history.patch(
-                session, sample_id, request, self.storage, self.fixtures
+                session, sample_id, request, self.storage, self.fixtures, actor
             )
 
     def get_sample_version(self, sample_id: str, sample_version: int) -> EvalSampleVersionDetail:

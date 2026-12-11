@@ -77,9 +77,7 @@ def test_wiki_receipts_accept_tool_fields_and_reject_blank_identifiers(
     assert b.report().gate_status == expected
 
 
-def test_demo_reset_restores_only_the_demo_gate_review(
-    no_history_eval_client, demo_targets
-):
+def test_demo_reset_restores_only_the_demo_gate_review(no_history_eval_client, demo_targets):
     engine, _, _ = demo_targets
     eval_client = no_history_eval_client
     seed = [sys.executable, str(ROOT / "scripts/seed_demo.py")]
@@ -114,7 +112,9 @@ def test_demo_reset_restores_only_the_demo_gate_review(
             )
         ],
     )
-    created = eval_client.post(f"{api}/batches", json=body)
+    assert eval_client.post(f"{api}/batches", json=body).status_code == 409
+    # A separate exploration can use the one-sample recording to exercise independent review.
+    created = eval_client.post(f"{api}/batches", json=body | {"is_standard_release": False})
     assert created.is_success, created.text
 
     def finding(batch_id):

@@ -84,6 +84,7 @@ class Settings(BaseSettings):
     eval_bundle_dir: Path = ROOT / ".local_runtime/bundles"
     eval_concurrency: int = Field(default=4, ge=1)
     eval_cross_scenario_tag: str = Field(default="cross_scenario", min_length=1)
+    skill_repo_ids: tuple[str, ...] = ()
     s8_generic_repo: str = "mini_skill_repo"
     s8_enterprise_repo: str = "enterprise-configs"
     s8_verified_ref: str = "refs/bwd/seed"
@@ -130,6 +131,10 @@ class Settings(BaseSettings):
             dotenv_settings,
             file_secret_settings,
         )
+
+    @property
+    def allowed_skill_repos(self) -> set[str]:
+        return {self.s8_generic_repo, self.s8_enterprise_repo, *self.skill_repo_ids}
 
     @property
     def adapter_modes(self) -> dict[str, str]:

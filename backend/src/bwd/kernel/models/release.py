@@ -3,6 +3,7 @@ from typing import Any
 
 from sqlalchemy import (
     BigInteger,
+    CheckConstraint,
     ForeignKey,
     Index,
     text,
@@ -17,6 +18,12 @@ from bwd.kernel.models.base import Base, allowed
 class Release(Base):
     __tablename__ = "releases"
     __table_args__ = (
+        CheckConstraint(
+            "(release_kind <> 'standard' OR skill_id IS NOT NULL) AND (release_kind NOT IN "
+            "('kb_cold_start','kb_emergency_disable') OR skill_id IS NULL)",
+            name="chk_release_skill",
+        ),
+        Index("idx_releases_skill_id", "skill_id"),
         allowed("release_kind", enums.ReleaseKind),
         allowed("status", enums.ReleaseStatus),
         allowed("pending_operation", enums.ReleasePendingOperation, nullable=True),
@@ -62,6 +69,7 @@ class Release(Base):
     created_at: Mapped[datetime] = mapped_column(server_default=text("now()"))
     activated_at: Mapped[datetime | None]
     completed_at: Mapped[datetime | None]
+    skill_id: Mapped[str | None] = mapped_column(ForeignKey("skills.skill_id", ondelete="RESTRICT"))
 
 
 class ReleaseAuditEvent(Base):

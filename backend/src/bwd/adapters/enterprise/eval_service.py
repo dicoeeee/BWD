@@ -1,3 +1,4 @@
+from bwd.kernel.errors import ForbiddenError
 from bwd.ports.eval_service import (
     DatasetFreezeRequest,
     DatasetReleaseRecord,
@@ -12,6 +13,7 @@ from bwd.ports.eval_service import (
     SampleReproResult,
     SampleTagQueryRequest,
     SampleTagQueryResponse,
+    SampleWriteScope,
 )
 
 
@@ -22,12 +24,22 @@ class EnterpriseEvalService:
     def get_dataset_release(self, dataset_version: str) -> DatasetReleaseRecord:
         raise NotImplementedError("EnterpriseEvalService is not configured")
 
-    def upsert_sample(self, request: EvalSampleUpsertRequest) -> EvalSampleVersionRecord:
+    def upsert_sample(
+        self, request: EvalSampleUpsertRequest, *, actor: SampleWriteScope | None = None
+    ) -> EvalSampleVersionRecord:
+        if actor is None:
+            raise ForbiddenError("An authenticated sample writer is required")
         raise NotImplementedError("EnterpriseEvalService is not configured")
 
     def patch_sample(
-        self, sample_id: str, request: EvalSamplePatchRequest
+        self,
+        sample_id: str,
+        request: EvalSamplePatchRequest,
+        *,
+        actor: SampleWriteScope | None = None,
     ) -> EvalSampleVersionRecord:
+        if actor is None:
+            raise ForbiddenError("An authenticated sample writer is required")
         raise NotImplementedError("EnterpriseEvalService is not configured")
 
     def get_sample_version(self, sample_id: str, sample_version: int) -> EvalSampleVersionDetail:

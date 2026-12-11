@@ -24,7 +24,7 @@ class Tolerances:
 
 
 # Frozen local defaults. Enterprise calibration introduces a new version.
-VERSIONS = {"v1": Tolerances()}
+VERSIONS = {"v1": Tolerances(), "v2": Tolerances()}
 PRIORITY = (GateStatus.BLOCK, GateStatus.INCONCLUSIVE, GateStatus.PENDING_REVIEW)
 
 

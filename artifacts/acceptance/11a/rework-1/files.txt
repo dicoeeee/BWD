@@ -1,0 +1,46 @@
+11a rework-1. A/M relative to the incoming uncommitted working tree on main@8dc3bcd.
+
+Source, tests, contracts, generated types and tracking (20 files)
+M backend/alembic/versions/0002_multi_skill_and_tiered_eval.py
+M backend/src/bwd/apps/api/evaluation.py
+M backend/src/bwd/apps/api/skills.py
+M backend/src/bwd/domains/collector/_internal/ingest.py
+M backend/src/bwd/domains/evaluation/_internal/attempts.py
+M backend/src/bwd/domains/evaluation/_internal/reconcile.py
+M backend/src/bwd/domains/workbench/_internal/proposals.py
+M backend/src/bwd/domains/workbench/_internal/registry.py
+M backend/src/bwd/domains/workbench/_internal/s8_runner.py
+M backend/src/bwd/kernel/settings.py
+M backend/src/bwd/kernel/skills.py
+M backend/tests/ticket11a/test_migration.py
+A backend/tests/ticket11a/test_rework1_evidence.py
+A backend/tests/ticket11a/test_rework1_registry.py
+M contracts/api.md
+M contracts/api/openapi.json
+M contracts/ports.md
+M tasks/11a-multi-skill-registry-schema-and-tiered-eval.md
+M tasks/STATUS.md
+M web/src/api/schema.d.ts
+
+Round acceptance bundle (21 files)
+A artifacts/acceptance/11a/rework-1/README.md
+A artifacts/acceptance/11a/rework-1/arch-check.log
+A artifacts/acceptance/11a/rework-1/binding-id-validation.json
+A artifacts/acceptance/11a/rework-1/compatibility.log
+A artifacts/acceptance/11a/rework-1/db-migrate.log
+A artifacts/acceptance/11a/rework-1/file-suite-admission.json
+A artifacts/acceptance/11a/rework-1/files.txt
+A artifacts/acceptance/11a/rework-1/frozen-boundaries.log
+A artifacts/acceptance/11a/rework-1/legacy-eval-isolation.log
+A artifacts/acceptance/11a/rework-1/missing-version.json
+A artifacts/acceptance/11a/rework-1/openapi.log
+A artifacts/acceptance/11a/rework-1/outer-run-replacement.json
+A artifacts/acceptance/11a/rework-1/red-edge.log
+A artifacts/acceptance/11a/rework-1/red.log
+A artifacts/acceptance/11a/rework-1/skill-id-validation.json
+A artifacts/acceptance/11a/rework-1/source-lines.log
+A artifacts/acceptance/11a/rework-1/stored-file-suite.json
+A artifacts/acceptance/11a/rework-1/targeted.log
+A artifacts/acceptance/11a/rework-1/test-before-symlink.log
+A artifacts/acceptance/11a/rework-1/test.log
+A artifacts/acceptance/11a/rework-1/web-verify.log

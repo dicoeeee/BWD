@@ -8,7 +8,7 @@ from datetime import timedelta
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from bwd.domains.collector.facade import AttributionView, lock_visible_task, visible_task_ids
+from bwd.domains.collector.facade import AttributionView, lock_visible_task
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.errors import ConflictError, NotFoundError
 from bwd.kernel.models import AttributionCard
@@ -37,7 +37,10 @@ def sample(db: Session, rows: list[Facts], week: str) -> None:
         db.scalar(
             select(func.count())
             .select_from(AttributionCard)
-            .where(AttributionCard.sampled_for_audit_week == week)
+            .where(
+                AttributionCard.sampled_for_audit_week == week,
+                AttributionCard.healing_task_id.in_(facts.default_tasks()),
+            )
         )
         or 0
     )
@@ -94,7 +97,7 @@ def _sample_rows(db: Session, caller: TrustedCallerIdentity, week: str | None) -
     if week is None:
         return []
     ids = select(AttributionCard.healing_task_id).where(
-        AttributionCard.healing_task_id.in_(visible_task_ids(caller)),
+        AttributionCard.healing_task_id.in_(facts.default_tasks(caller)),
         AttributionCard.sampled_for_audit_week == week,
     )
     return facts.load(db, ids)
@@ -113,7 +116,7 @@ def audit(db: Session, caller: TrustedCallerIdentity, week: str | None) -> Audit
     if week is None:
         week = db.scalar(
             select(func.max(AttributionCard.sampled_for_audit_week)).where(
-                AttributionCard.healing_task_id.in_(visible_task_ids(caller))
+                AttributionCard.healing_task_id.in_(facts.default_tasks(caller))
             )
         )
     rows = _sample_rows(db, caller, week)
@@ -151,7 +154,7 @@ def grade(db: Session, caller: TrustedCallerIdentity, key: str, decision: Grade)
         .where(
             AttributionCard.card_id == key,
             AttributionCard.sampled_for_audit_week.is_not(None),
-            AttributionCard.healing_task_id.in_(visible_task_ids(caller)),
+            AttributionCard.healing_task_id.in_(facts.default_tasks(caller)),
         )
         .with_for_update()
     )

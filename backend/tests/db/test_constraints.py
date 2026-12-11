@@ -49,6 +49,18 @@ FIELDS = {
     "releases": "release_kind status pending_operation manual_decision_action",
 }
 CHECKS = {
+    "chk_skill_entries": "skills SET supported_entry_scenarios=ARRAY['mr_pipeline','mr_pipeline']",
+    "chk_skill_eval_paths": "skills SET sealed_evidence_path=NULL",
+    "chk_skill_enterprise_ref": "skills SET enterprise_repo_id=NULL",
+    "chk_skill_status": "skills SET status='deleted'",
+    "chk_skill_access_scope": "skills SET access_scope='global'",
+    "chk_binding_scope": "skill_bindings SET project_id='unexpected'",
+    "chk_binding_status": "skill_bindings SET status='archived'",
+    "chk_binding_entry": "skill_bindings SET entry_scenario='invalid'",
+    "chk_skill_resolution": "healing_tasks SET skill_resolution_source='current'",
+    "chk_sample_tier": "legacy_eval.eval_samples SET sample_tier='project',project_id=''",
+    "chk_sample_grade": "legacy_eval.eval_samples SET sample_grade='p0_must_pass'",
+    "chk_release_skill": "releases SET skill_id=NULL WHERE release_kind='standard'",
     "chk_bwd_snapshot_not_wiki": "healing_tasks SET bwd_snapshot_id='wiki'",
     "chk_unqueried_or_wiki_has_no_bwd_snapshot": (
         "healing_tasks SET case_source_type='unqueried', bwd_snapshot_id='snap'"
@@ -86,7 +98,22 @@ RESTRICT = {
     "releases_rolled_back_to_release_id_fkey": "releases WHERE release_id='old'",
     "release_audit_events_release_id_fkey": "releases WHERE release_id='open'",
 }
+SKILL_CHILDREN = (
+    "skill_bindings",
+    "healing_tasks",
+    "problem_patterns",
+    "improvement_proposals",
+    "s8_check_receipts",
+    "eval_batch_manifests",
+    "releases",
+)
+for table in SKILL_CHILDREN:
+    RESTRICT[f"{table}_skill_id_fkey"] = "skills WHERE skill_id='isolated'"
+
 PARTIAL = {
+    "idx_skill_bindings_unique_active": (
+        "skill_bindings SET entry_scenario='mr_pipeline' WHERE entry_scenario='local_compile'"
+    ),
     "idx_kb_snapshots_single_active": "kb_snapshots SET is_active_release=true",
     "idx_eval_runs_single_effective": (
         "legacy_eval.eval_runs SET is_effective_attempt=true WHERE run_uuid='run1'"
@@ -127,6 +154,15 @@ def test_check_constraint(conn: Connection, name: str) -> None:
 
 @pytest.mark.parametrize("name", RESTRICT)
 def test_delete_restrict(conn: Connection, name: str) -> None:
+    if name.endswith("_skill_id_fkey"):
+        conn.exec_driver_sql(
+            "INSERT INTO skills "
+            "(skill_id,display_name,platform_a_name,git_repo_id,skill_dir, "
+            "supported_entry_scenarios) "
+            "VALUES ('isolated','test','test','r','s',ARRAY['mr_pipeline'])"
+        )
+        table = name.removesuffix("_skill_id_fkey")
+        conn.exec_driver_sql(f"UPDATE {table} SET skill_id='isolated'")
     rejected(conn, "DELETE FROM " + RESTRICT[name], "23503", name)
 
 

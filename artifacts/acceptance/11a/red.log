@@ -1,0 +1,297 @@
+make test PYTEST_ARGS='-v --tb=short tests/ticket11a tests/db/test_schema.py tests/contracts/test_eval_service.py::test_11a_fence_and_atomic_actor_on_legacy_only_db'
+cd backend && uv run --locked pytest -q -v --tb=short tests/ticket11a tests/db/test_schema.py tests/contracts/test_eval_service.py::test_11a_fence_and_atomic_actor_on_legacy_only_db
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 15 items
+
+tests/ticket11a/test_consumers.py FFFF                                   [ 26%]
+tests/ticket11a/test_migration.py F                                      [ 33%]
+tests/ticket11a/test_registry.py FFFFF                                   [ 66%]
+tests/ticket11a/test_tiered.py FF                                        [ 80%]
+tests/db/test_schema.py EE                                               [ 93%]
+tests/contracts/test_eval_service.py F                                   [100%]
+
+==================================== ERRORS ====================================
+__________ ERROR at setup of test_migration_matches_29_table_contract __________
+tests/db/test_schema.py:66: in reference
+    return catalog(conn)
+           ^^^^^^^^^^^^^
+tests/db/test_schema.py:21: in catalog
+    assert Counter(schema for schema, _ in tables) == {"public": 25, "legacy_eval": 4}
+E   AssertionError: assert Counter({'pub...acy_eval': 4}) == {'public': 25...gacy_eval': 4}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'public': 23} != {'public': 25}
+E     Use -v to get more diff
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-10T07:55:51.743439+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 37101}
+{"time": "2026-12-10T07:55:51.743517+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 37101}
+{"time": "2026-12-10T07:55:51.747711+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 37101}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+_____________ ERROR at setup of test_orm_matches_29_table_contract _____________
+tests/db/test_schema.py:66: in reference
+    return catalog(conn)
+           ^^^^^^^^^^^^^
+tests/db/test_schema.py:21: in catalog
+    assert Counter(schema for schema, _ in tables) == {"public": 25, "legacy_eval": 4}
+E   AssertionError: assert Counter({'pub...acy_eval': 4}) == {'public': 25...gacy_eval': 4}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'public': 23} != {'public': 25}
+E     Use -v to get more diff
+=================================== FAILURES ===================================
+______________ test_parameterless_worker_uses_only_default_skill _______________
+tests/ticket11a/test_consumers.py:16: in test_parameterless_worker_uses_only_default_skill
+    register(http, "foreign")
+tests/skill_fixtures.py:19: in register
+    return checked(http.post(SKILLS, json=definition(key, entries, **fields)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/s8_fixtures.py:68: in checked
+    assert response.is_success, response.text
+           ^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"HTTP_404","message":"Not Found","detail":{},"request_id":"ba767099d2004357b1a9d19c7459e7b9"}
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-10T07:55:46.502757+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 37101}
+{"time": "2026-12-10T07:55:46.502917+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 37101}
+{"time": "2026-12-10T07:55:46.510618+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 37101}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-10T07:55:46.997182+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 404", "request_id": "ba767099d2004357b1a9d19c7459e7b9", "pid": 37101}
+{"time": "2026-12-10T07:55:46.997364+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 37101}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/skills 404
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 404 Not Found"
+______________ test_missing_route_rolls_back_page_cursor[unknown] ______________
+tests/ticket11a/test_consumers.py:45: in test_missing_route_rolls_back_page_cursor
+    with pytest.raises(ConflictError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConflictError
+_______________ test_missing_route_rolls_back_page_cursor[None] ________________
+tests/ticket11a/test_consumers.py:45: in test_missing_route_rolls_back_page_cursor
+    with pytest.raises(ConflictError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConflictError
+______________ test_version_task_uses_primary_repo_and_pins_route ______________
+tests/ticket11a/test_consumers.py:55: in test_version_task_uses_primary_repo_and_pins_route
+    register(http, "version", (VERSION,))
+tests/skill_fixtures.py:19: in register
+    return checked(http.post(SKILLS, json=definition(key, entries, **fields)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/s8_fixtures.py:68: in checked
+    assert response.is_success, response.text
+           ^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"HTTP_404","message":"Not Found","detail":{},"request_id":"40595aa2be274ee587a640a50a4e286d"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-10T07:55:47.615645+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 404", "request_id": "40595aa2be274ee587a640a50a4e286d", "pid": 37101}
+{"time": "2026-12-10T07:55:47.615807+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 37101}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/skills 404
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 404 Not Found"
+_________________________ test_populated_0001_upgrade __________________________
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+.venv/lib/python3.12/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.UndefinedColumn: column "skill_id" does not exist
+E   LINE 1: SELECT skill_id, skill_resolution_source FROM healing_tasks
+E                  ^
+
+The above exception was the direct cause of the following exception:
+tests/ticket11a/test_migration.py:22: in test_populated_0001_upgrade
+    pinned = db.exec_driver_sql("SELECT skill_id, skill_resolution_source FROM healing_tasks").one()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1801: in exec_driver_sql
+    ret = self._execute_context(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1868: in _execute_context
+    return self._exec_single_context(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+.venv/lib/python3.12/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedColumn) column "skill_id" does not exist
+E   LINE 1: SELECT skill_id, skill_resolution_source FROM healing_tasks
+E                  ^
+E   [SQL: SELECT skill_id, skill_resolution_source FROM healing_tasks]
+E   (Background on this error at: https://sqlalche.me/e/21/f405)
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-10T07:55:47.706246+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 37101}
+{"time": "2026-12-10T07:55:47.706320+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 37101}
+{"time": "2026-12-10T07:55:47.716010+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 37101}
+{"time": "2026-12-10T07:55:47.821702+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 37101}
+{"time": "2026-12-10T07:55:47.821927+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 37101}
+------------------------------ Captured log call -------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+______________ test_binding_visibility_resolution_and_validation _______________
+tests/ticket11a/test_registry.py:22: in test_binding_visibility_resolution_and_validation
+    register(http, "private", access_scope="product:alpha")
+tests/skill_fixtures.py:19: in register
+    return checked(http.post(SKILLS, json=definition(key, entries, **fields)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/s8_fixtures.py:68: in checked
+    assert response.is_success, response.text
+           ^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"HTTP_404","message":"Not Found","detail":{},"request_id":"048425122ca14c24a944343b91debc3b"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-10T07:55:47.999420+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 404", "request_id": "048425122ca14c24a944343b91debc3b", "pid": 37101}
+{"time": "2026-12-10T07:55:47.999559+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 37101}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/skills 404
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 404 Not Found"
+__________________ test_activate_races_skill_change[change0] ___________________
+tests/ticket11a/test_registry.py:49: in test_activate_races_skill_change
+    register(http, "other", (MR, VERSION))
+tests/skill_fixtures.py:19: in register
+    return checked(http.post(SKILLS, json=definition(key, entries, **fields)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/s8_fixtures.py:68: in checked
+    assert response.is_success, response.text
+           ^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"HTTP_404","message":"Not Found","detail":{},"request_id":"5421aa68c66c41a081c49c22623e4282"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-10T07:55:48.159323+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 404", "request_id": "5421aa68c66c41a081c49c22623e4282", "pid": 37101}
+{"time": "2026-12-10T07:55:48.159466+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 37101}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/skills 404
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 404 Not Found"
+__________________ test_activate_races_skill_change[change1] ___________________
+tests/ticket11a/test_registry.py:49: in test_activate_races_skill_change
+    register(http, "other", (MR, VERSION))
+tests/skill_fixtures.py:19: in register
+    return checked(http.post(SKILLS, json=definition(key, entries, **fields)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/s8_fixtures.py:68: in checked
+    assert response.is_success, response.text
+           ^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"HTTP_404","message":"Not Found","detail":{},"request_id":"bcf6aadf56464ac0ad262ab426f3016d"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-10T07:55:48.282813+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 404", "request_id": "bcf6aadf56464ac0ad262ab426f3016d", "pid": 37101}
+{"time": "2026-12-10T07:55:48.282964+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 37101}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/skills 404
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 404 Not Found"
+__________________ test_activate_races_skill_change[change2] ___________________
+tests/ticket11a/test_registry.py:49: in test_activate_races_skill_change
+    register(http, "other", (MR, VERSION))
+tests/skill_fixtures.py:19: in register
+    return checked(http.post(SKILLS, json=definition(key, entries, **fields)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/s8_fixtures.py:68: in checked
+    assert response.is_success, response.text
+           ^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"HTTP_404","message":"Not Found","detail":{},"request_id":"caa2934e146b428a97e913de46fca96a"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-10T07:55:48.403482+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 404", "request_id": "caa2934e146b428a97e913de46fca96a", "pid": 37101}
+{"time": "2026-12-10T07:55:48.403627+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 37101}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/skills 404
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 404 Not Found"
+________________ test_concurrent_null_scope_and_database_checks ________________
+tests/ticket11a/test_registry.py:57: in test_concurrent_null_scope_and_database_checks
+    register(http, "version", (VERSION,))
+tests/skill_fixtures.py:19: in register
+    return checked(http.post(SKILLS, json=definition(key, entries, **fields)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/s8_fixtures.py:68: in checked
+    assert response.is_success, response.text
+           ^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"HTTP_404","message":"Not Found","detail":{},"request_id":"c8a140e6e8db4e8bb60d3ff048a9df2d"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-10T07:55:48.523825+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 404", "request_id": "c8a140e6e8db4e8bb60d3ff048a9df2d", "pid": 37101}
+{"time": "2026-12-10T07:55:48.523978+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 37101}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/skills 404
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 404 Not Found"
+____________ test_two_previews_independent_p0_and_receipt_identity _____________
+tests/ticket11a/test_tiered.py:28: in test_two_previews_independent_p0_and_receipt_identity
+    register(http, "alpha-version", (MR, VERSION))
+tests/skill_fixtures.py:19: in register
+    return checked(http.post(SKILLS, json=definition(key, entries, **fields)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/s8_fixtures.py:68: in checked
+    assert response.is_success, response.text
+           ^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"HTTP_404","message":"Not Found","detail":{},"request_id":"7fe86d9c3b324264acba87b55e472b69"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-10T07:55:50.072709+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "5bdc2c603e974c2086455464a80327d7", "pid": 37101}
+{"time": "2026-12-10T07:55:50.073054+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 37101}
+{"time": "2026-12-10T07:55:50.089381+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-d72b98575c3440b99881aad0302ced69/review 200", "request_id": "cc70f44a15b0471197493e00c3fa2c6b", "pid": 37101}
+{"time": "2026-12-10T07:55:50.089507+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-d72b98575c3440b99881aad0302ced69/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 37101}
+{"time": "2026-12-10T07:55:51.521616+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/s8b/verify 200", "request_id": "976346c7f97f4d7d8cc8394a3873f4af", "pid": 37101}
+{"time": "2026-12-10T07:55:51.521874+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 37101}
+{"time": "2026-12-10T07:55:51.539124+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 404", "request_id": "7fe86d9c3b324264acba87b55e472b69", "pid": 37101}
+{"time": "2026-12-10T07:55:51.539249+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 37101}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/proposals/prop-d72b98575c3440b99881aad0302ced69/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-d72b98575c3440b99881aad0302ced69/review "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/workbench/s8b/verify 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/skills 404
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 404 Not Found"
+___________________ test_product_authority_and_p0_write_lock ___________________
+tests/ticket11a/test_tiered.py:79: in test_product_authority_and_p0_write_lock
+    assert http.post(url, headers=alpha, json=content).status_code == 200
+E   AssertionError: assert <HTTPStatus.FORBIDDEN: 403> == 200
+E    +  where <HTTPStatus.FORBIDDEN: 403> = <Response [403 Forbidden]>.status_code
+E    +    where <Response [403 Forbidden]> = post('/api/v1/eval/samples', headers={'x-bwd-user': 'alpha'}, json={'product_id': 'alpha', 'language': 'java', 'build_tool': 'maven', 'eval_category_code': 'build/dependency', ...})
+E    +      where post = <starlette.testclient.TestClient object at 0x110472cf0>.post
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-10T07:55:51.680646+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 403", "request_id": "333f3ff727ec4266b9b4cb25ea314277", "pid": 37101}
+{"time": "2026-12-10T07:55:51.680781+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 403 Forbidden\"", "request_id": "-", "pid": 37101}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:119 POST /api/v1/eval/samples 403
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 403 Forbidden"
+______________ test_11a_fence_and_atomic_actor_on_legacy_only_db _______________
+tests/contracts/test_eval_service.py:279: in test_11a_fence_and_atomic_actor_on_legacy_only_db
+    from bwd.ports.eval_service import EvalSamplePatchRequest, SampleWriteScope
+E   ImportError: cannot import name 'SampleWriteScope' from 'bwd.ports.eval_service' (/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/ports/eval_service.py)
+=============================== warnings summary ===============================
+tests/ticket11a/test_consumers.py::test_missing_route_rolls_back_page_cursor[unknown]
+tests/ticket11a/test_consumers.py::test_missing_route_rolls_back_page_cursor[None]
+  /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/lib/python3.12/site-packages/pydantic/main.py:520: UserWarning: Pydantic serializer warnings:
+    PydanticSerializationUnexpectedValue(Expected `enum` - serialized value may not be as expected [field_name='entry_scenario', input_value='version_pipeline', input_type=str])
+    return self.__pydantic_serializer__.to_python(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/ticket11a/test_consumers.py::test_parameterless_worker_uses_only_default_skill
+FAILED tests/ticket11a/test_consumers.py::test_missing_route_rolls_back_page_cursor[unknown]
+FAILED tests/ticket11a/test_consumers.py::test_missing_route_rolls_back_page_cursor[None]
+FAILED tests/ticket11a/test_consumers.py::test_version_task_uses_primary_repo_and_pins_route
+FAILED tests/ticket11a/test_migration.py::test_populated_0001_upgrade - sqlal...
+FAILED tests/ticket11a/test_registry.py::test_binding_visibility_resolution_and_validation
+FAILED tests/ticket11a/test_registry.py::test_activate_races_skill_change[change0]
+FAILED tests/ticket11a/test_registry.py::test_activate_races_skill_change[change1]
+FAILED tests/ticket11a/test_registry.py::test_activate_races_skill_change[change2]
+FAILED tests/ticket11a/test_registry.py::test_concurrent_null_scope_and_database_checks
+FAILED tests/ticket11a/test_tiered.py::test_two_previews_independent_p0_and_receipt_identity
+FAILED tests/ticket11a/test_tiered.py::test_product_authority_and_p0_write_lock
+FAILED tests/contracts/test_eval_service.py::test_11a_fence_and_atomic_actor_on_legacy_only_db
+ERROR tests/db/test_schema.py::test_migration_matches_29_table_contract - Ass...
+ERROR tests/db/test_schema.py::test_orm_matches_29_table_contract - Assertion...
+================== 13 failed, 2 warnings, 2 errors in 14.48s ===================
+make: *** [test] Error 1

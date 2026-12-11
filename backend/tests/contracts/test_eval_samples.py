@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
 
 import pytest
-from eval_fixtures import active, batch, sample
+from eval_fixtures import REVIEWER, active, batch, sample, seed_pre_ticket_version
 from pydantic import ValidationError
 
 from bwd.kernel.errors import ConflictError
@@ -21,8 +21,8 @@ def test_production_edit_inherits_source_and_requires_fresh_reproduction(eval_ap
     first = active(eval_api, key, source_task_id="prod-task")
     changes = {"scoring_spec_json": {"prompt": "changed diagnosis"}}
     with pytest.raises(ConflictError):
-        eval_api.upsert_sample(sample(key, status="active", **changes))
-    second = eval_api.upsert_sample(sample(key, **changes))
+        eval_api.upsert_sample(sample(key, status="active", **changes), actor=REVIEWER)
+    second = eval_api.upsert_sample(sample(key, **changes), actor=REVIEWER)
     assert second.sample_version == first.sample_version + 1
     assert second.status == "draft_unverified" and second.source_task_id == "prod-task"
     assert eval_api.verify_sample_repro(key, second.sample_version).verified
@@ -31,7 +31,9 @@ def test_production_edit_inherits_source_and_requires_fresh_reproduction(eval_ap
         == first.content_sha256
     )
     with pytest.raises(ConflictError):
-        eval_api.upsert_sample(sample(key, source_task_id="another-task", **changes))
+        eval_api.upsert_sample(
+            sample(key, source_task_id="another-task", **changes), actor=REVIEWER
+        )
 
 
 def test_frozen_input_bytes_and_repro_observation(eval_api, storage, key):
@@ -51,7 +53,9 @@ def test_frozen_input_bytes_and_repro_observation(eval_api, storage, key):
             "expected_failure_fingerprint": build["error"],
         }
     )
-    first = eval_api.upsert_sample(req.model_copy(update={"repro_env_meta": metadata}))
+    first = eval_api.upsert_sample(
+        req.model_copy(update={"repro_env_meta": metadata}), actor=REVIEWER
+    )
     assert first.problem_input_uri != uri
     assert eval_api.verify_sample_repro(key, first.sample_version).verified
     frozen = eval_api.freeze_dataset_release(
@@ -63,7 +67,7 @@ def test_frozen_input_bytes_and_repro_observation(eval_api, storage, key):
     )
     storage.put_bytes("incoming/reused-input", log.replace(build["error"], "clean build").encode())
     assert storage.get_bytes(first.problem_input_uri) == bundle
-    second = eval_api.upsert_sample(sample(key, problem_input_uri=uri))
+    second = eval_api.upsert_sample(sample(key, problem_input_uri=uri), actor=REVIEWER)
     assert second.sample_version == 2 and second.content_sha256 != first.content_sha256
     assert not eval_api.verify_sample_repro(key, second.sample_version).verified
     assert eval_api.get_dataset_release(key) == frozen
@@ -87,7 +91,9 @@ def test_frozen_input_bytes_and_repro_observation(eval_api, storage, key):
 )
 def test_production_repro_disagrees_with_observed_failure(eval_api, storage, key, log):
     uri = storage.put_bytes("incoming/failed-repro", log)
-    v = eval_api.upsert_sample(sample(key, source_task_id="prod", problem_input_uri=uri))
+    v = eval_api.upsert_sample(
+        sample(key, source_task_id="prod", problem_input_uri=uri), actor=REVIEWER
+    )
     result = eval_api.verify_sample_repro(key, v.sample_version)
     assert (result.verified, result.status, result.repro_verified_at) == (
         False,
@@ -100,15 +106,17 @@ def test_patch_only_changes_supplied_fields_and_serializes_concurrent_edits(eval
     old = active(eval_api, key, source_task_id="prod-task")
     patches = [EvalSamplePatchRequest(difficulty="hard"), EvalSamplePatchRequest(language="cpp")]
     with ThreadPoolExecutor(2) as pool:
-        results = list(pool.map(lambda patch: eval_api.patch_sample(key, patch), patches))
+        results = list(
+            pool.map(lambda patch: eval_api.patch_sample(key, patch, actor=REVIEWER), patches)
+        )
     latest = max(results, key=lambda row: row.sample_version)
     assert latest.sample_version == 3
     assert latest.difficulty == "hard" and latest.language == "cpp"
     assert latest.source_task_id == old.source_task_id and latest.status == "draft_unverified"
-    excluded = eval_api.patch_sample(key, EvalSamplePatchRequest(status="excluded"))
+    excluded = eval_api.patch_sample(key, EvalSamplePatchRequest(status="excluded"), actor=REVIEWER)
     assert excluded.status == "excluded" and excluded.sample_version == latest.sample_version
     with pytest.raises(ConflictError):
-        eval_api.patch_sample(key, EvalSamplePatchRequest(status="active"))
+        eval_api.patch_sample(key, EvalSamplePatchRequest(status="active"), actor=REVIEWER)
 
 
 def test_tag_groups_combine_and_or_and_explicit_tag_membership(eval_api, key):
@@ -151,10 +159,14 @@ def test_tag_groups_combine_and_or_and_explicit_tag_membership(eval_api, key):
 
 def test_foreign_bundle_rejected_and_repro_metadata_change_needs_fresh_check(eval_api, key):
     with pytest.raises(ConflictError):
-        eval_api.upsert_sample(sample(key, problem_input_uri="s3://other-bucket/unmanaged"))
+        eval_api.upsert_sample(
+            sample(key, problem_input_uri="s3://other-bucket/unmanaged"), actor=REVIEWER
+        )
     old = active(eval_api, key, source_task_id="prod-task")
     metadata = old.repro_env_meta.model_copy(update={"expected_failure_fingerprint": "wrong"})
-    edited = eval_api.patch_sample(key, EvalSamplePatchRequest(repro_env_meta=metadata))
+    edited = eval_api.patch_sample(
+        key, EvalSamplePatchRequest(repro_env_meta=metadata), actor=REVIEWER
+    )
     assert (edited.sample_version, edited.status) == (2, "draft_unverified")
     result = eval_api.verify_sample_repro(key, 2)
     assert not result.verified and result.status == "suspect_defect"
@@ -183,7 +195,9 @@ def test_repro_requires_trusted_fixture_for_input_and_image(eval_api, storage, k
             "expected_failure_fingerprint": fingerprint,
         }
     )
-    version = eval_api.upsert_sample(request.model_copy(update={"repro_env_meta": meta}))
+    version = eval_api.upsert_sample(
+        request.model_copy(update={"repro_env_meta": meta}), actor=REVIEWER
+    )
     result = eval_api.verify_sample_repro(key, version.sample_version)
     assert (result.status, result.verified, result.repro_verified_at) == (
         "suspect_defect",
@@ -215,11 +229,11 @@ def test_repro_reads_the_complete_versioned_source_layout(eval_api, storage, key
         }
     )
     current = current.model_copy(update={"repro_env_meta": meta})
-    version = eval_api.upsert_sample(current)
+    version = eval_api.upsert_sample(current, actor=REVIEWER)
     assert eval_api.verify_sample_repro(key, version.sample_version).verified
     files["ci/build.env"] = "BUILD_IMAGE=jdk21"
     storage.put_bytes("incoming/with-sources", json.dumps(bundle).encode())
-    changed = eval_api.upsert_sample(current)
+    changed = eval_api.upsert_sample(current, actor=REVIEWER)
     assert changed.sample_version == version.sample_version + 1
     assert not eval_api.verify_sample_repro(key, changed.sample_version).verified
 
@@ -228,43 +242,8 @@ def test_phase_one_sample_writes_use_regression_split(eval_api, key):
     # The enum reserves future values, while the phase-one writer admits regression samples.
     for reserved in ("dev", "holdout"):
         with pytest.raises(ConflictError):
-            eval_api.upsert_sample(sample(key, split=reserved))
-    assert eval_api.upsert_sample(sample(key)).split == "regression"
-
-
-def _seed_pre_ticket_version(db, storage, sample_id):
-    """Recreate a Ticket 03 version with a managed, mutable input URI and no byte digest."""
-    import hashlib
-
-    from bwd.kernel.models.legacy_eval import EvalSample, EvalSampleVersion
-
-    uri = storage.put_bytes("incoming/pre-ticket", b"original frozen input")
-    request = sample(sample_id, problem_input_uri=uri, status="active")
-    payload = request.model_dump(mode="json", exclude={"status"})
-    payload["scoring_spec_json"].update(
-        expected_disposition=payload["expected_disposition"],
-        expected_route=payload["expected_route"],
-    )
-    data = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
-    digest = hashlib.sha256(data).hexdigest()
-    inputs = {
-        name: payload.pop(name)
-        for name in ("problem_input_uri", "scoring_spec_json", "repro_env_meta")
-    }
-    with db.begin() as conn:
-        conn.execute(
-            EvalSample.__table__.insert().values(**payload, status="active", current_version=1)
-        )
-        conn.execute(
-            EvalSampleVersion.__table__.insert().values(
-                sample_id=sample_id,
-                sample_version=1,
-                content_sha256=digest,
-                tags_snapshot=payload,
-                **inputs,
-            )
-        )
-    return uri
+            eval_api.upsert_sample(sample(key, split=reserved), actor=REVIEWER)
+    assert eval_api.upsert_sample(sample(key), actor=REVIEWER).split == "regression"
 
 
 def test_pre_ticket_managed_version_binds_first_input_across_concurrent_arms_and_restart(
@@ -277,7 +256,7 @@ def test_pre_ticket_managed_version_binds_first_input_across_concurrent_arms_and
     from bwd.kernel.settings import Settings
     from bwd.ports.eval_service import EvalTriggerRequest
 
-    uri = _seed_pre_ticket_version(eval_db, storage, key)
+    uri = seed_pre_ticket_version(eval_db, storage, key)
     release = eval_api.freeze_dataset_release(
         DatasetFreezeRequest(dataset_version=key, sample_ids=[key])
     )
@@ -338,7 +317,7 @@ def test_pre_ticket_managed_input_with_unprovable_previous_run_fails_closed(
     from bwd.kernel.models.legacy_eval import EvalRun
     from bwd.ports.eval_service import EvalTriggerRequest
 
-    _seed_pre_ticket_version(eval_db, storage, key)
+    seed_pre_ticket_version(eval_db, storage, key)
     old = batch(key, arm="baseline", idempotency_key=f"old-{key}")
     data = old.model_dump(mode="json", exclude={"idempotency_key"})
     digest = hashlib.sha256(

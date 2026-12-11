@@ -1,8 +1,12 @@
+from collections.abc import Callable
 from pathlib import Path
 from typing import Protocol
 
 from bwd.kernel.dtos import Sha256
+from bwd.kernel.skills import SkillView
 from bwd.ports.common import JsonObject, Record
+
+SkillPathCheck = Callable[[SkillView], None]
 
 
 class S8HarnessRawResult(Record):

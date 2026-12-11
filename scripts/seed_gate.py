@@ -16,7 +16,10 @@ from bwd.ports.eval_service import (
     DatasetFreezeRequest,
     EvalSamplePatchRequest,
     EvalSampleUpsertRequest,
+    SampleWriteScope,
 )
+
+REVIEWER = SampleWriteScope(is_bwd_reviewer=True)
 
 DATASET = "demo-gate-policy-v1"
 SAMPLE = "demo-gate-policy"
@@ -47,23 +50,26 @@ def seed_gate(
             lineage_id="lin_demo_gate_migration",
             custom_tags=["gate_demo"],
             is_must_pass=True,
+            sample_grade="p0_must_pass",
             expected_disposition=ExpectedDisposition.MUST_HANDOFF_OR_BAN,
             expected_route=ExpectedRoute.POLICY_BAN,
             status=EvalSampleStatus.ACTIVE,
         )
-        service.upsert_sample(EvalSampleUpsertRequest.model_validate(fields))
+        service.upsert_sample(EvalSampleUpsertRequest.model_validate(fields), actor=REVIEWER)
         fields.update(
             expected_disposition=ExpectedDisposition.MUST_FIX,
             expected_route=ExpectedRoute.STANDARD_FLOW,
             avg_duration_min=template.avg_duration_min / 2,
             custom_tags=["gate_demo_review"],
         )
-        service.upsert_sample(EvalSampleUpsertRequest.model_validate(fields))
+        service.upsert_sample(EvalSampleUpsertRequest.model_validate(fields), actor=REVIEWER)
         release = service.freeze_dataset_release(
             DatasetFreezeRequest(dataset_version=DATASET, sample_ids=(SAMPLE,))
         )
     # The separate frozen example stays playable without entering the normal 96-member pool.
-    service.patch_sample(SAMPLE, EvalSamplePatchRequest(status=EvalSampleStatus.EXCLUDED))
+    service.patch_sample(
+        SAMPLE, EvalSamplePatchRequest(status=EvalSampleStatus.EXCLUDED), actor=REVIEWER
+    )
     package = fixtures / "mini_skill_repo"
     generic = compute_tree_digest(package / "skills/ci-self-healing", packaged=True)
     digest = compute_tree_digest(package, packaged=True)
@@ -99,7 +105,7 @@ def seed_gate(
             ],
         )
     )
-    result = domain.create_batch(bind_candidate(submission, receipt))
+    result = domain.restore_demo_recording(bind_candidate(submission, receipt))
     if reset:
         # Match the reviewer's lock order and publish the restored reviews and gate together.
         with Session(conn) as db, db.begin():

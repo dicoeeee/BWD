@@ -1,0 +1,48 @@
+make test PYTEST_ARGS='-v --tb=short tests/ticket11a/test_consumers.py::test_version_task_uses_primary_repo_and_pins_route'
+cd backend && uv run --locked pytest -q -v --tb=short tests/ticket11a/test_consumers.py::test_version_task_uses_primary_repo_and_pins_route
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 1 item
+
+tests/ticket11a/test_consumers.py F                                      [100%]
+
+=================================== FAILURES ===================================
+______________ test_version_task_uses_primary_repo_and_pins_route ______________
+tests/ticket11a/test_consumers.py:160: in test_version_task_uses_primary_repo_and_pins_route
+    assert json.loads(storage.get_bytes(first_pin)) == binding
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:67: in get_bytes
+    return self.objects[uri]
+           ^^^^^^^^^^^^^^^^^
+E   KeyError: 'cfa8545e7358480fa90ef0b70f041f2a@2026-12-10T08:25:07.251276+00:00'
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-10T08:25:06.195723+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 92012}
+{"time": "2026-12-10T08:25:06.195934+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 92012}
+{"time": "2026-12-10T08:25:06.204224+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 92012}
+{"time": "2026-12-10T08:25:06.269668+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade 0001_phase1_initial -> 0002_multi_skill_and_tiered_eval, Register the original Skill before backfilling its dependent records.", "request_id": "-", "pid": 92012}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade 0001_phase1_initial -> 0002_multi_skill_and_tiered_eval, Register the original Skill before backfilling its dependent records.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-10T08:25:07.340116+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "ecf2c80035b2493cb1b45857b1ef24df", "pid": 92012}
+{"time": "2026-12-10T08:25:07.340370+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 92012}
+{"time": "2026-12-10T08:25:07.348112+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/version/bindings 200", "request_id": "832a90778fc945cabb46525d0822bd6e", "pid": 92012}
+{"time": "2026-12-10T08:25:07.348251+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/version/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 92012}
+{"time": "2026-12-10T08:25:07.431948+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/skills/version/bindings/cfa8545e7358480fa90ef0b70f041f2a 200", "request_id": "6aa06233855d414e92d1e6d5e9573029", "pid": 92012}
+{"time": "2026-12-10T08:25:07.432079+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/skills/version/bindings/cfa8545e7358480fa90ef0b70f041f2a \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 92012}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/skills 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/skills/version/bindings 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills/version/bindings "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 PATCH /api/v1/skills/version/bindings/cfa8545e7358480fa90ef0b70f041f2a 200
+INFO     httpx2:_client.py:1085 HTTP Request: PATCH http://testserver/api/v1/skills/version/bindings/cfa8545e7358480fa90ef0b70f041f2a "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED tests/ticket11a/test_consumers.py::test_version_task_uses_primary_repo_and_pins_route
+============================== 1 failed in 12.06s ==============================
+make: *** [test] Error 1

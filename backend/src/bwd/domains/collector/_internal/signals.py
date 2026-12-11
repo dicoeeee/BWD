@@ -16,6 +16,10 @@ from .report import parse_report
 _HANDOFF_FINAL_STATUSES = ("skip", "not_applicable")
 
 
+def outer_run_id(value: str | None) -> str | None:
+    return value if value and not value.isspace() else None
+
+
 def objective_tags(
     final: str,
     extraction: str,
@@ -24,6 +28,7 @@ def objective_tags(
     *,
     rule_hit: bool = False,
     manifest_error: bool = False,
+    require_outer_receipt: bool = False,
 ) -> list[str]:
     tags: list[str] = []
     if rule_hit:
@@ -34,7 +39,14 @@ def objective_tags(
         return tags
     ordered = sorted(rounds, key=lambda row: row.round_no)
     last = ordered[-1]
+    if require_outer_receipt:
+        if outer_run_id(last.outer_verify_run_id) is not None:
+            final = last.outer_verify_status or "no_receipt"
+        elif final in ("success", "failed"):
+            final = "no_receipt"
     for row in ordered:
+        if require_outer_receipt and outer_run_id(row.outer_verify_run_id) is None:
+            continue
         if row.agent_report_outcome == "local_verified" and row.outer_verify_status == "failed":
             tags.append(f"{Tag.LOCAL_PASS_OUTER_FAIL}@round{row.round_no}")
     if final == "failed" and any(r.scheduler_exit_reason == "timeout_30m" for r in ordered):
@@ -102,6 +114,7 @@ def refresh_tags(
         task.diff_extract_status,
         rounds,
         routes,
+        require_outer_receipt=task.entry_scenario == "version_pipeline",
         rule_hit=Tag.FAKE_FIX_RULE_TRIGGERED in task.signal_tags,
         manifest_error=manifest_error,
     )

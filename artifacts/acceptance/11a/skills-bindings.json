@@ -1,0 +1,62 @@
+[
+  {
+    "method": "GET",
+    "url": "http://testserver/api/v1/skills/private",
+    "request": null,
+    "status": 200,
+    "response": {
+      "display_name": "private",
+      "git_repo_id": "mini_skill_repo",
+      "skill_dir": "skills/ci-self-healing",
+      "verified_ref": "refs/bwd/seed",
+      "eval_dir": null,
+      "sealed_evidence_path": null,
+      "verified_eval_ref": null,
+      "enterprise_repo_id": null,
+      "verified_enterprise_ref": null,
+      "allowed_skips": [],
+      "runtime_config_json": {},
+      "supported_entry_scenarios": [
+        "mr_pipeline"
+      ],
+      "applicable_languages": [],
+      "applicable_build_tools": [],
+      "access_scope": "product:alpha",
+      "status": "active",
+      "skill_id": "private",
+      "platform_a_name": "private",
+      "bindings": [
+        {
+          "entry_scenario": "mr_pipeline",
+          "scope_level": "project",
+          "product_id": "alpha",
+          "project_id": "core",
+          "repo_id": null,
+          "status": "active",
+          "binding_id": "a913abdfc54f4d6fa3db015ae6dabbcb",
+          "skill_id": "private",
+          "created_at": "2026-12-10T08:26:13.266740Z",
+          "updated_at": "2026-12-10T08:26:13.266740Z"
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://testserver/api/v1/skills/resolve?entry_scenario=mr_pipeline&product_id=alpha&project_id=core",
+    "request": null,
+    "status": 200,
+    "response": {
+      "entry_scenario": "mr_pipeline",
+      "scope_level": "project",
+      "product_id": "alpha",
+      "project_id": "core",
+      "repo_id": null,
+      "status": "active",
+      "binding_id": "a913abdfc54f4d6fa3db015ae6dabbcb",
+      "skill_id": "private",
+      "created_at": "2026-12-10T08:26:13.266740Z",
+      "updated_at": "2026-12-10T08:26:13.266740Z"
+    }
+  }
+]

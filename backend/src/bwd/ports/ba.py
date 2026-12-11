@@ -63,6 +63,7 @@ class BaRound(Record):
 
 
 class BaTaskBundle(Record):
+    skill_id: Identifier | None = None
     task: BaTask
     rounds: tuple[BaRound, ...]
     click_apply_event: bool = False

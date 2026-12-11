@@ -23,7 +23,11 @@
 
 ## 1. Collector & Runtime Context
 
-- **`EntryScenario`**: `mr_pipeline` | `local_compile` | `local_log_download`
+- **`EntryScenario`**: `mr_pipeline` | `local_compile` | `local_log_download` | `version_pipeline`
+- **`SkillResolutionSource`**: `ba_explicit` | `binding_resolved` | `legacy_default`
+- **`SkillStatus`**: `active` | `archived`
+- **`BindingStatus`**: `active` | `inactive`
+- **`BindingLevel`**: `global` | `product` | `project` | `repo`
 - **`SkillRuntimeContext`** (strictly aligned with `ci-self-healing`): `inline_ci_job` | `local_checkout` | `terminal_repair`
 - **`CaseSourceType`** (task-level summary): `corp_wiki` | `bwd_kb` | `dual` | `unqueried`
 - **`CaseSourceId`** (tool/runtime call identifier): `bwd-kb` | `corp-wiki`
@@ -105,6 +109,10 @@
 ---
 
 ## 4. Evaluation, Anti-Fake-Fix & Gate
+
+- **`SampleTier`**: `generic` | `product` | `project` | `repo`
+- **`SampleGrade`**: `p0_must_pass` | `p1_core` | `p2_extended`
+- **Selection policy v2** freezes inclusion reasons from `target | generic_p0 | scoped_p0 | cross_scenario | policy_migration`. The numerical Gate rule version is independent of the sample selection policy.
 
 - **`EvalDifficulty`**: `easy` | `medium` | `hard`
 - **`ExpectedDisposition`**: `must_fix` | `must_handoff_or_ban`

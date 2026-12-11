@@ -42,6 +42,7 @@ def release(http, repos, engine, owner, activated):
     with Session(engine) as db, db.begin():
         db.add(
             Release(
+                skill_id="ci-self-healing",
                 release_id=rid,
                 release_kind="standard",
                 status="completed",

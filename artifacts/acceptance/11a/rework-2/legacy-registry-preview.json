@@ -1,0 +1,112 @@
+{
+  "method": "POST",
+  "url": "http://testserver/api/v1/eval/samples/query",
+  "request": {
+    "dataset_version": "legacy-ids-ds",
+    "skill_id": "ci-self-healing",
+    "is_standard_release": true
+  },
+  "status": 200,
+  "response": {
+    "deduped_samples": [
+      {
+        "sample_tier": "product",
+        "sample_grade": "p1_core",
+        "project_id": null,
+        "repo_id": null,
+        "product_id": "alpha",
+        "language": "java",
+        "build_tool": "maven",
+        "eval_category_code": "build/dependency",
+        "difficulty": "medium",
+        "entry_scenario": "mr_pipeline",
+        "skill_runtime_context": "inline_ci_job",
+        "expected_disposition": "must_fix",
+        "expected_route": "standard_flow",
+        "is_must_pass": false,
+        "custom_tags": [
+          "smoke"
+        ],
+        "sample_id": "alpha-target",
+        "lineage_id": "lin_unk_alpha-target",
+        "source_task_id": null,
+        "split": "regression",
+        "avg_duration_min": 25.0,
+        "problem_input_uri": "s3://bwd-test-5ca201064d7d40b6a95f7a4835ed637b/legacy_eval/inputs/sha256/2f4604f08cbbbef206cc5754b7e471fae2e7ba4ae6e88e9c773941a9366d2316",
+        "scoring_spec_json": {
+          "suite": [
+            "unit"
+          ],
+          "expected_route": "standard_flow",
+          "expected_disposition": "must_fix"
+        },
+        "repro_env_meta": {
+          "container_image_ref": "jdk11",
+          "repro_build_cmd": "mvn verify",
+          "expected_failure_fingerprint": "compiler",
+          "preexisting_dirty_files": []
+        },
+        "status": "active",
+        "sample_version": 1,
+        "content_sha256": "3e4b259da4f68c3efbbe9ce56dd8ae8120de1a1cead11706fda00e2a87d802e9",
+        "repeats": 1
+      }
+    ],
+    "dimension_distribution": {
+      "sample_tier": {
+        "product": 1
+      },
+      "sample_grade": {
+        "p1_core": 1
+      },
+      "project_id": {
+        "None": 1
+      },
+      "repo_id": {
+        "None": 1
+      },
+      "product_id": {
+        "alpha": 1
+      },
+      "language": {
+        "java": 1
+      },
+      "build_tool": {
+        "maven": 1
+      },
+      "eval_category_code": {
+        "build/dependency": 1
+      },
+      "difficulty": {
+        "medium": 1
+      },
+      "entry_scenario": {
+        "mr_pipeline": 1
+      },
+      "skill_runtime_context": {
+        "inline_ci_job": 1
+      },
+      "expected_disposition": {
+        "must_fix": 1
+      },
+      "expected_route": {
+        "standard_flow": 1
+      },
+      "is_must_pass": {
+        "false": 1
+      },
+      "custom_tags": {
+        "smoke": 1
+      },
+      "status": {
+        "active": 1
+      }
+    },
+    "paired_runs": 1,
+    "total_executions": 2,
+    "estimated_container_hours": 0.8333333333333334,
+    "available_concurrency": 4,
+    "estimated_p95_minutes": 30,
+    "p95_estimation_basis": "heuristic_from_avg"
+  }
+}

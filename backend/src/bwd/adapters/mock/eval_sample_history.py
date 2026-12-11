@@ -2,18 +2,20 @@
 
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from bwd.adapters.mock import eval_inputs, eval_samples
 from bwd.kernel.enums import EvalSampleStatus, EvalSplit, ExpectedDisposition
-from bwd.kernel.errors import ConflictError, NotFoundError
+from bwd.kernel.errors import ConflictError, ForbiddenError, NotFoundError
 from bwd.kernel.models.legacy_eval import EvalSample, EvalSampleVersion
 from bwd.ports.eval_service import (
     EvalSamplePatchRequest,
     EvalSampleUpsertRequest,
     EvalSampleVersionRecord,
+    SampleWriteScope,
 )
 from bwd.ports.storage import ObjectStoragePort
 
@@ -50,14 +52,24 @@ def _set_status(
     return eval_samples.record(row, owner.status).model_copy(update={"source_task_id": source})
 
 
+def _authorized(actor: SampleWriteScope | None, owner: EvalSample | None) -> SampleWriteScope:
+    if actor is None:
+        raise ForbiddenError("An authenticated sample writer is required")
+    if owner is not None:
+        actor.check(owner.product_id, owner.project_id, owner.sample_tier, owner.is_must_pass)
+    return actor
+
+
 def patch(
     session: Session,
     key: str,
     changes: EvalSamplePatchRequest,
     storage: ObjectStoragePort,
     fixtures: Path,
+    actor: SampleWriteScope | None,
 ) -> EvalSampleVersionRecord:
     owner, previous = _locked_head(session, key)
+    who = _authorized(actor, owner)
     if owner is None or previous is None:
         raise NotFoundError("Unknown sample")
     source = source_task_id(session, owner)
@@ -71,6 +83,16 @@ def patch(
     for name in ("expected_disposition", "expected_route"):
         if name in updates and "scoring_spec_json" not in updates:
             payload["scoring_spec_json"][name] = updates[name]
+    if "sample_grade" in updates and "is_must_pass" not in updates:
+        updates["is_must_pass"] = updates["sample_grade"] == "p0_must_pass"
+    if "is_must_pass" in updates and "sample_grade" not in updates:
+        updates["sample_grade"] = (
+            "p0_must_pass"
+            if updates["is_must_pass"]
+            else "p1_core"
+            if owner.is_must_pass
+            else owner.sample_grade
+        )
     payload.update(updates)
     if (
         owner.status != EvalSampleStatus.ACTIVE
@@ -79,6 +101,7 @@ def patch(
     ):
         payload.setdefault("status", owner.status)
     request = EvalSampleUpsertRequest.model_validate(payload)
+    who.check(request.product_id, request.project_id, request.sample_tier, request.is_must_pass)
     return _write(
         session,
         request,
@@ -96,8 +119,17 @@ def upsert(
     request: EvalSampleUpsertRequest,
     storage: ObjectStoragePort,
     fixtures: Path,
+    actor: SampleWriteScope | None,
 ) -> EvalSampleVersionRecord:
     owner, previous = _locked_head(session, request.sample_id)
+    who = _authorized(actor, owner)
+    who.check(
+        request.product_id,
+        request.project_id,
+        request.sample_tier,
+        request.is_must_pass
+        and (owner is not None or request.status != EvalSampleStatus.DRAFT_UNVERIFIED),
+    )
     source = source_task_id(session, owner) if owner else None
     return _write(
         session,
@@ -108,6 +140,25 @@ def upsert(
         storage,
         fixtures,
         new_version_split=request.split,
+    )
+
+
+def _same_content(previous: EvalSampleVersion, payload: dict[str, Any]) -> bool:
+    # The digest of a pre-0002 version did not include the four new dimensions.
+    if eval_samples.payload_sha(payload) == previous.content_sha256:
+        return True
+    defaults = {
+        "sample_tier": "generic" if payload["product_id"] == "shared" else "product",
+        "sample_grade": "p0_must_pass" if payload["is_must_pass"] else "p1_core",
+        "repo_id": None,
+        "project_id": None,
+    }
+    missing = defaults.keys() - previous.tags_snapshot.keys()
+    if not missing or any(payload[key] != defaults[key] for key in missing):
+        return False
+    return (
+        eval_samples.payload_sha({k: v for k, v in payload.items() if k not in missing})
+        == previous.content_sha256
     )
 
 
@@ -131,12 +182,7 @@ def _write(
         if scoring.setdefault(key, payload[key]) != payload[key]:
             raise ConflictError(f"Conflicting scoring criterion: {key}")
     status = request.status
-    if (
-        owner
-        and previous
-        and status in _INACTIVE
-        and eval_samples.payload_sha(payload) == previous.content_sha256
-    ):
+    if owner and previous and status in _INACTIVE and _same_content(previous, payload):
         # Full DTO callers may return the previously pinned URI and unchanged
         # contents. That request also needs only a lifecycle update.
         return _set_status(owner, previous, status, payload["source_task_id"])
@@ -145,7 +191,7 @@ def _write(
         storage, request.problem_input_uri, fixtures
     )
     digest = eval_samples.payload_sha(payload)
-    same = previous is not None and previous.content_sha256 == digest
+    same = previous is not None and _same_content(previous, payload)
     if owner and previous and same:
         if status == owner.status or "status" not in request.model_fields_set:
             return eval_samples.record(previous, owner.status)

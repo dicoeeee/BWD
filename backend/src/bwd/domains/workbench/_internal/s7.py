@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from bwd.domains.kb.facade import file_access_scopes
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.models import AttributionCard, ImprovementProposal, ProblemPattern
+from bwd.kernel.skills import DEFAULT_SKILL
 from bwd.ports.eval_service import SampleTagRule
 
 from . import facts, patterns, proposal_scope
@@ -33,6 +34,7 @@ def occupied(db: Session, related: list[str], week: str, *, manual: bool) -> boo
             select(
                 select(p.proposal_id)
                 .where(
+                    p.skill_id == DEFAULT_SKILL,
                     p.pattern_id.in_(related),
                     (p.status.not_in(("released", "rejected"))) | same_week,
                 )
@@ -53,7 +55,10 @@ def prompt(db: Session, row: ImprovementProposal) -> str:
         }
         for card in db.scalars(
             select(AttributionCard)
-            .where(AttributionCard.card_id.in_(ids))
+            .where(
+                AttributionCard.card_id.in_(ids),
+                AttributionCard.healing_task_id.in_(facts.default_tasks()),
+            )
             .order_by(AttributionCard.card_id)
         )
     ]

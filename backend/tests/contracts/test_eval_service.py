@@ -6,17 +6,19 @@ from concurrent.futures import ThreadPoolExecutor
 from uuid import UUID
 
 import pytest
-from eval_fixtures import active, batch, sample
+from eval_fixtures import REVIEWER, active, batch, sample
 from pydantic import ValidationError
-from sqlalchemy import event
+from sqlalchemy import event, inspect, text
 
 from bwd.kernel.digests import compute_tree_digest
 from bwd.kernel.dtos import HostVerificationReceipt
-from bwd.kernel.errors import ConflictError, NotFoundError
+from bwd.kernel.errors import ConflictError, ForbiddenError, NotFoundError
 from bwd.ports.eval_service import (
     DatasetFreezeRequest,
+    EvalSamplePatchRequest,
     EvalTriggerRequest,
     SampleTagQueryRequest,
+    SampleWriteScope,
 )
 
 
@@ -25,7 +27,7 @@ def test_version_freeze_heatmap_soft_delete_and_repro(eval_api, key):
     old = active(api, key, source_task_id="no-public-task")
     frozen = api.freeze_dataset_release(DatasetFreezeRequest(dataset_version=key, sample_ids=[key]))
     assert frozen.sample_manifest[0].sample_version == 1
-    updated = api.upsert_sample(sample(key, language="cpp", repro_env_meta=None))
+    updated = api.upsert_sample(sample(key, language="cpp", repro_env_meta=None), actor=REVIEWER)
     assert updated.sample_version == 2 and updated.content_sha256 != old.content_sha256
     assert not api.verify_sample_repro(key, 2).verified
     with pytest.raises(ConflictError):
@@ -40,7 +42,7 @@ def test_version_freeze_heatmap_soft_delete_and_repro(eval_api, key):
     with pytest.raises(TypeError):
         old.scoring_spec_json["suite"][0] = "other"
     assert api.get_sample_heatmap().dimension_distribution["language"]["cpp"] >= 1
-    excluded = api.upsert_sample(sample(key, status="excluded"))
+    excluded = api.upsert_sample(sample(key, status="excluded"), actor=REVIEWER)
     assert excluded.status == "excluded"
     assert key not in {
         s.sample_id for s in api.query_samples(SampleTagQueryRequest()).deduped_samples
@@ -239,15 +241,15 @@ def test_entire_sql_exchange_is_legacy_only(eval_api, eval_db, key):
 
 def test_production_sample_requires_verified_repro(eval_api, key, fail_repro):
     with pytest.raises(ConflictError):
-        eval_api.upsert_sample(sample(key, source_task_id="prod", status="active"))
-    current = eval_api.upsert_sample(sample(key, source_task_id="prod"))
+        eval_api.upsert_sample(sample(key, source_task_id="prod", status="active"), actor=REVIEWER)
+    current = eval_api.upsert_sample(sample(key, source_task_id="prod"), actor=REVIEWER)
     fail_repro(True)
     result = eval_api.verify_sample_repro(key, current.sample_version)
     assert result.status == "suspect_defect" and result.repro_verified_at is None
     fail_repro(False)
     result = eval_api.verify_sample_repro(key, current.sample_version)
     assert result.status == "active" and result.repro_verified_at is not None
-    same = eval_api.upsert_sample(sample(key, source_task_id="prod"))
+    same = eval_api.upsert_sample(sample(key, source_task_id="prod"), actor=REVIEWER)
     assert same.sample_version == current.sample_version and same.status == "active"
 
 
@@ -270,3 +272,76 @@ def test_failed_retry_keeps_original_attempt_effective(eval_api, key, set_fault)
         key, retry_of_uuid=attempt.run_uuid, attempt_seq=2, idempotency_key=f"retry-{key}"
     )
     assert eval_api.get_run_status(eval_api.trigger_run(valid).run_uuid).is_effective_attempt
+
+
+def test_11a_fence_and_atomic_actor_on_legacy_only_db(eval_api, eval_db, key):
+
+    assert inspect(eval_db).get_table_names(schema="public") == []
+    print("legacy_eval-only database: public tables = []")
+    reviewer = SampleWriteScope(is_bwd_reviewer=True)
+    author = SampleWriteScope(allowed_products={"alpha"}, allowed_projects={"core"})
+    dto = sample(key, status="active")
+    for actor in (None, author):
+        with pytest.raises(ForbiddenError):
+            eval_api.upsert_sample(dto, actor=actor)
+    protected = eval_api.upsert_sample(dto, actor=reviewer)
+    for actor in (None, author):
+        with pytest.raises(ForbiddenError):
+            eval_api.patch_sample(key, EvalSamplePatchRequest(status="excluded"), actor=actor)
+    assert eval_api.get_sample_version(key, 1).content_sha256 == protected.content_sha256
+    other = eval_api.upsert_sample(
+        sample(key + "-other", is_must_pass=False, status="active"), actor=author
+    )
+    for refs, ids in [
+        ((), []),
+        ([{"sample_id": other.sample_id, "sample_version": 1}], [other.sample_id]),
+    ]:
+        result = eval_api.query_samples(
+            SampleTagQueryRequest(eligible_refs=refs, is_standard_release=True)
+        )
+        assert [s.sample_id for s in result.deduped_samples] == ids
+
+
+@pytest.mark.parametrize("change", ["promote", "transfer"])
+def test_11a_waiting_author_checks_committed_head_after_sample_lock(eval_api, eval_db, key, change):
+    from eval_fixtures import locked_sample_edit
+
+    author = SampleWriteScope(allowed_products={"alpha"}, allowed_projects={"core"})
+    original = eval_api.upsert_sample(sample(key, is_must_pass=False), actor=author)
+    with ThreadPoolExecutor(1) as pool:
+        with locked_sample_edit(eval_db, key) as (db, waiting):
+            writer = pool.submit(
+                eval_api.patch_sample, key, EvalSamplePatchRequest(language="other"), actor=author
+            )
+            assert waiting.wait(3)
+            sql = (
+                "is_must_pass=true, sample_grade='p0_must_pass'"
+                if change == "promote"
+                else "product_id='beta'"
+            )
+            db.execute(
+                text(f"UPDATE legacy_eval.eval_samples SET {sql} WHERE sample_id=:id"), {"id": key}
+            )
+            assert not writer.done()
+        with pytest.raises(ForbiddenError):
+            writer.result(timeout=3)
+    assert eval_api.get_sample_version(key, 1).content_sha256 == original.content_sha256
+    with eval_db.connect() as db:
+        assert (
+            db.scalar(
+                text("SELECT current_version FROM legacy_eval.eval_samples WHERE sample_id=:id"),
+                {"id": key},
+            )
+            == 1
+        )
+
+
+def test_11a_generic_host_uses_only_shared_repo(eval_api, key):
+    active(eval_api, key, product_id="shared", sample_tier="generic")
+    with pytest.raises(ConflictError):
+        eval_api.trigger_run(batch(key, product_id="alpha"))
+    run = eval_api.trigger_run(batch(key, product_id="shared"))
+    sources = eval_api.get_run_status(run.run_uuid).actual_case_sources
+    assert sources and all(
+        s["access_scope"] == "internal-public" and s["repo_id"] == "bwd-kb-shared" for s in sources
+    )

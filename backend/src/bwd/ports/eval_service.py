@@ -7,91 +7,35 @@ from pydantic import AliasChoices, ConfigDict, Field, field_validator, model_val
 
 from bwd.kernel.dtos import HostVerificationReceipt, Sha256
 from bwd.kernel.enums import (
-    EntryScenario,
     EvalArm,
-    EvalDifficulty,
     EvalExecutionStatus,
     EvalFailureClass,
     EvalP95EstimationBasis,
     EvalSampleStatus,
-    EvalSplit,
     EvalVerdict,
-    ExpectedDisposition,
-    ExpectedRoute,
     FakeFixRuleCode,
     FakeFixState,
-    SkillRuntimeContext,
 )
 from bwd.kernel.errors import ConflictError
-from bwd.ports.common import Identifier, JsonObject, Record, ReproEnvMeta, TokenUsage
-
-
-class SampleDimensions(Record):
-    product_id: Identifier
-    language: Identifier
-    build_tool: Identifier
-    eval_category_code: Identifier
-    difficulty: EvalDifficulty
-    entry_scenario: EntryScenario
-    skill_runtime_context: SkillRuntimeContext
-    expected_disposition: ExpectedDisposition
-    expected_route: ExpectedRoute
-    is_must_pass: bool = False
-    custom_tags: tuple[Identifier, ...] = ()
-
-
-class EvalSampleUpsertRequest(SampleDimensions):
-    sample_id: Identifier
-    lineage_id: Identifier
-    source_task_id: Identifier | None = None
-    split: EvalSplit = EvalSplit.REGRESSION
-    avg_duration_min: float = Field(default=25, gt=0)
-    problem_input_uri: Identifier
-    scoring_spec_json: JsonObject
-    repro_env_meta: ReproEnvMeta | None = None
-    status: EvalSampleStatus = EvalSampleStatus.DRAFT_UNVERIFIED
-
-
-class EvalSampleVersionRecord(EvalSampleUpsertRequest):
-    sample_version: int
-    content_sha256: Sha256
-
-
-class EvalSampleVersionDetail(EvalSampleVersionRecord):
-    """Governance read of one version, including the outcome of its own repro check."""
-
-    repro_verified: bool
-
-
-class EvalSamplePatchRequest(Record):
-    """Only explicitly supplied fields change, under the sample writer's lock."""
-
-    lineage_id: Identifier | None = None
-    source_task_id: Identifier | None = None
-    product_id: Identifier | None = None
-    language: Identifier | None = None
-    build_tool: Identifier | None = None
-    eval_category_code: Identifier | None = None
-    difficulty: EvalDifficulty | None = None
-    entry_scenario: EntryScenario | None = None
-    skill_runtime_context: SkillRuntimeContext | None = None
-    expected_disposition: ExpectedDisposition | None = None
-    expected_route: ExpectedRoute | None = None
-    is_must_pass: bool | None = None
-    custom_tags: tuple[Identifier, ...] | None = None
-    split: EvalSplit | None = None
-    avg_duration_min: float | None = Field(default=None, gt=0)
-    problem_input_uri: Identifier | None = None
-    scoring_spec_json: JsonObject | None = None
-    repro_env_meta: ReproEnvMeta | None = None
-    status: EvalSampleStatus | None = None
-
-    @model_validator(mode="after")
-    def validate_supplied_fields(self) -> Self:
-        for name in self.model_fields_set - {"repro_env_meta", "source_task_id"}:
-            if getattr(self, name) is None:
-                raise ValueError(f"Sample field {name} must have a value")
-        return self
+from bwd.ports.common import Identifier, JsonObject, Record, TokenUsage
+from bwd.ports.eval_authoring import (
+    EvalSamplePatchRequest as EvalSamplePatchRequest,
+)
+from bwd.ports.eval_authoring import (
+    EvalSampleUpsertRequest as EvalSampleUpsertRequest,
+)
+from bwd.ports.eval_authoring import (
+    EvalSampleVersionDetail as EvalSampleVersionDetail,
+)
+from bwd.ports.eval_authoring import (
+    EvalSampleVersionRecord as EvalSampleVersionRecord,
+)
+from bwd.ports.eval_authoring import (
+    SampleDimensions as SampleDimensions,
+)
+from bwd.ports.eval_authoring import (
+    SampleWriteScope as SampleWriteScope,
+)
 
 
 class SampleRef(Record):
@@ -168,13 +112,17 @@ class SampleTagRule(Record):
         return True
 
 
-class SampleTagQueryRequest(Record):
+class SampleQuery(Record):
     is_standard_release: bool = False
     dataset_version: Identifier | None = None
     status: EvalSampleStatus | None = EvalSampleStatus.ACTIVE
     rules: tuple[SampleTagRule, ...] = Field(default_factory=lambda: (SampleTagRule(),))
 
-    def resolve_release_rules(self, cross_scenario_tag: str) -> Self:
+
+class SampleTagQueryRequest(SampleQuery):
+    eligible_refs: tuple[SampleRef, ...] | None = None
+
+    def resolve_release_rules(self, cross_scenario_tag: str | None) -> Self:
         if not self.is_standard_release:
             return self
         if self.status not in (None, EvalSampleStatus.ACTIVE):
@@ -182,7 +130,11 @@ class SampleTagQueryRequest(Record):
         rules = (
             *self.rules,
             SampleTagRule(filters={"is_must_pass": True}),
-            SampleTagRule(filters={"custom_tags": cross_scenario_tag}),
+            *(
+                (SampleTagRule(filters={"custom_tags": cross_scenario_tag}),)
+                if cross_scenario_tag
+                else ()
+            ),
         )
         return self.model_copy(
             update={
@@ -318,9 +270,15 @@ class EvalRunStatusResponse(Record):
 class EvalServicePort(Protocol):
     def query_samples(self, request: SampleTagQueryRequest) -> SampleTagQueryResponse: ...
     def get_dataset_release(self, dataset_version: str) -> DatasetReleaseRecord: ...
-    def upsert_sample(self, request: EvalSampleUpsertRequest) -> EvalSampleVersionRecord: ...
+    def upsert_sample(
+        self, request: EvalSampleUpsertRequest, *, actor: SampleWriteScope | None = None
+    ) -> EvalSampleVersionRecord: ...
     def patch_sample(
-        self, sample_id: str, request: EvalSamplePatchRequest
+        self,
+        sample_id: str,
+        request: EvalSamplePatchRequest,
+        *,
+        actor: SampleWriteScope | None = None,
     ) -> EvalSampleVersionRecord: ...
     def get_sample_version(
         self, sample_id: str, sample_version: int

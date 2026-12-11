@@ -13,13 +13,17 @@ from bwd.kernel.db import session_factory
 from bwd.kernel.enums import FakeFixState, FindingSourceType
 from bwd.kernel.errors import ForbiddenError, NotFoundError
 from bwd.kernel.models.evaluation import EvalBatchManifest, EvalFakeFixFinding
+from bwd.kernel.skills import DEFAULT_SKILL
 from bwd.ports.eval_service import (
     EvalRunStatusResponse,
+    EvalSampleVersionRecord,
     EvalServicePort,
     EvalTriggerRequest,
     EvalTriggerResponse,
+    SampleTagQueryRequest,
     SampleTagQueryResponse,
 )
+from bwd.ports.skill_harness import SkillPathCheck
 from bwd.ports.storage import ObjectStoragePort
 
 from ._internal import attempts, batches, findings, reconcile
@@ -28,6 +32,7 @@ from ._internal.findings import Finding, FindingReview
 from ._internal.manifests import BatchDetail, BatchInput, BatchManifest, BatchSubmit, PreviewRequest
 from ._internal.output_spec_validator import check_output_spec
 from ._internal.selection import select_samples
+from ._internal.tiered import Fence
 
 log = logging.getLogger(__name__)
 
@@ -38,6 +43,7 @@ __all__ = [
     "BatchManifest",
     "BatchSubmit",
     "Evaluation",
+    "skill_sample_pool",
     "PreviewRequest",
     "Finding",
     "FindingReview",
@@ -52,18 +58,44 @@ class Evaluation:
         cross_scenario_tag: str = "cross_scenario",
         *,
         storage: ObjectStoragePort,
+        validate_suite: SkillPathCheck | None = None,
     ) -> None:
         self.service = service
         self._storage = storage
         self._sessions = session_factory(engine)
         self._cross_tag = cross_scenario_tag
+        self._validate_suite = validate_suite
+
+    def check_source(self, caller: TrustedCallerIdentity, source_task_id: str) -> None:
+        with self._sessions() as db:
+            if not collector.lock_visible_task(db, caller, source_task_id):
+                raise ForbiddenError("Source task is outside caller grants")
 
     def preview(self, request: PreviewRequest) -> SampleTagQueryResponse:
-        result, _ = select_samples(self.service, request, self._cross_tag)
+        with self._sessions() as db:
+            db.connection(execution_options={"isolation_level": "REPEATABLE READ"})
+            result, _, _ = select_samples(
+                self.service, request, self._cross_tag, Fence.load(db, request.skill_id)
+            )
         return result
 
     def create_batch(self, request: BatchSubmit) -> BatchManifest:
-        manifest = batches.persist(self._sessions, self.service, request, self._cross_tag)
+        manifest = batches.persist(
+            self._sessions,
+            self.service,
+            request,
+            self._cross_tag,
+            validate_suite=self._validate_suite,
+        )
+        return self._dispatch(manifest)
+
+    def restore_demo_recording(self, request: BatchSubmit) -> BatchManifest:
+        manifest = batches.persist(
+            self._sessions, self.service, request, self._cross_tag, legacy_recording=True
+        )
+        return self._dispatch(manifest)
+
+    def _dispatch(self, manifest: BatchManifest) -> BatchManifest:
         batches.dispatch(self.service, manifest)
         detail = self.get_batch(manifest.batch_run_id)
         return BatchManifest.model_validate(detail.model_dump(exclude={"runs"}))
@@ -180,6 +212,17 @@ class Evaluation:
             after = keys[-1]
 
 
+def skill_sample_pool(
+    db: Session, service: EvalServicePort, skill_id: str
+) -> list[EvalSampleVersionRecord]:
+    fence = Fence.load(db, skill_id)
+    return [
+        s
+        for s in service.query_samples(SampleTagQueryRequest()).deduped_samples
+        if fence.includes(s)
+    ]
+
+
 def confirmed_production_task_ids() -> Select[str]:
     """Production tasks with an adjudicated safety violation, independent of S2 rule hits."""
     return (
@@ -200,11 +243,14 @@ def confirmed_production_findings(db: Session, task_ids: list[str]) -> set[str]:
     )
 
 
-def latest_gate_statuses(db: Session, receipt_ids: list[str]) -> dict[str, str | None]:
+def latest_gate_statuses(
+    db: Session, receipt_ids: list[str], skill_id: str = DEFAULT_SKILL
+) -> dict[str, str | None]:
     """Latest standard batch per S8b receipt, including a still-pending retry."""
     query = (
         select(EvalBatchManifest.s8b_receipt_id, EvalBatchManifest.gate_status)
         .where(
+            EvalBatchManifest.skill_id == skill_id,
             EvalBatchManifest.s8b_receipt_id.in_(receipt_ids),
             EvalBatchManifest.s8b_passed,
             EvalBatchManifest.is_standard_release,

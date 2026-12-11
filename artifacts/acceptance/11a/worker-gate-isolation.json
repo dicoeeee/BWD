@@ -1,0 +1,121 @@
+{
+  "task": "workbench.run_weekly_pipeline",
+  "args": [],
+  "cards": [
+    "one",
+    "two"
+  ],
+  "patterns": 0,
+  "proposals": 0,
+  "overview": {
+    "method": "GET",
+    "url": "http://testserver/api/v1/workbench/overview/weekly?week_key=2026-W49",
+    "request": null,
+    "status": 200,
+    "response": {
+      "week_key": "2026-W49",
+      "available_weeks": [
+        "2026-W49"
+      ],
+      "task_count": 2,
+      "kpis": {
+        "single_round_clean_pass": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "round1_outer_fail": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "round1_local_pass_outer_fail": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "multi_round_outer_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "outer_success": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "excluded": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        }
+      },
+      "excluded_counts": {
+        "infra": 0,
+        "permission": 0,
+        "flaky": 0
+      },
+      "signal_distribution": [],
+      "top_patterns": [],
+      "release_comparison": [
+        {
+          "release_id": "R1",
+          "task_count": 2,
+          "kpis": {
+            "single_round_clean_pass": {
+              "numerator": 0,
+              "denominator": 2,
+              "rate": 0.0
+            },
+            "round1_outer_fail": {
+              "numerator": 2,
+              "denominator": 2,
+              "rate": 1.0
+            },
+            "round1_local_pass_outer_fail": {
+              "numerator": 0,
+              "denominator": 2,
+              "rate": 0.0
+            },
+            "multi_round_outer_success": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            },
+            "outer_success": {
+              "numerator": 0,
+              "denominator": 2,
+              "rate": 0.0
+            },
+            "excluded": {
+              "numerator": 0,
+              "denominator": 2,
+              "rate": 0.0
+            }
+          }
+        }
+      ],
+      "attribution_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "label": "已抽检样本准确率"
+      }
+    }
+  },
+  "write": {
+    "method": "POST",
+    "url": "http://testserver/api/v1/workbench/pipeline/run",
+    "request": {
+      "skill_id": "foreign",
+      "week_key": "2026-W49"
+    },
+    "status": 409,
+    "response": {
+      "code": "CONFLICT",
+      "message": "Workbench execution is enabled only for ci-self-healing",
+      "detail": {},
+      "request_id": "1800dcfa3d1f4961b7f4af67c89626eb"
+    }
+  }
+}

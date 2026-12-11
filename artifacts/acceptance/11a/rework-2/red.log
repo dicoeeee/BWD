@@ -1,0 +1,174 @@
+make test PYTEST_ARGS='-vv --tb=short --show-capture=no tests/ticket11a/test_rework2_registry.py tests/ticket11a/test_rework2_replay.py tests/ticket11a/test_rework2_outer.py'
+cd backend && uv run --locked pytest -q -vv --tb=short --show-capture=no tests/ticket11a/test_rework2_registry.py tests/ticket11a/test_rework2_replay.py tests/ticket11a/test_rework2_outer.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 16 items
+
+tests/ticket11a/test_rework2_registry.py::test_visible_skill_list_and_binding_details_keep_historical_ids FAILED [  6%]
+tests/ticket11a/test_rework2_registry.py::test_resolve_handles_unrelated_legacy_rows_and_keeps_matching_binding FAILED [ 12%]
+tests/ticket11a/test_rework2_registry.py::test_preview_uses_the_valid_skills_samples_with_unrelated_invalid_ids FAILED [ 18%]
+tests/ticket11a/test_rework2_registry.py::test_default_collector_advances_cursor_past_unrelated_invalid_ids FAILED [ 25%]
+tests/ticket11a/test_rework2_registry.py::test_new_registry_writes_stay_strict_with_historical_ids[resolve] PASSED [ 31%]
+tests/ticket11a/test_rework2_registry.py::test_new_registry_writes_stay_strict_with_historical_ids[bindings] PASSED [ 37%]
+tests/ticket11a/test_rework2_registry.py::test_new_registry_writes_stay_strict_with_historical_ids[new/id] PASSED [ 43%]
+tests/ticket11a/test_rework2_registry.py::test_new_registry_writes_stay_strict_with_historical_ids[new id] PASSED [ 50%]
+tests/ticket11a/test_rework2_replay.py::test_replay_after_suite_removal_uses_frozen_trials[completed] FAILED [ 56%]
+tests/ticket11a/test_rework2_replay.py::test_replay_after_suite_removal_uses_frozen_trials[partial] FAILED [ 62%]
+tests/ticket11a/test_rework2_replay.py::test_seed_recording_cannot_be_replayed_through_http_after_suite_removal FAILED [ 68%]
+tests/ticket11a/test_rework2_outer.py::test_no_receipt_clears_previous_status_and_cannot_reuse_orphan_status[null] FAILED [ 75%]
+tests/ticket11a/test_rework2_outer.py::test_no_receipt_clears_previous_status_and_cannot_reuse_orphan_status[empty] FAILED [ 81%]
+tests/ticket11a/test_rework2_outer.py::test_no_receipt_clears_previous_status_and_cannot_reuse_orphan_status[whitespace] FAILED [ 87%]
+tests/ticket11a/test_rework2_outer.py::test_archived_blank_id_cannot_supply_s2_evidence[success] FAILED [ 93%]
+tests/ticket11a/test_rework2_outer.py::test_archived_blank_id_cannot_supply_s2_evidence[failed] FAILED [100%]
+
+=================================== FAILURES ===================================
+_______ test_visible_skill_list_and_binding_details_keep_historical_ids ________
+tests/ticket11a/test_rework2_registry.py:54: in test_visible_skill_list_and_binding_details_keep_historical_ids
+    assert {s["skill_id"] for s in checked(listing)} >= {DEFAULT, "old/skill", "resolve"}
+                                   ^^^^^^^^^^^^^^^^
+tests/s8_fixtures.py:68: in checked
+    assert response.is_success, response.text
+           ^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"INTERNAL_SERVER_ERROR","message":"Internal server error","detail":{},"request_id":"ac30c2b0bef7478cbfc0887fe118088a"}
+____ test_resolve_handles_unrelated_legacy_rows_and_keeps_matching_binding _____
+tests/ticket11a/test_rework2_registry.py:70: in test_resolve_handles_unrelated_legacy_rows_and_keeps_matching_binding
+    assert [checked(r)["skill_id"] for r in responses] == [DEFAULT, "old/skill"]
+            ^^^^^^^^^^
+tests/s8_fixtures.py:68: in checked
+    assert response.is_success, response.text
+           ^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"INTERNAL_SERVER_ERROR","message":"Internal server error","detail":{},"request_id":"49a8c5a77dc446438b899b16c90d5fc0"}
+____ test_preview_uses_the_valid_skills_samples_with_unrelated_invalid_ids _____
+tests/ticket11a/test_rework2_registry.py:89: in test_preview_uses_the_valid_skills_samples_with_unrelated_invalid_ids
+    assert [r["sample_id"] for r in checked(response)["deduped_samples"]] == ["alpha-target"]
+                                    ^^^^^^^^^^^^^^^^^
+tests/s8_fixtures.py:68: in checked
+    assert response.is_success, response.text
+           ^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"HTTP_422","message":"Invalid evaluation input or mock bundle reference","detail":{},"request_id":"42fe5db8cae04c3795f6bd365a38c1b8"}
+______ test_default_collector_advances_cursor_past_unrelated_invalid_ids _______
+tests/ticket11a/test_rework2_registry.py:96: in test_default_collector_advances_cursor_past_unrelated_invalid_ids
+    assert collector.sync_ba() > 0
+           ^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/collector/facade.py:68: in sync_ba
+    return sync.sync_ba(self._engine, self._ba, self._storage)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/collector/_internal/sync.py:75: in sync_ba
+    save_bundle(db, ba, storage, bundle)
+src/bwd/domains/collector/_internal/ingest.py:241: in save_bundle
+    row = HealingTask(**values, **_resolve_skill(db, storage, bundle))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/collector/_internal/ingest.py:184: in _resolve_skill
+    skill_queries.bindings(db),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/kernel/skill_queries.py:24: in bindings
+    return [BindingView.model_validate(row) for row in db.scalars(query)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 2 validation errors for BindingView
+E   binding_id
+E     Value error, Reserved Skill registry path segment [type=value_error, input_value='bindings', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/value_error
+E   skill_id
+E     String should match pattern '^[^\s/\\?#%\x00-\x1f\x7f-\x9f]+$' [type=string_pattern_mismatch, input_value='old/skill', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_pattern_mismatch
+________ test_replay_after_suite_removal_uses_frozen_trials[completed] _________
+tests/ticket11a/test_rework2_replay.py:74: in test_replay_after_suite_removal_uses_frozen_trials
+    assert retried.status_code == 200, retried.text
+E   AssertionError: {"code":"CONFLICT","message":"S8b requires a registered offline suite","detail":{},"request_id":"c460887de414415b8475721cee4aaaae"}
+E   assert 409 == 200
+E    +  where 409 = <Response [409 Conflict]>.status_code
+_________ test_replay_after_suite_removal_uses_frozen_trials[partial] __________
+tests/ticket11a/test_rework2_replay.py:74: in test_replay_after_suite_removal_uses_frozen_trials
+    assert retried.status_code == 200, retried.text
+E   AssertionError: {"code":"CONFLICT","message":"S8b requires a registered offline suite","detail":{},"request_id":"adaa6e69d5ad4f70ab9219b051e3a048"}
+E   assert 409 == 200
+E    +  where 409 = <Response [409 Conflict]>.status_code
+___ test_seed_recording_cannot_be_replayed_through_http_after_suite_removal ____
+tests/ticket11a/test_rework2_replay.py:130: in test_seed_recording_cannot_be_replayed_through_http_after_suite_removal
+    assert res.status_code == 409 and "Historical recording" in res.json()["message"]
+E   AssertionError: assert (409 == 409 and 'Historical recording' in 'S8b requires a registered offline suite')
+E    +  where 409 = <Response [409 Conflict]>.status_code
+_ test_no_receipt_clears_previous_status_and_cannot_reuse_orphan_status[null] __
+tests/ticket11a/test_rework2_outer.py:58: in test_no_receipt_clears_previous_status_and_cannot_reuse_orphan_status
+    assert (row[:2], "SINGLE_ROUND_CLEAN_PASS" in row[2]) == ((None, None), False)
+E   AssertionError: assert ((None, 'success'), False) == ((None, None), False)
+E     
+E     At index 0 diff: (None, 'success') != (None, None)
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       (
+E           (
+E               None,...
+E     
+E     ...Full output truncated, use '-vv' to show
+_ test_no_receipt_clears_previous_status_and_cannot_reuse_orphan_status[empty] _
+tests/ticket11a/test_rework2_outer.py:58: in test_no_receipt_clears_previous_status_and_cannot_reuse_orphan_status
+    assert (row[:2], "SINGLE_ROUND_CLEAN_PASS" in row[2]) == ((None, None), False)
+E   AssertionError: assert (('', None), False) == ((None, None), False)
+E     
+E     At index 0 diff: ('', None) != (None, None)
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       (
+E           (
+E     -         None,...
+E     
+E     ...Full output truncated, use '-vv' to show
+_ test_no_receipt_clears_previous_status_and_cannot_reuse_orphan_status[whitespace] _
+tests/ticket11a/test_rework2_outer.py:58: in test_no_receipt_clears_previous_status_and_cannot_reuse_orphan_status
+    assert (row[:2], "SINGLE_ROUND_CLEAN_PASS" in row[2]) == ((None, None), False)
+E   AssertionError: assert ((' \t\u3000\n', None), False) == ((None, None), False)
+E     
+E     At index 0 diff: (' \t\u3000\n', None) != (None, None)
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       (
+E           (
+E     -         None,...
+E     
+E     ...Full output truncated, use '-vv' to show
+__________ test_archived_blank_id_cannot_supply_s2_evidence[success] ___________
+tests/ticket11a/test_rework2_outer.py:81: in test_archived_blank_id_cannot_supply_s2_evidence
+    assert objective_tags(final, "extracted", [row], [], require_outer_receipt=True) == []
+E   AssertionError: assert [<SignalTagBa..._CLEAN_PASS'>] == []
+E     
+E     Left contains 2 more items, first extra item: <SignalTagBase.TIMEOUT_SUCCESS: 'TIMEOUT_SUCCESS'>
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     <SignalTagBase.TIMEOUT_SUCCESS: 'TIMEOUT_SUCCESS'>,
+E     +     <SignalTagBase.SINGLE_ROUND_CLEAN_PASS: 'SINGLE_ROUND_CLEAN_PASS'>,
+E     + ]
+___________ test_archived_blank_id_cannot_supply_s2_evidence[failed] ___________
+tests/ticket11a/test_rework2_outer.py:81: in test_archived_blank_id_cannot_supply_s2_evidence
+    assert objective_tags(final, "extracted", [row], [], require_outer_receipt=True) == []
+E   AssertionError: assert ['LOCAL_PASS_...IMEOUT_FAIL'>] == []
+E     
+E     Left contains 2 more items, first extra item: 'LOCAL_PASS_OUTER_FAIL@round1'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     'LOCAL_PASS_OUTER_FAIL@round1',
+E     +     <SignalTagBase.TIMEOUT_FAIL: 'TIMEOUT_FAIL'>,
+E     + ]
+=========================== short test summary info ============================
+FAILED tests/ticket11a/test_rework2_registry.py::test_visible_skill_list_and_binding_details_keep_historical_ids
+FAILED tests/ticket11a/test_rework2_registry.py::test_resolve_handles_unrelated_legacy_rows_and_keeps_matching_binding
+FAILED tests/ticket11a/test_rework2_registry.py::test_preview_uses_the_valid_skills_samples_with_unrelated_invalid_ids
+FAILED tests/ticket11a/test_rework2_registry.py::test_default_collector_advances_cursor_past_unrelated_invalid_ids
+FAILED tests/ticket11a/test_rework2_replay.py::test_replay_after_suite_removal_uses_frozen_trials[completed]
+FAILED tests/ticket11a/test_rework2_replay.py::test_replay_after_suite_removal_uses_frozen_trials[partial]
+FAILED tests/ticket11a/test_rework2_replay.py::test_seed_recording_cannot_be_replayed_through_http_after_suite_removal
+FAILED tests/ticket11a/test_rework2_outer.py::test_no_receipt_clears_previous_status_and_cannot_reuse_orphan_status[null]
+FAILED tests/ticket11a/test_rework2_outer.py::test_no_receipt_clears_previous_status_and_cannot_reuse_orphan_status[empty]
+FAILED tests/ticket11a/test_rework2_outer.py::test_no_receipt_clears_previous_status_and_cannot_reuse_orphan_status[whitespace]
+FAILED tests/ticket11a/test_rework2_outer.py::test_archived_blank_id_cannot_supply_s2_evidence[success]
+FAILED tests/ticket11a/test_rework2_outer.py::test_archived_blank_id_cannot_supply_s2_evidence[failed]
+======================== 12 failed, 4 passed in 14.26s =========================
+make: *** [test] Error 1

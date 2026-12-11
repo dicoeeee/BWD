@@ -1,0 +1,76 @@
+{
+  "method": "GET",
+  "url": "http://testserver/api/v1/skills",
+  "request": null,
+  "status": 200,
+  "response": [
+    {
+      "display_name": "CI Self-Healing",
+      "git_repo_id": "mini_skill_repo",
+      "skill_dir": "skills/ci-self-healing",
+      "verified_ref": "refs/bwd/seed",
+      "eval_dir": "evals/ci-self-healing",
+      "sealed_evidence_path": "evals/ci-self-healing/sealed",
+      "verified_eval_ref": "refs/bwd/seed",
+      "enterprise_repo_id": "enterprise-configs",
+      "verified_enterprise_ref": "refs/bwd/seed",
+      "allowed_skips": [],
+      "runtime_config_json": {},
+      "supported_entry_scenarios": [
+        "mr_pipeline",
+        "local_compile",
+        "local_log_download"
+      ],
+      "applicable_languages": [],
+      "applicable_build_tools": [],
+      "access_scope": "internal-public",
+      "status": "active",
+      "skill_id": "ci-self-healing",
+      "platform_a_name": "ci-self-healing"
+    },
+    {
+      "display_name": "old/skill",
+      "git_repo_id": "mini_skill_repo",
+      "skill_dir": "skills/ci-self-healing",
+      "verified_ref": "refs/bwd/seed",
+      "eval_dir": null,
+      "sealed_evidence_path": null,
+      "verified_eval_ref": null,
+      "enterprise_repo_id": null,
+      "verified_enterprise_ref": null,
+      "allowed_skips": [],
+      "runtime_config_json": {},
+      "supported_entry_scenarios": [
+        "mr_pipeline"
+      ],
+      "applicable_languages": [],
+      "applicable_build_tools": [],
+      "access_scope": "product:beta",
+      "status": "active",
+      "skill_id": "old/skill",
+      "platform_a_name": "old/skill"
+    },
+    {
+      "display_name": "resolve",
+      "git_repo_id": "mini_skill_repo",
+      "skill_dir": "skills/ci-self-healing",
+      "verified_ref": "refs/bwd/seed",
+      "eval_dir": null,
+      "sealed_evidence_path": null,
+      "verified_eval_ref": null,
+      "enterprise_repo_id": null,
+      "verified_enterprise_ref": null,
+      "allowed_skips": [],
+      "runtime_config_json": {},
+      "supported_entry_scenarios": [
+        "mr_pipeline"
+      ],
+      "applicable_languages": [],
+      "applicable_build_tools": [],
+      "access_scope": "internal-public",
+      "status": "active",
+      "skill_id": "resolve",
+      "platform_a_name": "historical-resolver"
+    }
+  ]
+}

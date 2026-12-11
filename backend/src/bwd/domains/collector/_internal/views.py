@@ -16,6 +16,7 @@ from bwd.kernel.enums import (
     OuterFinalStatus,
     PostAdoptionLabel,
     SchedulerExitReason,
+    SkillResolutionSource,
     SkillRuntimeContext,
 )
 from bwd.kernel.models import RoundClassification
@@ -30,6 +31,8 @@ class ScopeFilter(BaseModel):
 
 
 class TaskFilter(ScopeFilter):
+    skill_id: str | None = None
+    entry_scenario: EntryScenario | None = None
     limit: int = Field(default=50, ge=1, le=200)
     offset: int = Field(default=0, ge=0, le=2**63 - 1)
     release_id: str | None = None
@@ -72,6 +75,9 @@ class Projection(BaseModel):
 
 
 class TaskView(Projection):
+    skill_id: str
+    skill_resolution_source: SkillResolutionSource
+    binding_snapshot_ref: str | None
     healing_task_id: str
     product_id: str
     project_id: str

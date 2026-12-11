@@ -29,6 +29,11 @@ class HealingTask(Base):
     __tablename__ = "healing_tasks"
     __table_args__ = (
         CheckConstraint(
+            "skill_resolution_source IN ('ba_explicit','binding_resolved','legacy_default')",
+            name="chk_skill_resolution",
+        ),
+        Index("idx_healing_tasks_skill_id", "skill_id"),
+        CheckConstraint(
             "bwd_snapshot_id IS NULL OR lower(bwd_snapshot_id) <> 'wiki'",
             name="chk_bwd_snapshot_not_wiki",
         ),
@@ -77,6 +82,11 @@ class HealingTask(Base):
     task_finished_at: Mapped[datetime | None]
     created_at: Mapped[datetime] = mapped_column(server_default=text("now()"))
     updated_at: Mapped[datetime] = mapped_column(server_default=text("now()"))
+    skill_id: Mapped[str] = mapped_column(
+        ForeignKey("skills.skill_id", ondelete="RESTRICT"), server_default=text("'ci-self-healing'")
+    )
+    skill_resolution_source: Mapped[str] = mapped_column(server_default=text("'legacy_default'"))
+    binding_snapshot_ref: Mapped[str | None]
 
 
 class HealingRound(Base):

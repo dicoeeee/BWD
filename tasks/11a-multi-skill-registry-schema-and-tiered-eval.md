@@ -2,7 +2,7 @@
 
 - **Milestone**: M4 · Skill Evolution Workbench & Release
 - **Blocked by**: `11: Workbench Git Diff Proposals, Profile Sync Alerts & S8a/S8b Pre-Checks`
-- **Status**: `ready-for-agent`
+- **Status**: `done`
 - **Context to Read**: `AGENTS.md`, `docs/architecture.md`, `01_phase1_design/BWD_多Skill演进与分层分级评测增补设计.md`, `contracts/db/schema.sql`, `contracts/enums.md`, `contracts/ports.md`, `contracts/api.md`
 
 ## What to Build
@@ -58,19 +58,43 @@ Upgrade the data model, shared kernel, Collector, and Evaluation domains from a 
 - Do NOT implement `domains/release/` (Ticket `12`) or alter `domains/kb/` (`06`/`07` remain untouched).
 
 ## Acceptance Criteria & Verification Scenarios
-- [ ] **Migration, Historical Immutability & Schema Parity**: `0001_phase1_initial.sql` byte-unchanged (`sha256` verified) and `domains/kb/` zero-diff; `0002` passes empty DB upgrade, populated pre-`0002` DB upgrade (`0001 → head` preserving legacy rows, **backfilling pre-`0002` `healing_tasks.skill_resolution_source = 'legacy_default'`**, seeding default 3-entry global bindings without `version_pipeline`, rejecting empty `product_id = ''`, and **keeping historical `eval_sample_versions.tags_snapshot` & `content_sha256` byte-unchanged**), and `make db-migrate` scratch round-trip (`25 public + 4 legacy_eval`, 0 cross-schema FKs, `vector(512)`).
-- [ ] **Binding Uniqueness & Concurrency**: concurrent `global` binding creation collides cleanly via PG16 `NULLS NOT DISTINCT`; concurrent `archive skill` vs `activate binding`, `shrink supported_entry_scenarios` vs active binding, **`change access_scope` shrinking visibility while wider active bindings exist**, and private-Skill-to-wider-scope binding all fail cleanly under `SKILL_REGISTRY_LOCK`; invalid/duplicate `supported_entry_scenarios` rejected by DB CHECK & API; `GET /api/v1/skills/{skill_id}` and `/bindings` return visible bindings only.
-- [ ] **Collector & `version_pipeline`**: multi-repo task resolves by primary `repo_id` (not `repo_baselines[0]`) and pins immutable `skill_id` across replay/late-report/backfill; unknown explicit `skill_id` or unmatched binding blocks page cursor without defaulting; `version_pipeline` covers both **"multi-repo same-path without MR with outer verification receipt"** and **"without MR and without receipt"** producing accurate S2 signals without fabricating MR rows or `NO_FOLLOWUP` (original `ANTI-02` green).
-- [ ] **Tiered Eval, Anti-Escape P0, Host-Verified Coverage & Write Auth**:
+- [x] **Migration, Historical Immutability & Schema Parity**: `0001_phase1_initial.sql` byte-unchanged (`sha256` verified) and `domains/kb/` zero-diff; `0002` passes empty DB upgrade, populated pre-`0002` DB upgrade (`0001 → head` preserving legacy rows, **backfilling pre-`0002` `healing_tasks.skill_resolution_source = 'legacy_default'`**, seeding default 3-entry global bindings without `version_pipeline`, rejecting empty `product_id = ''`, and **keeping historical `eval_sample_versions.tags_snapshot` & `content_sha256` byte-unchanged**), and `make db-migrate` scratch round-trip (`25 public + 4 legacy_eval`, 0 cross-schema FKs, `vector(512)`).
+- [x] **Binding Uniqueness & Concurrency**: concurrent `global` binding creation collides cleanly via PG16 `NULLS NOT DISTINCT`; concurrent `archive skill` vs `activate binding`, `shrink supported_entry_scenarios` vs active binding, **`change access_scope` shrinking visibility while wider active bindings exist**, and private-Skill-to-wider-scope binding all fail cleanly under `SKILL_REGISTRY_LOCK`; invalid/duplicate `supported_entry_scenarios` rejected by DB CHECK & API; `GET /api/v1/skills/{skill_id}` and `/bindings` return visible bindings only.
+- [x] **Collector & `version_pipeline`**: multi-repo task resolves by primary `repo_id` (not `repo_baselines[0]`) and pins immutable `skill_id` across replay/late-report/backfill; unknown explicit `skill_id` or unmatched binding blocks page cursor without defaulting; `version_pipeline` covers both **"multi-repo same-path without MR with outer verification receipt"** and **"without MR and without receipt"** producing accurate S2 signals without fabricating MR rows or `NO_FOLLOWUP` (original `ANTI-02` green).
+- [x] **Tiered Eval, Anti-Escape P0, Host-Verified Coverage & Write Auth**:
   1. Two Skills (`Skill A` & `Skill B`) **previewing (`POST /api/v1/eval/samples/query`)** against the **exact same frozen dataset** produce distinct reproducible plans (dual-Skill HTTP standard submission moves to `11b` once non-default S8b is enabled); default Skill `'ci-self-healing'` holding a real S8b receipt submits a standard v2 HTTP batch (`200`) where Beta P0 does not block Alpha; **same-product cross-entry negative check** (a Skill bound to Alpha on `version_pipeline` does NOT inherit Alpha's `mr_pipeline` P0); a small dataset omitting EITHER an applicable `generic` P0 OR an applicable `scoped` (incl. same-entry ancestor product) P0 returns **`409` with concrete missing-P0 reason and 0 trials** (verified BOTH on a custom small dataset AND by submitting `demo-gate-policy-v1` via normal HTTP `POST /api/v1/eval/batches`, while clean-DB `make seed` restores `10a` counts & `demo-gate-09=PENDING_REVIEW` via the isolated legacy recording path!);
   2. Changing bindings after freeze does NOT alter `refresh_batch` verdicts or targets; generic P0 failure cannot be offset by product pass rate (and vice versa); **raw service `pass` downgraded by host verification (`attempts.py`) contributes 0 passing coverage and blocks `PASS`** (as does 1 effective pair where both arms failed); `delivery_reliability` rejected for pure-local Skill;
   3. Non-reviewer product author can author non-P0 samples in their own product/project, CANNOT hijack another owner's `sample_id` (`POST` rejected with DB row unchanged), CANNOT write `generic` / other product / unowned `source_task_id`, CANNOT edit an existing `p0_must_pass` sample (`PATCH`/`POST` rejected with DB row unchanged, including content edits that would drop it to `draft_unverified`), and CANNOT `verify-repro` / `freeze` / `cancel` (`403`);
   4. `tests/contracts/conftest.py` (`legacy_eval`-only DB with zero `public` tables) passes 100% **covering isolated `eligible_refs` queries, lock-level `actor` write-auth rejections, AND fail-closed `actor=None` rejection**; cross-Skill S8b receipt with identical digests returns **`409` and 0 trials**; `contracts/ports.md` & `contracts/api.md` updated cleanly.
-- [ ] **Safe `11a` Consumer Gate**: running parameterless `workbench.run_weekly_pipeline` when a non-default-Skill task shares the exact same fingerprint as default-Skill tasks contributes **0 cards, 0 pattern counts, 0 weekly denominator, and 0 proposals**; non-default Skill Workbench write API returns `409`.
-- [ ] `make arch-check` (all 7 `import-linter` + 7 `grimp` tests incl. `apps/cli` guard), `make db-migrate`, `make openapi`, `make web-verify`, and `make test` ALL pass; hand-written changed source files stay focused (target ≤ 350 lines).
+- [x] **Safe `11a` Consumer Gate**: running parameterless `workbench.run_weekly_pipeline` when a non-default-Skill task shares the exact same fingerprint as default-Skill tasks contributes **0 cards, 0 pattern counts, 0 weekly denominator, and 0 proposals**; non-default Skill Workbench write API returns `409`.
+- [x] `make arch-check` (all 7 `import-linter` + 7 `grimp` tests incl. `apps/cli` guard), `make db-migrate`, `make openapi`, `make web-verify`, and `make test` ALL pass; hand-written changed source files stay focused (target ≤ 350 lines).
 
 ## Mandatory Codex Deliverables
 1. Evidence bundle under **`artifacts/acceptance/11a/`** (`rework-N/` if needed):
    - **Core logs & proofs**: `README.md`, `files.txt`, `source-lines.log` (line counts of hand-written changed source files), `frozen-boundaries.log` (`0001_phase1_initial.sql` byte-identity + `domains/kb/` zero-diff + pre-`0002` `healing_tasks.skill_resolution_source='legacy_default'` backfill + `eval_sample_versions.tags_snapshot`/`content_sha256` zero-mutation proof), `red.log` vs `targeted.log` (exact command on line 1), `legacy-eval-isolation.log` (dedicated `tests/contracts/test_eval_service.py` run against `legacy_eval`-only DB proving BOTH isolated `eligible_refs` queries AND lock-level write-auth rejections), `arch-check.log`, `db-migrate.log` (empty upgrade, populated `0001→0002` upgrade, and scratch round-trip), `openapi.log`, `web-verify.log`, `seed.log` (proving clean-DB `make seed` restores `10a` counts & `demo-gate-09=PENDING_REVIEW` while normal HTTP `POST /eval/batches` on `demo-gate-policy-v1` returns `409` + 0 trials), and `test.log`;
    - **Real request/response JSON snapshots**: `skills-bindings.json`, `two-skills-same-dataset.json` (labeled preview comparison + default-Skill real-S8b submit), `missing-scoped-p0-409.json` (both missing generic P0 & missing scoped P0 with concrete reason + SQL 0-trial readback), `p0-write-guard-403.json` (`POST` hijack & `PATCH` P0 rejection with unchanged readback), `cross-skill-s8b-409.json` (with 0-trial readback), `no-pass-entry-block.json` (raw service `pass` downgraded by host verification → 0 coverage, blocked), and `worker-gate-isolation.json`.
 2. Submit `11a` as `in_review` in this ticket and `tasks/STATUS.md` and stop for acceptance.
+
+## 2026-12-10 本地交付
+
+基线 `main@8dc3bcd`，状态 `in_review`，等待三方验收。实现包括增量迁移、注册表与依赖绑定、采集归属与历史绑定快照、分层评测及工作台中间态隔离。
+
+`make arch-check` 通过 7 项导入契约和 7 项架构测试，mypy 检查 174 个文件。`make db-migrate` 完成 25/4 → 0/0 → 25/4 往返。`make openapi` 两次导出逐字节一致，`make web-verify` 通过。`make test` 为 **964 passed, 1 skipped**，跳过项为可选 live iCode 实机烟测。专项 63 passed，独立单 Schema 契约 19 passed。
+
+[验收记录](../artifacts/acceptance/11a/README.md) · [改动清单](../artifacts/acceptance/11a/files.txt) · [全量测试](../artifacts/acceptance/11a/test.log)
+
+## 2026-12-10 第 1 轮收口返工
+
+本轮修复精确样本版本缺失时的宿主终判及覆盖计数、外验更换 run 后的旧状态继承、Skill 三处目录校验、Skill 与绑定 ID 的路由约束，以及 0002 读取 SQL 的 UTF-8 编码。目录校验也用于 S8b 和标准批次准入，上一版已登记的普通文件会返回 409。
+
+首次红灯为 9 failed、1 passed，补充边界为 4 failed。修复后专项 14 passed，历史兼容 30 passed，独立 `legacy_eval` 契约 19 passed。[返工验收记录](../artifacts/acceptance/11a/rework-1/README.md) · [本轮改动清单](../artifacts/acceptance/11a/rework-1/files.txt) · [全量日志](../artifacts/acceptance/11a/rework-1/test.log)
+
+最终 `make arch-check` 通过 7 项导入契约、7 项架构测试及静态检查，mypy 覆盖 174 个文件。`make db-migrate` 完成 25/4 → 0/0 → 25/4 的专用库往返。`make openapi` 两次生成结果逐字节一致，`make web-verify` 通过。`make test` 为 **978 passed, 1 skipped**，耗时 946.62 秒，唯一跳过项为可选 live iCode 烟测。状态保持 `in_review`。
+
+## 2026-12-10 第 2 轮收口返工
+
+历史 Skill 和绑定 ID 在读路径按原值返回，新建继续校验可寻址性。标准评测批次冻结以后，原样重提可在摘除套件后补齐试次并保留 UUID。版本流水线清空外验 ID 时同时清理回执状态，采集与 S2 回算都识别纯空白 ID。
+
+同组回归由 12 failed、4 passed 转为 16 passed，兼容专项 58 passed，独立 `legacy_eval` 契约 19 passed。[本轮验收记录](../artifacts/acceptance/11a/rework-2/README.md) · [本轮改动清单](../artifacts/acceptance/11a/rework-2/files.txt) · [最终全量日志](../artifacts/acceptance/11a/rework-2/test.log)
+
+五项门禁全部通过。`make arch-check` 通过 7 项导入契约、7 项架构测试及静态检查。`make db-migrate` 完成 25/4 → 0/0 → 25/4 往返，`make openapi` 两次产物逐字节一致，`make web-verify` 通过。`make test` 为 **994 passed, 1 skipped**，耗时 884.73 秒，唯一跳过项为可选 live iCode 烟测。2026-12-10 三方收口复验签收通过，状态置为 `done`。

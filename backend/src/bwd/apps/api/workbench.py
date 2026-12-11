@@ -11,6 +11,7 @@ from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.db import create_db_engine
 from bwd.kernel.errors import ForbiddenError
 from bwd.kernel.settings import Settings
+from bwd.kernel.skills import DEFAULT_SKILL
 
 
 def workbench_routes(settings: Settings) -> APIRouter:
@@ -28,7 +29,12 @@ def workbench_routes(settings: Settings) -> APIRouter:
         finally:
             engine.dispose()
 
-    router = APIRouter(prefix="/api/v1/workbench", lifespan=lifespan)
+    def default_skill(skill_id: str = DEFAULT_SKILL) -> None:
+        wb.require_default_skill(skill_id)
+
+    router = APIRouter(
+        prefix="/api/v1/workbench", lifespan=lifespan, dependencies=[Depends(default_skill)]
+    )
     auth = bootstrap.build_auth(settings)
 
     def caller(request: Request) -> TrustedCallerIdentity:

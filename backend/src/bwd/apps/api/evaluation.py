@@ -37,6 +37,7 @@ from bwd.ports.eval_service import (
     SampleReproResult,
     SampleTagQueryRequest,
     SampleTagQueryResponse,
+    SampleWriteScope,
 )
 
 
@@ -96,13 +97,29 @@ def eval_routes(settings: Settings) -> APIRouter:
     def preview_samples(body: PreviewRequest) -> SampleTagQueryResponse:
         return evaluation.preview(body)
 
-    @api.post("/samples", dependencies=[Depends(reviewer)])
-    def upsert_sample(body: EvalSampleUpsertRequest) -> EvalSampleVersionRecord:
-        return evaluation.service.upsert_sample(body)
+    def sample_actor(request: Request, source: str | None) -> SampleWriteScope:
+        caller = auth.resolve_caller(request.headers)
+        if source is not None:
+            evaluation.check_source(caller, source)
+        return SampleWriteScope(
+            allowed_products=caller.allowed_products,
+            allowed_projects=caller.allowed_projects,
+            is_bwd_reviewer=caller.is_bwd_reviewer,
+        )
 
-    @api.patch("/samples/{sample_id}", dependencies=[Depends(reviewer)])
-    def patch_sample(sample_id: str, body: EvalSamplePatchRequest) -> EvalSampleVersionRecord:
-        return evaluation.service.patch_sample(sample_id, body)
+    @api.post("/samples")
+    def upsert_sample(body: EvalSampleUpsertRequest, request: Request) -> EvalSampleVersionRecord:
+        return evaluation.service.upsert_sample(
+            body, actor=sample_actor(request, body.source_task_id)
+        )
+
+    @api.patch("/samples/{sample_id}")
+    def patch_sample(
+        sample_id: str, body: EvalSamplePatchRequest, request: Request
+    ) -> EvalSampleVersionRecord:
+        return evaluation.service.patch_sample(
+            sample_id, body, actor=sample_actor(request, body.source_task_id)
+        )
 
     @api.post("/samples/{sample_id}/verify-repro", dependencies=[Depends(reviewer)])
     def verify_repro(sample_id: str, body: VerifyRepro) -> SampleReproResult:

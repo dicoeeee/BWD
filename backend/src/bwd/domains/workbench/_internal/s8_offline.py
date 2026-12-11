@@ -93,6 +93,7 @@ def approval_proof(db: Session, r: S8CheckReceipt) -> bool:
     proof = db.get(S8CheckReceipt, proof_id) if isinstance(proof_id, str) else None
     return bool(
         proof
+        and proof.skill_id == r.skill_id
         and full_pass(proof)
         and proof.check_summary_json.get("verified_generic_baseline")
         and proof.generic_skill_sha256 == r.generic_skill_sha256
@@ -119,6 +120,7 @@ def check(
     prior = db.scalar(
         select(S8CheckReceipt)
         .where(
+            S8CheckReceipt.skill_id == receipt.skill_id,
             S8CheckReceipt.verified_baseline_json.delete_path([_ENTERPRISE_PIN])
             == _generic_key(key),
             S8CheckReceipt.generic_skill_sha256 == key["generic_skill_sha256"],
@@ -142,6 +144,7 @@ def check(
     if prior is None and not matches:
         # A changed candidate cannot attest to the baseline. Verify the clean source separately.
         proof = S8CheckReceipt(
+            skill_id=receipt.skill_id,
             receipt_id="s8-" + uuid4().hex,
             stage="s8a",
             proposal_or_bundle_id="baseline-" + key["verified_skill_commit"],

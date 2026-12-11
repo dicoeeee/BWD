@@ -71,7 +71,7 @@ INSERT INTO s8_check_receipts (receipt_id,stage,proposal_or_bundle_id,verified_b
                                generic_skill_sha256,catalog_exit_code,check_summary_json)
 VALUES ('R','s8a','a','{}','sha',0,'{}');
 INSERT INTO releases (release_id,target_snapshot_id,created_by,status,batch_run_id,
-                      rolled_back_to_release_id,release_kind)
-VALUES ('old','target','user','completed','batch',NULL,'standard'),
-       ('open','target','user','PENDING_MANUAL_CONFIRM',NULL,'old','rollback');
+                      rolled_back_to_release_id,release_kind,skill_id)
+VALUES ('old','target','user','completed','batch',NULL,'standard','ci-self-healing'),
+       ('open','target','user','PENDING_MANUAL_CONFIRM',NULL,'old','rollback','ci-self-healing');
 INSERT INTO release_audit_events (release_id,event_type) VALUES ('open','lock_acquired');

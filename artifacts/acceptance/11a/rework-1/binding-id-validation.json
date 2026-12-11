@@ -1,0 +1,103 @@
+{
+  "statuses": {
+    "a/b": 422,
+    "a b": 422,
+    "a\tb": 422,
+    "a\n": 422,
+    "resolve": 422,
+    "bindings": 422,
+    ".": 422,
+    "..": 422,
+    "a\\b": 422,
+    "a?b": 422,
+    "a#b": 422,
+    "a%2Fb": 422,
+    "a\u0001b": 422
+  },
+  "examples": [
+    {
+      "method": "POST",
+      "url": "http://testserver/api/v1/skills/ci-self-healing/bindings",
+      "request": {
+        "binding_id": "a/b",
+        "scope_level": "global",
+        "entry_scenario": "mr_pipeline",
+        "status": "inactive"
+      },
+      "status": 422,
+      "response": {
+        "code": "VALIDATION_ERROR",
+        "message": "Request validation failed",
+        "detail": {
+          "errors": [
+            {
+              "loc": [
+                "body",
+                "binding_id"
+              ],
+              "msg": "String should match pattern '^[^\\s/\\\\?#%\\x00-\\x1f\\x7f-\\x9f]+$'",
+              "type": "string_pattern_mismatch"
+            }
+          ]
+        },
+        "request_id": "cb0e8c0c93254c71b7544c11455e5e46"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://testserver/api/v1/skills/ci-self-healing/bindings",
+      "request": {
+        "binding_id": "resolve",
+        "scope_level": "global",
+        "entry_scenario": "mr_pipeline",
+        "status": "inactive"
+      },
+      "status": 422,
+      "response": {
+        "code": "VALIDATION_ERROR",
+        "message": "Request validation failed",
+        "detail": {
+          "errors": [
+            {
+              "loc": [
+                "body",
+                "binding_id"
+              ],
+              "msg": "Value error, Reserved Skill registry path segment",
+              "type": "value_error"
+            }
+          ]
+        },
+        "request_id": "a98d153b2bc2438ab896d9ea3c79d3c8"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://testserver/api/v1/skills/ci-self-healing/bindings",
+      "request": {
+        "binding_id": "bindings",
+        "scope_level": "global",
+        "entry_scenario": "mr_pipeline",
+        "status": "inactive"
+      },
+      "status": 422,
+      "response": {
+        "code": "VALIDATION_ERROR",
+        "message": "Request validation failed",
+        "detail": {
+          "errors": [
+            {
+              "loc": [
+                "body",
+                "binding_id"
+              ],
+              "msg": "Value error, Reserved Skill registry path segment",
+              "type": "value_error"
+            }
+          ]
+        },
+        "request_id": "63a9520786d94006802f0958c6d7004b"
+      }
+    }
+  ]
+}

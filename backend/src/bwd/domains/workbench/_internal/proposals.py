@@ -11,6 +11,7 @@ from bwd.domains.kb.facade import file_access_scopes
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.errors import ConflictError, NotFoundError
 from bwd.kernel.models import AttributionCard, ImprovementProposal, ProblemPattern, S8CheckReceipt
+from bwd.kernel.skills import DEFAULT_SKILL
 from bwd.ports.agent_runtime import AgentRuntimePort
 
 from . import facts, lifecycle, patterns, policy_migrations, proposal_scope, s7, s8_offline
@@ -42,6 +43,8 @@ class Proposals:
         pattern = None
         if body.pattern_id:
             pattern = db.get(ProblemPattern, body.pattern_id)
+            if pattern and pattern.skill_id != DEFAULT_SKILL:
+                raise ConflictError("Pattern belongs to a different Skill")
             if not pattern or pattern.merged_into_pattern_id:
                 raise NotFoundError("Unknown active pattern")
             library = patterns.library(db)
@@ -49,7 +52,8 @@ class Proposals:
             related = set(
                 db.scalars(
                     select(AttributionCard.card_id).where(
-                        AttributionCard.pattern_id.in_(related_patterns)
+                        AttributionCard.healing_task_id.in_(facts.default_tasks()),
+                        AttributionCard.pattern_id.in_(related_patterns),
                     )
                 )
             )
@@ -86,6 +90,7 @@ class Proposals:
             if who and not all(who.can_read(s) for s in file_scopes):
                 raise NotFoundError("Unknown source file")
         row = ImprovementProposal(
+            skill_id=DEFAULT_SKILL,
             proposal_id=key or "prop-" + uuid4().hex,
             week_key=week,
             pattern_id=body.pattern_id,
@@ -143,6 +148,8 @@ class Proposals:
         *,
         write: bool = False,
     ) -> ProposalView:
+        if row.skill_id != DEFAULT_SKILL:
+            raise ConflictError("Proposal belongs to a different Skill")
         view = proposal_scope.view(db, self.cfg, row, who, write=write)
         if view is None:
             raise NotFoundError("Unknown proposal")
@@ -150,7 +157,11 @@ class Proposals:
 
     def listing(self, who: TrustedCallerIdentity, week: str | None = None) -> list[ProposalView]:
         with self.sessions() as db:
-            query = select(ImprovementProposal).order_by(ImprovementProposal.created_at.desc())
+            query = (
+                select(ImprovementProposal)
+                .where(ImprovementProposal.skill_id == DEFAULT_SKILL)
+                .order_by(ImprovementProposal.created_at.desc())
+            )
             if week:
                 query = query.where(ImprovementProposal.week_key == week)
             return [
@@ -216,6 +227,7 @@ class Proposals:
         r = db.get(S8CheckReceipt, row.s8a_receipt_id) if row.s8a_receipt_id else None
         if (
             r is None
+            or r.skill_id != row.skill_id
             or r.stage != "s8a"
             or r.proposal_or_bundle_id != row.proposal_id
             or r.blocking_error
@@ -229,6 +241,7 @@ class Proposals:
         proposal_scope.reviewer(who)
         with self.sessions.begin() as db:
             facts.write_lock(db)
+            self.s8.require_suite(db)
             rows = []
             for key in sorted(set(ids)):
                 p = db.get(ImprovementProposal, key, with_for_update=True)
@@ -258,6 +271,7 @@ class Proposals:
             rows = db.scalars(
                 select(S8CheckReceipt)
                 .where(
+                    S8CheckReceipt.skill_id == DEFAULT_SKILL,
                     S8CheckReceipt.stage == "s8b",
                     S8CheckReceipt.blocking_error.is_(None),
                     S8CheckReceipt.check_summary_json.contains({"passed": True}),
@@ -269,7 +283,7 @@ class Proposals:
     def _candidate(
         self, db: Session, r: S8CheckReceipt | None, who: TrustedCallerIdentity
     ) -> Candidate | None:
-        if not r or r.stage != "s8b" or not s8_offline.full_pass(r):
+        if not r or r.skill_id != DEFAULT_SKILL or r.stage != "s8b" or not s8_offline.full_pass(r):
             return None
         try:
             item = candidate(r)
@@ -288,16 +302,24 @@ class Proposals:
             return None
         for key in item.proposal_ids:
             row = db.get(ImprovementProposal, key)
-            if not row or not proposal_scope.view(db, self.cfg, row, who):
+            if (
+                not row
+                or row.skill_id != r.skill_id
+                or not proposal_scope.view(db, self.cfg, row, who)
+            ):
                 return None
         return item
 
-    def lookup(self, who: TrustedCallerIdentity, receipt_id: str | None) -> Candidate:
+    def lookup(
+        self, who: TrustedCallerIdentity, receipt_id: str | None, *, require_suite: bool = False
+    ) -> Candidate:
         with self.sessions() as db:
             r = db.get(S8CheckReceipt, receipt_id) if receipt_id else None
             item = self._candidate(db, r, who)
             if not item:
                 raise ConflictError("A passed S8b receipt for this candidate is required")
+            if require_suite:
+                self.s8.require_suite(db)
             return item
 
     def configs(self, who: TrustedCallerIdentity) -> list[ConfigFile]:
@@ -308,6 +330,7 @@ def candidate(r: S8CheckReceipt) -> Candidate:
     s = r.check_summary_json
     return Candidate.model_validate(
         dict(
+            skill_id=r.skill_id,
             receipt_id=r.receipt_id,
             candidate_tag=s["candidate_tag"],
             candidate_repo=s["candidate_repo"],

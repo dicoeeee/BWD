@@ -1,0 +1,13 @@
+make test PYTEST_ARGS='-vv --tb=short tests/evaluation/test_rework_cost_wiki_seed.py::test_demo_reset_restores_only_the_demo_gate_review'
+cd backend && uv run --locked pytest -q -vv --tb=short tests/evaluation/test_rework_cost_wiki_seed.py::test_demo_reset_restores_only_the_demo_gate_review
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/evaluation/test_rework_cost_wiki_seed.py::test_demo_reset_restores_only_the_demo_gate_review PASSED [100%]
+
+============================== 1 passed in 13.01s ==============================

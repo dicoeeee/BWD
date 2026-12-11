@@ -1,12 +1,15 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from functools import cache
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict
 
 from bwd.apps import bootstrap
 from bwd.domains.collector.facade import Collector, DetailFilter, TaskDetail, TaskFilter, TaskPage
 from bwd.kernel.auth import TrustedCallerIdentity
+from bwd.kernel.db import create_db_engine
 from bwd.kernel.errors import ForbiddenError
 from bwd.kernel.settings import Settings
 
@@ -20,7 +23,16 @@ class SyncAccepted(BaseModel):
 
 
 def collector_routes(settings: Settings) -> APIRouter:
-    router = APIRouter(prefix="/api/v1")
+    engine = create_db_engine(settings)
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        try:
+            yield
+        finally:
+            engine.dispose()
+
+    router = APIRouter(prefix="/api/v1", lifespan=lifespan)
     auth = bootstrap.build_auth(settings)
 
     def caller(request: Request) -> TrustedCallerIdentity:
@@ -32,7 +44,7 @@ def collector_routes(settings: Settings) -> APIRouter:
 
     @cache
     def collector() -> Collector:
-        return bootstrap.build_collector(settings)
+        return bootstrap.build_collector(settings, engine=engine)
 
     @router.post("/collector/sync/ba", status_code=202, dependencies=[Depends(reviewer)])
     def trigger_sync(request: Request, body: SyncRequest | None = None) -> SyncAccepted:

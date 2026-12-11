@@ -12,9 +12,11 @@ from bwd.kernel.enums import EvalArm
 from bwd.kernel.errors import ConflictError, NotFoundError
 from bwd.kernel.models.evaluation import EvalBatchManifest
 from bwd.ports.eval_service import EvalServicePort, EvalTriggerRequest, EvalTriggerResponse
+from bwd.ports.skill_harness import SkillPathCheck
 
 from .manifests import BatchManifest, BatchSubmit, FrozenSample, PreviewRequest, SkillRef
 from .selection import select_samples, verify_release
+from .tiered import Fence
 
 
 def _find(db: Session, batch_run_id: str) -> BatchManifest | None:
@@ -62,7 +64,15 @@ def _same_json(left: object, right: object) -> bool:
     return json.dumps(left, sort_keys=True) == json.dumps(right, sort_keys=True)
 
 
-def _check_replay(manifest: BatchManifest, request: BatchSubmit, fields: dict[str, Any]) -> None:
+def _check_replay(
+    manifest: BatchManifest, request: BatchSubmit, fields: dict[str, Any], *, legacy_recording: bool
+) -> None:
+    if (
+        manifest.is_standard_release
+        and manifest.selection_policy_json is None
+        and not legacy_recording
+    ):
+        raise ConflictError("Historical recording cannot be submitted through the v2 release path")
     # Compare the submitted policy, not the currently configured cross-scenario slice.
     # A retry must never reselect samples or alter dispatch inputs.
     migrated = {
@@ -83,38 +93,62 @@ def _check_replay(manifest: BatchManifest, request: BatchSubmit, fields: dict[st
 
 
 def persist(
-    sessions: sessionmaker[Session], service: EvalServicePort, request: BatchSubmit, cross_tag: str
+    sessions: sessionmaker[Session],
+    service: EvalServicePort,
+    request: BatchSubmit,
+    cross_tag: str,
+    *,
+    legacy_recording: bool = False,
+    validate_suite: SkillPathCheck | None = None,
 ) -> BatchManifest:
     with sessions() as db:
         fields = _stored_json(db, _submission_fields(request))
         existing = _find(db, request.batch_run_id)
+    if legacy_recording and (
+        request.dataset_version != "demo-gate-policy-v1"
+        or request.batch_run_id
+        not in ("demo-gate-09", "demo-gate-11-" + str(request.s8b_receipt_id))
+        or request.skill_id != "ci-self-healing"
+        or request.gate_rule_version != "v1"
+    ):
+        raise ConflictError("Unknown historical demo recording")
     if existing:
-        _check_replay(existing, request, fields)
+        _check_replay(existing, request, fields, legacy_recording=legacy_recording)
     release = verify_release(service, request)
     if existing:
         return existing
 
     query = PreviewRequest(
         dataset_version=request.dataset_version,
+        skill_id=request.skill_id,
+        optimization_goal=request.optimization_goal,
         rules=request.rules,
         is_standard_release=request.is_standard_release,
         policy_migrations=request.policy_migrations,
     )
-    result, frozen = select_samples(service, query, cross_tag, release)
+    with sessions() as db:
+        if not legacy_recording:
+            db.connection(execution_options={"isolation_level": "REPEATABLE READ"})
+        fence = None if legacy_recording else Fence.load(db, request.skill_id)
+        result, frozen, policy = select_samples(service, query, cross_tag, fence, release)
     if not frozen:
         raise ConflictError("Batch selection contains no frozen sample")
     values = fields | result.model_dump(
         mode="json", exclude={"deduped_samples", "dimension_distribution"}
     )
+    values["selection_policy_json"] = policy.model_dump(mode="json") if policy else None
     values["frozen_samples"] = [sample.model_dump(mode="json") for sample in frozen]
     with sessions.begin() as db:
         _lock_batch_id(db, request.batch_run_id)
         existing = _find(db, request.batch_run_id)
         if existing:
-            _check_replay(existing, request, fields)
+            _check_replay(existing, request, fields, legacy_recording=legacy_recording)
             return existing
         if service.list_batch_runs(request.batch_run_id):
             raise ConflictError("Batch ID already has independent runs")
+        # The live Git suite is an admission condition for the first freeze.
+        if request.is_standard_release and fence is not None and validate_suite is not None:
+            validate_suite(fence.skill)
         row = EvalBatchManifest(**values)
         db.add(row)
         db.flush()

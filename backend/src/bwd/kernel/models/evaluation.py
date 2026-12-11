@@ -2,6 +2,7 @@ from datetime import datetime
 from typing import Any
 
 from sqlalchemy import (
+    ForeignKey,
     Index,
     UniqueConstraint,
     text,
@@ -16,6 +17,7 @@ from bwd.kernel.models.base import Base, allowed
 class EvalBatchManifest(Base):
     __tablename__ = "eval_batch_manifests"
     __table_args__ = (
+        Index("idx_eval_batch_manifests_skill_id", "skill_id"),
         allowed("optimization_goal", enums.EvalOptimizationGoal),
         allowed("p95_estimation_basis", enums.EvalP95EstimationBasis),
         allowed("gate_status", enums.GateStatus, nullable=True),
@@ -47,6 +49,10 @@ class EvalBatchManifest(Base):
     gate_report_json: Mapped[dict[str, Any] | None] = mapped_column(JSONB(none_as_null=True))
     created_at: Mapped[datetime] = mapped_column(server_default=text("now()"))
     completed_at: Mapped[datetime | None]
+    skill_id: Mapped[str] = mapped_column(
+        ForeignKey("skills.skill_id", ondelete="RESTRICT"), server_default=text("'ci-self-healing'")
+    )
+    selection_policy_json: Mapped[dict[str, Any] | None] = mapped_column(JSONB(none_as_null=True))
 
 
 class EvalFakeFixFinding(Base):

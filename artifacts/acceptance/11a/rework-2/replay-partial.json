@@ -1,0 +1,325 @@
+{
+  "before": {
+    "baseline": "aa1b0323-b52e-4b1d-8fe1-d45f448c026d"
+  },
+  "after": {
+    "baseline": "aa1b0323-b52e-4b1d-8fe1-d45f448c026d",
+    "candidate": "3fa340f3-8c63-44f8-ba5b-356a87bc9175"
+  },
+  "retry": {
+    "method": "POST",
+    "url": "http://testserver/api/v1/eval/batches",
+    "request": {
+      "dataset_version": "frozen-ds",
+      "dataset_manifest_sha256": "5901738c7979877147461b30d7de0b6e7cbb00906217ec0d4270c8caa35bc31b",
+      "batch_run_id": "frozen-batch",
+      "optimization_goal": "efficiency",
+      "gate_rule_version": "v1",
+      "baseline_skill_ref": {
+        "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+        "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+      },
+      "s8b_receipt_id": "s8-b13d82402a2f410da29bbc7808a2320a",
+      "candidate_skill_ref": {
+        "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+        "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+      },
+      "candidate_snapshot_id": "kb-227c8bdd5cdbb65489c3e71a5d7801933e8e6364f91ca50d2d3c623a94eac62e"
+    },
+    "status": 200,
+    "response": {
+      "skill_id": "ci-self-healing",
+      "batch_run_id": "frozen-batch",
+      "dataset_version": "frozen-ds",
+      "is_standard_release": true,
+      "optimization_goal": "efficiency",
+      "baseline_snapshot_id": null,
+      "candidate_snapshot_id": "kb-227c8bdd5cdbb65489c3e71a5d7801933e8e6364f91ca50d2d3c623a94eac62e",
+      "s8b_receipt_id": "s8-b13d82402a2f410da29bbc7808a2320a",
+      "s8b_passed": true,
+      "s8b_generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+      "s8b_enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122",
+      "gate_rule_version": "v1",
+      "selection_policy_json": {
+        "skill_id": "ci-self-healing",
+        "target_refs": [
+          {
+            "sample_id": "frozen-sample",
+            "sample_version": 1
+          }
+        ],
+        "binding_digest": "6012d591106f242d381362e068bb066196192e1a9dbf3241223d7dbc6c78f686",
+        "migration_refs": [],
+        "policy_version": "v2",
+        "cross_scenario_refs": [],
+        "required_scoped_p0_refs": [],
+        "required_generic_p0_refs": [],
+        "supported_entry_scenarios": [
+          "mr_pipeline",
+          "local_compile",
+          "local_log_download"
+        ]
+      },
+      "dataset_manifest_sha256": "5901738c7979877147461b30d7de0b6e7cbb00906217ec0d4270c8caa35bc31b",
+      "baseline_skill_ref": {
+        "model_id": null,
+        "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+        "skill_download_config": {},
+        "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+      },
+      "candidate_skill_ref": {
+        "model_id": null,
+        "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+        "skill_download_config": {
+          "candidate_tag": "candidate-s8-b13d82402a2f410da29bbc7808a2320a"
+        },
+        "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+      },
+      "tag_query_rules": [
+        {
+          "filters": {},
+          "repeats": 1
+        }
+      ],
+      "frozen_samples": [
+        {
+          "sample_id": "frozen-sample",
+          "baseline_sample_version": 1,
+          "candidate_sample_version": 1,
+          "repeats": 1,
+          "is_policy_migrated": false,
+          "is_must_pass": false,
+          "sample_tier": "product",
+          "sample_grade": "p1_core",
+          "entry_scenario": "mr_pipeline",
+          "inclusion_reasons": [
+            "target"
+          ],
+          "product_id": "alpha",
+          "baseline_product_id": "alpha"
+        }
+      ],
+      "paired_runs": 1,
+      "total_executions": 2,
+      "estimated_container_hours": 0.8333333333333334,
+      "available_concurrency": 4,
+      "estimated_p95_minutes": 30,
+      "p95_estimation_basis": "heuristic_from_avg",
+      "gate_status": "BLOCK",
+      "gate_report_json": {
+        "planned_pairs": 1,
+        "effective_pairs": 0,
+        "excluded_pair_count": 1,
+        "excluded_pairs": {
+          "UNVERIFIED": 1
+        },
+        "infra_by_arm": {
+          "baseline": {
+            "errors": 0,
+            "attempts": 1
+          },
+          "candidate": {
+            "errors": 0,
+            "attempts": 1
+          }
+        },
+        "gate_rule_version": "v1",
+        "tolerances": {
+          "minimum_pairs": 1,
+          "minimum_target_fraction": 0.5,
+          "regression_points": 0.0,
+          "efficiency_drop": 0.1,
+          "cost_growth": 0.1
+        },
+        "optimization_goal": "efficiency",
+        "target_planned_pairs": 1,
+        "target_effective_pairs": 0,
+        "replay": {
+          "both_known": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "candidate_only_known": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "baseline_only_known": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "both_novel": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "source_unknown": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          }
+        },
+        "target_by_disposition": {
+          "must_fix": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "must_handoff_or_ban": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          }
+        },
+        "slices": {},
+        "uncovered_slices": [
+          "local_compile",
+          "local_log_download"
+        ],
+        "policy_migrations": [],
+        "cost_means": {},
+        "target_cost_means": {},
+        "tier_breakdown": {
+          "generic": {
+            "required": 0,
+            "passed": 0
+          },
+          "scoped": {
+            "required": 0,
+            "passed": 0
+          },
+          "entry_pass_counts": {
+            "mr_pipeline": 1,
+            "local_compile": 0,
+            "local_log_download": 0
+          },
+          "not_applicable": [
+            "version_pipeline"
+          ]
+        },
+        "gate_reasons": [
+          {
+            "status": "BLOCK",
+            "code": "NO_PASSING_ENTRY",
+            "ref": "local_compile"
+          },
+          {
+            "status": "BLOCK",
+            "code": "NO_PASSING_ENTRY",
+            "ref": "local_log_download"
+          },
+          {
+            "status": "INCONCLUSIVE",
+            "code": "INSUFFICIENT_TARGET_PAIRS",
+            "ref": ""
+          },
+          {
+            "status": "INCONCLUSIVE",
+            "code": "UNVERIFIED_ATTEMPT",
+            "ref": "frozen-sample/1/baseline"
+          },
+          {
+            "status": "INCONCLUSIVE",
+            "code": "VERDICT_EVIDENCE",
+            "ref": "aa1b0323-b52e-4b1d-8fe1-d45f448c026d"
+          },
+          {
+            "status": "INCONCLUSIVE",
+            "code": "VERSION_MISMATCH",
+            "ref": "aa1b0323-b52e-4b1d-8fe1-d45f448c026d"
+          }
+        ]
+      },
+      "created_at": "2026-12-11T02:12:16.523459Z",
+      "completed_at": "2026-12-11T02:12:17.113274Z"
+    }
+  },
+  "mismatch": {
+    "method": "POST",
+    "url": "http://testserver/api/v1/eval/batches",
+    "request": {
+      "dataset_version": "frozen-ds",
+      "dataset_manifest_sha256": "5901738c7979877147461b30d7de0b6e7cbb00906217ec0d4270c8caa35bc31b",
+      "batch_run_id": "frozen-batch",
+      "optimization_goal": "efficiency",
+      "gate_rule_version": "changed",
+      "baseline_skill_ref": {
+        "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+        "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+      },
+      "s8b_receipt_id": "s8-b13d82402a2f410da29bbc7808a2320a",
+      "candidate_skill_ref": {
+        "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+        "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+      },
+      "candidate_snapshot_id": "kb-227c8bdd5cdbb65489c3e71a5d7801933e8e6364f91ca50d2d3c623a94eac62e"
+    },
+    "status": 409,
+    "response": {
+      "code": "CONFLICT",
+      "message": "Batch ID already bound to a different submission",
+      "detail": {},
+      "request_id": "fa932ee3ef2e4872a7da28fb40962b8e"
+    }
+  },
+  "wrong_skill": {
+    "method": "POST",
+    "url": "http://testserver/api/v1/eval/batches",
+    "request": {
+      "dataset_version": "frozen-ds",
+      "dataset_manifest_sha256": "5901738c7979877147461b30d7de0b6e7cbb00906217ec0d4270c8caa35bc31b",
+      "batch_run_id": "frozen-batch",
+      "optimization_goal": "efficiency",
+      "gate_rule_version": "v1",
+      "baseline_skill_ref": {
+        "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+        "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+      },
+      "s8b_receipt_id": "s8-b13d82402a2f410da29bbc7808a2320a",
+      "candidate_skill_ref": {
+        "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+        "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+      },
+      "candidate_snapshot_id": "kb-227c8bdd5cdbb65489c3e71a5d7801933e8e6364f91ca50d2d3c623a94eac62e",
+      "skill_id": "different-skill"
+    },
+    "status": 409,
+    "response": {
+      "code": "CONFLICT",
+      "message": "S8b receipt belongs to a different Skill",
+      "detail": {},
+      "request_id": "a41190c42bad4748bdb6c86ee18c2575"
+    }
+  },
+  "new": {
+    "method": "POST",
+    "url": "http://testserver/api/v1/eval/batches",
+    "request": {
+      "dataset_version": "frozen-ds",
+      "dataset_manifest_sha256": "5901738c7979877147461b30d7de0b6e7cbb00906217ec0d4270c8caa35bc31b",
+      "batch_run_id": "new-without-suite",
+      "optimization_goal": "efficiency",
+      "gate_rule_version": "v1",
+      "baseline_skill_ref": {
+        "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+        "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+      },
+      "s8b_receipt_id": "s8-b13d82402a2f410da29bbc7808a2320a",
+      "candidate_skill_ref": {
+        "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+        "enterprise_bundle_sha256": "0786faec46ff0704d8d72beba66bda7bd0657c71782fbcc349a68f4298be3122"
+      },
+      "candidate_snapshot_id": "kb-227c8bdd5cdbb65489c3e71a5d7801933e8e6364f91ca50d2d3c623a94eac62e"
+    },
+    "status": 409,
+    "response": {
+      "code": "CONFLICT",
+      "message": "A standard batch requires an offline evaluation suite",
+      "detail": {},
+      "request_id": "5548efbe7ea743e3a3acaa50c256a154"
+    }
+  },
+  "new_trials": 0
+}

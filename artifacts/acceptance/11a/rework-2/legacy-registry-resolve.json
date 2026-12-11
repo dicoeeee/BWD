@@ -1,0 +1,38 @@
+[
+  {
+    "method": "GET",
+    "url": "http://testserver/api/v1/skills/resolve?entry_scenario=mr_pipeline&product_id=alpha",
+    "request": null,
+    "status": 200,
+    "response": {
+      "entry_scenario": "mr_pipeline",
+      "scope_level": "global",
+      "product_id": null,
+      "project_id": null,
+      "repo_id": null,
+      "status": "active",
+      "binding_id": "legacy-global-mr_pipeline",
+      "skill_id": "ci-self-healing",
+      "created_at": "2026-12-11T02:12:06.768832Z",
+      "updated_at": "2026-12-11T02:12:06.768832Z"
+    }
+  },
+  {
+    "method": "GET",
+    "url": "http://testserver/api/v1/skills/resolve?entry_scenario=mr_pipeline&product_id=beta",
+    "request": null,
+    "status": 200,
+    "response": {
+      "entry_scenario": "mr_pipeline",
+      "scope_level": "product",
+      "product_id": "beta",
+      "project_id": null,
+      "repo_id": null,
+      "status": "active",
+      "binding_id": "bindings",
+      "skill_id": "old/skill",
+      "created_at": "2026-12-11T02:12:08.203593Z",
+      "updated_at": "2026-12-11T02:12:08.203593Z"
+    }
+  }
+]

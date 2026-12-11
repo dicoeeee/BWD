@@ -5,7 +5,6 @@ from pathlib import PurePosixPath
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from bwd.domains.collector.facade import visible_task_ids
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.dtos import RepoFileRef
 from bwd.kernel.enums import ProposalStatus, RiskLevel
@@ -15,6 +14,7 @@ from bwd.kernel.settings import Settings
 from bwd.ports.kb_git import KbGitPort
 
 from . import s8_checks as sc
+from .facts import default_tasks
 from .proposal_types import ConfigFile, EvidenceCard, ProposalView
 
 
@@ -61,7 +61,9 @@ def reviewer(who: TrustedCallerIdentity) -> None:
 def cards(
     db: Session, ids: list[str], who: TrustedCallerIdentity | None, *, lock: bool = False
 ) -> list[EvidenceCard]:
-    query = select(AttributionCard).where(AttributionCard.card_id.in_(ids))
+    query = select(AttributionCard).where(
+        AttributionCard.card_id.in_(ids), AttributionCard.healing_task_id.in_(default_tasks(who))
+    )
     if who is not None and lock:
         query = (
             query.join(HealingTask)
@@ -71,8 +73,6 @@ def cards(
             )
             .with_for_update(read=True, of=HealingTask)
         )
-    elif who is not None:
-        query = query.where(AttributionCard.healing_task_id.in_(visible_task_ids(who)))
     return [
         EvidenceCard(
             card_id=c.card_id,

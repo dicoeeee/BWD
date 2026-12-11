@@ -38,6 +38,7 @@ from bwd.kernel.models.collector import (
 )
 from bwd.kernel.models.kb import KbSnapshot, KbSnapshotBlob
 from bwd.kernel.settings import ROOT, Settings
+from bwd.kernel.skills import DEFAULT_SKILL
 from bwd.ports.storage import ObjectStoragePort
 
 REPOSITORIES = {
@@ -127,6 +128,17 @@ def seed_product(
     task["lineage_id"] = compute_lineage_id(product, task_id, task["repo_id"], task["mr_iid"])
     if task["candidate_diff_uri"]:
         task["candidate_diff_uri"] = uris[task["candidate_diff_uri"]]
+    existing = conn.execute(
+        select(
+            HealingTask.skill_id,
+            HealingTask.skill_resolution_source,
+            HealingTask.binding_snapshot_ref,
+        ).where(HealingTask.healing_task_id == task_id)
+    ).first()
+    if existing is None:
+        task.update(skill_id=DEFAULT_SKILL, skill_resolution_source="legacy_default")
+    else:
+        task.update(existing._mapping)
     wrote_task = write_row(conn, "healing_tasks", task, reset)
     for item in ba["rounds"]:
         item["healing_task_id"] = task_id
@@ -220,7 +232,7 @@ def seed(settings: Settings, reset: bool) -> None:
             for row in patterns:
                 if not row["pattern_id"].startswith("PAT-DEMO-"):
                     raise ValueError("Expected a demo pattern ID")
-                write_row(conn, "problem_patterns", row, reset)
+                write_row(conn, "problem_patterns", row | {"skill_id": DEFAULT_SKILL}, reset)
             for product in PRODUCTS:
                 objects += seed_product(
                     conn, storage, settings.storage_bucket, samples / product, reset

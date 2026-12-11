@@ -262,9 +262,19 @@ def _samples(session: Session, request: SampleTagQueryRequest) -> list[EvalSampl
         .join(EvalSample)
         .order_by(EvalSampleVersion.sample_id, EvalSampleVersion.sample_version)
     )
+    eligible = (
+        None
+        if request.eligible_refs is None
+        else {(r.sample_id, r.sample_version) for r in request.eligible_refs}
+    )
+    version_key = tuple_(EvalSampleVersion.sample_id, EvalSampleVersion.sample_version)
+    if eligible is not None:
+        stmt = stmt.where(version_key.in_(eligible))
     if request.dataset_version is not None:
         release = dataset(session, request.dataset_version)
-        pairs = [(s.sample_id, s.sample_version) for s in release.sample_manifest]
+        pairs = {(s.sample_id, s.sample_version) for s in release.sample_manifest}
+        if eligible is not None:
+            pairs.intersection_update(eligible)
         rows = session.execute(
             stmt.where(
                 tuple_(EvalSampleVersion.sample_id, EvalSampleVersion.sample_version).in_(pairs)

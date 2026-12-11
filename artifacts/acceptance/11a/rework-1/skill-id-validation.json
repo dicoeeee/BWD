@@ -1,0 +1,115 @@
+{
+  "statuses": {
+    "a/b": 422,
+    "a b": 422,
+    "a\tb": 422,
+    "a\n": 422,
+    "resolve": 422,
+    "bindings": 422,
+    ".": 422,
+    "..": 422,
+    "a\\b": 422,
+    "a?b": 422,
+    "a#b": 422,
+    "a%2Fb": 422,
+    "a\u0001b": 422
+  },
+  "examples": [
+    {
+      "method": "POST",
+      "url": "http://testserver/api/v1/skills",
+      "request": {
+        "skill_id": "a/b",
+        "platform_a_name": "valid-0",
+        "display_name": "valid-0",
+        "git_repo_id": "mini_skill_repo",
+        "skill_dir": "skills/ci-self-healing",
+        "supported_entry_scenarios": [
+          "mr_pipeline"
+        ]
+      },
+      "status": 422,
+      "response": {
+        "code": "VALIDATION_ERROR",
+        "message": "Request validation failed",
+        "detail": {
+          "errors": [
+            {
+              "loc": [
+                "body",
+                "skill_id"
+              ],
+              "msg": "String should match pattern '^[^\\s/\\\\?#%\\x00-\\x1f\\x7f-\\x9f]+$'",
+              "type": "string_pattern_mismatch"
+            }
+          ]
+        },
+        "request_id": "e5d4545d5e9642f8b2d9c18699106ea5"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://testserver/api/v1/skills",
+      "request": {
+        "skill_id": "resolve",
+        "platform_a_name": "valid-4",
+        "display_name": "valid-4",
+        "git_repo_id": "mini_skill_repo",
+        "skill_dir": "skills/ci-self-healing",
+        "supported_entry_scenarios": [
+          "mr_pipeline"
+        ]
+      },
+      "status": 422,
+      "response": {
+        "code": "VALIDATION_ERROR",
+        "message": "Request validation failed",
+        "detail": {
+          "errors": [
+            {
+              "loc": [
+                "body",
+                "skill_id"
+              ],
+              "msg": "Value error, Reserved Skill registry path segment",
+              "type": "value_error"
+            }
+          ]
+        },
+        "request_id": "1e82654c095f4338b7cc1b9b0aef76eb"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://testserver/api/v1/skills",
+      "request": {
+        "skill_id": "bindings",
+        "platform_a_name": "valid-5",
+        "display_name": "valid-5",
+        "git_repo_id": "mini_skill_repo",
+        "skill_dir": "skills/ci-self-healing",
+        "supported_entry_scenarios": [
+          "mr_pipeline"
+        ]
+      },
+      "status": 422,
+      "response": {
+        "code": "VALIDATION_ERROR",
+        "message": "Request validation failed",
+        "detail": {
+          "errors": [
+            {
+              "loc": [
+                "body",
+                "skill_id"
+              ],
+              "msg": "Value error, Reserved Skill registry path segment",
+              "type": "value_error"
+            }
+          ]
+        },
+        "request_id": "b9a4bc2881e1483290496fd5651e84b2"
+      }
+    }
+  ]
+}

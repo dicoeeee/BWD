@@ -5,7 +5,7 @@ import json
 from uuid import uuid4
 
 import pytest
-from eval_fixtures import sample
+from eval_fixtures import REVIEWER, sample
 
 from bwd.adapters.mock.eval_service_mock import EvalServiceMock
 from bwd.domains.evaluation.facade import BatchSubmit, Evaluation
@@ -27,7 +27,9 @@ def receipt(run, **changes):
 
 
 class GateBatch:
-    def __init__(self, db, storage, tmp, monkeypatch):
+    def __init__(self, db, storage, tmp, monkeypatch, *, historical=False):
+        self.engine = db
+        self.historical = historical
         tree = ROOT / "fixtures/mini_skill_repo"
         self.generic = compute_tree_digest(tree / "skills/ci-self-healing", packaged=True)
         self.sha = compute_tree_digest(tree, packaged=True)
@@ -47,7 +49,7 @@ class GateBatch:
 
     def add(self, key, **tags):
         values = {"status": "active", "is_must_pass": False} | tags
-        return self.service.upsert_sample(sample(key, **values))
+        return self.service.upsert_sample(sample(key, **values), actor=REVIEWER)
 
     def start(self, repeats=1, extra_ids=(), **options):
         release = self.service.freeze_dataset_release(
@@ -72,10 +74,48 @@ class GateBatch:
             )
             | options
         )
-        self.domain.create_batch(self.request)
+        if self.historical:
+            self.restore_v1()
+        else:
+            self.domain.create_batch(self.request)
         for r in self.runs(self.id):
             if r.arm == "candidate":
                 self.changes[r.run_uuid] = {"duration_sec": 500}
+
+    def restore_v1(self):
+        """Load the original Ticket 09 wire format to keep its historical Gate matrix executable."""
+        from sqlalchemy.orm import Session
+
+        from bwd.domains.evaluation._internal import batches
+        from bwd.domains.evaluation._internal.manifests import PreviewRequest
+        from bwd.domains.evaluation._internal.selection import select_samples
+        from bwd.kernel.models.evaluation import EvalBatchManifest
+
+        r = self.request
+        query = PreviewRequest(
+            dataset_version=r.dataset_version,
+            is_standard_release=r.is_standard_release,
+            rules=r.rules,
+            policy_migrations=r.policy_migrations,
+        )
+        result, members, _ = select_samples(self.service, query, "cross_scenario", None)
+        fields = r.model_dump(mode="json", exclude={"policy_migrations", "rules"})
+        fields["tag_query_rules"] = [rule.model_dump(mode="json") for rule in r.rules]
+        fields.update(
+            result.model_dump(mode="json", exclude={"deduped_samples", "dimension_distribution"})
+        )
+        fields["frozen_samples"] = [
+            s.model_dump(
+                mode="json",
+                exclude={"sample_tier", "sample_grade", "entry_scenario", "inclusion_reasons"},
+            )
+            for s in members
+        ]
+        with Session(self.engine) as db, db.begin():
+            db.add(EvalBatchManifest(**fields))
+            db.flush()
+            manifest = batches.read(db, self.id)
+        batches.dispatch(self.service, manifest)
 
     def get(self, arm="candidate", idx=1, sample_id=None):
         return next(
@@ -107,4 +147,4 @@ class GateBatch:
 
 @pytest.fixture
 def gate_batch(migrated, storage, tmp_path, monkeypatch):
-    return GateBatch(migrated, storage, tmp_path, monkeypatch)
+    return GateBatch(migrated, storage, tmp_path, monkeypatch, historical=True)

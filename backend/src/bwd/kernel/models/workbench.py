@@ -16,6 +16,7 @@ from bwd.kernel.models.base import Base, allowed
 class ProblemPattern(Base):
     __tablename__ = "problem_patterns"
     __table_args__ = (
+        Index("idx_problem_patterns_skill_id", "skill_id"),
         allowed("status", enums.PatternStatus),
         Index("idx_patterns_cat_status", "primary_category", "status"),
     )
@@ -36,6 +37,9 @@ class ProblemPattern(Base):
     observation_started_at: Mapped[datetime | None]
     created_at: Mapped[datetime] = mapped_column(server_default=text("now()"))
     updated_at: Mapped[datetime] = mapped_column(server_default=text("now()"))
+    skill_id: Mapped[str] = mapped_column(
+        ForeignKey("skills.skill_id", ondelete="RESTRICT"), server_default=text("'ci-self-healing'")
+    )
 
 
 class AttributionCard(Base):
@@ -84,6 +88,7 @@ class AttributionCard(Base):
 class ImprovementProposal(Base):
     __tablename__ = "improvement_proposals"
     __table_args__ = (
+        Index("idx_improvement_proposals_skill_id", "skill_id"),
         allowed("risk_level", enums.RiskLevel),
         allowed("status", enums.ProposalStatus),
         Index(
@@ -116,11 +121,17 @@ class ImprovementProposal(Base):
     reviewer_note: Mapped[str | None]
     created_at: Mapped[datetime] = mapped_column(server_default=text("now()"))
     updated_at: Mapped[datetime] = mapped_column(server_default=text("now()"))
+    skill_id: Mapped[str] = mapped_column(
+        ForeignKey("skills.skill_id", ondelete="RESTRICT"), server_default=text("'ci-self-healing'")
+    )
 
 
 class S8CheckReceipt(Base):
     __tablename__ = "s8_check_receipts"
-    __table_args__ = (allowed("stage", enums.S8Stage),)
+    __table_args__ = (
+        Index("idx_s8_check_receipts_skill_id", "skill_id"),
+        allowed("stage", enums.S8Stage),
+    )
 
     receipt_id: Mapped[str] = mapped_column(primary_key=True)
     stage: Mapped[str]
@@ -134,3 +145,6 @@ class S8CheckReceipt(Base):
     blocking_error: Mapped[str | None]
     check_summary_json: Mapped[dict[str, Any]] = mapped_column(JSONB(none_as_null=True))
     created_at: Mapped[datetime] = mapped_column(server_default=text("now()"))
+    skill_id: Mapped[str] = mapped_column(
+        ForeignKey("skills.skill_id", ondelete="RESTRICT"), server_default=text("'ci-self-healing'")
+    )

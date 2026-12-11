@@ -117,7 +117,7 @@ def test_baseline_only_known_uses_visible_lineage_in_each_snapshot(
     repos.change(ALPHA, "CASE-0001", ai_access=False)
     repos.commit(ALPHA)
     candidate = kb.build(repos.heads).snapshot_id
-    b = GateBatch(migrated, storage, tmp_path, monkeypatch)
+    b = GateBatch(migrated, storage, tmp_path, monkeypatch, historical=True)
     b.add(b.sample, lineage_id="lin_a1822957864d")
     b.start(baseline_snapshot_id=baseline, candidate_snapshot_id=candidate)
     report = b.report()
