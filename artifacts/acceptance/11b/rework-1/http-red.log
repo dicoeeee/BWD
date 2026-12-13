@@ -1,0 +1,121 @@
+cd backend && uv run --locked pytest -q tests/ticket11b/test_rework1.py --tb=short --show-capture=no
+FFFFFFFFFFFF                                                             [100%]
+=================================== FAILURES ===================================
+_______________________________ test_unapproved ________________________________
+tests/ticket11b/test_rework1.py:67: in test_unapproved
+    refused(http, engine, body)
+tests/ticket11b/test_rework1.py:57: in refused
+    assert (response.status_code, trial_count(engine, body["batch_run_id"])) == (409, 0), (
+E   AssertionError: {"skill_id":"ci-self-healing","batch_run_id":"fresh","dataset_version":"ds","is_standard_release":true,"optimization_goal":"efficiency","baseline_snapshot_id":null,"candidate_snapshot_id":"kb-418cbb357c0a6101e90accde42d2ef4d62eada88905e252177aff1be17
+E   assert (200, 2) == (409, 0)
+E     
+E     At index 0 diff: 200 != 409
+E     Use -v to get more diff
+_____________________________ test_drift[change0] ______________________________
+tests/ticket11b/test_rework1.py:87: in test_drift
+    refused(http, engine, body | dict(batch_run_id="new"))
+tests/ticket11b/test_rework1.py:57: in refused
+    assert (response.status_code, trial_count(engine, body["batch_run_id"])) == (409, 0), (
+E   AssertionError: {"skill_id":"ci-self-healing","batch_run_id":"new","dataset_version":"ds","is_standard_release":true,"optimization_goal":"efficiency","baseline_snapshot_id":null,"candidate_snapshot_id":"kb-418cbb357c0a6101e90accde42d2ef4d62eada88905e252177aff1be1788
+E   assert (200, 2) == (409, 0)
+E     
+E     At index 0 diff: 200 != 409
+E     Use -v to get more diff
+_____________________________ test_drift[change1] ______________________________
+tests/ticket11b/test_rework1.py:87: in test_drift
+    refused(http, engine, body | dict(batch_run_id="new"))
+tests/ticket11b/test_rework1.py:57: in refused
+    assert (response.status_code, trial_count(engine, body["batch_run_id"])) == (409, 0), (
+E   AssertionError: {"skill_id":"ci-self-healing","batch_run_id":"new","dataset_version":"ds","is_standard_release":true,"optimization_goal":"efficiency","baseline_snapshot_id":null,"candidate_snapshot_id":"kb-418cbb357c0a6101e90accde42d2ef4d62eada88905e252177aff1be1788
+E   assert (200, 2) == (409, 0)
+E     
+E     At index 0 diff: 200 != 409
+E     Use -v to get more diff
+_____________________________ test_drift[change2] ______________________________
+tests/ticket11b/test_rework1.py:87: in test_drift
+    refused(http, engine, body | dict(batch_run_id="new"))
+tests/ticket11b/test_rework1.py:57: in refused
+    assert (response.status_code, trial_count(engine, body["batch_run_id"])) == (409, 0), (
+E   AssertionError: {"skill_id":"ci-self-healing","batch_run_id":"new","dataset_version":"ds","is_standard_release":true,"optimization_goal":"efficiency","baseline_snapshot_id":null,"candidate_snapshot_id":"kb-418cbb357c0a6101e90accde42d2ef4d62eada88905e252177aff1be1788
+E   assert (200, 2) == (409, 0)
+E     
+E     At index 0 diff: 200 != 409
+E     Use -v to get more diff
+_____________________________ test_drift[change3] ______________________________
+tests/ticket11b/test_rework1.py:87: in test_drift
+    refused(http, engine, body | dict(batch_run_id="new"))
+tests/ticket11b/test_rework1.py:57: in refused
+    assert (response.status_code, trial_count(engine, body["batch_run_id"])) == (409, 0), (
+E   AssertionError: {"skill_id":"ci-self-healing","batch_run_id":"new","dataset_version":"ds","is_standard_release":true,"optimization_goal":"efficiency","baseline_snapshot_id":null,"candidate_snapshot_id":"kb-418cbb357c0a6101e90accde42d2ef4d62eada88905e252177aff1be1788
+E   assert (200, 2) == (409, 0)
+E     
+E     At index 0 diff: 200 != 409
+E     Use -v to get more diff
+_____________________________ test_drift[change4] ______________________________
+tests/ticket11b/test_rework1.py:87: in test_drift
+    refused(http, engine, body | dict(batch_run_id="new"))
+tests/ticket11b/test_rework1.py:57: in refused
+    assert (response.status_code, trial_count(engine, body["batch_run_id"])) == (409, 0), (
+E   AssertionError: {"skill_id":"ci-self-healing","batch_run_id":"new","dataset_version":"ds","is_standard_release":true,"optimization_goal":"efficiency","baseline_snapshot_id":null,"candidate_snapshot_id":"kb-418cbb357c0a6101e90accde42d2ef4d62eada88905e252177aff1be1788
+E   assert (200, 2) == (409, 0)
+E     
+E     At index 0 diff: 200 != 409
+E     Use -v to get more diff
+_______________________ test_first_freeze_race[change0] ________________________
+tests/ticket11b/test_rework1.py:119: in test_first_freeze_race
+    assert (future.result().status_code, trial_count(engine, "fresh")) == (409, 0)
+E   assert (200, 2) == (409, 0)
+E     
+E     At index 0 diff: 200 != 409
+E     Use -v to get more diff
+_______________________ test_first_freeze_race[change1] ________________________
+tests/ticket11b/test_rework1.py:119: in test_first_freeze_race
+    assert (future.result().status_code, trial_count(engine, "fresh")) == (409, 0)
+E   assert (200, 2) == (409, 0)
+E     
+E     At index 0 diff: 200 != 409
+E     Use -v to get more diff
+_______________________ test_first_freeze_race[archive] ________________________
+tests/ticket11b/test_rework1.py:119: in test_first_freeze_race
+    assert (future.result().status_code, trial_count(engine, "fresh")) == (409, 0)
+E   assert (200, 2) == (409, 0)
+E     
+E     At index 0 diff: 200 != 409
+E     Use -v to get more diff
+_________________________________ test_archive _________________________________
+tests/ticket11b/test_rework1.py:128: in test_archive
+    assert (review(http, pending).status_code, verify(http, approved).status_code) == (409, 409)
+E   assert (200, 200) == (409, 409)
+E     
+E     At index 0 diff: 200 != 409
+E     Use -v to get more diff
+_________________________________ test_switch __________________________________
+tests/ticket11b/test_rework1.py:159: in test_switch
+    assert {p["target_repo"] for p in checked(http.get(WB + "/proposals"))} == {repo, GENERIC}
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/s8_fixtures.py:71: in checked
+    assert response.is_success, response.text
+           ^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"NOT_FOUND","message":"Not Found","detail":{},"request_id":"2187c4b04b3d4c378d30aa429d896b3e"}
+___________________________ test_two_natural_passes ____________________________
+tests/ticket11b/test_rework1.py:195: in test_two_natural_passes
+    checked(
+tests/s8_fixtures.py:71: in checked
+    assert response.is_success, response.text
+           ^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"CONFLICT","message":"Edit the blocked proposal and pass S8a before approving","detail":{},"request_id":"d70efc5b946444a2a0a849ce1fad53d8"}
+=========================== short test summary info ============================
+FAILED tests/ticket11b/test_rework1.py::test_unapproved - AssertionError: {"s...
+FAILED tests/ticket11b/test_rework1.py::test_drift[change0] - AssertionError:...
+FAILED tests/ticket11b/test_rework1.py::test_drift[change1] - AssertionError:...
+FAILED tests/ticket11b/test_rework1.py::test_drift[change2] - AssertionError:...
+FAILED tests/ticket11b/test_rework1.py::test_drift[change3] - AssertionError:...
+FAILED tests/ticket11b/test_rework1.py::test_drift[change4] - AssertionError:...
+FAILED tests/ticket11b/test_rework1.py::test_first_freeze_race[change0] - ass...
+FAILED tests/ticket11b/test_rework1.py::test_first_freeze_race[change1] - ass...
+FAILED tests/ticket11b/test_rework1.py::test_first_freeze_race[archive] - ass...
+FAILED tests/ticket11b/test_rework1.py::test_archive - assert (200, 200) == (...
+FAILED tests/ticket11b/test_rework1.py::test_switch - AssertionError: {"code"...
+FAILED tests/ticket11b/test_rework1.py::test_two_natural_passes - AssertionEr...
+12 failed in 42.99s
+make: *** [test] Error 1

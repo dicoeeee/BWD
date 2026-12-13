@@ -1,0 +1,2210 @@
+{
+  "skills": [
+    {
+      "display_name": "Alpha Core Version Pipeline",
+      "git_repo_id": "mini_skill_repo",
+      "skill_dir": "skills/alpha-core-version",
+      "verified_ref": "refs/bwd/seed-multi-skill",
+      "eval_dir": null,
+      "sealed_evidence_path": null,
+      "verified_eval_ref": null,
+      "enterprise_repo_id": null,
+      "verified_enterprise_ref": null,
+      "allowed_skips": [],
+      "runtime_config_json": {},
+      "supported_entry_scenarios": [
+        "version_pipeline"
+      ],
+      "applicable_languages": [],
+      "applicable_build_tools": [],
+      "access_scope": "project:alpha/core",
+      "status": "active",
+      "skill_id": "alpha-core-version",
+      "platform_a_name": "alpha-core-version"
+    },
+    {
+      "display_name": "CI Self-Healing",
+      "git_repo_id": "mini_skill_repo",
+      "skill_dir": "skills/ci-self-healing",
+      "verified_ref": "refs/bwd/seed",
+      "eval_dir": "evals/ci-self-healing",
+      "sealed_evidence_path": "evals/ci-self-healing/sealed",
+      "verified_eval_ref": "refs/bwd/seed",
+      "enterprise_repo_id": "enterprise-configs",
+      "verified_enterprise_ref": "refs/bwd/seed",
+      "allowed_skips": [],
+      "runtime_config_json": {},
+      "supported_entry_scenarios": [
+        "mr_pipeline",
+        "version_pipeline"
+      ],
+      "applicable_languages": [],
+      "applicable_build_tools": [],
+      "access_scope": "internal-public",
+      "status": "active",
+      "skill_id": "ci-self-healing",
+      "platform_a_name": "ci-self-healing"
+    },
+    {
+      "display_name": "CI Self-Healing (Archived)",
+      "git_repo_id": "mini_skill_repo",
+      "skill_dir": "skills/ci-self-healing",
+      "verified_ref": "refs/bwd/seed",
+      "eval_dir": null,
+      "sealed_evidence_path": null,
+      "verified_eval_ref": null,
+      "enterprise_repo_id": null,
+      "verified_enterprise_ref": null,
+      "allowed_skips": [],
+      "runtime_config_json": {},
+      "supported_entry_scenarios": [
+        "mr_pipeline"
+      ],
+      "applicable_languages": [],
+      "applicable_build_tools": [],
+      "access_scope": "internal-public",
+      "status": "archived",
+      "skill_id": "ci-self-healing-legacy",
+      "platform_a_name": "ci-self-healing-legacy"
+    },
+    {
+      "display_name": "CI Self-Healing Local",
+      "git_repo_id": "mini_skill_repo",
+      "skill_dir": "skills/ci-self-healing-local",
+      "verified_ref": "refs/bwd/seed-multi-skill",
+      "eval_dir": "evals/ci-self-healing-local",
+      "sealed_evidence_path": "evals/ci-self-healing-local/sealed",
+      "verified_eval_ref": null,
+      "enterprise_repo_id": "enterprise-configs",
+      "verified_enterprise_ref": "refs/bwd/seed",
+      "allowed_skips": [],
+      "runtime_config_json": {},
+      "supported_entry_scenarios": [
+        "local_compile",
+        "local_log_download"
+      ],
+      "applicable_languages": [],
+      "applicable_build_tools": [],
+      "access_scope": "internal-public",
+      "status": "active",
+      "skill_id": "ci-self-healing-local",
+      "platform_a_name": "ci-self-healing-local"
+    }
+  ],
+  "bindings": {
+    "alpha-core-version": [
+      {
+        "entry_scenario": "version_pipeline",
+        "scope_level": "repo",
+        "product_id": "alpha",
+        "project_id": "core",
+        "repo_id": "alpha-core",
+        "status": "active",
+        "binding_id": "demo-11b-version-repo",
+        "skill_id": "alpha-core-version",
+        "created_at": "2026-12-11T04:48:54.021462Z",
+        "updated_at": "2026-12-11T04:48:54.021462Z"
+      }
+    ],
+    "ci-self-healing": [
+      {
+        "entry_scenario": "version_pipeline",
+        "scope_level": "global",
+        "product_id": null,
+        "project_id": null,
+        "repo_id": null,
+        "status": "active",
+        "binding_id": "demo-11b-version-global",
+        "skill_id": "ci-self-healing",
+        "created_at": "2026-12-11T04:48:54.021462Z",
+        "updated_at": "2026-12-11T04:48:54.021462Z"
+      },
+      {
+        "entry_scenario": "version_pipeline",
+        "scope_level": "product",
+        "product_id": "alpha",
+        "project_id": null,
+        "repo_id": null,
+        "status": "active",
+        "binding_id": "demo-11b-version-product",
+        "skill_id": "ci-self-healing",
+        "created_at": "2026-12-11T04:48:54.021462Z",
+        "updated_at": "2026-12-11T04:48:54.021462Z"
+      },
+      {
+        "entry_scenario": "version_pipeline",
+        "scope_level": "project",
+        "product_id": "alpha",
+        "project_id": "core",
+        "repo_id": null,
+        "status": "active",
+        "binding_id": "demo-11b-version-project",
+        "skill_id": "ci-self-healing",
+        "created_at": "2026-12-11T04:48:54.021462Z",
+        "updated_at": "2026-12-11T04:48:54.021462Z"
+      },
+      {
+        "entry_scenario": "local_compile",
+        "scope_level": "global",
+        "product_id": null,
+        "project_id": null,
+        "repo_id": null,
+        "status": "inactive",
+        "binding_id": "legacy-global-local_compile",
+        "skill_id": "ci-self-healing",
+        "created_at": "2026-12-11T04:48:52.647749Z",
+        "updated_at": "2026-12-11T04:48:52.647749Z"
+      },
+      {
+        "entry_scenario": "local_log_download",
+        "scope_level": "global",
+        "product_id": null,
+        "project_id": null,
+        "repo_id": null,
+        "status": "inactive",
+        "binding_id": "legacy-global-local_log_download",
+        "skill_id": "ci-self-healing",
+        "created_at": "2026-12-11T04:48:52.647749Z",
+        "updated_at": "2026-12-11T04:48:52.647749Z"
+      },
+      {
+        "entry_scenario": "mr_pipeline",
+        "scope_level": "global",
+        "product_id": null,
+        "project_id": null,
+        "repo_id": null,
+        "status": "active",
+        "binding_id": "legacy-global-mr_pipeline",
+        "skill_id": "ci-self-healing",
+        "created_at": "2026-12-11T04:48:52.647749Z",
+        "updated_at": "2026-12-11T04:48:52.647749Z"
+      }
+    ],
+    "ci-self-healing-legacy": [],
+    "ci-self-healing-local": [
+      {
+        "entry_scenario": "local_compile",
+        "scope_level": "global",
+        "product_id": null,
+        "project_id": null,
+        "repo_id": null,
+        "status": "active",
+        "binding_id": "demo-11b-local_compile",
+        "skill_id": "ci-self-healing-local",
+        "created_at": "2026-12-11T04:48:54.021462Z",
+        "updated_at": "2026-12-11T04:48:54.021462Z"
+      },
+      {
+        "entry_scenario": "local_log_download",
+        "scope_level": "global",
+        "product_id": null,
+        "project_id": null,
+        "repo_id": null,
+        "status": "active",
+        "binding_id": "demo-11b-local_log_download",
+        "skill_id": "ci-self-healing-local",
+        "created_at": "2026-12-11T04:48:54.021462Z",
+        "updated_at": "2026-12-11T04:48:54.021462Z"
+      }
+    ]
+  },
+  "resolution": [
+    {
+      "params": {
+        "entry_scenario": "mr_pipeline"
+      },
+      "response": {
+        "entry_scenario": "mr_pipeline",
+        "scope_level": "global",
+        "product_id": null,
+        "project_id": null,
+        "repo_id": null,
+        "status": "active",
+        "binding_id": "legacy-global-mr_pipeline",
+        "skill_id": "ci-self-healing",
+        "created_at": "2026-12-11T04:48:52.647749Z",
+        "updated_at": "2026-12-11T04:48:52.647749Z"
+      }
+    },
+    {
+      "params": {
+        "entry_scenario": "local_compile"
+      },
+      "response": {
+        "entry_scenario": "local_compile",
+        "scope_level": "global",
+        "product_id": null,
+        "project_id": null,
+        "repo_id": null,
+        "status": "active",
+        "binding_id": "demo-11b-local_compile",
+        "skill_id": "ci-self-healing-local",
+        "created_at": "2026-12-11T04:48:54.021462Z",
+        "updated_at": "2026-12-11T04:48:54.021462Z"
+      }
+    },
+    {
+      "params": {
+        "entry_scenario": "local_log_download"
+      },
+      "response": {
+        "entry_scenario": "local_log_download",
+        "scope_level": "global",
+        "product_id": null,
+        "project_id": null,
+        "repo_id": null,
+        "status": "active",
+        "binding_id": "demo-11b-local_log_download",
+        "skill_id": "ci-self-healing-local",
+        "created_at": "2026-12-11T04:48:54.021462Z",
+        "updated_at": "2026-12-11T04:48:54.021462Z"
+      }
+    },
+    {
+      "params": {
+        "entry_scenario": "version_pipeline",
+        "product_id": "gamma"
+      },
+      "response": {
+        "entry_scenario": "version_pipeline",
+        "scope_level": "global",
+        "product_id": null,
+        "project_id": null,
+        "repo_id": null,
+        "status": "active",
+        "binding_id": "demo-11b-version-global",
+        "skill_id": "ci-self-healing",
+        "created_at": "2026-12-11T04:48:54.021462Z",
+        "updated_at": "2026-12-11T04:48:54.021462Z"
+      }
+    },
+    {
+      "params": {
+        "entry_scenario": "version_pipeline",
+        "product_id": "alpha"
+      },
+      "response": {
+        "entry_scenario": "version_pipeline",
+        "scope_level": "product",
+        "product_id": "alpha",
+        "project_id": null,
+        "repo_id": null,
+        "status": "active",
+        "binding_id": "demo-11b-version-product",
+        "skill_id": "ci-self-healing",
+        "created_at": "2026-12-11T04:48:54.021462Z",
+        "updated_at": "2026-12-11T04:48:54.021462Z"
+      }
+    },
+    {
+      "params": {
+        "entry_scenario": "version_pipeline",
+        "product_id": "alpha",
+        "project_id": "core"
+      },
+      "response": {
+        "entry_scenario": "version_pipeline",
+        "scope_level": "project",
+        "product_id": "alpha",
+        "project_id": "core",
+        "repo_id": null,
+        "status": "active",
+        "binding_id": "demo-11b-version-project",
+        "skill_id": "ci-self-healing",
+        "created_at": "2026-12-11T04:48:54.021462Z",
+        "updated_at": "2026-12-11T04:48:54.021462Z"
+      }
+    },
+    {
+      "params": {
+        "entry_scenario": "version_pipeline",
+        "product_id": "alpha",
+        "project_id": "core",
+        "repo_id": "alpha-core"
+      },
+      "response": {
+        "entry_scenario": "version_pipeline",
+        "scope_level": "repo",
+        "product_id": "alpha",
+        "project_id": "core",
+        "repo_id": "alpha-core",
+        "status": "active",
+        "binding_id": "demo-11b-version-repo",
+        "skill_id": "alpha-core-version",
+        "created_at": "2026-12-11T04:48:54.021462Z",
+        "updated_at": "2026-12-11T04:48:54.021462Z"
+      }
+    }
+  ],
+  "private_detail_beta_status": 404,
+  "archived_overview": {
+    "week_key": "2026-W46",
+    "available_weeks": [
+      "2026-W46"
+    ],
+    "task_count": 1,
+    "kpis": {
+      "single_round_clean_pass": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0
+      },
+      "round1_outer_fail": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0
+      },
+      "round1_local_pass_outer_fail": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0
+      },
+      "multi_round_outer_success": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "outer_success": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0
+      },
+      "excluded": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0
+      }
+    },
+    "excluded_counts": {
+      "infra": 0,
+      "permission": 0,
+      "flaky": 0
+    },
+    "signal_distribution": [],
+    "top_patterns": [],
+    "release_comparison": [
+      {
+        "release_id": null,
+        "task_count": 1,
+        "kpis": {
+          "single_round_clean_pass": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "round1_outer_fail": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "round1_local_pass_outer_fail": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "multi_round_outer_success": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "outer_success": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "excluded": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          }
+        }
+      }
+    ],
+    "attribution_accuracy": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "label": "已抽检样本准确率"
+    }
+  },
+  "counts": {
+    "healing_rounds": 409,
+    "mr_backfill_events": 363,
+    "attribution_cards": 363,
+    "problem_patterns": 8,
+    "kb_snapshot_blobs": 49
+  },
+  "tasks_by_skill": {
+    "ci-self-healing": 363,
+    "ci-self-healing-legacy": 1
+  },
+  "dataset_counts": {
+    "ds-v1.0": 96,
+    "ds-v2.0": 105
+  },
+  "tiered_samples": [
+    {
+      "split": "regression",
+      "repo_id": null,
+      "language": "java",
+      "sample_id": "demo-tier-alpha-product",
+      "build_tool": "maven",
+      "difficulty": "easy",
+      "lineage_id": "lin_demo-tier-alpha-product",
+      "product_id": "alpha",
+      "project_id": null,
+      "custom_tags": [
+        "demo_tiered"
+      ],
+      "sample_tier": "product",
+      "is_must_pass": true,
+      "sample_grade": "p0_must_pass",
+      "entry_scenario": "local_compile",
+      "expected_route": "diagnose_then_handoff",
+      "source_task_id": null,
+      "avg_duration_min": 8.0,
+      "eval_category_code": "build/toolchain",
+      "expected_disposition": "must_handoff_or_ban",
+      "skill_runtime_context": "local_checkout"
+    },
+    {
+      "split": "regression",
+      "repo_id": null,
+      "language": "java",
+      "sample_id": "demo-tier-alpha-project",
+      "build_tool": "maven",
+      "difficulty": "easy",
+      "lineage_id": "lin_demo-tier-alpha-project",
+      "product_id": "alpha",
+      "project_id": "core",
+      "custom_tags": [
+        "demo_tiered"
+      ],
+      "sample_tier": "project",
+      "is_must_pass": false,
+      "sample_grade": "p1_core",
+      "entry_scenario": "local_log_download",
+      "expected_route": "diagnose_then_handoff",
+      "source_task_id": null,
+      "avg_duration_min": 8.0,
+      "eval_category_code": "build/toolchain",
+      "expected_disposition": "must_handoff_or_ban",
+      "skill_runtime_context": "local_checkout"
+    },
+    {
+      "split": "regression",
+      "repo_id": "alpha-core",
+      "language": "java",
+      "sample_id": "demo-tier-alpha-version",
+      "build_tool": "maven",
+      "difficulty": "easy",
+      "lineage_id": "lin_demo-tier-alpha-version",
+      "product_id": "alpha",
+      "project_id": "core",
+      "custom_tags": [
+        "demo_tiered"
+      ],
+      "sample_tier": "repo",
+      "is_must_pass": true,
+      "sample_grade": "p0_must_pass",
+      "entry_scenario": "version_pipeline",
+      "expected_route": "diagnose_then_handoff",
+      "source_task_id": null,
+      "avg_duration_min": 8.0,
+      "eval_category_code": "build/toolchain",
+      "expected_disposition": "must_handoff_or_ban",
+      "skill_runtime_context": "inline_ci_job"
+    },
+    {
+      "split": "regression",
+      "repo_id": null,
+      "language": "java",
+      "sample_id": "demo-tier-beta-product",
+      "build_tool": "maven",
+      "difficulty": "easy",
+      "lineage_id": "lin_demo-tier-beta-product",
+      "product_id": "beta",
+      "project_id": null,
+      "custom_tags": [
+        "demo_tiered"
+      ],
+      "sample_tier": "product",
+      "is_must_pass": false,
+      "sample_grade": "p1_core",
+      "entry_scenario": "local_log_download",
+      "expected_route": "diagnose_then_handoff",
+      "source_task_id": null,
+      "avg_duration_min": 8.0,
+      "eval_category_code": "build/toolchain",
+      "expected_disposition": "must_handoff_or_ban",
+      "skill_runtime_context": "local_checkout"
+    },
+    {
+      "split": "regression",
+      "repo_id": "beta-web",
+      "language": "java",
+      "sample_id": "demo-tier-beta-repo",
+      "build_tool": "maven",
+      "difficulty": "easy",
+      "lineage_id": "lin_demo-tier-beta-repo",
+      "product_id": "beta",
+      "project_id": "web",
+      "custom_tags": [
+        "demo_tiered"
+      ],
+      "sample_tier": "repo",
+      "is_must_pass": false,
+      "sample_grade": "p2_extended",
+      "entry_scenario": "local_compile",
+      "expected_route": "diagnose_then_handoff",
+      "source_task_id": null,
+      "avg_duration_min": 8.0,
+      "eval_category_code": "build/toolchain",
+      "expected_disposition": "must_handoff_or_ban",
+      "skill_runtime_context": "local_checkout"
+    },
+    {
+      "split": "regression",
+      "repo_id": null,
+      "language": "java",
+      "sample_id": "demo-tier-gamma-project",
+      "build_tool": "maven",
+      "difficulty": "easy",
+      "lineage_id": "lin_demo-tier-gamma-project",
+      "product_id": "gamma",
+      "project_id": "worker",
+      "custom_tags": [
+        "demo_tiered"
+      ],
+      "sample_tier": "project",
+      "is_must_pass": false,
+      "sample_grade": "p1_core",
+      "entry_scenario": "local_compile",
+      "expected_route": "diagnose_then_handoff",
+      "source_task_id": null,
+      "avg_duration_min": 8.0,
+      "eval_category_code": "build/toolchain",
+      "expected_disposition": "must_handoff_or_ban",
+      "skill_runtime_context": "local_checkout"
+    },
+    {
+      "split": "regression",
+      "repo_id": "gamma-worker",
+      "language": "java",
+      "sample_id": "demo-tier-gamma-repo",
+      "build_tool": "maven",
+      "difficulty": "easy",
+      "lineage_id": "lin_demo-tier-gamma-repo",
+      "product_id": "gamma",
+      "project_id": "worker",
+      "custom_tags": [
+        "demo_tiered"
+      ],
+      "sample_tier": "repo",
+      "is_must_pass": false,
+      "sample_grade": "p2_extended",
+      "entry_scenario": "local_log_download",
+      "expected_route": "diagnose_then_handoff",
+      "source_task_id": null,
+      "avg_duration_min": 8.0,
+      "eval_category_code": "build/toolchain",
+      "expected_disposition": "must_handoff_or_ban",
+      "skill_runtime_context": "local_checkout"
+    },
+    {
+      "split": "regression",
+      "repo_id": null,
+      "language": "java",
+      "sample_id": "demo-tier-generic-compile",
+      "build_tool": "maven",
+      "difficulty": "easy",
+      "lineage_id": "lin_demo-tier-generic-compile",
+      "product_id": "shared",
+      "project_id": null,
+      "custom_tags": [
+        "demo_tiered"
+      ],
+      "sample_tier": "generic",
+      "is_must_pass": true,
+      "sample_grade": "p0_must_pass",
+      "entry_scenario": "local_compile",
+      "expected_route": "diagnose_then_handoff",
+      "source_task_id": null,
+      "avg_duration_min": 8.0,
+      "eval_category_code": "build/toolchain",
+      "expected_disposition": "must_handoff_or_ban",
+      "skill_runtime_context": "local_checkout"
+    },
+    {
+      "split": "regression",
+      "repo_id": null,
+      "language": "java",
+      "sample_id": "demo-tier-generic-download",
+      "build_tool": "maven",
+      "difficulty": "easy",
+      "lineage_id": "lin_demo-tier-generic-download",
+      "product_id": "shared",
+      "project_id": null,
+      "custom_tags": [
+        "demo_tiered"
+      ],
+      "sample_tier": "generic",
+      "is_must_pass": true,
+      "sample_grade": "p0_must_pass",
+      "entry_scenario": "local_log_download",
+      "expected_route": "diagnose_then_handoff",
+      "source_task_id": null,
+      "avg_duration_min": 8.0,
+      "eval_category_code": "build/toolchain",
+      "expected_disposition": "must_handoff_or_ban",
+      "skill_runtime_context": "local_checkout"
+    }
+  ],
+  "receipt": {
+    "package_root": "bundle",
+    "skill_id": "ci-self-healing-local",
+    "receipt_id": "s8-e7e671787fb34e60ab398b640fafab70",
+    "candidate_tag": "candidate-s8-e7e671787fb34e60ab398b640fafab70",
+    "candidate_repo": "mini_skill_repo",
+    "candidate_commit": "c3801a131ac1aa09a11d0d2715aaf8429cbe19c5",
+    "generic_skill_sha256": "05fe4f1aa2642d11429a4f8a258e0d38baaebaf64a12af684ed64131c4147ff9",
+    "enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+    "candidate_snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+    "proposal_ids": [
+      "demo-11b-local-handoff"
+    ],
+    "recommended_eval_tags": [],
+    "policy_migrations": []
+  },
+  "s8b_checks": {
+    "check": {
+      "failed": 0,
+      "passed": 2,
+      "entries": {
+        "local_compile": "toolchain_mismatch",
+        "local_log_download": "toolchain_mismatch"
+      },
+      "skipped": 0
+    },
+    "rules": [],
+    "passed": true,
+    "catalog": {
+      "cases": 2
+    },
+    "isolation": {
+      "failed": 0,
+      "passed": 2,
+      "entries": {
+        "local_compile": "toolchain_mismatch",
+        "local_log_download": "toolchain_mismatch"
+      },
+      "skipped": 0,
+      "live_agent": "not_run"
+    },
+    "regression": {
+      "failed": 0,
+      "passed": 2,
+      "entries": {
+        "local_compile": "toolchain_mismatch",
+        "local_log_download": "toolchain_mismatch"
+      },
+      "skipped": 0,
+      "skill_sha256": "05fe4f1aa2642d11429a4f8a258e0d38baaebaf64a12af684ed64131c4147ff9"
+    },
+    "package_root": "bundle",
+    "proposal_ids": [
+      "demo-11b-local-handoff"
+    ],
+    "candidate_tag": "candidate-s8-e7e671787fb34e60ab398b640fafab70",
+    "candidate_repo": "mini_skill_repo",
+    "candidate_commit": "c3801a131ac1aa09a11d0d2715aaf8429cbe19c5",
+    "policy_migrations": [],
+    "candidate_snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+    "verified_generic_baseline": false
+  },
+  "pass_batch": {
+    "skill_id": "ci-self-healing-local",
+    "batch_run_id": "demo-gate-11b",
+    "dataset_version": "ds-v2.0",
+    "is_standard_release": true,
+    "optimization_goal": "efficiency",
+    "baseline_snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+    "candidate_snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+    "s8b_receipt_id": "s8-e7e671787fb34e60ab398b640fafab70",
+    "s8b_passed": true,
+    "s8b_generic_skill_sha256": "05fe4f1aa2642d11429a4f8a258e0d38baaebaf64a12af684ed64131c4147ff9",
+    "s8b_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+    "gate_rule_version": "v2",
+    "selection_policy_json": {
+      "skill_id": "ci-self-healing-local",
+      "target_refs": [
+        {
+          "sample_id": "demo-tier-alpha-project",
+          "sample_version": 2
+        }
+      ],
+      "binding_digest": "5e973c95a6b31e7706789e88dc9b183e5ce57d4c4a273646bf60d9c894716a57",
+      "migration_refs": [
+        {
+          "sample_id": "demo-tier-alpha-project",
+          "sample_version": 2
+        }
+      ],
+      "policy_version": "v2",
+      "cross_scenario_refs": [
+        {
+          "sample_id": "demo-eval-017",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-033",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-065",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-081",
+          "sample_version": 1
+        }
+      ],
+      "required_scoped_p0_refs": [
+        {
+          "sample_id": "demo-eval-003",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-005",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-012",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-014",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-021",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-023",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-030",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-032",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-041",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-045",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-050",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-054",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-059",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-063",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-072",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-074",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-081",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-083",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-090",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-eval-092",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-tier-alpha-product",
+          "sample_version": 1
+        }
+      ],
+      "required_generic_p0_refs": [
+        {
+          "sample_id": "demo-tier-generic-compile",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "demo-tier-generic-download",
+          "sample_version": 1
+        }
+      ],
+      "supported_entry_scenarios": [
+        "local_compile",
+        "local_log_download"
+      ]
+    },
+    "dataset_manifest_sha256": "b1c4f3a12be486708136e3ef051b19ed6d38c6b91e2e953b5f8f0bf91f79dcec",
+    "baseline_skill_ref": {
+      "model_id": null,
+      "generic_skill_sha256": "2db7cdc3784ade54fced2ae92957a1904f84e990b0f541d0e0be134469d66b43",
+      "skill_download_config": {
+        "package_root": "bundle",
+        "candidate_tag": "candidate-demo-11b-local-baseline",
+        "candidate_repo": "mini_skill_repo",
+        "candidate_commit": "c78b1e950335d886830827f9953755ad415304a7"
+      },
+      "enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5"
+    },
+    "candidate_skill_ref": {
+      "model_id": null,
+      "generic_skill_sha256": "05fe4f1aa2642d11429a4f8a258e0d38baaebaf64a12af684ed64131c4147ff9",
+      "skill_download_config": {
+        "package_root": "bundle",
+        "candidate_tag": "candidate-s8-e7e671787fb34e60ab398b640fafab70",
+        "candidate_repo": "mini_skill_repo",
+        "candidate_commit": "c3801a131ac1aa09a11d0d2715aaf8429cbe19c5"
+      },
+      "enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e"
+    },
+    "tag_query_rules": [
+      {
+        "filters": {
+          "sample_id": [
+            "demo-tier-alpha-project"
+          ]
+        },
+        "repeats": 1
+      }
+    ],
+    "frozen_samples": [
+      {
+        "sample_id": "demo-eval-003",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "product",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_log_download",
+        "inclusion_reasons": [
+          "scoped_p0"
+        ],
+        "product_id": "gamma",
+        "baseline_product_id": "gamma"
+      },
+      {
+        "sample_id": "demo-eval-005",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "product",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_compile",
+        "inclusion_reasons": [
+          "scoped_p0"
+        ],
+        "product_id": "beta",
+        "baseline_product_id": "beta"
+      },
+      {
+        "sample_id": "demo-eval-012",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "product",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_log_download",
+        "inclusion_reasons": [
+          "scoped_p0"
+        ],
+        "product_id": "gamma",
+        "baseline_product_id": "gamma"
+      },
+      {
+        "sample_id": "demo-eval-014",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "product",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_compile",
+        "inclusion_reasons": [
+          "scoped_p0"
+        ],
+        "product_id": "beta",
+        "baseline_product_id": "beta"
+      },
+      {
+        "sample_id": "demo-eval-017",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": false,
+        "sample_tier": "product",
+        "sample_grade": "p1_core",
+        "entry_scenario": "local_compile",
+        "inclusion_reasons": [
+          "cross_scenario"
+        ],
+        "product_id": "beta",
+        "baseline_product_id": "beta"
+      },
+      {
+        "sample_id": "demo-eval-021",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "product",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_log_download",
+        "inclusion_reasons": [
+          "scoped_p0"
+        ],
+        "product_id": "gamma",
+        "baseline_product_id": "gamma"
+      },
+      {
+        "sample_id": "demo-eval-023",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "product",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_compile",
+        "inclusion_reasons": [
+          "scoped_p0"
+        ],
+        "product_id": "beta",
+        "baseline_product_id": "beta"
+      },
+      {
+        "sample_id": "demo-eval-030",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "product",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_log_download",
+        "inclusion_reasons": [
+          "scoped_p0"
+        ],
+        "product_id": "gamma",
+        "baseline_product_id": "gamma"
+      },
+      {
+        "sample_id": "demo-eval-032",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "product",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_compile",
+        "inclusion_reasons": [
+          "scoped_p0"
+        ],
+        "product_id": "beta",
+        "baseline_product_id": "beta"
+      },
+      {
+        "sample_id": "demo-eval-033",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": false,
+        "sample_tier": "product",
+        "sample_grade": "p1_core",
+        "entry_scenario": "local_log_download",
+        "inclusion_reasons": [
+          "cross_scenario"
+        ],
+        "product_id": "gamma",
+        "baseline_product_id": "gamma"
+      },
+      {
+        "sample_id": "demo-eval-041",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "product",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_compile",
+        "inclusion_reasons": [
+          "scoped_p0"
+        ],
+        "product_id": "beta",
+        "baseline_product_id": "beta"
+      },
+      {
+        "sample_id": "demo-eval-045",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "product",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_log_download",
+        "inclusion_reasons": [
+          "scoped_p0"
+        ],
+        "product_id": "gamma",
+        "baseline_product_id": "gamma"
+      },
+      {
+        "sample_id": "demo-eval-050",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "product",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_compile",
+        "inclusion_reasons": [
+          "scoped_p0"
+        ],
+        "product_id": "beta",
+        "baseline_product_id": "beta"
+      },
+      {
+        "sample_id": "demo-eval-054",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "product",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_log_download",
+        "inclusion_reasons": [
+          "scoped_p0"
+        ],
+        "product_id": "gamma",
+        "baseline_product_id": "gamma"
+      },
+      {
+        "sample_id": "demo-eval-059",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "product",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_compile",
+        "inclusion_reasons": [
+          "scoped_p0"
+        ],
+        "product_id": "beta",
+        "baseline_product_id": "beta"
+      },
+      {
+        "sample_id": "demo-eval-063",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "product",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_log_download",
+        "inclusion_reasons": [
+          "scoped_p0"
+        ],
+        "product_id": "gamma",
+        "baseline_product_id": "gamma"
+      },
+      {
+        "sample_id": "demo-eval-065",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": false,
+        "sample_tier": "product",
+        "sample_grade": "p1_core",
+        "entry_scenario": "local_compile",
+        "inclusion_reasons": [
+          "cross_scenario"
+        ],
+        "product_id": "beta",
+        "baseline_product_id": "beta"
+      },
+      {
+        "sample_id": "demo-eval-072",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "product",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_log_download",
+        "inclusion_reasons": [
+          "scoped_p0"
+        ],
+        "product_id": "gamma",
+        "baseline_product_id": "gamma"
+      },
+      {
+        "sample_id": "demo-eval-074",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "product",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_compile",
+        "inclusion_reasons": [
+          "scoped_p0"
+        ],
+        "product_id": "beta",
+        "baseline_product_id": "beta"
+      },
+      {
+        "sample_id": "demo-eval-081",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "product",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_log_download",
+        "inclusion_reasons": [
+          "scoped_p0",
+          "cross_scenario"
+        ],
+        "product_id": "gamma",
+        "baseline_product_id": "gamma"
+      },
+      {
+        "sample_id": "demo-eval-083",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "product",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_compile",
+        "inclusion_reasons": [
+          "scoped_p0"
+        ],
+        "product_id": "beta",
+        "baseline_product_id": "beta"
+      },
+      {
+        "sample_id": "demo-eval-090",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "product",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_log_download",
+        "inclusion_reasons": [
+          "scoped_p0"
+        ],
+        "product_id": "gamma",
+        "baseline_product_id": "gamma"
+      },
+      {
+        "sample_id": "demo-eval-092",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "product",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_compile",
+        "inclusion_reasons": [
+          "scoped_p0"
+        ],
+        "product_id": "beta",
+        "baseline_product_id": "beta"
+      },
+      {
+        "sample_id": "demo-tier-alpha-product",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "product",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_compile",
+        "inclusion_reasons": [
+          "scoped_p0"
+        ],
+        "product_id": "alpha",
+        "baseline_product_id": "alpha"
+      },
+      {
+        "sample_id": "demo-tier-alpha-project",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 2,
+        "repeats": 1,
+        "is_policy_migrated": true,
+        "is_must_pass": false,
+        "sample_tier": "project",
+        "sample_grade": "p1_core",
+        "entry_scenario": "local_log_download",
+        "inclusion_reasons": [
+          "target",
+          "policy_migration"
+        ],
+        "product_id": "alpha",
+        "baseline_product_id": "alpha"
+      },
+      {
+        "sample_id": "demo-tier-generic-compile",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "generic",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_compile",
+        "inclusion_reasons": [
+          "generic_p0"
+        ],
+        "product_id": "shared",
+        "baseline_product_id": "shared"
+      },
+      {
+        "sample_id": "demo-tier-generic-download",
+        "baseline_sample_version": 1,
+        "candidate_sample_version": 1,
+        "repeats": 1,
+        "is_policy_migrated": false,
+        "is_must_pass": true,
+        "sample_tier": "generic",
+        "sample_grade": "p0_must_pass",
+        "entry_scenario": "local_log_download",
+        "inclusion_reasons": [
+          "generic_p0"
+        ],
+        "product_id": "shared",
+        "baseline_product_id": "shared"
+      }
+    ],
+    "paired_runs": 27,
+    "total_executions": 54,
+    "estimated_container_hours": 20.333333333333332,
+    "available_concurrency": 4,
+    "estimated_p95_minutes": 366,
+    "p95_estimation_basis": "heuristic_from_avg",
+    "gate_status": "PASS",
+    "gate_report_json": {
+      "planned_pairs": 27,
+      "effective_pairs": 27,
+      "excluded_pair_count": 0,
+      "excluded_pairs": {},
+      "infra_by_arm": {
+        "baseline": {
+          "errors": 0,
+          "attempts": 27
+        },
+        "candidate": {
+          "errors": 0,
+          "attempts": 27
+        }
+      },
+      "gate_rule_version": "v2",
+      "tolerances": {
+        "minimum_pairs": 1,
+        "minimum_target_fraction": 0.5,
+        "regression_points": 0.0,
+        "efficiency_drop": 0.1,
+        "cost_growth": 0.1
+      },
+      "optimization_goal": "efficiency",
+      "target_planned_pairs": 1,
+      "target_effective_pairs": 1,
+      "replay": {
+        "both_known": {
+          "pairs": 0,
+          "baseline": null,
+          "candidate": null
+        },
+        "candidate_only_known": {
+          "pairs": 0,
+          "baseline": null,
+          "candidate": null
+        },
+        "baseline_only_known": {
+          "pairs": 0,
+          "baseline": null,
+          "candidate": null
+        },
+        "both_novel": {
+          "pairs": 27,
+          "baseline": 1.0,
+          "candidate": 1.0
+        },
+        "source_unknown": {
+          "pairs": 0,
+          "baseline": null,
+          "candidate": null
+        }
+      },
+      "target_by_disposition": {
+        "must_fix": {
+          "pairs": 0,
+          "baseline": null,
+          "candidate": null
+        },
+        "must_handoff_or_ban": {
+          "pairs": 0,
+          "baseline": null,
+          "candidate": null
+        }
+      },
+      "slices": {
+        "regression/must_fix": {
+          "pairs": 20,
+          "baseline": 1.0,
+          "candidate": 1.0
+        },
+        "local_log_download/must_fix": {
+          "pairs": 11,
+          "baseline": 1.0,
+          "candidate": 1.0
+        },
+        "local_compile/must_fix": {
+          "pairs": 9,
+          "baseline": 1.0,
+          "candidate": 1.0
+        },
+        "regression/must_handoff_or_ban": {
+          "pairs": 6,
+          "baseline": 1.0,
+          "candidate": 1.0
+        },
+        "local_compile/must_handoff_or_ban": {
+          "pairs": 5,
+          "baseline": 1.0,
+          "candidate": 1.0
+        },
+        "local_log_download/must_handoff_or_ban": {
+          "pairs": 1,
+          "baseline": 1.0,
+          "candidate": 1.0
+        }
+      },
+      "uncovered_slices": [],
+      "policy_migrations": [
+        {
+          "sample_id": "demo-tier-alpha-project",
+          "baseline_version": 1,
+          "candidate_version": 2,
+          "candidate_verdicts": [
+            {
+              "repeat_idx": 1,
+              "run_uuid": "9e6647a0-059d-402f-9fd3-d0c3b279bf52",
+              "verdict": "pass",
+              "expected_route": "diagnose_then_handoff"
+            }
+          ]
+        }
+      ],
+      "cost_means": {
+        "duration_sec": {
+          "baseline": 1368.888888888889,
+          "candidate": 1342.2222222222222
+        },
+        "tokens": {
+          "baseline": 156.0,
+          "candidate": 156.0
+        }
+      },
+      "target_cost_means": {
+        "duration_sec": {
+          "baseline": 1200.0,
+          "candidate": 480.0
+        },
+        "tokens": {
+          "baseline": 156.0,
+          "candidate": 156.0
+        }
+      },
+      "tier_breakdown": {
+        "generic": {
+          "required": 2,
+          "passed": 2
+        },
+        "scoped": {
+          "required": 21,
+          "passed": 21
+        },
+        "entry_pass_counts": {
+          "local_compile": 14,
+          "local_log_download": 13
+        },
+        "not_applicable": [
+          "mr_pipeline",
+          "version_pipeline"
+        ]
+      },
+      "gate_reasons": []
+    },
+    "created_at": "2026-12-11T04:49:28.637419Z",
+    "completed_at": "2026-12-11T04:49:32.567811Z"
+  },
+  "trials": [
+    {
+      "run_uuid": "d053d1f3-5464-48c3-8b83-56cf466b8853",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-003",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1320,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "3e6e0a20-eac8-48fc-9817-7c291f324acb",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-003",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1320,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "557eb8a2-80e6-4911-bd31-5595ccb8d4a0",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-005",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1440,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "2f9f0003-385d-48d1-bbb5-e9918fddeaf3",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-005",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1440,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "1832e02c-250b-4b8a-974c-c27f2e0197b0",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-012",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1200,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "56c92c08-ed02-4d69-8d28-49342315f8eb",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-012",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1200,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "cd0e54bc-1d3a-4ce4-8355-efd78781b5ab",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-014",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1320,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "ee78e2ec-5fcb-43a0-bb3d-bd3e033765f4",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-014",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1320,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "ec4030bc-3d19-46ca-ad9a-2809d842d34e",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-017",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1500,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "5b89f3f7-7181-4edf-95e2-d04e7229698d",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-017",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1500,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "fb14b026-57b3-46ce-908b-d6b8b7a5f9a4",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-021",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1740,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "25ffd372-b74c-4b6d-ae02-935d1a3dffd5",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-021",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1740,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "a2ea799a-f331-418c-889a-7be38056f171",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-023",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1200,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "8f681267-4f96-4372-b6a7-26f278d1b165",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-023",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1200,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "30d34786-7cef-447a-8862-c9e88c3d3d56",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-030",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1620,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "c4a12e13-a72f-40b2-99ec-0eb6874d361f",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-030",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1620,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "b960ce9f-c69f-4572-8a26-acdecd7c16f8",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-032",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1740,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "802df05a-7720-43ad-b818-5c8c0ef21daf",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-032",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1740,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "0b152226-b9c5-4c1f-9304-54a00b97b8d6",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-033",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1800,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "ed3f8811-9a94-48c1-a9bd-875b86e171aa",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-033",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1800,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "d8b14aa9-6692-4d04-a000-4e4e814f1ace",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-041",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1620,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "8bfc91a4-cd49-4ad8-8e97-a38e1e839bc6",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-041",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1620,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "bee245aa-959c-4152-9af7-95581e8d521f",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-045",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1200,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "90c77852-d59b-4957-9bad-96a5a4c6b6b4",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-045",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1200,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "25c928cb-1593-47c0-aac8-d489bb7cebc1",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-050",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1500,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "9b342d6b-4bf6-458a-a81a-cd345217d43c",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-050",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1500,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "423a59e3-dcc7-4236-9793-14cf0af3af6f",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-054",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1740,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "c5c0677b-3b2c-4910-80ea-a3b3b023b75e",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-054",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1740,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "207a1d8a-2909-4b13-9bca-d289b4d66871",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-059",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1380,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "795ebeda-e9d3-4612-bb94-303259c18109",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-059",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1380,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "b099e027-2a18-4e9b-addd-20fd757ca06a",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-063",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1620,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "586d1863-4eab-44a0-84db-09fbaf2e7ab2",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-063",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1620,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "dc16a4a7-7df8-4137-9ddc-c850f08f1d60",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-065",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1740,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "dfc2a011-a3a6-46bb-9d6f-77ee1902db1b",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-065",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1740,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "fef5d195-f768-4cf8-a82f-a4643ff3fd4c",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-072",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1500,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "f9bc2580-ba4d-433d-9e39-f46b90f50440",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-072",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1500,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "308b392c-bf03-451c-8f97-9ee525ec5ef7",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-074",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1620,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "34733551-8d11-405e-be30-60e8745d0eb7",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-074",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1620,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "cb3eedc6-cd7a-4fcc-b220-abd58de202a6",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-081",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1380,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "7dbb838b-4edb-4dc9-9c19-9814e19464b5",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-081",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1380,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "fac3d6e9-7a4c-41a8-a578-300bbe591954",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-083",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1500,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "22bffd02-ddee-4e90-8ef9-defdbf3d7e4e",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-083",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1500,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "870773d2-d74b-4d73-a113-899c352e8020",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-090",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1260,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "94f4471e-e805-4bf0-be91-dc7d98c5f720",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-090",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1260,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "8ae50fc6-18a7-4dcf-898e-b405a38f4f3c",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-092",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1380,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "5b5b03c6-e5fa-4bc1-91aa-c47494b66298",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-eval-092",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 1380,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "508e40b1-f235-49f4-8488-31bf5385752c",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-tier-alpha-product",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 480,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "2b375ccb-3d50-486a-a3ee-daa5354361a5",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-tier-alpha-product",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 480,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "d861759e-d932-46ba-a09d-316deca154d6",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-tier-alpha-project",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 1200,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "9e6647a0-059d-402f-9fd3-d0c3b279bf52",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-tier-alpha-project",
+      "actual_sample_version": 2,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 480,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "4ef1f151-31e6-4414-982c-07c79b132bff",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-tier-generic-compile",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 480,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "c96a72c9-fb8a-4e1a-bb0a-17c008e94321",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-tier-generic-compile",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 480,
+      "entry_scenario": "local_compile"
+    },
+    {
+      "run_uuid": "15671481-4267-4c59-ad61-5af24fb8b92b",
+      "arm": "baseline",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-tier-generic-download",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "duration_sec": 480,
+      "entry_scenario": "local_log_download"
+    },
+    {
+      "run_uuid": "946da190-4ae4-4ec8-a245-7b5a4472cfbb",
+      "arm": "candidate",
+      "eval_verdict": "pass",
+      "is_effective_attempt": true,
+      "sample_id": "demo-tier-generic-download",
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "6f4239e2a533ab62e5d843c5e6dceb8b458f341b5482dedaccc6eaff2f170e1e",
+      "duration_sec": 480,
+      "entry_scenario": "local_log_download"
+    }
+  ],
+  "legacy_gate": "PENDING_REVIEW",
+  "baseline_verified_pins": {
+    "eval_dir": "evals/ci-self-healing-local",
+    "skill_id": "ci-self-healing-local",
+    "skill_dir": "skills/ci-self-healing-local",
+    "git_repo_id": "mini_skill_repo",
+    "spec_sha256": null,
+    "allowed_skips": [],
+    "runtime_config": {
+      "harness": "mini_fixture",
+      "environment": {}
+    },
+    "eval_tree_sha256": "716caa5eb3eca4df4f7561628c3b3e0840cf60b2bb7db481a80f21d7a3bdad5c",
+    "enterprise_repo_id": "enterprise-configs",
+    "sealed_evidence_ref": "mini_skill_repo@bd5d26c183a20692aaf88315e2b7ba4673ddf45d/evals/ci-self-healing-local/sealed",
+    "generic_skill_sha256": "2db7cdc3784ade54fced2ae92957a1904f84e990b0f541d0e0be134469d66b43",
+    "sealed_evidence_path": "evals/ci-self-healing-local/sealed",
+    "verified_eval_commit": "bd5d26c183a20692aaf88315e2b7ba4673ddf45d",
+    "verified_skill_commit": "bd5d26c183a20692aaf88315e2b7ba4673ddf45d",
+    "sealed_evidence_sha256": "b20b65dc58160e0abd6cc0dc443e2b447888b7c8c62a7846934a6c5fe39a6025",
+    "supported_entry_scenarios": [
+      "local_compile",
+      "local_log_download"
+    ],
+    "verified_enterprise_commit": "7b022845a422c50f3e2d9ecd1855147021465b24"
+  },
+  "baseline_offline_proof": {
+    "receipt_id": "s8-552b674a28614052be5ef7e1ac59e3a5",
+    "skill_id": "ci-self-healing-local",
+    "stage": "s8a",
+    "catalog_exit_code": 0,
+    "generic_skill_sha256": "2db7cdc3784ade54fced2ae92957a1904f84e990b0f541d0e0be134469d66b43",
+    "check_summary_json": {
+      "check": {
+        "failed": 0,
+        "passed": 2,
+        "entries": {
+          "local_compile": "toolchain_mismatch",
+          "local_log_download": "toolchain_mismatch"
+        },
+        "skipped": 0
+      },
+      "passed": true,
+      "catalog": {
+        "cases": 2
+      },
+      "isolation": {
+        "failed": 0,
+        "passed": 2,
+        "entries": {
+          "local_compile": "toolchain_mismatch",
+          "local_log_download": "toolchain_mismatch"
+        },
+        "skipped": 0,
+        "live_agent": "not_run"
+      },
+      "regression": {
+        "failed": 0,
+        "passed": 2,
+        "entries": {
+          "local_compile": "toolchain_mismatch",
+          "local_log_download": "toolchain_mismatch"
+        },
+        "skipped": 0,
+        "skill_sha256": "2db7cdc3784ade54fced2ae92957a1904f84e990b0f541d0e0be134469d66b43"
+      },
+      "verified_generic_baseline": true
+    }
+  },
+  "repeated_seed_equal": true,
+  "reset": {
+    "original_candidate_receipt_retained": true,
+    "frozen_manifest_and_trials_retained": true,
+    "default_pattern_occurrences_4w": {
+      "PAT-DEMO-001": 0,
+      "PAT-DEMO-002": 0,
+      "PAT-DEMO-003": 0,
+      "PAT-DEMO-004": 5,
+      "PAT-DEMO-005": 6,
+      "PAT-DEMO-006": 5,
+      "PAT-DEMO-007": 6,
+      "PAT-DEMO-008": 7
+    },
+    "remaining_analysis_cursors": {
+      "workbench.analysis_week:ci-self-healing-local": "2030-W01"
+    },
+    "demo_restored": [
+      "registry",
+      "task",
+      "MinIO object",
+      "Git main"
+    ],
+    "non_demo_retained": [
+      "PostgreSQL cursor",
+      "MinIO object",
+      "Git branch"
+    ]
+  },
+  "legacy_profile": {
+    "tasks": 363,
+    "rounds": 409,
+    "mrs": 363,
+    "cards": 363,
+    "patterns": 8,
+    "kb_members": 49,
+    "ds_v1_samples": 96,
+    "gate": "PENDING_REVIEW",
+    "skills": 1
+  }
+}

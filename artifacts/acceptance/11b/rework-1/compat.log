@@ -1,0 +1,3 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_frozen_run_entry.py::test_batch_id_lock_allows_single_connection_per_owner tests/evaluation/test_migration_capacity.py tests/evaluation/test_legacy_repro_admission.py tests/ticket11a/test_rework2_replay.py tests/contracts/test_skill_harness.py --tb=short --show-capture=no -x
+.................                                                        [100%]
+17 passed in 53.72s

@@ -1,6 +1,7 @@
 """Stage 1/2a single-writer mock. Every transaction is confined to legacy_eval."""
 
-from collections.abc import Iterator
+import re
+from collections.abc import Collection, Iterator, Mapping
 from contextlib import contextmanager
 from functools import lru_cache
 from pathlib import Path
@@ -12,7 +13,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from sqlalchemy.sql.elements import ColumnElement
 
-from bwd.adapters.mock import eval_evidence, eval_sample_history, eval_samples
+from bwd.adapters.mock import eval_evidence, eval_sample_history, eval_sample_routing, eval_samples
 from bwd.adapters.mock.bundles import bundle_digest, tagged_digest
 from bwd.adapters.mock.eval_evidence import EvalMode
 from bwd.adapters.mock.eval_inputs import bind_run_artifact, execution_input
@@ -31,7 +32,9 @@ from bwd.ports.eval_service import (
     EvalSampleVersionRecord,
     EvalTriggerRequest,
     EvalTriggerResponse,
+    SampleRef,
     SampleReproResult,
+    SampleRouting,
     SampleTagQueryRequest,
     SampleTagQueryResponse,
     SampleWriteScope,
@@ -41,6 +44,9 @@ from bwd.ports.storage import ObjectStoragePort
 
 
 class EvalServiceMock:
+    # Optional local benchmark replay, keyed by the package actually checked out by the host.
+    package_durations: Mapping[str, int] = {}
+
     def __init__(
         self,
         engine: Engine,
@@ -50,9 +56,10 @@ class EvalServiceMock:
         concurrency: int,
         cross_scenario_tag: str = "cross_scenario",
         candidate_git: KbGitPort | None = None,
-        candidate_repo: str = "mini_skill_repo",
+        candidate_repos: Collection[str] = (),
     ) -> None:
-        self.candidate_git, self.candidate_repo = candidate_git, candidate_repo
+        self.candidate_git = candidate_git
+        self.candidate_repos = frozenset(candidate_repos)
         self._sessions = session_factory(engine)
         self.storage = storage
         self.initial_package = initial_package
@@ -129,15 +136,45 @@ class EvalServiceMock:
         with self._transaction() as session:
             return eval_samples.dataset(session, dataset_version)
 
+    def list_sample_routing(self, refs: tuple[SampleRef, ...] | None = None) -> list[SampleRouting]:
+        with self._transaction() as session:
+            return eval_sample_routing.list_routing(session, refs)
+
     def query_samples(self, request: SampleTagQueryRequest) -> SampleTagQueryResponse:
         request = request.resolve_release_rules(self.cross_scenario_tag)
         with self._transaction() as session:
             return eval_samples.query(session, request, self.concurrency)
 
-    def _read_tagged_digest(self, commit: str) -> str:
+    def _read_tagged_digest(self, repo: str, commit: str, root: str) -> str:
         if self.candidate_git is None:
             raise ConflictError("Missing candidate repository")
-        return tagged_digest(self.candidate_git, self.candidate_repo, commit)
+        return tagged_digest(self.candidate_git, repo, commit, root)
+
+    def _package_digest(self, request: EvalTriggerRequest) -> str:
+        cfg = request.skill_download_config
+        if cfg.keys().isdisjoint(
+            {"candidate_tag", "candidate_repo", "candidate_commit", "package_root"}
+        ):
+            return bundle_digest(self._package(request))
+        repo, tag = cfg.get("candidate_repo"), cfg.get("candidate_tag")
+        root, commit = cfg.get("package_root"), cfg.get("candidate_commit")
+        if (
+            not self.candidate_git
+            or not isinstance(repo, str)
+            or repo not in self.candidate_repos
+            or not isinstance(tag, str)
+            or not re.fullmatch(r"candidate-[A-Za-z0-9_-]+", tag)
+            or not isinstance(commit, str)
+            or not isinstance(root, str)
+            or "bundle_archive_path" in cfg
+        ):
+            raise ConflictError("Invalid candidate package coordinates")
+        try:
+            if self.candidate_git.resolve_commit(repo, "refs/tags/" + tag) != commit:
+                raise ConflictError("Candidate tag no longer identifies the verified commit")
+            return self._tagged_digest(repo, commit, root)
+        except (ValueError, NotFoundError) as exc:
+            raise ConflictError("Invalid tagged candidate package") from exc
 
     def _package(self, request: EvalTriggerRequest) -> Path:
         archive = request.skill_download_config.get("bundle_archive_path")
@@ -164,14 +201,7 @@ class EvalServiceMock:
                 return EvalTriggerResponse(run_uuid=run.run_uuid, idempotency_key=key)
             source = _version(session, request)
             sample = execution_input(session, self.storage, source, request.batch_run_id)
-            tag = request.skill_download_config.get("candidate_tag")
-            if tag is None:
-                digest_actual = bundle_digest(self._package(request))
-            elif self.candidate_git and isinstance(tag, str) and tag.startswith("candidate-"):
-                commit = self.candidate_git.resolve_commit(self.candidate_repo, "refs/tags/" + tag)
-                digest_actual = self._tagged_digest(commit)
-            else:
-                raise ConflictError("Unknown candidate Skill tag")
+            digest_actual = self._package_digest(request)
             if request.retry_of_uuid:
                 _supersede(session, request)
             mode = self.mode
@@ -192,6 +222,9 @@ class EvalServiceMock:
                 execution_status="queued",
             )
             session.add(run)
+            duration = self.package_durations.get(digest_actual)
+            if duration is not None:
+                sample = sample.model_copy(update={"avg_duration_min": duration / 60})
             eval_evidence.complete(
                 run,
                 sample,

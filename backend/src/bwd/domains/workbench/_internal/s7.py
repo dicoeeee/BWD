@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 from bwd.domains.kb.facade import file_access_scopes
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.models import AttributionCard, ImprovementProposal, ProblemPattern
-from bwd.kernel.skills import DEFAULT_SKILL
+from bwd.kernel.skills import DEFAULT_SKILL, SkillView
 from bwd.ports.eval_service import SampleTagRule
 
 from . import facts, patterns, proposal_scope
@@ -25,16 +25,17 @@ def family(library: dict[str, ProblemPattern], target: str) -> list[str]:
     return [key for key in library if patterns.survivor(library, key) == target]
 
 
-def occupied(db: Session, related: list[str], week: str, *, manual: bool) -> bool:
+def occupied(
+    db: Session, related: list[str], week: str, *, manual: bool, skill_id: str = DEFAULT_SKILL
+) -> bool:
     p = ImprovementProposal
-    # A released row still participates in the physical same-week partial unique index.
     same_week = (p.week_key == week) & (p.status != "rejected" if manual else True)
     return bool(
         db.scalar(
             select(
                 select(p.proposal_id)
                 .where(
-                    p.skill_id == DEFAULT_SKILL,
+                    p.skill_id == skill_id,
                     p.pattern_id.in_(related),
                     (p.status.not_in(("released", "rejected"))) | same_week,
                 )
@@ -47,29 +48,29 @@ def occupied(db: Session, related: list[str], week: str, *, manual: bool) -> boo
 def prompt(db: Session, row: ImprovementProposal) -> str:
     ids = row.recommended_eval_tags["evidence_card_ids"]
     evidence = [
-        {
-            "card_id": card.card_id,
-            "root_cause": card.root_cause,
-            "correct_approach": card.correct_approach,
-            "target": card.improvement_target,
-        }
+        dict(
+            card_id=card.card_id,
+            root_cause=card.root_cause,
+            correct_approach=card.correct_approach,
+            target=card.improvement_target,
+        )
         for card in db.scalars(
             select(AttributionCard)
             .where(
                 AttributionCard.card_id.in_(ids),
-                AttributionCard.healing_task_id.in_(facts.default_tasks()),
+                AttributionCard.healing_task_id.in_(facts.scoped_tasks(skill_id=row.skill_id)),
             )
             .order_by(AttributionCard.card_id)
         )
     ]
     return json.dumps(
-        {
-            "task": "workbench_git_diff",
-            "reason": row.title,
-            "layer": row.improvement_layer,
-            "allowed_paths": row.target_files,
-            "evidence": evidence,
-        },
+        dict(
+            task="workbench_git_diff",
+            reason=row.title,
+            layer=row.improvement_layer,
+            allowed_paths=row.target_files,
+            evidence=evidence,
+        ),
         ensure_ascii=False,
     )
 
@@ -91,18 +92,20 @@ def cited_file(members: list[facts.Facts], paths: list[str]) -> str | None:
 
 
 def weekly(
-    db: Session, s8: S8Runner, week: str, who: TrustedCallerIdentity | None
+    db: Session, s8: S8Runner, week: str, who: TrustedCallerIdentity | None, skill: SkillView
 ) -> Iterator[ManualProposal]:
     end = monday(week) + patterns.WEEK
-    rows = facts.load(db, facts.task_ids(end - patterns.WINDOW, end, who))
-    library = patterns.library(db)
+    rows = facts.load(db, facts.task_ids(end - patterns.WINDOW, end, who, skill.skill_id))
+    library = patterns.library(db, skill.skill_id)
     groups = patterns.grouped(library, rows)
     for pattern in patterns.top(library, rows, end, exclude_statuses=OBSERVATION):
-        if occupied(db, family(library, pattern.pattern_id), week, manual=False):
+        if occupied(
+            db, family(library, pattern.pattern_id), week, manual=False, skill_id=pattern.skill_id
+        ):
             continue
         members = groups[pattern.pattern_id]
         layer = pattern.improvement_layer
-        repo, ref = s8.config.s8_enterprise_repo, s8.config.s8_verified_ref
+        repo, ref = skill.git_repo_id, skill.verified_ref
         if layer == "bwd_knowledge":
             products = {f.task.product_id for f in members}
             repo = "bwd-kb-" + (next(iter(products)) if len(products) == 1 else "shared")
@@ -126,24 +129,30 @@ def weekly(
                 continue
             path = cited_file(members, paths) or (matching or guides or paths)[0]
         elif layer == "generic_skill":
-            repo, ref = s8.config.s8_generic_repo, s8.config.s8_verified_ref
             files = s8.git.read_tree(repo, s8.git.resolve_commit(repo, ref))
-            paths = sorted(p for p in files if p.startswith(sc.SKILL + "/"))
-            verification = sc.SKILL + "/references/verification.md"
+            paths = sorted(p for p in files if p.startswith(skill.skill_dir + "/"))
+            verification = skill.skill_dir + "/references/verification.md"
             path = cited_file(members, paths) or (
-                verification if verification in files else sc.ENTRY
+                verification if verification in files else skill.skill_dir + "/SKILL.md"
             )
         else:
-            ref = s8.enterprise_pin(s8.git.resolve_commit(s8.config.s8_generic_repo, ref))
             path = {
                 "enterprise_profile": sc.PROFILE,
                 "enterprise_policy": sc.POLICY,
                 "enterprise_output": sc.OUTPUT,
                 "case_source_config": sc.GUIDE,
             }[layer]
-        if who and not who.can_read(proposal_scope.scope(s8.config, repo, path)):
+            if skill.enterprise_repo_id:
+                repo = skill.enterprise_repo_id
+                ref = s8.enterprise_pin(s8.git.resolve_commit(skill.git_repo_id, ref), skill)
+            else:
+                path = skill.skill_dir + "/" + path
+                if path not in s8.git.read_tree(repo, s8.git.resolve_commit(repo, ref)):
+                    continue
+        if who and not who.can_read(proposal_scope.scope(s8.config, repo, path, skill)):
             continue
         yield ManualProposal(
+            skill_id=pattern.skill_id,
             target_repo=repo,
             target_files=(path,),
             base_version=ref,

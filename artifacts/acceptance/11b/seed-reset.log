@@ -1,0 +1,69 @@
+$ make demo-reset
+cd backend && uv run --locked python ../scripts/seed_demo.py --check-config
+/Applications/Xcode.app/Contents/Developer/usr/bin/make up
+sh scripts/prepare_minio.sh docker compose
+docker compose up -d --wait pg redis minio
+ Container bwd11bseed75647217-pg-1 Running 
+ Container bwd11bseed75647217-redis-1 Running 
+ Container bwd11bseed75647217-minio-1 Running 
+ Container bwd11bseed75647217-pg-1 Waiting 
+ Container bwd11bseed75647217-redis-1 Waiting 
+ Container bwd11bseed75647217-minio-1 Waiting 
+ Container bwd11bseed75647217-redis-1 Healthy 
+ Container bwd11bseed75647217-pg-1 Healthy 
+ Container bwd11bseed75647217-minio-1 Healthy 
+docker compose run --rm --no-deps minio-init
+ Container bwd11bseed75647217-minio-init-run-023a9e8f1710 Creating 
+ Container bwd11bseed75647217-minio-init-run-023a9e8f1710 Created 
+Added `bwd` successfully.
+Bucket created successfully `bwd/bwd-seed-11b-multi-6941f091`.
+/Applications/Xcode.app/Contents/Developer/usr/bin/make db-upgrade
+cd backend && uv run --locked alembic upgrade head
+cd backend && uv run --locked alembic current
+0002_multi_skill_and_tiered_eval (head)
+cd backend && uv run --locked python ../scripts/seed_demo.py --reset
+Reset OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-61719b4ddb0b4674a8af41abfc39b638 candidate-s8-61719b4ddb0b4674a8af41abfc39b638; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+Restored demo binding, display name, task, object and main ref. Retained non-demo DB cursor, MinIO object and Git branch. Retained frozen batch and all effective trials. Restored default analysis cursor/frequencies, retained local cursor.
+$ BWD_SEED_PROFILE=legacy make seed (separate database)
+$ make db-upgrade
+cd backend && uv run --locked alembic upgrade head
+cd backend && uv run --locked alembic current
+0002_multi_skill_and_tiered_eval (head)
+$ make seed
+cd backend && uv run --locked python ../scripts/seed_demo.py
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-87ea273f92394024b8a908a99a5fd470 candidate-s8-87ea273f92394024b8a908a99a5fd470; demo-gate-09 PENDING_REVIEW
+10a profile verified, including full weekly counts and audit queues.
+$ docker compose down -v
+ Container bwd11bseed75647217-redis-1 Stopping 
+ Container bwd11bseed75647217-minio-1 Stopping 
+ Container bwd11bseed75647217-pg-1 Stopping 
+ Container bwd11bseed75647217-pg-1 Stopped 
+ Container bwd11bseed75647217-pg-1 Removing 
+ Container bwd11bseed75647217-minio-1 Stopped 
+ Container bwd11bseed75647217-minio-1 Removing 
+ Container bwd11bseed75647217-pg-1 Removed 
+ Container bwd11bseed75647217-minio-1 Removed 
+ Container bwd11bseed75647217-redis-1 Stopped 
+ Container bwd11bseed75647217-redis-1 Removing 
+ Container bwd11bseed75647217-redis-1 Removed 
+ Volume bwd11bseed75647217_redis-data Removing 
+ Volume bwd11bseed75647217_pg-data Removing 
+ Volume bwd11bseed75647217_minio-data Removing 
+ Network bwd11bseed75647217_default Removing 
+ Volume bwd11bseed75647217_redis-data Removed 
+ Volume bwd11bseed75647217_pg-data Removed 
+ Network bwd11bseed75647217_default Removed 
+ Volume bwd11bseed75647217_minio-data Removed 
+
+$ make seed (11a HEAD in isolated checkout)
+cd backend && uv run --locked python ../scripts/seed_demo.py
+Using CPython 3.12.12
+Creating virtual environment at: .venv
+   Building bwd @ file:///private/tmp/bwd-seed-11b-upgrade-h39tmsmt/11a/backend
+      Built bwd @ file:///private/tmp/bwd-seed-11b-upgrade-h39tmsmt/11a/backend
+Installed 83 packages in 117ms
+Seed OK: 5 bare repos, 3 collector tasks, 4 rounds, 3 MRs, 1 UTC weeks [3], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-023967b94168494b834bc8e410916102 candidate-s8-023967b94168494b834bc8e410916102; demo-gate-09 PENDING_REVIEW
+$ make seed (11b default profile against the same 11a data)
+cd backend && uv run --locked python ../scripts/seed_demo.py
+Seed OK: 5 bare repos, 3 collector tasks, 4 rounds, 3 MRs, 1 UTC weeks [3], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-311c532ecf8442b09362213dfa3360af candidate-s8-311c532ecf8442b09362213dfa3360af; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+11a historical manifest, tag-only download config and both trial UUIDs retained; 11b standard batch passed.

@@ -15,9 +15,9 @@ def test_enterprise_change_reuses_generic_proof_but_keeps_release_pinned(
     original = MiniFixtureHarness.run_offline_suite
     calls = []
 
-    def count(self, *args):
+    def count(self, *args, **kwargs):
         calls.append(1)
-        return original(self, *args)
+        return original(self, *args, **kwargs)
 
     monkeypatch.setattr(MiniFixtureHarness, "run_offline_suite", count)
     previous = checked(manual(reviewer, s8_repos))

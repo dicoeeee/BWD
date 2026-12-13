@@ -1,0 +1,19 @@
+cd backend && uv run --locked pytest -q tests/ticket11a/test_gate.py::test_http_report_uses_persisted_host_verification tests/contracts/test_skill_harness.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/ticket11a/test_gate.py::test_http_report_uses_persisted_host_verification PASSED [ 12%]
+tests/contracts/test_skill_harness.py::test_four_stages_and_regression_alias[mini_fixture] PASSED [ 25%]
+tests/contracts/test_skill_harness.py::test_four_stages_and_regression_alias[real_repo] PASSED [ 37%]
+tests/contracts/test_skill_harness.py::test_explicit_drift_only[drift-True-catalog] PASSED [ 50%]
+tests/contracts/test_skill_harness.py::test_explicit_drift_only[catalog_error-False-catalog] PASSED [ 62%]
+tests/contracts/test_skill_harness.py::test_explicit_drift_only[check_fail-False-check] PASSED [ 75%]
+tests/contracts/test_skill_harness.py::test_missing_sealed_source_blocks_regression PASSED [ 87%]
+tests/contracts/test_skill_harness.py::test_real_repo_reported_digest_must_match PASSED [100%]
+
+============================== 8 passed in 7.08s ===============================

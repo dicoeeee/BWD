@@ -81,6 +81,7 @@ class Settings(BaseSettings):
     demo_git_dir: Path = ROOT / ".local_runtime/kb_repos"
     kb_repo_ids: tuple[str, ...] = ("bwd-kb-shared", "bwd-kb-alpha", "bwd-kb-beta")
     fixtures_dir: Path = ROOT / "fixtures"
+    seed_profile: Literal["multi", "legacy"] = "multi"
     eval_bundle_dir: Path = ROOT / ".local_runtime/bundles"
     eval_concurrency: int = Field(default=4, ge=1)
     eval_cross_scenario_tag: str = Field(default="cross_scenario", min_length=1)

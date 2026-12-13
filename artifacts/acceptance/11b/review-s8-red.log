@@ -1,0 +1,88 @@
+make test PYTEST_ARGS='tests/workbench/test_s8_review_closure.py tests/workbench/test_s8_review.py --tb=short'
+cd backend && uv run --locked pytest -q tests/workbench/test_s8_review_closure.py tests/workbench/test_s8_review.py --tb=short
+FFFFF....                                                                [100%]
+=================================== FAILURES ===================================
+____ test_shared_repo_pin_ignores_other_skill_bundle_and_keeps_owner_bundle ____
+tests/workbench/test_s8_review_closure.py:98: in test_shared_repo_pin_ignores_other_skill_bundle_and_keeps_owner_bundle
+    assert (guide_b["base_version"], guide_b["content"]) == (other_seed, other_guide)
+E   AssertionError: assert ('6a4bcc6d7e3...ated guide\n') == ('7ccbbd5d148...rise guide\n')
+E     
+E     At index 0 diff: '6a4bcc6d7e34702c3f78a010a966e1fed144ea96' != '7ccbbd5d1489fdd7c928d082b7472a09a4feb834'
+E     Use -v to get more diff
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-11T04:47:40.304710+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "c84d36296daf4d498eadadb30e316e93", "pid": 43872}
+{"time": "2026-12-11T04:47:40.305265+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 43872}
+{"time": "2026-12-11T04:47:40.317023+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-60f07c5bf40d40698ab1662891ab7dd4/review 200", "request_id": "3f86fa7309eb44adb8afb97f6e284b8e", "pid": 43872}
+{"time": "2026-12-11T04:47:40.317172+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-60f07c5bf40d40698ab1662891ab7dd4/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 43872}
+{"time": "2026-12-11T04:47:41.984580+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/s8b/verify 200", "request_id": "3a45db79c5d94151b90a8d36d7ff8af7", "pid": 43872}
+{"time": "2026-12-11T04:47:41.984853+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 43872}
+{"time": "2026-12-11T04:47:42.227700+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/configs 200", "request_id": "57b68ce9cfb8490abe6cbf27d1d3b744", "pid": 43872}
+{"time": "2026-12-11T04:47:42.228015+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/configs?skill_id=other-layered \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 43872}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/proposals/prop-60f07c5bf40d40698ab1662891ab7dd4/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-60f07c5bf40d40698ab1662891ab7dd4/review "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/s8b/verify 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 GET /api/v1/workbench/configs 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/configs?skill_id=other-layered "HTTP/1.1 200 OK"
+___ test_shared_repo_pin_ignores_other_skill_bundle_even_with_same_skill_dir ___
+tests/workbench/test_s8_review_closure.py:166: in test_shared_repo_pin_ignores_other_skill_bundle_even_with_same_skill_dir
+    assert (guide_c["base_version"], guide_c["content"]) == (other_seed, other_guide)
+E   AssertionError: assert ('f45a4666168...kill guide\n') == ('0c89a12ad7c...rise guide\n')
+E     
+E     At index 0 diff: 'f45a4666168fff52beb383651c070c953ff1f6e4' != '0c89a12ad7cf0cfff6a0e3cf0aafde006fc07969'
+E     Use -v to get more diff
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-11T04:47:43.850439+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "725b81b6cfe940ceaad99b23168e2aab", "pid": 43872}
+{"time": "2026-12-11T04:47:43.850710+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 43872}
+{"time": "2026-12-11T04:47:43.860126+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-a48b32add9d8426abbb99b2bd818717c/review 200", "request_id": "d98cdae9fc3049e885850e825344fa58", "pid": 43872}
+{"time": "2026-12-11T04:47:43.860272+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-a48b32add9d8426abbb99b2bd818717c/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 43872}
+{"time": "2026-12-11T04:47:45.474140+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/s8b/verify 200", "request_id": "4ab436ab961841afbef9d8965bbf5ca2", "pid": 43872}
+{"time": "2026-12-11T04:47:45.474430+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 43872}
+{"time": "2026-12-11T04:47:45.734678+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/configs 200", "request_id": "9f0110be469e4edbb48fc2ba6bb9d487", "pid": 43872}
+{"time": "2026-12-11T04:47:45.735027+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/configs?skill_id=same-dir-layered \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 43872}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/proposals/prop-a48b32add9d8426abbb99b2bd818717c/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-a48b32add9d8426abbb99b2bd818717c/review "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/s8b/verify 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 GET /api/v1/workbench/configs 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/configs?skill_id=same-dir-layered "HTTP/1.1 200 OK"
+____________ test_legacy_bundle_without_trailers_serves_owner_only _____________
+tests/workbench/test_s8_review_closure.py:185: in test_legacy_bundle_without_trailers_serves_owner_only
+    owner_commit = runner.git.verified_enterprise_commit(
+E   TypeError: LocalBareGit.verified_enterprise_commit() got an unexpected keyword argument 'skill_id'
+_ test_rebound_production_sample_keeps_project_scope_and_cross_product_isolation _
+tests/workbench/test_s8_review_closure.py:275: in test_rebound_production_sample_keeps_project_scope_and_cross_product_isolation
+    assert row.affected_eval_sample_ids == ["alpha-core-prod"]
+E   AssertionError: assert [] == ['alpha-core-prod']
+E     
+E     Right contains one more item: 'alpha-core-prod'
+E     Use -v to get more diff
+______ test_confirm_rejects_ineligible_migration_without_reading_details _______
+tests/workbench/test_s8_review_closure.py:348: in test_confirm_rejects_ineligible_migration_without_reading_details
+    assert resp.status_code == 409
+E   assert 200 == 409
+E    +  where 200 = <Response [200 OK]>.status_code
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-11T04:47:49.379582+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "1daff5a4c6124fd882e466c6ce5dc6d3", "pid": 43872}
+{"time": "2026-12-11T04:47:49.379958+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 43872}
+{"time": "2026-12-11T04:47:49.399857+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-b3d25681f8b143c183d25213cd442f73/review 200", "request_id": "46e7a145ae23484eb831fa8eec12edec", "pid": 43872}
+{"time": "2026-12-11T04:47:49.399991+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-b3d25681f8b143c183d25213cd442f73/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 43872}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/proposals/prop-b3d25681f8b143c183d25213cd442f73/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-b3d25681f8b143c183d25213cd442f73/review "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED tests/workbench/test_s8_review_closure.py::test_shared_repo_pin_ignores_other_skill_bundle_and_keeps_owner_bundle
+FAILED tests/workbench/test_s8_review_closure.py::test_shared_repo_pin_ignores_other_skill_bundle_even_with_same_skill_dir
+FAILED tests/workbench/test_s8_review_closure.py::test_legacy_bundle_without_trailers_serves_owner_only
+FAILED tests/workbench/test_s8_review_closure.py::test_rebound_production_sample_keeps_project_scope_and_cross_product_isolation
+FAILED tests/workbench/test_s8_review_closure.py::test_confirm_rejects_ineligible_migration_without_reading_details
+5 failed, 4 passed in 35.20s
+make: *** [test] Error 1

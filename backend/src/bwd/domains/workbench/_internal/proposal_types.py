@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from bwd.kernel.dtos import RepoFileRef, Sha256
 from bwd.kernel.enums import ExpectedDisposition, ExpectedRoute, ProposalStatus, RiskLevel
+from bwd.kernel.skills import RelativePath
 from bwd.ports.common import Identifier, Record
 from bwd.ports.eval_service import SampleTagRule
 
@@ -78,6 +79,7 @@ class EvidenceCard(BaseModel):
 
 
 class ProposalView(BaseModel):
+    skill_id: str
     proposal_id: str
     pattern_id: str | None
     week_key: WeekKey
@@ -102,6 +104,7 @@ class ProposalView(BaseModel):
 
 
 class Candidate(BaseModel):
+    package_root: RelativePath
     skill_id: str
     receipt_id: str
     candidate_tag: str

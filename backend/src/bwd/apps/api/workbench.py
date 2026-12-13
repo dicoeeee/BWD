@@ -9,7 +9,7 @@ from bwd.apps import bootstrap
 from bwd.domains.workbench import facade as wb
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.db import create_db_engine
-from bwd.kernel.errors import ForbiddenError
+from bwd.kernel.errors import ConflictError
 from bwd.kernel.settings import Settings
 from bwd.kernel.skills import DEFAULT_SKILL
 
@@ -29,12 +29,7 @@ def workbench_routes(settings: Settings) -> APIRouter:
         finally:
             engine.dispose()
 
-    def default_skill(skill_id: str = DEFAULT_SKILL) -> None:
-        wb.require_default_skill(skill_id)
-
-    router = APIRouter(
-        prefix="/api/v1/workbench", lifespan=lifespan, dependencies=[Depends(default_skill)]
-    )
+    router = APIRouter(prefix="/api/v1/workbench", lifespan=lifespan)
     auth = bootstrap.build_auth(settings)
 
     def caller(request: Request) -> TrustedCallerIdentity:
@@ -42,65 +37,89 @@ def workbench_routes(settings: Settings) -> APIRouter:
 
     Identity = Annotated[TrustedCallerIdentity, Depends(caller)]
 
+    def scoped[T: wb.WorkbenchWrite](body: T, skill_id: str | None) -> T:
+        if skill_id is None:
+            return body
+        if "skill_id" in body.model_fields_set and body.skill_id != skill_id:
+            raise ConflictError("Conflicting Skill selectors")
+        return body.model_copy(update={"skill_id": skill_id})
+
     @router.get("/overview/weekly")
     def weekly(
         who: Identity,
         week_key: wb.WeekKey | None = None,
         primary_category: str | None = None,
         release_id: str | None = None,
+        skill_id: str = DEFAULT_SKILL,
     ) -> wb.Overview:
-        return service.overview(who, week_key, primary_category, release_id)
+        return service.overview(who, week_key, primary_category, release_id, skill_id)
 
     @router.get("/patterns")
-    def patterns(who: Identity) -> list[wb.PatternView]:
-        return service.list_patterns()
+    def patterns(who: Identity, skill_id: str = DEFAULT_SKILL) -> list[wb.PatternView]:
+        return service.list_patterns(who, skill_id)
 
     @router.post("/patterns/merge")
-    def merge(body: wb.Merge, who: Identity) -> wb.PatternView:
-        return service.merge(who, body)
+    def merge(body: wb.Merge, who: Identity, skill_id: str | None = None) -> wb.PatternView:
+        return service.merge(who, scoped(body, skill_id))
 
     @router.patch("/patterns/{pattern_id}")
-    def patch(pattern_id: str, body: wb.Patch, who: Identity) -> wb.PatternView:
-        return service.patch(who, pattern_id, body)
+    def patch(
+        pattern_id: str, body: wb.Patch, who: Identity, skill_id: str | None = None
+    ) -> wb.PatternView:
+        return service.patch(who, pattern_id, scoped(body, skill_id))
 
     @router.get("/audit-sample")
-    def audit(who: Identity, week_key: wb.WeekKey | None = None) -> wb.AuditSample:
-        return service.audit_sample(who, week_key)
+    def audit(
+        who: Identity, week_key: wb.WeekKey | None = None, skill_id: str = DEFAULT_SKILL
+    ) -> wb.AuditSample:
+        return service.audit_sample(who, week_key, skill_id)
 
     @router.post("/audit-sample/{card_id}")
-    def grade(card_id: str, body: wb.Grade, who: Identity) -> wb.AuditSample:
-        return service.grade(who, card_id, body)
+    def grade(
+        card_id: str, body: wb.Grade, who: Identity, skill_id: str | None = None
+    ) -> wb.AuditSample:
+        return service.grade(who, card_id, scoped(body, skill_id))
 
     @router.get("/proposals")
-    def list_proposals(who: Identity, week_key: wb.WeekKey | None = None) -> list[wb.ProposalView]:
-        return queue().listing(who, week_key)
+    def list_proposals(
+        who: Identity, week_key: wb.WeekKey | None = None, skill_id: str = DEFAULT_SKILL
+    ) -> list[wb.ProposalView]:
+        return queue().listing(who, week_key, skill_id)
 
     @router.post("/proposals")
-    def create_proposal(who: Identity, body: wb.ManualProposal) -> wb.ProposalView:
-        return queue().submit(who, body)
+    def create_proposal(
+        who: Identity, body: wb.ManualProposal, skill_id: str | None = None
+    ) -> wb.ProposalView:
+        return queue().submit(who, scoped(body, skill_id))
 
     @router.post("/proposals/{proposal_id}/review")
-    def review(who: Identity, proposal_id: str, body: wb.Review) -> wb.ProposalView:
-        return queue().review(who, proposal_id, body)
+    def review(
+        who: Identity, proposal_id: str, body: wb.Review, skill_id: str | None = None
+    ) -> wb.ProposalView:
+        return queue().review(who, proposal_id, scoped(body, skill_id))
 
     @router.get("/s8b/receipts")
-    def receipts(who: Identity) -> list[wb.Candidate]:
-        return queue().receipts(who)
+    def receipts(who: Identity, skill_id: str = DEFAULT_SKILL) -> list[wb.Candidate]:
+        return queue().receipts(who, skill_id)
 
     @router.post("/s8b/verify")
-    def verify(who: Identity, body: wb.Verify) -> wb.Candidate:
-        return queue().verify(who, body.proposal_ids)
+    def verify(who: Identity, body: wb.Verify, skill_id: str | None = None) -> wb.Candidate:
+        chosen = scoped(body, skill_id)
+        return queue().verify(
+            who,
+            chosen.proposal_ids,
+            chosen.skill_id if "skill_id" in chosen.model_fields_set else None,
+        )
 
     @router.get("/configs")
-    def configs(who: Identity) -> list[wb.ConfigFile]:
-        return queue().configs(who)
+    def configs(who: Identity, skill_id: str = DEFAULT_SKILL) -> list[wb.ConfigFile]:
+        return queue().configs(who, skill_id)
 
     @router.post("/pipeline/run")
-    def pipeline(who: Identity, body: wb.PipelineRun) -> wb.Overview:
-        if not who.is_bwd_reviewer:
-            raise ForbiddenError("Reviewer required")
-        service.run_week(body.week_key)
-        queue().generate(body.week_key, who)
-        return service.overview(who, body.week_key)
+    def pipeline(who: Identity, body: wb.PipelineRun, skill_id: str | None = None) -> wb.Overview:
+        chosen = scoped(body, skill_id)
+        service.run_week(chosen.week_key, chosen.skill_id, who)
+        queue().generate(chosen.week_key, who, chosen.skill_id)
+        return service.overview(who, chosen.week_key, skill_id=chosen.skill_id)
 
     return router

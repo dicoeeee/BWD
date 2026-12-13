@@ -1,0 +1,4 @@
+git diff --name-only 5a1df2d -- contracts/db backend/src/bwd/kernel/models backend/alembic backend/alembic.ini
+files = 0
+git ls-files --others --exclude-standard -- contracts/db backend/src/bwd/kernel/models backend/alembic backend/alembic.ini
+files = 0

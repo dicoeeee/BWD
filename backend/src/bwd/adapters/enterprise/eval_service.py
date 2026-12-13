@@ -10,7 +10,9 @@ from bwd.ports.eval_service import (
     EvalSampleVersionRecord,
     EvalTriggerRequest,
     EvalTriggerResponse,
+    SampleRef,
     SampleReproResult,
+    SampleRouting,
     SampleTagQueryRequest,
     SampleTagQueryResponse,
     SampleWriteScope,
@@ -18,6 +20,9 @@ from bwd.ports.eval_service import (
 
 
 class EnterpriseEvalService:
+    def list_sample_routing(self, refs: tuple[SampleRef, ...] | None = None) -> list[SampleRouting]:
+        raise NotImplementedError("EnterpriseEvalService is not configured")
+
     def query_samples(self, request: SampleTagQueryRequest) -> SampleTagQueryResponse:
         raise NotImplementedError("EnterpriseEvalService is not configured")
 

@@ -48,7 +48,15 @@ def databases(db_factory):
 def setup(databases, tmp_path, storage):
     public, legacy = databases
     fixture = ROOT / "fixtures/mini_skill_repo"
-    service = EvalServiceMock(legacy, storage, fixture, tmp_path, 4, cross_scenario_tag="cross")
+    service = EvalServiceMock(
+        legacy,
+        storage,
+        fixture,
+        tmp_path,
+        4,
+        cross_scenario_tag="cross",
+        candidate_repos={"mini_skill_repo"},
+    )
     return Evaluation(public, service, "cross", storage=storage), service
 
 

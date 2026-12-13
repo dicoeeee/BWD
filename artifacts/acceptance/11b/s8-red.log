@@ -1,0 +1,74 @@
+make test PYTEST_ARGS='tests/workbench/test_s8_registry_engine.py tests/contracts/test_skill_harness.py --tb=short'
+cd backend && uv run --locked pytest -q tests/workbench/test_s8_registry_engine.py tests/contracts/test_skill_harness.py --tb=short
+No entry for terminal type "xterm-ghostty";
+using dumb terminal settings.
+FFFFFFF.......                                                           [100%]
+=================================== FAILURES ===================================
+___________________ test_registry_standalone_mr_only_package ___________________
+tests/workbench/test_s8_registry_engine.py:124: in test_registry_standalone_mr_only_package
+    receipt = verify(s8, row)
+              ^^^^^^^^^^^^^^^
+tests/workbench/test_s8_registry_engine.py:112: in verify
+    proof = runner.run(db, [row])
+            ^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/s8_runner.py:86: in run
+    raise ConflictError("S8 is enabled only for the default Skill")
+E   bwd.kernel.errors.ConflictError: S8 is enabled only for the default Skill
+______ test_reject_diff_against_trusted_inputs[offline/local/cases.json] _______
+tests/workbench/test_s8_registry_engine.py:147: in test_reject_diff_against_trusted_inputs
+    receipt = runner.run(db, [row])
+              ^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/s8_runner.py:86: in run
+    raise ConflictError("S8 is enabled only for the default Skill")
+E   bwd.kernel.errors.ConflictError: S8 is enabled only for the default Skill
+_____ test_reject_diff_against_trusted_inputs[evidence/frozen/result.json] _____
+tests/workbench/test_s8_registry_engine.py:147: in test_reject_diff_against_trusted_inputs
+    receipt = runner.run(db, [row])
+              ^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/s8_runner.py:86: in run
+    raise ConflictError("S8 is enabled only for the default Skill")
+E   bwd.kernel.errors.ConflictError: S8 is enabled only for the default Skill
+______________ test_no_suite_and_mixed_skill_fail_before_receipts ______________
+tests/workbench/test_s8_registry_engine.py:156: in test_no_suite_and_mixed_skill_fail_before_receipts
+    with pytest.raises(ConflictError, match="offline suite"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'offline suite'
+E     Actual message: 'S8 is enabled only for the default Skill'
+___________________ test_skill_cache_isolated_and_kb_shared ____________________
+tests/workbench/test_s8_registry_engine.py:179: in test_skill_cache_isolated_and_kb_shared
+    row, first = first_check("a-first", a)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/workbench/test_s8_registry_engine.py:174: in first_check
+    r = runner.run(db, [row])
+        ^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/s8_runner.py:86: in run
+    raise ConflictError("S8 is enabled only for the default Skill")
+E   bwd.kernel.errors.ConflictError: S8 is enabled only for the default Skill
+________ test_policy_migration_uses_target_skill_evaluation_eligibility ________
+tests/workbench/test_s8_registry_engine.py:220: in test_policy_migration_uses_target_skill_evaluation_eligibility
+    receipt = runner.run(db, [row])
+              ^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/s8_runner.py:86: in run
+    raise ConflictError("S8 is enabled only for the default Skill")
+E   bwd.kernel.errors.ConflictError: S8 is enabled only for the default Skill
+________________ test_candidate_local_entry_runs_from_final_tag ________________
+tests/workbench/test_s8_registry_engine.py:243: in test_candidate_local_entry_runs_from_final_tag
+    receipt = verify(s8, ok)
+              ^^^^^^^^^^^^^^
+tests/workbench/test_s8_registry_engine.py:112: in verify
+    proof = runner.run(db, [row])
+            ^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/s8_runner.py:86: in run
+    raise ConflictError("S8 is enabled only for the default Skill")
+E   bwd.kernel.errors.ConflictError: S8 is enabled only for the default Skill
+=========================== short test summary info ============================
+FAILED tests/workbench/test_s8_registry_engine.py::test_registry_standalone_mr_only_package
+FAILED tests/workbench/test_s8_registry_engine.py::test_reject_diff_against_trusted_inputs[offline/local/cases.json]
+FAILED tests/workbench/test_s8_registry_engine.py::test_reject_diff_against_trusted_inputs[evidence/frozen/result.json]
+FAILED tests/workbench/test_s8_registry_engine.py::test_no_suite_and_mixed_skill_fail_before_receipts
+FAILED tests/workbench/test_s8_registry_engine.py::test_skill_cache_isolated_and_kb_shared
+FAILED tests/workbench/test_s8_registry_engine.py::test_policy_migration_uses_target_skill_evaluation_eligibility
+FAILED tests/workbench/test_s8_registry_engine.py::test_candidate_local_entry_runs_from_final_tag
+7 failed, 7 passed in 4.47s
+make: *** [test] Error 1

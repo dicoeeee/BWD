@@ -1,0 +1,469 @@
+$ make test PYTEST_ARGS="tests/test_multi_skill_seed.py"
+cd backend && uv run --locked pytest -q tests/test_multi_skill_seed.py
+No entry for terminal type "xterm-ghostty";
+using dumb terminal settings.
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+______________ test_default_seed_dispatches_tiered_standard_batch ______________
+
+demo_targets = (Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_73d821c64fad49ea858d2ecfe3649a4d), <minio.api.Minio object at 0x10bbc9340>, 'bwd-test-2a520bca2a1249c999a490cff9997c58')
+tmp_path = PosixPath('/private/tmp/pytest-of-zhujiayi/pytest-15/test_default_seed_dispatches_t0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10bbc8da0>
+
+    def test_default_seed_dispatches_tiered_standard_batch(demo_targets, tmp_path, monkeypatch):
+        engine, _, _ = demo_targets
+        monkeypatch.delenv("BWD_SEED_PROFILE", raising=False)
+        # Keep the rich history checks in the legacy suite.
+        repos = configure_seed_copy(tmp_path, monkeypatch)
+        subprocess.run(["make", "seed"], cwd=ROOT, check=True)
+        with engine.connect() as db:
+            skills = dict(db.execute(text("SELECT skill_id, status FROM skills")).all())
+            assert skills == {
+                "ci-self-healing": "active",
+                "ci-self-healing-local": "active",
+                "alpha-core-version": "active",
+                "ci-self-healing-legacy": "archived",
+            }
+            batch = (
+                db.execute(
+                    text("SELECT * FROM eval_batch_manifests WHERE batch_run_id='demo-gate-11b'")
+                )
+                .mappings()
+                .one()
+            )
+            assert batch["dataset_version"] == "ds-v2.0"
+            assert batch["gate_status"] == "PASS" and batch["is_standard_release"]
+            assert batch["selection_policy_json"]["policy_version"] == "v2"
+            assert batch["selection_policy_json"]["required_generic_p0_refs"]
+            assert batch["selection_policy_json"]["required_scoped_p0_refs"]
+            assert (
+                db.scalar(
+                    text(
+                        "SELECT gate_status FROM eval_batch_manifests WHERE batch_run_id='demo-gate-09'"
+                    )
+                )
+                == "PENDING_REVIEW"
+            )
+            receipt = (
+                db.execute(
+                    text("SELECT * FROM s8_check_receipts WHERE receipt_id=:receipt"),
+                    {"receipt": batch["s8b_receipt_id"]},
+                )
+                .mappings()
+                .one()
+            )
+            assert receipt["blocking_error"] is None and receipt["stage"] == "s8b"
+            summary = receipt["check_summary_json"]
+            assert summary["passed"] and summary["package_root"] == "bundle"
+            assert all(summary[key] for key in ("candidate_repo", "candidate_commit", "candidate_tag"))
+            baseline = batch["baseline_skill_ref"]
+            pin = baseline["skill_download_config"]
+            base_skill = subprocess.check_output(
+                ["git", "--git-dir", repos / f"{pin['candidate_repo']}.git", "show",
+                 f"{pin['candidate_tag']}:{pin['package_root']}/SKILL.md"],
+                text=True,
+            )
+>           assert base_skill == (
+                ROOT / "fixtures/multi_skill_repo/skills/ci-self-healing-local/SKILL.md"
+            ).read_text()
+E           AssertionError: assert '---\nname: c...md) 核对修复范围。\n' == '---\nname: c... developer.\n'
+E             
+E               ---
+E             - name: ci-self-healing-local
+E             ?                      ------
+E             + name: ci-self-healing
+E             - description: Diagnose a local build failure from a compiler capture or downloaded log.
+E             + description: BWD 离线验收用的小型诊断样例。...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+tests/test_multi_skill_seed.py:68: AssertionError
+----------------------------- Captured stdout call -----------------------------
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py
+Seed OK: 5 bare repos, 3 collector tasks, 4 rounds, 3 MRs, 1 UTC weeks [3], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-125267ff685b4381b0226def2700827b candidate-s8-125267ff685b4381b0226def2700827b; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+_ test_reset_preflights_unowned_demo_ids[skills-skill_id-ci-self-healing-local-populate0] _
+
+demo_targets = (Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_affed0b2e33f41e1a59fe6c801b87670), <minio.api.Minio object at 0x10bc63350>, 'bwd-test-8ffc737e4104495d9944bf14a630e54d')
+tmp_path = PosixPath('/private/tmp/pytest-of-zhujiayi/pytest-15/test_reset_preflights_unowned_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10bc62330>
+table = 'skills', key = 'skill_id', value = 'ci-self-healing-local'
+populate = "\n            INSERT INTO skills (skill_id, display_name, platform_a_name, git_repo_id, skill_dir,\n                 ...ng-local','External','external','mini_skill_repo',\n                    'skills/ci-self-healing',ARRAY['mr_pipeline'])"
+
+    @pytest.mark.parametrize(
+        ("table", "key", "value", "populate"),
+        [
+            ("skills", "skill_id", "ci-self-healing-local", """
+                INSERT INTO skills (skill_id, display_name, platform_a_name, git_repo_id, skill_dir,
+                                    supported_entry_scenarios)
+                VALUES ('ci-self-healing-local','External','external','mini_skill_repo',
+                        'skills/ci-self-healing',ARRAY['mr_pipeline'])"""),
+            ("skill_bindings", "binding_id", "demo-11b-version-repo", """
+                INSERT INTO skill_bindings (binding_id,skill_id,entry_scenario,scope_level,status)
+                VALUES ('demo-11b-version-repo','ci-self-healing','mr_pipeline','global','inactive')"""),
+            ("healing_tasks", "healing_task_id", "demo-11b-archived", """
+                INSERT INTO healing_tasks (healing_task_id, product_id, project_id, lineage_id,
+                    entry_scenario, log_source, skill_runtime_context, skill_version, case_source_type,
+                    outer_final_status, diff_extract_status, task_started_at)
+                VALUES ('demo-11b-archived','alpha','core','external','mr_pipeline','ci_job',
+                    'inline_ci_job','external','unqueried','unknown','not_applicable_skip',now())"""),
+            ("improvement_proposals", "proposal_id", "demo-11b-local-handoff", """
+                INSERT INTO improvement_proposals (proposal_id, week_key, title, improvement_layer,
+                                                   risk_level, git_diff_text)
+                VALUES ('demo-11b-local-handoff','2026-W48','External','skill','low','external')"""),
+            ("legacy_eval.eval_dataset_releases", "dataset_version", "ds-v2.0", """
+                INSERT INTO legacy_eval.eval_dataset_releases
+                    (dataset_version,sample_manifest,manifest_sha256,notes)
+                VALUES ('ds-v2.0','[]',repeat('a',64),'external')"""),
+        ],
+    )
+    def test_reset_preflights_unowned_demo_ids(
+        demo_targets, tmp_path, monkeypatch, table, key, value, populate
+    ):
+        engine, storage, bucket = demo_targets
+        monkeypatch.setenv("BWD_SEED_PROFILE", "multi")
+        repos = configure_seed_copy(tmp_path, monkeypatch)
+        with engine.begin() as db:
+            db.exec_driver_sql(populate)
+            snapshot = text(f"SELECT to_jsonb(t) FROM {table} t WHERE {key}=:id")
+            before = db.scalar(snapshot, {"id": value})
+        result = run_seed(repos, "--reset")
+        with engine.connect() as db:
+>           assert db.scalar(snapshot, {"id": value}) == before
+E           AssertionError: assert {'status': 'a...g-local', ...} == {'status': 'a...healing', ...}
+E             
+E             Omitting 11 identical items, use -vv to show
+E             Differing items:
+E             {'supported_entry_scenarios': ['local_compile', 'local_log_download']} != {'supported_entry_scenarios': ['mr_pipeline']}
+E             {'enterprise_repo_id': 'enterprise-configs'} != {'enterprise_repo_id': None}
+E             {'verified_ref': 'refs/bwd/seed-multi-skill'} != {'verified_ref': 'refs/bwd/seed'}
+E             {'display_name': 'CI Self-Healing Local'} != {'display_name': 'External'}...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+tests/test_multi_skill_seed.py:165: AssertionError
+_ test_reset_preflights_unowned_demo_ids[skill_bindings-binding_id-demo-11b-version-repo-populate1] _
+
+demo_targets = (Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_bec71d60eeee41ffb817332acac87dcd), <minio.api.Minio object at 0x10bc6cda0>, 'bwd-test-50c2ea7bc4d945ce81dbc9921b3d0196')
+tmp_path = PosixPath('/private/tmp/pytest-of-zhujiayi/pytest-15/test_reset_preflights_unowned_1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10bc6d400>
+table = 'skill_bindings', key = 'binding_id', value = 'demo-11b-version-repo'
+populate = "\n            INSERT INTO skill_bindings (binding_id,skill_id,entry_scenario,scope_level,status)\n            VALUES ('demo-11b-version-repo','ci-self-healing','mr_pipeline','global','inactive')"
+
+    @pytest.mark.parametrize(
+        ("table", "key", "value", "populate"),
+        [
+            ("skills", "skill_id", "ci-self-healing-local", """
+                INSERT INTO skills (skill_id, display_name, platform_a_name, git_repo_id, skill_dir,
+                                    supported_entry_scenarios)
+                VALUES ('ci-self-healing-local','External','external','mini_skill_repo',
+                        'skills/ci-self-healing',ARRAY['mr_pipeline'])"""),
+            ("skill_bindings", "binding_id", "demo-11b-version-repo", """
+                INSERT INTO skill_bindings (binding_id,skill_id,entry_scenario,scope_level,status)
+                VALUES ('demo-11b-version-repo','ci-self-healing','mr_pipeline','global','inactive')"""),
+            ("healing_tasks", "healing_task_id", "demo-11b-archived", """
+                INSERT INTO healing_tasks (healing_task_id, product_id, project_id, lineage_id,
+                    entry_scenario, log_source, skill_runtime_context, skill_version, case_source_type,
+                    outer_final_status, diff_extract_status, task_started_at)
+                VALUES ('demo-11b-archived','alpha','core','external','mr_pipeline','ci_job',
+                    'inline_ci_job','external','unqueried','unknown','not_applicable_skip',now())"""),
+            ("improvement_proposals", "proposal_id", "demo-11b-local-handoff", """
+                INSERT INTO improvement_proposals (proposal_id, week_key, title, improvement_layer,
+                                                   risk_level, git_diff_text)
+                VALUES ('demo-11b-local-handoff','2026-W48','External','skill','low','external')"""),
+            ("legacy_eval.eval_dataset_releases", "dataset_version", "ds-v2.0", """
+                INSERT INTO legacy_eval.eval_dataset_releases
+                    (dataset_version,sample_manifest,manifest_sha256,notes)
+                VALUES ('ds-v2.0','[]',repeat('a',64),'external')"""),
+        ],
+    )
+    def test_reset_preflights_unowned_demo_ids(
+        demo_targets, tmp_path, monkeypatch, table, key, value, populate
+    ):
+        engine, storage, bucket = demo_targets
+        monkeypatch.setenv("BWD_SEED_PROFILE", "multi")
+        repos = configure_seed_copy(tmp_path, monkeypatch)
+        with engine.begin() as db:
+            db.exec_driver_sql(populate)
+            snapshot = text(f"SELECT to_jsonb(t) FROM {table} t WHERE {key}=:id")
+            before = db.scalar(snapshot, {"id": value})
+        result = run_seed(repos, "--reset")
+        with engine.connect() as db:
+>           assert db.scalar(snapshot, {"id": value}) == before
+E           AssertionError: assert {'status': 'a...on-repo', ...} == {'status': 'i...on-repo', ...}
+E             
+E             Omitting 3 identical items, use -vv to show
+E             Differing items:
+E             {'repo_id': 'alpha-core'} != {'repo_id': None}
+E             {'entry_scenario': 'version_pipeline'} != {'entry_scenario': 'mr_pipeline'}
+E             {'scope_level': 'repo'} != {'scope_level': 'global'}
+E             {'skill_id': 'alpha-core-version'} != {'skill_id': 'ci-self-healing'}...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+tests/test_multi_skill_seed.py:165: AssertionError
+_ test_reset_preflights_unowned_demo_ids[healing_tasks-healing_task_id-demo-11b-archived-populate2] _
+
+demo_targets = (Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_301f53304c8647e8b81dc52e929d3704), <minio.api.Minio object at 0x10bbedca0>, 'bwd-test-ec0418320ca14adf85b5a990f6caea62')
+tmp_path = PosixPath('/private/tmp/pytest-of-zhujiayi/pytest-15/test_reset_preflights_unowned_2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10bbee1e0>
+table = 'healing_tasks', key = 'healing_task_id', value = 'demo-11b-archived'
+populate = "\n            INSERT INTO healing_tasks (healing_task_id, product_id, project_id, lineage_id,\n                entry_...'mr_pipeline','ci_job',\n                'inline_ci_job','external','unqueried','unknown','not_applicable_skip',now())"
+
+    @pytest.mark.parametrize(
+        ("table", "key", "value", "populate"),
+        [
+            ("skills", "skill_id", "ci-self-healing-local", """
+                INSERT INTO skills (skill_id, display_name, platform_a_name, git_repo_id, skill_dir,
+                                    supported_entry_scenarios)
+                VALUES ('ci-self-healing-local','External','external','mini_skill_repo',
+                        'skills/ci-self-healing',ARRAY['mr_pipeline'])"""),
+            ("skill_bindings", "binding_id", "demo-11b-version-repo", """
+                INSERT INTO skill_bindings (binding_id,skill_id,entry_scenario,scope_level,status)
+                VALUES ('demo-11b-version-repo','ci-self-healing','mr_pipeline','global','inactive')"""),
+            ("healing_tasks", "healing_task_id", "demo-11b-archived", """
+                INSERT INTO healing_tasks (healing_task_id, product_id, project_id, lineage_id,
+                    entry_scenario, log_source, skill_runtime_context, skill_version, case_source_type,
+                    outer_final_status, diff_extract_status, task_started_at)
+                VALUES ('demo-11b-archived','alpha','core','external','mr_pipeline','ci_job',
+                    'inline_ci_job','external','unqueried','unknown','not_applicable_skip',now())"""),
+            ("improvement_proposals", "proposal_id", "demo-11b-local-handoff", """
+                INSERT INTO improvement_proposals (proposal_id, week_key, title, improvement_layer,
+                                                   risk_level, git_diff_text)
+                VALUES ('demo-11b-local-handoff','2026-W48','External','skill','low','external')"""),
+            ("legacy_eval.eval_dataset_releases", "dataset_version", "ds-v2.0", """
+                INSERT INTO legacy_eval.eval_dataset_releases
+                    (dataset_version,sample_manifest,manifest_sha256,notes)
+                VALUES ('ds-v2.0','[]',repeat('a',64),'external')"""),
+        ],
+    )
+    def test_reset_preflights_unowned_demo_ids(
+        demo_targets, tmp_path, monkeypatch, table, key, value, populate
+    ):
+        engine, storage, bucket = demo_targets
+        monkeypatch.setenv("BWD_SEED_PROFILE", "multi")
+        repos = configure_seed_copy(tmp_path, monkeypatch)
+        with engine.begin() as db:
+            db.exec_driver_sql(populate)
+            snapshot = text(f"SELECT to_jsonb(t) FROM {table} t WHERE {key}=:id")
+            before = db.scalar(snapshot, {"id": value})
+        result = run_seed(repos, "--reset")
+        with engine.connect() as db:
+            assert db.scalar(snapshot, {"id": value}) == before
+>       assert result.returncode != 0
+E       assert 0 != 0
+E        +  where 0 = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', PosixPath('/...542cba86e462e6b518849; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)\n", stderr='').returncode
+
+tests/test_multi_skill_seed.py:166: AssertionError
+_ test_reset_preflights_unowned_demo_ids[improvement_proposals-proposal_id-demo-11b-local-handoff-populate3] _
+
+demo_targets = (Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_f2e5fe6b159c47c2822f234de8528d50), <minio.api.Minio object at 0x10bbcbfb0>, 'bwd-test-09c67c02506f40f9bd2b233fc22b94f9')
+tmp_path = PosixPath('/private/tmp/pytest-of-zhujiayi/pytest-15/test_reset_preflights_unowned_3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10bbcb980>
+table = 'improvement_proposals', key = 'proposal_id'
+value = 'demo-11b-local-handoff'
+populate = "\n            INSERT INTO improvement_proposals (proposal_id, week_key, title, improvement_layer,\n                  ...sk_level, git_diff_text)\n            VALUES ('demo-11b-local-handoff','2026-W48','External','skill','low','external')"
+
+    @pytest.mark.parametrize(
+        ("table", "key", "value", "populate"),
+        [
+            ("skills", "skill_id", "ci-self-healing-local", """
+                INSERT INTO skills (skill_id, display_name, platform_a_name, git_repo_id, skill_dir,
+                                    supported_entry_scenarios)
+                VALUES ('ci-self-healing-local','External','external','mini_skill_repo',
+                        'skills/ci-self-healing',ARRAY['mr_pipeline'])"""),
+            ("skill_bindings", "binding_id", "demo-11b-version-repo", """
+                INSERT INTO skill_bindings (binding_id,skill_id,entry_scenario,scope_level,status)
+                VALUES ('demo-11b-version-repo','ci-self-healing','mr_pipeline','global','inactive')"""),
+            ("healing_tasks", "healing_task_id", "demo-11b-archived", """
+                INSERT INTO healing_tasks (healing_task_id, product_id, project_id, lineage_id,
+                    entry_scenario, log_source, skill_runtime_context, skill_version, case_source_type,
+                    outer_final_status, diff_extract_status, task_started_at)
+                VALUES ('demo-11b-archived','alpha','core','external','mr_pipeline','ci_job',
+                    'inline_ci_job','external','unqueried','unknown','not_applicable_skip',now())"""),
+            ("improvement_proposals", "proposal_id", "demo-11b-local-handoff", """
+                INSERT INTO improvement_proposals (proposal_id, week_key, title, improvement_layer,
+                                                   risk_level, git_diff_text)
+                VALUES ('demo-11b-local-handoff','2026-W48','External','skill','low','external')"""),
+            ("legacy_eval.eval_dataset_releases", "dataset_version", "ds-v2.0", """
+                INSERT INTO legacy_eval.eval_dataset_releases
+                    (dataset_version,sample_manifest,manifest_sha256,notes)
+                VALUES ('ds-v2.0','[]',repeat('a',64),'external')"""),
+        ],
+    )
+    def test_reset_preflights_unowned_demo_ids(
+        demo_targets, tmp_path, monkeypatch, table, key, value, populate
+    ):
+        engine, storage, bucket = demo_targets
+        monkeypatch.setenv("BWD_SEED_PROFILE", "multi")
+        repos = configure_seed_copy(tmp_path, monkeypatch)
+        with engine.begin() as db:
+            db.exec_driver_sql(populate)
+            snapshot = text(f"SELECT to_jsonb(t) FROM {table} t WHERE {key}=:id")
+            before = db.scalar(snapshot, {"id": value})
+        result = run_seed(repos, "--reset")
+        with engine.connect() as db:
+            assert db.scalar(snapshot, {"id": value}) == before
+        assert result.returncode != 0
+>       assert f"Demo seed collision: {value}" in result.stderr
+E       assert 'Demo seed collision: demo-11b-local-handoff' in 'Traceback (most recent call last):\n  File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/scripts/seed_demo....key)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nStopIteration\n'
+E        +  where 'Traceback (most recent call last):\n  File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/scripts/seed_demo....key)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nStopIteration\n' = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', PosixPath('/...ey)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nStopIteration\n').stderr
+
+tests/test_multi_skill_seed.py:167: AssertionError
+_ test_reset_preflights_unowned_demo_ids[legacy_eval.eval_dataset_releases-dataset_version-ds-v2.0-populate4] _
+
+demo_targets = (Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_d382675143e14737b6bdf59cd43c9d9d), <minio.api.Minio object at 0x10bbee420>, 'bwd-test-307df8f4203e44e8af9f5f6b5997c249')
+tmp_path = PosixPath('/private/tmp/pytest-of-zhujiayi/pytest-15/test_reset_preflights_unowned_4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10bbec890>
+table = 'legacy_eval.eval_dataset_releases', key = 'dataset_version'
+value = 'ds-v2.0'
+populate = "\n            INSERT INTO legacy_eval.eval_dataset_releases\n                (dataset_version,sample_manifest,manifest_sha256,notes)\n            VALUES ('ds-v2.0','[]',repeat('a',64),'external')"
+
+    @pytest.mark.parametrize(
+        ("table", "key", "value", "populate"),
+        [
+            ("skills", "skill_id", "ci-self-healing-local", """
+                INSERT INTO skills (skill_id, display_name, platform_a_name, git_repo_id, skill_dir,
+                                    supported_entry_scenarios)
+                VALUES ('ci-self-healing-local','External','external','mini_skill_repo',
+                        'skills/ci-self-healing',ARRAY['mr_pipeline'])"""),
+            ("skill_bindings", "binding_id", "demo-11b-version-repo", """
+                INSERT INTO skill_bindings (binding_id,skill_id,entry_scenario,scope_level,status)
+                VALUES ('demo-11b-version-repo','ci-self-healing','mr_pipeline','global','inactive')"""),
+            ("healing_tasks", "healing_task_id", "demo-11b-archived", """
+                INSERT INTO healing_tasks (healing_task_id, product_id, project_id, lineage_id,
+                    entry_scenario, log_source, skill_runtime_context, skill_version, case_source_type,
+                    outer_final_status, diff_extract_status, task_started_at)
+                VALUES ('demo-11b-archived','alpha','core','external','mr_pipeline','ci_job',
+                    'inline_ci_job','external','unqueried','unknown','not_applicable_skip',now())"""),
+            ("improvement_proposals", "proposal_id", "demo-11b-local-handoff", """
+                INSERT INTO improvement_proposals (proposal_id, week_key, title, improvement_layer,
+                                                   risk_level, git_diff_text)
+                VALUES ('demo-11b-local-handoff','2026-W48','External','skill','low','external')"""),
+            ("legacy_eval.eval_dataset_releases", "dataset_version", "ds-v2.0", """
+                INSERT INTO legacy_eval.eval_dataset_releases
+                    (dataset_version,sample_manifest,manifest_sha256,notes)
+                VALUES ('ds-v2.0','[]',repeat('a',64),'external')"""),
+        ],
+    )
+    def test_reset_preflights_unowned_demo_ids(
+        demo_targets, tmp_path, monkeypatch, table, key, value, populate
+    ):
+        engine, storage, bucket = demo_targets
+        monkeypatch.setenv("BWD_SEED_PROFILE", "multi")
+        repos = configure_seed_copy(tmp_path, monkeypatch)
+        with engine.begin() as db:
+            db.exec_driver_sql(populate)
+            snapshot = text(f"SELECT to_jsonb(t) FROM {table} t WHERE {key}=:id")
+            before = db.scalar(snapshot, {"id": value})
+        result = run_seed(repos, "--reset")
+        with engine.connect() as db:
+            assert db.scalar(snapshot, {"id": value}) == before
+        assert result.returncode != 0
+>       assert f"Demo seed collision: {value}" in result.stderr
+E       assert 'Demo seed collision: ds-v2.0' in 'Traceback (most recent call last):\n  File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/scripts/seed_demo....ConflictError("Dataset manifest digest mismatch")\nbwd.kernel.errors.ConflictError: Dataset manifest digest mismatch\n'
+E        +  where 'Traceback (most recent call last):\n  File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/scripts/seed_demo....ConflictError("Dataset manifest digest mismatch")\nbwd.kernel.errors.ConflictError: Dataset manifest digest mismatch\n' = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', PosixPath('/...onflictError("Dataset manifest digest mismatch")\nbwd.kernel.errors.ConflictError: Dataset manifest digest mismatch\n').stderr
+
+tests/test_multi_skill_seed.py:167: AssertionError
+___ test_reset_restores_default_analysis_with_archived_and_other_skill_tasks ___
+
+demo_targets = (Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_10680c0bc0304461b173831352b4bde3), <minio.api.Minio object at 0x10bbcacf0>, 'bwd-test-25e2f9d5c37344d39ee14b0ed0acf3c7')
+tmp_path = PosixPath('/private/tmp/pytest-of-zhujiayi/pytest-15/test_reset_restores_default_an0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10bbc8800>
+
+    def test_reset_restores_default_analysis_with_archived_and_other_skill_tasks(
+        demo_targets, tmp_path, monkeypatch
+    ):
+        engine, _, _ = demo_targets
+        monkeypatch.setenv("BWD_SEED_PROFILE", "multi")
+        repos = configure_seed_copy(tmp_path, monkeypatch, weekly_volume=[13, 13, 13, 13, 13])
+        run_seed(repos).check_returncode()
+        counts = "SELECT pattern_id, occurrences_4w FROM problem_patterns ORDER BY pattern_id"
+        local_job = f"{ANALYSIS_WEEK_JOB}:ci-self-healing-local"
+        with engine.begin() as db:
+            original = db.exec_driver_sql(counts).all()
+            assert any(count for _, count in original)
+            db.execute(text("INSERT INTO sync_cursors (job_name,cursor) VALUES (:job,'2040-W01'),"
+                            "(:local,'2030-W01')"), {"job": ANALYSIS_WEEK_JOB, "local": local_job})
+            db.exec_driver_sql("UPDATE problem_patterns SET occurrences_4w=999")
+            db.exec_driver_sql("""
+                INSERT INTO healing_tasks (healing_task_id, product_id, project_id, lineage_id,
+                    entry_scenario, log_source, skill_runtime_context, skill_version, case_source_type,
+                    outer_final_status, diff_extract_status, task_started_at, skill_id)
+                SELECT 'external-local',product_id,project_id,'external-local',entry_scenario,
+                    log_source,skill_runtime_context,skill_version,case_source_type,outer_final_status,
+                    diff_extract_status,task_started_at,'ci-self-healing-local'
+                FROM healing_tasks WHERE healing_task_id='demo-11b-archived'
+            """)
+        run_seed(repos, "--reset").check_returncode()
+        with engine.connect() as db:
+>           cursors = dict(db.execute(text("SELECT job_name,cursor FROM sync_cursors WHERE job_name "
+                                          "IN (:job,:local)"),
+                                      {"job": ANALYSIS_WEEK_JOB, "local": local_job}))
+E           TypeError: 'CursorResult' object is not subscriptable
+
+tests/test_multi_skill_seed.py:198: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_multi_skill_seed.py::test_default_seed_dispatches_tiered_standard_batch
+FAILED tests/test_multi_skill_seed.py::test_reset_preflights_unowned_demo_ids[skills-skill_id-ci-self-healing-local-populate0]
+FAILED tests/test_multi_skill_seed.py::test_reset_preflights_unowned_demo_ids[skill_bindings-binding_id-demo-11b-version-repo-populate1]
+FAILED tests/test_multi_skill_seed.py::test_reset_preflights_unowned_demo_ids[healing_tasks-healing_task_id-demo-11b-archived-populate2]
+FAILED tests/test_multi_skill_seed.py::test_reset_preflights_unowned_demo_ids[improvement_proposals-proposal_id-demo-11b-local-handoff-populate3]
+FAILED tests/test_multi_skill_seed.py::test_reset_preflights_unowned_demo_ids[legacy_eval.eval_dataset_releases-dataset_version-ds-v2.0-populate4]
+FAILED tests/test_multi_skill_seed.py::test_reset_restores_default_analysis_with_archived_and_other_skill_tasks
+7 failed in 98.00s (0:01:37)
+make: *** [test] Error 1
+
+$ make test PYTEST_ARGS="tests/test_multi_skill_seed.py -k restores_default_analysis"
+cd backend && uv run --locked pytest -q tests/test_multi_skill_seed.py -k restores_default_analysis
+No entry for terminal type "xterm-ghostty";
+using dumb terminal settings.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___ test_reset_restores_default_analysis_with_archived_and_other_skill_tasks ___
+
+demo_targets = (Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_1f487b23aa314f98939dff038c24b076), <minio.api.Minio object at 0x10f735460>, 'bwd-test-5856d2f086634497985620f751153b76')
+tmp_path = PosixPath('/private/tmp/pytest-of-zhujiayi/pytest-16/test_reset_restores_default_an0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10f734b60>
+
+    def test_reset_restores_default_analysis_with_archived_and_other_skill_tasks(
+        demo_targets, tmp_path, monkeypatch
+    ):
+        engine, _, _ = demo_targets
+        monkeypatch.setenv("BWD_SEED_PROFILE", "multi")
+        repos = configure_seed_copy(tmp_path, monkeypatch, weekly_volume=[13, 13, 13, 13, 13])
+        run_seed(repos).check_returncode()
+        counts = "SELECT pattern_id, occurrences_4w FROM problem_patterns ORDER BY pattern_id"
+        local_job = f"{ANALYSIS_WEEK_JOB}:ci-self-healing-local"
+        with engine.begin() as db:
+            original = db.exec_driver_sql(counts).all()
+            assert any(count for _, count in original)
+            db.execute(text("INSERT INTO sync_cursors (job_name,cursor) VALUES (:job,'2040-W01'),"
+                            "(:local,'2030-W01')"), {"job": ANALYSIS_WEEK_JOB, "local": local_job})
+            db.exec_driver_sql("UPDATE problem_patterns SET occurrences_4w=999")
+            db.exec_driver_sql("""
+                INSERT INTO healing_tasks (healing_task_id, product_id, project_id, lineage_id,
+                    entry_scenario, log_source, skill_runtime_context, skill_version, case_source_type,
+                    outer_final_status, diff_extract_status, task_started_at, skill_id)
+                SELECT 'external-local',product_id,project_id,'external-local',entry_scenario,
+                    log_source,skill_runtime_context,skill_version,case_source_type,outer_final_status,
+                    diff_extract_status,task_started_at,'ci-self-healing-local'
+                FROM healing_tasks WHERE healing_task_id='demo-11b-archived'
+            """)
+        run_seed(repos, "--reset").check_returncode()
+        with engine.connect() as db:
+            cursors = dict(db.execute(text("SELECT job_name,cursor FROM sync_cursors WHERE job_name "
+                                          "IN (:job,:local)"),
+                                      {"job": ANALYSIS_WEEK_JOB, "local": local_job}).all())
+>           assert cursors == {local_job: "2030-W01"}
+E           AssertionError: assert {'workbench.a...': '2030-W01'} == {'workbench.a...': '2030-W01'}
+E             
+E             Omitting 1 identical items, use -vv to show
+E             Left contains 1 more item:
+E             {'workbench.analysis_week': '2040-W01'}
+E             Use -v to get more diff
+
+tests/test_multi_skill_seed.py:201: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_skill_seed.py::test_reset_restores_default_analysis_with_archived_and_other_skill_tasks
+1 failed, 6 deselected in 23.92s
+make: *** [test] Error 1

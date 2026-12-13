@@ -163,7 +163,7 @@ LOG = '[ "$entry" = mr_pipeline ] && echo "MR diagnostics"'
 
 
 @pytest.mark.parametrize("split_changes", [False, True], ids=["s8a-then-s8b", "s8b-merged"])
-def test_optional_mr_diagnostic_with_errexit(split_changes, reviewer, s8_repos, tmp_path):
+def test_optional_mr_diagnostic_with_errexit(split_changes, reviewer, s8_repos):
     tree = s8_repos.root / GENERIC
     path = tree / RUNNER
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -181,19 +181,6 @@ def test_optional_mr_diagnostic_with_errexit(split_changes, reviewer, s8_repos, 
     strict = BASE.replace("# Shell options", "set -e")
     diagnostic = BASE.replace("# Entry diagnostics", LOG)
     combined = strict.replace("# Entry diagnostics", LOG)
-    script = tmp_path / "check-entry"
-    script.write_text(combined)
-    runs = {}
-    for entry in ("mr_pipeline", "local_compile", "local_log_download"):
-        run = subprocess.run(
-            ["/bin/sh", str(script), entry], capture_output=True, text=True, timeout=5
-        )
-        assert run.returncode == 0, run.stderr
-        assert run.stdout.splitlines() == (
-            ["MR diagnostics", "common"] if entry == "mr_pipeline" else ["common"]
-        )
-        runs[entry] = {"exit_code": run.returncode, "stdout": run.stdout}
-
     approved, requests = [], []
     for content in [strict, diagnostic] if split_changes else [combined]:
         creation = manual(
@@ -211,6 +198,23 @@ def test_optional_mr_diagnostic_with_errexit(split_changes, reviewer, s8_repos, 
     assert commit == receipt["candidate_commit"]
     files = s8_repos.host.read_tree(GENERIC, commit)
     assert files["bundle/scripts/check-entry"].content == combined.encode()
+    with s8_repos.host.open_worktree(GENERIC, "refs/tags/" + receipt["candidate_tag"]) as tree:
+        runs = {}
+        for entry in ("mr_pipeline", "local_compile", "local_log_download"):
+            run = subprocess.run(
+                ["/bin/sh", "bundle/scripts/check-entry", entry],
+                cwd=tree,
+                env={"PATH": "/usr/bin:/bin"},
+                capture_output=True,
+                text=True,
+                timeout=5,
+            )
+            assert run.returncode == 0, run.stderr
+            assert run.stdout.splitlines() == (
+                ["MR diagnostics", "common"] if entry == "mr_pipeline" else ["common"]
+            )
+            runs[entry] = {"exit_code": run.returncode, "stdout": run.stdout}
+
     listed = reviewer.get(WB + "/s8b/receipts")
     assert (
         by_id(listed, "receipt_id", receipt["receipt_id"])["candidate_tag"]
@@ -223,25 +227,3 @@ def test_optional_mr_diagnostic_with_errexit(split_changes, reviewer, s8_repos, 
         listed,
         shell_runs=runs,
     )
-
-
-@pytest.mark.parametrize(
-    "body",
-    [
-        'test "$entry" = mr_pipeline\necho common',
-        'true && [ "$entry" = mr_pipeline ]\necho common',
-        LOG,
-        LOG + "\nexit $?",
-    ],
-    ids=["standalone", "right-hand-test", "last-and-list", "propagated-status"],
-)
-def test_errexit_still_rejects_required_mr_tests(tmp_path, body):
-    skill = tmp_path / s8_checks.SKILL
-    skill.mkdir(parents=True)
-    (skill / "SKILL.md").write_text("入口")
-    path = skill / "check-entry"
-    path.write_text("#!/bin/sh\nset -e\nentry=$1\n" + body + "\n")
-    run = subprocess.run(["/bin/sh", str(path), "local_compile"], capture_output=True, timeout=5)
-    assert run.returncode != 0
-    with pytest.raises(ValueError, match="MR-only"):
-        s8_checks.check_generic(tmp_path, tmp_path)

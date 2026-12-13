@@ -1,0 +1,218 @@
+make test PYTEST_ARGS="tests/ticket11a/test_consumers.py::test_parameterless_worker_partitions_active_skills tests/ticket11a/test_workbench_scopes.py"
+cd backend && uv run --locked pytest -q tests/ticket11a/test_consumers.py::test_parameterless_worker_partitions_active_skills tests/ticket11a/test_workbench_scopes.py
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+______________ test_parameterless_worker_partitions_active_skills ______________
+
+http = <starlette.testclient.TestClient object at 0x10e40faa0>
+engine = Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_e6e4b894ac274b9495640b3533306d08)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10e28dee0>
+
+    def test_parameterless_worker_partitions_active_skills(http, engine, monkeypatch):
+        register(http, "foreign")
+        register(http, "retired", status="archived")
+        week = datetime.now(UTC) - timedelta(weeks=1)
+        days = (week.date() - timedelta(days=week.weekday()) - MONDAY.date()).days
+        with Session(engine) as db, db.begin():
+            for key in ("one", "two", "foreign-1", "foreign-2", "retired"):
+                row = task(db, key, days=days)
+                row.skill_id = "foreign" if key.startswith("foreign") else (
+                    "retired" if key == "retired" else DEFAULT
+                )
+        monkeypatch.setattr(worker, "settings", Settings())
+        worker.app.tasks["workbench.run_weekly_pipeline"].apply(args=(), throw=True)
+        week_key = week.strftime("%G-W%V")
+        response = http.get("/api/v1/workbench/overview/weekly", params={"week_key": week_key})
+        assert response.json()["task_count"] == 2
+        with engine.connect() as db:
+            cards = (
+                db.execute(text("SELECT healing_task_id FROM attribution_cards ORDER BY 1"))
+                .scalars()
+                .all()
+            )
+            patterns = db.execute(text("SELECT count(*) FROM problem_patterns")).scalar_one()
+            proposals = db.execute(text("SELECT count(*) FROM improvement_proposals")).scalar_one()
+>       assert (cards, patterns, proposals) == (["foreign-1", "foreign-2", "one", "two"], 0, 0)
+E       AssertionError: assert (['one', 'two'], 0, 0) == (['foreign-1'... 'two'], 0, 0)
+E         
+E         At index 0 diff: ['one', 'two'] != ['foreign-1', 'foreign-2', 'one', 'two']
+E         Use -v to get more diff
+
+tests/ticket11a/test_consumers.py:41: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-11T04:00:57.975683+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 9383}
+{"time": "2026-12-11T04:00:57.975914+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 9383}
+{"time": "2026-12-11T04:00:57.981004+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 9383}
+{"time": "2026-12-11T04:00:58.068070+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade 0001_phase1_initial -> 0002_multi_skill_and_tiered_eval, Register the original Skill before backfilling its dependent records.", "request_id": "-", "pid": 9383}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade 0001_phase1_initial -> 0002_multi_skill_and_tiered_eval, Register the original Skill before backfilling its dependent records.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-11T04:00:59.025628+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "e3e8404a49824044974a88560e7bfcf8", "pid": 9383}
+{"time": "2026-12-11T04:00:59.025854+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 9383}
+{"time": "2026-12-11T04:00:59.112212+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "3a11652f87104d7f8a9c03b14836a89c", "pid": 9383}
+{"time": "2026-12-11T04:00:59.112495+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 9383}
+{"time": "2026-12-11T04:00:59.212807+00:00", "level": "INFO", "logger": "celery.app.trace", "message": "Task workbench.run_weekly_pipeline[9336a81d-4c5b-481d-92f1-b1626f7c9570] succeeded in 0.06447058310732245s: None", "request_id": "-", "pid": 9383}
+{"time": "2026-12-11T04:00:59.252513+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/overview/weekly 200", "request_id": "76cb467c27a44a80a8cd6b1c5ce5d1aa", "pid": 9383}
+{"time": "2026-12-11T04:00:59.252655+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/overview/weekly?week_key=2026-W49 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 9383}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/skills 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/skills 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 200 OK"
+INFO     celery.app.trace:trace.py:129 Task workbench.run_weekly_pipeline[9336a81d-4c5b-481d-92f1-b1626f7c9570] succeeded in 0.06447058310732245s: None
+INFO     bwd.apps.api.main:main.py:123 GET /api/v1/workbench/overview/weekly 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/overview/weekly?week_key=2026-W49 "HTTP/1.1 200 OK"
+_______ test_private_workbench_filter_is_indistinguishable_from_unknown ________
+
+http = <starlette.testclient.TestClient object at 0x10e892e70>
+
+    def test_private_workbench_filter_is_indistinguishable_from_unknown(http):
+        register(http, "private", access_scope="project:alpha/core")
+        for route in ("patterns", "overview/weekly", "audit-sample", "proposals", "s8b/receipts", "configs"):
+            response = http.get(f"{WB}/{route}?skill_id=private", headers={"x-bwd-user": "beta"})
+>           assert response.status_code == 404, route
+E           AssertionError: patterns
+E           assert 409 == 404
+E            +  where 409 = <Response [409 Conflict]>.status_code
+
+tests/ticket11a/test_workbench_scopes.py:11: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-11T04:00:59.778897+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "b832134d4b07408b83067fa458813e79", "pid": 9383}
+{"time": "2026-12-11T04:00:59.779166+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 9383}
+{"time": "2026-12-11T04:00:59.787283+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/patterns 409", "request_id": "26ee99536d4740ba9e530be3ee65b05a", "pid": 9383}
+{"time": "2026-12-11T04:00:59.787394+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/patterns?skill_id=private \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 9383}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/skills 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 GET /api/v1/workbench/patterns 409
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/patterns?skill_id=private "HTTP/1.1 409 Conflict"
+________________ test_merge_rejects_visible_cross_skill_family _________________
+
+http = <starlette.testclient.TestClient object at 0x10e8ab560>
+engine = Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_d9e2297d1c3d4d6aac9d91830cd7ca51)
+
+    def test_merge_rejects_visible_cross_skill_family(http, engine):
+        register(http, "other")
+        with Session(engine) as db, db.begin():
+            pattern(db, "source")
+            pattern(db, "target").skill_id = "other"
+        response = http.post(WB + "/patterns/merge", json={"source_pattern_id": "source", "target_pattern_id": "target"})
+>       assert response.status_code == 409
+E       assert <HTTPStatus.NOT_FOUND: 404> == 409
+E        +  where <HTTPStatus.NOT_FOUND: 404> = <Response [404 Not Found]>.status_code
+
+tests/ticket11a/test_workbench_scopes.py:21: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-11T04:01:00.288394+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "d8b53d08fd19427eb086c5dbe39a4fb3", "pid": 9383}
+{"time": "2026-12-11T04:01:00.288642+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 9383}
+{"time": "2026-12-11T04:01:00.323180+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 404", "request_id": "bfc7a53e20ac4da7ae01f529cd1c2d90", "pid": 9383}
+{"time": "2026-12-11T04:01:00.323349+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 9383}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/skills 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/patterns/merge 404
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge "HTTP/1.1 404 Not Found"
+________________ test_foreign_task_cannot_reuse_graded_template ________________
+
+http = <starlette.testclient.TestClient object at 0x10ecff7a0>
+engine = Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_8ca8c27a016447ab87571630c9914288)
+
+    def test_foreign_task_cannot_reuse_graded_template(http, engine):
+        register(http, "other")
+        with Session(engine) as db, db.begin():
+            task(db, "source")
+            task(db, "same").skill_id = "other"
+        def run(key):
+            return checked(http.post(WB + "/pipeline/run", json={"skill_id": key, "week_key": WEEK}))
+        run(DEFAULT)
+        with Session(engine) as db, db.begin():
+            card(db, "source").human_audit_accurate = True
+>       assert run("other")["task_count"] == 1
+               ^^^^^^^^^^^^
+
+tests/ticket11a/test_workbench_scopes.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/ticket11a/test_workbench_scopes.py:31: in run
+    return checked(http.post(WB + "/pipeline/run", json={"skill_id": key, "week_key": WEEK}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [409 Conflict]>
+
+    def checked(response):
+>       assert response.is_success, response.text
+               ^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"code":"CONFLICT","message":"Workbench execution is enabled only for ci-self-healing","detail":{},"request_id":"3a0dae7573c043f480d417bb49a7a4b0"}
+
+tests/s8_fixtures.py:68: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-11T04:01:00.786490+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "8f788709668a4c71b2d1d7778cf73ae6", "pid": 9383}
+{"time": "2026-12-11T04:01:00.786747+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 9383}
+{"time": "2026-12-11T04:01:00.923903+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/pipeline/run 200", "request_id": "5f227096d2a1445bb8fb47aab3945a46", "pid": 9383}
+{"time": "2026-12-11T04:01:00.924045+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/pipeline/run \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 9383}
+{"time": "2026-12-11T04:01:00.929966+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/pipeline/run 409", "request_id": "3a0dae7573c043f480d417bb49a7a4b0", "pid": 9383}
+{"time": "2026-12-11T04:01:00.930090+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/pipeline/run \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 9383}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/skills 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/pipeline/run 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/pipeline/run "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/pipeline/run 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/pipeline/run "HTTP/1.1 409 Conflict"
+=========================== short test summary info ============================
+FAILED tests/ticket11a/test_consumers.py::test_parameterless_worker_partitions_active_skills
+FAILED tests/ticket11a/test_workbench_scopes.py::test_private_workbench_filter_is_indistinguishable_from_unknown
+FAILED tests/ticket11a/test_workbench_scopes.py::test_merge_rejects_visible_cross_skill_family
+FAILED tests/ticket11a/test_workbench_scopes.py::test_foreign_task_cannot_reuse_graded_template
+4 failed in 4.08s
+make: *** [test] Error 1
+
+make test PYTEST_ARGS="tests/ticket11a/test_workbench_scopes.py::test_selected_pipeline_writes_only_its_own_proposal_and_audit_queue --tb=short"
+cd backend && uv run --locked pytest -q tests/ticket11a/test_workbench_scopes.py::test_selected_pipeline_writes_only_its_own_proposal_and_audit_queue --tb=short
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____ test_selected_pipeline_writes_only_its_own_proposal_and_audit_queue ______
+tests/ticket11a/test_workbench_scopes.py:106: in test_selected_pipeline_writes_only_its_own_proposal_and_audit_queue
+    graded = checked(http.post(route, json={'human_audit_accurate': True}))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/s8_fixtures.py:71: in checked
+    assert response.is_success, response.text
+           ^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"NOT_FOUND","message":"Not Found","detail":{},"request_id":"2b146886843d40ddbb53850787cb8a8c"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-11T04:12:43.431801+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "9b5aea1e840c42b0a078a9ec714cf287", "pid": 33019}
+{"time": "2026-12-11T04:12:43.432110+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 33019}
+{"time": "2026-12-11T04:12:45.108204+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/pipeline/run 200", "request_id": "e6041c4c54444411aab9773cd323fa45", "pid": 33019}
+{"time": "2026-12-11T04:12:45.108459+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/pipeline/run?skill_id=other \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 33019}
+{"time": "2026-12-11T04:12:45.119296+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/proposals 200", "request_id": "e2756757119a44be936396c533224335", "pid": 33019}
+{"time": "2026-12-11T04:12:45.119457+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/proposals?skill_id=other \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 33019}
+{"time": "2026-12-11T04:12:45.124427+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/proposals 200", "request_id": "21b7d434ca6447f4baf899b669374ae4", "pid": 33019}
+{"time": "2026-12-11T04:12:45.124548+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 33019}
+{"time": "2026-12-11T04:12:45.131066+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/audit-sample 200", "request_id": "99c6cf3458ab49b7aed32d44db7a2e3a", "pid": 33019}
+{"time": "2026-12-11T04:12:45.131194+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/audit-sample \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 33019}
+{"time": "2026-12-11T04:12:45.141305+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/audit-sample 200", "request_id": "e18a7f0684784fbc9ac7c1f32f16c2c2", "pid": 33019}
+{"time": "2026-12-11T04:12:45.141430+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/audit-sample?skill_id=other \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 33019}
+{"time": "2026-12-11T04:12:45.148498+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/audit-sample/CARD-e1fb669830684967b005f95a7f1695dd 404", "request_id": "2b146886843d40ddbb53850787cb8a8c", "pid": 33019}
+{"time": "2026-12-11T04:12:45.148629+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/audit-sample/CARD-e1fb669830684967b005f95a7f1695dd \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 33019}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/skills 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/pipeline/run 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/pipeline/run?skill_id=other "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 GET /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/proposals?skill_id=other "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 GET /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 GET /api/v1/workbench/audit-sample 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/audit-sample "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 GET /api/v1/workbench/audit-sample 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/audit-sample?skill_id=other "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/audit-sample/CARD-e1fb669830684967b005f95a7f1695dd 404
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/audit-sample/CARD-e1fb669830684967b005f95a7f1695dd "HTTP/1.1 404 Not Found"
+=========================== short test summary info ============================
+FAILED tests/ticket11a/test_workbench_scopes.py::test_selected_pipeline_writes_only_its_own_proposal_and_audit_queue
+1 failed in 3.24s
+make: *** [test] Error 1

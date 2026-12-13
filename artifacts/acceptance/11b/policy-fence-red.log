@@ -1,0 +1,146 @@
+make test PYTEST_ARGS='tests/workbench/test_round1_migrations.py -k policy_migrations --tb=short'
+cd backend && uv run --locked pytest -q tests/workbench/test_round1_migrations.py -k policy_migrations --tb=short
+No entry for terminal type "xterm-ghostty";
+using dumb terminal settings.
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____ test_policy_migrations_fetch_only_active_refs_inside_evaluation_fence _____
+tests/workbench/test_round1_migrations.py:97: in test_policy_migrations_fetch_only_active_refs_inside_evaluation_fence
+    assert queries == [("active", expected)] * 3
+E   AssertionError: assert [(<EvalSample...tive'>, None)] == [('active', [...'owned', 2)])]
+E     
+E     At index 0 diff: (<EvalSampleStatus.ACTIVE: 'active'>, None) != ('active', [('ancestor-p0', 2), ('generic', 2), ('owned', 2)])
+E     Use -v to get more diff
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-11T05:06:22.916171+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/skills/ci-self-healing 200", "request_id": "91a30522024d4bc4a4ab9303ba8f29ea", "pid": 10258}
+{"time": "2026-12-11T05:06:22.916483+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/skills/ci-self-healing \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:23.000642+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "55de278aad0a4fc8a29303cd741fae72", "pid": 10258}
+{"time": "2026-12-11T05:06:23.000947+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:23.010431+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/other/bindings 200", "request_id": "38b4bd2d97334d2082f65947ec15b814", "pid": 10258}
+{"time": "2026-12-11T05:06:23.010579+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/other/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:23.017293+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/other/bindings 200", "request_id": "bbf057853540405da41f4b83355f7f50", "pid": 10258}
+{"time": "2026-12-11T05:06:23.017423+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/other/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:23.024046+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/ci-self-healing/bindings 200", "request_id": "2a3ecf476b764c91963a5a2832169628", "pid": 10258}
+{"time": "2026-12-11T05:06:23.024179+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/ci-self-healing/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:23.115415+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "cca99a8e714846a98878557a51095c68", "pid": 10258}
+{"time": "2026-12-11T05:06:23.115596+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:23.136579+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "ca57a9412e7c4052bf439748a52cb343", "pid": 10258}
+{"time": "2026-12-11T05:06:23.136749+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:23.152084+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "6eb7edd202054d8190a8c190eb7ccca8", "pid": 10258}
+{"time": "2026-12-11T05:06:23.152227+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:23.170338+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "c9e8231e65f84a45a4aaa66c2c72e3b9", "pid": 10258}
+{"time": "2026-12-11T05:06:23.170496+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:23.186156+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "361fb72a002b4ec5be9e73cff4ac7807", "pid": 10258}
+{"time": "2026-12-11T05:06:23.186287+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:23.204702+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "172ab614b0134aad954465473ab10a4f", "pid": 10258}
+{"time": "2026-12-11T05:06:23.204852+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:23.217367+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "43cbe66212364710abd5f47e4747eb3c", "pid": 10258}
+{"time": "2026-12-11T05:06:23.217508+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:23.231169+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "73b2fb53903f49908b2a5e1a4a46bfae", "pid": 10258}
+{"time": "2026-12-11T05:06:23.231309+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:23.244109+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "393dde2af387463083ff33ccbb42dc58", "pid": 10258}
+{"time": "2026-12-11T05:06:23.244243+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:23.256790+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "a60c7b9c815f42acbe21f0ad5ffb93e6", "pid": 10258}
+{"time": "2026-12-11T05:06:23.256919+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:23.269520+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "fd5951872e4445efae03162948555253", "pid": 10258}
+{"time": "2026-12-11T05:06:23.269676+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:23.282395+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "fa75516e01e648c997b119792c918ece", "pid": 10258}
+{"time": "2026-12-11T05:06:23.282566+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:23.295398+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "6d5dac4b0f3f4620878a09b7bfb169ec", "pid": 10258}
+{"time": "2026-12-11T05:06:23.295518+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:23.328267+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples/query 200", "request_id": "160286bf6f804384a7166be46a73e4ad", "pid": 10258}
+{"time": "2026-12-11T05:06:23.328408+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples/query \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:24.400486+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "7517653b7a5f4af589e09d22927f792a", "pid": 10258}
+{"time": "2026-12-11T05:06:24.400814+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:24.483001+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-984ad83bdbde454f8c1cff7b6f0a788e/review 200", "request_id": "74d3c7007932428cb020993848f4e1c2", "pid": 10258}
+{"time": "2026-12-11T05:06:24.483171+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-984ad83bdbde454f8c1cff7b6f0a788e/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:26.195431+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/s8b/verify 200", "request_id": "2005da45c2584434adc54d21d7dd80e5", "pid": 10258}
+{"time": "2026-12-11T05:06:26.195725+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 PATCH /api/v1/skills/ci-self-healing 200
+INFO     httpx2:_client.py:1085 HTTP Request: PATCH http://testserver/api/v1/skills/ci-self-healing "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/skills 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/skills/other/bindings 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills/other/bindings "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/skills/other/bindings 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills/other/bindings "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/skills/ci-self-healing/bindings 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills/ci-self-healing/bindings "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/samples/query 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples/query "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/proposals/prop-984ad83bdbde454f8c1cff7b6f0a788e/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-984ad83bdbde454f8c1cff7b6f0a788e/review "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/s8b/verify 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify "HTTP/1.1 200 OK"
+_________ test_policy_migrations_skip_out_of_fence_historical_versions _________
+tests/workbench/test_round1_migrations.py:130: in test_policy_migrations_skip_out_of_fence_historical_versions
+    assert (key, 2) not in reads
+E   AssertionError: assert ('changed-owner', 2) not in [('changed-owner', 2), ('changed-owner', 1), ('changed-owner', 2), ('changed-owner', 3), ('changed-owner', 1), ('changed-owner', 3)]
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-11T05:06:26.772341+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "a9eb29f5d549480296e9a3aa8bd70bc9", "pid": 10258}
+{"time": "2026-12-11T05:06:26.772726+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:26.780321+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/other/bindings 200", "request_id": "ef442c25c7ba4c44bffd22708473e8a6", "pid": 10258}
+{"time": "2026-12-11T05:06:26.780464+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/other/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:26.816269+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "aacb44d8bafd4ea7b248dfeee26ef053", "pid": 10258}
+{"time": "2026-12-11T05:06:26.816415+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:26.828070+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "7c1ad8b7e9e54fef92ff8a256a3f75f6", "pid": 10258}
+{"time": "2026-12-11T05:06:26.828204+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:26.839792+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "b02819bec76f4fa8a1af2b47d24482ac", "pid": 10258}
+{"time": "2026-12-11T05:06:26.839978+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:27.899601+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "da0067b3f7434ff8a7f8b535d94eec04", "pid": 10258}
+{"time": "2026-12-11T05:06:27.899887+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:27.968114+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-61f8cbd288c240a2b441703b73d122ca/review 409", "request_id": "2194417e4dad49c1a6aae2dd75c37083", "pid": 10258}
+{"time": "2026-12-11T05:06:27.968369+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-61f8cbd288c240a2b441703b73d122ca/review \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 10258}
+{"time": "2026-12-11T05:06:28.002932+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-61f8cbd288c240a2b441703b73d122ca/review 200", "request_id": "7df3568a6f9542c98ebf362b64bec540", "pid": 10258}
+{"time": "2026-12-11T05:06:28.003100+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-61f8cbd288c240a2b441703b73d122ca/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 10258}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/skills 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/skills/other/bindings 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills/other/bindings "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/proposals/prop-61f8cbd288c240a2b441703b73d122ca/review 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-61f8cbd288c240a2b441703b73d122ca/review "HTTP/1.1 409 Conflict"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/proposals/prop-61f8cbd288c240a2b441703b73d122ca/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-61f8cbd288c240a2b441703b73d122ca/review "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED tests/workbench/test_round1_migrations.py::test_policy_migrations_fetch_only_active_refs_inside_evaluation_fence
+FAILED tests/workbench/test_round1_migrations.py::test_policy_migrations_skip_out_of_fence_historical_versions
+2 failed, 6 deselected in 6.75s
+make: *** [test] Error 1

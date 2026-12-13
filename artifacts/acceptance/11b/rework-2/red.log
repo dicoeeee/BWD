@@ -1,0 +1,80 @@
+cd backend && uv run --locked pytest -q tests/ticket11b/test_rework2.py tests/test_rework2_patterns.py -vv --tb=short --show-capture=no
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/ticket11b/test_rework2.py::test_effective_pins[verified_ref-mini_skill_repo] FAILED [ 12%]
+tests/ticket11b/test_rework2.py::test_effective_pins[verified_enterprise_ref-enterprise-configs] FAILED [ 25%]
+tests/ticket11b/test_rework2.py::test_candidate_supplies_enterprise_commit PASSED [ 37%]
+tests/test_rework2_patterns.py::test_pattern_collision[args0-external] FAILED [ 50%]
+tests/test_rework2_patterns.py::test_pattern_collision[args0-ci-self-healing] FAILED [ 62%]
+tests/test_rework2_patterns.py::test_pattern_collision[args1-external] FAILED [ 75%]
+tests/test_rework2_patterns.py::test_pattern_collision[args1-ci-self-healing] FAILED [ 87%]
+tests/test_rework2_patterns.py::test_adopt_preclaim_patterns FAILED      [100%]
+
+=================================== FAILURES ===================================
+______________ test_effective_pins[verified_ref-mini_skill_repo] _______________
+tests/ticket11b/test_rework2.py:89: in test_effective_pins
+    assert (result.status_code, count, runs(engine, "drift")) == (409, 0, [])
+E   AssertionError: assert (200, 1, ['94...8391459c3e7']) == (409, 0, [])
+E     
+E     At index 0 diff: 200 != 409
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       (
+E     -     409,
+E     -     0,...
+E     
+E     ...Full output truncated, use '-vv' to show
+_______ test_effective_pins[verified_enterprise_ref-enterprise-configs] ________
+tests/ticket11b/test_rework2.py:89: in test_effective_pins
+    assert (result.status_code, count, runs(engine, "drift")) == (409, 0, [])
+E   AssertionError: assert (200, 1, ['a6...3e5a63ef4a3']) == (409, 0, [])
+E     
+E     At index 0 diff: 200 != 409
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       (
+E     -     409,
+E     -     0,...
+E     
+E     ...Full output truncated, use '-vv' to show
+____________________ test_pattern_collision[args0-external] ____________________
+tests/test_rework2_patterns.py:55: in test_pattern_collision
+    assert result.returncode and "Demo seed collision: PAT-DEMO-001" in result.stderr
+E   assert (0)
+E    +  where 0 = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', PosixPath('/Users/zhujiayi/personal/01_program/02_innersource/BWD/scripts/seed_demo.py')], returncode=0, stdout="Seed OK: 5 bare repos, 3 collector tasks, 4 rounds, 3 MRs, 1 UTC weeks [3], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-9b2ad357322c4d2bb8facee49f61e919 candidate-s8-9b2ad357322c4d2bb8facee49f61e919; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)\n", stderr='').returncode
+________________ test_pattern_collision[args0-ci-self-healing] _________________
+tests/test_rework2_patterns.py:55: in test_pattern_collision
+    assert result.returncode and "Demo seed collision: PAT-DEMO-001" in result.stderr
+E   assert (0)
+E    +  where 0 = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', PosixPath('/Users/zhujiayi/personal/01_program/02_innersource/BWD/scripts/seed_demo.py')], returncode=0, stdout="Seed OK: 5 bare repos, 3 collector tasks, 4 rounds, 3 MRs, 1 UTC weeks [3], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-a0352acc0c6c45d1932b78def76649af candidate-s8-a0352acc0c6c45d1932b78def76649af; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)\n", stderr='').returncode
+____________________ test_pattern_collision[args1-external] ____________________
+tests/test_rework2_patterns.py:55: in test_pattern_collision
+    assert result.returncode and "Demo seed collision: PAT-DEMO-001" in result.stderr
+E   assert (0)
+E    +  where 0 = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', PosixPath('/Users/zhujiayi/personal/01_program/02_innersource/BWD/scripts/seed_demo.py'), '--reset'], returncode=0, stdout="Reset OK: 5 bare repos, 3 collector tasks, 4 rounds, 3 MRs, 1 UTC weeks [3], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-55ca8cf81ef44ce5bc8afd349c17c215 candidate-s8-55ca8cf81ef44ce5bc8afd349c17c215; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)\n", stderr='').returncode
+________________ test_pattern_collision[args1-ci-self-healing] _________________
+tests/test_rework2_patterns.py:55: in test_pattern_collision
+    assert result.returncode and "Demo seed collision: PAT-DEMO-001" in result.stderr
+E   assert (0)
+E    +  where 0 = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', PosixPath('/Users/zhujiayi/personal/01_program/02_innersource/BWD/scripts/seed_demo.py'), '--reset'], returncode=0, stdout="Reset OK: 5 bare repos, 3 collector tasks, 4 rounds, 3 MRs, 1 UTC weeks [3], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-8510c8cea06e4faeb3f607348f700511 candidate-s8-8510c8cea06e4faeb3f607348f700511; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)\n", stderr='').returncode
+_________________________ test_adopt_preclaim_patterns _________________________
+tests/test_rework2_patterns.py:84: in test_adopt_preclaim_patterns
+    assert len(claims) == 8 and all(value for _, value in claims)
+E   assert (0 == 8)
+E    +  where 0 = len([])
+=========================== short test summary info ============================
+FAILED tests/ticket11b/test_rework2.py::test_effective_pins[verified_ref-mini_skill_repo]
+FAILED tests/ticket11b/test_rework2.py::test_effective_pins[verified_enterprise_ref-enterprise-configs]
+FAILED tests/test_rework2_patterns.py::test_pattern_collision[args0-external]
+FAILED tests/test_rework2_patterns.py::test_pattern_collision[args0-ci-self-healing]
+FAILED tests/test_rework2_patterns.py::test_pattern_collision[args1-external]
+FAILED tests/test_rework2_patterns.py::test_pattern_collision[args1-ci-self-healing]
+FAILED tests/test_rework2_patterns.py::test_adopt_preclaim_patterns - assert ...
+==================== 7 failed, 1 passed in 77.45s (0:01:17) ====================
+make: *** [test] Error 1

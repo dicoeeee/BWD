@@ -1,0 +1,19 @@
+cd backend && uv run --locked pytest -q tests/ticket11b/test_rework1.py -k two_natural --tb=short --show-capture=no
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________________ test_two_natural_passes ____________________________
+tests/ticket11b/test_rework1.py:219: in test_two_natural_passes
+    assert {
+E   AssertionError: assert {('baseline',...ed532', 1500)} == {('baseline',...9ed532', 900)}
+E     
+E     Extra items in the left set:
+E     ('candidate', '9fcb37be1e12e29ee3606c2c328cf89a16a1b0b717712a27e8ade2d42e9ed532', 1500)
+E     ('baseline', '06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db', 1500)
+E     Extra items in the right set:
+E     ('candidate', '9fcb37be1e12e29ee3606c2c328cf89a16a1b0b717712a27e8ade2d42e9ed532', 900)
+E     ('baseline', '06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db', 1800)
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/ticket11b/test_rework1.py::test_two_natural_passes - AssertionEr...
+1 failed, 13 deselected in 6.42s
+make: *** [test] Error 1

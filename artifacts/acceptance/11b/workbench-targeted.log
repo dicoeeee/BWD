@@ -1,0 +1,4 @@
+make test PYTEST_ARGS="tests/ticket11a/test_consumers.py tests/ticket11a/test_workbench_scopes.py tests/ticket11a/test_rework1_registry.py tests/workbench/test_weekly.py tests/workbench/test_attribution.py tests/workbench/test_patterns.py tests/workbench/test_rework_cohorts.py tests/workbench/test_rework_lifecycle.py tests/workbench/test_s7_pipeline.py tests/workbench/test_s8_review.py --tb=short"
+cd backend && uv run --locked pytest -q tests/ticket11a/test_consumers.py tests/ticket11a/test_workbench_scopes.py tests/ticket11a/test_rework1_registry.py tests/workbench/test_weekly.py tests/workbench/test_attribution.py tests/workbench/test_patterns.py tests/workbench/test_rework_cohorts.py tests/workbench/test_rework_lifecycle.py tests/workbench/test_s7_pipeline.py tests/workbench/test_s8_review.py --tb=short
+......................................................................   [100%]
+70 passed in 59.71s

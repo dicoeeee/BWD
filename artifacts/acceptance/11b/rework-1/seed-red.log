@@ -1,0 +1,69 @@
+cd backend && uv run --locked pytest -q tests/test_rework1_seed.py --tb=short --show-capture=no
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+_________________________ test_external[demo-11-spec] __________________________
+tests/test_rework1_seed.py:25: in test_external
+    assert db.scalar(query, dict(id=key)) == before
+E   AssertionError: assert {'title': '复核...026-W48', ...} == {'title': 'Ex...026-W48', ...}
+E     
+E     Omitting 7 identical items, use -vv to show
+E     Differing items:
+E     {'s8a_receipt_id': 's8-ded2304c48f24b9980224f6b2ef336f3'} != {'s8a_receipt_id': None}
+E     {'status': 'NEEDS_SPEC_REVIEW'} != {'status': 'draft'}
+E     {'improvement_layer': 'generic_skill'} != {'improvement_layer': 'skill'}
+E     {'updated_at': '2026-12-13T03:12:17.36414+00:00'} != {'updated_at': '2026-12-13T03:12:16.985684+00:00'}...
+E     
+E     ...Full output truncated, use '-vv' to show
+________________________ test_external[demo-11-profile] ________________________
+tests/test_rework1_seed.py:25: in test_external
+    assert db.scalar(query, dict(id=key)) == before
+E   AssertionError: assert {'title': '调整...026-W48', ...} == {'title': 'Ex...026-W48', ...}
+E     
+E     Omitting 6 identical items, use -vv to show
+E     Differing items:
+E     {'s8a_receipt_id': 's8-aae5e70c7dcd41908b897f494e7bb918'} != {'s8a_receipt_id': None}
+E     {'status': 'pending_review'} != {'status': 'draft'}
+E     {'improvement_layer': 'enterprise_profile'} != {'improvement_layer': 'skill'}
+E     {'updated_at': '2026-12-13T03:12:29.3756+00:00'} != {'updated_at': '2026-12-13T03:12:29.009614+00:00'}...
+E     
+E     ...Full output truncated, use '-vv' to show
+_________________________ test_external[demo-11-guide] _________________________
+tests/test_rework1_seed.py:25: in test_external
+    assert db.scalar(query, dict(id=key)) == before
+E   AssertionError: assert {'title': '补充...026-W48', ...} == {'title': 'Ex...026-W48', ...}
+E     
+E     Omitting 9 identical items, use -vv to show
+E     Differing items:
+E     {'s8a_receipt_id': 's8-cf091acaabde48a8b3df40d7ddc0bf24'} != {'s8a_receipt_id': None}
+E     {'status': 'pending_review'} != {'status': 'draft'}
+E     {'improvement_layer': 'case_source_config'} != {'improvement_layer': 'skill'}
+E     {'updated_at': '2026-12-13T03:12:41.336476+00:00'} != {'updated_at': '2026-12-13T03:12:40.979408+00:00'}...
+E     
+E     ...Full output truncated, use '-vv' to show
+_______________________ test_external[demo-11-candidate] _______________________
+tests/test_rework1_seed.py:26: in test_external
+    assert result.returncode and "Demo seed collision: " + key in result.stderr
+E   assert (1 and ('Demo seed collision: ' + 'demo-11-candidate') in 'Traceback (most recent call last):\n  File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/scripts/seed_demo....key)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nStopIteration\n')
+E    +  where 1 = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', PosixPath('/...ey)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nStopIteration\n').returncode
+E    +  and   'Traceback (most recent call last):\n  File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/scripts/seed_demo....key)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nStopIteration\n' = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', PosixPath('/...ey)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nStopIteration\n').stderr
+_______________________________ test_seed[audit] _______________________________
+tests/test_rework1_seed.py:43: in test_seed
+    assert http.get("/api/v1/audit/tasks" + path).status_code == 200
+E   AssertionError: assert 500 == 200
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+E    +    where <Response [500 Internal Server Error]> = get(('/api/v1/audit/tasks' + ''))
+E    +      where get = <starlette.testclient.TestClient object at 0x10db5ab10>.get
+_____________________________ test_seed[migration] _____________________________
+tests/test_rework1_seed.py:51: in test_seed
+    assert not any(s["is_policy_migrated"] for s in b["frozen_samples"])
+E   assert not True
+E    +  where True = any(<generator object test_seed.<locals>.<genexpr> at 0x10de26c20>)
+=========================== short test summary info ============================
+FAILED tests/test_rework1_seed.py::test_external[demo-11-spec] - AssertionErr...
+FAILED tests/test_rework1_seed.py::test_external[demo-11-profile] - Assertion...
+FAILED tests/test_rework1_seed.py::test_external[demo-11-guide] - AssertionEr...
+FAILED tests/test_rework1_seed.py::test_external[demo-11-candidate] - assert ...
+FAILED tests/test_rework1_seed.py::test_seed[audit] - AssertionError: assert ...
+FAILED tests/test_rework1_seed.py::test_seed[migration] - assert not True
+6 failed in 65.73s (0:01:05)
+make: *** [test] Error 1

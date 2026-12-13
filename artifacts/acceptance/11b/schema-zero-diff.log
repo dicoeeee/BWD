@@ -1,0 +1,4 @@
+git diff --exit-code 5a1df2d -- contracts/db backend/src/bwd/kernel/models backend/alembic backend/alembic.ini
+exit=0 (tracked diff empty)
+git ls-files --others --exclude-standard -- contracts/db backend/src/bwd/kernel/models backend/alembic backend/alembic.ini
+untracked files=0

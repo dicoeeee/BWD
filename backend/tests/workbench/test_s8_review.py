@@ -20,9 +20,10 @@ from s8_fixtures import (
 )
 from sqlalchemy.orm import Session
 
+from bwd.adapters.git import git
 from bwd.apps.api.main import create_app
 from bwd.kernel.digests import compute_tree_digest
-from bwd.kernel.models import ImprovementProposal, S8CheckReceipt
+from bwd.kernel.models import ImprovementProposal, S8CheckReceipt, Skill
 
 __all__ = ["s8_repos"]
 
@@ -46,14 +47,30 @@ def test_manual_drift_clauses_and_duplicate_ids(client, s8_repos, engine):
     (item,) = approved["spec_review_items"]
     assert item["confirmed_by"] == "reviewer" and item["updated_sha256"] != item["baseline_sha256"]
     checked(verify(client, approved))
-    for change in (lambda s: json.dumps(json.loads(s) * 2) + "\n", lambda s: "[?\n"):
-        blocked = checked(manual(client, s8_repos, CAT, repo=GENERIC, change=change))
+    tree = s8_repos.root / GENERIC
+    original_cat = (tree / CAT).read_text()
+    old_guide = (s8_repos.root / ENTERPRISE / GUIDE).read_text()
+    alt_guide_diff = patch(GUIDE, old_guide, old_guide + "补充核对步骤。\n")
+    for label, change in (
+        ("dup-id", lambda s: json.dumps(json.loads(s) * 2) + "\n"),
+        ("bad-json", lambda s: "[?\n"),
+    ):
+        (tree / CAT).write_text(change(original_cat))
+        git(tree, "commit", "-qam", "Corrupt trusted catalog: " + label)
+        ref = "refs/heads/bad-catalog-" + label
+        git(tree, "push", str(s8_repos.root / (GENERIC + ".git")), "HEAD:" + ref)
+        with Session(engine) as db, db.begin():
+            db.get_one(Skill, "ci-self-healing").verified_eval_ref = ref
+        blocked = checked(manual(client, s8_repos))
         assert blocked["status"] == "s8a_blocked" and not blocked["spec_review_items"]
         assert review(client, blocked).status_code == 409
-        assert review(client, blocked, git_diff_text=p["git_diff_text"]).status_code == 409
+        assert review(client, blocked, git_diff_text=alt_guide_diff).status_code == 409
         with Session(engine) as db:
             r = db.get_one(S8CheckReceipt, blocked["s8a_receipt_id"])
-            assert not r.drift_detected and r.catalog_exit_code != 0
+            assert not r.drift_detected and r.catalog_exit_code > 0
+            assert (r.blocking_error or "").startswith("catalog:")
+    (tree / CAT).write_text(original_cat)
+    git(tree, "commit", "-qam", "Restore fixture catalog")
 
 
 def test_review_optimistic_edit_merge_and_immutable_tag(client, s8_repos, engine):
@@ -85,7 +102,7 @@ def test_review_optimistic_edit_merge_and_immutable_tag(client, s8_repos, engine
     assert verify(client, q).status_code == 409
 
 
-def test_cached_generic_skips_and_enterprise_risk(client, s8_repos, engine, monkeypatch):
+def test_cached_generic_skips_and_enterprise_risk(client, s8_repos, engine):
     def receipt(p):
         with Session(engine) as db:
             return db.get_one(S8CheckReceipt, p["s8a_receipt_id"])
@@ -102,7 +119,8 @@ def test_cached_generic_skips_and_enterprise_risk(client, s8_repos, engine, monk
         "runtime_config",
         "allowed_skips",
     }
-    monkeypatch.setenv("BWD_S8_ALLOWED_SKIPS", '["optional-check"]')
+    with Session(engine) as db, db.begin():
+        db.get_one(Skill, "ci-self-healing").allowed_skips = ["optional-check"]
     with TestClient(create_app(), headers={"x-bwd-user": "reviewer"}) as other:
         miss = receipt(checked(manual(other, s8_repos)))
         assert not miss.cache_reused and "regression" in miss.check_summary_json

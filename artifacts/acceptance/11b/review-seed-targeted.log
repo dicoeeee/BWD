@@ -1,0 +1,92 @@
+$ make test PYTEST_ARGS="tests/test_multi_skill_seed.py tests/test_demo_seed.py tests/ticket11a/test_seed.py tests/workbench/test_rework_seed.py tests/evaluation/test_rework_cost_wiki_seed.py tests/kb/test_seed_baseline.py tests/kb/test_seeded_tool_smoke.py"
+cd backend && uv run --locked pytest -q tests/test_multi_skill_seed.py tests/test_demo_seed.py tests/ticket11a/test_seed.py tests/workbench/test_rework_seed.py tests/evaluation/test_rework_cost_wiki_seed.py tests/kb/test_seed_baseline.py tests/kb/test_seeded_tool_smoke.py
+No entry for terminal type "xterm-ghostty";
+using dumb terminal settings.
+....................................                                     [100%]
+=============================== warnings summary ===============================
+tests/kb/test_seeded_tool_smoke.py::test_seeded_http_smoke
+  /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/workbench/facade.py:334: SADeprecationWarning: The Result.tuples() method is deprecated, Row now behaves like a tuple and can unpack types directly. (deprecated since: 2.1.0)
+    .tuples()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+36 passed, 1 warning in 381.10s (0:06:21)
+
+$ cd backend && .venv/bin/ruff check ../scripts/seed_{demo,registry,git,multi_skill,ownership,proposals,workbench}.py tests/test_multi_skill_seed.py
+All checks passed!
+$ cd backend && .venv/bin/mypy src alembic/env.py alembic/versions/*.py ../scripts/*.py
+Success: no issues found in 178 source files
+$ wc -l scripts/seed_{demo,registry,git,multi_skill,ownership,proposals,workbench}.py backend/tests/test_multi_skill_seed.py
+     339 scripts/seed_demo.py
+     230 scripts/seed_registry.py
+     105 scripts/seed_git.py
+     326 scripts/seed_multi_skill.py
+      64 scripts/seed_ownership.py
+     151 scripts/seed_proposals.py
+     158 scripts/seed_workbench.py
+     300 backend/tests/test_multi_skill_seed.py
+    1673 total
+
+$ make arch-check
+pnpm --dir web install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 393ms using pnpm v10.33.0
+cd backend && uv run --locked lint-imports
+
+╔══╗─────────▶╔╗ ╔╗      ╔╗◀───┐
+╚╣╠╝◀─────┐  ╔╝╚╗║║────▶╔╝╚╗   │
+ ║║   ╔══╦══╦╩╗╔╝║║  ╔╦═╩╗╔╝╔═╦══╗
+ ║║╔══╣╔╗║╔╗║╔╣║ ║║ ╔╬╣╔╗║║ ║│║╔═╝
+╔╣╠╣║║║╚╝║╚╝║║║╚╗║╚═╝║║║║║╚╗║═╣║
+╚══╩╩╩╣╔═╩══╩╝╚═╝╚═══╩╩╝╚╩═╩╩═╩╝
+  └──▶║║                    ▲ 
+      ╚╝────────────────────┘
+
+
+---------
+Contracts
+---------
+
+Analyzed 217 files, 1186 dependencies.
+--------------------------------------
+
+Application, domain, port and kernel layers KEPT
+Domain hierarchy and independent peer domains KEPT
+Only domain facades expose domain internals KEPT
+Apps may reach private domain code via a facade KEPT
+Only bootstrap wires adapters KEPT
+Domains use ports for external infrastructure KEPT
+CLI uses HTTP or MCP KEPT
+
+Contracts: 7 kept, 0 broken.
+cd backend && uv run --locked pytest -q tests/arch
+No entry for terminal type "xterm-ghostty";
+using dumb terminal settings.
+.......                                                                  [100%]
+7 passed in 0.03s
+cd backend && uv run --locked ruff check src tests alembic ../scripts
+E501 Line too long (101 > 100)
+  --> src/bwd/adapters/git_worktrees.py:55:101
+   |
+53 |         if (
+54 |             (skill_id is not None and owner_id is not None and owner_id != skill_id)
+55 |             or (normalized_dir is not None and owner_dir is not None and owner_dir != normalized_dir)
+   |                                                                                                     ^
+56 |             or (
+57 |                 enterprise_repo is not None
+   |
+
+E501 Line too long (101 > 100)
+   --> src/bwd/domains/workbench/_internal/policy_migrations.py:243:101
+    |
+241 |         raise ConflictError("Declare one version pair per affected sample")
+242 |     eligible = skill_sample_eligibility(db, row.skill_id) if items else None
+243 |     allowed = {s.sample_id for s in skill_sample_pool(db, service, row.skill_id)} if items else set()
+    |                                                                                                     ^
+244 |     for m in items:
+245 |         if m.sample_id not in allowed:
+    |
+
+Found 2 errors.
+make: *** [arch-check] Error 1

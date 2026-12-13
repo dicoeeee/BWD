@@ -3,10 +3,11 @@ from contextlib import asynccontextmanager
 from functools import cache
 
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
-from pydantic import Field
+from pydantic import Field, ValidationInfo, field_validator
+from sqlalchemy.orm import Session
 
 from bwd.apps import bootstrap
-from bwd.apps.s8_gate import bind_candidate
+from bwd.apps.s8_gate import bind_candidate, historical_coordinates
 from bwd.domains.evaluation.facade import (
     BatchDetail,
     BatchInput,
@@ -21,7 +22,7 @@ from bwd.domains.evaluation.facade import (
 from bwd.domains.workbench.facade import Proposals
 from bwd.kernel.db import create_db_engine
 from bwd.kernel.enums import EvalSampleStatus, FakeFixState, FindingSourceType
-from bwd.kernel.errors import ForbiddenError
+from bwd.kernel.errors import ConflictError, ForbiddenError
 from bwd.kernel.settings import Settings
 from bwd.ports.common import Record
 from bwd.ports.eval_service import (
@@ -43,6 +44,15 @@ from bwd.ports.eval_service import (
 
 class BatchSubmit(BatchInput):
     """Standard submissions resolve S8b identity and evidence on the server."""
+
+    @field_validator("policy_migrations", mode="before")
+    @classmethod
+    def require_confirmation(cls, value: object, info: ValidationInfo) -> object:
+        if info.data.get("is_standard_release") and isinstance(value, list):
+            for item in value:
+                if isinstance(item, dict) and item.get("confirmed") is not True:
+                    raise ConflictError("Standard migrations require S8b confirmation")
+        return value
 
 
 class VerifyRepro(Record):
@@ -130,8 +140,13 @@ def eval_routes(settings: Settings) -> APIRouter:
         return evaluation.service.freeze_dataset_release(body)
 
     @api.post("/runs")
-    def trigger_run(body: EvalTriggerRequest) -> EvalTriggerResponse:
-        return evaluation.trigger_run(body)
+    def trigger_run(body: EvalTriggerRequest, request: Request) -> EvalTriggerResponse:
+        def historical_download(manifest: BatchManifest) -> dict[str, str]:
+            who = auth.resolve_caller(request.headers)
+            receipt = workbench().lookup(who, manifest.s8b_receipt_id, historical_only=True)
+            return historical_coordinates(manifest, receipt)
+
+        return evaluation.trigger_run(body, historical_download=historical_download)
 
     @api.get("/runs/{run_uuid}")
     def get_run(run_uuid: str) -> EvalRunStatusResponse:
@@ -151,6 +166,13 @@ def eval_routes(settings: Settings) -> APIRouter:
             who = auth.resolve_caller(request.headers)
             receipt = workbench().lookup(who, body.s8b_receipt_id)
             checked = bind_candidate(body, receipt)
+
+            def admit(db: Session) -> None:
+                current = workbench().lookup(who, body.s8b_receipt_id, admission=db)
+                if current != receipt:
+                    raise ConflictError("S8b receipt changed during selection. Rerun S8")
+
+            return evaluation.create_batch(checked, admit=admit)
         else:
             checked = CheckedBatch.model_validate(body.model_dump(mode="json"))
         return evaluation.create_batch(checked)

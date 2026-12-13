@@ -18,6 +18,7 @@ CAT = "evals/ci-self-healing/cases.json"
 PROFILE = "classification-profile.json"
 GUIDE = "case-source.md"
 REF = "skills/ci-self-healing/references/verification.md"
+NOTE = "skills/ci-self-healing/references/notes.md"
 
 
 def patch(path, old, new):
@@ -37,6 +38,8 @@ def s8_repos(tmp_path, monkeypatch, kb_repo_template):
         shutil.copytree(fixtures / source, tree)
         if name == ENTERPRISE:
             shutil.copy(fixtures / "eval_inputs/enterprise_output_spec.json", tree)
+        else:
+            (tree / NOTE).write_text("# Additional notes\n")
         git(tree, "init", "-q", "--template=", "-b", "main")
         git(tree, "add", ".")
         git(tree, "commit", "-qm", "fixture")
@@ -91,6 +94,13 @@ def candidate(client, repos):
     p = checked(manual(client, repos))
     checked(review(client, p))
     return checked(verify(client, p))
+
+
+def coordinates(receipt):
+    return {
+        k: receipt[k]
+        for k in ("candidate_repo", "candidate_tag", "candidate_commit", "package_root")
+    }
 
 
 def bind(body, receipt):

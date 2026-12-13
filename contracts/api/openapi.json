@@ -1650,6 +1650,10 @@
             "title": "Generic Skill Sha256",
             "type": "string"
           },
+          "package_root": {
+            "title": "Package Root",
+            "type": "string"
+          },
           "policy_migrations": {
             "items": {
               "$ref": "#/components/schemas/Migration"
@@ -1681,6 +1685,7 @@
           }
         },
         "required": [
+          "package_root",
           "skill_id",
           "receipt_id",
           "candidate_tag",
@@ -5498,6 +5503,10 @@
             "title": "Representative Fingerprint",
             "type": "string"
           },
+          "skill_id": {
+            "title": "Skill Id",
+            "type": "string"
+          },
           "status": {
             "$ref": "#/components/schemas/PatternStatus"
           },
@@ -5507,6 +5516,7 @@
           }
         },
         "required": [
+          "skill_id",
           "pattern_id",
           "title",
           "primary_category",
@@ -5847,6 +5857,10 @@
             ],
             "title": "S8A Receipt Id"
           },
+          "skill_id": {
+            "title": "Skill Id",
+            "type": "string"
+          },
           "spec_review_items": {
             "items": {
               "additionalProperties": true,
@@ -5880,6 +5894,7 @@
           }
         },
         "required": [
+          "skill_id",
           "proposal_id",
           "pattern_id",
           "week_key",
@@ -16291,9 +16306,15 @@
             "name": "skill_id",
             "required": false,
             "schema": {
-              "default": "ci-self-healing",
-              "title": "Skill Id",
-              "type": "string"
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
             }
           }
         ],
@@ -16910,9 +16931,15 @@
             "name": "skill_id",
             "required": false,
             "schema": {
-              "default": "ci-self-healing",
-              "title": "Skill Id",
-              "type": "string"
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
             }
           }
         ],
@@ -17067,9 +17094,15 @@
             "name": "skill_id",
             "required": false,
             "schema": {
-              "default": "ci-self-healing",
-              "title": "Skill Id",
-              "type": "string"
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
             }
           }
         ],
@@ -17215,9 +17248,15 @@
             "name": "skill_id",
             "required": false,
             "schema": {
-              "default": "ci-self-healing",
-              "title": "Skill Id",
-              "type": "string"
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
             }
           }
         ],
@@ -17520,9 +17559,15 @@
             "name": "skill_id",
             "required": false,
             "schema": {
-              "default": "ci-self-healing",
-              "title": "Skill Id",
-              "type": "string"
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
             }
           }
         ],
@@ -17677,9 +17722,15 @@
             "name": "skill_id",
             "required": false,
             "schema": {
-              "default": "ci-self-healing",
-              "title": "Skill Id",
-              "type": "string"
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
             }
           }
         ],
@@ -17967,9 +18018,15 @@
             "name": "skill_id",
             "required": false,
             "schema": {
-              "default": "ci-self-healing",
-              "title": "Skill Id",
-              "type": "string"
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
             }
           }
         ],

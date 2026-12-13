@@ -67,6 +67,7 @@ def outliers(db: Session, candidates: list[Facts]) -> set[str]:
         return set()
     # The same full UTC week sets the cutoff for analysis, partial imports, and template checks.
     ids = select(HealingTask.healing_task_id).where(
+        HealingTask.skill_id == candidates[0].task.skill_id,
         HealingTask.signal_tags.contains([SignalTagBase.SINGLE_ROUND_CLEAN_PASS]),
         or_(
             *(

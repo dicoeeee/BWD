@@ -1,0 +1,45 @@
+$ make test PYTEST_ARGS="-s tests/test_multi_skill_seed.py"
+cd backend && uv run --locked pytest -q -s tests/test_multi_skill_seed.py
+No entry for terminal type "xterm-ghostty";
+using dumb terminal settings.
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py
+Seed OK: 5 bare repos, 3 collector tasks, 4 rounds, 3 MRs, 1 UTC weeks [3], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-c5dc7f7b53844b6fa46ed24e960dbb01 candidate-s8-c5dc7f7b53844b6fa46ed24e960dbb01; demo-gate-09 PENDING_REVIEW
+F
+=================================== FAILURES ===================================
+______________ test_default_seed_dispatches_tiered_standard_batch ______________
+
+demo_targets = (Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_906b6c80361f4bd2a9295dbe109d7d1d), <minio.api.Minio object at 0x10d8e9430>, 'bwd-test-897cd209a1fc4d26b8c6d10a6fa4f9f5')
+tmp_path = PosixPath('/private/tmp/pytest-of-zhujiayi/pytest-5/test_default_seed_dispatches_t0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10d8e9460>
+
+    def test_default_seed_dispatches_tiered_standard_batch(demo_targets, tmp_path, monkeypatch):
+        engine, _, _ = demo_targets
+        monkeypatch.setenv("BWD_DEMO_GIT_DIR", str(tmp_path / "repos"))
+        monkeypatch.delenv("BWD_SEED_PROFILE", raising=False)
+        # Keep the rich history checks in the legacy suite.
+        from seed_fixtures import configure_seed_copy
+    
+        configure_seed_copy(tmp_path, monkeypatch)
+        subprocess.run(["make", "seed"], cwd=ROOT, check=True)
+        with engine.connect() as db:
+            skills = dict(db.execute(text("SELECT skill_id, status FROM skills")).all())
+>           assert skills == {
+                "ci-self-healing": "active",
+                "ci-self-healing-local": "active",
+                "alpha-core-version": "active",
+                "ci-self-healing-legacy": "archived",
+            }
+E           AssertionError: assert {'ci-self-healing': 'active'} == {'ci-self-hea...': 'archived'}
+E             
+E             Omitting 1 identical items, use -vv to show
+E             Right contains 3 more items:
+E             {'alpha-core-version': 'active',
+E              'ci-self-healing-legacy': 'archived',
+E              'ci-self-healing-local': 'active'}
+E             Use -v to get more diff
+
+tests/test_multi_skill_seed.py:21: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_skill_seed.py::test_default_seed_dispatches_tiered_standard_batch
+1 failed in 7.86s
+make: *** [test] Error 1

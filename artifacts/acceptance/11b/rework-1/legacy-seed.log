@@ -1,0 +1,3 @@
+cd backend && uv run --locked pytest -q tests/ticket11a/test_seed.py tests/ticket11a/test_rework2_replay.py::test_seed_recording_cannot_be_replayed_through_http_after_suite_removal -x --tb=short --show-capture=no
+..                                                                       [100%]
+2 passed in 23.95s

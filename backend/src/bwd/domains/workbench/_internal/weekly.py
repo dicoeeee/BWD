@@ -11,11 +11,13 @@ from sqlalchemy.orm import Session
 from bwd.domains.collector.facade import AttributionView, lock_visible_task
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.errors import ConflictError, NotFoundError
-from bwd.kernel.models import AttributionCard
+from bwd.kernel.models import AttributionCard, HealingTask
+from bwd.kernel.skills import DEFAULT_SKILL
 
 from . import facts, patterns
 from .attribution import references
 from .facts import Facts
+from .skill_scope import authorized, visible_catalog
 from .views import (
     Accuracy,
     AuditCard,
@@ -33,19 +35,22 @@ AUDIT_CAP = 20
 
 
 def sample(db: Session, rows: list[Facts], week: str) -> None:
+    if not rows:
+        return
     used = (
         db.scalar(
             select(func.count())
             .select_from(AttributionCard)
             .where(
                 AttributionCard.sampled_for_audit_week == week,
-                AttributionCard.healing_task_id.in_(facts.default_tasks()),
+                AttributionCard.healing_task_id.in_(
+                    facts.scoped_tasks(skill_id=rows[0].task.skill_id)
+                ),
             )
         )
         or 0
     )
-    # Rotate between high-risk, low-confidence and ordinary cards. Keep category diversity
-    # within each stratum and use a stable seeded order instead of insertion order.
+    # Rotate between high-risk, low-confidence and ordinary cards within this Skill.
     strata: dict[int, dict[str, list[Facts]]] = defaultdict(lambda: defaultdict(list))
     for f in rows:
         c = f.card
@@ -93,11 +98,13 @@ def accuracy(rows: Sequence[Facts], week: str | None) -> Accuracy:
     return Accuracy.counts(sum(grades), len(grades))
 
 
-def _sample_rows(db: Session, caller: TrustedCallerIdentity, week: str | None) -> list[Facts]:
+def _sample_rows(
+    db: Session, caller: TrustedCallerIdentity, week: str | None, skill_id: str
+) -> list[Facts]:
     if week is None:
         return []
     ids = select(AttributionCard.healing_task_id).where(
-        AttributionCard.healing_task_id.in_(facts.default_tasks(caller)),
+        AttributionCard.healing_task_id.in_(facts.scoped_tasks(caller, skill_id)),
         AttributionCard.sampled_for_audit_week == week,
     )
     return facts.load(db, ids)
@@ -112,20 +119,21 @@ def _analysis_digest(card: AttributionCard) -> str | None:
     return None
 
 
-def audit(db: Session, caller: TrustedCallerIdentity, week: str | None) -> AuditSample:
+def audit(
+    db: Session, caller: TrustedCallerIdentity, week: str | None, skill_id: str = DEFAULT_SKILL
+) -> AuditSample:
     if week is None:
         week = db.scalar(
             select(func.max(AttributionCard.sampled_for_audit_week)).where(
-                AttributionCard.healing_task_id.in_(facts.default_tasks(caller))
+                AttributionCard.healing_task_id.in_(facts.scoped_tasks(caller, skill_id))
             )
         )
-    rows = _sample_rows(db, caller, week)
+    rows = _sample_rows(db, caller, week, skill_id)
     items = []
     for f in rows:
         if f.card is None:
             continue
         card = AttributionView.model_validate(f.card).model_dump()
-        # Return only references bound by the current task archive, including for legacy cards.
         card["evidence_refs"] = references(f)
         card["all_categories"] = f.categories
         card.update(
@@ -149,16 +157,24 @@ def audit(db: Session, caller: TrustedCallerIdentity, week: str | None) -> Audit
 
 
 def grade(db: Session, caller: TrustedCallerIdentity, key: str, decision: Grade) -> AuditSample:
-    card = db.scalar(
-        select(AttributionCard)
+    query = (
+        select(AttributionCard, HealingTask.skill_id)
+        .join(HealingTask)
         .where(
             AttributionCard.card_id == key,
             AttributionCard.sampled_for_audit_week.is_not(None),
-            AttributionCard.healing_task_id.in_(facts.default_tasks(caller)),
+            HealingTask.product_id.in_(caller.allowed_products),
+            HealingTask.project_id.in_(caller.allowed_projects),
         )
-        .with_for_update()
     )
-    if card is None or not lock_visible_task(db, caller, card.healing_task_id):
+    if "skill_id" in decision.model_fields_set:
+        query = query.where(HealingTask.skill_id == decision.skill_id)
+    selected = db.execute(query.with_for_update()).one_or_none()
+    if selected is None:
+        raise NotFoundError("Unknown sampled card")
+    card, skill_id = selected
+    authorized(db, skill_id, caller)
+    if not lock_visible_task(db, caller, card.healing_task_id):
         raise NotFoundError("Unknown sampled card")
     if (
         "expected_analysis_digest" in decision.model_fields_set
@@ -168,7 +184,7 @@ def grade(db: Session, caller: TrustedCallerIdentity, key: str, decision: Grade)
     card.human_audit_accurate = decision.human_audit_accurate
     card.human_audit_note = decision.human_audit_note
     db.flush()
-    return audit(db, caller, card.sampled_for_audit_week)
+    return audit(db, caller, card.sampled_for_audit_week, skill_id)
 
 
 def kpis(rows: Sequence[Facts]) -> WeeklyKpis:
@@ -213,23 +229,25 @@ def overview(
     week: str | None,
     category: str | None,
     release: str | None,
+    skill_id: str = DEFAULT_SKILL,
 ) -> Overview:
-    weeks = facts.available_weeks(db, caller)
+    weeks = facts.available_weeks(db, caller, skill_id)
     week = week or next(iter(weeks), None)
-    history: list[Facts] = []
     top = []
     releases: dict[str | None, list[Facts]] = defaultdict(list)
     current: list[Facts] = []
     if week and week in weeks:
         start = monday(week)
         end = start + timedelta(weeks=1)
-        history = facts.load(db, facts.task_ids(end - patterns.WINDOW, end, caller))
+        history = facts.load(db, facts.task_ids(end - patterns.WINDOW, end, caller, skill_id))
         for f in history:
             if f.task.task_started_at >= start:
                 releases[f.task.release_id].append(f)
         filtered = _filtered(history, category, release)
         current = [f for f in filtered if f.task.task_started_at >= start]
-        top = patterns.top(patterns.library(db), filtered, end)
+        catalog = visible_catalog(db, skill_id, caller)
+        members = [f for f in filtered if f.card and f.card.pattern_id in catalog]
+        top = patterns.top(catalog, members, end)
     counts = Counter((f.category, tag) for f in current for tag in set(f.task.signal_tags))
     excluded: Counter[str] = Counter(f.excluded for f in current if f.excluded is not None)
     return Overview(
@@ -248,6 +266,6 @@ def overview(
             for r, members in sorted(releases.items(), key=lambda kv: kv[0] or "")
         ],
         attribution_accuracy=accuracy(
-            _filtered(_sample_rows(db, caller, week), category, release), week
+            _filtered(_sample_rows(db, caller, week, skill_id), category, release), week
         ),
     )

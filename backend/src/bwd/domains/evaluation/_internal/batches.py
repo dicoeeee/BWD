@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from collections.abc import Callable
 from typing import Any
 
 from sqlalchemy import func, literal, select
@@ -11,12 +12,13 @@ from sqlalchemy.orm import Session, sessionmaker
 from bwd.kernel.enums import EvalArm
 from bwd.kernel.errors import ConflictError, NotFoundError
 from bwd.kernel.models.evaluation import EvalBatchManifest
+from bwd.kernel.skills import SKILL_REGISTRY_LOCK
 from bwd.ports.eval_service import EvalServicePort, EvalTriggerRequest, EvalTriggerResponse
 from bwd.ports.skill_harness import SkillPathCheck
 
 from .manifests import BatchManifest, BatchSubmit, FrozenSample, PreviewRequest, SkillRef
 from .selection import select_samples, verify_release
-from .tiered import Fence
+from .tiered import Fence, sample_ref
 
 
 def _find(db: Session, batch_run_id: str) -> BatchManifest | None:
@@ -100,6 +102,7 @@ def persist(
     *,
     legacy_recording: bool = False,
     validate_suite: SkillPathCheck | None = None,
+    admit: Callable[[Session], None] | None = None,
 ) -> BatchManifest:
     with sessions() as db:
         fields = _stored_json(db, _submission_fields(request))
@@ -147,8 +150,24 @@ def persist(
         if service.list_batch_runs(request.batch_run_id):
             raise ConflictError("Batch ID already has independent runs")
         # The live Git suite is an admission condition for the first freeze.
-        if request.is_standard_release and fence is not None and validate_suite is not None:
-            validate_suite(fence.skill)
+        if request.is_standard_release and fence is not None:
+            db.execute(select(func.pg_advisory_xact_lock_shared(func.hashtext(SKILL_REGISTRY_LOCK))))
+            current = Fence.load(db, request.skill_id)
+            if current != fence:
+                raise ConflictError("Skill or bindings changed during selection. Rerun S8")
+            if validate_suite is not None:
+                validate_suite(current.skill)
+            if admit is not None:
+                admit(db)
+            if policy is not None:
+                required = set(policy.required_generic_p0_refs + policy.required_scoped_p0_refs)
+                active = {
+                    sample_ref(row)
+                    for row in service.list_sample_routing()
+                    if row.is_must_pass and current.includes(row)
+                }
+                if active != required:
+                    raise ConflictError("Active P0 obligations changed during selection")
         row = EvalBatchManifest(**values)
         db.add(row)
         db.flush()
@@ -199,8 +218,14 @@ def dispatch(service: EvalServicePort, manifest: BatchManifest) -> None:
                 service.trigger_run(_trial_request(manifest, sample, arm, repeat_idx))
 
 
+type HistoricalDownload = Callable[[BatchManifest], dict[str, str]]
+
+
 def trigger_run(
-    sessions: sessionmaker[Session], service: EvalServicePort, request: EvalTriggerRequest
+    sessions: sessionmaker[Session],
+    service: EvalServicePort,
+    request: EvalTriggerRequest,
+    historical_download: HistoricalDownload | None = None,
 ) -> EvalTriggerResponse:
     if request.batch_run_id is None:
         return service.trigger_run(request)
@@ -230,4 +255,14 @@ def trigger_run(
     )
     if not _same_json(fields, expected.model_dump(mode="json")):
         raise ConflictError("Trial inputs differ from the frozen batch")
+    # Authenticate the exact frozen request first. Only the host download gets upgraded.
+    if (
+        manifest.is_standard_release
+        and expected.arm == EvalArm.CANDIDATE
+        and expected.skill_download_config.keys() == {"candidate_tag"}
+        and historical_download is not None
+    ):
+        expected = expected.model_copy(
+            update={"skill_download_config": historical_download(manifest)}
+        )
     return service.trigger_run(expected)

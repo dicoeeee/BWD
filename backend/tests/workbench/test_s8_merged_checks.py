@@ -6,6 +6,7 @@ from fastapi.testclient import TestClient
 from s8_fixtures import (
     CAT,
     GENERIC,
+    NOTE,
     PROFILE,
     SKILL,
     WB,
@@ -19,7 +20,7 @@ from sqlalchemy.orm import Session
 
 from bwd.adapters.git import git
 from bwd.apps.api.main import create_app
-from bwd.kernel.models import S8CheckReceipt
+from bwd.kernel.models import S8CheckReceipt, Skill
 
 __all__ = ["s8_repos"]
 
@@ -71,14 +72,14 @@ def test_merged_approved_changes_cross_byte_limit(client, s8_repos):
 def test_merged_package_revalidates_actual_enterprise_files(
     client, s8_repos, file, invalid, monkeypatch
 ):
-    p = checked(manual(client, s8_repos, CAT, repo=GENERIC, change=lambda s: s + "\n"))
+    p = checked(manual(client, s8_repos, NOTE, repo=GENERIC, change=lambda s: s + "\n"))
     checked(review(client, p))
     from bwd.domains.workbench._internal import s8_checks
 
     assemble = s8_checks.assemble
 
-    def corrupt_merged_input(generic, enterprise):
-        bundle = assemble(generic, enterprise)
+    def corrupt_merged_input(*args, **kwargs):
+        bundle = assemble(*args, **kwargs)
         (bundle / "enterprise" / file).write_text(invalid)
         return bundle
 
@@ -87,18 +88,23 @@ def test_merged_package_revalidates_actual_enterprise_files(
     assert checked(client.get(WB + "/s8b/receipts")) == []
 
 
-def test_real_skipped_case_and_generic_branch_constraint(client, s8_repos, monkeypatch):
-    def skip(old):
-        cases = json.loads(old)
-        cases[1]["skip"] = True
-        return json.dumps(cases) + "\n"
-
-    p = checked(manual(client, s8_repos, CAT, repo=GENERIC, change=skip))
+def test_real_skipped_case_and_generic_branch_constraint(client, s8_repos, engine):
+    tree = s8_repos.root / GENERIC
+    path = tree / CAT
+    cases = json.loads(path.read_text())
+    cases[1]["skip"] = True
+    path.write_text(json.dumps(cases) + "\n")
+    git(tree, "commit", "-qam", "Trusted suite with declared skip")
+    ref = "refs/heads/verified-skip"
+    git(tree, "push", str(s8_repos.root / (GENERIC + ".git")), "HEAD:" + ref)
+    with Session(engine) as db, db.begin():
+        db.get_one(Skill, "ci-self-healing").verified_eval_ref = ref
+    p = checked(manual(client, s8_repos))
     assert p["status"] == "s8a_blocked" and "skipped" in p["blocking_error"]
-    monkeypatch.setenv("BWD_S8_ALLOWED_SKIPS", '["MINI-002"]')
-    with TestClient(create_app(), headers={"x-bwd-user": "reviewer"}) as other:
-        ok = checked(manual(other, s8_repos, CAT, repo=GENERIC, change=skip))
-        assert ok["status"] == "pending_review"
+    with Session(engine) as db, db.begin():
+        db.get_one(Skill, "ci-self-healing").allowed_skips = ["MINI-002"]
+    ok = checked(manual(client, s8_repos))
+    assert ok["status"] == "pending_review"
     p = checked(
         manual(
             client, s8_repos, SKILL, repo=GENERIC, change=lambda s: s.replace("构建排错", "MR-only")
@@ -107,7 +113,7 @@ def test_real_skipped_case_and_generic_branch_constraint(client, s8_repos, monke
     assert p["status"] == "s8a_blocked"
 
 
-def test_runtime_eval_and_sealed_evidence_miss(client, s8_repos, engine, monkeypatch):
+def test_runtime_eval_and_sealed_evidence_miss(client, s8_repos, engine):
     checked(manual(client, s8_repos))
     p = checked(manual(client, s8_repos))
 
@@ -117,23 +123,25 @@ def test_runtime_eval_and_sealed_evidence_miss(client, s8_repos, engine, monkeyp
 
     previous = receipt(p["s8a_receipt_id"])
     assert previous.cache_reused
-    monkeypatch.setenv("BWD_S8_RUNTIME_CONFIG", '{"BWD_OFFLINE_PROFILE":"alternate"}')
-    with TestClient(create_app(), headers={"x-bwd-user": "reviewer"}) as other:
-        p = checked(manual(other, s8_repos))
-        changed = receipt(p["s8a_receipt_id"])
-        assert not changed.cache_reused and "regression" in changed.check_summary_json
+    with Session(engine) as db, db.begin():
+        db.get_one(Skill, "ci-self-healing").runtime_config_json = {
+            "BWD_OFFLINE_PROFILE": "alternate"
+        }
+    p = checked(manual(client, s8_repos))
+    changed = receipt(p["s8a_receipt_id"])
+    assert not changed.cache_reused and "regression" in changed.check_summary_json
     tree = s8_repos.root / GENERIC
     path = tree / "evals/ci-self-healing/sealed/result.json"
     path.write_text(path.read_text() + "\n")
     git(tree, "commit", "-qam", "new sealed capture")
     git(tree, "push", str(s8_repos.root / (GENERIC + ".git")), "HEAD:refs/heads/verified-eval")
-    monkeypatch.setenv("BWD_S8_VERIFIED_EVAL_REF", "refs/heads/verified-eval")
-    with TestClient(create_app(), headers={"x-bwd-user": "reviewer"}) as other:
-        checked_p = checked(manual(other, s8_repos))
-        final = receipt(checked_p["s8a_receipt_id"])
-        assert not final.cache_reused and "regression" in final.check_summary_json
-        for key in ("verified_eval_commit", "sealed_evidence_sha256"):
-            assert final.verified_baseline_json[key] != changed.verified_baseline_json[key]
+    with Session(engine) as db, db.begin():
+        db.get_one(Skill, "ci-self-healing").verified_eval_ref = "refs/heads/verified-eval"
+    checked_p = checked(manual(client, s8_repos))
+    final = receipt(checked_p["s8a_receipt_id"])
+    assert not final.cache_reused and "regression" in final.check_summary_json
+    for key in ("verified_eval_commit", "sealed_evidence_sha256"):
+        assert final.verified_baseline_json[key] != changed.verified_baseline_json[key]
 
 
 def test_multi_repository_candidate_packages_only_checked_commits(client, s8_repos, monkeypatch):
@@ -159,8 +167,8 @@ def test_multi_repository_candidate_packages_only_checked_commits(client, s8_rep
     checked(review(client, knowledge))
     suite = MiniFixtureHarness.run_offline_suite
 
-    def leave_cache(self, tree, sealed, output):
-        result = suite(self, tree, sealed, output)
+    def leave_cache(self, tree, sealed, output, **kwargs):
+        result = suite(self, tree, sealed, output, **kwargs)
         (tree / "skills/ci-self-healing/run-cache.tmp").write_bytes(b"runner scratch")
         return result
 

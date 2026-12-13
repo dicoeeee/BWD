@@ -1,0 +1,4 @@
+BWD_11B_EVIDENCE=/Users/zhujiayi/personal/01_program/02_innersource/BWD/artifacts/acceptance/11b make test PYTEST_ARGS='tests/ticket11b --tb=short'
+cd backend && uv run --locked pytest -q tests/ticket11b --tb=short
+....                                                                     [100%]
+4 passed in 20.45s

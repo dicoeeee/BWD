@@ -1,0 +1,4 @@
+git diff --exit-code 5a1df2d -- backend/src/bwd/domains/kb
+exit=0 (tracked diff empty)
+git ls-files --others --exclude-standard -- backend/src/bwd/domains/kb
+untracked files=0

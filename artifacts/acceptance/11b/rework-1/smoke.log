@@ -1,0 +1,9 @@
+cd backend && uv run --locked pytest -q tests/kb/test_seeded_tool_smoke.py tests/test_demo_seed.py::test_repeat_seed_and_reset_touch_only_managed_main --tb=short -x
+..                                                                       [100%]
+=============================== warnings summary ===============================
+tests/kb/test_seeded_tool_smoke.py::test_seeded_http_smoke
+  /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/workbench/facade.py:334: SADeprecationWarning: The Result.tuples() method is deprecated, Row now behaves like a tuple and can unpack types directly. (deprecated since: 2.1.0)
+    .tuples()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 64.21s (0:01:04)

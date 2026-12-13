@@ -1,0 +1,3 @@
+cd backend && uv run --locked pytest -q tests/workbench/test_review_scope.py tests/workbench/test_weekly.py tests/workbench/test_rework_cohorts.py tests/workbench/test_s7_pipeline.py tests/workbench/test_round2_families.py tests/ticket11a/test_consumers.py tests/ticket11a/test_workbench_scopes.py --tb=short --show-capture=no
+.........................................                                [100%]
+41 passed in 48.55s

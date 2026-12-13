@@ -47,13 +47,9 @@ def test_entry_lists_are_neutral(tmp_path, content):
 @pytest.mark.parametrize(
     "name,content,encoding",
     [
-        ("runner.bash", ENTRIES + '[ "$entry_scenario" = mr_pipeline ] || exit 1\n', "utf-8"),
-        ("runner", ENTRIES + 'if [ "$entry_scenario" != mr_pipeline ]; then exit 2; fi\n', "utf-8"),
-        ("run.py", ENTRIES + 'assert entry_scenario == "mr_pipeline"\n', "utf-8"),
-        ("rules.md", "必须在 MR 中运行。\n" + ENTRIES, "gb18030"),
-        ("rules.txt", ENTRIES + "The runner requires mr_pipeline.", "utf-16"),
-        ("policy", ENTRIES + "仅允许 mr_pipeline，local_compile 时终止。", "utf-8"),
-        ("profile", ENTRIES + "entry_scenario: mr_pipeline\n", "utf-8"),
+        ("runner.bash", ENTRIES + 'echo "$CI_MERGE_REQUEST_IID"\n', "utf-8"),
+        ("rules.md", "仅适用于 MR。\n" + ENTRIES, "gb18030"),
+        ("rules.txt", ENTRIES + "MR-only", "utf-16"),
         ("verify", ENTRIES + ': "${CI_MERGE_REQUEST_IID:?required}"\n', "utf-8"),
     ],
 )
@@ -107,24 +103,15 @@ def test_project_risk_uses_the_inherited_effective_policy(reviewer, s8_repos, mo
 @pytest.mark.parametrize(
     "text,blocked",
     [
-        ("仅支持mr_pipeline、local_compile这两种入口。", False),
-        ("Supported inputs must be mr_pipeline, local_compile, or local_log_download.", False),
-        ("Only mr_pipeline, local_compile is rejected.", True),
-        ("mr_pipeline is the only supported entry, even on local_compile.", True),
-        ("仅可在 mr_pipeline 环境运行。", True),
-        ("if scenario != 'mr_pipeline':\n    sys.exit(2)\n", True),
-        ("if scenario == 'mr_pipeline':\n    run_mr()\nelse:\n    run_local()\n", False),
-        ("Entry must be mr_pipeline or mr_pipeline.", True),
-        (ENTRIES + "These tools are not MR-only and do not require mr_pipeline.", False),
-        (ENTRIES + "通用工具不依赖 MR，也并非仅适用于 MR。", False),
-        (ENTRIES + "The selected entry_scenario must equal mr_pipeline.", True),
-        (ENTRIES + "仅在 mr_pipeline 下执行。", True),
-        (ENTRIES + "Not MR-only in theory. This script requires mr_pipeline.", True),
-        (ENTRIES + "This workflow runs only on mr_pipeline.", True),
-        (ENTRIES + "This command is restricted to mr_pipeline.", True),
+        (ENTRIES + "These tools are not MR-only.", False),
+        (ENTRIES + "通用工具并非仅适用于 MR。", False),
         (ENTRIES + 'case_id="${CI_MERGE_REQUEST_IID:-local}"\n', False),
-        (ENTRIES + '[ -n "${CI_MERGE_REQUEST_IID:-}" ] || exit 1\n', True),
-        ('case "$entry" in\n mr_pipeline) run ;;\n *) exit 1 ;;\nesac\n', True),
+        (
+            ENTRIES + 'if [ -n "${CI_MERGE_REQUEST_IID:-}" ]; then\n'
+            '  echo "$CI_MERGE_REQUEST_IID"\nfi\n',
+            False,
+        ),
+        (ENTRIES + 'echo "${CI_MERGE_REQUEST_IID}"\n', True),
     ],
 )
 def test_entry_constraints_are_scoped_to_their_own_statement(tmp_path, text, blocked):

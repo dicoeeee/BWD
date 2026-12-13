@@ -1,0 +1,28 @@
+cd backend && uv run --locked pytest -q tests/ticket11b/test_rework1.py -k stale_proof --tb=short --show-capture=no
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____________________ test_stale_proof[verified_eval_commit] ____________________
+tests/ticket11b/test_rework1.py:235: in test_stale_proof
+    refused(http,engine,body)
+tests/ticket11b/test_rework1.py:57: in refused
+    assert (response.status_code, trial_count(engine, body["batch_run_id"])) == (409, 0), (
+E   AssertionError: {"skill_id":"ci-self-healing","batch_run_id":"fresh","dataset_version":"ds","is_standard_release":true,"optimization_goal":"efficiency","baseline_snapshot_id":null,"candidate_snapshot_id":"kb-76637bbb59518abf4c5bb06c4479fa4fd5be8dc817e33be1d35b6234a0
+E   assert (200, 2) == (409, 0)
+E     
+E     At index 0 diff: 200 != 409
+E     Use -v to get more diff
+___________________ test_stale_proof[sealed_evidence_sha256] ___________________
+tests/ticket11b/test_rework1.py:235: in test_stale_proof
+    refused(http,engine,body)
+tests/ticket11b/test_rework1.py:57: in refused
+    assert (response.status_code, trial_count(engine, body["batch_run_id"])) == (409, 0), (
+E   AssertionError: {"skill_id":"ci-self-healing","batch_run_id":"fresh","dataset_version":"ds","is_standard_release":true,"optimization_goal":"efficiency","baseline_snapshot_id":null,"candidate_snapshot_id":"kb-76637bbb59518abf4c5bb06c4479fa4fd5be8dc817e33be1d35b6234a0
+E   assert (200, 2) == (409, 0)
+E     
+E     At index 0 diff: 200 != 409
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/ticket11b/test_rework1.py::test_stale_proof[verified_eval_commit]
+FAILED tests/ticket11b/test_rework1.py::test_stale_proof[sealed_evidence_sha256]
+2 failed, 12 deselected in 7.70s
+make: *** [test] Error 1

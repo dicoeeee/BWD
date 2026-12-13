@@ -1,0 +1,69 @@
+cd backend && uv run --locked pytest -q tests/workbench/test_review_scope.py --tb=short
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_______ test_weekly_hides_mixed_survivor_without_dropping_visible_tasks ________
+tests/workbench/test_review_scope.py:34: in test_weekly_hides_mixed_survivor_without_dropping_visible_tasks
+    assert report["top_patterns"] == []
+E   AssertionError: assert [{'skill_id':...'build', ...}] == []
+E     
+E     Left contains one more item: {'skill_id': 'ci-self-healing', 'pattern_id': 'private-survivor', 'title': 'private-survivor', 'primary_category': 'build', ...}
+E     Use -v to get more diff
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-11T04:35:38.368419+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 88278}
+{"time": "2026-12-11T04:35:38.368635+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 88278}
+{"time": "2026-12-11T04:35:38.375871+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 88278}
+{"time": "2026-12-11T04:35:38.446404+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade 0001_phase1_initial -> 0002_multi_skill_and_tiered_eval, Register the original Skill before backfilling its dependent records.", "request_id": "-", "pid": 88278}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade 0001_phase1_initial -> 0002_multi_skill_and_tiered_eval, Register the original Skill before backfilling its dependent records.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-11T04:35:38.703855+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/overview/weekly 200", "request_id": "513e9e05047d47f5b0ea08846a9282d7", "pid": 88278}
+{"time": "2026-12-11T04:35:38.704023+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/overview/weekly?release_id=R1 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 88278}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 GET /api/v1/workbench/overview/weekly 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/overview/weekly?release_id=R1 "HTTP/1.1 200 OK"
+_______________ test_manual_s7_rejects_partial_family[inferred] ________________
+tests/workbench/test_review_scope.py:41: in test_manual_s7_rejects_partial_family
+    assert result.status_code == 404
+E   assert 200 == 404
+E    +  where 200 = <Response [200 OK]>.status_code
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-11T04:35:40.705883+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "6446fc4085554f958ae550d5726bf4fb", "pid": 88278}
+{"time": "2026-12-11T04:35:40.706179+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 88278}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+_______________ test_manual_s7_rejects_partial_family[supplied] ________________
+tests/workbench/test_review_scope.py:41: in test_manual_s7_rejects_partial_family
+    assert result.status_code == 404
+E   assert 200 == 404
+E    +  where 200 = <Response [200 OK]>.status_code
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-11T04:35:42.219677+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "6656de71fe51477dbfd0dd30bc8815f2", "pid": 88278}
+{"time": "2026-12-11T04:35:42.219961+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 88278}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+_________ test_worker_finishes_later_skills_then_reports_all_failures __________
+tests/workbench/test_review_scope.py:54: in test_worker_finishes_later_skills_then_reports_all_failures
+    worker.run_weekly_pipeline.run(WEEK)
+src/bwd/apps/worker/main.py:67: in _run_weekly_pipeline
+    board.run_week(week, skill_id)
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:1139: in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:1143: in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:1202: in _execute_mock_call
+    raise result
+E   ValueError: analysis error
+=========================== short test summary info ============================
+FAILED tests/workbench/test_review_scope.py::test_weekly_hides_mixed_survivor_without_dropping_visible_tasks
+FAILED tests/workbench/test_review_scope.py::test_manual_s7_rejects_partial_family[inferred]
+FAILED tests/workbench/test_review_scope.py::test_manual_s7_rejects_partial_family[supplied]
+FAILED tests/workbench/test_review_scope.py::test_worker_finishes_later_skills_then_reports_all_failures
+4 failed in 5.10s
+make: *** [test] Error 1

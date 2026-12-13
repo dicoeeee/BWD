@@ -16,6 +16,7 @@ from bwd.kernel.models import (
     ProblemPattern,
     SyncCursor,
 )
+from bwd.kernel.skills import DEFAULT_SKILL
 
 _LEGACY_AUTO = re.compile(r"PAT-[0-9a-f]{32}")
 
@@ -37,7 +38,7 @@ def _remove_generated(
     for p in db.scalars(select(ProblemPattern)):
         key = p.pattern_id
         pointers[key] = p.merged_into_pattern_id
-        if key in initial:
+        if key in initial or p.skill_id != DEFAULT_SKILL:
             continue
         signature = (p.primary_category, p.representative_fingerprint, p.attribution_type)
         legacy = _LEGACY_AUTO.fullmatch(key) and (
@@ -104,6 +105,13 @@ def seed_workbench(
     *,
     reset: bool,
 ) -> None:
+    keys = list(
+        db.scalars(
+            select(HealingTask.healing_task_id).where(
+                HealingTask.healing_task_id.in_(keys), HealingTask.skill_id == DEFAULT_SKILL
+            )
+        )
+    )
     query = (
         select(AttributionCard, HealingTask.task_started_at)
         .join(HealingTask)
@@ -114,12 +122,12 @@ def seed_workbench(
     preserved: set[str] = set()
     if reset:
         external_tasks = select(HealingTask.healing_task_id).where(
-            HealingTask.healing_task_id.not_in(keys)
+            HealingTask.skill_id == DEFAULT_SKILL, HealingTask.healing_task_id.not_in(keys)
         )
         demo_only = not db.scalar(select(external_tasks.exists()))
         preserved = _remove_generated(db, keys, pattern_ids, cards, demo_only=demo_only)
         if demo_only:
-            # Restore the pristine analysis horizon only when all production tasks are fixtures.
+            # Restore the horizon when every task for the default Skill is a fixture.
             db.execute(delete(SyncCursor).where(SyncCursor.job_name == ANALYSIS_WEEK_JOB))
     existing = set()
     for card in cards:

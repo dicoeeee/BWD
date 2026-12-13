@@ -1,0 +1,4 @@
+git diff --exit-code 5a1df2d -- backend/src/bwd/ports/platform_a.py
+exit=0 (tracked diff empty)
+git ls-files --others --exclude-standard -- backend/src/bwd/ports/platform_a.py
+untracked files=0

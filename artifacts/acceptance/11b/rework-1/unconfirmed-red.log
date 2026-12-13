@@ -1,0 +1,17 @@
+cd backend && uv run --locked pytest -q tests/ticket11b/test_rework1.py -k unapproved --tb=short --show-capture=no
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_unapproved ________________________________
+tests/ticket11b/test_rework1.py:69: in test_unapproved
+    refused(http, engine, body)
+tests/ticket11b/test_rework1.py:57: in refused
+    assert (response.status_code, trial_count(engine, body["batch_run_id"])) == (409, 0), (
+E   AssertionError: {"code":"VALIDATION_ERROR","message":"Request validation failed","detail":{"errors":[{"loc":["body","policy_migrations",0,"confirmed"],"msg":"Input should be True","type":"literal_error"}]},"request_id":"6304503cd19d4f2cbcbe5af9a7272d15"}
+E   assert (422, 0) == (409, 0)
+E     
+E     At index 0 diff: 422 != 409
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/ticket11b/test_rework1.py::test_unapproved - AssertionError: {"c...
+1 failed, 14 deselected in 5.04s
+make: *** [test] Error 1

@@ -43,13 +43,23 @@ def _resolve(repo: Path, ref: str) -> str:
 
 class LocalBareGit:
     def verified_enterprise_commit(
-        self, skill_repo: str, skill_commit: str, enterprise_repo: str, enterprise_ref: str
+        self,
+        skill_repo: str,
+        skill_commit: str,
+        enterprise_repo: str,
+        enterprise_ref: str,
+        *,
+        skill_id: str | None = None,
+        skill_dir: str | None = None,
     ) -> str:
         return git_worktrees.enterprise_baseline(
             self.clone_or_fetch(skill_repo),
             skill_commit,
             self.clone_or_fetch(enterprise_repo),
             enterprise_ref,
+            skill_id=skill_id,
+            skill_dir=skill_dir,
+            enterprise_repo=enterprise_repo,
         )
 
     def apply_diff(self, tree: Path, diff: str, allowed: Sequence[str]) -> str:

@@ -1,6 +1,6 @@
 import pytest
 from rework11_fixtures import reviewer, s8_repos, snapshot
-from s8_fixtures import CAT, GENERIC, WB, checked, manual, patch, review, verify
+from s8_fixtures import GENERIC, NOTE, WB, checked, manual, patch, review, verify
 from sqlalchemy.orm import Session
 from workbench_fixtures import MONDAY, WEEK, card, pattern, task
 
@@ -33,15 +33,15 @@ def test_repaired_blocked_proposal_can_be_registered_for_release(
         manual(
             reviewer,
             s8_repos,
-            CAT,
+            NOTE,
             repo=GENERIC,
-            change=lambda _: "bad\n",
+            change=lambda _: "MR-only\n",
             pattern_id=source_pattern,
         )
     )
     assert p["status"] == "s8a_blocked"
-    old = (s8_repos.root / GENERIC / CAT).read_text()
-    edited = review(reviewer, p, action="edit", git_diff_text=patch(CAT, old, old + "\n"))
+    old = (s8_repos.root / GENERIC / NOTE).read_text()
+    edited = review(reviewer, p, action="edit", git_diff_text=patch(NOTE, old, old + "\n"))
     p = checked(edited)
     assert p["status"] == "pending_review"
     checked(review(reviewer, p))

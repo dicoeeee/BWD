@@ -41,12 +41,12 @@ _SEVERITY = {
 }
 
 
-def library(db: Session) -> dict[str, ProblemPattern]:
+def library(db: Session, skill_id: str = DEFAULT_SKILL) -> dict[str, ProblemPattern]:
     return {
         p.pattern_id: p
         for p in db.scalars(
             select(ProblemPattern)
-            .where(ProblemPattern.skill_id == DEFAULT_SKILL)
+            .where(ProblemPattern.skill_id == skill_id)
             .order_by(ProblemPattern.pattern_id)
         )
     }
@@ -147,6 +147,8 @@ def assign(
     discover: bool = True,
     catalog_ids: set[str] | None = None,
 ) -> None:
+    if not rows:
+        return
     for row in rows:
         if row.card is not None and row.card.pattern_id and not eligible(row):
             row.card.pattern_id = None
@@ -155,7 +157,7 @@ def assign(
     exact: dict[Signature, dict[str, dict[str, object]]] = defaultdict(dict)
     bound = set()
     declared: dict[tuple[str, str, str], list[ProblemPattern]] = defaultdict(list)
-    allowed = patterns.keys() if catalog_ids is None else catalog_ids
+    allowed = patterns.keys() if catalog_ids is None else patterns.keys() & catalog_ids
     for key in sorted(allowed):
         p = patterns[key]
         declared[
@@ -173,7 +175,7 @@ def assign(
         .ext(distinct_on(*columns))
         .join(HealingTask)
         .where(
-            HealingTask.skill_id == DEFAULT_SKILL,
+            HealingTask.skill_id == rows[0].task.skill_id,
             AttributionCard.pattern_id.in_(patterns),
             or_(
                 HealingTask.signal_tags.contains(["MANIFEST_ERROR"]),
@@ -243,7 +245,7 @@ def assign(
                 continue
             key = pattern_origin(row.key) + "-" + uuid4().hex
             pattern = ProblemPattern(
-                skill_id=DEFAULT_SKILL,
+                skill_id=row.task.skill_id,
                 pattern_id=key,
                 primary_category=card.primary_category,
                 representative_fingerprint=card.error_fingerprint,

@@ -19,7 +19,7 @@ API = "/api/v1/eval"
     "scenario", ["wrong-command", "wrong-fingerprint", "missing-input", "valid"]
 )
 def test_legacy_timestamp_requires_replay_of_exact_migration_baseline(
-    verified_candidate, eval_client, demo_targets, scenario
+    approved_migration, eval_client, demo_targets, scenario
 ):
     engine, store, bucket = demo_targets
     key = "legacy-production"
@@ -48,6 +48,7 @@ def test_legacy_timestamp_requires_replay_of_exact_migration_baseline(
     )
     assert eval_client.post(f"{API}/samples", json=candidate.model_dump(mode="json")).is_success
     release = eval_client.post(f"{API}/datasets/freeze", json={"dataset_version": "ds"}).json()
+    verified_candidate = approved_migration(key)
     if scenario == "missing-input":
         uri = baseline.json()["problem_input_uri"]
         store.remove_object(bucket, urlsplit(uri).path.lstrip("/"))

@@ -1,0 +1,4 @@
+make test PYTEST_ARGS='tests/contracts/test_skill_harness.py'
+cd backend && uv run --locked pytest -q tests/contracts/test_skill_harness.py
+.......                                                                  [100%]
+7 passed in 0.76s

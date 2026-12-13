@@ -1,0 +1,14 @@
+cd backend && uv run --locked pytest -q tests/test_rework1_seed.py -k migration --tb=short --show-capture=no
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________________ test_seed[migration] _____________________________
+tests/test_rework1_seed.py:66: in test_seed
+    assert (
+E   AssertionError: assert [] == [('demo-tier-...oject', 1, 2)]
+E     
+E     Right contains one more item: ('demo-tier-alpha-project', 1, 2)
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/test_rework1_seed.py::test_seed[migration] - AssertionError: ass...
+1 failed, 5 deselected in 15.93s
+make: *** [test] Error 1

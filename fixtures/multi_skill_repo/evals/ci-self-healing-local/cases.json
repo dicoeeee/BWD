@@ -1,0 +1,12 @@
+[
+  {
+    "entry": "local_compile",
+    "log": "$ mvn verify\n[ERROR] Fatal error compiling: release version 17 not supported\n",
+    "category": "toolchain_mismatch"
+  },
+  {
+    "entry": "local_log_download",
+    "log": "[downloaded build-output.log]\n[ERROR] Fatal error compiling: release version 17 not supported\n",
+    "category": "toolchain_mismatch"
+  }
+]

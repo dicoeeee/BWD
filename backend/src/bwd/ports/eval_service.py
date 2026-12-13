@@ -7,6 +7,7 @@ from pydantic import AliasChoices, ConfigDict, Field, field_validator, model_val
 
 from bwd.kernel.dtos import HostVerificationReceipt, Sha256
 from bwd.kernel.enums import (
+    EntryScenario,
     EvalArm,
     EvalExecutionStatus,
     EvalFailureClass,
@@ -15,6 +16,7 @@ from bwd.kernel.enums import (
     EvalVerdict,
     FakeFixRuleCode,
     FakeFixState,
+    SampleTier,
 )
 from bwd.kernel.errors import ConflictError
 from bwd.ports.common import Identifier, JsonObject, Record, TokenUsage
@@ -41,6 +43,19 @@ from bwd.ports.eval_authoring import (
 class SampleRef(Record):
     sample_id: Identifier
     sample_version: int = Field(ge=1)
+
+
+class SampleRouting(SampleRef):
+    """Immutable version coordinates used for Skill eligibility."""
+
+    entry_scenario: EntryScenario
+    sample_tier: SampleTier
+    product_id: Identifier
+    project_id: Identifier | None
+    repo_id: Identifier | None
+    language: Identifier
+    build_tool: Identifier
+    is_must_pass: bool
 
 
 class SampleReproResult(SampleRef):
@@ -268,6 +283,10 @@ class EvalRunStatusResponse(Record):
 
 
 class EvalServicePort(Protocol):
+    def list_sample_routing(self, refs: tuple[SampleRef, ...] | None = None) -> list[SampleRouting]:
+        """Project routing coordinates for active heads, or for exactly the supplied versions."""
+        ...
+
     def query_samples(self, request: SampleTagQueryRequest) -> SampleTagQueryResponse: ...
     def get_dataset_release(self, dataset_version: str) -> DatasetReleaseRecord: ...
     def upsert_sample(

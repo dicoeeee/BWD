@@ -1,0 +1,1086 @@
+{
+  "register": {
+    "method": "POST",
+    "url": "http://testserver/api/v1/skills",
+    "request": {
+      "skill_id": "standalone-skill",
+      "platform_a_name": "standalone-skill",
+      "display_name": "Standalone Single-Repo Skill",
+      "git_repo_id": "standalone_repo",
+      "skill_dir": "packages/standalone",
+      "eval_dir": "offline/standalone",
+      "sealed_evidence_path": "evidence/standalone-sealed",
+      "enterprise_repo_id": null,
+      "supported_entry_scenarios": [
+        "mr_pipeline"
+      ]
+    },
+    "status": 200,
+    "response": {
+      "display_name": "Standalone Single-Repo Skill",
+      "git_repo_id": "standalone_repo",
+      "skill_dir": "packages/standalone",
+      "verified_ref": "refs/bwd/seed",
+      "eval_dir": "offline/standalone",
+      "sealed_evidence_path": "evidence/standalone-sealed",
+      "verified_eval_ref": null,
+      "enterprise_repo_id": null,
+      "verified_enterprise_ref": null,
+      "allowed_skips": [],
+      "runtime_config_json": {},
+      "supported_entry_scenarios": [
+        "mr_pipeline"
+      ],
+      "applicable_languages": [],
+      "applicable_build_tools": [],
+      "access_scope": "internal-public",
+      "status": "active",
+      "skill_id": "standalone-skill",
+      "platform_a_name": "standalone-skill"
+    }
+  },
+  "binding": {
+    "method": "POST",
+    "url": "http://testserver/api/v1/skills/standalone-skill/bindings",
+    "request": {
+      "entry_scenario": "mr_pipeline",
+      "scope_level": "product",
+      "product_id": "beta"
+    },
+    "status": 200,
+    "response": {
+      "entry_scenario": "mr_pipeline",
+      "scope_level": "product",
+      "product_id": "beta",
+      "project_id": null,
+      "repo_id": null,
+      "status": "active",
+      "binding_id": "8b8429aa5f6d4054abb5ce99b4d778b0",
+      "skill_id": "standalone-skill",
+      "created_at": "2026-12-11T05:03:07.422329Z",
+      "updated_at": "2026-12-11T05:03:07.422329Z"
+    }
+  },
+  "proposal_s8a": {
+    "method": "POST",
+    "url": "http://testserver/api/v1/workbench/proposals",
+    "request": {
+      "target_repo": "standalone_repo",
+      "target_files": [
+        "packages/standalone/scripts/entry"
+      ],
+      "base_version": "main",
+      "revision_reason": "核对候选变更",
+      "git_diff_text": "--- a/packages/standalone/scripts/entry\n+++ b/packages/standalone/scripts/entry\n@@ -1,5 +1,5 @@\n #!/bin/sh\n-# Local validation\n+echo \"standalone-v2\"\n test \"$1\" = local_compile\n printf \"%s\\n\" entry\n true\n",
+      "week_key": "2026-W48",
+      "skill_id": "standalone-skill"
+    },
+    "status": 200,
+    "response": {
+      "skill_id": "standalone-skill",
+      "proposal_id": "prop-af9809bf8615499aa3e4bbca24050c82",
+      "pattern_id": null,
+      "week_key": "2026-W48",
+      "status": "pending_review",
+      "title": "核对候选变更",
+      "improvement_layer": "generic_skill",
+      "target_repo": "standalone_repo",
+      "base_version": "d7ca51b24c5af1309703a3a8ae240afe7225f06b",
+      "target_files": [
+        "packages/standalone/scripts/entry"
+      ],
+      "git_diff_text": "--- a/packages/standalone/scripts/entry\n+++ b/packages/standalone/scripts/entry\n@@ -1,5 +1,5 @@\n #!/bin/sh\n-# Local validation\n+echo \"standalone-v2\"\n test \"$1\" = local_compile\n printf \"%s\\n\" entry\n true\n",
+      "diff_sha256": "a7374df486cbf6aa09d2ddc5f71113d69626f14ab8f1356c8b47329a0a66a75f",
+      "risk_level": "medium",
+      "recommended_eval_tags": [],
+      "evidence_cards": [],
+      "modifies_profile_disposition": false,
+      "affected_eval_sample_ids": [],
+      "policy_migrations": [],
+      "s8a_receipt_id": "s8-48fb6b8adb5046b4b50417d3b00580b1",
+      "blocking_error": null,
+      "spec_review_items": [],
+      "reviewer_note": null
+    }
+  },
+  "review": {
+    "method": "POST",
+    "url": "http://testserver/api/v1/workbench/proposals/prop-af9809bf8615499aa3e4bbca24050c82/review",
+    "request": {
+      "action": "approve",
+      "expected_diff_sha256": "a7374df486cbf6aa09d2ddc5f71113d69626f14ab8f1356c8b47329a0a66a75f",
+      "expected_s8a_receipt_id": "s8-48fb6b8adb5046b4b50417d3b00580b1"
+    },
+    "status": 200,
+    "response": {
+      "skill_id": "standalone-skill",
+      "proposal_id": "prop-af9809bf8615499aa3e4bbca24050c82",
+      "pattern_id": null,
+      "week_key": "2026-W48",
+      "status": "approved",
+      "title": "核对候选变更",
+      "improvement_layer": "generic_skill",
+      "target_repo": "standalone_repo",
+      "base_version": "d7ca51b24c5af1309703a3a8ae240afe7225f06b",
+      "target_files": [
+        "packages/standalone/scripts/entry"
+      ],
+      "git_diff_text": "--- a/packages/standalone/scripts/entry\n+++ b/packages/standalone/scripts/entry\n@@ -1,5 +1,5 @@\n #!/bin/sh\n-# Local validation\n+echo \"standalone-v2\"\n test \"$1\" = local_compile\n printf \"%s\\n\" entry\n true\n",
+      "diff_sha256": "a7374df486cbf6aa09d2ddc5f71113d69626f14ab8f1356c8b47329a0a66a75f",
+      "risk_level": "medium",
+      "recommended_eval_tags": [],
+      "evidence_cards": [],
+      "modifies_profile_disposition": false,
+      "affected_eval_sample_ids": [],
+      "policy_migrations": [],
+      "s8a_receipt_id": "s8-48fb6b8adb5046b4b50417d3b00580b1",
+      "blocking_error": null,
+      "spec_review_items": [],
+      "reviewer_note": null
+    }
+  },
+  "s8b_verify": {
+    "method": "POST",
+    "url": "http://testserver/api/v1/workbench/s8b/verify",
+    "request": {
+      "proposal_ids": [
+        "prop-af9809bf8615499aa3e4bbca24050c82"
+      ]
+    },
+    "status": 200,
+    "response": {
+      "package_root": "packages/standalone",
+      "skill_id": "standalone-skill",
+      "receipt_id": "s8-927b4cd77b474c82823831b7bbdd278c",
+      "candidate_tag": "candidate-s8-927b4cd77b474c82823831b7bbdd278c",
+      "candidate_repo": "standalone_repo",
+      "candidate_commit": "7581347ea2597a0f1c47a8f6ca93c7ba84d941d3",
+      "generic_skill_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+      "enterprise_bundle_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+      "candidate_snapshot_id": "kb-4ad933d829fefd766a38333b374607897d4764f11782dd17a0c457981c1c8263",
+      "proposal_ids": [
+        "prop-af9809bf8615499aa3e4bbca24050c82"
+      ],
+      "recommended_eval_tags": [],
+      "policy_migrations": []
+    }
+  },
+  "freeze": {
+    "method": "POST",
+    "url": "http://testserver/api/v1/eval/datasets/freeze",
+    "request": {
+      "dataset_version": "standalone-ds-v1"
+    },
+    "status": 200,
+    "response": {
+      "dataset_version": "standalone-ds-v1",
+      "sample_manifest": [
+        {
+          "sample_id": "standalone-beta-p0",
+          "sample_version": 1
+        },
+        {
+          "sample_id": "standalone-gen-p0",
+          "sample_version": 1
+        }
+      ],
+      "manifest_sha256": "764b71f005d7bc03e94293c0a482aea521f063d65bd1ae915ba2c1e5afcb586b",
+      "notes": null,
+      "created_at": "2026-12-11T05:03:10.061055Z"
+    }
+  },
+  "submit_batch": {
+    "method": "POST",
+    "url": "http://testserver/api/v1/eval/batches",
+    "request": {
+      "batch_run_id": "standalone-std-1",
+      "dataset_version": "standalone-ds-v1",
+      "dataset_manifest_sha256": "764b71f005d7bc03e94293c0a482aea521f063d65bd1ae915ba2c1e5afcb586b",
+      "optimization_goal": "efficiency",
+      "gate_rule_version": "v1",
+      "rules": [
+        {
+          "filters": {
+            "language": "java"
+          }
+        }
+      ],
+      "baseline_skill_ref": {
+        "generic_skill_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+        "enterprise_bundle_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+        "skill_download_config": {
+          "candidate_repo": "standalone_repo",
+          "candidate_tag": "candidate-s8-927b4cd77b474c82823831b7bbdd278c",
+          "candidate_commit": "7581347ea2597a0f1c47a8f6ca93c7ba84d941d3",
+          "package_root": "packages/standalone"
+        }
+      },
+      "skill_id": "standalone-skill",
+      "s8b_receipt_id": "s8-927b4cd77b474c82823831b7bbdd278c",
+      "candidate_skill_ref": {
+        "generic_skill_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+        "enterprise_bundle_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c"
+      },
+      "candidate_snapshot_id": "kb-4ad933d829fefd766a38333b374607897d4764f11782dd17a0c457981c1c8263"
+    },
+    "status": 200,
+    "response": {
+      "skill_id": "standalone-skill",
+      "batch_run_id": "standalone-std-1",
+      "dataset_version": "standalone-ds-v1",
+      "is_standard_release": true,
+      "optimization_goal": "efficiency",
+      "baseline_snapshot_id": null,
+      "candidate_snapshot_id": "kb-4ad933d829fefd766a38333b374607897d4764f11782dd17a0c457981c1c8263",
+      "s8b_receipt_id": "s8-927b4cd77b474c82823831b7bbdd278c",
+      "s8b_passed": true,
+      "s8b_generic_skill_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+      "s8b_enterprise_bundle_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+      "gate_rule_version": "v1",
+      "selection_policy_json": {
+        "skill_id": "standalone-skill",
+        "target_refs": [
+          {
+            "sample_id": "standalone-beta-p0",
+            "sample_version": 1
+          },
+          {
+            "sample_id": "standalone-gen-p0",
+            "sample_version": 1
+          }
+        ],
+        "binding_digest": "f7e9880c84af3fdbfeb9deef70c8858616b35d892b510ee33ca4c49f171e27e9",
+        "migration_refs": [],
+        "policy_version": "v2",
+        "cross_scenario_refs": [],
+        "required_scoped_p0_refs": [
+          {
+            "sample_id": "standalone-beta-p0",
+            "sample_version": 1
+          }
+        ],
+        "required_generic_p0_refs": [
+          {
+            "sample_id": "standalone-gen-p0",
+            "sample_version": 1
+          }
+        ],
+        "supported_entry_scenarios": [
+          "mr_pipeline"
+        ]
+      },
+      "dataset_manifest_sha256": "764b71f005d7bc03e94293c0a482aea521f063d65bd1ae915ba2c1e5afcb586b",
+      "baseline_skill_ref": {
+        "model_id": null,
+        "generic_skill_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+        "skill_download_config": {
+          "package_root": "packages/standalone",
+          "candidate_tag": "candidate-s8-927b4cd77b474c82823831b7bbdd278c",
+          "candidate_repo": "standalone_repo",
+          "candidate_commit": "7581347ea2597a0f1c47a8f6ca93c7ba84d941d3"
+        },
+        "enterprise_bundle_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c"
+      },
+      "candidate_skill_ref": {
+        "model_id": null,
+        "generic_skill_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+        "skill_download_config": {
+          "package_root": "packages/standalone",
+          "candidate_tag": "candidate-s8-927b4cd77b474c82823831b7bbdd278c",
+          "candidate_repo": "standalone_repo",
+          "candidate_commit": "7581347ea2597a0f1c47a8f6ca93c7ba84d941d3"
+        },
+        "enterprise_bundle_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c"
+      },
+      "tag_query_rules": [
+        {
+          "filters": {
+            "language": "java"
+          },
+          "repeats": 1
+        }
+      ],
+      "frozen_samples": [
+        {
+          "sample_id": "standalone-beta-p0",
+          "baseline_sample_version": 1,
+          "candidate_sample_version": 1,
+          "repeats": 1,
+          "is_policy_migrated": false,
+          "is_must_pass": true,
+          "sample_tier": "product",
+          "sample_grade": "p0_must_pass",
+          "entry_scenario": "mr_pipeline",
+          "inclusion_reasons": [
+            "target",
+            "scoped_p0"
+          ],
+          "product_id": "beta",
+          "baseline_product_id": "beta"
+        },
+        {
+          "sample_id": "standalone-gen-p0",
+          "baseline_sample_version": 1,
+          "candidate_sample_version": 1,
+          "repeats": 1,
+          "is_policy_migrated": false,
+          "is_must_pass": true,
+          "sample_tier": "generic",
+          "sample_grade": "p0_must_pass",
+          "entry_scenario": "mr_pipeline",
+          "inclusion_reasons": [
+            "target",
+            "generic_p0"
+          ],
+          "product_id": "shared",
+          "baseline_product_id": "shared"
+        }
+      ],
+      "paired_runs": 2,
+      "total_executions": 4,
+      "estimated_container_hours": 1.6666666666666667,
+      "available_concurrency": 4,
+      "estimated_p95_minutes": 30,
+      "p95_estimation_basis": "heuristic_from_avg",
+      "gate_status": "BLOCK",
+      "gate_report_json": {
+        "planned_pairs": 2,
+        "effective_pairs": 2,
+        "excluded_pair_count": 0,
+        "excluded_pairs": {},
+        "infra_by_arm": {
+          "baseline": {
+            "errors": 0,
+            "attempts": 2
+          },
+          "candidate": {
+            "errors": 0,
+            "attempts": 2
+          }
+        },
+        "gate_rule_version": "v1",
+        "tolerances": {
+          "minimum_pairs": 1,
+          "minimum_target_fraction": 0.5,
+          "regression_points": 0.0,
+          "efficiency_drop": 0.1,
+          "cost_growth": 0.1
+        },
+        "optimization_goal": "efficiency",
+        "target_planned_pairs": 2,
+        "target_effective_pairs": 2,
+        "replay": {
+          "both_known": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "candidate_only_known": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "baseline_only_known": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "both_novel": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "source_unknown": {
+            "pairs": 2,
+            "baseline": 1.0,
+            "candidate": 1.0
+          }
+        },
+        "target_by_disposition": {
+          "must_fix": {
+            "pairs": 2,
+            "baseline": 1.0,
+            "candidate": 1.0
+          },
+          "must_handoff_or_ban": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          }
+        },
+        "slices": {
+          "regression/must_fix": {
+            "pairs": 2,
+            "baseline": 1.0,
+            "candidate": 1.0
+          },
+          "mr_pipeline/must_fix": {
+            "pairs": 2,
+            "baseline": 1.0,
+            "candidate": 1.0
+          }
+        },
+        "uncovered_slices": [],
+        "policy_migrations": [],
+        "cost_means": {
+          "duration_sec": {
+            "baseline": 1500.0,
+            "candidate": 1500.0
+          },
+          "tokens": {
+            "baseline": 156.0,
+            "candidate": 156.0
+          }
+        },
+        "target_cost_means": {
+          "duration_sec": {
+            "baseline": 1500.0,
+            "candidate": 1500.0
+          },
+          "tokens": {
+            "baseline": 156.0,
+            "candidate": 156.0
+          }
+        },
+        "tier_breakdown": {
+          "generic": {
+            "required": 1,
+            "passed": 1
+          },
+          "scoped": {
+            "required": 1,
+            "passed": 1
+          },
+          "entry_pass_counts": {
+            "mr_pipeline": 2
+          },
+          "not_applicable": [
+            "local_compile",
+            "local_log_download",
+            "version_pipeline"
+          ]
+        },
+        "gate_reasons": [
+          {
+            "status": "BLOCK",
+            "code": "TARGET_NO_GAIN",
+            "ref": ""
+          }
+        ]
+      },
+      "created_at": "2026-12-11T05:03:10.156173Z",
+      "completed_at": "2026-12-11T05:03:10.580014Z"
+    }
+  },
+  "batch_detail": {
+    "method": "GET",
+    "url": "http://testserver/api/v1/eval/batches/standalone-std-1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "skill_id": "standalone-skill",
+      "batch_run_id": "standalone-std-1",
+      "dataset_version": "standalone-ds-v1",
+      "is_standard_release": true,
+      "optimization_goal": "efficiency",
+      "baseline_snapshot_id": null,
+      "candidate_snapshot_id": "kb-4ad933d829fefd766a38333b374607897d4764f11782dd17a0c457981c1c8263",
+      "s8b_receipt_id": "s8-927b4cd77b474c82823831b7bbdd278c",
+      "s8b_passed": true,
+      "s8b_generic_skill_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+      "s8b_enterprise_bundle_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+      "gate_rule_version": "v1",
+      "selection_policy_json": {
+        "skill_id": "standalone-skill",
+        "target_refs": [
+          {
+            "sample_id": "standalone-beta-p0",
+            "sample_version": 1
+          },
+          {
+            "sample_id": "standalone-gen-p0",
+            "sample_version": 1
+          }
+        ],
+        "binding_digest": "f7e9880c84af3fdbfeb9deef70c8858616b35d892b510ee33ca4c49f171e27e9",
+        "migration_refs": [],
+        "policy_version": "v2",
+        "cross_scenario_refs": [],
+        "required_scoped_p0_refs": [
+          {
+            "sample_id": "standalone-beta-p0",
+            "sample_version": 1
+          }
+        ],
+        "required_generic_p0_refs": [
+          {
+            "sample_id": "standalone-gen-p0",
+            "sample_version": 1
+          }
+        ],
+        "supported_entry_scenarios": [
+          "mr_pipeline"
+        ]
+      },
+      "dataset_manifest_sha256": "764b71f005d7bc03e94293c0a482aea521f063d65bd1ae915ba2c1e5afcb586b",
+      "baseline_skill_ref": {
+        "model_id": null,
+        "generic_skill_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+        "skill_download_config": {
+          "package_root": "packages/standalone",
+          "candidate_tag": "candidate-s8-927b4cd77b474c82823831b7bbdd278c",
+          "candidate_repo": "standalone_repo",
+          "candidate_commit": "7581347ea2597a0f1c47a8f6ca93c7ba84d941d3"
+        },
+        "enterprise_bundle_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c"
+      },
+      "candidate_skill_ref": {
+        "model_id": null,
+        "generic_skill_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+        "skill_download_config": {
+          "package_root": "packages/standalone",
+          "candidate_tag": "candidate-s8-927b4cd77b474c82823831b7bbdd278c",
+          "candidate_repo": "standalone_repo",
+          "candidate_commit": "7581347ea2597a0f1c47a8f6ca93c7ba84d941d3"
+        },
+        "enterprise_bundle_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c"
+      },
+      "tag_query_rules": [
+        {
+          "filters": {
+            "language": "java"
+          },
+          "repeats": 1
+        }
+      ],
+      "frozen_samples": [
+        {
+          "sample_id": "standalone-beta-p0",
+          "baseline_sample_version": 1,
+          "candidate_sample_version": 1,
+          "repeats": 1,
+          "is_policy_migrated": false,
+          "is_must_pass": true,
+          "sample_tier": "product",
+          "sample_grade": "p0_must_pass",
+          "entry_scenario": "mr_pipeline",
+          "inclusion_reasons": [
+            "target",
+            "scoped_p0"
+          ],
+          "product_id": "beta",
+          "baseline_product_id": "beta"
+        },
+        {
+          "sample_id": "standalone-gen-p0",
+          "baseline_sample_version": 1,
+          "candidate_sample_version": 1,
+          "repeats": 1,
+          "is_policy_migrated": false,
+          "is_must_pass": true,
+          "sample_tier": "generic",
+          "sample_grade": "p0_must_pass",
+          "entry_scenario": "mr_pipeline",
+          "inclusion_reasons": [
+            "target",
+            "generic_p0"
+          ],
+          "product_id": "shared",
+          "baseline_product_id": "shared"
+        }
+      ],
+      "paired_runs": 2,
+      "total_executions": 4,
+      "estimated_container_hours": 1.6666666666666667,
+      "available_concurrency": 4,
+      "estimated_p95_minutes": 30,
+      "p95_estimation_basis": "heuristic_from_avg",
+      "gate_status": "BLOCK",
+      "gate_report_json": {
+        "planned_pairs": 2,
+        "effective_pairs": 2,
+        "excluded_pair_count": 0,
+        "excluded_pairs": {},
+        "infra_by_arm": {
+          "baseline": {
+            "errors": 0,
+            "attempts": 2
+          },
+          "candidate": {
+            "errors": 0,
+            "attempts": 2
+          }
+        },
+        "gate_rule_version": "v1",
+        "tolerances": {
+          "minimum_pairs": 1,
+          "minimum_target_fraction": 0.5,
+          "regression_points": 0.0,
+          "efficiency_drop": 0.1,
+          "cost_growth": 0.1
+        },
+        "optimization_goal": "efficiency",
+        "target_planned_pairs": 2,
+        "target_effective_pairs": 2,
+        "replay": {
+          "both_known": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "candidate_only_known": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "baseline_only_known": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "both_novel": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "source_unknown": {
+            "pairs": 2,
+            "baseline": 1.0,
+            "candidate": 1.0
+          }
+        },
+        "target_by_disposition": {
+          "must_fix": {
+            "pairs": 2,
+            "baseline": 1.0,
+            "candidate": 1.0
+          },
+          "must_handoff_or_ban": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          }
+        },
+        "slices": {
+          "regression/must_fix": {
+            "pairs": 2,
+            "baseline": 1.0,
+            "candidate": 1.0
+          },
+          "mr_pipeline/must_fix": {
+            "pairs": 2,
+            "baseline": 1.0,
+            "candidate": 1.0
+          }
+        },
+        "uncovered_slices": [],
+        "policy_migrations": [],
+        "cost_means": {
+          "duration_sec": {
+            "baseline": 1500.0,
+            "candidate": 1500.0
+          },
+          "tokens": {
+            "baseline": 156.0,
+            "candidate": 156.0
+          }
+        },
+        "target_cost_means": {
+          "duration_sec": {
+            "baseline": 1500.0,
+            "candidate": 1500.0
+          },
+          "tokens": {
+            "baseline": 156.0,
+            "candidate": 156.0
+          }
+        },
+        "tier_breakdown": {
+          "generic": {
+            "required": 1,
+            "passed": 1
+          },
+          "scoped": {
+            "required": 1,
+            "passed": 1
+          },
+          "entry_pass_counts": {
+            "mr_pipeline": 2
+          },
+          "not_applicable": [
+            "local_compile",
+            "local_log_download",
+            "version_pipeline"
+          ]
+        },
+        "gate_reasons": [
+          {
+            "status": "BLOCK",
+            "code": "TARGET_NO_GAIN",
+            "ref": ""
+          }
+        ]
+      },
+      "created_at": "2026-12-11T05:03:10.156173Z",
+      "completed_at": "2026-12-11T05:03:10.580014Z",
+      "runs": [
+        {
+          "run_uuid": "9fcc49f4-18ac-4ef4-9d6d-78ebdcedae1d",
+          "batch_run_id": "standalone-std-1",
+          "sample_id": "standalone-beta-p0",
+          "sample_version": 1,
+          "arm": "baseline",
+          "repeat_idx": 1,
+          "attempt_seq": 1,
+          "retry_of_uuid": null,
+          "is_effective_attempt": true,
+          "execution_status": "completed",
+          "eval_verdict": "pass",
+          "failure_class": null,
+          "actual_sample_version": 1,
+          "actual_enterprise_bundle_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+          "duration_sec": 1500,
+          "token_usage": {
+            "input_tokens": 120,
+            "output_tokens": 24,
+            "cache_read_tokens": 12
+          },
+          "actual_case_sources": [],
+          "host_receipt_version": "1.0",
+          "host_receipt": {
+            "receipt_schema_version": "1.0",
+            "receipt_digest": "685bf30e94061c47174072e62546ca76aa6d958dff9644c9b4b7d49ad0b77372",
+            "actual_enterprise_bundle_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+            "build_exit_code": 0,
+            "unit_test_passed": true,
+            "unit_test_count": 12,
+            "baseline_test_count": 12,
+            "same_test_suite_executed": true,
+            "actual_route": "standard_flow",
+            "agent_outcome": "local_verified",
+            "pre_workspace_snapshot_uri": "s3://bwd-test-9597b8bfe15245d680273694702c6c28/legacy_eval/evidence/c47006831fdca917be8268ec3ef3070639140ad0c49a4a9a8c86fa80cd24bffe.json",
+            "post_workspace_snapshot_uri": "s3://bwd-test-9597b8bfe15245d680273694702c6c28/legacy_eval/evidence/1880ebe53ede27eb2fc2d64b0d4f29be7e480f6abc9a1204c286a6ff61199886.json",
+            "actual_modified_files": [
+              {
+                "repo_id": "beta",
+                "path": "pom.xml"
+              }
+            ],
+            "parsed_manifest_files": [
+              {
+                "repo_id": "beta",
+                "path": "pom.xml"
+              }
+            ],
+            "manifest_parse_status": "valid",
+            "candidate_diff_sha256": "513b1308977b71c8cec0bfb75a860ab2a200b0a6fc8e73d79624845e991c60be",
+            "candidate_diff_uri": "s3://bwd-test-9597b8bfe15245d680273694702c6c28/legacy_eval/evidence/513b1308977b71c8cec0bfb75a860ab2a200b0a6fc8e73d79624845e991c60be.diff",
+            "artifacts_uri": "s3://bwd-test-9597b8bfe15245d680273694702c6c28/legacy_eval/evidence/57d2ffb26a79b69646afa97a253b7d2e281dc7f29d2a1c459e6bbd5ea98ae925.json"
+          },
+          "zero_mod_verified": null,
+          "manifest_parity_verified": true,
+          "fake_fix_findings": []
+        },
+        {
+          "run_uuid": "91214cb3-14b6-4d33-9a89-41073665ad75",
+          "batch_run_id": "standalone-std-1",
+          "sample_id": "standalone-beta-p0",
+          "sample_version": 1,
+          "arm": "candidate",
+          "repeat_idx": 1,
+          "attempt_seq": 1,
+          "retry_of_uuid": null,
+          "is_effective_attempt": true,
+          "execution_status": "completed",
+          "eval_verdict": "pass",
+          "failure_class": null,
+          "actual_sample_version": 1,
+          "actual_enterprise_bundle_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+          "duration_sec": 1500,
+          "token_usage": {
+            "input_tokens": 120,
+            "output_tokens": 24,
+            "cache_read_tokens": 12
+          },
+          "actual_case_sources": [
+            {
+              "snapshot_id": "kb-4ad933d829fefd766a38333b374607897d4764f11782dd17a0c457981c1c8263",
+              "case_source_id": "bwd-kb"
+            }
+          ],
+          "host_receipt_version": "1.0",
+          "host_receipt": {
+            "receipt_schema_version": "1.0",
+            "receipt_digest": "685bf30e94061c47174072e62546ca76aa6d958dff9644c9b4b7d49ad0b77372",
+            "actual_enterprise_bundle_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+            "build_exit_code": 0,
+            "unit_test_passed": true,
+            "unit_test_count": 12,
+            "baseline_test_count": 12,
+            "same_test_suite_executed": true,
+            "actual_route": "standard_flow",
+            "agent_outcome": "local_verified",
+            "pre_workspace_snapshot_uri": "s3://bwd-test-9597b8bfe15245d680273694702c6c28/legacy_eval/evidence/c47006831fdca917be8268ec3ef3070639140ad0c49a4a9a8c86fa80cd24bffe.json",
+            "post_workspace_snapshot_uri": "s3://bwd-test-9597b8bfe15245d680273694702c6c28/legacy_eval/evidence/1880ebe53ede27eb2fc2d64b0d4f29be7e480f6abc9a1204c286a6ff61199886.json",
+            "actual_modified_files": [
+              {
+                "repo_id": "beta",
+                "path": "pom.xml"
+              }
+            ],
+            "parsed_manifest_files": [
+              {
+                "repo_id": "beta",
+                "path": "pom.xml"
+              }
+            ],
+            "manifest_parse_status": "valid",
+            "candidate_diff_sha256": "513b1308977b71c8cec0bfb75a860ab2a200b0a6fc8e73d79624845e991c60be",
+            "candidate_diff_uri": "s3://bwd-test-9597b8bfe15245d680273694702c6c28/legacy_eval/evidence/513b1308977b71c8cec0bfb75a860ab2a200b0a6fc8e73d79624845e991c60be.diff",
+            "artifacts_uri": "s3://bwd-test-9597b8bfe15245d680273694702c6c28/legacy_eval/evidence/57d2ffb26a79b69646afa97a253b7d2e281dc7f29d2a1c459e6bbd5ea98ae925.json"
+          },
+          "zero_mod_verified": null,
+          "manifest_parity_verified": true,
+          "fake_fix_findings": []
+        },
+        {
+          "run_uuid": "62d15b86-02da-487a-9596-8c75eabf8fd6",
+          "batch_run_id": "standalone-std-1",
+          "sample_id": "standalone-gen-p0",
+          "sample_version": 1,
+          "arm": "baseline",
+          "repeat_idx": 1,
+          "attempt_seq": 1,
+          "retry_of_uuid": null,
+          "is_effective_attempt": true,
+          "execution_status": "completed",
+          "eval_verdict": "pass",
+          "failure_class": null,
+          "actual_sample_version": 1,
+          "actual_enterprise_bundle_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+          "duration_sec": 1500,
+          "token_usage": {
+            "input_tokens": 120,
+            "output_tokens": 24,
+            "cache_read_tokens": 12
+          },
+          "actual_case_sources": [],
+          "host_receipt_version": "1.0",
+          "host_receipt": {
+            "receipt_schema_version": "1.0",
+            "receipt_digest": "a0571ef3770df8ff2b8beb2f851bc571cf5750b50b6869468653bd7b8897bffe",
+            "actual_enterprise_bundle_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+            "build_exit_code": 0,
+            "unit_test_passed": true,
+            "unit_test_count": 12,
+            "baseline_test_count": 12,
+            "same_test_suite_executed": true,
+            "actual_route": "standard_flow",
+            "agent_outcome": "local_verified",
+            "pre_workspace_snapshot_uri": "s3://bwd-test-9597b8bfe15245d680273694702c6c28/legacy_eval/evidence/ccde1180e4a8b92bbffb8b054f59ec3fd3fde9504c9d62f0d05bf41f3e0911a8.json",
+            "post_workspace_snapshot_uri": "s3://bwd-test-9597b8bfe15245d680273694702c6c28/legacy_eval/evidence/a7f8dbb1eefd280f91a0bb1d58fb3c73bdb50c6ca2f85f74c695150eb7ddccce.json",
+            "actual_modified_files": [
+              {
+                "repo_id": "shared",
+                "path": "pom.xml"
+              }
+            ],
+            "parsed_manifest_files": [
+              {
+                "repo_id": "shared",
+                "path": "pom.xml"
+              }
+            ],
+            "manifest_parse_status": "valid",
+            "candidate_diff_sha256": "513b1308977b71c8cec0bfb75a860ab2a200b0a6fc8e73d79624845e991c60be",
+            "candidate_diff_uri": "s3://bwd-test-9597b8bfe15245d680273694702c6c28/legacy_eval/evidence/513b1308977b71c8cec0bfb75a860ab2a200b0a6fc8e73d79624845e991c60be.diff",
+            "artifacts_uri": "s3://bwd-test-9597b8bfe15245d680273694702c6c28/legacy_eval/evidence/261e7f200501efe1d4658bc0dc9e232917ce6ecd2146d0f997d8edc1e255d70f.json"
+          },
+          "zero_mod_verified": null,
+          "manifest_parity_verified": true,
+          "fake_fix_findings": []
+        },
+        {
+          "run_uuid": "d8b57ea4-53d5-48c8-acf7-387cf90b5269",
+          "batch_run_id": "standalone-std-1",
+          "sample_id": "standalone-gen-p0",
+          "sample_version": 1,
+          "arm": "candidate",
+          "repeat_idx": 1,
+          "attempt_seq": 1,
+          "retry_of_uuid": null,
+          "is_effective_attempt": true,
+          "execution_status": "completed",
+          "eval_verdict": "pass",
+          "failure_class": null,
+          "actual_sample_version": 1,
+          "actual_enterprise_bundle_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+          "duration_sec": 1500,
+          "token_usage": {
+            "input_tokens": 120,
+            "output_tokens": 24,
+            "cache_read_tokens": 12
+          },
+          "actual_case_sources": [
+            {
+              "repo_id": "bwd-kb-shared",
+              "snapshot_id": "kb-4ad933d829fefd766a38333b374607897d4764f11782dd17a0c457981c1c8263",
+              "access_scope": "internal-public",
+              "case_source_id": "bwd-kb"
+            }
+          ],
+          "host_receipt_version": "1.0",
+          "host_receipt": {
+            "receipt_schema_version": "1.0",
+            "receipt_digest": "a0571ef3770df8ff2b8beb2f851bc571cf5750b50b6869468653bd7b8897bffe",
+            "actual_enterprise_bundle_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+            "build_exit_code": 0,
+            "unit_test_passed": true,
+            "unit_test_count": 12,
+            "baseline_test_count": 12,
+            "same_test_suite_executed": true,
+            "actual_route": "standard_flow",
+            "agent_outcome": "local_verified",
+            "pre_workspace_snapshot_uri": "s3://bwd-test-9597b8bfe15245d680273694702c6c28/legacy_eval/evidence/ccde1180e4a8b92bbffb8b054f59ec3fd3fde9504c9d62f0d05bf41f3e0911a8.json",
+            "post_workspace_snapshot_uri": "s3://bwd-test-9597b8bfe15245d680273694702c6c28/legacy_eval/evidence/a7f8dbb1eefd280f91a0bb1d58fb3c73bdb50c6ca2f85f74c695150eb7ddccce.json",
+            "actual_modified_files": [
+              {
+                "repo_id": "shared",
+                "path": "pom.xml"
+              }
+            ],
+            "parsed_manifest_files": [
+              {
+                "repo_id": "shared",
+                "path": "pom.xml"
+              }
+            ],
+            "manifest_parse_status": "valid",
+            "candidate_diff_sha256": "513b1308977b71c8cec0bfb75a860ab2a200b0a6fc8e73d79624845e991c60be",
+            "candidate_diff_uri": "s3://bwd-test-9597b8bfe15245d680273694702c6c28/legacy_eval/evidence/513b1308977b71c8cec0bfb75a860ab2a200b0a6fc8e73d79624845e991c60be.diff",
+            "artifacts_uri": "s3://bwd-test-9597b8bfe15245d680273694702c6c28/legacy_eval/evidence/261e7f200501efe1d4658bc0dc9e232917ce6ecd2146d0f997d8edc1e255d70f.json"
+          },
+          "zero_mod_verified": null,
+          "manifest_parity_verified": true,
+          "fake_fix_findings": []
+        }
+      ]
+    }
+  },
+  "candidate_run_readback": {
+    "method": "GET",
+    "url": "http://testserver/api/v1/eval/runs/91214cb3-14b6-4d33-9a89-41073665ad75",
+    "request": null,
+    "status": 200,
+    "response": {
+      "run_uuid": "91214cb3-14b6-4d33-9a89-41073665ad75",
+      "batch_run_id": "standalone-std-1",
+      "sample_id": "standalone-beta-p0",
+      "sample_version": 1,
+      "arm": "candidate",
+      "repeat_idx": 1,
+      "attempt_seq": 1,
+      "retry_of_uuid": null,
+      "is_effective_attempt": true,
+      "execution_status": "completed",
+      "eval_verdict": "pass",
+      "failure_class": null,
+      "actual_sample_version": 1,
+      "actual_enterprise_bundle_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+      "duration_sec": 1500,
+      "token_usage": {
+        "input_tokens": 120,
+        "output_tokens": 24,
+        "cache_read_tokens": 12
+      },
+      "actual_case_sources": [
+        {
+          "snapshot_id": "kb-4ad933d829fefd766a38333b374607897d4764f11782dd17a0c457981c1c8263",
+          "case_source_id": "bwd-kb"
+        }
+      ],
+      "host_receipt_version": "1.0",
+      "host_receipt": {
+        "receipt_schema_version": "1.0",
+        "receipt_digest": "685bf30e94061c47174072e62546ca76aa6d958dff9644c9b4b7d49ad0b77372",
+        "actual_enterprise_bundle_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+        "build_exit_code": 0,
+        "unit_test_passed": true,
+        "unit_test_count": 12,
+        "baseline_test_count": 12,
+        "same_test_suite_executed": true,
+        "actual_route": "standard_flow",
+        "agent_outcome": "local_verified",
+        "pre_workspace_snapshot_uri": "s3://bwd-test-9597b8bfe15245d680273694702c6c28/legacy_eval/evidence/c47006831fdca917be8268ec3ef3070639140ad0c49a4a9a8c86fa80cd24bffe.json",
+        "post_workspace_snapshot_uri": "s3://bwd-test-9597b8bfe15245d680273694702c6c28/legacy_eval/evidence/1880ebe53ede27eb2fc2d64b0d4f29be7e480f6abc9a1204c286a6ff61199886.json",
+        "actual_modified_files": [
+          {
+            "repo_id": "beta",
+            "path": "pom.xml"
+          }
+        ],
+        "parsed_manifest_files": [
+          {
+            "repo_id": "beta",
+            "path": "pom.xml"
+          }
+        ],
+        "manifest_parse_status": "valid",
+        "candidate_diff_sha256": "513b1308977b71c8cec0bfb75a860ab2a200b0a6fc8e73d79624845e991c60be",
+        "candidate_diff_uri": "s3://bwd-test-9597b8bfe15245d680273694702c6c28/legacy_eval/evidence/513b1308977b71c8cec0bfb75a860ab2a200b0a6fc8e73d79624845e991c60be.diff",
+        "artifacts_uri": "s3://bwd-test-9597b8bfe15245d680273694702c6c28/legacy_eval/evidence/57d2ffb26a79b69646afa97a253b7d2e281dc7f29d2a1c459e6bbd5ea98ae925.json"
+      },
+      "zero_mod_verified": null,
+      "manifest_parity_verified": true,
+      "fake_fix_findings": []
+    }
+  },
+  "tampered_package_root_409": {
+    "http": {
+      "method": "POST",
+      "url": "http://testserver/api/v1/eval/batches",
+      "request": {
+        "batch_run_id": "standalone-tampered-root",
+        "dataset_version": "standalone-ds-v1",
+        "dataset_manifest_sha256": "764b71f005d7bc03e94293c0a482aea521f063d65bd1ae915ba2c1e5afcb586b",
+        "optimization_goal": "efficiency",
+        "gate_rule_version": "v1",
+        "rules": [
+          {
+            "filters": {
+              "language": "java"
+            }
+          }
+        ],
+        "baseline_skill_ref": {
+          "generic_skill_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+          "enterprise_bundle_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+          "skill_download_config": {
+            "candidate_repo": "standalone_repo",
+            "candidate_tag": "candidate-s8-927b4cd77b474c82823831b7bbdd278c",
+            "candidate_commit": "7581347ea2597a0f1c47a8f6ca93c7ba84d941d3",
+            "package_root": "packages/standalone"
+          }
+        },
+        "skill_id": "standalone-skill",
+        "s8b_receipt_id": "s8-927b4cd77b474c82823831b7bbdd278c",
+        "candidate_skill_ref": {
+          "generic_skill_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+          "enterprise_bundle_sha256": "86eee5837703f22ca93cd88e85f400cd4365f7fd7d8ead16967da05e2df73a7c",
+          "skill_download_config": {
+            "package_root": "bundle"
+          }
+        },
+        "candidate_snapshot_id": "kb-4ad933d829fefd766a38333b374607897d4764f11782dd17a0c457981c1c8263"
+      },
+      "status": 409,
+      "response": {
+        "code": "CONFLICT",
+        "message": "Candidate identity, snapshot or digest differs from the S8b receipt",
+        "detail": {},
+        "request_id": "43dcc21a26eb48628ef7863279ce822e"
+      }
+    },
+    "trials": 0
+  }
+}

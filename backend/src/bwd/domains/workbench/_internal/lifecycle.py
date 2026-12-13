@@ -10,7 +10,6 @@ from bwd.domains.evaluation.facade import latest_gate_statuses
 from bwd.kernel.enums import PatternStatus, ProposalStatus
 from bwd.kernel.errors import ConflictError, NotFoundError
 from bwd.kernel.models import ImprovementProposal, ProblemPattern, Release, S8CheckReceipt
-from bwd.kernel.skills import DEFAULT_SKILL
 
 from . import facts
 from .patterns import WEEK, grouped, library, merge_path, survivor
@@ -32,8 +31,6 @@ _MANUAL = {
 
 def patch(db: Session, key: str, change: Patch) -> ProblemPattern:
     p = db.get(ProblemPattern, key)
-    if p and p.skill_id != DEFAULT_SKILL:
-        raise ConflictError("Pattern belongs to a different Skill")
     if p is None:
         raise NotFoundError("Unknown pattern")
     if change.status is not None:
@@ -89,7 +86,7 @@ def _receipt(
     ids = set(proposal_ids)
     if (
         release is None
-        or release.skill_id != DEFAULT_SKILL
+        or release.skill_id is None
         or release.release_kind != "standard"
         or not ids.issubset(release.proposal_ids)
     ):
@@ -99,7 +96,7 @@ def _receipt(
             select(ImprovementProposal)
             .where(
                 ImprovementProposal.proposal_id.in_(ids),
-                ImprovementProposal.skill_id == DEFAULT_SKILL,
+                ImprovementProposal.skill_id == release.skill_id,
             )
             .with_for_update()
         )
@@ -117,7 +114,8 @@ def mark(db: Session, release_id: str, proposal_ids: list[str], activated_at: da
         or release.activated_at != activated_at
     ):
         raise ConflictError("Expected a completed release and its recorded activation time")
-    patterns = library(db)
+    assert release.skill_id is not None  # Validated by _receipt.
+    patterns = library(db, release.skill_id)
     for proposal in proposals:
         proposal.status = "released"
         p = patterns[survivor(patterns, proposal.pattern_id)] if proposal.pattern_id else None
@@ -144,7 +142,7 @@ def revert(db: Session, release_id: str, proposal_ids: list[str], target: Propos
     reissued: set[str] = set()
     if release.activated_at is not None:
         newer = select(Release.proposal_ids).where(
-            Release.skill_id == DEFAULT_SKILL,
+            Release.skill_id == release.skill_id,
             Release.release_id != release_id,
             Release.release_kind == "standard",
             Release.status == "completed",
@@ -154,7 +152,8 @@ def revert(db: Session, release_id: str, proposal_ids: list[str], target: Propos
         for members in db.scalars(newer):
             reissued.update(members)
     families = set()
-    patterns = library(db)
+    assert release.skill_id is not None  # Validated by _receipt.
+    patterns = library(db, release.skill_id)
     for proposal in proposals:
         if proposal.proposal_id in reissued:
             continue
@@ -179,7 +178,7 @@ def revert(db: Session, release_id: str, proposal_ids: list[str], target: Propos
             p.status = status
 
 
-def _blocked_candidates(db: Session, verified: set[str]) -> set[str]:
+def _blocked_candidates(db: Session, verified: set[str], skill_id: str) -> set[str]:
     if not verified:
         return set()
     members = S8CheckReceipt.check_summary_json["proposal_ids"]
@@ -187,7 +186,7 @@ def _blocked_candidates(db: Session, verified: set[str]) -> set[str]:
         select(S8CheckReceipt)
         .options(load_only(S8CheckReceipt.check_summary_json))
         .where(
-            S8CheckReceipt.skill_id == DEFAULT_SKILL,
+            S8CheckReceipt.skill_id == skill_id,
             S8CheckReceipt.stage == "s8b",
             S8CheckReceipt.blocking_error.is_(None),
             members.has_any(cast(sorted(verified), ARRAY(Text))),
@@ -200,7 +199,7 @@ def _blocked_candidates(db: Session, verified: set[str]) -> set[str]:
         for key in receipt.check_summary_json["proposal_ids"]:
             if key in verified:
                 latest.setdefault(key, receipt.receipt_id)
-    gates = latest_gate_statuses(db, sorted(set(latest.values())), DEFAULT_SKILL)
+    gates = latest_gate_statuses(db, sorted(set(latest.values())), skill_id)
     return {key for key, receipt in latest.items() if gates.get(receipt) == "BLOCK"}
 
 
@@ -211,14 +210,15 @@ def _family_outcomes(
     if not targets:
         return {}
     owners = {key: root for key in patterns if (root := survivor(patterns, key)) in targets}
+    skill_id = patterns[next(iter(targets))].skill_id
     p = ImprovementProposal
     proposals = db.execute(
         select(p.pattern_id, p.proposal_id, p.status).where(
-            p.skill_id == DEFAULT_SKILL, p.pattern_id.in_(owners), p.status != "released"
+            p.skill_id == skill_id, p.pattern_id.in_(owners), p.status != "released"
         )
     ).all()
     blocked = _blocked_candidates(
-        db, {key for _, key, status in proposals if status == "s8b_verified"}
+        db, {key for _, key, status in proposals if status == "s8b_verified"}, skill_id
     )
     outcomes: dict[str, str] = {}
     for pattern_id, key, status in proposals:
@@ -234,7 +234,7 @@ def _family_outcomes(
 
 def reflect_status(db: Session, proposal: ImprovementProposal) -> None:
     if proposal.pattern_id:
-        patterns = library(db)
+        patterns = library(db, proposal.skill_id)
         owner = survivor(patterns, proposal.pattern_id)
         if patterns[owner].status not in OBSERVATION:
             patterns[owner].status = _family_outcomes(db, patterns, {owner})[owner]
@@ -266,7 +266,13 @@ def observe(
     def share(key: str, start: datetime, stop: datetime) -> float | None:
         interval = (start, stop)
         if interval not in cohorts:
-            rows = [f for f in facts.load(db, facts.task_ids(start, stop)) if not f.excluded]
+            rows = [
+                f
+                for f in facts.load(
+                    db, facts.task_ids(start, stop, skill_id=patterns[key].skill_id)
+                )
+                if not f.excluded
+            ]
             cohorts[interval] = len(rows), {k: len(v) for k, v in grouped(patterns, rows).items()}
         total, counts = cohorts[interval]
         return counts.get(key, 0) / total if total else None

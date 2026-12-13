@@ -1,0 +1,19 @@
+cd backend && uv run --locked pytest -q tests/ticket11b/test_rework2.py tests/test_rework2_patterns.py -vv --tb=short --show-capture=no
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/ticket11b/test_rework2.py::test_effective_pins[verified_ref-mini_skill_repo] PASSED [ 12%]
+tests/ticket11b/test_rework2.py::test_effective_pins[verified_enterprise_ref-enterprise-configs] PASSED [ 25%]
+tests/ticket11b/test_rework2.py::test_candidate_supplies_enterprise_commit PASSED [ 37%]
+tests/test_rework2_patterns.py::test_pattern_collision[args0-external] PASSED [ 50%]
+tests/test_rework2_patterns.py::test_pattern_collision[args0-ci-self-healing] PASSED [ 62%]
+tests/test_rework2_patterns.py::test_pattern_collision[args1-external] PASSED [ 75%]
+tests/test_rework2_patterns.py::test_pattern_collision[args1-ci-self-healing] PASSED [ 87%]
+tests/test_rework2_patterns.py::test_adopt_preclaim_patterns PASSED      [100%]
+
+============================== 8 passed in 46.09s ==============================

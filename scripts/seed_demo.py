@@ -10,7 +10,18 @@ from urllib.parse import quote, urlsplit
 from seed_eval import seed_eval
 from seed_gate import seed_gate
 from seed_git import STAMP, check_repo, prepare_repo
-from seed_proposals import seed_proposals
+from seed_multi_skill import (
+    BATCH,
+    PROPOSAL,
+    TARGET_SAMPLE,
+    preflight_multi,
+    seed_local_candidate,
+    seed_standard_batch,
+    seed_tiered_dataset,
+)
+from seed_ownership import preflight_fixed_rows, seed_pattern
+from seed_proposals import preflight_draft, preflight_proposals, seed_proposals
+from seed_registry import LOCAL, SKILL_FIXTURE, register_demo_skills, seed_archived_history
 from seed_workbench import seed_workbench
 from sqlalchemy import Connection, delete, exists, func, select, update
 from sqlalchemy.dialects.postgresql import insert
@@ -87,6 +98,10 @@ def check_config(settings: Settings) -> None:
         if not (sources / subpath).is_dir():
             raise ValueError(f"Fixture tree missing: {subpath}")
         check_repo(root / f"{name}.git")
+    if settings.seed_profile == "multi":
+        if not (sources / SKILL_FIXTURE).is_dir():
+            raise ValueError(f"Fixture tree missing: {SKILL_FIXTURE}")
+        check_repo(root / f"{settings.s8_generic_repo}.git")
 
 
 def write_row(conn: Connection, name: str, values: dict[str, Any], reset: bool) -> bool:
@@ -222,17 +237,21 @@ def seed(settings: Settings, reset: bool) -> None:
             conn.exec_driver_sql("SELECT pg_advisory_xact_lock(hashtext('bwd:seed'))")
             for job in (WORKBENCH_LOCK, SYNC_BA_JOB, SYNC_MR_JOB):
                 conn.execute(select(func.pg_advisory_xact_lock(func.hashtext(job))))
+            preflight_draft(conn, LOCAL, PROPOSAL, BATCH, TARGET_SAMPLE)
+            preflight_fixed_rows(conn, history, patterns)
+            preflight_proposals(conn, multi=settings.seed_profile == "multi")
+            if settings.seed_profile == "multi":
+                tiered_port, definitions, frozen, existing = preflight_multi(
+                    settings, conn, storage, root, reset
+                )
             if reset:
-                # Fixture timestamps stay fixed. Replay BA after resetting the demo rows.
                 conn.execute(
                     update(SyncCursor)
                     .where(SyncCursor.job_name == SYNC_BA_JOB)
                     .values(cursor=None, updated_at=func.now())
                 )
             for row in patterns:
-                if not row["pattern_id"].startswith("PAT-DEMO-"):
-                    raise ValueError("Expected a demo pattern ID")
-                write_row(conn, "problem_patterns", row | {"skill_id": DEFAULT_SKILL}, reset)
+                seed_pattern(conn, row, reset)
             for product in PRODUCTS:
                 objects += seed_product(
                     conn, storage, settings.storage_bucket, samples / product, reset
@@ -263,7 +282,6 @@ def seed(settings: Settings, reset: bool) -> None:
             snapshot = build_kb(settings, engine=engine).build(
                 commits, preserve_confirmed_base=not reset
             )
-            # Bootstrap only the first local demo release. Subsequent seeds preserve the active one.
             conn.execute(
                 update(KbSnapshot)
                 .where(
@@ -288,10 +306,25 @@ def seed(settings: Settings, reset: bool) -> None:
                 reset=reset,
             )
             proof = seed_proposals(settings, conn, engine, reset)
-        # Dispatch only after the candidate receipt and its proposal bindings are durable.
+            if settings.seed_profile == "multi":
+                register_demo_skills(settings, conn, reset=reset)
+                seed_archived_history(conn)
+                tiered = seed_tiered_dataset(
+                    conn, tiered_port, definitions, frozen, existing, reset=reset
+                )
+        with engine.begin() as conn:
+            conn.exec_driver_sql("SELECT pg_advisory_xact_lock(hashtext('bwd:seed'))")
+            if settings.seed_profile == "multi":
+                baseline, candidate = seed_local_candidate(settings, conn, engine)
+        # Publish the approved receipt before the independent first-freeze transaction.
         with engine.begin() as conn:
             conn.exec_driver_sql("SELECT pg_advisory_xact_lock(hashtext('bwd:seed'))")
             gate = seed_gate(evaluation, settings.fixtures_dir, proof, conn, reset=reset)
+            if settings.seed_profile == "multi":
+                gate += f"; {tiered.dataset_version}: {len(tiered.sample_manifest)} samples; "
+                gate += seed_standard_batch(
+                    settings, engine, evaluation, tiered, baseline, candidate
+                )
     finally:
         engine.dispose()
     print(

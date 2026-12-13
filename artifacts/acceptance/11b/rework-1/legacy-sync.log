@@ -1,0 +1,3 @@
+cd backend && uv run --locked pytest -q tests/test_demo_seed.py::test_sync_after_seed_uses_ba_even_at_identical_timestamp -x --tb=short
+.                                                                        [100%]
+1 passed in 67.97s (0:01:07)

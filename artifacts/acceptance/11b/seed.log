@@ -1,0 +1,56 @@
+$ make seed (two runs, isolated Compose and database)
+Isolated Compose project: bwd11bseed75647217
+$ make up
+sh scripts/prepare_minio.sh docker compose
+docker compose up -d --wait pg redis minio
+ Network bwd11bseed75647217_default Creating 
+ Network bwd11bseed75647217_default Creating 
+ Volume bwd11bseed75647217_redis-data Creating 
+ Volume bwd11bseed75647217_redis-data Creating 
+ Volume bwd11bseed75647217_pg-data Creating 
+ Volume bwd11bseed75647217_minio-data Creating 
+ Volume bwd11bseed75647217_minio-data Creating 
+ Volume bwd11bseed75647217_pg-data Creating 
+ Volume bwd11bseed75647217_redis-data Created 
+ Volume bwd11bseed75647217_redis-data Created 
+ Volume bwd11bseed75647217_minio-data Created 
+ Volume bwd11bseed75647217_minio-data Created 
+ Volume bwd11bseed75647217_pg-data Created 
+ Volume bwd11bseed75647217_pg-data Created 
+ Network bwd11bseed75647217_default Created 
+ Network bwd11bseed75647217_default Created 
+ Container bwd11bseed75647217-redis-1 Creating 
+ Container bwd11bseed75647217-minio-1 Creating 
+ Container bwd11bseed75647217-pg-1 Creating 
+ Container bwd11bseed75647217-minio-1 Created 
+ Container bwd11bseed75647217-redis-1 Created 
+ Container bwd11bseed75647217-pg-1 Created 
+ Container bwd11bseed75647217-pg-1 Starting 
+ Container bwd11bseed75647217-redis-1 Starting 
+ Container bwd11bseed75647217-minio-1 Starting 
+ Container bwd11bseed75647217-pg-1 Started 
+ Container bwd11bseed75647217-redis-1 Started 
+ Container bwd11bseed75647217-minio-1 Started 
+ Container bwd11bseed75647217-redis-1 Waiting 
+ Container bwd11bseed75647217-minio-1 Waiting 
+ Container bwd11bseed75647217-pg-1 Waiting 
+ Container bwd11bseed75647217-pg-1 Healthy 
+ Container bwd11bseed75647217-redis-1 Healthy 
+ Container bwd11bseed75647217-minio-1 Healthy 
+docker compose run --rm --no-deps minio-init
+ Container bwd11bseed75647217-minio-init-run-8fe56c33722e Creating 
+ Container bwd11bseed75647217-minio-init-run-8fe56c33722e Created 
+Added `bwd` successfully.
+Bucket created successfully `bwd/bwd-artifacts`.
+$ make db-upgrade
+cd backend && uv run --locked alembic upgrade head
+cd backend && uv run --locked alembic current
+0002_multi_skill_and_tiered_eval (head)
+$ make seed
+cd backend && uv run --locked python ../scripts/seed_demo.py
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-61719b4ddb0b4674a8af41abfc39b638 candidate-s8-61719b4ddb0b4674a8af41abfc39b638; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+$ make seed
+cd backend && uv run --locked python ../scripts/seed_demo.py
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-61719b4ddb0b4674a8af41abfc39b638 candidate-s8-61719b4ddb0b4674a8af41abfc39b638; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+Baseline and candidate Git tags read back with distinct local digests. Both arms' effective trials match their respective package digests.
+Idempotent: same registry, frozen digest, receipts, Gate report and 54 trial UUIDs.

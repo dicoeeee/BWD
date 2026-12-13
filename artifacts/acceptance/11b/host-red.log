@@ -1,0 +1,29 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_candidate_package.py -x --tb=short
+F
+=================================== FAILURES ===================================
+_________________ test_standalone_fetch_and_no_suite_boundary __________________
+tests/evaluation/test_candidate_package.py:38: in test_standalone_fetch_and_no_suite_boundary
+    assert rejected.status_code == 409, (field, rejected.text)
+E   AssertionError: ('candidate_repo', '{"code":"NOT_FOUND","message":"Not Found","detail":{},"request_id":"36aec0e36e214791b0a32c48ebf25483"}')
+E   assert <HTTPStatus.NOT_FOUND: 404> == 409
+E    +  where <HTTPStatus.NOT_FOUND: 404> = <Response [404 Not Found]>.status_code
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-11T04:17:49.514685+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/skills/ci-self-healing 200", "request_id": "5553881e3b0c42f7a6562d54fd9b70ec", "pid": 45529}
+{"time": "2026-12-11T04:17:49.514993+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/skills/ci-self-healing \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 45529}
+{"time": "2026-12-11T04:17:50.385776+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "9266564f36414256a0d432b1647a6851", "pid": 45529}
+{"time": "2026-12-11T04:17:50.386041+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 45529}
+{"time": "2026-12-11T04:17:50.402166+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-842e18124152485d87121fade948271a/review 200", "request_id": "7e176d3902ab40e1a9c9b71933950c3c", "pid": 45529}
+{"time": "2026-12-11T04:17:50.402291+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-842e18124152485d87121fade948271a/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 45529}
+{"time": "2026-12-11T04:17:51.709332+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/s8b/verify 200", "request_id": "2896c1226fac43af8156c2edc7c61f66", "pid": 45529}
+{"time": "2026-12-11T04:17:51.709588+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 45529}
+{"time": "2026-12-11T04:17:51.755680+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "c55fa5b055a04e5fa014a5a5b4129d8d", "pid": 45529}
+{"time": "2026-12-11T04:17:51.755818+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 45529}
+{"time": "2026-12-11T04:17:51.767183+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "82c665436aab47f3a1e321d70aa14c90", "pid": 45529}
+{"time": "2026-12-11T04:17:51.767310+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 45529}
+{"time": "2026-12-11T04:17:52.006575+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 404", "request_id": "36aec0e36e214791b0a32c48ebf25483", "pid": 45529}
+{"time": "2026-12-11T04:17:52.006854+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 45529}
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_candidate_package.py::test_standalone_fetch_and_no_suite_boundary
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 4.97s
+make: *** [test] Error 1

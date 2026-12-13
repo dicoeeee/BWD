@@ -1,11 +1,11 @@
 import pytest
 from rework11_fixtures import reviewer, s8_repos, snapshot
-from s8_fixtures import CAT, EVAL, GENERIC, SKILL, WB, bind, checked, manual, patch, review, verify
+from s8_fixtures import EVAL, GENERIC, NOTE, SKILL, WB, bind, checked, manual, patch, review, verify
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from bwd.adapters.mock.skill_harness import MiniFixtureHarness
-from bwd.kernel.models import S8CheckReceipt
+from bwd.kernel.models import S8CheckReceipt, Skill
 from bwd.kernel.models.legacy_eval import EvalRun
 
 __all__ = ["s8_repos", "reviewer"]
@@ -18,8 +18,8 @@ def illegal_isolation(stages):
 def skip_isolation(monkeypatch):
     suite = MiniFixtureHarness.run_offline_suite
 
-    def run(self, *args):
-        result = suite(self, *args)
+    def run(self, *args, **kwargs):
+        result = suite(self, *args, **kwargs)
         return result.model_copy(
             update={"check_summary_json": illegal_isolation(result.check_summary_json)}
         )
@@ -48,7 +48,9 @@ def test_allowed_isolation_skip_passes(s8_repos, demo_targets, monkeypatch):
 
     from bwd.apps.api.main import create_app
 
-    monkeypatch.setenv("BWD_S8_ALLOWED_SKIPS", '["MINI-002"]')
+    engine, _, _ = demo_targets
+    with Session(engine) as db, db.begin():
+        db.get_one(Skill, "ci-self-healing").allowed_skips = ["MINI-002"]
     skip_isolation(monkeypatch)
     with TestClient(create_app(), headers={"x-bwd-user": "reviewer"}) as http:
         p = checked(manual(http, s8_repos))
@@ -110,10 +112,10 @@ def test_approve_409_rolls_back_notes_diff_confirmations_and_receipt(
         extra = {"confirmed_clause_ids": [i["behavior_id"] for i in p["spec_review_items"]]}
         monkeypatch.setattr(MiniFixtureHarness, "mode", "check_fail")
     else:
-        p = checked(manual(reviewer, s8_repos, CAT, repo=GENERIC, change=lambda s: s + "\n"))
+        p = checked(manual(reviewer, s8_repos, NOTE, repo=GENERIC, change=lambda s: s + "\n"))
         assert p["status"] == "pending_review"
-        old = (s8_repos.root / GENERIC / CAT).read_text()
-        extra = {"git_diff_text": patch(CAT, old, "invalid JSON\n")}
+        old = (s8_repos.root / GENERIC / NOTE).read_text()
+        extra = {"git_diff_text": patch(NOTE, old, "MR-only\n")}
 
     def receipts():
         with Session(engine) as db:

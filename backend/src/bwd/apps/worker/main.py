@@ -61,8 +61,17 @@ def _run_weekly_pipeline(week_key: str | None = None) -> None:
     week = week_key or (datetime.now(UTC) - timedelta(weeks=1)).strftime("%G-W%V")
     engine = create_db_engine(settings)
     try:
-        build_workbench(settings, engine=engine).run_week(week)
-        build_proposals(settings, engine=engine).generate(week)
+        board = build_workbench(settings, engine=engine)
+        queue = build_proposals(settings, engine=engine)
+        failures = []
+        for skill_id in board.active_skills():
+            try:
+                board.run_week(week, skill_id)
+                queue.generate(week, skill_id=skill_id)
+            except Exception as exc:
+                failures.append(f"{skill_id} ({type(exc).__name__})")
+        if failures:
+            raise RuntimeError(f"Weekly pipeline {week} failed for: {', '.join(failures)}")
     finally:
         engine.dispose()
 

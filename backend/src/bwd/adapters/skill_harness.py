@@ -14,7 +14,7 @@ from bwd.kernel.digests import compute_tree_digest
 from bwd.kernel.errors import ConflictError, NotFoundError
 from bwd.kernel.skills import SkillView, check_tree_path
 from bwd.ports.kb_git import KbGitPort
-from bwd.ports.skill_harness import S8HarnessRawResult
+from bwd.ports.skill_harness import DEFAULT_EVAL_DIR, DEFAULT_SKILL_DIR, S8HarnessRawResult
 
 
 def check_skill_paths(config: SkillView, git: KbGitPort, allowed_repos: set[str]) -> None:
@@ -46,13 +46,21 @@ def run_suite(
     output: Path,
     args: tuple[str, ...] = (),
     runtime_config: Mapping[str, str] | None = None,
+    *,
+    skill_dir: str = DEFAULT_SKILL_DIR,
+    eval_dir: str = DEFAULT_EVAL_DIR,
 ) -> S8HarnessRawResult:
     root = worktree.resolve(strict=True)
     if output.exists() or output.is_symlink():
         raise FileExistsError("Isolation requires a new output directory")
     if (root / ".git").exists() and git(root, "status", "--porcelain", "--untracked-files=no"):
         raise ValueError("Expected a clean Skill checkout")
-    skill = root / "skills/ci-self-healing"
+    check_tree_path(root, skill_dir)
+    check_tree_path(root, eval_dir)
+    skill = root / skill_dir
+    entrypoint = root / eval_dir / "eval.py"
+    if not entrypoint.is_file():
+        raise ValueError("Configured evaluation suite requires eval.py")
     expected = compute_tree_digest(skill)
     stages = {
         "catalog": ["catalog"],
@@ -75,7 +83,7 @@ def run_suite(
 
     for stage, command in stages.items():
         proc = subprocess.run(
-            [sys.executable, "evals/ci-self-healing/eval.py", *command, *args],
+            [sys.executable, str(entrypoint), *command, *args],
             cwd=root,
             env=os.environ | dict(runtime_config or {}),
             capture_output=True,

@@ -1,0 +1,6 @@
+make test PYTEST_ARGS='tests/workbench/test_round1_migrations.py tests/workbench/test_s8_gate.py tests/contracts/test_eval_sample_routing.py tests/contracts/test_eval_service.py::test_11a_fence_and_atomic_actor_on_legacy_only_db tests/contracts/test_skill_harness.py tests/evaluation/test_migration_repro.py tests/ticket11a/test_selection_limits.py --tb=short --show-capture=no'
+cd backend && uv run --locked pytest -q tests/workbench/test_round1_migrations.py tests/workbench/test_s8_gate.py tests/contracts/test_eval_sample_routing.py tests/contracts/test_eval_service.py::test_11a_fence_and_atomic_actor_on_legacy_only_db tests/contracts/test_skill_harness.py tests/evaluation/test_migration_repro.py tests/ticket11a/test_selection_limits.py --tb=short --show-capture=no
+No entry for terminal type "xterm-ghostty";
+using dumb terminal settings.
+.............................                                            [100%]
+29 passed in 42.50s

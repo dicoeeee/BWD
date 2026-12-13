@@ -1,0 +1,64 @@
+cd backend && uv run --locked alembic upgrade head
+cd backend && uv run --locked alembic current
+0002_multi_skill_and_tiered_eval (head)
+make seed
+cd backend && uv run --locked python ../scripts/seed_demo.py
+Seed OK: 5 bare repos, 3 collector tasks, 4 rounds, 3 MRs, 1 UTC weeks [3], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-9b39d0d5d7f54bf3be27b70f92329de1 candidate-s8-9b39d0d5d7f54bf3be27b70f92329de1; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+ 
+make seed
+cd backend && uv run --locked python ../scripts/seed_demo.py
+ Traceback (most recent call last):
+  File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/../scripts/seed_demo.py", line 350, in <module>
+    seed(settings, args.reset)
+  File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/../scripts/seed_demo.py", line 240, in seed
+    preflight_draft(conn, LOCAL, PROPOSAL, BATCH, TARGET_SAMPLE)
+  File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/scripts/seed_proposals.py", line 100, in preflight_draft
+    raise ConflictError(error)
+bwd.kernel.errors.ConflictError: 检测到不兼容旧草稿演示数据，请使用干净演示库重新初始化
+make: *** [seed] Error 1
+
+before {'pattern_claims': 0, 'target_version': 3, 'sync_cursors': '6360fdeb67ebac6d9a0f353faf382251', 'problem_patterns': '44d407835de87cc0a01959f87ebb20a1', 'improvement_proposals': 'a3563ce2cb10028c5f6dc839f395b0e1', 's8_check_receipts': 'd2954ec3618d58d44c89ff51db598114', 'eval_batch_manifests': '7ab3ce933d7d62556e4ac9a56e590740', 'legacy_eval.eval_runs': 'c449c1c6035c91bdb984a1bc7b606347', 'legacy_eval.eval_sample_versions': 'b7fb76fd16cfece3b8aa8173a655f150', 'git': '7c4eec37e73e2077aa8ff300b822aa648db1ec1d6a264ef1a8afab04920d2815', 'bucket': '1a900f2c1535c7980b9a8c8e70393b38fd36b5f70b05a3f01dc1069ab6fcbd44'} after {'pattern_claims': 0, 'target_version': 3, 'sync_cursors': '6360fdeb67ebac6d9a0f353faf382251', 'problem_patterns': '44d407835de87cc0a01959f87ebb20a1', 'improvement_proposals': 'a3563ce2cb10028c5f6dc839f395b0e1', 's8_check_receipts': 'd2954ec3618d58d44c89ff51db598114', 'eval_batch_manifests': '7ab3ce933d7d62556e4ac9a56e590740', 'legacy_eval.eval_runs': 'c449c1c6035c91bdb984a1bc7b606347', 'legacy_eval.eval_sample_versions': 'b7fb76fd16cfece3b8aa8173a655f150', 'git': '7c4eec37e73e2077aa8ff300b822aa648db1ec1d6a264ef1a8afab04920d2815', 'bucket': '1a900f2c1535c7980b9a8c8e70393b38fd36b5f70b05a3f01dc1069ab6fcbd44'} exit 2 ['make: *** [seed] Error 1']
+PASS: expected refusal and unchanged checkpoints
+cd backend && uv run --locked alembic upgrade head
+cd backend && uv run --locked alembic current
+0002_multi_skill_and_tiered_eval (head)
+make seed
+cd backend && uv run --locked python ../scripts/seed_demo.py
+Seed OK: 5 bare repos, 3 collector tasks, 4 rounds, 3 MRs, 1 UTC weeks [3], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-8f13c1c763274ad180d1539dfff7facf candidate-s8-8f13c1c763274ad180d1539dfff7facf; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+ 
+make demo-reset
+cd backend && uv run --locked python ../scripts/seed_demo.py --check-config
+/Applications/Xcode.app/Contents/Developer/usr/bin/make up
+sh scripts/prepare_minio.sh docker compose
+docker compose up -d --wait pg redis minio
+docker compose run --rm --no-deps minio-init
+Added `bwd` successfully.
+Bucket created successfully `bwd/bwd-test-26c2b7972d7f4ab98ff090c149cede9a`.
+/Applications/Xcode.app/Contents/Developer/usr/bin/make db-upgrade
+cd backend && uv run --locked alembic upgrade head
+cd backend && uv run --locked alembic current
+0002_multi_skill_and_tiered_eval (head)
+cd backend && uv run --locked python ../scripts/seed_demo.py --reset
+  Container bwd-minio-1 Running 
+ Container bwd-pg-1 Running 
+ Container bwd-redis-1 Running 
+ Container bwd-minio-1 Waiting 
+ Container bwd-pg-1 Waiting 
+ Container bwd-redis-1 Waiting 
+ Container bwd-minio-1 Healthy 
+ Container bwd-redis-1 Healthy 
+ Container bwd-pg-1 Healthy 
+ Container bwd-minio-init-run-14afa155f8c8 Creating 
+ Container bwd-minio-init-run-14afa155f8c8 Created 
+Traceback (most recent call last):
+  File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/../scripts/seed_demo.py", line 350, in <module>
+    seed(settings, args.reset)
+  File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/../scripts/seed_demo.py", line 240, in seed
+    preflight_draft(conn, LOCAL, PROPOSAL, BATCH, TARGET_SAMPLE)
+  File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/scripts/seed_proposals.py", line 100, in preflight_draft
+    raise ConflictError(error)
+bwd.kernel.errors.ConflictError: 检测到不兼容旧草稿演示数据，请使用干净演示库重新初始化
+make: *** [demo-reset] Error 1
+
+before {'pattern_claims': 0, 'target_version': 3, 'sync_cursors': '8cec43ef17e3e7c6a907b7caf05c93ec', 'problem_patterns': 'fa78b1aabe1efc3751d5b037108a785b', 'improvement_proposals': '1f9f6d7f314f1bae845874c5e3777b88', 's8_check_receipts': '7050c6bfb4ea715960bbabfd04f9dff2', 'eval_batch_manifests': '10993ca0591006036611b1c3ef9b9d59', 'legacy_eval.eval_runs': 'ee09b5288ec59bb80377401ef4800aba', 'legacy_eval.eval_sample_versions': 'f54d7c6d533325ee1089a6097b5b0ab1', 'git': '8ee8100971a1a9d481bc09b3e43410135d6dc3ae3e2af83fed720f7e2a98df43', 'bucket': '0492bd8764d9b2335cb93067e8d9d1a3e8f3fbe30eafdf12b9d2b8ea4aa8af79'} after {'pattern_claims': 0, 'target_version': 3, 'sync_cursors': '8cec43ef17e3e7c6a907b7caf05c93ec', 'problem_patterns': 'fa78b1aabe1efc3751d5b037108a785b', 'improvement_proposals': '1f9f6d7f314f1bae845874c5e3777b88', 's8_check_receipts': '7050c6bfb4ea715960bbabfd04f9dff2', 'eval_batch_manifests': '10993ca0591006036611b1c3ef9b9d59', 'legacy_eval.eval_runs': 'ee09b5288ec59bb80377401ef4800aba', 'legacy_eval.eval_sample_versions': 'f54d7c6d533325ee1089a6097b5b0ab1', 'git': '8ee8100971a1a9d481bc09b3e43410135d6dc3ae3e2af83fed720f7e2a98df43', 'bucket': '0492bd8764d9b2335cb93067e8d9d1a3e8f3fbe30eafdf12b9d2b8ea4aa8af79'} exit 2 ['make: *** [demo-reset] Error 1']
+PASS: expected refusal and unchanged checkpoints

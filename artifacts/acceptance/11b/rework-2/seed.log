@@ -1,0 +1,65 @@
+make db-upgrade
+cd backend && uv run --locked alembic upgrade head
+cd backend && uv run --locked alembic current
+0002_multi_skill_and_tiered_eval (head)
+make seed
+cd backend && uv run --locked python ../scripts/seed_demo.py
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-38589a4db52e4dba940ada2e2d370187 candidate-s8-38589a4db52e4dba940ada2e2d370187; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+verified pattern claims [('PAT-DEMO-001', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00'), ('PAT-DEMO-002', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00'), ('PAT-DEMO-003', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00'), ('PAT-DEMO-004', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00'), ('PAT-DEMO-005', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00'), ('PAT-DEMO-006', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00'), ('PAT-DEMO-007', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00'), ('PAT-DEMO-008', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00')]
+{"time": "2026-12-13T04:53:27.593889+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/audit/tasks 200", "request_id": "12abe0112ab84bbbb91a16aae336b068", "pid": 59380}
+{"time": "2026-12-13T04:53:27.594046+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/audit/tasks \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 59380}
+{"time": "2026-12-13T04:53:27.605524+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/audit/tasks/demo-11b-archived 200", "request_id": "1e32c5258d0344b7b8a5525c4eaa3b3d", "pid": 59380}
+{"time": "2026-12-13T04:53:27.605678+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/audit/tasks/demo-11b-archived \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 59380}
+{"time": "2026-12-13T04:53:27.787197+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/demo-gate-11b 200", "request_id": "58ba5363de064feeaa46a286983ad65a", "pid": 59380}
+{"time": "2026-12-13T04:53:27.787325+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/demo-gate-11b \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 59380}
+/api/v1/audit/tasks 200
+/api/v1/audit/tasks/demo-11b-archived 200
+PASS 54 [{'sample_id': 'demo-tier-alpha-project', 'sample_version': 2}] stable UUIDs initial
+make seed
+cd backend && uv run --locked python ../scripts/seed_demo.py
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-38589a4db52e4dba940ada2e2d370187 candidate-s8-38589a4db52e4dba940ada2e2d370187; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+verified pattern claims [('PAT-DEMO-001', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00'), ('PAT-DEMO-002', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00'), ('PAT-DEMO-003', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00'), ('PAT-DEMO-004', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00'), ('PAT-DEMO-005', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00'), ('PAT-DEMO-006', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00'), ('PAT-DEMO-007', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00'), ('PAT-DEMO-008', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00')]
+{"time": "2026-12-13T04:53:33.076559+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/audit/tasks 200", "request_id": "b21e8250e23c4a7683485c91ab98a7f7", "pid": 59380}
+{"time": "2026-12-13T04:53:33.076780+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/audit/tasks \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 59380}
+{"time": "2026-12-13T04:53:33.085550+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/audit/tasks/demo-11b-archived 200", "request_id": "31fffb32c61c49158ad2f915d5fec864", "pid": 59380}
+{"time": "2026-12-13T04:53:33.085674+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/audit/tasks/demo-11b-archived \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 59380}
+{"time": "2026-12-13T04:53:33.257904+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/demo-gate-11b 200", "request_id": "0bf1ff89f890418a9f453bf0f9818e9f", "pid": 59380}
+{"time": "2026-12-13T04:53:33.258034+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/demo-gate-11b \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 59380}
+/api/v1/audit/tasks 200
+/api/v1/audit/tasks/demo-11b-archived 200
+PASS 54 [{'sample_id': 'demo-tier-alpha-project', 'sample_version': 2}] stable UUIDs True
+make demo-reset
+cd backend && uv run --locked python ../scripts/seed_demo.py --check-config
+/Applications/Xcode.app/Contents/Developer/usr/bin/make up
+sh scripts/prepare_minio.sh docker compose
+docker compose up -d --wait pg redis minio
+ Container bwd-pg-1 Running 
+ Container bwd-redis-1 Running 
+ Container bwd-minio-1 Running 
+ Container bwd-pg-1 Waiting 
+ Container bwd-redis-1 Waiting 
+ Container bwd-minio-1 Waiting 
+ Container bwd-minio-1 Healthy 
+ Container bwd-redis-1 Healthy 
+ Container bwd-pg-1 Healthy 
+docker compose run --rm --no-deps minio-init
+ Container bwd-minio-init-run-c86bc4803527 Creating 
+ Container bwd-minio-init-run-c86bc4803527 Created 
+Added `bwd` successfully.
+Bucket created successfully `bwd/bwd-test-a9085c6a3db8439ea6811fa901382b1d`.
+/Applications/Xcode.app/Contents/Developer/usr/bin/make db-upgrade
+cd backend && uv run --locked alembic upgrade head
+cd backend && uv run --locked alembic current
+0002_multi_skill_and_tiered_eval (head)
+cd backend && uv run --locked python ../scripts/seed_demo.py --reset
+Reset OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-38589a4db52e4dba940ada2e2d370187 candidate-s8-38589a4db52e4dba940ada2e2d370187; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+verified pattern claims [('PAT-DEMO-001', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00'), ('PAT-DEMO-002', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00'), ('PAT-DEMO-003', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00'), ('PAT-DEMO-004', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00'), ('PAT-DEMO-005', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00'), ('PAT-DEMO-006', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00'), ('PAT-DEMO-007', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00'), ('PAT-DEMO-008', 'ci-self-healing', datetime.datetime(2026, 12, 13, 4, 53, 4, 162835, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), '2026-12-13T04:53:04.162835+00:00')]
+{"time": "2026-12-13T04:53:52.884594+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/audit/tasks 200", "request_id": "93fbe974a01d41f6aec2b2c959b184fc", "pid": 59380}
+{"time": "2026-12-13T04:53:52.884773+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/audit/tasks \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 59380}
+{"time": "2026-12-13T04:53:52.895699+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/audit/tasks/demo-11b-archived 200", "request_id": "c09ea510045e4825937bae403615025f", "pid": 59380}
+{"time": "2026-12-13T04:53:52.895828+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/audit/tasks/demo-11b-archived \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 59380}
+{"time": "2026-12-13T04:53:53.072287+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/demo-gate-11b 200", "request_id": "dcc63af8a4cd4af48ef11d17458d2483", "pid": 59380}
+{"time": "2026-12-13T04:53:53.072409+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/demo-gate-11b \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 59380}
+/api/v1/audit/tasks 200
+/api/v1/audit/tasks/demo-11b-archived 200
+PASS 54 [{'sample_id': 'demo-tier-alpha-project', 'sample_version': 2}] stable UUIDs True

@@ -1433,6 +1433,8 @@ export interface components {
             enterprise_bundle_sha256: string;
             /** Generic Skill Sha256 */
             generic_skill_sha256: string;
+            /** Package Root */
+            package_root: string;
             /** Policy Migrations */
             policy_migrations: components["schemas"]["Migration"][];
             /** Proposal Ids */
@@ -2625,6 +2627,8 @@ export interface components {
             priority_score: number;
             /** Representative Fingerprint */
             representative_fingerprint: string;
+            /** Skill Id */
+            skill_id: string;
             status: components["schemas"]["PatternStatus"];
             /** Title */
             title: string;
@@ -2745,6 +2749,8 @@ export interface components {
             risk_level: components["schemas"]["RiskLevel"];
             /** S8A Receipt Id */
             s8a_receipt_id: string | null;
+            /** Skill Id */
+            skill_id: string;
             /** Spec Review Items */
             spec_review_items: {
                 [key: string]: unknown;
@@ -7885,7 +7891,7 @@ export interface operations {
     grade_api_v1_workbench_audit_sample__card_id__post: {
         parameters: {
             query?: {
-                skill_id?: string;
+                skill_id?: string | null;
             };
             header?: never;
             path: {
@@ -8222,7 +8228,7 @@ export interface operations {
     merge_api_v1_workbench_patterns_merge_post: {
         parameters: {
             query?: {
-                skill_id?: string;
+                skill_id?: string | null;
             };
             header?: never;
             path?: never;
@@ -8308,7 +8314,7 @@ export interface operations {
     patch_api_v1_workbench_patterns__pattern_id__patch: {
         parameters: {
             query?: {
-                skill_id?: string;
+                skill_id?: string | null;
             };
             header?: never;
             path: {
@@ -8396,7 +8402,7 @@ export interface operations {
     pipeline_api_v1_workbench_pipeline_run_post: {
         parameters: {
             query?: {
-                skill_id?: string;
+                skill_id?: string | null;
             };
             header?: never;
             path?: never;
@@ -8565,7 +8571,7 @@ export interface operations {
     create_proposal_api_v1_workbench_proposals_post: {
         parameters: {
             query?: {
-                skill_id?: string;
+                skill_id?: string | null;
             };
             header?: never;
             path?: never;
@@ -8651,7 +8657,7 @@ export interface operations {
     review_api_v1_workbench_proposals__proposal_id__review_post: {
         parameters: {
             query?: {
-                skill_id?: string;
+                skill_id?: string | null;
             };
             header?: never;
             path: {
@@ -8821,7 +8827,7 @@ export interface operations {
     verify_api_v1_workbench_s8b_verify_post: {
         parameters: {
             query?: {
-                skill_id?: string;
+                skill_id?: string | null;
             };
             header?: never;
             path?: never;

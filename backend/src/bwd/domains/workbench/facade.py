@@ -13,6 +13,7 @@ from bwd.kernel.db import create_db_engine, session_factory
 from bwd.kernel.enums import ProposalStatus
 from bwd.kernel.errors import ForbiddenError
 from bwd.kernel.models import AttributionCard, HealingTask, ProblemPattern, SyncCursor
+from bwd.kernel.models.skills import Skill
 from bwd.kernel.settings import Settings
 from bwd.kernel.skills import DEFAULT_SKILL
 from bwd.ports.agent_runtime import AgentRuntimePort
@@ -33,6 +34,7 @@ from ._internal.proposal_types import (
 from ._internal.proposals import Proposals
 from ._internal.registry import SkillRegistry
 from ._internal.s8_runner import S8Runner
+from ._internal.skill_scope import authorized, visible_catalog, visible_pattern
 from ._internal.views import (
     AuditSample,
     Grade,
@@ -41,14 +43,14 @@ from ._internal.views import (
     Patch,
     PatternView,
     WeekKey,
+    WorkbenchWrite,
     monday,
-    require_default_skill,
     week_of,
 )
 
 __all__ = [
+    "WorkbenchWrite",
     "SkillRegistry",
-    "require_default_skill",
     "Proposals",
     "S8Runner",
     "Candidate",
@@ -77,6 +79,10 @@ __all__ = [
 ANALYSIS_WEEK_JOB = "workbench.analysis_week"
 
 
+def _cursor_key(skill_id: str) -> str:
+    return ANALYSIS_WEEK_JOB if skill_id == DEFAULT_SKILL else f"{ANALYSIS_WEEK_JOB}:{skill_id}"
+
+
 def _reviewer(who: TrustedCallerIdentity) -> None:
     if not who.is_bwd_reviewer:
         raise ForbiddenError("Reviewer required")
@@ -99,29 +105,46 @@ class Workbench:
         self._storage = storage
         self._observation = observation_weeks, drop_ratio, rebound_ratio
 
-    def run_week(self, week_key: str) -> None:
+    def active_skills(self) -> list[str]:
+        with self._read() as db:
+            return list(
+                db.scalars(
+                    select(Skill.skill_id).where(Skill.status == "active").order_by(Skill.skill_id)
+                )
+            )
+
+    def run_week(
+        self, week_key: str, skill_id: str = DEFAULT_SKILL, who: TrustedCallerIdentity | None = None
+    ) -> None:
         start = monday(week_key)
         if week_of(start) != week_key:
             raise ValueError("Expected UTC ISO week YYYY-Www")
         end = start + patterns.WEEK
         with self._write.begin() as db:
             facts.write_lock(db)
-            ids = facts.task_ids(end - patterns.WINDOW, end)
-            # Collector and finding reviewers lock these same source tasks before changing facts.
+            authorized(db, skill_id, who, active=True)
+            if who:
+                _reviewer(who)
+                # Refreshing the shared catalog requires access to its entire task population.
+                hidden = facts.scoped_tasks(skill_id=skill_id).where(
+                    HealingTask.healing_task_id.not_in(facts.scoped_tasks(who, skill_id))
+                )
+                if db.scalar(select(hidden.exists())):
+                    raise ForbiddenError("Incomplete task grants for weekly reconciliation")
+            ids = facts.task_ids(end - patterns.WINDOW, end, skill_id=skill_id)
             db.execute(ids.order_by(HealingTask.healing_task_id).with_for_update()).all()
             rows = facts.load(db, ids)
             attribution.attribute(db, rows, self._agent, self._storage)
-            library = patterns.library(db)
+            library = patterns.library(db, skill_id)
             patterns.assign(db, rows, library, self._agent)
             weekly.sample(db, [f for f in rows if f.task.task_started_at >= start], week_key)
-            cursor = db.get(SyncCursor, ANALYSIS_WEEK_JOB)
+            job = _cursor_key(skill_id)
+            cursor = db.get(SyncCursor, job)
             if cursor and cursor.cursor and cursor.cursor > week_key:
                 latest_end = monday(cursor.cursor) + patterns.WEEK
-                # Apply the earlier window's status transitions before publishing latest counts.
                 patterns.refresh(library, rows, end, advance_status=True)
-                # A newly discovered family can now explain already analyzed later weeks.
-                # Match only existing cards: S4 and the discovery threshold stay in their window.
-                later_ids = facts.task_ids(end, latest_end).where(
+                # Match later existing cards without moving the discovery window.
+                later_ids = facts.task_ids(end, latest_end, skill_id=skill_id).where(
                     HealingTask.healing_task_id.in_(
                         select(AttributionCard.healing_task_id).where(
                             AttributionCard.pattern_id.is_(None)
@@ -131,9 +154,9 @@ class Workbench:
                 db.execute(later_ids.order_by(HealingTask.healing_task_id).with_for_update()).all()
                 patterns.assign(db, facts.load(db, later_ids), library, self._agent, discover=False)
                 end = latest_end
-                rows = facts.load(db, facts.task_ids(end - patterns.WINDOW, end))
+                rows = facts.load(db, facts.task_ids(end - patterns.WINDOW, end, skill_id=skill_id))
             elif cursor is None:
-                db.add(SyncCursor(job_name=ANALYSIS_WEEK_JOB, cursor=week_key))
+                db.add(SyncCursor(job_name=job, cursor=week_key))
             else:
                 cursor.cursor = week_key
             patterns.refresh(library, rows, end, advance_status=True)
@@ -143,42 +166,55 @@ class Workbench:
     def replay_tasks(
         self, db: Session, task_ids: list[str], *, catalog_ids: set[str] | None = None
     ) -> None:
-        """Attribute recorded tasks, match the existing catalog, and fill their audit weeks."""
+        """Attribute recorded tasks, match their own catalogs, and fill their audit weeks."""
         facts.write_lock(db)
-        ids = select(HealingTask.healing_task_id).where(HealingTask.healing_task_id.in_(task_ids))
-        rows = facts.load(db, ids)
-        previous = {f.key: (f.card.evidence_refs, f.card.pattern_id) for f in rows if f.card}
-        attribution.attribute(db, rows, self._agent, self._storage)
-        # Ordinary seed replays preserve assignment decisions for unchanged recordings.
-        revised = [
-            f
-            for f in rows
-            if f.card
-            and (
-                previous.get(f.key) != (f.card.evidence_refs, f.card.pattern_id)
-                or (f.card.pattern_id and not patterns.eligible(f))
+        cohorts: dict[str, list[facts.Facts]] = defaultdict(list)
+        for row in facts.load(
+            db, select(HealingTask.healing_task_id).where(HealingTask.healing_task_id.in_(task_ids))
+        ):
+            cohorts[row.task.skill_id].append(row)
+        for skill_id, rows in cohorts.items():
+            previous = {f.key: (f.card.evidence_refs, f.card.pattern_id) for f in rows if f.card}
+            attribution.attribute(db, rows, self._agent, self._storage)
+            revised = [
+                f
+                for f in rows
+                if f.card
+                and (
+                    previous.get(f.key) != (f.card.evidence_refs, f.card.pattern_id)
+                    or (f.card.pattern_id and not patterns.eligible(f))
+                )
+            ]
+            patterns.assign(
+                db,
+                revised,
+                patterns.library(db, skill_id),
+                self._agent,
+                discover=False,
+                catalog_ids=catalog_ids,
             )
-        ]
-        patterns.assign(
-            db, revised, patterns.library(db), self._agent, discover=False, catalog_ids=catalog_ids
-        )
-        by_week: dict[str, list[facts.Facts]] = defaultdict(list)
-        for row in rows:
-            by_week[week_of(row.task.task_started_at)].append(row)
-        for week, cohort in by_week.items():
-            weekly.sample(db, cohort, week)
+            by_week: dict[str, list[facts.Facts]] = defaultdict(list)
+            for row in rows:
+                by_week[week_of(row.task.task_started_at)].append(row)
+            for week, cohort in by_week.items():
+                weekly.sample(db, cohort, week)
         db.flush()
 
     @staticmethod
     def refresh_frequencies(db: Session, week: str, pattern_ids: set[str]) -> None:
-        """Recount imported memberships using the same weights and terminal owners as S6."""
         facts.write_lock(db)
-        cursor = db.get(SyncCursor, ANALYSIS_WEEK_JOB)
-        latest = max(week, cursor.cursor) if cursor and cursor.cursor else week
-        end = monday(latest) + patterns.WEEK
-        library = patterns.library(db)
-        rows = facts.load(db, facts.task_ids(end - patterns.WINDOW, end))
-        patterns.refresh(library, rows, end, ids=pattern_ids)
+        skills = db.scalars(
+            select(ProblemPattern.skill_id)
+            .where(ProblemPattern.pattern_id.in_(pattern_ids))
+            .distinct()
+        )
+        for skill_id in skills:
+            cursor = db.get(SyncCursor, _cursor_key(skill_id))
+            latest = max(week, cursor.cursor) if cursor and cursor.cursor else week
+            end = monday(latest) + patterns.WEEK
+            library = patterns.library(db, skill_id)
+            rows = facts.load(db, facts.task_ids(end - patterns.WINDOW, end, skill_id=skill_id))
+            patterns.refresh(library, rows, end, ids=pattern_ids & library.keys())
 
     def overview(
         self,
@@ -186,13 +222,18 @@ class Workbench:
         week_key: str | None = None,
         primary_category: str | None = None,
         release_id: str | None = None,
+        skill_id: str = DEFAULT_SKILL,
     ) -> Overview:
         with self._read() as db:
-            return weekly.overview(db, who, week_key, primary_category, release_id)
+            authorized(db, skill_id, who)
+            return weekly.overview(db, who, week_key, primary_category, release_id, skill_id)
 
-    def audit_sample(self, who: TrustedCallerIdentity, week_key: str | None = None) -> AuditSample:
+    def audit_sample(
+        self, who: TrustedCallerIdentity, week_key: str | None = None, skill_id: str = DEFAULT_SKILL
+    ) -> AuditSample:
         with self._read() as db:
-            return weekly.audit(db, who, week_key)
+            authorized(db, skill_id, who)
+            return weekly.audit(db, who, week_key, skill_id)
 
     def grade(self, who: TrustedCallerIdentity, card_id: str, body: Grade) -> AuditSample:
         _reviewer(who)
@@ -200,40 +241,49 @@ class Workbench:
             facts.write_lock(db)
             return weekly.grade(db, who, card_id, body)
 
-    def list_patterns(self) -> list[PatternView]:
+    def list_patterns(
+        self, who: TrustedCallerIdentity | None = None, skill_id: str = DEFAULT_SKILL
+    ) -> list[PatternView]:
         with self._read() as db:
+            rows = visible_catalog(db, skill_id, who).values()
             return [
                 PatternView.model_validate(p)
-                for p in db.scalars(
-                    select(ProblemPattern)
-                    .where(ProblemPattern.skill_id == DEFAULT_SKILL)
-                    .order_by(ProblemPattern.priority_score.desc(), ProblemPattern.pattern_id)
-                )
+                for p in sorted(rows, key=lambda p: (-p.priority_score, p.pattern_id))
             ]
 
     def patch(self, who: TrustedCallerIdentity, pattern_id: str, body: Patch) -> PatternView:
         _reviewer(who)
         with self._write.begin() as db:
             facts.write_lock(db)
+            visible_pattern(
+                db, who, pattern_id, body.skill_id if "skill_id" in body.model_fields_set else None
+            )
             return PatternView.model_validate(lifecycle.patch(db, pattern_id, body))
 
     def merge(self, who: TrustedCallerIdentity, body: Merge) -> PatternView:
         _reviewer(who)
         with self._write.begin() as db:
             facts.write_lock(db)
-            library = patterns.library(db)
+            requested = body.skill_id if "skill_id" in body.model_fields_set else None
+            src = visible_pattern(db, who, body.source_pattern_id, requested)
+            visible_pattern(db, who, body.target_pattern_id, src.skill_id)
+            library = patterns.library(db, src.skill_id)
             target = lifecycle.merge(library, body.source_pattern_id, body.target_pattern_id)
-            cursor = db.get(SyncCursor, ANALYSIS_WEEK_JOB)
+            cursor = db.get(SyncCursor, _cursor_key(src.skill_id))
             stamp = db.scalar(
                 select(func.max(HealingTask.task_started_at))
                 .join(AttributionCard)
-                .where(HealingTask.skill_id == DEFAULT_SKILL)
+                .where(HealingTask.skill_id == src.skill_id)
             )
             key = cursor.cursor if cursor and cursor.cursor else week_of(stamp) if stamp else None
             if key:
                 end = monday(key) + patterns.WEEK
                 patterns.refresh(
-                    library, facts.load(db, facts.task_ids(end - patterns.WINDOW, end)), end
+                    library,
+                    facts.load(
+                        db, facts.task_ids(end - patterns.WINDOW, end, skill_id=src.skill_id)
+                    ),
+                    end,
                 )
             return PatternView.model_validate(target)
 
@@ -273,15 +323,14 @@ def revert_released(
         lifecycle.revert(db, release_id, proposal_ids, ProposalStatus(revert_proposal_status))
 
 
-def pattern_titles(engine: Engine, ids: list[str]) -> dict[str, str]:
-    if not ids:
-        return {}
+def pattern_titles(engine: Engine, ids: list[str], skill_id: str = DEFAULT_SKILL) -> dict[str, str]:
     with Session(engine) as db:
-        return {
-            key: title
-            for key, title in db.execute(
+        return dict(
+            db.execute(
                 select(ProblemPattern.pattern_id, ProblemPattern.title).where(
-                    ProblemPattern.skill_id == DEFAULT_SKILL, ProblemPattern.pattern_id.in_(ids)
+                    ProblemPattern.skill_id == skill_id, ProblemPattern.pattern_id.in_(ids)
                 )
             )
-        }
+            .tuples()
+            .all()
+        )

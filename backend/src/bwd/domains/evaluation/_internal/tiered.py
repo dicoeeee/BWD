@@ -13,13 +13,14 @@ from bwd.ports.eval_service import (
     EvalSampleVersionRecord,
     EvalServicePort,
     SampleRef,
+    SampleRouting,
     SampleTagQueryRequest,
 )
 
 from .manifests import FrozenPolicy, PreviewRequest
 
 
-def sample_ref(row: EvalSampleVersionRecord) -> SampleRef:
+def sample_ref(row: EvalSampleVersionRecord | SampleRouting) -> SampleRef:
     return SampleRef(sample_id=row.sample_id, sample_version=row.sample_version)
 
 
@@ -35,7 +36,7 @@ class Fence:
             raise ConflictError("Archived Skill cannot start an evaluation")
         return cls(config, skill_queries.bindings(db))
 
-    def includes(self, sample: EvalSampleVersionRecord) -> bool:
+    def includes(self, sample: EvalSampleVersionRecord | SampleRouting) -> bool:
         entry = sample.entry_scenario
         if entry not in self.skill.supported_entry_scenarios:
             return False

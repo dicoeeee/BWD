@@ -198,7 +198,7 @@ def build_eval_service(
             settings.eval_concurrency,
             cross_scenario_tag=settings.eval_cross_scenario_tag,
             candidate_git=build_kb_git(settings),
-            candidate_repo=settings.s8_generic_repo,
+            candidate_repos=settings.allowed_skill_repos,
         )
         service.fast_demo_mode = settings.eval_fast_demo_mode
         return service

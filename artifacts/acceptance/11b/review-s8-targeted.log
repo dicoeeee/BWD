@@ -1,0 +1,4 @@
+make test PYTEST_ARGS='tests/workbench/test_s8_review_closure.py tests/workbench/test_s8_review.py tests/workbench/test_s8_registry_engine.py tests/workbench/test_round1_inputs.py tests/workbench/test_round1_migrations.py tests/workbench/test_s8_merged_checks.py tests/contracts/test_kb_git.py --tb=short'
+cd backend && uv run --locked pytest -q tests/workbench/test_s8_review_closure.py tests/workbench/test_s8_review.py tests/workbench/test_s8_registry_engine.py tests/workbench/test_round1_inputs.py tests/workbench/test_round1_migrations.py tests/workbench/test_s8_merged_checks.py tests/contracts/test_kb_git.py --tb=short
+................................................                         [100%]
+48 passed in 129.97s (0:02:09)

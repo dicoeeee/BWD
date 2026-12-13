@@ -2,6 +2,7 @@
 
 import hashlib
 import logging
+from collections.abc import Callable
 
 from sqlalchemy import Engine, Select, select
 from sqlalchemy.dialects.postgresql import distinct_on
@@ -20,6 +21,7 @@ from bwd.ports.eval_service import (
     EvalServicePort,
     EvalTriggerRequest,
     EvalTriggerResponse,
+    SampleRouting,
     SampleTagQueryRequest,
     SampleTagQueryResponse,
 )
@@ -32,7 +34,7 @@ from ._internal.findings import Finding, FindingReview
 from ._internal.manifests import BatchDetail, BatchInput, BatchManifest, BatchSubmit, PreviewRequest
 from ._internal.output_spec_validator import check_output_spec
 from ._internal.selection import select_samples
-from ._internal.tiered import Fence
+from ._internal.tiered import Fence, sample_ref
 
 log = logging.getLogger(__name__)
 
@@ -43,6 +45,8 @@ __all__ = [
     "BatchManifest",
     "BatchSubmit",
     "Evaluation",
+    "SampleEligibility",
+    "skill_sample_eligibility",
     "skill_sample_pool",
     "PreviewRequest",
     "Finding",
@@ -79,13 +83,16 @@ class Evaluation:
             )
         return result
 
-    def create_batch(self, request: BatchSubmit) -> BatchManifest:
+    def create_batch(
+        self, request: BatchSubmit, *, admit: Callable[[Session], None] | None = None
+    ) -> BatchManifest:
         manifest = batches.persist(
             self._sessions,
             self.service,
             request,
             self._cross_tag,
             validate_suite=self._validate_suite,
+            admit=admit,
         )
         return self._dispatch(manifest)
 
@@ -100,8 +107,13 @@ class Evaluation:
         detail = self.get_batch(manifest.batch_run_id)
         return BatchManifest.model_validate(detail.model_dump(exclude={"runs"}))
 
-    def trigger_run(self, request: EvalTriggerRequest) -> EvalTriggerResponse:
-        response = batches.trigger_run(self._sessions, self.service, request)
+    def trigger_run(
+        self,
+        request: EvalTriggerRequest,
+        *,
+        historical_download: batches.HistoricalDownload | None = None,
+    ) -> EvalTriggerResponse:
+        response = batches.trigger_run(self._sessions, self.service, request, historical_download)
         self.run_status(response.run_uuid)
         return response
 
@@ -212,15 +224,20 @@ class Evaluation:
             after = keys[-1]
 
 
+type SampleEligibility = Callable[[EvalSampleVersionRecord | SampleRouting], bool]
+
+
+def skill_sample_eligibility(db: Session, skill_id: str) -> SampleEligibility:
+    return Fence.load(db, skill_id).includes
+
+
 def skill_sample_pool(
-    db: Session, service: EvalServicePort, skill_id: str
+    service: EvalServicePort, eligible: SampleEligibility
 ) -> list[EvalSampleVersionRecord]:
-    fence = Fence.load(db, skill_id)
-    return [
-        s
-        for s in service.query_samples(SampleTagQueryRequest()).deduped_samples
-        if fence.includes(s)
-    ]
+    refs = tuple(sample_ref(row) for row in service.list_sample_routing() if eligible(row))
+    if not refs:
+        return []
+    return list(service.query_samples(SampleTagQueryRequest(eligible_refs=refs)).deduped_samples)
 
 
 def confirmed_production_task_ids() -> Select[str]:

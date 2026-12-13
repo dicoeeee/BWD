@@ -1,0 +1,34 @@
+make demo-reset
+cd backend && uv run --locked python ../scripts/seed_demo.py --check-config
+/Applications/Xcode.app/Contents/Developer/usr/bin/make up
+sh scripts/prepare_minio.sh docker compose
+docker compose up -d --wait pg redis minio
+ Container bwd-redis-1 Running 
+ Container bwd-minio-1 Running 
+ Container bwd-pg-1 Running 
+ Container bwd-redis-1 Waiting 
+ Container bwd-minio-1 Waiting 
+ Container bwd-pg-1 Waiting 
+ Container bwd-redis-1 Healthy 
+ Container bwd-minio-1 Healthy 
+ Container bwd-pg-1 Healthy 
+docker compose run --rm --no-deps minio-init
+ Container bwd-minio-init-run-dc1a5ca548c8 Creating 
+ Container bwd-minio-init-run-dc1a5ca548c8 Created 
+Added `bwd` successfully.
+Bucket created successfully `bwd/bwd-test-13b56533296b4edc85c192bf6797015b`.
+/Applications/Xcode.app/Contents/Developer/usr/bin/make db-upgrade
+cd backend && uv run --locked alembic upgrade head
+cd backend && uv run --locked alembic current
+0002_multi_skill_and_tiered_eval (head)
+cd backend && uv run --locked python ../scripts/seed_demo.py --reset
+Reset OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-7c3a9051c26d48f5991d523780ddf4fb candidate-s8-7c3a9051c26d48f5991d523780ddf4fb; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+{"time": "2026-12-13T03:26:39.447109+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/audit/tasks 200", "request_id": "488fdf31b9034b2fbf59db828ea0bba7", "pid": 39008}
+{"time": "2026-12-13T03:26:39.447261+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/audit/tasks \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39008}
+{"time": "2026-12-13T03:26:39.456811+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/audit/tasks/demo-11b-archived 200", "request_id": "d7da75f055184e9b90e295cacdc4df82", "pid": 39008}
+{"time": "2026-12-13T03:26:39.456948+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/audit/tasks/demo-11b-archived \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39008}
+{"time": "2026-12-13T03:26:39.648803+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/demo-gate-11b 200", "request_id": "7832e9d6962e4ac3af1d7437dc1c3608", "pid": 39008}
+{"time": "2026-12-13T03:26:39.648933+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/demo-gate-11b \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 39008}
+/api/v1/audit/tasks 200
+/api/v1/audit/tasks/demo-11b-archived 200
+PASS 54 [{'sample_id': 'demo-tier-alpha-project', 'sample_version': 2}] stable UUIDs True

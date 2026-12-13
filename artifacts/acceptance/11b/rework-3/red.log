@@ -1,0 +1,46 @@
+cd backend && uv run --locked pytest -q tests/test_rework3_draft.py -vv -s --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+tests/test_rework3_draft.py::test_incompatible_demo_is_read_only[seed] before {'pattern_claims': 0, 'target_version': 3, 'sync_cursors': '6202b1211ac17adb0ff8575a0df3663b', 'problem_patterns': '34fed8ccb18a3738eb237ce143909bb6', 'improvement_proposals': '5b18bd4395b3a6797801a5e661cdc348', 's8_check_receipts': 'f9f849721b6079715802794cf87a7911', 'eval_batch_manifests': 'f628d044e936c60e1fcc6b5460532c53', 'legacy_eval.eval_runs': '762d5ed1ee16f84134440a4cb6b334ae', 'legacy_eval.eval_sample_versions': '657137401a917d19488b3a97c75b1e41', 'git': '405d30211e999c0f397db544a9af7cfe7683133bc9ac314126061a36a69c45db', 'bucket': 'bf375a5199095ce3242172c6d2cc4c3e72460d08b6fefac6869ca77dbf8e27bf'} after {'pattern_claims': 8, 'target_version': 3, 'sync_cursors': '4f19ef7830c78cc63580197302e77d44', 'problem_patterns': '34fed8ccb18a3738eb237ce143909bb6', 'improvement_proposals': '5b18bd4395b3a6797801a5e661cdc348', 's8_check_receipts': 'f9f849721b6079715802794cf87a7911', 'eval_batch_manifests': 'f628d044e936c60e1fcc6b5460532c53', 'legacy_eval.eval_runs': '762d5ed1ee16f84134440a4cb6b334ae', 'legacy_eval.eval_sample_versions': '657137401a917d19488b3a97c75b1e41', 'git': 'ae2f3fd819fbc041b290a663d011a28456b9ee44a89ce642aeb88e3b1fcf9218', 'bucket': 'bf375a5199095ce3242172c6d2cc4c3e72460d08b6fefac6869ca77dbf8e27bf'} exit 1 ['bwd.kernel.errors.ConflictError: Demo requires the approved local Profile migration']
+FAILED
+tests/test_rework3_draft.py::test_incompatible_demo_is_read_only[demo-reset] before {'pattern_claims': 0, 'target_version': 3, 'sync_cursors': 'a2ca3a1d019b7e513ed04172c5aeecc8', 'problem_patterns': '6bb041a97bba40694a3709ee3343c371', 'improvement_proposals': '75a397d9134caaab930852b6bae5f5a2', 's8_check_receipts': 'd3c858981c31889f69937eaa464adef3', 'eval_batch_manifests': '1903540468e7ff3529e2710ac92c9c1c', 'legacy_eval.eval_runs': '54cb1738b4505a4c2877e44f8039e75e', 'legacy_eval.eval_sample_versions': '215c9f292eb937cbbee4597866e76784', 'git': '5656fe04ce6da3dfe5886f30048430563a9e12a15e08d2f59c1a7ad2d6fcbefa', 'bucket': '789e62f4e81c29626bafb70d91ca554d00df9f1e560722c85ea49234979e5584'} after {'pattern_claims': 8, 'target_version': 4, 'sync_cursors': '0783d42114af16f90bcd16f4a370f0eb', 'problem_patterns': '3ec2d34757f60f0c7cb97537185fc06a', 'improvement_proposals': '1f6c58949ce4a5788b7dc96bb158ef89', 's8_check_receipts': '7d365f6181d1a38c3a13a8d6088afa52', 'eval_batch_manifests': '1903540468e7ff3529e2710ac92c9c1c', 'legacy_eval.eval_runs': '54cb1738b4505a4c2877e44f8039e75e', 'legacy_eval.eval_sample_versions': '03911a2aaf015df34178563b2104a545', 'git': 'd4c13a1b4537809b20204662eee19ada66d44796395a9b6f9a3b1df08a79f00e', 'bucket': '68b336cb87cb67b42d1fc56b6081cb135e381cb8954a64f1c33be6b0e03d33f1'} exit 1 ['bwd.kernel.errors.ConflictError: Demo requires the approved local Profile migration']
+FAILED
+
+=================================== FAILURES ===================================
+__________________ test_incompatible_demo_is_read_only[seed] ___________________
+tests/test_rework3_draft.py:92: in test_incompatible_demo_is_read_only
+    assert before == after
+E   AssertionError: assert {'pattern_cla...3909bb6', ...} == {'pattern_cla...3909bb6', ...}
+E     
+E     Omitting 8 identical items, use -vv to show
+E     Differing items:
+E     {'git': '405d30211e999c0f397db544a9af7cfe7683133bc9ac314126061a36a69c45db'} != {'git': 'ae2f3fd819fbc041b290a663d011a28456b9ee44a89ce642aeb88e3b1fcf9218'}
+E     {'pattern_claims': 0} != {'pattern_claims': 8}
+E     {'sync_cursors': '6202b1211ac17adb0ff8575a0df3663b'} != {'sync_cursors': '4f19ef7830c78cc63580197302e77d44'}
+E     ...
+E     
+E     ...Full output truncated, use '-vv' to show
+_______________ test_incompatible_demo_is_read_only[demo-reset] ________________
+tests/test_rework3_draft.py:92: in test_incompatible_demo_is_read_only
+    assert before == after
+E   AssertionError: assert {'pattern_cla...343c371', ...} == {'pattern_cla...85fc06a', ...}
+E     
+E     Omitting 2 identical items, use -vv to show
+E     Differing items:
+E     {'bucket': '789e62f4e81c29626bafb70d91ca554d00df9f1e560722c85ea49234979e5584'} != {'bucket': '68b336cb87cb67b42d1fc56b6081cb135e381cb8954a64f1c33be6b0e03d33f1'}
+E     {'legacy_eval.eval_sample_versions': '215c9f292eb937cbbee4597866e76784'} != {'legacy_eval.eval_sample_versions': '03911a2aaf015df34178563b2104a545'}
+E     {'target_version': 3} != {'target_version': 4}
+E     {'improvement_proposals': '75a397d9134caaab930852b6bae5f5a2'} != {'improvement_proposals': '1f6c58949ce4a5788b7dc96bb158ef89'}...
+E     
+E     ...Full output truncated, use '-vv' to show
+=========================== short test summary info ============================
+FAILED tests/test_rework3_draft.py::test_incompatible_demo_is_read_only[seed]
+FAILED tests/test_rework3_draft.py::test_incompatible_demo_is_read_only[demo-reset]
+============================== 2 failed in 32.02s ==============================
+make: *** [test] Error 1

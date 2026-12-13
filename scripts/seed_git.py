@@ -6,6 +6,8 @@ import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from seed_ownership import collision
+
 STAMP = "2026-12-01T00:00:00Z"
 
 
@@ -48,7 +50,7 @@ def check_repo(path: Path) -> None:
         raise ValueError(f"Demo main must not redirect to another ref: {path}")
 
 
-def prepare_repo(source: Path, path: Path, reset: bool) -> str:
+def prepare_repo(source: Path, path: Path, reset: bool, *, seed_ref: str = "refs/bwd/seed") -> str:
     with TemporaryDirectory(dir=path.parent) as staging:
         work = Path(staging) / "work"
         shutil.copytree(source, work, ignore=shutil.ignore_patterns(".DS_Store", "__pycache__"))
@@ -77,8 +79,16 @@ def prepare_repo(source: Path, path: Path, reset: bool) -> str:
         if main.returncode not in (0, 1):
             main.check_returncode()
         # Pin the fixture tree even when a maintainer has since edited demo main.
-        refs = ["+refs/heads/main:refs/bwd/seed"]
-        if reset or main.returncode == 1:
+        if seed_ref != "refs/bwd/seed":
+            symbolic = git("--git-dir", target, "symbolic-ref", "-q", seed_ref, check=False)
+            existing = git("--git-dir", target, "rev-parse", "--verify", seed_ref, check=False)
+            if symbolic.returncode == 0 or (
+                existing.returncode == 0 and existing.stdout.strip() != sha
+            ):
+                raise collision(seed_ref)
+        force = "+" if seed_ref == "refs/bwd/seed" else ""
+        refs = [f"{force}refs/heads/main:{seed_ref}"]
+        if seed_ref == "refs/bwd/seed" and (reset or main.returncode == 1):
             refs.append("+refs/heads/main:refs/heads/main")
         git(
             "--git-dir",

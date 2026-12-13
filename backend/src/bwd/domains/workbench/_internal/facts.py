@@ -98,15 +98,20 @@ def write_lock(db: Session) -> None:
     db.execute(select(func.pg_advisory_xact_lock(func.hashtext(WORKBENCH_LOCK))))
 
 
-def default_tasks(caller: TrustedCallerIdentity | None = None) -> Select[str]:
+def scoped_tasks(
+    caller: TrustedCallerIdentity | None = None, skill_id: str = DEFAULT_SKILL
+) -> Select[str]:
     stmt = select(HealingTask.healing_task_id) if caller is None else visible_task_ids(caller)
-    return stmt.where(HealingTask.skill_id == DEFAULT_SKILL)
+    return stmt.where(HealingTask.skill_id == skill_id)
 
 
 def task_ids(
-    start: datetime, end: datetime, caller: TrustedCallerIdentity | None = None
+    start: datetime,
+    end: datetime,
+    caller: TrustedCallerIdentity | None = None,
+    skill_id: str = DEFAULT_SKILL,
 ) -> Select[str]:
-    return default_tasks(caller).where(
+    return scoped_tasks(caller, skill_id).where(
         HealingTask.task_started_at >= start, HealingTask.task_started_at < end
     )
 
@@ -122,7 +127,7 @@ def load(db: Session, ids: Select[str]) -> list[Facts]:
             .outerjoin(
                 MrBackfillEvent, MrBackfillEvent.healing_task_id == HealingTask.healing_task_id
             )
-            .where(HealingTask.healing_task_id.in_(ids), HealingTask.skill_id == DEFAULT_SKILL)
+            .where(HealingTask.healing_task_id.in_(ids))
             .order_by(HealingTask.task_started_at, HealingTask.healing_task_id)
         )
     }
@@ -147,13 +152,13 @@ def load(db: Session, ids: Select[str]) -> list[Facts]:
     return list(facts.values())
 
 
-def available_weeks(db: Session, caller: TrustedCallerIdentity) -> list[str]:
+def available_weeks(db: Session, caller: TrustedCallerIdentity, skill_id: str) -> list[str]:
     week = func.to_char(func.timezone("UTC", HealingTask.task_started_at), 'IYYY-"W"IW')
     return list(
         db.scalars(
             select(week)
             .distinct()
-            .where(HealingTask.healing_task_id.in_(default_tasks(caller)))
+            .where(HealingTask.healing_task_id.in_(scoped_tasks(caller, skill_id)))
             .order_by(week.desc())
         )
     )

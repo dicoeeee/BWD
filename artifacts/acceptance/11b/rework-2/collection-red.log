@@ -1,0 +1,220 @@
+cd backend && uv run --locked pytest -q tests/ticket11b tests/contracts --collect-only --tb=short
+tests/ticket11b/test_rework2.py::test_effective_pins[verified_ref-mini_skill_repo]
+tests/ticket11b/test_rework2.py::test_effective_pins[verified_enterprise_ref-enterprise-configs]
+tests/ticket11b/test_rework2.py::test_candidate_supplies_enterprise_commit
+tests/contracts/test_agent_runtime.py::test_stub_and_icode_structured_schema[attribution]
+tests/contracts/test_agent_runtime.py::test_stub_and_icode_structured_schema[pattern_match]
+tests/contracts/test_agent_runtime.py::test_stub_and_icode_structured_schema[wiki_convert]
+tests/contracts/test_agent_runtime.py::test_git_diff_from_real_changes_including_untracked
+tests/contracts/test_agent_runtime.py::test_disposable_git_metadata_hides_source[ordinary]
+tests/contracts/test_agent_runtime.py::test_disposable_git_metadata_hides_source[kb-linked]
+tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[ordinary-tracked]
+tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[ordinary-new-untracked]
+tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[ordinary-existing-untracked]
+tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[ordinary-private-head]
+tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[ordinary-shared-ref]
+tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[kb-linked-tracked]
+tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[kb-linked-new-untracked]
+tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[kb-linked-existing-untracked]
+tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[kb-linked-private-head]
+tests/contracts/test_agent_runtime.py::test_direct_source_changes_invalidate_patch[kb-linked-shared-ref]
+tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[not json]
+tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[[]]
+tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[{"result":"ok"} trailing]
+tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[{"result":"bad"}]
+tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[{"result":"ok","other":"no"}]
+tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[{"result":NaN}]
+tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[{"result":"bad","result":"ok"}]
+tests/contracts/test_agent_runtime.py::test_bad_json_or_schema[{"session_id":"id","result":"not JSON","duration":1}]
+tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path("extra").touch()]
+tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path("ignored").touch()]
+tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path(".git/unauthorized").touch()]
+tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path("../outside").touch()]
+tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path(".gitignore").chmod(0o600)]
+tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path("extra").touch()\nsubprocess.run(["git","add","extra"], check=True)\nPath("extra").unlink()]
+tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path("doc.md").unlink(); Path("doc.md").symlink_to("/etc/passwd")]
+tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[change7]
+tests/contracts/test_agent_runtime.py::test_disallowed_or_unreported_change[Path("doc.md").write_text("unreported")]
+tests/contracts/test_agent_runtime.py::test_invalid_allowlist_rejected_before_spawn[../x]
+tests/contracts/test_agent_runtime.py::test_invalid_allowlist_rejected_before_spawn[/tmp/x]
+tests/contracts/test_agent_runtime.py::test_invalid_allowlist_rejected_before_spawn[.git/config]
+tests/contracts/test_agent_runtime.py::test_invalid_allowlist_rejected_before_spawn[a/../b]
+tests/contracts/test_agent_runtime.py::test_invalid_allowlist_rejected_before_spawn[C:\\x]
+tests/contracts/test_agent_runtime.py::test_timeout_kills_child_process_group
+tests/contracts/test_agent_runtime.py::test_cli_error_is_sanitized
+tests/contracts/test_agent_runtime.py::test_staged_allowed_edit_and_false_declaration
+tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data
+tests/contracts/test_api_errors.py::test_error_contract[None-GET-/unknown-path-404]
+tests/contracts/test_api_errors.py::test_error_contract[None-POST-/healthz-405]
+tests/contracts/test_api_errors.py::test_error_contract[None-GET-/validate?number=secret-input-422]
+tests/contracts/test_api_errors.py::test_error_contract[None-GET-/unexpected-500]
+tests/contracts/test_api_errors.py::test_error_contract[acceptance-request-GET-/unknown-path-404]
+tests/contracts/test_api_errors.py::test_error_contract[acceptance-request-POST-/healthz-405]
+tests/contracts/test_api_errors.py::test_error_contract[acceptance-request-GET-/validate?number=secret-input-422]
+tests/contracts/test_api_errors.py::test_error_contract[acceptance-request-GET-/unexpected-500]
+tests/contracts/test_api_errors.py::test_explicit_5xx_http_exception_uses_generic_message
+tests/contracts/test_api_errors.py::test_openapi_describes_error_envelope_and_request_header
+tests/contracts/test_auth.py::test_trusted_identity_and_untrusted_filters
+tests/contracts/test_auth.py::test_denies_unknown_user[headers0]
+tests/contracts/test_auth.py::test_denies_unknown_user[headers1]
+tests/contracts/test_ba.py::test_keyset_ties_and_late_upload
+tests/contracts/test_ba.py::test_anti_02_wiki_timeout_missing_manifest_and_report
+tests/contracts/test_ba.py::test_bad_cursor_and_unknown_refs
+tests/contracts/test_ba.py::test_late_upload_at_watermark_remains_discoverable
+tests/contracts/test_bootstrap.py::test_global_binding_table[mock]
+tests/contracts/test_bootstrap.py::test_global_binding_table[enterprise]
+tests/contracts/test_bootstrap.py::test_individual_override[ba]
+tests/contracts/test_bootstrap.py::test_individual_override[code_host]
+tests/contracts/test_bootstrap.py::test_individual_override[platform_a]
+tests/contracts/test_bootstrap.py::test_individual_override[eval_service]
+tests/contracts/test_bootstrap.py::test_individual_override[corp_wiki]
+tests/contracts/test_bootstrap.py::test_individual_override[agent_runtime]
+tests/contracts/test_bootstrap.py::test_individual_override[skill_harness]
+tests/contracts/test_bootstrap.py::test_individual_override[storage]
+tests/contracts/test_bootstrap.py::test_individual_override[kb_git]
+tests/contracts/test_bootstrap.py::test_individual_override[auth]
+tests/contracts/test_bootstrap.py::test_reserved_bindings_and_explicit_failure
+tests/contracts/test_code_host.py::test_per_repo_green_or_source_head_excludes_target
+tests/contracts/test_code_host.py::test_anti_02_delayed_merge_and_three_diff_scenarios
+tests/contracts/test_code_host.py::test_lifecycle_changes_remain_repo_scoped
+tests/contracts/test_corp_wiki.py::test_space_url_revision_and_fallback_scope
+tests/contracts/test_corp_wiki.py::test_revision_can_be_absent
+tests/contracts/test_eval_runs.py::test_concurrent_retry_cancel_and_later_retry_preserve_all_candidate_evidence
+tests/contracts/test_eval_runs.py::test_cancel_only_attempt_and_legacy_isolation
+tests/contracts/test_eval_runs.py::test_retry_preserves_frozen_snapshot_and_digest
+tests/contracts/test_eval_runs.py::test_competing_retry_keys_cannot_create_two_effective_rows
+tests/contracts/test_eval_runs.py::test_demo_paired_replay_and_optional_finding[both_known-expected_sources0]
+tests/contracts/test_eval_runs.py::test_demo_paired_replay_and_optional_finding[candidate_only_known-expected_sources1]
+tests/contracts/test_eval_runs.py::test_demo_paired_replay_and_optional_finding[baseline_only_known-expected_sources2]
+tests/contracts/test_eval_runs.py::test_demo_paired_replay_and_optional_finding[both_novel-expected_sources3]
+tests/contracts/test_eval_runs.py::test_demo_paired_replay_and_optional_finding[source_unknown-expected_sources4]
+tests/contracts/test_eval_sample_lifecycle.py::test_missing_frozen_input_allows_status_only_cleanup[excluded]
+tests/contracts/test_eval_sample_lifecycle.py::test_missing_frozen_input_allows_status_only_cleanup[suspect_defect]
+tests/contracts/test_eval_sample_lifecycle.py::test_full_upsert_can_only_bypass_missing_input_for_the_same_content
+tests/contracts/test_eval_sample_lifecycle.py::test_patch_inherits_early_production_source_and_downgrades_new_version
+tests/contracts/test_eval_sample_lifecycle.py::test_upsert_checks_early_source_on_legacy_head
+tests/contracts/test_eval_sample_lifecycle.py::test_new_version_of_legacy_split_sample_is_regression[dev]
+tests/contracts/test_eval_sample_lifecycle.py::test_new_version_of_legacy_split_sample_is_regression[holdout]
+tests/contracts/test_eval_sample_lifecycle.py::test_recovering_source_on_an_old_split_writes_a_regression_version
+tests/contracts/test_eval_sample_routing.py::test_routing_projects_immutable_coordinates_in_legacy_only_db
+tests/contracts/test_eval_samples.py::test_production_edit_inherits_source_and_requires_fresh_reproduction
+tests/contracts/test_eval_samples.py::test_frozen_input_bytes_and_repro_observation
+tests/contracts/test_eval_samples.py::test_production_repro_disagrees_with_observed_failure[$ mvn verify\ncompiler error\nexit=0\n]
+tests/contracts/test_eval_samples.py::test_production_repro_disagrees_with_observed_failure[$ another command\ncompiler error\nexit=1\n]
+tests/contracts/test_eval_samples.py::test_production_repro_disagrees_with_observed_failure[$ mvn verify\nconnection timeout\nexit=1\n]
+tests/contracts/test_eval_samples.py::test_production_repro_disagrees_with_observed_failure[no observed exit]
+tests/contracts/test_eval_samples.py::test_patch_only_changes_supplied_fields_and_serializes_concurrent_edits
+tests/contracts/test_eval_samples.py::test_tag_groups_combine_and_or_and_explicit_tag_membership
+tests/contracts/test_eval_samples.py::test_foreign_bundle_rejected_and_repro_metadata_change_needs_fresh_check
+tests/contracts/test_eval_samples.py::test_repro_requires_trusted_fixture_for_input_and_image[fabricated_failure]
+tests/contracts/test_eval_samples.py::test_repro_requires_trusted_fixture_for_input_and_image[wrong_image]
+tests/contracts/test_eval_samples.py::test_repro_requires_trusted_fixture_for_input_and_image[unrelated_source]
+tests/contracts/test_eval_samples.py::test_repro_reads_the_complete_versioned_source_layout[easy]
+tests/contracts/test_eval_samples.py::test_repro_reads_the_complete_versioned_source_layout[medium]
+tests/contracts/test_eval_samples.py::test_repro_reads_the_complete_versioned_source_layout[hard]
+tests/contracts/test_eval_samples.py::test_phase_one_sample_writes_use_regression_split
+tests/contracts/test_eval_samples.py::test_pre_ticket_managed_version_binds_first_input_across_concurrent_arms_and_restart
+tests/contracts/test_eval_samples.py::test_pre_ticket_managed_input_with_unprovable_previous_run_fails_closed
+tests/contracts/test_eval_service.py::test_version_freeze_heatmap_soft_delete_and_repro
+tests/contracts/test_eval_service.py::test_api3_dedup_and_weighted_capacity
+tests/contracts/test_eval_service.py::test_api1_legacy_and_api2_verified_cost_and_version
+tests/contracts/test_eval_service.py::test_concurrent_batch_idempotency_and_payload_conflict
+tests/contracts/test_eval_service.py::test_actual_bundle_is_measured
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[normal]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[unresolved]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[untracked_source]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[staged_edit]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[changed_untracked]
+tests/contracts/test_eval_service.py::test_anti_01_handoff_and_workspace_evidence[unauthorized_commit]
+tests/contracts/test_eval_service.py::test_anti_01_baseline_infra_retry_and_candidate_manifest_omission
+tests/contracts/test_eval_service.py::test_entire_sql_exchange_is_legacy_only
+tests/contracts/test_eval_service.py::test_production_sample_requires_verified_repro
+tests/contracts/test_eval_service.py::test_failed_retry_keeps_original_attempt_effective
+tests/contracts/test_eval_service.py::test_11a_fence_and_atomic_actor_on_legacy_only_db
+tests/contracts/test_eval_service.py::test_11a_waiting_author_checks_committed_head_after_sample_lock[promote]
+tests/contracts/test_eval_service.py::test_11a_waiting_author_checks_committed_head_after_sample_lock[transfer]
+tests/contracts/test_eval_service.py::test_11a_generic_host_uses_only_shared_repo
+tests/contracts/test_health.py::test_liveness_never_contacts_dependencies
+tests/contracts/test_health.py::test_readiness_reports_each_dependency[failed0]
+tests/contracts/test_health.py::test_readiness_reports_each_dependency[failed1]
+tests/contracts/test_health.py::test_readiness_reports_each_dependency[failed2]
+tests/contracts/test_health.py::test_readiness_reports_each_dependency[failed3]
+tests/contracts/test_health.py::test_readiness_reports_each_dependency[failed4]
+tests/contracts/test_health.py::test_missing_bucket_is_degraded
+tests/contracts/test_health.py::test_openapi_documents_readiness_failure
+tests/contracts/test_kb_git.py::test_edit_checkout_tag_promotion_and_diff
+tests/contracts/test_kb_git.py::test_concurrent_create_only_one_wins
+tests/contracts/test_kb_git.py::test_missing_repo_and_unsafe_edit
+tests/contracts/test_kb_git.py::test_pinned_tree_and_validated_candidate_base
+tests/contracts/test_kb_git.py::test_last_file_change_uses_pinned_history_and_literal_path
+tests/contracts/test_pg_deadline.py::test_connected_pg_without_query_reply_closes_on_deadline
+tests/contracts/test_platform_a.py::test_zip_and_tree_share_digest_across_skills
+tests/contracts/test_platform_a.py::test_normal_activate_replay_and_conditional_rollback
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[explicit_terminal_failure-activate]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[explicit_terminal_failure-rollback]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_but_activated-activate]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_but_activated-rollback]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_old_not_in_flight-activate]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_old_not_in_flight-rollback]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_in_flight_old-activate]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_in_flight_old-rollback]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_digest_mismatch-activate]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_digest_mismatch-rollback]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_query_fails-activate]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_query_fails-rollback]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_third_version-activate]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_third_version-rollback]
+tests/contracts/test_platform_a.py::test_bad_digest_or_unsafe_archive_cannot_activate
+tests/contracts/test_skill_harness.py::test_four_stages_and_regression_alias[mini_fixture]
+tests/contracts/test_skill_harness.py::test_four_stages_and_regression_alias[real_repo]
+tests/contracts/test_skill_harness.py::test_explicit_drift_only[drift-True-catalog]
+tests/contracts/test_skill_harness.py::test_explicit_drift_only[catalog_error-False-catalog]
+tests/contracts/test_skill_harness.py::test_explicit_drift_only[check_fail-False-check]
+tests/contracts/test_skill_harness.py::test_missing_sealed_source_blocks_regression
+tests/contracts/test_skill_harness.py::test_real_repo_reported_digest_must_match
+tests/contracts/test_storage.py::test_binary_roundtrip_and_missing
+tests/contracts/test_storage.py::test_reject_other_bucket_or_unsafe_key
+tests/contracts/test_tagged_package.py::test_host_requires_verified_coordinates_even_with_warm_cache
+
+==================================== ERRORS ====================================
+________ ERROR collecting tests/ticket11b/test_e2e_multi_skill_chain.py ________
+ImportError while importing test module '/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/ticket11b/test_e2e_multi_skill_chain.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/ticket11b/test_e2e_multi_skill_chain.py:5: in <module>
+    from chain_helpers import (
+tests/ticket11b/chain_helpers.py:6: in <module>
+    from conftest import (
+E   ImportError: cannot import name 'ENTRY_BASE' from 'conftest' (/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/contracts/conftest.py)
+_________ ERROR collecting tests/ticket11b/test_e2e_skill_variants.py __________
+ImportError while importing test module '/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/ticket11b/test_e2e_skill_variants.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/ticket11b/test_e2e_skill_variants.py:5: in <module>
+    from conftest import (
+E   ImportError: cannot import name 'ENTRY_BASE' from 'conftest' (/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/contracts/conftest.py)
+_______________ ERROR collecting tests/ticket11b/test_rework1.py _______________
+ImportError while importing test module '/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/ticket11b/test_rework1.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/ticket11b/test_rework1.py:6: in <module>
+    from chain_helpers import configure_two_skills, freeze_shared_dataset
+tests/ticket11b/chain_helpers.py:6: in <module>
+    from conftest import (
+E   ImportError: cannot import name 'ENTRY_BASE' from 'conftest' (/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/contracts/conftest.py)
+=========================== short test summary info ============================
+ERROR tests/ticket11b/test_e2e_multi_skill_chain.py
+ERROR tests/ticket11b/test_e2e_skill_variants.py
+ERROR tests/ticket11b/test_rework1.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+176 tests collected, 3 errors in 0.10s
+make: *** [test] Error 2

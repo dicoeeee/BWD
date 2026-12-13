@@ -46,7 +46,14 @@ class GitBlob:
 class KbGitPort(Protocol):
     def open_worktree(self, repo_id: str, ref: str) -> AbstractContextManager[Path]: ...
     def verified_enterprise_commit(
-        self, skill_repo: str, skill_commit: str, enterprise_repo: str, enterprise_ref: str
+        self,
+        skill_repo: str,
+        skill_commit: str,
+        enterprise_repo: str,
+        enterprise_ref: str,
+        *,
+        skill_id: str | None = None,
+        skill_dir: str | None = None,
     ) -> str: ...
     def apply_diff(self, tree: Path, diff: str, allowed: Sequence[str]) -> str: ...
     def commit_files(self, tree: Path, paths: Sequence[str], message: str) -> str: ...

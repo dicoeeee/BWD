@@ -1,0 +1,15 @@
+make test PYTEST_ARGS='tests/workbench tests/contracts/test_skill_harness.py tests/ticket11a/test_gate.py tests/ticket11a/test_rework1_evidence.py --tb=short'
+cd backend && uv run --locked pytest -q tests/workbench tests/contracts/test_skill_harness.py tests/ticket11a/test_gate.py tests/ticket11a/test_rework1_evidence.py --tb=short
+No entry for terminal type "xterm-ghostty";
+using dumb terminal settings.
+........................................................................ [ 40%]
+........................................................................ [ 81%]
+.................................                                        [100%]
+=============================== warnings summary ===============================
+tests/workbench/test_anti_03_replay.py::test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title
+tests/workbench/test_anti_03_replay.py::test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title
+  /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/workbench/facade.py:332: SADeprecationWarning: The Result.tuples() method is deprecated, Row now behaves like a tuple and can unpack types directly. (deprecated since: 2.1.0)
+    .tuples()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+177 passed, 2 warnings in 348.06s (0:05:48)

@@ -1,0 +1,31 @@
+make test
+cd backend && uv run --locked pytest -q 
+........................................................................ [  7%]
+.....................................................s.................. [ 14%]
+........................................................................ [ 21%]
+........................................................................ [ 28%]
+........................................................................ [ 35%]
+........................................................................ [ 42%]
+........................................................................ [ 50%]
+........................................................................ [ 57%]
+........................................................................ [ 64%]
+........................................................................ [ 71%]
+........................................................................ [ 78%]
+........................................................................ [ 85%]
+........................................................................ [ 92%]
+.......................................................................  [100%]
+=============================== warnings summary ===============================
+tests/integration/test_anti_03.py::test_anti_03
+tests/integration/test_anti_03.py::test_anti_03
+tests/integration/test_anti_03.py::test_anti_03
+tests/integration/test_anti_03.py::test_anti_03
+tests/kb/test_lifecycle_search.py::test_active_switch_removes_from_all_tools_and_inline[flag0]
+tests/kb/test_lifecycle_search.py::test_active_switch_removes_from_all_tools_and_inline[flag1]
+tests/kb/test_seeded_tool_smoke.py::test_seeded_http_smoke
+tests/workbench/test_anti_03_replay.py::test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title
+tests/workbench/test_anti_03_replay.py::test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title
+  /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/workbench/facade.py:334: SADeprecationWarning: The Result.tuples() method is deprecated, Row now behaves like a tuple and can unpack types directly. (deprecated since: 2.1.0)
+    .tuples()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1006 passed, 1 skipped, 9 warnings in 945.66s (0:15:45)

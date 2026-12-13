@@ -8,7 +8,7 @@ from threading import Event
 import pytest
 from eval_fixtures import REVIEWER, sample
 from fastapi.testclient import TestClient
-from s8_fixtures import bind
+from s8_fixtures import bind, coordinates
 
 from bwd.apps import bootstrap
 from bwd.apps.api.main import create_app
@@ -269,7 +269,7 @@ def test_successful_retry_preserves_executed_hosts_corrupt_receipt(
         "model_id": None,
         "bwd_snapshot_id": verified_candidate["candidate_snapshot_id"],
         "expected_enterprise_bundle_sha256": verified_candidate["enterprise_bundle_sha256"],
-        "skill_download_config": {"candidate_tag": verified_candidate["candidate_tag"]},
+        "skill_download_config": coordinates(verified_candidate),
         "attempt_seq": 2,
         "retry_of_uuid": prior.run_uuid,
     }

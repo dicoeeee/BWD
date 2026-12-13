@@ -6,7 +6,7 @@ from sqlalchemy import Connection, update
 from sqlalchemy.orm import Session
 
 from bwd.apps.s8_gate import bind_candidate
-from bwd.domains.evaluation.facade import BatchInput, Evaluation
+from bwd.domains.evaluation.facade import BatchInput, BatchSubmit, Evaluation
 from bwd.domains.workbench.facade import Candidate
 from bwd.kernel.digests import compute_tree_digest
 from bwd.kernel.enums import EvalSampleStatus, ExpectedDisposition, ExpectedRoute
@@ -77,11 +77,7 @@ def seed_gate(
     # Existing recordings keep their frozen manifest and trials when upgrading a demo.
     with Session(conn) as db:
         previous = db.get(EvalBatchManifest, BATCH)
-        batch_id = (
-            BATCH
-            if not previous or previous.s8b_receipt_id == receipt.receipt_id
-            else ("demo-gate-11-" + receipt.receipt_id)
-        )
+        batch_id = BATCH
     submission = BatchInput.model_validate(
         dict(
             batch_run_id=batch_id,
@@ -105,7 +101,25 @@ def seed_gate(
             ],
         )
     )
-    result = domain.restore_demo_recording(bind_candidate(submission, receipt))
+    if previous is not None:
+        # Pre-11b recordings may have only a tag in their stored download config.
+        # Submit the immutable recorded arm references so existing trials retain their keys.
+        recorded = submission.model_dump(mode="json") | {
+            "baseline_skill_ref": previous.baseline_skill_ref,
+            "candidate_skill_ref": previous.candidate_skill_ref,
+            "rules": previous.tag_query_rules,
+            "s8b_receipt_id": previous.s8b_receipt_id,
+            "s8b_passed": previous.s8b_passed,
+            "s8b_generic_skill_sha256": previous.s8b_generic_skill_sha256,
+            "s8b_enterprise_bundle_sha256": previous.s8b_enterprise_bundle_sha256,
+            "candidate_snapshot_id": previous.candidate_snapshot_id,
+        }
+        request = BatchSubmit.model_validate(recorded)
+    else:
+        # This isolated v1 recording predates S8b policy approval.
+        bound = bind_candidate(submission.model_copy(update={"policy_migrations": ()}), receipt)
+        request = bound.model_copy(update={"policy_migrations": submission.policy_migrations})
+    result = domain.restore_demo_recording(request)
     if reset:
         # Match the reviewer's lock order and publish the restored reviews and gate together.
         with Session(conn) as db, db.begin():

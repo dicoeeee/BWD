@@ -1,0 +1,156 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___________________ test_historical_layered_receipt_listing ____________________
+
+verified_candidate = {'package_root': 'bundle', 'skill_id': 'ci-self-healing', 'receipt_id': 's8-adbf2f340d3646c8b89942c7ae339ed0', 'candidate_tag': 'candidate-s8-adbf2f340d3646c8b89942c7ae339ed0', ...}
+eval_client = <starlette.testclient.TestClient object at 0x10e7254f0>
+engine = Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_e33205175c6b4f7392f96f5c286d3d49)
+
+    def test_historical_layered_receipt_listing(verified_candidate, eval_client, engine):
+        receipts = WB + "/s8b/receipts"
+        omit_root(engine, verified_candidate, historical=False)
+        assert checked(eval_client.get(receipts)) == []  # Registry-era incomplete receipt.
+        omit_root(engine, verified_candidate, historical=True)
+>       assert checked(eval_client.get(receipts)) == [verified_candidate]
+E       AssertionError: assert [] == [{'package_ro...339ed0', ...}]
+E         
+E         Right contains one more item: {'package_root': 'bundle', 'skill_id': 'ci-self-healing', 'receipt_id': 's8-adbf2f340d3646c8b89942c7ae339ed0', 'candidate_tag': 'candidate-s8-adbf2f340d3646c8b89942c7ae339ed0', ...}
+E         Use -v to get more diff
+
+tests/evaluation/test_history_upgrade.py:44: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-11T04:57:37.161531+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "48f35d3f25ba4695b03d8c75dc4447cb", "pid": 90951}
+{"time": "2026-12-11T04:57:37.161873+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 90951}
+{"time": "2026-12-11T04:57:37.176266+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-9bc16038337f4650a8405af432a3b5a0/review 200", "request_id": "edebc128839c46d68bc416f9ee58be9b", "pid": 90951}
+{"time": "2026-12-11T04:57:37.176407+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-9bc16038337f4650a8405af432a3b5a0/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 90951}
+{"time": "2026-12-11T04:57:38.797173+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/s8b/verify 200", "request_id": "beb6af3f72954eb79032a8f003bc438c", "pid": 90951}
+{"time": "2026-12-11T04:57:38.798050+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 90951}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-11T04:57:38.863617+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/s8b/receipts 200", "request_id": "211e807695514a0ba744b75e2e49a33e", "pid": 90951}
+{"time": "2026-12-11T04:57:38.863812+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/s8b/receipts \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 90951}
+{"time": "2026-12-11T04:57:38.872289+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/s8b/receipts 200", "request_id": "1600b49fccbc4479a2fed26697a5dad2", "pid": 90951}
+{"time": "2026-12-11T04:57:38.872425+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/s8b/receipts \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 90951}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 GET /api/v1/workbench/s8b/receipts 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/s8b/receipts "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 GET /api/v1/workbench/s8b/receipts 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/s8b/receipts "HTTP/1.1 200 OK"
+____________________ test_historical_frozen_candidate_retry ____________________
+
+verified_candidate = {'package_root': 'bundle', 'skill_id': 'ci-self-healing', 'receipt_id': 's8-5a0f3cdbef8a4a9e847e6f831918a44f', 'candidate_tag': 'candidate-s8-5a0f3cdbef8a4a9e847e6f831918a44f', ...}
+eval_client = <starlette.testclient.TestClient object at 0x10e9df890>
+engine = Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_a9cacdeb3de143eebd5615bd11d20197)
+
+    def test_historical_frozen_candidate_retry(verified_candidate, eval_client, engine):
+        receipt, http = verified_candidate, eval_client
+        record = sample("old", status="active").model_dump(mode="json")
+        checked(http.post(EVAL + "/samples", json=record))
+        ds = checked(http.post(EVAL + "/datasets/freeze", json={"dataset_version": "ds"}))
+        ref = {k: receipt[k] for k in ("generic_skill_sha256", "enterprise_bundle_sha256")}
+        checked(
+            http.post(
+                EVAL + "/batches",
+                json=bind(
+                    dict(
+                        batch_run_id="old",
+                        dataset_version="ds",
+                        dataset_manifest_sha256=ds["manifest_sha256"],
+                        optimization_goal="efficiency",
+                        gate_rule_version="v1",
+                        baseline_skill_ref=ref,
+                    ),
+                    receipt,
+                ),
+            )
+        )
+        old_config = {"candidate_tag": receipt["candidate_tag"]}
+        detail = EVAL + "/batches/old"
+        (first,) = [r for r in checked(http.get(detail))["runs"] if r["arm"] == "candidate"]
+        with Session(engine) as db, db.begin():
+            m = db.get_one(EvalBatchManifest, "old")
+            m.candidate_skill_ref = m.candidate_skill_ref | {"skill_download_config": old_config}
+            run = db.get_one(EvalRun, first["run_uuid"])
+            run.execution_status, run.failure_class = "infra_failed", "ENV_INFRA_ERROR"
+        retry = dict(
+            batch_run_id="old",
+            sample_id="old",
+            sample_version=1,
+            arm="candidate",
+            repeat_idx=1,
+            attempt_seq=2,
+            retry_of_uuid=first["run_uuid"],
+            product_id=record["product_id"],
+            bwd_snapshot_id=receipt["candidate_snapshot_id"],
+            expected_enterprise_bundle_sha256=ref["enterprise_bundle_sha256"],
+            skill_download_config=old_config,
+            idempotency_key=hashlib.sha256(
+                json.dumps(["old", "old", 1, "candidate", 1, 2], separators=(",", ":")).encode()
+            ).hexdigest(),
+        )
+        url = EVAL + "/runs"
+        assert (
+            http.post(
+                url,
+                json=retry | {"batch_run_id": "independent", "retry_of_uuid": None, "attempt_seq": 1},
+            ).status_code
+            == 409
+        )
+        assert (
+            http.post(url, json=retry).status_code == 409
+        )  # Current receipt cannot authorize this shape.
+        omit_root(engine, receipt, historical=True)
+>       result = checked(http.post(url, json=retry))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/evaluation/test_history_upgrade.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <Response [409 Conflict]>
+
+    def checked(response):
+>       assert response.is_success, response.text
+               ^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"code":"CONFLICT","message":"Invalid candidate package coordinates","detail":{},"request_id":"91a2818fc3b64833ae6fbe3acba09e38"}
+
+tests/s8_fixtures.py:71: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-11T04:57:40.249202+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "347cf80cc1ef4cf68a3f2b27a625789f", "pid": 90951}
+{"time": "2026-12-11T04:57:40.249485+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 90951}
+{"time": "2026-12-11T04:57:40.263207+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-3d3aca64667d45f1a5a36afa7fd1174a/review 200", "request_id": "caf0fda31a75462890ca1701bdac1420", "pid": 90951}
+{"time": "2026-12-11T04:57:40.263346+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-3d3aca64667d45f1a5a36afa7fd1174a/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 90951}
+{"time": "2026-12-11T04:57:41.847028+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/s8b/verify 200", "request_id": "07a0beb03e6d4bd081947bf38f57d693", "pid": 90951}
+{"time": "2026-12-11T04:57:41.847310+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 90951}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-11T04:57:41.919013+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "25ddcb6164d94e0396ec05fedb954947", "pid": 90951}
+{"time": "2026-12-11T04:57:41.919170+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 90951}
+{"time": "2026-12-11T04:57:41.932213+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "1b18ec757d3d4c3fb5e34c76e2be5a0c", "pid": 90951}
+{"time": "2026-12-11T04:57:41.932382+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 90951}
+{"time": "2026-12-11T04:57:42.271856+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "07964b72a0984426b134ee801003fd99", "pid": 90951}
+{"time": "2026-12-11T04:57:42.272121+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 90951}
+{"time": "2026-12-11T04:57:42.296634+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/old 200", "request_id": "a5fd054960fa40e2a844e2fc09368acd", "pid": 90951}
+{"time": "2026-12-11T04:57:42.296776+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/old \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 90951}
+{"time": "2026-12-11T04:57:42.316481+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/runs 409", "request_id": "a548e780e9a44e2dade947049277bc28", "pid": 90951}
+{"time": "2026-12-11T04:57:42.316647+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/runs \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 90951}
+{"time": "2026-12-11T04:57:42.328009+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/runs 409", "request_id": "536ea508094d43fdbb53c839c64e3dc2", "pid": 90951}
+{"time": "2026-12-11T04:57:42.328127+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/runs \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 90951}
+{"time": "2026-12-11T04:57:42.345040+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/runs 409", "request_id": "91a2818fc3b64833ae6fbe3acba09e38", "pid": 90951}
+{"time": "2026-12-11T04:57:42.345191+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/runs \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 90951}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/datasets/freeze 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/batches 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 GET /api/v1/eval/batches/old 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/batches/old "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/runs 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/runs "HTTP/1.1 409 Conflict"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/runs 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/runs "HTTP/1.1 409 Conflict"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/runs 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/runs "HTTP/1.1 409 Conflict"
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_history_upgrade.py::test_historical_layered_receipt_listing
+FAILED tests/evaluation/test_history_upgrade.py::test_historical_frozen_candidate_retry
+2 failed in 18.94s

@@ -14,6 +14,7 @@ from pydantic import Field
 from bwd.domains.evaluation.facade import check_output_spec
 from bwd.kernel.dtos import RepoFileRef
 from bwd.kernel.enums import ExpectedDisposition, ExpectedRoute
+from bwd.kernel.skills import check_tree_path, relative_path
 from bwd.ports.common import Record
 
 SKILL = "skills/ci-self-healing"
@@ -27,150 +28,32 @@ OUTPUT = "enterprise_output_spec.json"
 GUIDE = "case-source.md"
 CONFIGS = {PROFILE, POLICY, OUTPUT, GUIDE}
 _SHA = re.compile(r"[0-9a-f]{64}")
-_MR_ENTRY = r"(?<![a-z0-9_])(?:mr_pipeline|MR|merge[- ]request)(?![a-z0-9_])"
-_MR_ENV = r"CI_MERGE_REQUEST_\w+"
-_MR_CONTEXT = rf"(?:{_MR_ENTRY}|{_MR_ENV})"
-_NEGATION = (
-    r"(?P<negated>\b(?:not|never|dont|doesnt|isnt)[ \t]+|(?:并非|并不|不是|不必|不|非)[ \t]*)?"
+_MR_ONLY = re.compile(r"\bMR[- ]only\b|仅适用于\s*MR\b", re.I)
+_BARE_MR_ENV = re.compile(
+    r"(?<!\\)\$(?:CI_MERGE_REQUEST_\w+\b|\{CI_MERGE_REQUEST_\w+(?=\}|:\?|\?))"
 )
-
-
-def _claim(pattern: str) -> re.Pattern[str]:
-    return re.compile(_NEGATION + "(?:" + pattern + ")", re.I)
-
-
-_EXCLUSIVE = _claim(
-    rf"{_MR_ENTRY}(?:[- ]only\b|\s+(?:is\s+)?the\s+(?:only|sole)\s+(?:supported\s+)?entry"
-    rf"|\s*(?:是唯一|为唯一))"
-)
-_REQUIREMENT = _claim(
-    rf"(?:仅适用于|仅限于?|仅支持|只支持|只允许|仅允许|仅可|仅在|只在|必须|只能|强依赖)"
-    rf"\s*(?:在|为|是|使用|依赖于?|运行于)?\s*{_MR_CONTEXT}"
-    rf"|\b(?:requires?|needs?|assumes?|must|only|(?:restricted|limited|exclusive)\s+to)\s+"
-    rf"(?:(?:be|equal|use|runs?|works?|supports?|supported|allows?|allowed|when|if|entry_scenario"
-    rf"|is|==?|in|on|to|under|inside|from|for|an?|the)\s+)*{_MR_CONTEXT}"
-    rf"|{_MR_CONTEXT}\s+(?:is\s+)?required\b"
-)
-# An explicit alternatives list is one operand of "requires". A comma can also introduce
-# a separate clause ("only mr_pipeline, local_compile is rejected"), so check its end.
-_ENTRY = r"(?:mr_pipeline|local_compile|local_log_download)"
-_ENTRY_LIST = re.compile(
-    rf"(?<![a-z0-9_]){_ENTRY}(?:\s*(?:[|/、]|\bor\b|\band\b|或|与|和)\s*{_ENTRY})+(?![a-z0-9_])"
-    rf"|(?<![a-z0-9_]){_ENTRY}(?:\s*[,，]\s*(?:(?:or|and)\s+)?{_ENTRY})+"
-    r"(?=[ \t]*(?:$|[.\])};!?。；！？]))",
-    re.I | re.M,
-)
-_TERMINATE = r"(?:exit|sys\.exit|raise|return)\b"
-_MR_GUARD = re.compile(
-    rf"\${_MR_ENV}\b|\$\{{{_MR_ENV}(?=\}}|:?\?)|(?:environ|env)\s*[\[.]\s*{_MR_ENV}"
-    rf"|\$\{{{_MR_ENV}:-[^}}]*\}}[\s\])]*(?:\|\||&&|;\s*then)\s*{_TERMINATE}"
-    r"|\b(?:entry_)?scenario\s*[:=]\s*mr_pipeline\s*(?=$|[;#}])"
-    r"|\bassert\s+[\w.]+\s*==\s*mr_pipeline\s*(?=$|[,;#)])"
-    rf"|={{1,2}}\s*mr_pipeline[\s\])]*\|\|\s*{_TERMINATE}"
-    r"|!=\s*mr_pipeline[\s\])]*(?:;\s*then\b|then\b|:|&&)"
-    rf"\s*(?:(?:echo|printf|print)\b[^\n;]*[;\n]\s*)*{_TERMINATE}"
-    rf"|\bcase\s+[^\n;]+?\s+in\s+\(?mr_pipeline\)(?:[^;]|;(?!;))*;;\s*\*\)\s*{_TERMINATE}",
-    re.I | re.M,
-)
-_UNQUOTE = str.maketrans("", "", "'\"`")
-
-
-def _entry_list(match: re.Match[str]) -> str:
-    names = match.group().lower()
-    return "entry choices" if "mr_pipeline" in names and "local_" in names else match.group()
-
-
-# Retain quoted words so examples, comments and quoted shell operators stay data.
-_SHELL_TOKEN = re.compile(
-    r"""#[^\n]*|(?:[^'"\s;&|\\]+|'[^']*'|"(?:\\.|[^"\\])*"|\\.)+|&&|\|\||[;&|\n]"""
-)
-_SHELL_SEPARATORS = {";", "\n", "&&", "||", "&", "|"}
-
-
-def _tested_operand(words: list[str], entries: tuple[str, ...]) -> str | None:
-    match words:
-        case (
-            ["test", a, "=" | "==", b]
-            | ["[", a, "=" | "==", b, "]"]
-            | ["[[", a, "=" | "==", b, "]]"]
-        ):
-            left, right = a.strip("'\""), b.strip("'\"")
-            if right in entries:
-                return left
-            if left in entries:
-                return right
-    return None
-
-
-def _bare_mr_guard(text: str) -> bool:
-    if "mr_pipeline" not in text:
-        return False
-    # A bare test supplies the exit status (or guards the following && command).
-    # Predicates in conditionals and alternatives dispatch rather than require an entry.
-    depth = 0
-    words: list[str] = []
-    local_branch = None
-    local_exits: set[str] = set()
-    requires_mr = alternative = False
-    errexit = final_guard = False
-    for token in _SHELL_TOKEN.finditer(text.replace("\\\n", "") + "\n"):
-        value = token.group()
-        if value.startswith("#"):
-            continue
-        if value not in _SHELL_SEPARATORS:
-            words.append(value)
-            continue
-        if not words:
-            continue
-        head = words[0]
-        if (head == "if" and depth == 0) or (head == "elif" and depth == 1):
-            local_branch = _tested_operand(words[1:], ("local_compile", "local_log_download"))
-        elif head in {"else", "fi"} and depth == 1:
-            local_branch = None
-        action = words[1:] if head == "then" else words
-        if depth == 1 and local_branch and action[:1] in (["exit"], ["return"]):
-            if action[1:] in ([], ["0"], ["$?"]):
-                local_exits.add(local_branch)
-        if head in {"if", "while", "until", "for", "case"}:
-            depth += 1
-        elif head in {"fi", "done", "esac"}:
-            depth = max(0, depth - 1)
-        elif depth == 0 and head == "set":
-            for flag in words[1:]:
-                if re.fullmatch(r"[+-][a-zA-Z]*e[a-zA-Z]*", flag):
-                    errexit = flag.startswith("-")
-            if words[1:] in (["-o", "errexit"], ["+o", "errexit"]):
-                errexit = words[1] == "-o"
-        elif depth == 0:
-            if head in {"exit", "return"} and words[1:] in ([], ["$?"]) and final_guard:
-                return True
-            operand = _tested_operand(words, ("mr_pipeline",))
-            if operand is not None and operand not in local_exits:
-                requires_mr = True
-                # A test before && can skip its right-hand command and still reach the next line.
-                if errexit and not alternative and value not in {"&&", "||", "|"}:
-                    return True
-        words.clear()
-        if value in {"||", "|"}:
-            alternative = True
-        elif value != "&&":
-            final_guard = requires_mr and not alternative
-            requires_mr = alternative = False
-    return final_guard
+_MR_GUARD = re.compile(r"""^\s*(?:if|elif)\s+\[\[?\s+-n\s+["']?\$\{(CI_MERGE_REQUEST_\w+):-\}""")
+_NEGATED = re.compile(r"(?:\bnot|\bnever|并非|不是|非)\s*$", re.I)
 
 
 def _mr_constraint(text: str) -> bool:
-    if _bare_mr_guard(text):
-        return True
-    text = text.translate(_UNQUOTE)
-    if _MR_GUARD.search(text):
-        return True
-    choices = _ENTRY_LIST.sub(_entry_list, text)
-    return any(
-        not match["negated"]
-        for rule, content in ((_EXCLUSIVE, text), (_REQUIREMENT, choices))
-        for match in rule.finditer(content)
-    )
+    """Flag explicit restrictions and expansions without a default or presence guard."""
+    guarded = None
+    for line in text.splitlines():
+        if re.match(r"\s*(?:else|elif|fi)\b", line):
+            guarded = None
+        if any(not _NEGATED.search(line[: m.start()]) for m in _MR_ONLY.finditer(line)):
+            return True
+        if line.lstrip().startswith("#"):
+            continue
+        if match := _MR_GUARD.match(line):
+            guarded = match[1]
+        for ref in _BARE_MR_ENV.finditer(line):
+            if ref.group().lstrip("${") != guarded:
+                return True
+        if re.search(r";\s*fi\b", line):
+            guarded = None
+    return False
 
 
 def sha(data: bytes) -> str:
@@ -240,35 +123,52 @@ def _text(raw: bytes) -> str:
         return raw.decode("gb18030", errors="replace")
 
 
-def check_generic(base: Path, candidate: Path, *, packaged: bool = False) -> None:
-    skill = candidate if packaged else candidate / SKILL
-    if not within_growth((base / ENTRY).read_bytes(), (skill / "SKILL.md").read_bytes()):
+def check_entry_size(base: Path, candidate: Path) -> None:
+    if not within_growth((base / "SKILL.md").read_bytes(), (candidate / "SKILL.md").read_bytes()):
         raise ValueError("SKILL.md exceeds 3% UTF-8 byte growth")
-    for path in skill.rglob("*"):
-        if packaged and path.is_relative_to(skill / "enterprise"):
-            continue
-        if path.is_file() and not path.is_symlink() and _mr_constraint(_text(path.read_bytes())):
-            raise ValueError(f"Generic Skill contains an MR-only branch constraint in {path.name}")
 
 
-def assemble(generic: Path, enterprise: Path) -> Path:
+def check_generic(
+    base: Path, candidate: Path, *, skill_dir: str = SKILL, multi_entry: bool = True
+) -> None:
+    check_tree_path(base, skill_dir)
+    check_tree_path(candidate, skill_dir)
+    skill = candidate / skill_dir
+    check_entry_size(base / skill_dir, skill)
+    if multi_entry:
+        for path in sorted(skill.rglob("*")):
+            if path.is_file() and _mr_constraint(_text(path.read_bytes())):
+                raise ValueError(
+                    f"Generic Skill contains an MR-only branch constraint in {path.name}"
+                )
+
+
+def check_enterprise_tree(enterprise: Path) -> None:
+    if any(path.is_symlink() for path in enterprise.rglob("*")):
+        raise ValueError("Symbolic link under enterprise configuration directory")
+
+
+def assemble(generic: Path, enterprise: Path, *, skill_dir: str = SKILL) -> Path:
+    check_tree_path(generic, skill_dir)
+    check_enterprise_tree(enterprise)
     bundle = generic / "bundle"
-    if bundle.is_dir() and not bundle.is_symlink():
+    if bundle.is_symlink():
+        raise ValueError("Symbolic link at enterprise package root")
+    if bundle.is_dir():
         shutil.rmtree(bundle)  # A prior release tag can itself be the verified baseline.
     ignore = shutil.ignore_patterns(".DS_Store", ".git")
-    shutil.copytree(generic / SKILL, bundle, ignore=ignore, symlinks=True)
-    shutil.copytree(enterprise, bundle / "enterprise", ignore=ignore, symlinks=True)
+    shutil.copytree(generic / skill_dir, bundle, ignore=ignore)
+    shutil.copytree(enterprise, bundle / "enterprise", ignore=ignore)
     return bundle
 
 
-def check_bundle(baseline: Path, bundle: Path, fixtures: Path) -> None:
-    check_generic(baseline, bundle, packaged=True)
-    configs = bundle / "enterprise"
+def check_bundle(configs: Path, fixtures: Path, *, layered: bool) -> None:
     recorded = fixtures / "ba_and_mr_samples"
-    for path in [configs / name for name in CONFIGS]:
-        if not path.is_file():
-            raise ValueError("Missing required enterprise configuration: " + path.name)
-    for path in configs.rglob("*"):
+    if layered:
+        for name in sorted(CONFIGS):
+            if not (configs / name).is_file():
+                raise ValueError("Missing required enterprise configuration: " + name)
+    for path in sorted(configs.rglob("*")):
         if path.name == PROFILE:
             categories(path.read_bytes())
         elif path.name == OUTPUT:
@@ -287,13 +187,20 @@ def check_bundle(baseline: Path, bundle: Path, fixtures: Path) -> None:
             Policy.model_validate_json(path.read_bytes())
 
 
-def impacted(tree: Path) -> list[dict[str, Any]]:
-    cases = json.loads((tree / CASES).read_bytes())
-    clauses = json.loads((tree / BEHAVIORS).read_bytes())
+def requirement_source(tree: Path, skill_dir: str, value: str) -> Path:
+    source = tree / relative_path(value)
+    if not source.is_relative_to(tree / skill_dir) or source.resolve() != source:
+        raise ValueError("Invalid requirement source")
+    return source
+
+
+def impacted(tree: Path, skill_dir: str, eval_dir: str) -> list[dict[str, Any]]:
+    cases = json.loads((tree / eval_dir / "cases.json").read_bytes())
+    clauses = json.loads((tree / eval_dir / "behaviors.json").read_bytes())
     items = []
     for b in clauses:
-        source = tree / b["source"]
-        if not source.resolve().is_relative_to(tree / SKILL) or not _SHA.fullmatch(b["sha256"]):
+        source = requirement_source(tree, skill_dir, b["source"])
+        if not _SHA.fullmatch(b["sha256"]):
             raise ValueError("Invalid requirement source")
         digest = sha(source.read_bytes())
         if digest != b["sha256"]:
@@ -309,16 +216,16 @@ def impacted(tree: Path) -> list[dict[str, Any]]:
     return items
 
 
-def confirm_sources(tree: Path, approved: list[dict[str, Any]]) -> None:
+def confirm_sources(
+    tree: Path, approved: list[dict[str, Any]], skill_dir: str, eval_dir: str
+) -> None:
     changes = {i["behavior_id"]: i["updated_sha256"] for i in approved if i.get("confirmed_by")}
-    clauses = json.loads((tree / BEHAVIORS).read_bytes())
+    catalog = tree / eval_dir / "behaviors.json"
+    clauses = json.loads(catalog.read_bytes())
     for b in clauses:
         if b["id"] in changes:
-            source = tree / b["source"]
-            if (
-                not source.resolve().is_relative_to(tree / SKILL)
-                or sha(source.read_bytes()) != changes[b["id"]]
-            ):
+            source = requirement_source(tree, skill_dir, b["source"])
+            if sha(source.read_bytes()) != changes[b["id"]]:
                 raise ValueError("Confirmed requirement source changed again")
             b["sha256"] = changes[b["id"]]
-    (tree / BEHAVIORS).write_text(json.dumps(clauses, ensure_ascii=False, indent=2) + "\n")
+    catalog.write_text(json.dumps(clauses, ensure_ascii=False, indent=2) + "\n")

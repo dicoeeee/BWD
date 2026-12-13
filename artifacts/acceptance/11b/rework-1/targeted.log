@@ -1,0 +1,12 @@
+cd backend && uv run --locked pytest -q tests/ticket11b/test_rework1.py tests/test_rework1_seed.py -v --tb=short --show-capture=no
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 23 items
+
+tests/ticket11b/test_rework1.py ...............                          [ 65%]
+tests/test_rework1_seed.py ........                                      [100%]
+
+======================== 23 passed in 126.72s (0:02:06) ========================

@@ -1,0 +1,4 @@
+git diff --name-only 5a1df2d -- backend/tests/contracts/test_skill_harness.py
+files = 0
+git ls-files --others --exclude-standard -- backend/tests/contracts/test_skill_harness.py
+files = 0

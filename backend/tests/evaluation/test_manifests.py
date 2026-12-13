@@ -6,6 +6,7 @@ from uuid import uuid4
 import pytest
 from manifest_fixtures import databases, sample, setup, submission
 from pydantic import ValidationError
+from s8_fixtures import coordinates
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -31,7 +32,7 @@ def test_full_mustpass_cross_scenario_and_preview_capacity(setup, verified_candi
     service.candidate_git = s8_repos.host
     proof = verified_candidate
     skill = {k: proof[k] for k in ("generic_skill_sha256", "enterprise_bundle_sha256")}
-    skill["skill_download_config"] = {"candidate_tag": proof["candidate_tag"]}
+    skill["skill_download_config"] = coordinates(proof)
     request = submission(
         service,
         [java, must, cross, other],

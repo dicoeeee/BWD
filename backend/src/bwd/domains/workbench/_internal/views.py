@@ -18,7 +18,6 @@ from bwd.kernel.enums import (
     PostAdoptionLabel,
     SkillRuntimeContext,
 )
-from bwd.kernel.errors import ConflictError
 from bwd.kernel.skills import DEFAULT_SKILL
 from bwd.ports.common import Record
 
@@ -66,18 +65,8 @@ class Match(Record):
     same_fix: StrictBool
 
 
-def require_default_skill(skill_id: str) -> None:
-    if skill_id != DEFAULT_SKILL:
-        raise ConflictError("Workbench execution is enabled only for ci-self-healing")
-
-
 class WorkbenchWrite(Record):
     skill_id: str = DEFAULT_SKILL
-
-    @model_validator(mode="after")
-    def check_skill(self) -> Self:
-        require_default_skill(self.skill_id)
-        return self
 
 
 class Grade(WorkbenchWrite):
@@ -145,6 +134,7 @@ class AuditSample(BaseModel):
 
 class PatternView(BaseModel):
     model_config = ConfigDict(from_attributes=True)
+    skill_id: str
     pattern_id: str
     title: str
     primary_category: str

@@ -45,7 +45,7 @@ def test_corrupt_new_standard_policy_never_passes(engine, storage, tmp_path, mon
 
 
 def test_http_report_uses_persisted_host_verification(http, s8_repos, engine, snapshot):
-    from s8_fixtures import candidate, checked
+    from s8_fixtures import candidate, checked, coordinates
     from skill_fixtures import DEFAULT, EVAL, MR, SKILLS, exchange
     from sqlalchemy.orm import Session
     from test_tiered import add, submission
@@ -53,7 +53,6 @@ def test_http_report_uses_persisted_host_verification(http, s8_repos, engine, sn
     from bwd.kernel.dtos import HostVerificationReceipt
     from bwd.kernel.models.legacy_eval import EvalRun
 
-    proof = candidate(http, s8_repos)
     bindings = checked(http.get(f"{SKILLS}/{DEFAULT}/bindings"))
     for binding in bindings:
         if binding["entry_scenario"] != MR:
@@ -64,12 +63,13 @@ def test_http_report_uses_persisted_host_verification(http, s8_repos, engine, sn
                 )
             )
     checked(http.patch(f"{SKILLS}/{DEFAULT}", json={"supported_entry_scenarios": [MR]}))
+    proof = candidate(http, s8_repos)
     add(http, "one-pair")
     dataset = checked(http.post(EVAL + "/datasets/freeze", json={"dataset_version": "host-ds"}))
     body = submission(dataset, proof, "host-proof")
     body["baseline_skill_ref"] = {
         **body["baseline_skill_ref"],
-        "skill_download_config": {"candidate_tag": proof["candidate_tag"]},
+        "skill_download_config": coordinates(proof),
     }
     created = http.post(EVAL + "/batches", json=body)
     assert created.status_code == 200, created.text

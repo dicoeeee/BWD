@@ -13,8 +13,8 @@
 To guarantee S8b, Platform A, and EvalService never disagree on package digests:
 - **Algorithm (`compute_tree_digest`)**: walk all tracked/packaged files (strictly excluding `.git/` and `.DS_Store`), sort POSIX relative paths ascending, format each line as `f"{rel_path}\t{posix_mode_octal}\t{file_sha256}\n"` (UTF-8), and compute `sha256` hex digest over the concatenated byte stream.
 - **Canonical Field Names** (same algorithm across all mocks and enterprise contract tests):
-  - `generic_skill_sha256` — digest of generic `skills/ci-self-healing` source tree (verified against `evals` `regression` output in S8b);
-  - `enterprise_bundle_sha256` — digest of the assembled enterprise release package (`active_enterprise_bundle_sha256`, `expected_enterprise_bundle_sha256`, `actual_enterprise_bundle_sha256`, `s8b_enterprise_bundle_sha256`, `target_enterprise_bundle_sha256` all refer to this exact value).
+  - `generic_skill_sha256` — digest of the Git-tracked source at the registered `skill_dir` (verified against the offline `regression` output in S8b);
+  - `enterprise_bundle_sha256` — digest of the exact package root, `bundle` for layered Skills and the registered `skill_dir` for standalone Skills (`active_enterprise_bundle_sha256`, `expected_enterprise_bundle_sha256`, `actual_enterprise_bundle_sha256`, `s8b_enterprise_bundle_sha256`, `target_enterprise_bundle_sha256` all refer to this exact value).
 
 ---
 
@@ -115,6 +115,7 @@ In Stage 1–2a, the existing backend eval service owns the sample DB, single Ce
 ```python
 class EvalServicePort(Protocol):
     # --- Sample & Dataset Governance ---
+    def list_sample_routing(self, refs: tuple[SampleRef, ...] | None = None) -> list[SampleRouting]: ...
     def query_samples(self, request: SampleTagQueryRequest) -> SampleTagQueryResponse:
         """API 3: Dedup overlapping rules by (sample_id, sample_version) taking max(repeats);
         returns deduped_samples, paired_runs, total_executions (paired_runs * 2),
@@ -161,6 +162,8 @@ class EvalServicePort(Protocol):
 ```
 
 The service intersects every tag rule with the exact `eligible_refs` supplied by BWD. An omitted fence preserves legacy API 3. An empty array returns zero members. Duplicate matches take the maximum repeat count. BWD obtains the current active pool separately from frozen dataset members, then computes routing and P0 obligations in its own evaluation domain. The mock uses only the four `legacy_eval` tables, including when the registry lives in a different database.
+
+For Workbench policy migrations, `list_sample_routing` projects immutable version refs, entry, tier, ownership, language, build tool and P0 flag. Omitting refs lists current active heads. Explicit refs select only matching versions regardless of head status, with an empty tuple yielding zero rows. Evaluation uses the same Skill fence for these coordinates and for batch selection. Workbench fetches active sample records through API 3 with those exact `eligible_refs` and checks historical routing before reading an individual version.
 
 Sample writes receive `SampleWriteScope` from the authenticated server or an explicit trusted seed caller. A missing actor fails with 403. The sample writer locks the sample ID before reading its head, validates existing and requested ownership against product and project grants and protects existing P0 and generic samples on every edit. Reproduction approval, dataset freeze and cancellation remain reviewer operations. BWD verifies a supplied production source through the collector before calling this port.
 
@@ -241,6 +244,10 @@ class SkillEvalHarnessPort(Protocol):
         clean_worktree: Path,
         sealed_evidence_dir: Path,
         isolation_output_dir: Path,
+        *,
+        skill_dir: str = "skills/ci-self-healing",
+        eval_dir: str = "evals/ci-self-healing",
+        runtime_config: Mapping[str, str] | None = None,
     ) -> S8HarnessRawResult:
         """Runs catalog -> check -> isolation (--output <new_nonexistent_dir>) -> regression;
         sets drift_detected=True ONLY on explicit 'requirement sources changed' error;

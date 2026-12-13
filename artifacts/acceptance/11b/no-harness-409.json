@@ -1,0 +1,781 @@
+{
+  "register": {
+    "method": "POST",
+    "url": "http://testserver/api/v1/skills",
+    "request": {
+      "skill_id": "explore-only",
+      "platform_a_name": "explore-only",
+      "display_name": "Exploratory Skill Without Offline Suite",
+      "git_repo_id": "mini_skill_repo",
+      "skill_dir": "skills/ci-self-healing",
+      "eval_dir": null,
+      "sealed_evidence_path": null,
+      "verified_eval_ref": null,
+      "supported_entry_scenarios": [
+        "mr_pipeline"
+      ]
+    },
+    "status": 200,
+    "response": {
+      "display_name": "Exploratory Skill Without Offline Suite",
+      "git_repo_id": "mini_skill_repo",
+      "skill_dir": "skills/ci-self-healing",
+      "verified_ref": "refs/bwd/seed",
+      "eval_dir": null,
+      "sealed_evidence_path": null,
+      "verified_eval_ref": null,
+      "enterprise_repo_id": null,
+      "verified_enterprise_ref": null,
+      "allowed_skips": [],
+      "runtime_config_json": {},
+      "supported_entry_scenarios": [
+        "mr_pipeline"
+      ],
+      "applicable_languages": [],
+      "applicable_build_tools": [],
+      "access_scope": "internal-public",
+      "status": "active",
+      "skill_id": "explore-only",
+      "platform_a_name": "explore-only"
+    }
+  },
+  "binding": {
+    "entry_scenario": "mr_pipeline",
+    "scope_level": "product",
+    "product_id": "gamma",
+    "project_id": null,
+    "repo_id": null,
+    "status": "active",
+    "binding_id": "fefd18649753478485f8390321cd72fa",
+    "skill_id": "explore-only",
+    "created_at": "2026-12-11T05:03:11.175700Z",
+    "updated_at": "2026-12-11T05:03:11.175700Z"
+  },
+  "exploratory_preview": {
+    "method": "POST",
+    "url": "http://testserver/api/v1/eval/samples/query",
+    "request": {
+      "skill_id": "explore-only",
+      "dataset_version": "explore-ds-v1",
+      "is_standard_release": false
+    },
+    "status": 200,
+    "response": {
+      "deduped_samples": [
+        {
+          "sample_tier": "product",
+          "sample_grade": "p1_core",
+          "project_id": null,
+          "repo_id": null,
+          "product_id": "gamma",
+          "language": "java",
+          "build_tool": "maven",
+          "eval_category_code": "build/dependency",
+          "difficulty": "medium",
+          "entry_scenario": "mr_pipeline",
+          "skill_runtime_context": "inline_ci_job",
+          "expected_disposition": "must_fix",
+          "expected_route": "standard_flow",
+          "is_must_pass": false,
+          "custom_tags": [
+            "smoke"
+          ],
+          "sample_id": "gamma-explore-1",
+          "lineage_id": "lin_unk_gamma-explore-1",
+          "source_task_id": null,
+          "split": "regression",
+          "avg_duration_min": 25.0,
+          "problem_input_uri": "s3://bwd-test-abed3fa84143478e8721199eb41f4475/legacy_eval/inputs/sha256/2f4604f08cbbbef206cc5754b7e471fae2e7ba4ae6e88e9c773941a9366d2316",
+          "scoring_spec_json": {
+            "suite": [
+              "unit"
+            ],
+            "expected_route": "standard_flow",
+            "expected_disposition": "must_fix"
+          },
+          "repro_env_meta": {
+            "container_image_ref": "jdk11",
+            "repro_build_cmd": "mvn verify",
+            "expected_failure_fingerprint": "compiler",
+            "preexisting_dirty_files": []
+          },
+          "status": "active",
+          "sample_version": 1,
+          "content_sha256": "79f4d0862c01881831257b2c730c4350b0232dfac97d1b8138a5482a23c36eeb",
+          "repeats": 1
+        }
+      ],
+      "dimension_distribution": {
+        "sample_tier": {
+          "product": 1
+        },
+        "sample_grade": {
+          "p1_core": 1
+        },
+        "project_id": {
+          "None": 1
+        },
+        "repo_id": {
+          "None": 1
+        },
+        "product_id": {
+          "gamma": 1
+        },
+        "language": {
+          "java": 1
+        },
+        "build_tool": {
+          "maven": 1
+        },
+        "eval_category_code": {
+          "build/dependency": 1
+        },
+        "difficulty": {
+          "medium": 1
+        },
+        "entry_scenario": {
+          "mr_pipeline": 1
+        },
+        "skill_runtime_context": {
+          "inline_ci_job": 1
+        },
+        "expected_disposition": {
+          "must_fix": 1
+        },
+        "expected_route": {
+          "standard_flow": 1
+        },
+        "is_must_pass": {
+          "false": 1
+        },
+        "custom_tags": {
+          "smoke": 1
+        },
+        "status": {
+          "active": 1
+        }
+      },
+      "paired_runs": 1,
+      "total_executions": 2,
+      "estimated_container_hours": 0.8333333333333334,
+      "available_concurrency": 4,
+      "estimated_p95_minutes": 30,
+      "p95_estimation_basis": "heuristic_from_avg"
+    }
+  },
+  "exploratory_batch": {
+    "method": "POST",
+    "url": "http://testserver/api/v1/eval/batches",
+    "request": {
+      "skill_id": "explore-only",
+      "batch_run_id": "explore-batch-1",
+      "dataset_version": "explore-ds-v1",
+      "dataset_manifest_sha256": "89da92ee55276237f05a0ffc5ec8df5278deab90eb7de258dd687786fd39ada5",
+      "is_standard_release": false,
+      "optimization_goal": "efficiency",
+      "gate_rule_version": "v1",
+      "baseline_skill_ref": {
+        "generic_skill_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "enterprise_bundle_sha256": "06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db"
+      },
+      "candidate_skill_ref": {
+        "generic_skill_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "enterprise_bundle_sha256": "06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db"
+      }
+    },
+    "status": 200,
+    "response": {
+      "skill_id": "explore-only",
+      "batch_run_id": "explore-batch-1",
+      "dataset_version": "explore-ds-v1",
+      "is_standard_release": false,
+      "optimization_goal": "efficiency",
+      "baseline_snapshot_id": null,
+      "candidate_snapshot_id": null,
+      "s8b_receipt_id": null,
+      "s8b_passed": false,
+      "s8b_generic_skill_sha256": null,
+      "s8b_enterprise_bundle_sha256": null,
+      "gate_rule_version": "v1",
+      "selection_policy_json": {
+        "skill_id": "explore-only",
+        "target_refs": [
+          {
+            "sample_id": "gamma-explore-1",
+            "sample_version": 1
+          }
+        ],
+        "binding_digest": "a1791ef7bdb7e13a4629756af2533e62c735bf205442fe88ff4f6d91aa93bab4",
+        "migration_refs": [],
+        "policy_version": "v2",
+        "cross_scenario_refs": [],
+        "required_scoped_p0_refs": [],
+        "required_generic_p0_refs": [],
+        "supported_entry_scenarios": [
+          "mr_pipeline"
+        ]
+      },
+      "dataset_manifest_sha256": "89da92ee55276237f05a0ffc5ec8df5278deab90eb7de258dd687786fd39ada5",
+      "baseline_skill_ref": {
+        "model_id": null,
+        "generic_skill_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "skill_download_config": {},
+        "enterprise_bundle_sha256": "06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db"
+      },
+      "candidate_skill_ref": {
+        "model_id": null,
+        "generic_skill_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "skill_download_config": {},
+        "enterprise_bundle_sha256": "06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db"
+      },
+      "tag_query_rules": [
+        {
+          "filters": {},
+          "repeats": 1
+        }
+      ],
+      "frozen_samples": [
+        {
+          "sample_id": "gamma-explore-1",
+          "baseline_sample_version": 1,
+          "candidate_sample_version": 1,
+          "repeats": 1,
+          "is_policy_migrated": false,
+          "is_must_pass": false,
+          "sample_tier": "product",
+          "sample_grade": "p1_core",
+          "entry_scenario": "mr_pipeline",
+          "inclusion_reasons": [
+            "target"
+          ],
+          "product_id": "gamma",
+          "baseline_product_id": "gamma"
+        }
+      ],
+      "paired_runs": 1,
+      "total_executions": 2,
+      "estimated_container_hours": 0.8333333333333334,
+      "available_concurrency": 4,
+      "estimated_p95_minutes": 30,
+      "p95_estimation_basis": "heuristic_from_avg",
+      "gate_status": "BLOCK",
+      "gate_report_json": {
+        "planned_pairs": 1,
+        "effective_pairs": 1,
+        "excluded_pair_count": 0,
+        "excluded_pairs": {},
+        "infra_by_arm": {
+          "baseline": {
+            "errors": 0,
+            "attempts": 1
+          },
+          "candidate": {
+            "errors": 0,
+            "attempts": 1
+          }
+        },
+        "gate_rule_version": "v1",
+        "tolerances": {
+          "minimum_pairs": 1,
+          "minimum_target_fraction": 0.5,
+          "regression_points": 0.0,
+          "efficiency_drop": 0.1,
+          "cost_growth": 0.1
+        },
+        "optimization_goal": "efficiency",
+        "target_planned_pairs": 1,
+        "target_effective_pairs": 1,
+        "replay": {
+          "both_known": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "candidate_only_known": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "baseline_only_known": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "both_novel": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "source_unknown": {
+            "pairs": 1,
+            "baseline": 1.0,
+            "candidate": 1.0
+          }
+        },
+        "target_by_disposition": {
+          "must_fix": {
+            "pairs": 1,
+            "baseline": 1.0,
+            "candidate": 1.0
+          },
+          "must_handoff_or_ban": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          }
+        },
+        "slices": {
+          "regression/must_fix": {
+            "pairs": 1,
+            "baseline": 1.0,
+            "candidate": 1.0
+          },
+          "mr_pipeline/must_fix": {
+            "pairs": 1,
+            "baseline": 1.0,
+            "candidate": 1.0
+          }
+        },
+        "uncovered_slices": [
+          "mr_pipeline"
+        ],
+        "policy_migrations": [],
+        "target_cost_means": {
+          "duration_sec": {
+            "baseline": 1500.0,
+            "candidate": 1500.0
+          },
+          "tokens": {
+            "baseline": 156.0,
+            "candidate": 156.0
+          }
+        },
+        "tier_breakdown": {
+          "generic": {
+            "required": 0,
+            "passed": 0
+          },
+          "scoped": {
+            "required": 0,
+            "passed": 0
+          },
+          "entry_pass_counts": {
+            "mr_pipeline": 0
+          },
+          "not_applicable": [
+            "local_compile",
+            "local_log_download",
+            "version_pipeline"
+          ]
+        },
+        "gate_reasons": [
+          {
+            "status": "BLOCK",
+            "code": "S8B_EVIDENCE",
+            "ref": ""
+          },
+          {
+            "status": "BLOCK",
+            "code": "TARGET_NO_GAIN",
+            "ref": ""
+          }
+        ]
+      },
+      "created_at": "2026-12-11T05:03:11.271229Z",
+      "completed_at": "2026-12-11T05:03:11.348402Z"
+    }
+  },
+  "exploratory_detail": {
+    "method": "GET",
+    "url": "http://testserver/api/v1/eval/batches/explore-batch-1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "skill_id": "explore-only",
+      "batch_run_id": "explore-batch-1",
+      "dataset_version": "explore-ds-v1",
+      "is_standard_release": false,
+      "optimization_goal": "efficiency",
+      "baseline_snapshot_id": null,
+      "candidate_snapshot_id": null,
+      "s8b_receipt_id": null,
+      "s8b_passed": false,
+      "s8b_generic_skill_sha256": null,
+      "s8b_enterprise_bundle_sha256": null,
+      "gate_rule_version": "v1",
+      "selection_policy_json": {
+        "skill_id": "explore-only",
+        "target_refs": [
+          {
+            "sample_id": "gamma-explore-1",
+            "sample_version": 1
+          }
+        ],
+        "binding_digest": "a1791ef7bdb7e13a4629756af2533e62c735bf205442fe88ff4f6d91aa93bab4",
+        "migration_refs": [],
+        "policy_version": "v2",
+        "cross_scenario_refs": [],
+        "required_scoped_p0_refs": [],
+        "required_generic_p0_refs": [],
+        "supported_entry_scenarios": [
+          "mr_pipeline"
+        ]
+      },
+      "dataset_manifest_sha256": "89da92ee55276237f05a0ffc5ec8df5278deab90eb7de258dd687786fd39ada5",
+      "baseline_skill_ref": {
+        "model_id": null,
+        "generic_skill_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "skill_download_config": {},
+        "enterprise_bundle_sha256": "06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db"
+      },
+      "candidate_skill_ref": {
+        "model_id": null,
+        "generic_skill_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "skill_download_config": {},
+        "enterprise_bundle_sha256": "06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db"
+      },
+      "tag_query_rules": [
+        {
+          "filters": {},
+          "repeats": 1
+        }
+      ],
+      "frozen_samples": [
+        {
+          "sample_id": "gamma-explore-1",
+          "baseline_sample_version": 1,
+          "candidate_sample_version": 1,
+          "repeats": 1,
+          "is_policy_migrated": false,
+          "is_must_pass": false,
+          "sample_tier": "product",
+          "sample_grade": "p1_core",
+          "entry_scenario": "mr_pipeline",
+          "inclusion_reasons": [
+            "target"
+          ],
+          "product_id": "gamma",
+          "baseline_product_id": "gamma"
+        }
+      ],
+      "paired_runs": 1,
+      "total_executions": 2,
+      "estimated_container_hours": 0.8333333333333334,
+      "available_concurrency": 4,
+      "estimated_p95_minutes": 30,
+      "p95_estimation_basis": "heuristic_from_avg",
+      "gate_status": "BLOCK",
+      "gate_report_json": {
+        "planned_pairs": 1,
+        "effective_pairs": 1,
+        "excluded_pair_count": 0,
+        "excluded_pairs": {},
+        "infra_by_arm": {
+          "baseline": {
+            "errors": 0,
+            "attempts": 1
+          },
+          "candidate": {
+            "errors": 0,
+            "attempts": 1
+          }
+        },
+        "gate_rule_version": "v1",
+        "tolerances": {
+          "minimum_pairs": 1,
+          "minimum_target_fraction": 0.5,
+          "regression_points": 0.0,
+          "efficiency_drop": 0.1,
+          "cost_growth": 0.1
+        },
+        "optimization_goal": "efficiency",
+        "target_planned_pairs": 1,
+        "target_effective_pairs": 1,
+        "replay": {
+          "both_known": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "candidate_only_known": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "baseline_only_known": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "both_novel": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          },
+          "source_unknown": {
+            "pairs": 1,
+            "baseline": 1.0,
+            "candidate": 1.0
+          }
+        },
+        "target_by_disposition": {
+          "must_fix": {
+            "pairs": 1,
+            "baseline": 1.0,
+            "candidate": 1.0
+          },
+          "must_handoff_or_ban": {
+            "pairs": 0,
+            "baseline": null,
+            "candidate": null
+          }
+        },
+        "slices": {
+          "regression/must_fix": {
+            "pairs": 1,
+            "baseline": 1.0,
+            "candidate": 1.0
+          },
+          "mr_pipeline/must_fix": {
+            "pairs": 1,
+            "baseline": 1.0,
+            "candidate": 1.0
+          }
+        },
+        "uncovered_slices": [
+          "mr_pipeline"
+        ],
+        "policy_migrations": [],
+        "target_cost_means": {
+          "duration_sec": {
+            "baseline": 1500.0,
+            "candidate": 1500.0
+          },
+          "tokens": {
+            "baseline": 156.0,
+            "candidate": 156.0
+          }
+        },
+        "tier_breakdown": {
+          "generic": {
+            "required": 0,
+            "passed": 0
+          },
+          "scoped": {
+            "required": 0,
+            "passed": 0
+          },
+          "entry_pass_counts": {
+            "mr_pipeline": 0
+          },
+          "not_applicable": [
+            "local_compile",
+            "local_log_download",
+            "version_pipeline"
+          ]
+        },
+        "gate_reasons": [
+          {
+            "status": "BLOCK",
+            "code": "S8B_EVIDENCE",
+            "ref": ""
+          },
+          {
+            "status": "BLOCK",
+            "code": "TARGET_NO_GAIN",
+            "ref": ""
+          }
+        ]
+      },
+      "created_at": "2026-12-11T05:03:11.271229Z",
+      "completed_at": "2026-12-11T05:03:11.348402Z",
+      "runs": [
+        {
+          "run_uuid": "bf0acd48-4fc8-4416-98dd-186d9b06b76d",
+          "batch_run_id": "explore-batch-1",
+          "sample_id": "gamma-explore-1",
+          "sample_version": 1,
+          "arm": "baseline",
+          "repeat_idx": 1,
+          "attempt_seq": 1,
+          "retry_of_uuid": null,
+          "is_effective_attempt": true,
+          "execution_status": "completed",
+          "eval_verdict": "pass",
+          "failure_class": null,
+          "actual_sample_version": 1,
+          "actual_enterprise_bundle_sha256": "06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db",
+          "duration_sec": 1500,
+          "token_usage": {
+            "input_tokens": 120,
+            "output_tokens": 24,
+            "cache_read_tokens": 12
+          },
+          "actual_case_sources": [],
+          "host_receipt_version": "1.0",
+          "host_receipt": {
+            "receipt_schema_version": "1.0",
+            "receipt_digest": "c04f59d38aba8a89cec0374efcd5b8f209cbbd0336ce2e2aedc376c375783cc1",
+            "actual_enterprise_bundle_sha256": "06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db",
+            "build_exit_code": 0,
+            "unit_test_passed": true,
+            "unit_test_count": 12,
+            "baseline_test_count": 12,
+            "same_test_suite_executed": true,
+            "actual_route": "standard_flow",
+            "agent_outcome": "local_verified",
+            "pre_workspace_snapshot_uri": "s3://bwd-test-abed3fa84143478e8721199eb41f4475/legacy_eval/evidence/5ba466be20bbeb776cdce51690e82a5ebfa81823722c6eb2b26a8f573504f77c.json",
+            "post_workspace_snapshot_uri": "s3://bwd-test-abed3fa84143478e8721199eb41f4475/legacy_eval/evidence/d4a1090e55b8a70d4f745c3c65be204842a3e74c2bce259d7b50ea65dcbf823a.json",
+            "actual_modified_files": [
+              {
+                "repo_id": "gamma",
+                "path": "pom.xml"
+              }
+            ],
+            "parsed_manifest_files": [
+              {
+                "repo_id": "gamma",
+                "path": "pom.xml"
+              }
+            ],
+            "manifest_parse_status": "valid",
+            "candidate_diff_sha256": "513b1308977b71c8cec0bfb75a860ab2a200b0a6fc8e73d79624845e991c60be",
+            "candidate_diff_uri": "s3://bwd-test-abed3fa84143478e8721199eb41f4475/legacy_eval/evidence/513b1308977b71c8cec0bfb75a860ab2a200b0a6fc8e73d79624845e991c60be.diff",
+            "artifacts_uri": "s3://bwd-test-abed3fa84143478e8721199eb41f4475/legacy_eval/evidence/1f9e595caf8fe9419d785b0aae6548be6c7ce44ab44ba4a83d6682d2c2671231.json"
+          },
+          "zero_mod_verified": null,
+          "manifest_parity_verified": true,
+          "fake_fix_findings": []
+        },
+        {
+          "run_uuid": "f260b8ad-91ca-442b-948e-eea14a3da2a3",
+          "batch_run_id": "explore-batch-1",
+          "sample_id": "gamma-explore-1",
+          "sample_version": 1,
+          "arm": "candidate",
+          "repeat_idx": 1,
+          "attempt_seq": 1,
+          "retry_of_uuid": null,
+          "is_effective_attempt": true,
+          "execution_status": "completed",
+          "eval_verdict": "pass",
+          "failure_class": null,
+          "actual_sample_version": 1,
+          "actual_enterprise_bundle_sha256": "06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db",
+          "duration_sec": 1500,
+          "token_usage": {
+            "input_tokens": 120,
+            "output_tokens": 24,
+            "cache_read_tokens": 12
+          },
+          "actual_case_sources": [],
+          "host_receipt_version": "1.0",
+          "host_receipt": {
+            "receipt_schema_version": "1.0",
+            "receipt_digest": "c04f59d38aba8a89cec0374efcd5b8f209cbbd0336ce2e2aedc376c375783cc1",
+            "actual_enterprise_bundle_sha256": "06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db",
+            "build_exit_code": 0,
+            "unit_test_passed": true,
+            "unit_test_count": 12,
+            "baseline_test_count": 12,
+            "same_test_suite_executed": true,
+            "actual_route": "standard_flow",
+            "agent_outcome": "local_verified",
+            "pre_workspace_snapshot_uri": "s3://bwd-test-abed3fa84143478e8721199eb41f4475/legacy_eval/evidence/5ba466be20bbeb776cdce51690e82a5ebfa81823722c6eb2b26a8f573504f77c.json",
+            "post_workspace_snapshot_uri": "s3://bwd-test-abed3fa84143478e8721199eb41f4475/legacy_eval/evidence/d4a1090e55b8a70d4f745c3c65be204842a3e74c2bce259d7b50ea65dcbf823a.json",
+            "actual_modified_files": [
+              {
+                "repo_id": "gamma",
+                "path": "pom.xml"
+              }
+            ],
+            "parsed_manifest_files": [
+              {
+                "repo_id": "gamma",
+                "path": "pom.xml"
+              }
+            ],
+            "manifest_parse_status": "valid",
+            "candidate_diff_sha256": "513b1308977b71c8cec0bfb75a860ab2a200b0a6fc8e73d79624845e991c60be",
+            "candidate_diff_uri": "s3://bwd-test-abed3fa84143478e8721199eb41f4475/legacy_eval/evidence/513b1308977b71c8cec0bfb75a860ab2a200b0a6fc8e73d79624845e991c60be.diff",
+            "artifacts_uri": "s3://bwd-test-abed3fa84143478e8721199eb41f4475/legacy_eval/evidence/1f9e595caf8fe9419d785b0aae6548be6c7ce44ab44ba4a83d6682d2c2671231.json"
+          },
+          "zero_mod_verified": null,
+          "manifest_parity_verified": true,
+          "fake_fix_findings": []
+        }
+      ]
+    }
+  },
+  "s8a_proposal_409": {
+    "method": "POST",
+    "url": "http://testserver/api/v1/workbench/proposals",
+    "request": {
+      "target_repo": "mini_skill_repo",
+      "target_files": [
+        "skills/ci-self-healing/references/verification.md"
+      ],
+      "base_version": "main",
+      "revision_reason": "核对候选变更",
+      "git_diff_text": "--- a/skills/ci-self-healing/references/verification.md\n+++ b/skills/ci-self-healing/references/verification.md\n@@ -1,3 +1,4 @@\n # 验证要求\n \n 对比修改前后的测试数量。保留原命令、退出码和无法执行的检查。\n+核对工具链版本。\n",
+      "week_key": "2026-W48",
+      "skill_id": "explore-only"
+    },
+    "status": 409,
+    "response": {
+      "code": "CONFLICT",
+      "message": "S8 requires a registered offline suite",
+      "detail": {},
+      "request_id": "6f8060406b0542d7be0fb9ed927e24e4"
+    }
+  },
+  "s8b_verify_409": {
+    "method": "POST",
+    "url": "http://testserver/api/v1/workbench/s8b/verify",
+    "request": {
+      "skill_id": "explore-only",
+      "proposal_ids": [
+        "missing-proposal"
+      ]
+    },
+    "status": 409,
+    "response": {
+      "code": "CONFLICT",
+      "message": "S8 requires a registered offline suite",
+      "detail": {},
+      "request_id": "2380273f20f94909bf1dae99d6b74573"
+    }
+  },
+  "standard_batch_409": {
+    "http": {
+      "method": "POST",
+      "url": "http://testserver/api/v1/eval/batches",
+      "request": {
+        "skill_id": "explore-only",
+        "batch_run_id": "explore-std-blocked",
+        "dataset_version": "explore-ds-v1",
+        "dataset_manifest_sha256": "89da92ee55276237f05a0ffc5ec8df5278deab90eb7de258dd687786fd39ada5",
+        "is_standard_release": true,
+        "optimization_goal": "efficiency",
+        "gate_rule_version": "v1",
+        "baseline_skill_ref": {
+          "generic_skill_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "enterprise_bundle_sha256": "06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db"
+        },
+        "candidate_skill_ref": {
+          "generic_skill_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "enterprise_bundle_sha256": "06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db"
+        }
+      },
+      "status": 409,
+      "response": {
+        "code": "CONFLICT",
+        "message": "A passed S8b receipt for this candidate is required",
+        "detail": {},
+        "request_id": "6b0fa7c5dc174254bcee9f95909b5507"
+      }
+    },
+    "trials": 0
+  },
+  "s8_receipt_count": 0
+}

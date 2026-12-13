@@ -1,18 +1,17 @@
 import pytest
-from fastapi.testclient import TestClient
 from rework11_fixtures import new_file, publish_files, reviewer, s8_repos, snapshot
-from s8_fixtures import CAT, ENTERPRISE, GENERIC, GUIDE, WB, checked, manual, review, verify
+from s8_fixtures import ENTERPRISE, GENERIC, GUIDE, NOTE, WB, checked, manual, review, verify
 from sqlalchemy.orm import Session
 
-from bwd.apps.api.main import create_app
-from bwd.kernel.models import KbSnapshot, S8CheckReceipt, SyncCursor
+from bwd.adapters.git import git
+from bwd.kernel.models import KbSnapshot, S8CheckReceipt, Skill, SyncCursor
 
 __all__ = ["reviewer", "s8_repos"]
 
 
 def test_enterprise_head_after_approval_cannot_enter_package(reviewer, s8_repos, engine):
     base = s8_repos.host.resolve_commit(ENTERPRISE, "refs/bwd/seed")
-    proposal = manual(reviewer, s8_repos, CAT, repo=GENERIC, change=lambda s: s + "\n")
+    proposal = manual(reviewer, s8_repos, NOTE, repo=GENERIC, change=lambda s: s + "\n")
     p = checked(proposal)
     approval = review(reviewer, p)
     checked(approval)
@@ -41,22 +40,22 @@ def test_enterprise_head_after_approval_cannot_enter_package(reviewer, s8_repos,
     )
 
 
-def test_previous_candidate_preserves_enterprise_on_generic_only_change(
-    reviewer, s8_repos, monkeypatch
-):
+def test_previous_candidate_preserves_enterprise_on_generic_only_change(reviewer, s8_repos, engine):
     p = checked(manual(reviewer, s8_repos))
     checked(review(reviewer, p))
     first = checked(verify(reviewer, p))
     tag = first["candidate_tag"]
-    monkeypatch.setenv("BWD_S8_VERIFIED_REF", tag)
-    with TestClient(create_app(), headers={"x-bwd-user": "reviewer"}) as http:
-        p = checked(
-            manual(http, s8_repos, CAT, repo=GENERIC, base_version=tag, change=lambda s: s + "\n")
-        )
-        checked(review(http, p))
-        result = verify(http, p)
-        second = checked(result)
-        configs = checked(http.get(WB + "/configs"))
+    ref = "refs/bwd/released"
+    git(s8_repos.root / (GENERIC + ".git"), "update-ref", ref, tag)
+    with Session(engine) as db, db.begin():
+        db.get_one(Skill, "ci-self-healing").verified_ref = ref
+    p = checked(
+        manual(reviewer, s8_repos, NOTE, repo=GENERIC, base_version=tag, change=lambda s: s + "\n")
+    )
+    checked(review(reviewer, p))
+    result = verify(reviewer, p)
+    second = checked(result)
+    configs = checked(reviewer.get(WB + "/configs"))
     old, new = [s8_repos.host.read_tree(GENERIC, c["candidate_commit"]) for c in (first, second)]
     path = "bundle/enterprise/" + GUIDE
     assert old[path] == new[path]
@@ -67,7 +66,7 @@ def test_previous_candidate_preserves_enterprise_on_generic_only_change(
 
 
 def test_approved_pin_cannot_be_replaced_by_another_verified_enterprise_ref(reviewer, s8_repos):
-    p = checked(manual(reviewer, s8_repos, CAT, repo=GENERIC, change=lambda s: s + "\n"))
+    p = checked(manual(reviewer, s8_repos, NOTE, repo=GENERIC, change=lambda s: s + "\n"))
     checked(review(reviewer, p))
     publish_files(s8_repos, {GUIDE: "new verified baseline\n"}, verified=True)
     assert verify(reviewer, p).status_code == 409
@@ -138,8 +137,8 @@ def test_byte_limit_applies_to_packaged_skill(reviewer, s8_repos, monkeypatch):
     checked(review(reviewer, p))
     assemble = s8_checks.assemble
 
-    def oversized(*args):
-        bundle = assemble(*args)
+    def oversized(*args, **kwargs):
+        bundle = assemble(*args, **kwargs)
         with (bundle / "SKILL.md").open("a") as entry:
             entry.write("增长" * 100)
         return bundle

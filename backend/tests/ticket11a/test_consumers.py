@@ -2,7 +2,7 @@ import json
 from datetime import UTC, datetime, timedelta
 
 import pytest
-from skill_fixtures import DEFAULT, VERSION, bind_scope, exchange, register
+from skill_fixtures import DEFAULT, VERSION, bind_scope, register
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 from workbench_fixtures import MONDAY, task
@@ -14,15 +14,19 @@ from bwd.kernel.models import HealingRound, HealingTask, MrBackfillEvent, SyncCu
 from bwd.kernel.settings import Settings
 
 
-def test_parameterless_worker_uses_only_default_skill(http, engine, monkeypatch, snapshot):
+def test_parameterless_worker_partitions_active_skills(http, engine, monkeypatch):
     register(http, "foreign")
+    register(http, "retired", status="archived")
     week = datetime.now(UTC) - timedelta(weeks=1)
     days = (week.date() - timedelta(days=week.weekday()) - MONDAY.date()).days
     with Session(engine) as db, db.begin():
-        for key in ("one", "two", "foreign"):
+        for key in ("one", "two", "foreign-1", "foreign-2", "retired"):
             row = task(db, key, days=days)
-            if key == "foreign":
-                row.skill_id = "foreign"
+            row.skill_id = (
+                "foreign"
+                if key.startswith("foreign")
+                else ("retired" if key == "retired" else DEFAULT)
+            )
     monkeypatch.setattr(worker, "settings", Settings())
     worker.app.tasks["workbench.run_weekly_pipeline"].apply(args=(), throw=True)
     week_key = week.strftime("%G-W%V")
@@ -36,22 +40,15 @@ def test_parameterless_worker_uses_only_default_skill(http, engine, monkeypatch,
         )
         patterns = db.execute(text("SELECT count(*) FROM problem_patterns")).scalar_one()
         proposals = db.execute(text("SELECT count(*) FROM improvement_proposals")).scalar_one()
-    assert (cards, patterns, proposals) == (["one", "two"], 0, 0)
-    denied = http.post(
-        "/api/v1/workbench/pipeline/run", json={"skill_id": "foreign", "week_key": week_key}
-    )
-    assert denied.status_code == 409
-    snapshot(
-        "worker-gate-isolation",
-        dict(
-            task="workbench.run_weekly_pipeline",
-            args=[],
-            cards=cards,
-            patterns=patterns,
-            proposals=proposals,
-            overview=exchange(response),
-            write=exchange(denied),
-        ),
+    assert (cards, patterns, proposals) == (["foreign-1", "foreign-2", "one", "two"], 0, 0)
+    for skill, expected in [("foreign", 2), ("retired", 1)]:
+        response = http.get("/api/v1/workbench/overview/weekly", params={"skill_id": skill})
+        assert response.json()["task_count"] == expected
+    assert (
+        http.post(
+            "/api/v1/workbench/pipeline/run?skill_id=foreign", json={"week_key": week_key}
+        ).json()["task_count"]
+        == 2
     )
 
 

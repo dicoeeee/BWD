@@ -242,10 +242,11 @@ def test_scoped_top_recomputes_four_week_counts_in_same_shared_pattern(board, en
         task(db, "other-project", project="web", release="R2")
     board.run_week(WEEK)
     route = API + "/overview/weekly"
-    top = http.get(route).json()["top_patterns"]
-    assert [(p["pattern_id"], p["occurrences_4w"]) for p in top] == [("shared", 2)]
-    released = http.get(route, params={"release_id": "R2"}).json()["top_patterns"]
-    assert released[0]["occurrences_4w"] == 1 and released[0]["priority_score"] == 2
+    assert http.get(route).json()["top_patterns"] == []
+    top = http.get(route, headers=REVIEW).json()["top_patterns"]
+    assert [(p["pattern_id"], p["occurrences_4w"]) for p in top] == [("shared", 4)]
+    released = http.get(route, headers=REVIEW, params={"release_id": "R2"}).json()["top_patterns"]
+    assert released[0]["occurrences_4w"] == 3 and released[0]["priority_score"] == 6
 
 
 def test_weekly_accuracy_uses_the_assigned_sample_week_after_ba_corrects_timestamp(

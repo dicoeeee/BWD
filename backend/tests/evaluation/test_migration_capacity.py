@@ -17,7 +17,7 @@ API = "/api/v1/eval"
     ids=("slow-baseline-bounds-p95", "total-load-bounds-p95"),
 )
 def test_migration_capacity_matches_dispatched_arms(
-    verified_candidate, eval_client, old_minutes, new_minutes, requested_repeats, ordinary_repeats
+    approved_migration, eval_client, old_minutes, new_minutes, requested_repeats, ordinary_repeats
 ):
     def post(path, data):
         response = eval_client.post(f"{API}/{path}", json=data)
@@ -26,6 +26,7 @@ def test_migration_capacity_matches_dispatched_arms(
 
     initial = sample(
         "migrated",
+        eval_category_code="build/toolchain",
         expected_disposition="must_handoff_or_ban",
         expected_route="policy_ban",
         avg_duration_min=old_minutes,
@@ -34,7 +35,12 @@ def test_migration_capacity_matches_dispatched_arms(
     v1 = post("samples", initial.model_dump(mode="json"))
     v2 = post(
         "samples",
-        sample("migrated", avg_duration_min=new_minutes, status="active").model_dump(mode="json"),
+        sample(
+            "migrated",
+            eval_category_code="build/toolchain",
+            avg_duration_min=new_minutes,
+            status="active",
+        ).model_dump(mode="json"),
     )
     post(
         "samples", sample("ordinary", avg_duration_min=20, status="active").model_dump(mode="json")
@@ -56,6 +62,7 @@ def test_migration_capacity_matches_dispatched_arms(
             }
         ],
     }
+    verified_candidate = approved_migration("migrated", to_fix=True)
     preview = post("samples/query", query)
     digest = compute_tree_digest(ROOT / "fixtures/mini_skill_repo", packaged=True)
     skill = {"generic_skill_sha256": digest, "enterprise_bundle_sha256": digest}

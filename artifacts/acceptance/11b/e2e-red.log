@@ -1,0 +1,86 @@
+# Red baseline against pre-11b HEAD (5a1df2d)
+make test PYTEST_ARGS='tests/ticket11b --tb=short'
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_____________ test_multi_skill_e2e_signoff_chain_and_tag_execution _____________
+tests/ticket11b/test_e2e_multi_skill_chain.py:42: in test_multi_skill_e2e_signoff_chain_and_tag_execution
+    assert not hasattr(s8_checks, "_bare_mr_guard")
+E   AssertionError: assert not True
+E    +  where True = hasattr(s8_checks, '_bare_mr_guard')
+____________________ test_mr_only_skill_passes_s8a_and_s8b _____________________
+tests/ticket11b/test_e2e_skill_variants.py:65: in test_mr_only_skill_passes_s8a_and_s8b
+    prop = checked(prop_resp)
+           ^^^^^^^^^^^^^^^^^^
+tests/s8_fixtures.py:68: in checked
+    assert response.is_success, response.text
+           ^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"CONFLICT","message":"Workbench execution is enabled only for ci-self-healing","detail":{},"request_id":"002d45975a274fc09934bac5e72b913d"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-11T04:27:50.047204+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "4fd5b438b4044d9eb0f60268a6548c70", "pid": 65618}
+{"time": "2026-12-11T04:27:50.047461+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 65618}
+{"time": "2026-12-11T04:27:50.057753+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 409", "request_id": "002d45975a274fc09934bac5e72b913d", "pid": 65618}
+{"time": "2026-12-11T04:27:50.057875+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 65618}
+_________ test_standalone_skill_s8b_and_real_dispatch_digest_readback __________
+tests/ticket11b/test_e2e_skill_variants.py:138: in test_standalone_skill_s8b_and_real_dispatch_digest_readback
+    prop = checked(prop_resp)
+           ^^^^^^^^^^^^^^^^^^
+tests/s8_fixtures.py:68: in checked
+    assert response.is_success, response.text
+           ^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"CONFLICT","message":"Workbench execution is enabled only for ci-self-healing","detail":{},"request_id":"e414966eca1e4580a7da2c4862e7e871"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-11T04:27:50.708452+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "4ed59c42c1bb424dbf1126b9402d3e38", "pid": 65618}
+{"time": "2026-12-11T04:27:50.708718+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 65618}
+{"time": "2026-12-11T04:27:50.716065+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/standalone-skill/bindings 200", "request_id": "6a609e4fcd1044588f44a5b8868153bc", "pid": 65618}
+{"time": "2026-12-11T04:27:50.716216+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/standalone-skill/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 65618}
+{"time": "2026-12-11T04:27:50.728158+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 409", "request_id": "e414966eca1e4580a7da2c4862e7e871", "pid": 65618}
+{"time": "2026-12-11T04:27:50.728299+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 65618}
+__________ test_no_harness_skill_exploratory_allowed_and_standard_409 __________
+tests/ticket11b/test_e2e_skill_variants.py:280: in test_no_harness_skill_exploratory_allowed_and_standard_409
+    assert s8a_resp.status_code == 409 and "offline suite" in s8a_resp.text.lower(), s8a_resp.text
+E   AssertionError: {"code":"CONFLICT","message":"Workbench execution is enabled only for ci-self-healing","detail":{},"request_id":"7104356f64f44ed8b228fdbe086a05d6"}
+E   assert (409 == 409 and 'offline suite' in '{"code":"conflict","message":"workbench execution is enabled only for ci-self-healing","detail":{},"request_id":"7104356f64f44ed8b228fdbe086a05d6"}')
+E    +  where 409 = <Response [409 Conflict]>.status_code
+E    +  and   '{"code":"conflict","message":"workbench execution is enabled only for ci-self-healing","detail":{},"request_id":"7104356f64f44ed8b228fdbe086a05d6"}' = <built-in method lower of str object at 0x1111484b0>()
+E    +    where <built-in method lower of str object at 0x1111484b0> = '{"code":"CONFLICT","message":"Workbench execution is enabled only for ci-self-healing","detail":{},"request_id":"7104356f64f44ed8b228fdbe086a05d6"}'.lower
+E    +      where '{"code":"CONFLICT","message":"Workbench execution is enabled only for ci-self-healing","detail":{},"request_id":"7104356f64f44ed8b228fdbe086a05d6"}' = <Response [409 Conflict]>.text
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-11T04:27:51.226620+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "4139402f50804c6c8ecb25bc8cb86126", "pid": 65618}
+{"time": "2026-12-11T04:27:51.226905+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 65618}
+{"time": "2026-12-11T04:27:51.233813+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/explore-only/bindings 200", "request_id": "57ab39861d4d4fb0aaab2b77ee9b23e5", "pid": 65618}
+{"time": "2026-12-11T04:27:51.233967+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/explore-only/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 65618}
+{"time": "2026-12-11T04:27:51.280591+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "d69080629922469aa5c5db7325dcef0d", "pid": 65618}
+{"time": "2026-12-11T04:27:51.280762+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 65618}
+{"time": "2026-12-11T04:27:51.292034+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "29961bc86d2d4caf9a6f81869ebde2a7", "pid": 65618}
+{"time": "2026-12-11T04:27:51.292174+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 65618}
+{"time": "2026-12-11T04:27:51.318216+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples/query 200", "request_id": "7bf432386d394429b19a2ff057efa1c6", "pid": 65618}
+{"time": "2026-12-11T04:27:51.318353+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples/query \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 65618}
+{"time": "2026-12-11T04:27:51.422179+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "baa7f454779c456a968abd74484cf1c4", "pid": 65618}
+{"time": "2026-12-11T04:27:51.422328+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 65618}
+{"time": "2026-12-11T04:27:51.446839+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/batches/explore-batch-1 200", "request_id": "cb48134c0ef84b4aa64fde2390e301c2", "pid": 65618}
+{"time": "2026-12-11T04:27:51.447002+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/batches/explore-batch-1 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 65618}
+{"time": "2026-12-11T04:27:51.448853+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 409", "request_id": "7104356f64f44ed8b228fdbe086a05d6", "pid": 65618}
+{"time": "2026-12-11T04:27:51.449012+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 65618}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/skills 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/skills/explore-only/bindings 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills/explore-only/bindings "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/datasets/freeze 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/samples/query 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples/query "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/eval/batches 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 GET /api/v1/eval/batches/explore-batch-1 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/batches/explore-batch-1 "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/proposals 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 409 Conflict"
+=========================== short test summary info ============================
+FAILED tests/ticket11b/test_e2e_multi_skill_chain.py::test_multi_skill_e2e_signoff_chain_and_tag_execution
+FAILED tests/ticket11b/test_e2e_skill_variants.py::test_mr_only_skill_passes_s8a_and_s8b
+FAILED tests/ticket11b/test_e2e_skill_variants.py::test_standalone_skill_s8b_and_real_dispatch_digest_readback
+FAILED tests/ticket11b/test_e2e_skill_variants.py::test_no_harness_skill_exploratory_allowed_and_standard_409
+4 failed in 3.55s

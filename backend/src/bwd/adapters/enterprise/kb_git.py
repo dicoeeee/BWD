@@ -16,7 +16,14 @@ class EnterpriseGit:
         raise NotImplementedError("EnterpriseGit is not configured")
 
     def verified_enterprise_commit(
-        self, skill_repo: str, skill_commit: str, enterprise_repo: str, enterprise_ref: str
+        self,
+        skill_repo: str,
+        skill_commit: str,
+        enterprise_repo: str,
+        enterprise_ref: str,
+        *,
+        skill_id: str | None = None,
+        skill_dir: str | None = None,
     ) -> str:
         raise NotImplementedError("EnterpriseGit is not configured")
 

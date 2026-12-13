@@ -3,7 +3,19 @@
 import pytest
 from eval_fixtures import sample
 from rework11_fixtures import reviewer, s8_repos, snapshot
-from s8_fixtures import CAT, EVAL, GENERIC, WB, bind, checked, manual, patch, review, verify
+from s8_fixtures import (
+    EVAL,
+    GENERIC,
+    NOTE,
+    WB,
+    bind,
+    checked,
+    coordinates,
+    manual,
+    patch,
+    review,
+    verify,
+)
 from sqlalchemy.orm import Session
 from workbench_fixtures import MONDAY, WEEK, card, pattern, task
 
@@ -40,7 +52,7 @@ def states(http):
 
 def propose(http, repos, owner):
     return checked(
-        manual(http, repos, CAT, repo=GENERIC, change=lambda text: text + "\n", pattern_id=owner)
+        manual(http, repos, NOTE, repo=GENERIC, change=lambda text: text + "\n", pattern_id=owner)
     )
 
 
@@ -78,8 +90,7 @@ def blocked_batch(http, candidate):
             gate_rule_version="v1",
             dataset_manifest_sha256=dataset["manifest_sha256"],
             optimization_goal="efficiency",
-            baseline_skill_ref=ref
-            | {"skill_download_config": {"candidate_tag": candidate["candidate_tag"]}},
+            baseline_skill_ref=ref | {"skill_download_config": coordinates(candidate)},
         ),
         candidate,
     )
@@ -101,8 +112,8 @@ def test_negative_sibling_preserves_verified_family_and_release(
     source = "one" if surviving_owner == "two" else "two"
     merge(reviewer, source, "middle")
     merge(reviewer, "middle", surviving_owner)
-    old = (s8_repos.root / GENERIC / CAT).read_text()
-    edit = {"git_diff_text": patch(CAT, old, "invalid JSON\n")} if action == "edit" else {}
+    old = (s8_repos.root / GENERIC / NOTE).read_text()
+    edit = {"git_diff_text": patch(NOTE, old, "MR-only\n")} if action == "edit" else {}
     decision = review(reviewer, other, action, **edit)
     assert checked(decision)["status"] == ("s8a_blocked" if edit else "rejected")
     before = reviewer.get(WB + "/patterns")

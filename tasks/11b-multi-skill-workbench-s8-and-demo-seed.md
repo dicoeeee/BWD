@@ -2,7 +2,9 @@
 
 - **Milestone**: M4 · Skill Evolution Workbench & Release
 - **Blocked by**: `11a: Multi-Skill Registry, Dependency Bindings, Collector Routing & Tiered Evaluation`
-- **Status**: `ready-for-agent`
+- **Status**: `done`
+- **Verification**: [Rework 3](../artifacts/acceptance/11b/rework-3/README.md) · seed preflight before ownership writes · `make test PYTEST_ARGS='tests/test_rework3_draft.py -vv -s --tb=short'` 2 passed · `make test` 1039 passed, 1 skipped, 9 warnings · `make arch-check`, `make openapi`, `make web-verify`, repeated `make seed` and `make demo-reset` on fresh and 11a databases passed.
+- **Previous verification**: [Rework 2](../artifacts/acceptance/11b/rework-2/README.md) · 8 targeted passed · both joint test orders 194 passed, 1 skipped each · `make test` 1037 passed, 1 skipped, 9 warnings · `make arch-check`, `make openapi`, `make web-verify`, repeated `make seed` and `make demo-reset` on fresh and 11a databases passed. [Rework 1](../artifacts/acceptance/11b/rework-1/README.md) · [Initial evidence](../artifacts/acceptance/11b/README.md).
 - **Context to Read**: `AGENTS.md`, `01_phase1_design/BWD_多Skill演进与分层分级评测增补设计.md`, `contracts/db/schema.sql`, `contracts/enums.md`, `contracts/ports.md`, `contracts/api.md`
 
 ## What to Build
@@ -48,19 +50,19 @@ Lift the `11a` default-Skill workbench gate and complete full **per-`skill_id` W
 - Do NOT add new tables/columns beyond `11a` (`schema.sql` / ORM / Alembic must remain zero-diff vs `11a`!).
 
 ## Acceptance Criteria & Verification Scenarios
-- [ ] **Full Per-Skill Workbench Isolation**:
+- [x] **Full Per-Skill Workbench Isolation**:
   1. Two tasks on Skill A + two identical-fingerprint tasks on Skill B do NOT trigger a 4-task pattern, do NOT reuse each other's attribution templates, and CANNOT soft-merge (`409`);
   2. Weekly observation denominator for Skill A excludes Skill B's traffic; parameterless `workbench.run_weekly_pipeline` processes all active Skills independently and skips archived Skills;
   3. Cross-Skill S8b merge returns `409`; `policy_migrations.py` only inspects samples eligible for the proposal's `skill_id`; private Skill (`project:alpha/core`) is invisible (`404`) to unauthorized product B callers across proposals, patterns, configs, and S8b receipts.
-- [ ] **Parameterized S8, Standalone Skill & Retired Shell Parser**:
+- [x] **Parameterized S8, Standalone Skill & Retired Shell Parser**:
   1. All 7 existing `mini_skill_repo` harness contract tests stay green;
   2. Single-entry MR Skill with `CI_MERGE_REQUEST_IID` / MR-only script passes S8a & S8b cleanly;
   3. Standalone single-repo Skill (`enterprise_repo_id=NULL`) produces valid immutable Tag + non-null `generic_skill_sha256` & `enterprise_bundle_sha256`, **AND dispatching a real eval trial from that receipt reads back `actual_enterprise_bundle_sha256 == receipt.enterprise_bundle_sha256`**;
   4. `eval_dir=NULL` Skill can run exploratory batches (`is_standard_release=False`) but is blocked (`409`) from S8b / standard release;
   5. Multi-entry Skill static hygiene lint stays concise (no `_bare_mr_guard` shell parser), real multi-entry standard release enforces ≥1 host-verified candidate-`pass` effective trial per declared entry, **AND at least 1 real behavioral test checks out the final merged candidate Git Tag and executes a local entry check in a clean non-MR environment (proving exit 0 on local entry while a broken merged candidate fails)**;
   6. **End-to-End Multi-Skill Minimum Sign-Off Chain**: same frozen dataset + **two Skills each holding real S8b receipts submitting real standard HTTP batches** + repo re-binding proves: new tasks follow new binding, old tasks & frozen batches stay immutable, Skill A's S8b receipt cannot evaluate/release Skill B (`409`, 0 trials), and missing host-verified entry passing evidence blocks `PASS`.
-- [ ] **Seed Idempotency & Zero Schema Diff vs `11a`**: `make seed` repeated is idempotent, `make demo-reset` restores demo state without touching non-demo data, legacy `10a` assertions remain verified, and `schema.sql` / ORM / Alembic have 0 diff vs `11a`.
-- [ ] `make arch-check`, `make openapi`, `make web-verify`, and `make test` ALL pass.
+- [x] **Seed Idempotency & Zero Schema Diff vs `11a`**: `make seed` repeated is idempotent, `make demo-reset` restores demo state without touching non-demo data, legacy `10a` assertions remain verified, and `schema.sql` / ORM / Alembic have 0 diff vs `11a`.
+- [x] `make arch-check`, `make openapi`, `make web-verify`, and `make test` ALL pass.
 
 ## Mandatory Codex Deliverables
 1. Evidence bundle under **`artifacts/acceptance/11b/`** (`rework-N/` if needed):

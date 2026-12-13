@@ -1,0 +1,90 @@
+349 backend/src/bwd/domains/workbench/_internal/proposals.py
+348 scripts/seed_multi_skill.py
+347 backend/tests/workbench/test_s8_review_closure.py
+346 scripts/seed_demo.py
+340 backend/src/bwd/domains/workbench/_internal/s8_runner.py
+340 backend/src/bwd/domains/workbench/_internal/patterns.py
+336 backend/src/bwd/domains/workbench/facade.py
+335 backend/src/bwd/adapters/mock/eval_service_mock.py
+331 backend/tests/ticket11b/test_e2e_skill_variants.py
+323 backend/tests/workbench/test_s8_registry_engine.py
+320 backend/src/bwd/domains/workbench/_internal/policy_migrations.py
+315 backend/tests/evaluation/test_manifests.py
+315 backend/src/bwd/domains/workbench/_internal/lifecycle.py
+314 backend/src/bwd/domains/workbench/_internal/proposal_scope.py
+313 backend/src/bwd/domains/workbench/_internal/attribution.py
+311 backend/src/bwd/ports/eval_service.py
+300 backend/tests/test_multi_skill_seed.py
+291 backend/src/bwd/domains/workbench/_internal/s8_offline.py
+286 backend/tests/evaluation/test_frozen_run_entry.py
+282 backend/src/bwd/domains/evaluation/facade.py
+272 backend/tests/seed_fixtures.py
+271 backend/tests/workbench/test_weekly.py
+271 backend/src/bwd/domains/workbench/_internal/weekly.py
+270 backend/src/bwd/adapters/mock/kb_git.py
+269 backend/tests/workbench/test_round2_families.py
+268 backend/src/bwd/domains/evaluation/_internal/batches.py
+259 backend/tests/ticket11b/test_rework1.py
+256 backend/tests/ticket11b/test_e2e_multi_skill_chain.py
+248 backend/src/bwd/apps/bootstrap.py
+247 backend/tests/workbench/test_round1_migrations.py
+231 backend/tests/ticket11b/chain_helpers.py
+231 backend/src/bwd/domains/workbench/_internal/s8_checks.py
+230 scripts/seed_registry.py
+229 backend/tests/workbench/test_round4_closed_loop.py
+218 backend/src/bwd/apps/api/evaluation.py
+199 scripts/seed_ownership.py
+194 backend/src/bwd/apps/worker/main.py
+190 backend/tests/workbench/test_s8_merged_checks.py
+190 backend/tests/ticket11a/test_consumers.py
+184 scripts/seed_proposals.py
+182 backend/src/bwd/domains/workbench/_internal/views.py
+179 backend/src/bwd/kernel/settings.py
+178 backend/tests/workbench/test_s8_review.py
+166 backend/src/bwd/domains/workbench/_internal/s7.py
+164 backend/src/bwd/domains/workbench/_internal/facts.py
+162 backend/src/bwd/adapters/git_worktrees.py
+159 backend/tests/workbench/test_round1_inputs.py
+158 scripts/seed_workbench.py
+156 backend/tests/ticket11b/skill_http_helpers.py
+147 backend/tests/workbench/test_round2_skill_profile.py
+145 backend/tests/workbench/test_round1_receipts.py
+141 scripts/seed_gate.py
+133 backend/tests/workbench/test_round1_patterns.py
+133 backend/src/bwd/domains/workbench/_internal/proposal_types.py
+129 backend/src/bwd/domains/evaluation/_internal/tiered.py
+129 backend/src/bwd/adapters/skill_harness.py
+125 backend/src/bwd/apps/api/workbench.py
+119 backend/tests/s8_fixtures.py
+116 backend/tests/evaluation/test_history_upgrade.py
+114 backend/tests/ticket11a/test_workbench_scopes.py
+111 backend/tests/workbench/test_round2_cache.py
+109 backend/tests/ticket11a/test_gate.py
+109 backend/tests/conftest.py
+106 backend/tests/manifest_fixtures.py
+105 scripts/seed_git.py
+104 backend/tests/ticket11b/test_rework2.py
+103 backend/src/bwd/ports/kb_git.py
+ 98 backend/src/bwd/adapters/enterprise/kb_git.py
+ 96 backend/tests/evaluation/test_migration_capacity.py
+ 95 backend/src/bwd/apps/s8_gate.py
+ 92 backend/tests/test_rework1_seed.py
+ 87 backend/tests/evaluation/test_legacy_repro_admission.py
+ 86 backend/src/bwd/domains/workbench/_internal/efficiency.py
+ 84 backend/tests/test_rework2_patterns.py
+ 81 backend/tests/evaluation/test_candidate_package.py
+ 77 backend/tests/workbench/test_round3_skill_risk.py
+ 76 backend/src/bwd/adapters/enterprise/eval_service.py
+ 67 fixtures/multi_skill_repo/evals/ci-self-healing-local/eval.py
+ 64 backend/tests/workbench/test_review_scope.py
+ 60 backend/src/bwd/adapters/mock/bundles.py
+ 59 backend/tests/contracts/test_tagged_package.py
+ 59 backend/src/bwd/domains/workbench/_internal/skill_scope.py
+ 54 backend/src/bwd/adapters/mock/eval_sample_routing.py
+ 48 backend/tests/evaluation/conftest.py
+ 44 backend/tests/contracts/test_eval_sample_routing.py
+ 40 backend/tests/ticket11b/conftest.py
+ 34 backend/src/bwd/ports/skill_harness.py
+ 33 backend/src/bwd/adapters/mock/skill_harness.py
+ 29 backend/src/bwd/adapters/enterprise/skill_harness.py
+ 14 fixtures/multi_skill_repo/skills/ci-self-healing-local/entry.py

@@ -1,0 +1,28 @@
+cd backend && uv run --locked pytest -q tests/test_rework1_seed.py tests/ticket11b/test_rework1.py -k "external_legacy_dataset or new-p0" --tb=short --show-capture=no
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+______________ test_external_legacy_dataset[demo-gate-policy-v1] _______________
+tests/test_rework1_seed.py:88: in test_external_legacy_dataset
+    assert result.returncode and "Demo seed collision: "+key in result.stderr
+E   assert (1 and ('Demo seed collision: ' + 'demo-gate-policy-v1') in 'Traceback (most recent call last):\n  File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/scripts/seed_demo....ConflictError("Dataset manifest digest mismatch")\nbwd.kernel.errors.ConflictError: Dataset manifest digest mismatch\n')
+E    +  where 1 = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', PosixPath('/...onflictError("Dataset manifest digest mismatch")\nbwd.kernel.errors.ConflictError: Dataset manifest digest mismatch\n').returncode
+E    +  and   'Traceback (most recent call last):\n  File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/scripts/seed_demo....ConflictError("Dataset manifest digest mismatch")\nbwd.kernel.errors.ConflictError: Dataset manifest digest mismatch\n' = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', PosixPath('/...onflictError("Dataset manifest digest mismatch")\nbwd.kernel.errors.ConflictError: Dataset manifest digest mismatch\n').stderr
+____________________ test_external_legacy_dataset[ds-v1.0] _____________________
+tests/test_rework1_seed.py:88: in test_external_legacy_dataset
+    assert result.returncode and "Demo seed collision: "+key in result.stderr
+E   assert (1 and ('Demo seed collision: ' + 'ds-v1.0') in 'Traceback (most recent call last):\n  File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/scripts/seed_demo....ConflictError("Dataset manifest digest mismatch")\nbwd.kernel.errors.ConflictError: Dataset manifest digest mismatch\n')
+E    +  where 1 = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', PosixPath('/...onflictError("Dataset manifest digest mismatch")\nbwd.kernel.errors.ConflictError: Dataset manifest digest mismatch\n').returncode
+E    +  and   'Traceback (most recent call last):\n  File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/scripts/seed_demo....ConflictError("Dataset manifest digest mismatch")\nbwd.kernel.errors.ConflictError: Dataset manifest digest mismatch\n' = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', PosixPath('/...onflictError("Dataset manifest digest mismatch")\nbwd.kernel.errors.ConflictError: Dataset manifest digest mismatch\n').stderr
+________________________ test_first_freeze_race[new-p0] ________________________
+tests/ticket11b/test_rework1.py:121: in test_first_freeze_race
+    assert (future.result().status_code, trial_count(engine, "fresh")) == (409, 0)
+E   assert (200, 2) == (409, 0)
+E     
+E     At index 0 diff: 200 != 409
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/test_rework1_seed.py::test_external_legacy_dataset[demo-gate-policy-v1]
+FAILED tests/test_rework1_seed.py::test_external_legacy_dataset[ds-v1.0] - as...
+FAILED tests/ticket11b/test_rework1.py::test_first_freeze_race[new-p0] - asse...
+3 failed, 20 deselected in 26.44s
+make: *** [test] Error 1

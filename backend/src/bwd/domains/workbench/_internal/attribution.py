@@ -223,12 +223,13 @@ def _conclude(
 
 
 def _templates(
-    db: Session, read: Callable[[str], bytes], fingerprints: set[str]
+    db: Session, read: Callable[[str], bytes], fingerprints: set[str], skill_id: str
 ) -> tuple[dict[str, AttributionCard], dict[str, str]]:
     ids = select(AttributionCard.healing_task_id).where(
         AttributionCard.human_audit_accurate.is_(True),
         AttributionCard.confidence != "low",
         AttributionCard.error_fingerprint.in_(fingerprints),
+        AttributionCard.healing_task_id.in_(facts.scoped_tasks(skill_id=skill_id)),
     )
     templates: dict[str, AttributionCard] = {}
     source_cores: dict[str, str] = {}
@@ -252,10 +253,14 @@ def _templates(
 def attribute(
     db: Session, rows: list[Facts], agent: AgentRuntimePort, storage: ObjectStoragePort
 ) -> None:
+    if not rows:
+        return
     read = lru_cache(maxsize=256)(storage.get_bytes)
     expensive = efficiency.outliers(db, rows)
     inputs = {f.key: evidence(f, read, expensive) for f in rows if not f.excluded}
-    templates, source_cores = _templates(db, read, {ev.fingerprint for ev in inputs.values()})
+    templates, source_cores = _templates(
+        db, read, {ev.fingerprint for ev in inputs.values()}, rows[0].task.skill_id
+    )
     for f in rows:
         if f.excluded:
             if f.card:

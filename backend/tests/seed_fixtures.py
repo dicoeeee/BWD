@@ -173,7 +173,15 @@ def assert_seed_replays_and_restores(tmp_path: Path, demo_targets, monkeypatch) 
     assert call("rev-parse", "main") == original
     with engine.connect() as conn:
         assert_full_demo(conn)
+        claims = {
+            f"bwd.seed.multi:pattern:{key}": stamp.isoformat()
+            for key, stamp in conn.exec_driver_sql(
+                "SELECT pattern_id,created_at FROM problem_patterns"
+            )
+        }
+        assert len(claims) == 8
         assert dict(conn.exec_driver_sql("SELECT job_name, cursor FROM sync_cursors").all()) == {
+            **claims,
             "keep": "v1",
             "kb.compose": snapshot,
         }

@@ -83,6 +83,7 @@ def demo_targets(engine, monkeypatch):
     client = MinioStorage(settings).client
     monkeypatch.setenv("BWD_DATABASE_URL", engine.url.render_as_string(hide_password=False))
     monkeypatch.setenv("BWD_STORAGE_BUCKET", bucket)
+    monkeypatch.setenv("BWD_SEED_PROFILE", "legacy")
     with local_bucket(client, settings):
         yield engine, client, bucket
 

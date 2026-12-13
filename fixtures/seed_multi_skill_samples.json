@@ -1,0 +1,11 @@
+[
+  {"id":"generic-compile","tier":"generic","grade":"p0_must_pass","product":"shared","entry":"local_compile"},
+  {"id":"generic-download","tier":"generic","grade":"p0_must_pass","product":"shared","entry":"local_log_download"},
+  {"id":"alpha-product","tier":"product","grade":"p0_must_pass","product":"alpha","entry":"local_compile"},
+  {"id":"alpha-project","tier":"project","grade":"p1_core","product":"alpha","project":"core","entry":"local_log_download"},
+  {"id":"alpha-version","tier":"repo","grade":"p0_must_pass","product":"alpha","project":"core","repo":"alpha-core","entry":"version_pipeline"},
+  {"id":"beta-product","tier":"product","grade":"p1_core","product":"beta","entry":"local_log_download"},
+  {"id":"beta-repo","tier":"repo","grade":"p2_extended","product":"beta","project":"web","repo":"beta-web","entry":"local_compile"},
+  {"id":"gamma-project","tier":"project","grade":"p1_core","product":"gamma","project":"worker","entry":"local_compile"},
+  {"id":"gamma-repo","tier":"repo","grade":"p2_extended","product":"gamma","project":"worker","repo":"gamma-worker","entry":"local_log_download"}
+]
