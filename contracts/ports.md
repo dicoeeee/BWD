@@ -35,8 +35,14 @@ class BaPlatformPort(Protocol):
     def get_task_bundle(self, healing_task_id: str) -> BaTaskBundle:
         """Returns task metadata (nullable release_id/bwd_snapshot_id, case_source_type,
         repo_id, mr_iid, outer_final_status, diff_extract_status, click_apply_event,
-        optional repro_env_meta) and all rounds with artifact_refs. BaTaskBundle.skill_id is optional.
-        When absent, BWD resolves the primary task repo at ingestion and pins that binding.
+        optional repro_env_meta) and all rounds with artifact_refs. BaTaskBundle.skill_id is optional
+        for real-time ingestion, but enterprise production runners and delayed/post-rebind backfills
+        SHOULD supply execution-time skill_id explicitly. When absent on a newly ingested task, BWD
+        resolves the primary task repo against active bindings and pins that skill_id immutably; if
+        any matching binding (active or inactive) covering (entry_scenario, product_id, project_id,
+        primary_repo_id) changed after task execution (task_finished_at or task_started_at) and at
+        or before ba_updated_at, BWD rejects the page before cursor checkpoint (requiring explicit
+        skill_id rather than guessing a post-execution route).
         An unknown explicit ID or unresolved route rolls back the page before checkpoint.
         Round updates may omit unchanged fields. A new outer_verify_run_id starts a new receipt.
         Its outer_verify_status stays unknown until BA supplies the result for that run.
