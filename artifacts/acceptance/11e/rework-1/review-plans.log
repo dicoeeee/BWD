@@ -1,0 +1,2 @@
+registration-plan plan only 1207 / 1207 ['backend/src/bwd/apps/api/review_route.py', 'backend/src/bwd/apps/worker/review_job.py', 'backend/tests/test_review_registration.py'] ['UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/review_route.py POST /review-alias', 'UNMAPPED_ENTRYPOINT backend/src/bwd/apps/worker/review_job.py TASK review.alias'] tests/test_review_registration.py::test_aliases
+plugin-plan plan only 1206 / 1206 ['backend/tests/review_plugin.py'] ['ROOT_FIXTURES backend/tests/conftest.py'] tests/test_review_quota.py::test_quota

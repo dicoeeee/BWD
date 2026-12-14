@@ -1,0 +1,63 @@
+Working tree at e6fb2620f85d8e35bafddcaf4e20872ef1571e19, repository root, local PG/Redis/MinIO.
+d=$PWD/.local_runtime/11e-check
+export d
+git rev-parse HEAD > "$d/base"
+git status --porcelain=v1 --untracked-files=all > "$d/original"
+
+# TDD and guards. red.log precedes implementation. first.log catches a rename,
+# second.log catches a fixture filename outside default pytest discovery.
+make test PYTEST_ARGS='-svv tests/affected'                     # red.log
+make test PYTEST_ARGS='-q tests/affected/test_selection.py'    # first.log
+make test PYTEST_ARGS='-svv tests/affected'                     # second.log
+make test PYTEST_ARGS='-svv tests/affected/test_command.py'     # third.log
+make test PYTEST_ARGS='tests/affected/test_selection.py -k "reexport_also or dynamic_alias or registered_graph or reflection_in_owner or divergent"' # extra-red.log
+make test PYTEST_ARGS='-svv tests/affected'                     # green.log
+make test PYTEST_ARGS='-q tests/ticket11c/test_graph.py -x'     # pre-live.log
+make arch-check                                               # arch-check.log
+make test PYTEST_ARGS='--collect-only'                        # collection.log
+make test-affected PYTEST_ARGS='-k title'                      # filter.log, nonzero
+/usr/bin/time -p make test PYTEST_ARGS='-vv -rs --durations=0 --durations-min=0' # serial.log
+# All substantive tests use Makefile targets. test code creates temporary miniature Git
+# histories. No commit, index update or branch change in the working repository.
+
+# Independent local clones without hard links. No 11e source edits inside these clones.
+git clone --quiet --no-hardlinks . "$d/replay"
+git clone --quiet --no-hardlinks . "$d/docs"
+git clone --quiet --no-hardlinks . "$d/reverse"
+# Old Makefile has no test-affected. Load affected.mk with MAKEFILES (only the new recipe,
+# pointing to the current runner by relative path). Locked venv and pytest discovery
+# are local to each clone. Both sides see exactly the same signed 11d inventory.
+# Run each (...) at repository root. check-run.sh wraps /usr/bin/time -p make "$@",
+# porcelain before/after, diff and history comparisons, and snapshots the real run.
+( . "$d/replay-env.sh"; make test PYTEST_ARGS=--collect-only > "$d/replay-collection.log"
+  sh "$d/check-run.sh" clean test-affected
+  sed -i '' 's/titles\[key\] = catalog\[patterns.survivor(catalog, key)\].title/titles[key] = "11e-controlled-regression"/' backend/src/bwd/domains/workbench/facade.py
+  sh "$d/check-run.sh" broken-full test-parallel )
+( . "$d/replay-env.sh"; cd "$d/docs"
+  echo '11e' > docs/new-11e.md
+  sh "$d/check-run.sh" docs test-affected
+  printf 'import pytest\n@pytest.mark.parametrize("v", [1,2], ids=["a :: b]", "空 格"])\ndef test_added(v): assert v\n' > 'backend/tests/test_new case.py'
+  sh "$d/check-run.sh" untracked test-affected )
+sed -i '' 's/check_output_spec(/check_output_spec(/; s/spec = OutputSpec.model_validate_json(spec_bytes)/spec = OutputSpec.model_validate_json((spec_bytes))/' "$d/reverse/backend/src/bwd/domains/evaluation/_internal/output_spec_validator.py"
+sh "$d/replay-runs.sh"  # broken-selected, fixed-selected, fixed-full, reverse
+# Exact one-line diffs are included. The intentionally failing pair must return nonzero.
+# Full passing graph replay and reverse fallback overlapped the serial run.
+backend/.venv/bin/python "$d/check-files.py" > "$d/native.files-before"
+sh "$d/check-run.sh" native test-affected
+backend/.venv/bin/python "$d/check-files.py" > "$d/native.files-after"
+cmp "$d/native.files-before" "$d/native.files-after"
+
+# Reference timings. After serial and replay verification, preserve the previous history
+# under the ignored check directory. The first complete successful run creates times.json.
+sh "$d/bench.sh"  # runs /usr/bin/time -p make test-parallel twice consecutively
+git status --porcelain=v1 --untracked-files=all > "$d/pre-archive.status"
+backend/.venv/bin/python "$d/check-probes.py" > "$d/probes.log"
+backend/.venv/bin/python "$d/compare.py" both > "$d/graph-compare.log"
+backend/.venv/bin/python "$d/compare.py" reverse > "$d/reverse-check.log"
+backend/.venv/bin/python "$d/compare.py" native > "$d/native-check.log"
+backend/.venv/bin/python "$d/parity.py" > "$d/parity.log"
+backend/.venv/bin/python "$d/audit-snapshots.py" > "$d/worktree.log"
+sh "$d/protect.sh" > "$d/protected-zero-diff.log"
+git diff --check
+# Raw run logs, small fixture reports and audit helpers are deliberate snapshots.
+# The .local_runtime trees, live DBs, buckets and Git clones are not part of the archive.

@@ -1,0 +1,237 @@
+cd backend && uv run --locked pytest -q -svv tests/affected
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 55 items
+
+tests/affected/test_command.py::test_no_change[clean] PASSED
+tests/affected/test_command.py::test_no_change[docs_only] PASSED
+tests/affected/test_command.py::test_full_fallback[new-POST /old] test-affected report: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-163/test_full_fallback_new_POST__o0/.local_runtime/affected/run-qtz8f2vl/report.json
+baseline=1b73a2f62d57b7ee22d41f061dcde18415f9ee2b changed=1
+collect exit=0 wall=0.33s
+FULL_FALLBACK EMPTY_SELECTION backend/src/bwd/apps/api/new file.py
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/new file.py POST /old
+test-affected full selected=2/2
+collected=2 workers=2 history=1117
+w1 exit=0 wall=0.33s
+w2 exit=0 wall=0.33s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_peer.py
+0.00s tests/test_live.py
+PASSED wall=0.97s
+ {'tests/test_live.py::test_a': 'passed', 'tests/test_peer.py::test_b': 'passed'}
+PASSED
+tests/affected/test_command.py::test_full_fallback[task-TASK extra] test-affected report: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-163/test_full_fallback_task_TASK_e0/.local_runtime/affected/run-1k2j5wha/report.json
+baseline=ac24be82ce14030e57c562129c0fe135126aafc1 changed=1
+collect exit=0 wall=0.37s
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/worker/main.py TASK extra
+test-affected full selected=2/2
+collected=2 workers=2 history=1117
+w2 exit=0 wall=0.38s
+w1 exit=0 wall=0.44s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_peer.py
+0.00s tests/test_live.py
+PASSED wall=1.16s
+ {'tests/test_live.py::test_a': 'passed', 'tests/test_peer.py::test_b': 'passed'}
+PASSED
+tests/affected/test_command.py::test_full_fallback[renamed-POST /old] test-affected report: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-163/test_full_fallback_renamed_POS0/.local_runtime/affected/run-5pt25jxt/report.json
+baseline=6e41116eda14dedb0576416f633481a626a12c71 changed=2
+collect exit=0 wall=0.43s
+FULL_FALLBACK EMPTY_SELECTION backend/src/bwd/apps/api/renamed.py
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/renamed.py POST /old
+test-affected full selected=2/2
+collected=2 workers=2 history=1117
+w2 exit=0 wall=0.33s
+w1 exit=0 wall=0.39s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_peer.py
+0.00s tests/test_live.py
+PASSED wall=1.15s
+ {'tests/test_live.py::test_a': 'passed', 'tests/test_peer.py::test_b': 'passed'}
+PASSED
+tests/affected/test_command.py::test_full_fallback[impact-GET /extra] test-affected report: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-163/test_full_fallback_impact_GET_0/.local_runtime/affected/run-7q2sr_bd/report.json
+baseline=08411bfc922de62679433f462f3780e8e654ce3b changed=1
+collect exit=0 wall=0.34s
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/registered.py GET /extra
+test-affected full selected=2/2
+collected=2 workers=2 history=1117
+w1 exit=0 wall=0.55s
+w2 exit=0 wall=0.55s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_live.py
+0.00s tests/test_peer.py
+PASSED wall=1.33s
+ {'tests/test_live.py::test_a': 'passed', 'tests/test_peer.py::test_b': 'passed'}
+PASSED
+tests/affected/test_command.py::test_full_fallback[removed-GET /extra] test-affected report: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-163/test_full_fallback_removed_GET0/.local_runtime/affected/run-_8a_2y8a/report.json
+baseline=c7765ab946960338f7cf5363a573368aec7da256 changed=2
+collect exit=0 wall=0.32s
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/registered.py GET /extra
+test-affected full selected=2/2
+collected=2 workers=2 history=1117
+w2 exit=0 wall=0.26s
+w1 exit=0 wall=0.32s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_peer.py
+0.00s tests/test_live.py
+PASSED wall=1.05s
+ {'tests/test_live.py::test_a': 'passed', 'tests/test_peer.py::test_b': 'passed'}
+PASSED
+tests/affected/test_command.py::test_full_fallback[stale-tests/gone.py] test-affected report: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-163/test_full_fallback_stale_tests0/.local_runtime/affected/run-d43jfdjo/report.json
+baseline=31a7e6a0ffb6573ee1390adb1a308fe5593a6f74 changed=1
+collect exit=0 wall=0.34s
+FULL_FALLBACK INVALID_MAPPING_TARGET backend/src/bwd/apps/worker/main.py TASK registered -> tests/gone.py
+test-affected full selected=2/2
+collected=2 workers=2 history=1117
+w1 exit=0 wall=0.42s
+w2 exit=0 wall=0.42s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_live.py
+0.00s tests/test_peer.py
+PASSED wall=1.08s
+ {'tests/test_live.py::test_a': 'passed', 'tests/test_peer.py::test_b': 'passed'}
+PASSED
+tests/affected/test_command.py::test_full_fallback[markdown-fixtures/sample.md] test-affected report: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-163/test_full_fallback_markdown_fi0/.local_runtime/affected/run-69damh8s/report.json
+baseline=70c41379256fad569416b77d04c1e695b8e5be86 changed=1
+collect exit=0 wall=0.33s
+FULL_FALLBACK UNKNOWN_IMPACT fixtures/sample.md
+test-affected full selected=2/2
+collected=2 workers=2 history=1117
+w1 exit=0 wall=0.28s
+w2 exit=0 wall=0.28s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_live.py
+0.00s tests/test_peer.py
+PASSED wall=0.82s
+ {'tests/test_live.py::test_a': 'passed', 'tests/test_peer.py::test_b': 'passed'}
+PASSED
+tests/affected/test_command.py::test_committed_uses_merge_base test-affected report: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-163/test_committed_uses_merge_base0/.local_runtime/affected/run-866mnvaa/report.json
+baseline=c4969201280c565bbff2bde2831945f59f9d5956 changed=1
+collect exit=0 wall=0.28s
+test-affected subset selected=1/2
+collected=1 workers=1 history=1117
+w1 exit=0 wall=0.31s
+test-affected: 1 passed, 0 skipped, 0 warnings
+0.00s tests/test_live.py
+PASSED wall=1.00s
+PASSED
+tests/affected/test_command.py::test_untracked_parameters_and_failures[] test-affected report: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-163/test_untracked_parameters_and_0/.local_runtime/affected/run-inm9l_r5/report.json
+baseline=e08ea71e01da1a68ae2f19753673e33f326ec72b changed=1
+collect exit=0 wall=0.43s
+test-affected subset selected=2/4
+collected=2 workers=1 history=1117
+w1 exit=0 wall=0.40s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_new case.py
+PASSED wall=1.15s
+PASSED
+tests/affected/test_command.py::test_untracked_parameters_and_failures[failure] test-affected report: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-163/test_untracked_parameters_and_1/.local_runtime/affected/run-c0m1eb4r/report.json
+baseline=a1d42e4670a8148d3bf7d5f9589a76d4cf4ba08b changed=1
+collect exit=0 wall=0.32s
+test-affected subset selected=2/4
+collected=2 workers=1 history=1117
+w1 exit=1 wall=0.39s
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_______________________________ test_p[a :: b]] ________________________________
+
+x = 1
+
+    @pytest.mark.parametrize('x', [1,2], ids=['a :: b]', '空 格'])
+>   def test_p(x): assert False
+                   ^^^^^^^^^^^^
+E   assert False
+
+tests/test_new case.py:3: AssertionError
+____________________________ test_p[\u7a7a \u683c] _____________________________
+
+x = 2
+
+    @pytest.mark.parametrize('x', [1,2], ids=['a :: b]', '空 格'])
+>   def test_p(x): assert False
+                   ^^^^^^^^^^^^
+E   assert False
+
+tests/test_new case.py:3: AssertionError
+2 failed, 2 deselected in 0.04s
+
+test-affected failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-163/test_untracked_parameters_and_1/.local_runtime/affected/run-c0m1eb4r/w1/report.json: tests/test_new case.py::test_p[a :: b]] call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=1.00s
+failure ValueError: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-163/test_untracked_parameters_and_1/.local_runtime/affected/run-c0m1eb4r/w1/report.json: tests/test_new case.py::test_p[a :: b]] call: failed , exit=1, see pytest.log for cleanup
+PASSED
+tests/affected/test_command.py::test_untracked_parameters_and_failures[crash] test-affected report: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-163/test_untracked_parameters_and_2/.local_runtime/affected/run-rgc9rrxt/report.json
+baseline=1bddb3745990f135b74a4572545fa68218f64137 changed=1
+collect exit=0 wall=0.33s
+test-affected subset selected=2/4
+collected=2 workers=1 history=1117
+w1 exit=28 wall=0.32s
+
+test-affected failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-163/test_untracked_parameters_and_2/.local_runtime/affected/run-rgc9rrxt/w1/report.json: [Errno 2] No such file or directory: '/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-163/test_untracked_parameters_and_2/.local_runtime/affected/run-rgc9rrxt/w1/report.json', exit=28, cleanup unconfirmed
+FAILED wall=0.92s
+crash ValueError: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-163/test_untracked_parameters_and_2/.local_runtime/affected/run-rgc9rrxt/w1/report.json: [Errno 2] No such file or directory: '/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-163/test_untracked_parameters_and_2/.local_runtime/affected/run-rgc9rrxt/w1/report.json', exit=28, cleanup unconfirmed
+PASSED
+tests/affected/test_command.py::test_untracked_parameters_and_failures[collection] test-affected report: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-163/test_untracked_parameters_and_3/.local_runtime/affected/run-2n1ykiwn/report.json
+baseline=6da87bcaea661926ca471e5212061cf653004c5a changed=1
+collect exit=2 wall=0.48s
+tests/test_live.py::test_a
+tests/test_peer.py::test_b
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_new case.py ____________________
+tests/test_new case.py:1: in <module>
+    raise ValueError('collect')
+E   ValueError: collect
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+2 tests collected, 1 error in 0.08s
+
+test-affected failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-163/test_untracked_parameters_and_3/.local_runtime/affected/run-2n1ykiwn/collect/report.json: collection/cleanup: ["tests/test_new case.py: failed tests/test_new case.py:1: in <module>\n    raise ValueError('collect')\nE   ValueError: collect"], warnings: [], exit=2, see pytest.log for cleanup
+FAILED wall=0.65s
+collection ValueError: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-163/test_untracked_parameters_and_3/.local_runtime/affected/run-2n1ykiwn/collect/report.json: collection/cleanup: ["tests/test_new case.py: failed tests/test_new case.py:1: in <module>\n    raise ValueError('collect')\nE   ValueError: collect"], warnings: [], exit=2, see pytest.log for cleanup
+PASSED
+tests/affected/test_selection.py::test_branch_index_worktree_and_new_cases PASSED
+tests/affected/test_selection.py::test_direct_alias_reexport_transitive_cycle_and_reasons PASSED
+tests/affected/test_selection.py::test_two_revisions[rename] PASSED
+tests/affected/test_selection.py::test_two_revisions[delete] PASSED
+tests/affected/test_selection.py::test_two_revisions[add] PASSED
+tests/affected/test_selection.py::test_two_revisions[method] PASSED
+tests/affected/test_selection.py::test_two_revisions[move] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[flag = 123\ndef one(): return 1\ndef two(): return 2\n] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[@wrap\ndef one(): return 1\ndef two(): return 2\n] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[class one(metaclass=Meta): pass\ndef two(): pass] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[from external import *\ndef one(): return 1\ndef two(): return 2\n] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[def one(): return getattr(obj, name)()\ndef two(): return 2\n] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[def one(): return handlers[key]()\ndef two(): return 2\n] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[def one(): return globals()['run']()\ndef two(): return 2\n] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[def one(): return 1\ndef two(): return 2\none = replacement\n] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[def one(): return exec(code)\ndef two(): return 2\n] PASSED
+tests/affected/test_selection.py::test_ambiguous_binding_propagates_to_all_downstream[from bwd.core import *] PASSED
+tests/affected/test_selection.py::test_ambiguous_binding_propagates_to_all_downstream[import bwd.core as c\ngetattr(c, key)()] PASSED
+tests/affected/test_selection.py::test_ambiguous_binding_propagates_to_all_downstream[import bwd.core as c\ndispatch(c)] PASSED
+tests/affected/test_selection.py::test_ambiguous_binding_propagates_to_all_downstream[from bwd.core import one as api\nfrom somewhere import other as api] PASSED
+tests/affected/test_selection.py::test_ambiguous_binding_propagates_to_all_downstream[from bwd.core import one as api\napi = other] PASSED
+tests/affected/test_selection.py::test_ambiguous_binding_propagates_to_all_downstream[import bwd.core as c\nother = c] PASSED
+tests/affected/test_selection.py::test_nested_conftest_and_shared_helpers PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[contracts/db/schema.sql] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[backend/alembic/versions/new.py] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[backend/src/bwd/kernel/models/a.py] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[backend/src/bwd/kernel/settings.py] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[backend/tests/conftest.py] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[backend/tests/run_parallel.py] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[backend/tests/affected/rules.py] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[fixtures/skill/README.md] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[unknown] PASSED
+tests/affected/test_selection.py::test_unknown_or_empty_never_succeeds_silently[parse] PASSED
+tests/affected/test_selection.py::test_unknown_or_empty_never_succeeds_silently[empty] PASSED
+tests/affected/test_selection.py::test_unknown_or_empty_never_succeeds_silently[deleted] PASSED
+tests/affected/test_selection.py::test_unknown_or_empty_never_succeeds_silently[dynamic] PASSED
+tests/affected/test_selection.py::test_module_reexport_also_used_locally PASSED
+tests/affected/test_selection.py::test_dynamic_import_alias PASSED
+tests/affected/test_selection.py::test_merge_base_of_divergent_branches PASSED
+tests/affected/test_selection.py::test_new_registered_graph_consumer_discovered PASSED
+tests/affected/test_selection.py::test_reflection_in_owner_outside_edit_cannot_hide_local_callers PASSED
+
+============================= 55 passed in 33.71s ==============================

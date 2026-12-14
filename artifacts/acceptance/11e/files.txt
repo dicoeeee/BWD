@@ -1,0 +1,43 @@
+ M AGENTS.md
+ M Makefile
+ M backend/tests/run_parallel.py
+ M tasks/11e-incremental-backend-tests.md
+ M tasks/STATUS.md
+?? artifacts/acceptance/11e/README.md
+?? artifacts/acceptance/11e/added-node-ids.txt
+?? artifacts/acceptance/11e/arch-check.log
+?? artifacts/acceptance/11e/broken-comparison.tsv
+?? artifacts/acceptance/11e/broken-selected.json
+?? artifacts/acceptance/11e/cold.log
+?? artifacts/acceptance/11e/commands.log
+?? artifacts/acceptance/11e/evidence.zip
+?? artifacts/acceptance/11e/extra-red.log
+?? artifacts/acceptance/11e/files.txt
+?? artifacts/acceptance/11e/fixed-comparison.tsv
+?? artifacts/acceptance/11e/fixed-selected.json
+?? artifacts/acceptance/11e/graph-compare.log
+?? artifacts/acceptance/11e/green.log
+?? artifacts/acceptance/11e/machine.log
+?? artifacts/acceptance/11e/measure-machine.log
+?? artifacts/acceptance/11e/native-check.log
+?? artifacts/acceptance/11e/node-parity.tsv
+?? artifacts/acceptance/11e/parity.log
+?? artifacts/acceptance/11e/probes.log
+?? artifacts/acceptance/11e/protected-zero-diff.log
+?? artifacts/acceptance/11e/red.log
+?? artifacts/acceptance/11e/reverse-check.log
+?? artifacts/acceptance/11e/serial.log
+?? artifacts/acceptance/11e/source-lines.log
+?? artifacts/acceptance/11e/warm.log
+?? artifacts/acceptance/11e/worktree.log
+?? backend/tests/affected/__init__.py
+?? backend/tests/affected/changes.py
+?? backend/tests/affected/command.py
+?? backend/tests/affected/entries.py
+?? backend/tests/affected/graph.py
+?? backend/tests/affected/rules.py
+?? backend/tests/affected/selection.py
+?? backend/tests/affected/test_command.py
+?? backend/tests/affected/test_selection.py
+?? backend/tests/run_affected.py
+?? docs/test-affected.md

@@ -1,0 +1,21 @@
+11e handwritten files, line limit 350
+ 77 AGENTS.md
+113 Makefile
+219 backend/tests/run_parallel.py
+ 72 tasks/11e-incremental-backend-tests.md
+104 tasks/STATUS.md
+ 51 artifacts/acceptance/11e/README.md
+ 63 artifacts/acceptance/11e/commands.log
+  1 backend/tests/affected/__init__.py
+115 backend/tests/affected/changes.py
+118 backend/tests/affected/command.py
+109 backend/tests/affected/entries.py
+242 backend/tests/affected/graph.py
+182 backend/tests/affected/rules.py
+226 backend/tests/affected/selection.py
+136 backend/tests/affected/test_command.py
+266 backend/tests/affected/test_selection.py
+  9 backend/tests/run_affected.py
+ 42 docs/test-affected.md
+make arch-check: Ruff checks tests; strict mypy includes tests/affected, tests/run_affected.py, tests/run_parallel.py and all 11d targets
+Generated logs, JSON, tables and compressed data excluded.

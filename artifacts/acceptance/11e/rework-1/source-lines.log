@@ -1,0 +1,27 @@
+11e handwritten files vs main@e6fb262 (including first submission)
+103 AGENTS.md
+113 Makefile
+ 51 artifacts/acceptance/11e/README.md
+ 63 artifacts/acceptance/11e/commands.log
+ 52 artifacts/acceptance/11e/rework-1/README.md
+ 63 artifacts/acceptance/11e/rework-1/commands.log
+  1 backend/tests/affected/__init__.py
+115 backend/tests/affected/changes.py
+118 backend/tests/affected/command.py
+196 backend/tests/affected/entries.py
+278 backend/tests/affected/graph.py
+325 backend/tests/affected/http_clients.py
+ 39 backend/tests/affected/plugins.py
+182 backend/tests/affected/rules.py
+207 backend/tests/affected/selection.py
+136 backend/tests/affected/test_command.py
+346 backend/tests/affected/test_rework.py
+266 backend/tests/affected/test_selection.py
+  9 backend/tests/run_affected.py
+219 backend/tests/run_parallel.py
+ 43 docs/test-affected.md
+ 84 tasks/11e-incremental-backend-tests.md
+104 tasks/STATUS.md
+Audit scripts / archived source: 26 files, maximum 242 lines
+All handwritten files <=350 lines. Generated logs, tables and JSON excluded.
+PASS

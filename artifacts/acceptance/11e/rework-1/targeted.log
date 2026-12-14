@@ -1,0 +1,588 @@
+cd backend && uv run --locked pytest -q -svv --tb=short -p no:cacheprovider --basetemp=/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp tests/affected tests/parallel_runner
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 114 items
+
+tests/affected/test_command.py::test_no_change[clean] PASSED
+tests/affected/test_command.py::test_no_change[docs_only] PASSED
+tests/affected/test_command.py::test_full_fallback[new-POST /old] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_full_fallback_new_POST__o0/.local_runtime/affected/run-tm8l6a2f/report.json
+baseline=1b4de40b4b39892194bd15fc639f6f5379b5956c changed=1
+collect exit=0 wall=0.16s
+FULL_FALLBACK EMPTY_SELECTION backend/src/bwd/apps/api/new file.py
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/new file.py POST /old
+test-affected full selected=2/2
+collected=2 workers=2 history=1172
+w1 exit=0 wall=0.27s
+w2 exit=0 wall=0.27s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_peer.py
+0.00s tests/test_live.py
+PASSED wall=0.66s
+ {'tests/test_live.py::test_a': 'passed', 'tests/test_peer.py::test_b': 'passed'}
+PASSED
+tests/affected/test_command.py::test_full_fallback[task-TASK extra] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_full_fallback_task_TASK_e0/.local_runtime/affected/run-etkgibgi/report.json
+baseline=1b4de40b4b39892194bd15fc639f6f5379b5956c changed=1
+collect exit=0 wall=0.17s
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/worker/main.py TASK extra
+test-affected full selected=2/2
+collected=2 workers=2 history=1172
+w1 exit=0 wall=0.27s
+w2 exit=0 wall=0.26s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_live.py
+0.00s tests/test_peer.py
+PASSED wall=0.68s
+ {'tests/test_live.py::test_a': 'passed', 'tests/test_peer.py::test_b': 'passed'}
+PASSED
+tests/affected/test_command.py::test_full_fallback[renamed-POST /old] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_full_fallback_renamed_POS0/.local_runtime/affected/run-s1p0mqll/report.json
+baseline=6cec218e289e71e6fc594325665a39a1aca8c1b9 changed=2
+collect exit=0 wall=0.27s
+FULL_FALLBACK EMPTY_SELECTION backend/src/bwd/apps/api/renamed.py
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/renamed.py POST /old
+test-affected full selected=2/2
+collected=2 workers=2 history=1172
+w1 exit=0 wall=0.16s
+w2 exit=0 wall=0.16s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_peer.py
+0.00s tests/test_live.py
+PASSED wall=0.69s
+ {'tests/test_live.py::test_a': 'passed', 'tests/test_peer.py::test_b': 'passed'}
+PASSED
+tests/affected/test_command.py::test_full_fallback[impact-GET /extra] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_full_fallback_impact_GET_0/.local_runtime/affected/run-6obeagkk/report.json
+baseline=a52137c37304a4e9213287170ab82c82594f380b changed=1
+collect exit=0 wall=0.16s
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/registered.py GET /extra
+test-affected full selected=2/2
+collected=2 workers=2 history=1172
+w1 exit=0 wall=0.22s
+w2 exit=0 wall=0.21s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_live.py
+0.00s tests/test_peer.py
+PASSED wall=0.64s
+ {'tests/test_live.py::test_a': 'passed', 'tests/test_peer.py::test_b': 'passed'}
+PASSED
+tests/affected/test_command.py::test_full_fallback[removed-GET /extra] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_full_fallback_removed_GET0/.local_runtime/affected/run-j8csh72f/report.json
+baseline=69b25b2bc8f684cbd9df790fe3f0abb71a033659 changed=2
+collect exit=0 wall=0.40s
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/registered.py GET /extra
+test-affected full selected=2/2
+collected=2 workers=2 history=1172
+w1 exit=0 wall=0.21s
+w2 exit=0 wall=0.21s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_peer.py
+0.00s tests/test_live.py
+PASSED wall=0.89s
+ {'tests/test_live.py::test_a': 'passed', 'tests/test_peer.py::test_b': 'passed'}
+PASSED
+tests/affected/test_command.py::test_full_fallback[stale-tests/gone.py] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_full_fallback_stale_tests0/.local_runtime/affected/run-j4oh0ztm/report.json
+baseline=8ee38002056fe80614cd5849d9bff43e1777f748 changed=1
+collect exit=0 wall=0.21s
+FULL_FALLBACK INVALID_MAPPING_TARGET backend/src/bwd/apps/worker/main.py TASK registered -> tests/gone.py
+test-affected full selected=2/2
+collected=2 workers=2 history=1172
+w1 exit=0 wall=0.22s
+w2 exit=0 wall=0.22s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_live.py
+0.00s tests/test_peer.py
+PASSED wall=0.70s
+ {'tests/test_live.py::test_a': 'passed', 'tests/test_peer.py::test_b': 'passed'}
+PASSED
+tests/affected/test_command.py::test_full_fallback[markdown-fixtures/sample.md] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_full_fallback_markdown_fi0/.local_runtime/affected/run-4j5h4nm1/report.json
+baseline=3f52c68f6ab0f3f6aa31132245b9a0a990bae4ce changed=1
+collect exit=0 wall=0.16s
+FULL_FALLBACK UNKNOWN_IMPACT fixtures/sample.md
+test-affected full selected=2/2
+collected=2 workers=2 history=1172
+w1 exit=0 wall=0.16s
+w2 exit=0 wall=0.22s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_peer.py
+0.00s tests/test_live.py
+PASSED wall=0.55s
+ {'tests/test_live.py::test_a': 'passed', 'tests/test_peer.py::test_b': 'passed'}
+PASSED
+tests/affected/test_command.py::test_committed_uses_merge_base test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_committed_uses_merge_base0/.local_runtime/affected/run-bd_9vv0y/report.json
+baseline=3f52c68f6ab0f3f6aa31132245b9a0a990bae4ce changed=1
+collect exit=0 wall=0.16s
+test-affected subset selected=1/2
+collected=1 workers=1 history=1172
+w1 exit=0 wall=0.16s
+test-affected: 1 passed, 0 skipped, 0 warnings
+0.00s tests/test_live.py
+PASSED wall=0.58s
+PASSED
+tests/affected/test_command.py::test_untracked_parameters_and_failures[] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_untracked_parameters_and_0/.local_runtime/affected/run-ubdqxxx_/report.json
+baseline=2c1a540706c03b95ca12de22d978edd30529de8d changed=1
+collect exit=0 wall=0.22s
+test-affected subset selected=2/4
+collected=2 workers=1 history=1172
+w1 exit=0 wall=0.16s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_new case.py
+PASSED wall=0.59s
+PASSED
+tests/affected/test_command.py::test_untracked_parameters_and_failures[failure] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_untracked_parameters_and_1/.local_runtime/affected/run-ffpv3slz/report.json
+baseline=66affbfed30c6cfd7cb270a15db8e7dc129ab233 changed=1
+collect exit=0 wall=0.16s
+test-affected subset selected=2/4
+collected=2 workers=1 history=1172
+w1 exit=1 wall=0.21s
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_______________________________ test_p[a :: b]] ________________________________
+
+x = 1
+
+    @pytest.mark.parametrize('x', [1,2], ids=['a :: b]', '空 格'])
+>   def test_p(x): assert False
+                   ^^^^^^^^^^^^
+E   assert False
+
+tests/test_new case.py:3: AssertionError
+____________________________ test_p[\u7a7a \u683c] _____________________________
+
+x = 2
+
+    @pytest.mark.parametrize('x', [1,2], ids=['a :: b]', '空 格'])
+>   def test_p(x): assert False
+                   ^^^^^^^^^^^^
+E   assert False
+
+tests/test_new case.py:3: AssertionError
+2 failed, 2 deselected in 0.02s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_untracked_parameters_and_1/.local_runtime/affected/run-ffpv3slz/w1/report.json: tests/test_new case.py::test_p[a :: b]] call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=0.58s
+failure ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_untracked_parameters_and_1/.local_runtime/affected/run-ffpv3slz/w1/report.json: tests/test_new case.py::test_p[a :: b]] call: failed , exit=1, see pytest.log for cleanup
+PASSED
+tests/affected/test_command.py::test_untracked_parameters_and_failures[crash] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_untracked_parameters_and_2/.local_runtime/affected/run-dxyrq0u5/report.json
+baseline=66affbfed30c6cfd7cb270a15db8e7dc129ab233 changed=1
+collect exit=0 wall=0.16s
+test-affected subset selected=2/4
+collected=2 workers=1 history=1172
+w1 exit=28 wall=0.11s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_untracked_parameters_and_2/.local_runtime/affected/run-dxyrq0u5/w1/report.json: [Errno 2] No such file or directory: '/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_untracked_parameters_and_2/.local_runtime/affected/run-dxyrq0u5/w1/report.json', exit=28, cleanup unconfirmed
+FAILED wall=0.48s
+crash ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_untracked_parameters_and_2/.local_runtime/affected/run-dxyrq0u5/w1/report.json: [Errno 2] No such file or directory: '/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_untracked_parameters_and_2/.local_runtime/affected/run-dxyrq0u5/w1/report.json', exit=28, cleanup unconfirmed
+PASSED
+tests/affected/test_command.py::test_untracked_parameters_and_failures[collection] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_untracked_parameters_and_3/.local_runtime/affected/run-8_2gyimd/report.json
+baseline=e7ee41a367f01ad32cb3a9dd8d6fe1ba3b1ddb7f changed=1
+collect exit=2 wall=0.27s
+tests/test_live.py::test_a
+tests/test_peer.py::test_b
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_new case.py ____________________
+tests/test_new case.py:1: in <module>
+    raise ValueError('collect')
+E   ValueError: collect
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+2 tests collected, 1 error in 0.05s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_untracked_parameters_and_3/.local_runtime/affected/run-8_2gyimd/collect/report.json: collection/cleanup: ["tests/test_new case.py: failed tests/test_new case.py:1: in <module>\n    raise ValueError('collect')\nE   ValueError: collect"], warnings: [], exit=2, see pytest.log for cleanup
+FAILED wall=0.38s
+collection ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_untracked_parameters_and_3/.local_runtime/affected/run-8_2gyimd/collect/report.json: collection/cleanup: ["tests/test_new case.py: failed tests/test_new case.py:1: in <module>\n    raise ValueError('collect')\nE   ValueError: collect"], warnings: [], exit=2, see pytest.log for cleanup
+PASSED
+tests/affected/test_rework.py::test_graph_composed_url_fails_incremental_run test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_graph_composed_url_fails_0/.local_runtime/affected/run-jm9op1d1/report.json
+baseline=bda20232c4e04136753ae52fb64ebf4ae250ec15 changed=1
+collect exit=0 wall=0.39s
+test-affected subset selected=2/3
+collected=2 workers=2 history=1172
+w1 exit=1 wall=0.38s
+w2 exit=0 wall=0.38s
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________________ test_title __________________________________
+
+    def test_title():
+        with TestClient(create_app()) as http:
+            result = http.post(f"{PREFIX}/tools/graph")
+            assert result.status_code == 200
+>           assert result.json() == "review title"
+E           AssertionError: assert 'PAT-REVIEW' == 'review title'
+E             
+E             - review title
+E             + PAT-REVIEW
+
+tests/test_composed.py:8: AssertionError
+1 failed, 2 deselected in 0.17s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_graph_composed_url_fails_0/.local_runtime/affected/run-jm9op1d1/w1/report.json: tests/test_composed.py::test_title call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=1.02s
+exit 1 subset {'tests/test_composed.py::test_title': 'failed', 'tests/test_direct.py::test_type': 'passed'} []
+PASSED
+tests/affected/test_rework.py::test_dynamic_http_consumers_and_rule_text PASSED
+tests/affected/test_rework.py::test_registration_alias_full_plan[new_route] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_registration_alias_full_p0/.local_runtime/affected/run-psybems4/report.json
+baseline=db9cc1f8f6e166f51971eba59c5450f2cecfbd8e changed=1
+collect exit=0 wall=0.27s
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/review_route.py POST /review-alias
+test-affected full selected=2/2
+collected=2 workers=2 history=1172
+w1 exit=0 wall=0.33s
+w2 exit=0 wall=0.33s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_peer.py
+0.00s tests/test_direct.py
+PASSED wall=0.82s
+exit 0 full {'tests/test_direct.py::test_routes': 'passed', 'tests/test_peer.py::test_peer': 'passed'} ['UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/review_route.py POST /review-alias']
+
+PASSED
+tests/affected/test_rework.py::test_registration_alias_full_plan[task] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_registration_alias_full_p1/.local_runtime/affected/run-vwus3bu0/report.json
+baseline=38eb59f9a97d4d9521733d8a28e99a403660a98b changed=1
+collect exit=0 wall=0.27s
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/worker/main.py TASK review.alias
+test-affected full selected=2/2
+collected=2 workers=2 history=1172
+w1 exit=0 wall=0.27s
+w2 exit=0 wall=0.27s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.01s tests/test_direct.py
+0.00s tests/test_peer.py
+PASSED wall=0.79s
+exit 0 full {'tests/test_direct.py::test_task': 'passed', 'tests/test_peer.py::test_peer': 'passed'} ['UNMAPPED_ENTRYPOINT backend/src/bwd/apps/worker/main.py TASK review.alias']
+
+PASSED
+tests/affected/test_rework.py::test_registration_alias_full_plan[removed] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_registration_alias_full_p2/.local_runtime/affected/run-ac830cs7/report.json
+baseline=97943062ec76553311042775f45d42b6ec06442c changed=1
+collect exit=0 wall=0.38s
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/review_route.py POST /review-alias
+test-affected full selected=2/2
+collected=2 workers=2 history=1172
+w2 exit=0 wall=0.38s
+w1 exit=0 wall=0.43s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_direct.py
+0.00s tests/test_peer.py
+PASSED wall=1.06s
+exit 0 full {'tests/test_direct.py::test_routes': 'passed', 'tests/test_peer.py::test_peer': 'passed'} ['UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/review_route.py POST /review-alias']
+
+PASSED
+tests/affected/test_rework.py::test_registration_alias_full_plan[call] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_registration_alias_full_p3/.local_runtime/affected/run-gd40_ta4/report.json
+baseline=497f2a46acfa1093240c5d0afdecc729b09a4a0f changed=1
+collect exit=0 wall=0.22s
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/worker/main.py TASK review.alias
+test-affected full selected=2/2
+collected=2 workers=2 history=1172
+w1 exit=0 wall=0.28s
+w2 exit=0 wall=0.27s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_direct.py
+0.00s tests/test_peer.py
+PASSED wall=0.74s
+exit 0 full {'tests/test_direct.py::test_task': 'passed', 'tests/test_peer.py::test_peer': 'passed'} ['UNMAPPED_ENTRYPOINT backend/src/bwd/apps/worker/main.py TASK review.alias']
+
+PASSED
+tests/affected/test_rework.py::test_registration_alias_full_plan[ambiguous] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_registration_alias_full_p4/.local_runtime/affected/run-lhz7_j2m/report.json
+baseline=46c0b59711053f8a323056270526dc3f65bea5f1 changed=1
+collect exit=0 wall=0.32s
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/review_route.py UNKNOWN register('/review-alias') (extra)
+test-affected full selected=2/2
+collected=2 workers=2 history=1172
+w1 exit=0 wall=0.38s
+w2 exit=0 wall=0.37s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_direct.py
+0.00s tests/test_peer.py
+PASSED wall=0.91s
+exit 0 full {'tests/test_direct.py::test_routes': 'passed', 'tests/test_peer.py::test_peer': 'passed'} ["UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/review_route.py UNKNOWN register('/review-alias') (extra)"]
+
+PASSED
+tests/affected/test_rework.py::test_registration_alias_full_plan[indirect] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_registration_alias_full_p5/.local_runtime/affected/run-183rc2ug/report.json
+baseline=5ace5bfe9ce463f8611bc7b67ed867647f2ccfbb changed=1
+collect exit=0 wall=0.27s
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/review_route.py UNKNOWN register('/review-alias') (register)
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/review_route.py UNKNOWN register('/review-alias')(extra) ()
+test-affected full selected=2/2
+collected=2 workers=2 history=1172
+w1 exit=0 wall=0.49s
+w2 exit=0 wall=0.49s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_peer.py
+0.00s tests/test_direct.py
+PASSED wall=0.98s
+exit 0 full {'tests/test_direct.py::test_routes': 'passed', 'tests/test_peer.py::test_peer': 'passed'} ["UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/review_route.py UNKNOWN register('/review-alias') (register)", "UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/review_route.py UNKNOWN register('/review-alias')(extra) ()"]
+
+PASSED
+tests/affected/test_rework.py::test_globals_forwarder_reaches_failure test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_globals_forwarder_reaches0/.local_runtime/affected/run-8gil4kkh/report.json
+baseline=4a444eddf10c4d430cbca0eb68e0dc5577656bcb changed=1
+collect exit=0 wall=0.21s
+test-affected subset selected=2/3
+collected=2 workers=2 history=1172
+w1 exit=0 wall=0.21s
+w2 exit=1 wall=0.21s
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________________ test_value __________________________________
+
+>   def test_value(): assert dispatched() == 1
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E   assert 2 == 1
+E    +  where 2 = dispatched()
+
+tests/test_downstream.py:2: AssertionError
+1 failed, 2 deselected in 0.01s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_globals_forwarder_reaches0/.local_runtime/affected/run-8gil4kkh/w2/report.json: tests/test_downstream.py::test_value call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=0.67s
+exit 1 subset {'tests/test_direct.py::test_type': 'passed', 'tests/test_downstream.py::test_value': 'failed'} []
+PASSED
+tests/affected/test_rework.py::test_unsafe_transit_expands_branch[locals()] PASSED
+tests/affected/test_rework.py::test_unsafe_transit_expands_branch[vars()] PASSED
+tests/affected/test_rework.py::test_unsafe_transit_expands_branch[getattr(mod, key)] PASSED
+tests/affected/test_rework.py::test_unsafe_transit_expands_branch[handlers[key]()] PASSED
+tests/affected/test_rework.py::test_root_plugin_injection_fails_full_run test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_root_plugin_injection_fai0/.local_runtime/affected/run-d_t5yn24/report.json
+baseline=9413a71275db63ba3b60c5f60b0efda1c1ccf49e changed=1
+collect exit=0 wall=0.27s
+FULL_FALLBACK ROOT_FIXTURES backend/tests/conftest.py
+test-affected full selected=3/3
+collected=3 workers=2 history=1172
+w2 exit=0 wall=0.21s
+w1 exit=1 wall=0.27s
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+__________________________________ test_quota __________________________________
+
+review_quota = 2
+
+>   def test_quota(review_quota): assert review_quota == 1
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+E   assert 2 == 1
+
+tests/test_quota.py:1: AssertionError
+1 failed, 1 passed, 1 deselected in 0.02s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_root_plugin_injection_fai0/.local_runtime/affected/run-d_t5yn24/w1/report.json: tests/test_quota.py::test_quota call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=0.82s
+exit 1 full {'tests/test_direct.py::test_type': 'passed', 'tests/test_quota.py::test_quota': 'failed', 'tests/test_peer.py::test_peer': 'passed'} ['ROOT_FIXTURES backend/tests/conftest.py']
+PASSED
+tests/affected/test_rework.py::test_scoped_plugin_and_dynamic_fallback['review_plugin'] PASSED
+tests/affected/test_rework.py::test_scoped_plugin_and_dynamic_fallback[('review_plugin',)] PASSED
+tests/affected/test_rework.py::test_scoped_plugin_and_dynamic_fallback[['review_plugin']] PASSED
+tests/affected/test_rework.py::test_scoped_plugin_and_dynamic_fallback[load_plugins()] PASSED
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[reg = router.post\nalias = reg\n@alias('/late')\ndef late(): pass] PASSED
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[register = router.post\nregister = router.get\n@register('/late')\ndef late(): pass] PASSED
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[getattr(router, verb)('/late')(handler)] PASSED
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[reg = factory()\nreg('/late')(handler)] PASSED
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[register = getattr(router, name)\nregister('/late', handler)] PASSED
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[register = router.add_api_route\nregister('/late', endpoint)] PASSED
+tests/affected/test_rework.py::test_mutated_plugin_declaration_is_unbounded PASSED
+tests/affected/test_rework.py::test_only_proven_unrelated_helper_can_be_pruned PASSED
+tests/affected/test_rework.py::test_unknown_registration_without_literal[attach = getattr(app, verb)\nattach(handler)] PASSED
+tests/affected/test_rework.py::test_unknown_registration_without_literal[attach = router.post if flag else router.get\nattach(PATH, handler)] PASSED
+tests/affected/test_rework.py::test_unknown_registration_without_literal[getattr(app, verb)(handler)] PASSED
+tests/affected/test_selection.py::test_branch_index_worktree_and_new_cases PASSED
+tests/affected/test_selection.py::test_direct_alias_reexport_transitive_cycle_and_reasons PASSED
+tests/affected/test_selection.py::test_two_revisions[rename] PASSED
+tests/affected/test_selection.py::test_two_revisions[delete] PASSED
+tests/affected/test_selection.py::test_two_revisions[add] PASSED
+tests/affected/test_selection.py::test_two_revisions[method] PASSED
+tests/affected/test_selection.py::test_two_revisions[move] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[flag = 123\ndef one(): return 1\ndef two(): return 2\n] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[@wrap\ndef one(): return 1\ndef two(): return 2\n] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[class one(metaclass=Meta): pass\ndef two(): pass] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[from external import *\ndef one(): return 1\ndef two(): return 2\n] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[def one(): return getattr(obj, name)()\ndef two(): return 2\n] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[def one(): return handlers[key]()\ndef two(): return 2\n] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[def one(): return globals()['run']()\ndef two(): return 2\n] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[def one(): return 1\ndef two(): return 2\none = replacement\n] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[def one(): return exec(code)\ndef two(): return 2\n] PASSED
+tests/affected/test_selection.py::test_ambiguous_binding_propagates_to_all_downstream[from bwd.core import *] PASSED
+tests/affected/test_selection.py::test_ambiguous_binding_propagates_to_all_downstream[import bwd.core as c\ngetattr(c, key)()] PASSED
+tests/affected/test_selection.py::test_ambiguous_binding_propagates_to_all_downstream[import bwd.core as c\ndispatch(c)] PASSED
+tests/affected/test_selection.py::test_ambiguous_binding_propagates_to_all_downstream[from bwd.core import one as api\nfrom somewhere import other as api] PASSED
+tests/affected/test_selection.py::test_ambiguous_binding_propagates_to_all_downstream[from bwd.core import one as api\napi = other] PASSED
+tests/affected/test_selection.py::test_ambiguous_binding_propagates_to_all_downstream[import bwd.core as c\nother = c] PASSED
+tests/affected/test_selection.py::test_nested_conftest_and_shared_helpers PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[contracts/db/schema.sql] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[backend/alembic/versions/new.py] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[backend/src/bwd/kernel/models/a.py] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[backend/src/bwd/kernel/settings.py] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[backend/tests/conftest.py] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[backend/tests/run_parallel.py] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[backend/tests/affected/rules.py] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[fixtures/skill/README.md] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[unknown] PASSED
+tests/affected/test_selection.py::test_unknown_or_empty_never_succeeds_silently[parse] PASSED
+tests/affected/test_selection.py::test_unknown_or_empty_never_succeeds_silently[empty] PASSED
+tests/affected/test_selection.py::test_unknown_or_empty_never_succeeds_silently[deleted] PASSED
+tests/affected/test_selection.py::test_unknown_or_empty_never_succeeds_silently[dynamic] PASSED
+tests/affected/test_selection.py::test_module_reexport_also_used_locally PASSED
+tests/affected/test_selection.py::test_dynamic_import_alias PASSED
+tests/affected/test_selection.py::test_merge_base_of_divergent_branches PASSED
+tests/affected/test_selection.py::test_new_registered_graph_consumer_discovered PASSED
+tests/affected/test_selection.py::test_reflection_in_owner_outside_edit_cannot_hide_local_callers PASSED
+tests/parallel_runner/test_nested.py::test_outer_interrupt_reaps_nested_runner_and_preserves_peer outer/worker/inner/worker [162, 164, 165, 168] exit 130 alive [] Run: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_outer_interrupt_reaps_nes0/outer/.local_runtime/parallel/run-__khaud5
+collect exit=0 wall=0.43s
+collected=1 workers=1 history=1
+Interrupted, waiting for worker teardown
+w1 exit=2 wall=1.44s
+
+! KeyboardInterrupt
+supervisor 165 exit=130
+Run: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_outer_interrupt_reaps_nes0/inner/.local_runtime/parallel/run-p5emi0p2
+collect exit=0 wall=0.16s
+collected=2 workers=1 history=1
+Interrupted, waiting for worker teardown
+w1 exit=2 wall=0.68s
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/parallel_worker.py:34: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+no tests ran in 0.53s
+
+test-parallel failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_outer_interrupt_reaps_nes0/inner/.local_runtime/parallel/run-p5emi0p2/w1/report.json: collection/cleanup: ['interrupted'], warnings: [], exit=2, see pytest.log for cleanup
+interrupted by signal 2 !
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/parallel_worker.py:34: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+no tests ran in 1.24s
+
+test-parallel failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_outer_interrupt_reaps_nes0/outer/.local_runtime/parallel/run-__khaud5/w1/report.json: collection/cleanup: ['interrupted'], warnings: [], exit=2, see pytest.log for cleanup
+interrupted by signal 2
+
+peer 159 161 exit 0, original parents, history unchanged
+PASSED
+tests/parallel_runner/test_nested.py::test_inherited_serial_environment_stays_in_parent[PYTHONWARNINGS-default] PASSED
+tests/parallel_runner/test_nested.py::test_inherited_serial_environment_stays_in_parent[PYTEST_PLUGINS-doctest] PASSED
+tests/parallel_runner/test_nested.py::test_timeout_waits_for_worker_before_propagating timeout preserved, supervisor and worker gone 175 177
+PASSED
+tests/parallel_runner/test_process.py::test_no_inherited_selection[PYTEST_ARGS] PASSED
+tests/parallel_runner/test_process.py::test_no_inherited_selection[PYTEST_ADDOPTS] PASSED
+tests/parallel_runner/test_process.py::test_no_inherited_selection[PYTEST_PLUGINS] PASSED
+tests/parallel_runner/test_process.py::test_no_inherited_selection[PYTHONWARNINGS] PASSED
+tests/parallel_runner/test_process.py::test_failure_and_truncation_keep_history Failure, truncation and successful peer Run: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_failure_and_truncation_ke0/.local_runtime/parallel/run-hd5s0x_r
+collect exit=0 wall=0.21s
+collected=3 workers=2 history=1
+w1 exit=0 wall=0.22s
+w2 exit=1 wall=0.21s
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________________________ test_bad ___________________________________
+
+>   def test_bad(): assert False, 'failure evidence'
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: failure evidence
+E   assert False
+
+tests/test_bad.py:1: AssertionError
+1 failed, 2 deselected in 0.02s
+
+test-parallel failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_failure_and_truncation_ke0/.local_runtime/parallel/run-hd5s0x_r/w2/report.json: tests/test_bad.py::test_bad call: failed , exit=1, see pytest.log for cleanup
+ Run: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_failure_and_truncation_ke0/.local_runtime/parallel/run-9cbz02ft
+collect exit=0 wall=0.16s
+collected=3 workers=2 history=1
+w1 exit=0 wall=0.22s
+w2 exit=0 wall=0.22s
+.                                                                        [100%]
+1 passed, 2 deselected in 0.00s
+
+test-parallel failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_failure_and_truncation_ke0/.local_runtime/parallel/run-9cbz02ft/w2/report.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1), exit=0, see pytest.log for cleanup
+ Run: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_failure_and_truncation_ke0/.local_runtime/parallel/run-qpmml2ee
+collect exit=0 wall=0.17s
+collected=3 workers=2 history=1
+w1 exit=0 wall=0.21s
+w2 exit=0 wall=0.21s
+3 passed, 0 skipped, 0 warnings
+0.00s tests/test_ok.py
+0.00s tests/test_bad.py
+
+PASSED
+tests/parallel_runner/test_process.py::test_interrupt_runner_with_live_peer live True {'databases': ['bwd_test_a97eca671c31470f942b72c0b99bb324', 'bwd_tpl_1b01b346169b4d6f98bd4ea21482541d'], 'buckets': ['bwd-test-09141a579d1143598d553ea1bd4ffda0', 'bwd-test-779fa6188c934d108c9472157f66dacc']}
+live True {'databases': ['bwd_test_c31ddad962d74ea5926875c5895ae8b6', 'bwd_tpl_5270cca01f0e429397693d8abe963360'], 'buckets': ['bwd-test-ad746cc09fb9461e9faf70f9aef5ab9e', 'bwd-test-ddf1df2dd94345f98c9c7079dc2ab05c']}
+interrupt 130 Run: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_interrupt_runner_with_liv0/a/.local_runtime/parallel/run-gtk_f95u
+collect exit=0 wall=1.45s
+collected=1 workers=1 history=0
+Interrupted, waiting for worker teardown
+w1 exit=2 wall=4.52s
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/parallel_worker.py:34: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+no tests ran in 3.15s
+Exact-name check: verified 2 DBs, 2 buckets
+
+test-parallel failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_interrupt_runner_with_liv0/a/.local_runtime/parallel/run-gtk_f95u/w1/report.json: collection/cleanup: ['interrupted'], warnings: [], exit=2, see pytest.log for cleanup
+interrupted by signal 2
+
+live False {'databases': ['bwd_test_a97eca671c31470f942b72c0b99bb324', 'bwd_tpl_1b01b346169b4d6f98bd4ea21482541d'], 'buckets': ['bwd-test-09141a579d1143598d553ea1bd4ffda0', 'bwd-test-779fa6188c934d108c9472157f66dacc']}
+live True {'databases': ['bwd_test_c31ddad962d74ea5926875c5895ae8b6', 'bwd_tpl_5270cca01f0e429397693d8abe963360'], 'buckets': ['bwd-test-ad746cc09fb9461e9faf70f9aef5ab9e', 'bwd-test-ddf1df2dd94345f98c9c7079dc2ab05c']}
+peer 0 Run: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_interrupt_runner_with_liv0/b/.local_runtime/parallel/run-_dli7fmx
+collect exit=0 wall=1.13s
+collected=1 workers=1 history=0
+w1 exit=0 wall=2.69s
+1 passed, 0 skipped, 0 warnings
+1.43s tests/contracts/test_hold.py
+
+live False {'databases': ['bwd_test_c31ddad962d74ea5926875c5895ae8b6', 'bwd_tpl_5270cca01f0e429397693d8abe963360'], 'buckets': ['bwd-test-ad746cc09fb9461e9faf70f9aef5ab9e', 'bwd-test-ddf1df2dd94345f98c9c7079dc2ab05c']}
+working sentinel preserved, both worker groups gone
+PASSED
+tests/parallel_runner/test_process.py::test_abnormal_exits[collection] bad collection 1  bad collection
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+no tests collected, 1 error in 0.04s
+
+test-parallel failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_abnormal_exits_collection0/.local_runtime/parallel/run-7ogi50zu/collect/report.json: collection/cleanup: ["tests/test_error.py: failed tests/test_error.py:1: in <module>\n    raise RuntimeError('bad collection')\nE   RuntimeError: bad collection"], warnings: [], exit=2, see pytest.log for cleanup
+
+PASSED
+tests/parallel_runner/test_process.py::test_abnormal_exits[crash] exit=23 1 .local_runtime/parallel/run-w4q84htx
+collect exit=0 wall=0.22s
+collected=1 workers=1 history=0
+w1 exit=23 wall=0.17s
+
+test-parallel failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_abnormal_exits_crash_0/.local_runtime/parallel/run-w4q84htx/w1/report.json: [Errno 2] No such file or directory: '/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_abnormal_exits_crash_0/.local_runtime/parallel/run-w4q84htx/w1/report.json', exit=23, cleanup unconfirmed
+
+PASSED
+tests/parallel_runner/test_process.py::test_abnormal_exits[unexpected-skip] unexpected skip 1 rs=1 history=0
+w1 exit=0 wall=0.21s
+s                                                                        [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_error.py:1: other
+1 skipped in 0.00s
+
+test-parallel failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_abnormal_exits_unexpected0/.local_runtime/parallel/run-ph1n1fkf/w1/report.json: tests/test_error.py::test_skip call: unexpected skip other, exit=0, see pytest.log for cleanup
+
+PASSED
+tests/parallel_runner/test_process.py::test_abnormal_exits[warning] visible 1 rallel failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_abnormal_exits_warning_0/.local_runtime/parallel/run-obm8wiro/w1/report.json: collection/cleanup: [], warnings: ["runtest tests/test_error.py::test_warn: {message : UserWarning('visible'), category : 'UserWarning', filename : '/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_abnormal_exits_warning_0/backend/tests/test_error.py', lineno : 1, line : None}"], exit=1, see pytest.log for cleanup
+
+PASSED
+tests/parallel_runner/test_process.py::test_abnormal_exits[teardown] teardown: failed 1 =======================
+______________________ ERROR at teardown of test_teardown ______________________
+
+    @pytest.fixture
+    def fail():
+        yield
+>       assert False
+E       assert False
+
+tests/test_error.py:5: AssertionError
+1 passed, 1 error in 0.01s
+
+test-parallel failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/targeted-tmp/test_abnormal_exits_teardown_0/.local_runtime/parallel/run-gwmfvyy3/w1/report.json: tests/test_error.py::test_teardown teardown: failed , exit=1, see pytest.log for cleanup
+
+PASSED
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[] PASSED
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[0] PASSED
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[-2] PASSED
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[1.5] PASSED
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[two] PASSED
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[ 1] PASSED
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[+1] PASSED
+tests/parallel_runner/test_protocol.py::test_largest_first_by_file_then_least_loaded PASSED
+tests/parallel_runner/test_protocol.py::test_corrupt_or_unknown_estimates[] PASSED
+tests/parallel_runner/test_protocol.py::test_corrupt_or_unknown_estimates[[1]] PASSED
+tests/parallel_runner/test_protocol.py::test_corrupt_or_unknown_estimates[{"x": -1, "y": true, "z": NaN, "w": 1e999}] PASSED
+tests/parallel_runner/test_protocol.py::test_split_full_history_only PASSED
+tests/parallel_runner/test_protocol.py::test_counter_detects_omission_even_when_total_matches PASSED
+tests/parallel_runner/test_protocol.py::test_reconcile_requires_all_phases_and_preserves_special_ids PASSED
+tests/parallel_runner/test_protocol.py::test_only_expected_skip_and_reason PASSED
+
+============================= 114 passed in 48.75s =============================
+real 50.02
+user 30.10
+sys 13.45

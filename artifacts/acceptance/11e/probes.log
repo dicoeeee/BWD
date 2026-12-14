@@ -1,0 +1,25 @@
+test_committed_uses_merge_base0 PASSED subset 1 / 1 collection & worker exits [0, 0]
+test_full_fallback_impact_GET_0 PASSED full 2 / 2 collection & worker exits [0, 0, 0]
+   ['UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/registered.py GET /extra']
+test_full_fallback_markdown_fi0 PASSED full 2 / 2 collection & worker exits [0, 0, 0]
+   ['UNKNOWN_IMPACT fixtures/sample.md']
+test_full_fallback_new_POST__o0 PASSED full 2 / 2 collection & worker exits [0, 0, 0]
+   ['EMPTY_SELECTION backend/src/bwd/apps/api/new file.py', 'UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/new file.py POST /old']
+test_full_fallback_removed_GET0 PASSED full 2 / 2 collection & worker exits [0, 0, 0]
+   ['UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/registered.py GET /extra']
+test_full_fallback_renamed_POS0 PASSED full 2 / 2 collection & worker exits [0, 0, 0]
+   ['EMPTY_SELECTION backend/src/bwd/apps/api/renamed.py', 'UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/renamed.py POST /old']
+test_full_fallback_stale_tests0 PASSED full 2 / 2 collection & worker exits [0, 0, 0]
+   ['INVALID_MAPPING_TARGET backend/src/bwd/apps/worker/main.py TASK registered -> tests/gone.py']
+test_full_fallback_task_TASK_e0 PASSED full 2 / 2 collection & worker exits [0, 0, 0]
+   ['UNMAPPED_ENTRYPOINT backend/src/bwd/apps/worker/main.py TASK extra']
+test_no_change_clean_0 NO_APPLICABLE_CHANGES none 0 / 0 collection & worker exits []
+test_no_change_docs_only_0 NO_APPLICABLE_CHANGES none 0 / 0 collection & worker exits []
+test_untracked_parameters_and_0 PASSED subset 2 / 2 collection & worker exits [0, 0]
+test_untracked_parameters_and_1 FAILED subset 2 / 2 collection & worker exits [0, 1]
+   st-of-zhujiayi/pytest-163/test_untracked_parameters_and_1/.local_runtime/affected/run-c0m1eb4r/w1/report.json: tests/test_new case.py::test_p[a :: b]] call: failed , exit=1, see pytest.log for cleanup
+test_untracked_parameters_and_2 FAILED subset 0 / 2 collection & worker exits [0, 28]
+   private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-163/test_untracked_parameters_and_2/.local_runtime/affected/run-rgc9rrxt/w1/report.json', exit=28, cleanup unconfirmed
+test_untracked_parameters_and_3 FAILED none 0 / 0 collection & worker exits [2]
+   collection/cleanup: ["tests/test_new case.py: failed tests/test_new case.py:1: in <module>\n    raise ValueError('collect')\nE   ValueError: collect"], warnings: [], exit=2, see pytest.log for cleanup
+14 real command fixtures verified

@@ -1,0 +1,301 @@
+cd backend && uv run --locked pytest -q -svv --tb=short -p no:cacheprovider --basetemp=/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/regression-red-tmp tests/affected/test_rework.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 18 items
+
+tests/affected/test_rework.py::test_graph_composed_url_fails_incremental_run test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/regression-red-tmp/test_graph_composed_url_fails_0/.local_runtime/affected/run-c8bb4vop/report.json
+baseline=38146315bc34f3727d5d1394b9fd4fa08805389b changed=1
+collect exit=0 wall=0.27s
+test-affected subset selected=1/3
+collected=1 workers=1 history=1172
+w1 exit=0 wall=0.22s
+test-affected: 1 passed, 0 skipped, 0 warnings
+0.00s tests/test_direct.py
+PASSED wall=0.71s
+exit 0 subset {'tests/test_direct.py::test_type': 'passed'} []
+FAILED
+tests/affected/test_rework.py::test_dynamic_http_consumers_and_rule_text FAILED
+tests/affected/test_rework.py::test_registration_alias_full_plan[new_route] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/regression-red-tmp/test_registration_alias_full_p0/.local_runtime/affected/run-1hedtnmr/report.json
+baseline=fe1ecfe5c0b80eae055714279512344e87c3bdc2 changed=1
+collect exit=0 wall=0.21s
+test-affected subset selected=1/2
+collected=1 workers=1 history=1172
+w1 exit=0 wall=0.21s
+test-affected: 1 passed, 0 skipped, 0 warnings
+0.00s tests/test_direct.py
+PASSED wall=0.62s
+exit 0 subset {'tests/test_direct.py::test_routes': 'passed'} []
+
+FAILED
+tests/affected/test_rework.py::test_registration_alias_full_plan[task] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/regression-red-tmp/test_registration_alias_full_p1/.local_runtime/affected/run-eutwmy3t/report.json
+baseline=096e60208d100fef91929db2220266d92b55d005 changed=1
+collect exit=0 wall=0.16s
+test-affected subset selected=1/2
+collected=1 workers=1 history=1172
+w1 exit=0 wall=0.16s
+test-affected: 1 passed, 0 skipped, 0 warnings
+0.01s tests/test_direct.py
+PASSED wall=0.54s
+exit 0 subset {'tests/test_direct.py::test_task': 'passed'} []
+
+FAILED
+tests/affected/test_rework.py::test_registration_alias_full_plan[removed] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/regression-red-tmp/test_registration_alias_full_p2/.local_runtime/affected/run-j_enwbx5/report.json
+baseline=227b3aa71e59e10fbb23b96108f451abf0b23056 changed=1
+collect exit=0 wall=0.22s
+test-affected subset selected=1/2
+collected=1 workers=1 history=1172
+w1 exit=0 wall=0.22s
+test-affected: 1 passed, 0 skipped, 0 warnings
+0.00s tests/test_direct.py
+PASSED wall=0.66s
+exit 0 subset {'tests/test_direct.py::test_routes': 'passed'} []
+
+FAILED
+tests/affected/test_rework.py::test_registration_alias_full_plan[call] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/regression-red-tmp/test_registration_alias_full_p3/.local_runtime/affected/run-fl3kk535/report.json
+baseline=db609e9647e96ff0cf8a93a66bbaefa8fa38bcb7 changed=1
+collect exit=0 wall=0.17s
+test-affected subset selected=1/2
+collected=1 workers=1 history=1172
+w1 exit=0 wall=0.16s
+test-affected: 1 passed, 0 skipped, 0 warnings
+0.00s tests/test_direct.py
+PASSED wall=0.55s
+exit 0 subset {'tests/test_direct.py::test_task': 'passed'} []
+
+FAILED
+tests/affected/test_rework.py::test_registration_alias_full_plan[ambiguous] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/regression-red-tmp/test_registration_alias_full_p4/.local_runtime/affected/run-kjozpbxi/report.json
+baseline=edaf25a0db291ffd0582e9ef95847fade494b956 changed=1
+collect exit=0 wall=0.21s
+test-affected subset selected=1/2
+collected=1 workers=1 history=1172
+w1 exit=0 wall=0.22s
+test-affected: 1 passed, 0 skipped, 0 warnings
+0.00s tests/test_direct.py
+PASSED wall=0.62s
+exit 0 subset {'tests/test_direct.py::test_routes': 'passed'} []
+
+FAILED
+tests/affected/test_rework.py::test_registration_alias_full_plan[indirect] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/regression-red-tmp/test_registration_alias_full_p5/.local_runtime/affected/run-xdzi9z66/report.json
+baseline=10dc927cb9d3b108786c68815ea617193a1a34f9 changed=1
+collect exit=0 wall=0.22s
+test-affected subset selected=1/2
+collected=1 workers=1 history=1172
+w1 exit=0 wall=0.21s
+test-affected: 1 passed, 0 skipped, 0 warnings
+0.00s tests/test_direct.py
+PASSED wall=0.63s
+exit 0 subset {'tests/test_direct.py::test_routes': 'passed'} []
+
+FAILED
+tests/affected/test_rework.py::test_globals_forwarder_reaches_failure test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/regression-red-tmp/test_globals_forwarder_reaches0/.local_runtime/affected/run-m48g878n/report.json
+baseline=92ad52980c9bfc6aacea96685a2ae754218aee73 changed=1
+collect exit=0 wall=0.11s
+test-affected subset selected=1/3
+collected=1 workers=1 history=1172
+w1 exit=0 wall=0.16s
+test-affected: 1 passed, 0 skipped, 0 warnings
+0.00s tests/test_direct.py
+PASSED wall=0.49s
+exit 0 subset {'tests/test_direct.py::test_type': 'passed'} []
+FAILED
+tests/affected/test_rework.py::test_unsafe_transit_expands_branch[locals()] FAILED
+tests/affected/test_rework.py::test_unsafe_transit_expands_branch[vars()] FAILED
+tests/affected/test_rework.py::test_unsafe_transit_expands_branch[getattr(mod, key)] FAILED
+tests/affected/test_rework.py::test_unsafe_transit_expands_branch[handlers[key]()] FAILED
+tests/affected/test_rework.py::test_root_plugin_injection_fails_full_run test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/regression-red-tmp/test_root_plugin_injection_fai0/.local_runtime/affected/run-gx_qpwrh/report.json
+baseline=ad263b236efac65be84d064d101e33386552aeed changed=1
+collect exit=0 wall=0.16s
+test-affected subset selected=1/3
+collected=1 workers=1 history=1172
+w1 exit=0 wall=0.11s
+test-affected: 1 passed, 0 skipped, 0 warnings
+0.00s tests/test_direct.py
+PASSED wall=0.49s
+exit 0 subset {'tests/test_direct.py::test_type': 'passed'} []
+FAILED
+tests/affected/test_rework.py::test_scoped_plugin_and_dynamic_fallback['review_plugin'] FAILED
+tests/affected/test_rework.py::test_scoped_plugin_and_dynamic_fallback[('review_plugin',)] FAILED
+tests/affected/test_rework.py::test_scoped_plugin_and_dynamic_fallback[['review_plugin']] FAILED
+tests/affected/test_rework.py::test_scoped_plugin_and_dynamic_fallback[load_plugins()] FAILED
+
+=================================== FAILURES ===================================
+________________ test_graph_composed_url_fails_incremental_run _________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:95: in test_graph_composed_url_fails_incremental_run
+    report = exercise(sandbox, monkeypatch, {(TOOLS, GRAPH): (DIRECT,)}, 1)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:67: in exercise
+    assert actual == code, data
+E   AssertionError: {'status': 'PASSED', 'mode': 'subset', 'base_ref': 'HEAD', 'baseline': '38146315bc34f3727d5d1394b9fd4fa08805389b', ...}
+E   assert 0 == 1
+__________________ test_dynamic_http_consumers_and_rule_text ___________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:135: in test_dynamic_http_consumers_and_rule_text
+    assert set(plan.ids) == set(ids) - {PEER}
+E   AssertionError: assert {'tests/test_...py::test_key'} == {'tests/test_...t_title', ...}
+E     
+E     Extra items in the left set:
+E     'tests/test_rules.py::test_key'
+E     Extra items in the right set:
+E     'tests/test_concat.py::test_title'
+E     'tests/test_alias.py::test_title'
+E     'tests/test_formatted.py::test_title'...
+E     
+E     ...Full output truncated, use '-vv' to show
+_________________ test_registration_alias_full_plan[new_route] _________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:182: in test_registration_alias_full_plan
+    assert "UNMAPPED_ENTRYPOINT" in source and path in source and key in source
+E   AssertionError: assert ('UNMAPPED_ENTRYPOINT' in '[]')
+___________________ test_registration_alias_full_plan[task] ____________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:182: in test_registration_alias_full_plan
+    assert "UNMAPPED_ENTRYPOINT" in source and path in source and key in source
+E   AssertionError: assert ('UNMAPPED_ENTRYPOINT' in '[]')
+__________________ test_registration_alias_full_plan[removed] __________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:182: in test_registration_alias_full_plan
+    assert "UNMAPPED_ENTRYPOINT" in source and path in source and key in source
+E   AssertionError: assert ('UNMAPPED_ENTRYPOINT' in '[]')
+___________________ test_registration_alias_full_plan[call] ____________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:182: in test_registration_alias_full_plan
+    assert "UNMAPPED_ENTRYPOINT" in source and path in source and key in source
+E   AssertionError: assert ('UNMAPPED_ENTRYPOINT' in '[]')
+_________________ test_registration_alias_full_plan[ambiguous] _________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:182: in test_registration_alias_full_plan
+    assert "UNMAPPED_ENTRYPOINT" in source and path in source and key in source
+E   AssertionError: assert ('UNMAPPED_ENTRYPOINT' in '[]')
+_________________ test_registration_alias_full_plan[indirect] __________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:182: in test_registration_alias_full_plan
+    assert "UNMAPPED_ENTRYPOINT" in source and path in source and key in source
+E   AssertionError: assert ('UNMAPPED_ENTRYPOINT' in '[]')
+____________________ test_globals_forwarder_reaches_failure ____________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:205: in test_globals_forwarder_reaches_failure
+    report = exercise(sandbox, monkeypatch, {}, 1)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:67: in exercise
+    assert actual == code, data
+E   AssertionError: {'status': 'PASSED', 'mode': 'subset', 'base_ref': 'HEAD', 'baseline': '92ad52980c9bfc6aacea96685a2ae754218aee73', ...}
+E   assert 0 == 1
+_________________ test_unsafe_transit_expands_branch[locals()] _________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:217: in test_unsafe_transit_expands_branch
+    assert select(inspect_diff(sandbox), [*ids, PEER], {}).ids == ids
+E   AssertionError: assert ['tests/test_...y::test_type'] == ['tests/test_...y::test_case']
+E     
+E     Right contains one more item: 'tests/test_other.py::test_case'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E           'tests/test_direct.py::test_type',
+E     -     'tests/test_other.py::test_case',
+E       ]
+__________________ test_unsafe_transit_expands_branch[vars()] __________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:217: in test_unsafe_transit_expands_branch
+    assert select(inspect_diff(sandbox), [*ids, PEER], {}).ids == ids
+E   AssertionError: assert ['tests/test_...y::test_type'] == ['tests/test_...y::test_case']
+E     
+E     Right contains one more item: 'tests/test_other.py::test_case'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E           'tests/test_direct.py::test_type',
+E     -     'tests/test_other.py::test_case',
+E       ]
+____________ test_unsafe_transit_expands_branch[getattr(mod, key)] _____________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:217: in test_unsafe_transit_expands_branch
+    assert select(inspect_diff(sandbox), [*ids, PEER], {}).ids == ids
+E   AssertionError: assert ['tests/test_...y::test_type'] == ['tests/test_...y::test_case']
+E     
+E     Right contains one more item: 'tests/test_other.py::test_case'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E           'tests/test_direct.py::test_type',
+E     -     'tests/test_other.py::test_case',
+E       ]
+_____________ test_unsafe_transit_expands_branch[handlers[key]()] ______________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:217: in test_unsafe_transit_expands_branch
+    assert select(inspect_diff(sandbox), [*ids, PEER], {}).ids == ids
+E   AssertionError: assert ['tests/test_...y::test_type'] == ['tests/test_...y::test_case']
+E     
+E     Right contains one more item: 'tests/test_other.py::test_case'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E           'tests/test_direct.py::test_type',
+E     -     'tests/test_other.py::test_case',
+E       ]
+__________________ test_root_plugin_injection_fails_full_run ___________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:239: in test_root_plugin_injection_fails_full_run
+    report = exercise(sandbox, monkeypatch, {}, 1)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:67: in exercise
+    assert actual == code, data
+E   AssertionError: {'status': 'PASSED', 'mode': 'subset', 'base_ref': 'HEAD', 'baseline': 'ad263b236efac65be84d064d101e33386552aeed', ...}
+E   assert 0 == 1
+___________ test_scoped_plugin_and_dynamic_fallback['review_plugin'] ___________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:263: in test_scoped_plugin_and_dynamic_fallback
+    assert plan.ids == wanted and not plan.fallback
+E   AssertionError: assert (['tests/test_...y::test_type'] == ['tests/test_...x.py::test_x']
+E     
+E     Right contains 2 more items, first extra item: 'tests/area/test_use.py::test_it'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E           'tests/test_direct.py::test_type',
+E     -     'tests/area/test_use.py::test_it',
+E     -     'tests/area/sub/test_x.py::test_x',
+E       ])
+_________ test_scoped_plugin_and_dynamic_fallback[('review_plugin',)] __________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:263: in test_scoped_plugin_and_dynamic_fallback
+    assert plan.ids == wanted and not plan.fallback
+E   AssertionError: assert (['tests/test_...y::test_type'] == ['tests/test_...x.py::test_x']
+E     
+E     Right contains 2 more items, first extra item: 'tests/area/test_use.py::test_it'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E           'tests/test_direct.py::test_type',
+E     -     'tests/area/test_use.py::test_it',
+E     -     'tests/area/sub/test_x.py::test_x',
+E       ])
+__________ test_scoped_plugin_and_dynamic_fallback[['review_plugin']] __________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:263: in test_scoped_plugin_and_dynamic_fallback
+    assert plan.ids == wanted and not plan.fallback
+E   AssertionError: assert (['tests/test_...y::test_type'] == ['tests/test_...x.py::test_x']
+E     
+E     Right contains 2 more items, first extra item: 'tests/area/test_use.py::test_it'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E           'tests/test_direct.py::test_type',
+E     -     'tests/area/test_use.py::test_it',
+E     -     'tests/area/sub/test_x.py::test_x',
+E       ])
+___________ test_scoped_plugin_and_dynamic_fallback[load_plugins()] ____________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:261: in test_scoped_plugin_and_dynamic_fallback
+    assert plan.fallback and plan.ids == [*wanted, PEER]
+E   AssertionError: assert ([])
+E    +  where [] = Selection(ids=['tests/test_direct.py::test_type'], reasons=defaultdict(<class 'list'>, {'tests/test_direct.py::test_type': ['base tests.review_plugin:* -> tests.test_direct:*', 'current tests.review_plugin:* -> tests.test_direct:*']}), fallback=[], changed_symbols={'backend/tests/review_plugin.py': ['*']}, chains=['base tests.review_plugin:*', 'base tests.review_plugin:* -> tests.test_direct:*', 'current tests.review_plugin:*', 'current tests.review_plugin:* -> tests.test_direct:*']).fallback
+=========================== short test summary info ============================
+FAILED tests/affected/test_rework.py::test_graph_composed_url_fails_incremental_run
+FAILED tests/affected/test_rework.py::test_dynamic_http_consumers_and_rule_text
+FAILED tests/affected/test_rework.py::test_registration_alias_full_plan[new_route]
+FAILED tests/affected/test_rework.py::test_registration_alias_full_plan[task]
+FAILED tests/affected/test_rework.py::test_registration_alias_full_plan[removed]
+FAILED tests/affected/test_rework.py::test_registration_alias_full_plan[call]
+FAILED tests/affected/test_rework.py::test_registration_alias_full_plan[ambiguous]
+FAILED tests/affected/test_rework.py::test_registration_alias_full_plan[indirect]
+FAILED tests/affected/test_rework.py::test_globals_forwarder_reaches_failure
+FAILED tests/affected/test_rework.py::test_unsafe_transit_expands_branch[locals()]
+FAILED tests/affected/test_rework.py::test_unsafe_transit_expands_branch[vars()]
+FAILED tests/affected/test_rework.py::test_unsafe_transit_expands_branch[getattr(mod, key)]
+FAILED tests/affected/test_rework.py::test_unsafe_transit_expands_branch[handlers[key]()]
+FAILED tests/affected/test_rework.py::test_root_plugin_injection_fails_full_run
+FAILED tests/affected/test_rework.py::test_scoped_plugin_and_dynamic_fallback['review_plugin']
+FAILED tests/affected/test_rework.py::test_scoped_plugin_and_dynamic_fallback[('review_plugin',)]
+FAILED tests/affected/test_rework.py::test_scoped_plugin_and_dynamic_fallback[['review_plugin']]
+FAILED tests/affected/test_rework.py::test_scoped_plugin_and_dynamic_fallback[load_plugins()]
+============================== 18 failed in 7.41s ==============================
+make: *** [test] Error 1
+real 8.39
+user 4.36
+sys 2.05

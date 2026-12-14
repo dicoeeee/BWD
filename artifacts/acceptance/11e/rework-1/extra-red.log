@@ -1,0 +1,42 @@
+cd backend && uv run --locked pytest -q -svv --tb=short -p no:cacheprovider --basetemp=/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/extra-red-tmp tests/affected/test_rework.py -k 'unknown_registration or mutated_plugin'
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 25 items / 18 deselected / 7 selected
+
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[reg = router.post\nalias = reg\n@alias('/late')\ndef late(): pass] PASSED
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[register = router.post\nregister = router.get\n@register('/late')\ndef late(): pass] PASSED
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[getattr(router, verb)('/late')(handler)] FAILED
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[reg = factory()\nreg('/late')(handler)] PASSED
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[register = getattr(router, name)\nregister('/late', handler)] PASSED
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[register = router.add_api_route\nregister('/late', endpoint)] PASSED
+tests/affected/test_rework.py::test_mutated_plugin_declaration_is_unbounded FAILED
+
+=================================== FAILURES ===================================
+_ test_unknown_registration_with_direct_test[getattr(router, verb)('/late')(handler)] _
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:284: in test_unknown_registration_with_direct_test
+    assert any("UNMAPPED_ENTRYPOINT" in r and path in r and "/late" in r for r in plan.fallback)
+E   assert False
+E    +  where False = any(<generator object test_unknown_registration_with_direct_test.<locals>.<genexpr> at 0x10e279630>)
+_________________ test_mutated_plugin_declaration_is_unbounded _________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:294: in test_mutated_plugin_declaration_is_unbounded
+    assert plan.ids == ids and any("pytest_plugins" in why for why in plan.fallback)
+E   AssertionError: assert (['tests/test_...:test_direct'] == ['tests/test_...y::test_peer']
+E     
+E     Right contains one more item: 'tests/test_peer.py::test_peer'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E           'tests/test_direct.py::test_direct',
+E     -     'tests/test_peer.py::test_peer',
+E       ])
+=========================== short test summary info ============================
+FAILED tests/affected/test_rework.py::test_unknown_registration_with_direct_test[getattr(router, verb)('/late')(handler)]
+FAILED tests/affected/test_rework.py::test_mutated_plugin_declaration_is_unbounded
+================== 2 failed, 5 passed, 18 deselected in 1.13s ==================
+make: *** [test] Error 1
+real 2.23
+user 1.15
+sys 0.71

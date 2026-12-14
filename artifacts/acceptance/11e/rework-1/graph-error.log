@@ -1,0 +1,44 @@
+cd backend && exec uv run --locked python -B tests/run_affected.py
+test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/graph-final/.local_runtime/affected/run-6e32c2nw/report.json
+baseline=89ae242298fe779029c1ad1019d6747658e2c549 changed=1
+collect exit=0 wall=1.57s
+test-affected subset selected=172/1206
+collected=172 workers=6 history=0
+w1 exit=0 wall=43.58s
+w5 exit=0 wall=48.01s
+w3 exit=0 wall=50.89s
+w6 exit=0 wall=53.83s
+w4 exit=1 wall=54.22s
+w2 exit=0 wall=54.87s
+.......................................F                                 [100%]
+=================================== FAILURES ===================================
+____________________________ test_review_http_title ____________________________
+
+engine = Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_d519c6f63eea458db835adbab8570dd1)
+title = <function title.<locals>.read at 0x10ec2d760>
+
+    def test_review_http_title(engine, title):
+        with Session(engine) as db, db.begin():
+            pattern(db, "PAT-REVIEW").title = "review title"
+>       assert title() == "review title"
+E       AssertionError: assert 'PAT-REVIEW' == 'review title'
+E         
+E         - review title
+E         + PAT-REVIEW
+
+tests/ticket11c/test_review_title.py:49: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T08:11:39.142495+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "0e0a88572b3a4c47a79bb66227cdea4f", "pid": 88057}
+{"time": "2026-12-14T08:11:39.142759+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 88057}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/kb/tools/graph 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/kb/tools/graph "HTTP/1.1 200 OK"
+1 failed, 39 passed, 1166 deselected in 50.54s
+Exact-name check: verified 28 DBs, 7 buckets
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/graph-final/.local_runtime/affected/run-6e32c2nw/w4/report.json: tests/ticket11c/test_review_title.py::test_review_http_title call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=59.67s
+make: *** [test-affected] Error 1
+real 59.80
+user 106.95
+sys 75.37

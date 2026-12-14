@@ -1,0 +1,29 @@
+tests/affected/test_rework.py::test_dynamic_http_consumers_and_rule_text
+tests/affected/test_rework.py::test_globals_forwarder_reaches_failure
+tests/affected/test_rework.py::test_graph_composed_url_fails_incremental_run
+tests/affected/test_rework.py::test_mutated_plugin_declaration_is_unbounded
+tests/affected/test_rework.py::test_only_proven_unrelated_helper_can_be_pruned
+tests/affected/test_rework.py::test_registration_alias_full_plan[ambiguous]
+tests/affected/test_rework.py::test_registration_alias_full_plan[call]
+tests/affected/test_rework.py::test_registration_alias_full_plan[indirect]
+tests/affected/test_rework.py::test_registration_alias_full_plan[new_route]
+tests/affected/test_rework.py::test_registration_alias_full_plan[removed]
+tests/affected/test_rework.py::test_registration_alias_full_plan[task]
+tests/affected/test_rework.py::test_root_plugin_injection_fails_full_run
+tests/affected/test_rework.py::test_scoped_plugin_and_dynamic_fallback['review_plugin']
+tests/affected/test_rework.py::test_scoped_plugin_and_dynamic_fallback[('review_plugin',)]
+tests/affected/test_rework.py::test_scoped_plugin_and_dynamic_fallback[['review_plugin']]
+tests/affected/test_rework.py::test_scoped_plugin_and_dynamic_fallback[load_plugins()]
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[getattr(router, verb)('/late')(handler)]
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[reg = factory()\nreg('/late')(handler)]
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[reg = router.post\nalias = reg\n@alias('/late')\ndef late(): pass]
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[register = getattr(router, name)\nregister('/late', handler)]
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[register = router.add_api_route\nregister('/late', endpoint)]
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[register = router.post\nregister = router.get\n@register('/late')\ndef late(): pass]
+tests/affected/test_rework.py::test_unknown_registration_without_literal[attach = getattr(app, verb)\nattach(handler)]
+tests/affected/test_rework.py::test_unknown_registration_without_literal[attach = router.post if flag else router.get\nattach(PATH, handler)]
+tests/affected/test_rework.py::test_unknown_registration_without_literal[getattr(app, verb)(handler)]
+tests/affected/test_rework.py::test_unsafe_transit_expands_branch[getattr(mod, key)]
+tests/affected/test_rework.py::test_unsafe_transit_expands_branch[handlers[key]()]
+tests/affected/test_rework.py::test_unsafe_transit_expands_branch[locals()]
+tests/affected/test_rework.py::test_unsafe_transit_expands_branch[vars()]

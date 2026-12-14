@@ -1,0 +1,25 @@
+cd backend && exec uv run --locked python -B tests/run_affected.py
+test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/graph-final/.local_runtime/affected/run-aw9uclab/report.json
+baseline=89ae242298fe779029c1ad1019d6747658e2c549 changed=1
+collect exit=0 wall=1.64s
+test-affected subset selected=172/1206
+collected=172 workers=6 history=0
+w1 exit=0 wall=40.52s
+w5 exit=0 wall=44.38s
+w3 exit=0 wall=45.32s
+w6 exit=0 wall=48.50s
+w4 exit=0 wall=48.88s
+w2 exit=0 wall=49.84s
+test-affected: 172 passed, 0 skipped, 0 warnings
+38.42s tests/evaluation/test_frozen_run_entry.py
+37.56s tests/evaluation/test_demo_pool.py
+25.42s tests/kb/test_seeded_tool_smoke.py
+17.12s tests/ticket11a/test_workbench_scopes.py
+15.84s tests/kb/test_wiki_migrations.py
+13.77s tests/evaluation/test_eval_http.py
+12.14s tests/ticket11a/test_gate.py
+11.22s tests/evaluation/test_eval_shared_reads.py
+PASSED wall=54.83s
+real 54.94
+user 103.96
+sys 72.27

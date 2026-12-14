@@ -1,0 +1,27 @@
+cd backend && exec uv run --locked python -B tests/run_affected.py
+test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/graph-final/.local_runtime/affected/run-spkvj3i3/report.json
+baseline=89ae242298fe779029c1ad1019d6747658e2c549 changed=1
+collect exit=0 wall=1.80s
+test-affected subset selected=2/1206
+collected=2 workers=2 history=0
+w1 exit=0 wall=1.96s
+w2 exit=1 wall=2.07s
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________________ test_value __________________________________
+
+    def test_value():
+>       assert dispatched() == 1
+E       assert 2 == 1
+E        +  where 2 = dispatched()
+
+tests/test_review_dispatch.py:4: AssertionError
+1 failed, 1205 deselected in 0.48s
+Exact-name check: verified 0 DBs, 0 buckets
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/graph-final/.local_runtime/affected/run-spkvj3i3/w2/report.json: tests/test_review_dispatch.py::test_value call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=5.95s
+make: *** [test-affected] Error 1
+real 6.04
+user 6.44
+sys 0.84

@@ -1,0 +1,8 @@
+reverse 1117 planned=selected=executed {'passed': 1116, 'skipped': 1} 366.02 s workers (id, s, nodes, failed) [('w1', 334.0, 210, 0), ('w2', 354.56, 196, 0), ('w3', 344.55, 186, 0), ('w4', 352.0, 202, 0), ('w5', 341.79, 106, 0), ('w6', 355.57, 217, 0)]
+    verified cleanup, 0 warnings, 0 missing, duplicate or unexpected executions
+tests/workbench/test_s8_merged_checks.py 7 
+     base bwd.domains.evaluation._internal.output_spec_validator:check_output_spec -> bwd.domains.evaluation.facade:check_output_spec -> bwd.domains.workbench._internal.s8_checks:* -> backend/src/bwd/domains/workbench/_internal/s8_checks.py DI merged package
+tests/integration/test_anti_01.py 14 
+     base bwd.domains.evaluation._internal.output_spec_validator:check_output_spec -> bwd.domains.evaluation.facade:check_output_spec -> bwd.domains.workbench._internal.s8_checks:* -> backend/src/bwd/domains/workbench/_internal/s8_checks.py DI merged package
+reason ['ROOT_FIXTURES backend/tests/conftest.py']
+base bwd.domains.evaluation._internal.output_spec_validator:check_output_spec -> bwd.domains.evaluation.facade:check_output_spec -> bwd.domains.workbench._internal.s8_checks:* -> bwd.domains.workbench._internal.s8_runner:* -> bwd.domains.workbench.facade:* -> bwd.apps.bootstrap:* -> tests.conftest:*

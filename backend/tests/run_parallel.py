@@ -152,13 +152,19 @@ class Supervisor:
         return ids, durations
 
     def run(self, root: Path, workers: int) -> None:
+        ids, _ = self.execute([(root / "collect", None)])
+        self.run_inventory(root, workers, ids)
+
+    def run_inventory(
+        self, root: Path, workers: int, inventory: list[str], subset: list[str] | None = None
+    ) -> None:
+        ids = inventory if subset is None else subset
         history = BASE / "times.json"
         weights = read_weights(history)
-        ids, _ = self.execute([(root / "collect", None)])
         batches = plan(ids, weights, workers)
         print(f"collected={len(ids)} workers={len(batches)} history={len(weights)}", flush=True)
         planned = [(root / f"w{i}", batch) for i, batch in enumerate(batches, 1)]
-        selected, times = self.execute(planned, ids)
+        selected, times = self.execute(planned, inventory)
         exact(ids, selected, "all workers")
         exact(ids, list(times), "recorded durations")
         totals: dict[str, float] = {}
@@ -168,10 +174,15 @@ class Supervisor:
             for node in batch:
                 key = unit(node)
                 totals[key] = totals.get(key, 0) + times[node]
-        print(f"{len(ids) - len(skips)} passed, {len(skips)} skipped, 0 warnings")
+        label = "" if subset is None else "test-affected: "
+        print(f"{label}{len(ids) - len(skips)} passed, {len(skips)} skipped, 0 warnings")
         for name in sorted(totals, key=totals.__getitem__, reverse=True)[:8]:
             print(f"{totals[name]:.2f}s {name}")
         (root / "groups.json").write_text(json.dumps(totals, indent=2))
+        if subset is not None:
+            if self.interrupt:
+                raise ValueError("interrupted during test-affected")
+            return
         tmp = root / "times.tmp"
         tmp.write_text(json.dumps(times, indent=2))
         if self.interrupt:
@@ -179,17 +190,21 @@ class Supervisor:
         tmp.replace(history)
 
 
-def main() -> int:
-    supervisor = Supervisor()
+def configure(supervisor: Supervisor) -> int:
     for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
         signal.signal(sig, supervisor.cancel)
+    for option in ("PYTEST_ARGS", "PYTEST_ADDOPTS", "PYTEST_PLUGINS", "PYTHONWARNINGS"):
+        if os.environ.get(option, "").strip():
+            raise ValueError(f"{option} is unsupported, use make test for selection")
+    if len(sys.argv) > 1:
+        raise ValueError("no test filters allowed")
+    return worker_count(os.environ.get("TEST_WORKERS", "6"))
+
+
+def main() -> int:
+    supervisor = Supervisor()
     try:
-        workers = worker_count(os.environ.get("TEST_WORKERS", "6"))
-        for option in ("PYTEST_ARGS", "PYTEST_ADDOPTS", "PYTEST_PLUGINS", "PYTHONWARNINGS"):
-            if os.environ.get(option, "").strip():
-                raise ValueError(f"{option} is unsupported, use make test for selection")
-        if len(sys.argv) > 1:
-            raise ValueError("no test filters allowed")
+        workers = configure(supervisor)
         BASE.mkdir(parents=True, exist_ok=True)
         root = Path(tempfile.mkdtemp(dir=BASE, prefix="run-"))
         print(f"Run: {root}", flush=True)

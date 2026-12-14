@@ -1,0 +1,60 @@
+timing-1/cold sum of setup, call and teardown seconds across all workers
+pre-existing 1172 1172 prior 1704.97 this run 2768.78
+rework 29 29 prior 0.0 this run 20.68
+seed file names 44 prior 568.15 this run 1096.68
+largest increases by test file vs 11e initial run (seconds)
++257.20 tests/test_demo_seed.py
++94.19 tests/workbench/test_rework_seed.py
++82.93 tests/ticket11b/test_rework1.py
++67.49 tests/test_rework1_seed.py
++63.33 tests/test_multi_skill_seed.py
++46.67 tests/test_rework2_patterns.py
++24.50 tests/evaluation/test_batch_replay_json.py
++20.68 tests/affected/test_rework.py
++18.52 tests/evaluation/test_demo_pool.py
++16.79 tests/ticket11a/test_rework1_registry.py
+timing-1/warm sum of setup, call and teardown seconds across all workers
+pre-existing 1172 1172 prior 1689.96 this run 1661.12
+rework 29 29 prior 0.0 this run 11.72
+seed file names 44 prior 556.51 this run 550.32
+largest increases by test file vs 11e initial run (seconds)
++11.72 tests/affected/test_rework.py
++4.97 tests/contracts/test_agent_runtime.py
++1.82 tests/evaluation/test_batch_replay_json.py
++1.50 tests/evaluation/test_demo_pool.py
++1.49 tests/evaluation/test_rework_cost_wiki_seed.py
++1.44 tests/evaluation/test_round2_gate.py
++1.25 tests/workbench/test_round1_migrations.py
++0.80 tests/ticket11a/test_registry.py
++0.64 tests/ticket11b/test_rework2.py
++0.63 tests/ticket11b/test_e2e_multi_skill_chain.py
+cold sum of setup, call and teardown seconds across all workers
+pre-existing 1172 1172 prior 1704.97 this run 1675.13
+rework 29 29 prior 0.0 this run 12.33
+seed file names 44 prior 568.15 this run 555.61
+largest increases by test file vs 11e initial run (seconds)
++12.33 tests/affected/test_rework.py
++3.50 tests/workbench/test_s8_review_closure.py
++2.07 tests/workbench/test_s8_merged_checks.py
++0.86 tests/contracts/test_agent_runtime.py
++0.73 tests/ticket11b/test_e2e_multi_skill_chain.py
++0.70 tests/ticket11a/test_seed.py
++0.61 tests/workbench/test_round2_skill_profile.py
++0.52 tests/workbench/test_round1_patterns.py
++0.35 tests/collector/test_s2.py
++0.34 tests/evaluation/test_demo_pool.py
+warm sum of setup, call and teardown seconds across all workers
+pre-existing 1172 1172 prior 1689.96 this run 1652.55
+rework 29 29 prior 0.0 this run 11.36
+seed file names 44 prior 556.51 this run 540.02
+largest increases by test file vs 11e initial run (seconds)
++11.36 tests/affected/test_rework.py
++1.94 tests/evaluation/test_demo_pool.py
++1.56 tests/evaluation/test_batch_replay_json.py
++0.79 tests/evaluation/test_round2_gate.py
++0.62 tests/ticket11a/test_seed.py
++0.58 tests/evaluation/test_rework_cost_wiki_seed.py
++0.55 tests/ticket11c/test_snapshot.py
++0.46 tests/ticket11c/test_graph.py
++0.35 tests/contracts/test_agent_runtime.py
++0.35 tests/evaluation/test_candidate_package.py

@@ -81,19 +81,24 @@ arch-check: web-deps
 	$(PY) pytest -q tests/arch
 	$(PY) ruff check src tests alembic ../scripts
 	$(PY) mypy --strict src alembic/env.py alembic/versions/*.py ../scripts/*.py \
-		tests/parallel_runner tests/parallel_worker.py tests/run_parallel.py
+		tests/parallel_runner tests/parallel_worker.py tests/run_parallel.py \
+		tests/affected tests/run_affected.py
 	$(WEB) lint
 
 test:
 	$(PY) pytest -q $(PYTEST_ARGS)
 
-.PHONY: test-parallel
+.PHONY: test-parallel test-affected
 TEST_WORKERS ?= 6
 PARALLEL_RUNNER := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))backend/tests/run_parallel.py)
-test-parallel: export TEST_WORKERS := $(value TEST_WORKERS)
-test-parallel: export PYTEST_ARGS := $(value PYTEST_ARGS)
+test-parallel test-affected: export TEST_WORKERS := $(value TEST_WORKERS)
+test-parallel test-affected: export PYTEST_ARGS := $(value PYTEST_ARGS)
 test-parallel:
 	cd backend && exec $(UV) run --locked python -B "$(PARALLEL_RUNNER)"
+
+test-affected: export BASE_REF := $(value BASE_REF)
+test-affected:
+	cd backend && exec $(UV) run --locked python -B tests/run_affected.py
 
 openapi: web-deps
 	$(PY) python ../scripts/export_openapi.py

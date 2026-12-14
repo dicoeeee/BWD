@@ -1,0 +1,42 @@
+base: e6fb2620f85d8e35bafddcaf4e20872ef1571e19
+git status --porcelain=v1 --untracked-files=all
+clean before == after 0 porcelain rows e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  NO_APPLICABLE_CHANGES clean 0 / 0 executed 0
+  /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-check/replay/.local_runtime/affected/run-lhmdbc36 ignored, worker tmp absent, verified cleanup
+docs before == after 1 porcelain rows ea1bb9ea79bfd06ff949644f405d94c12bb3c87615de17e522c270d3266bbf9b
+  NO_APPLICABLE_CHANGES docs_only 0 / 0 executed 0
+  /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-check/docs/.local_runtime/affected/run-bdwjsqmz ignored, worker tmp absent, verified cleanup
+filter before == after 144 porcelain rows c41cbe55e7ee8b030fc764403200999d87ce0233d864e5c2c47e4e73bbeab498
+  FAILED none 0 / 0 executed 0
+  /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/affected/run-5lqqho8j ignored, worker tmp absent, verified cleanup
+untracked before == after 2 porcelain rows 7b1f64af2e4cfeb69e774f621ab67d5e02e4f93c5e5471d7434e8f4205d7241c
+  PASSED subset 2 / 1119 executed 2
+  /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-check/docs/.local_runtime/affected/run-17kqfrw4 ignored, worker tmp absent, verified cleanup
+broken-full before == after 1 porcelain rows 97ea6316dbc165aa493f10abca5ee564dd340a59dbb96a86f6f1da52c3f90be3
+  /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-check/replay/.local_runtime/parallel/run-256148u9 ignored, worker tmp absent, verified cleanup
+broken-selected before == after 1 porcelain rows 97ea6316dbc165aa493f10abca5ee564dd340a59dbb96a86f6f1da52c3f90be3
+  FAILED subset 33 / 1117 executed 33
+  /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-check/replay/.local_runtime/affected/run-pnkdno2c ignored, worker tmp absent, verified cleanup
+fixed-selected before == after 1 porcelain rows 97ea6316dbc165aa493f10abca5ee564dd340a59dbb96a86f6f1da52c3f90be3
+  PASSED subset 33 / 1117 executed 33
+  /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-check/replay/.local_runtime/affected/run-8akydesm ignored, worker tmp absent, verified cleanup
+fixed-full before == after 1 porcelain rows 97ea6316dbc165aa493f10abca5ee564dd340a59dbb96a86f6f1da52c3f90be3
+  /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-check/replay/.local_runtime/parallel/run-9wu_hb8i ignored, worker tmp absent, verified cleanup
+reverse before == after 1 porcelain rows 0d3d9137656423ffee49c5d09443c61ac646750f59f926a6aa5fcdb06c4e7d7c
+  PASSED full 1117 / 1117 executed 1117
+  /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-check/reverse/.local_runtime/affected/run-qx0wp8w9 ignored, worker tmp absent, verified cleanup
+native before == after 144 porcelain rows c41cbe55e7ee8b030fc764403200999d87ce0233d864e5c2c47e4e73bbeab498
+  PASSED full 1172 / 1172 executed 1172
+  /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/affected/run-6m76s8xl ignored, worker tmp absent, verified cleanup
+serial before == after 144 porcelain rows c41cbe55e7ee8b030fc764403200999d87ce0233d864e5c2c47e4e73bbeab498
+cold before == after 144 porcelain rows c41cbe55e7ee8b030fc764403200999d87ce0233d864e5c2c47e4e73bbeab498
+  /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/parallel/run-we4qtv08 ignored, worker tmp absent, verified cleanup
+warm before == after 144 porcelain rows c41cbe55e7ee8b030fc764403200999d87ce0233d864e5c2c47e4e73bbeab498
+  /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/parallel/run-x6iah6zd ignored, worker tmp absent, verified cleanup
+native content + mode sha256 unchanged 01811810a66def61ee4a9c1e234b9433a11182f45cf34e5722cbd642ee895937
+cold content + mode sha256 unchanged 01811810a66def61ee4a9c1e234b9433a11182f45cf34e5722cbd642ee895937
+warm content + mode sha256 unchanged 01811810a66def61ee4a9c1e234b9433a11182f45cf34e5722cbd642ee895937
+current checkout: serial start == cold start == warm end == pre-archive
+all original status rows retained 132
+pre-existing status sha256 9210e58c1fe003d8893bff835519f24828ca94ddd18fbf0dfcfb337eee8b71a4
+PASS

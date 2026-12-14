@@ -1,0 +1,271 @@
+{
+  "status": "FAILED",
+  "mode": "subset",
+  "base_ref": "HEAD",
+  "baseline": "e6fb2620f85d8e35bafddcaf4e20872ef1571e19",
+  "changed_paths": [
+    "backend/src/bwd/domains/workbench/facade.py"
+  ],
+  "excluded_paths": [],
+  "selected": 33,
+  "unselected": 1084,
+  "executed": 33,
+  "total": 1117,
+  "selected_ids": [
+    "tests/contracts/test_api_errors.py::test_error_contract[None-GET-/unknown-path-404]",
+    "tests/contracts/test_api_errors.py::test_error_contract[None-POST-/healthz-405]",
+    "tests/contracts/test_api_errors.py::test_error_contract[None-GET-/validate?number=secret-input-422]",
+    "tests/contracts/test_api_errors.py::test_error_contract[None-GET-/unexpected-500]",
+    "tests/contracts/test_api_errors.py::test_error_contract[acceptance-request-GET-/unknown-path-404]",
+    "tests/contracts/test_api_errors.py::test_error_contract[acceptance-request-POST-/healthz-405]",
+    "tests/contracts/test_api_errors.py::test_error_contract[acceptance-request-GET-/validate?number=secret-input-422]",
+    "tests/contracts/test_api_errors.py::test_error_contract[acceptance-request-GET-/unexpected-500]",
+    "tests/contracts/test_api_errors.py::test_explicit_5xx_http_exception_uses_generic_message",
+    "tests/contracts/test_api_errors.py::test_openapi_describes_error_envelope_and_request_header",
+    "tests/contracts/test_auth.py::test_trusted_identity_and_untrusted_filters",
+    "tests/contracts/test_auth.py::test_denies_unknown_user[headers0]",
+    "tests/contracts/test_auth.py::test_denies_unknown_user[headers1]",
+    "tests/integration/test_anti_03.py::test_anti_03",
+    "tests/kb/test_composition.py::test_05_reused_ready_is_the_base_for_the_next_partial_build",
+    "tests/kb/test_composition.py::test_05_concurrent_cached_pins_confirm_both_repository_updates",
+    "tests/kb/test_composition.py::test_05_first_partial_build_inherits_existing_ready_history_without_a_cursor",
+    "tests/kb/test_composition.py::test_legacy_ready_replays_but_current_admission_controls_reconfirmation",
+    "tests/kb/test_composition.py::test_seed_bootstraps_missing_cursor_from_admissible_history[valid-tip]",
+    "tests/kb/test_composition.py::test_seed_bootstraps_missing_cursor_from_admissible_history[invalid-tip]",
+    "tests/kb/test_composition.py::test_concurrent_seed_and_partial_build_preserve_the_confirmed_candidate",
+    "tests/kb/test_http.py::test_07_scoped_http_build_detail_edit_diff_and_stale_conflict",
+    "tests/kb/test_http.py::test_scoped_sanitized_promotion_stages_only_public_document",
+    "tests/kb/test_http.py::test_candidate_disable_rechecks_visibility_without_switching_a_release",
+    "tests/kb/test_lifecycle_search.py::test_active_switch_removes_from_all_tools_and_inline[flag0]",
+    "tests/kb/test_lifecycle_search.py::test_active_switch_removes_from_all_tools_and_inline[flag1]",
+    "tests/kb/test_lifecycle_search.py::test_human_reviewer_lifecycle_scoped_and_uncapped",
+    "tests/kb/test_seeded_tool_smoke.py::test_seeded_http_smoke",
+    "tests/ticket11c/test_graph.py::test_graph_visible_survivor_and_hidden_skill[ci-self-healing]",
+    "tests/ticket11c/test_graph.py::test_graph_visible_survivor_and_hidden_skill[other]",
+    "tests/ticket11c/test_graph.py::test_narrowed_caller_cannot_read_another_family_members_evidence[beta-core]",
+    "tests/ticket11c/test_graph.py::test_narrowed_caller_cannot_read_another_family_members_evidence[alpha-web]",
+    "tests/workbench/test_anti_03_replay.py::test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title"
+  ],
+  "reasons": {
+    "tests/integration/test_anti_03.py::test_anti_03": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.integration.test_anti_03",
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.integration.test_anti_03",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ],
+    "tests/kb/test_composition.py::test_05_reused_ready_is_the_base_for_the_next_partial_build": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_composition",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_composition"
+    ],
+    "tests/kb/test_composition.py::test_05_concurrent_cached_pins_confirm_both_repository_updates": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_composition",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_composition"
+    ],
+    "tests/kb/test_composition.py::test_05_first_partial_build_inherits_existing_ready_history_without_a_cursor": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_composition",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_composition"
+    ],
+    "tests/kb/test_composition.py::test_legacy_ready_replays_but_current_admission_controls_reconfirmation": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_composition",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_composition"
+    ],
+    "tests/kb/test_composition.py::test_seed_bootstraps_missing_cursor_from_admissible_history[valid-tip]": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_composition",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_composition"
+    ],
+    "tests/kb/test_composition.py::test_seed_bootstraps_missing_cursor_from_admissible_history[invalid-tip]": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_composition",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_composition"
+    ],
+    "tests/kb/test_composition.py::test_concurrent_seed_and_partial_build_preserve_the_confirmed_candidate": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_composition",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_composition"
+    ],
+    "tests/kb/test_http.py::test_07_scoped_http_build_detail_edit_diff_and_stale_conflict": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_http",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_http"
+    ],
+    "tests/kb/test_http.py::test_scoped_sanitized_promotion_stages_only_public_document": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_http",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_http"
+    ],
+    "tests/kb/test_http.py::test_candidate_disable_rechecks_visibility_without_switching_a_release": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_http",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_http"
+    ],
+    "tests/kb/test_lifecycle_search.py::test_active_switch_removes_from_all_tools_and_inline[flag0]": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_lifecycle_search",
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_lifecycle_search",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ],
+    "tests/kb/test_lifecycle_search.py::test_active_switch_removes_from_all_tools_and_inline[flag1]": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_lifecycle_search",
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_lifecycle_search",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ],
+    "tests/kb/test_lifecycle_search.py::test_human_reviewer_lifecycle_scoped_and_uncapped": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_lifecycle_search",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_lifecycle_search"
+    ],
+    "tests/kb/test_seeded_tool_smoke.py::test_seeded_http_smoke": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_seeded_tool_smoke",
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_seeded_tool_smoke",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ],
+    "tests/ticket11c/test_graph.py::test_graph_visible_survivor_and_hidden_skill[ci-self-healing]": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.ticket11c.test_graph",
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.ticket11c.test_graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ],
+    "tests/ticket11c/test_graph.py::test_graph_visible_survivor_and_hidden_skill[other]": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.ticket11c.test_graph",
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.ticket11c.test_graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ],
+    "tests/ticket11c/test_graph.py::test_narrowed_caller_cannot_read_another_family_members_evidence[beta-core]": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.ticket11c.test_graph",
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.ticket11c.test_graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ],
+    "tests/ticket11c/test_graph.py::test_narrowed_caller_cannot_read_another_family_members_evidence[alpha-web]": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.ticket11c.test_graph",
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.ticket11c.test_graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ],
+    "tests/workbench/test_anti_03_replay.py::test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.workbench.test_anti_03_replay",
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.workbench.test_anti_03_replay",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ],
+    "tests/contracts/test_auth.py::test_trusted_identity_and_untrusted_filters": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ],
+    "tests/contracts/test_auth.py::test_denies_unknown_user[headers0]": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ],
+    "tests/contracts/test_auth.py::test_denies_unknown_user[headers1]": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ],
+    "tests/contracts/test_api_errors.py::test_error_contract[None-GET-/unknown-path-404]": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ],
+    "tests/contracts/test_api_errors.py::test_error_contract[None-POST-/healthz-405]": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ],
+    "tests/contracts/test_api_errors.py::test_error_contract[None-GET-/validate?number=secret-input-422]": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ],
+    "tests/contracts/test_api_errors.py::test_error_contract[None-GET-/unexpected-500]": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ],
+    "tests/contracts/test_api_errors.py::test_error_contract[acceptance-request-GET-/unknown-path-404]": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ],
+    "tests/contracts/test_api_errors.py::test_error_contract[acceptance-request-POST-/healthz-405]": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ],
+    "tests/contracts/test_api_errors.py::test_error_contract[acceptance-request-GET-/validate?number=secret-input-422]": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ],
+    "tests/contracts/test_api_errors.py::test_error_contract[acceptance-request-GET-/unexpected-500]": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ],
+    "tests/contracts/test_api_errors.py::test_explicit_5xx_http_exception_uses_generic_message": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ],
+    "tests/contracts/test_api_errors.py::test_openapi_describes_error_envelope_and_request_header": [
+      "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph",
+      "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph"
+    ]
+  },
+  "changed_symbols": {
+    "backend/src/bwd/domains/workbench/facade.py": [
+      "pattern_titles"
+    ]
+  },
+  "chains": [
+    "base bwd.domains.workbench.facade:pattern_titles",
+    "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.integration.test_anti_03",
+    "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_composition",
+    "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_http",
+    "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_lifecycle_search",
+    "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_seeded_tool_smoke",
+    "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.ticket11c.test_graph",
+    "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.workbench.test_anti_03_replay",
+    "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:*",
+    "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> bwd.apps.api.kb:*",
+    "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> bwd.apps.api.kb:* -> bwd.apps.api.main:*",
+    "base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> bwd.apps.api.kb:* -> bwd.apps.api.main:* -> scripts.export_openapi:*",
+    "current bwd.domains.workbench.facade:pattern_titles",
+    "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.integration.test_anti_03",
+    "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_composition",
+    "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_http",
+    "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_lifecycle_search",
+    "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.kb.test_seeded_tool_smoke",
+    "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.ticket11c.test_graph",
+    "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools POST /api/v1/kb/tools/graph -> tests.workbench.test_anti_03_replay",
+    "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:*",
+    "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> bwd.apps.api.kb:*",
+    "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> bwd.apps.api.kb:* -> bwd.apps.api.main:*",
+    "current bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> bwd.apps.api.kb:* -> bwd.apps.api.main:* -> scripts.export_openapi:*"
+  ],
+  "fallback": [],
+  "outcomes": {
+    "tests/kb/test_composition.py::test_05_reused_ready_is_the_base_for_the_next_partial_build": "passed",
+    "tests/kb/test_composition.py::test_05_concurrent_cached_pins_confirm_both_repository_updates": "passed",
+    "tests/kb/test_composition.py::test_05_first_partial_build_inherits_existing_ready_history_without_a_cursor": "passed",
+    "tests/kb/test_composition.py::test_legacy_ready_replays_but_current_admission_controls_reconfirmation": "passed",
+    "tests/kb/test_composition.py::test_seed_bootstraps_missing_cursor_from_admissible_history[valid-tip]": "passed",
+    "tests/kb/test_composition.py::test_seed_bootstraps_missing_cursor_from_admissible_history[invalid-tip]": "passed",
+    "tests/kb/test_composition.py::test_concurrent_seed_and_partial_build_preserve_the_confirmed_candidate": "passed",
+    "tests/kb/test_seeded_tool_smoke.py::test_seeded_http_smoke": "passed",
+    "tests/kb/test_http.py::test_07_scoped_http_build_detail_edit_diff_and_stale_conflict": "passed",
+    "tests/kb/test_http.py::test_scoped_sanitized_promotion_stages_only_public_document": "passed",
+    "tests/kb/test_http.py::test_candidate_disable_rechecks_visibility_without_switching_a_release": "passed",
+    "tests/ticket11c/test_graph.py::test_graph_visible_survivor_and_hidden_skill[ci-self-healing]": "failed",
+    "tests/ticket11c/test_graph.py::test_graph_visible_survivor_and_hidden_skill[other]": "failed",
+    "tests/ticket11c/test_graph.py::test_narrowed_caller_cannot_read_another_family_members_evidence[beta-core]": "failed",
+    "tests/ticket11c/test_graph.py::test_narrowed_caller_cannot_read_another_family_members_evidence[alpha-web]": "failed",
+    "tests/contracts/test_api_errors.py::test_error_contract[None-GET-/unknown-path-404]": "passed",
+    "tests/contracts/test_api_errors.py::test_error_contract[None-POST-/healthz-405]": "passed",
+    "tests/contracts/test_api_errors.py::test_error_contract[None-GET-/validate?number=secret-input-422]": "passed",
+    "tests/contracts/test_api_errors.py::test_error_contract[None-GET-/unexpected-500]": "passed",
+    "tests/contracts/test_api_errors.py::test_error_contract[acceptance-request-GET-/unknown-path-404]": "passed",
+    "tests/contracts/test_api_errors.py::test_error_contract[acceptance-request-POST-/healthz-405]": "passed",
+    "tests/contracts/test_api_errors.py::test_error_contract[acceptance-request-GET-/validate?number=secret-input-422]": "passed",
+    "tests/contracts/test_api_errors.py::test_error_contract[acceptance-request-GET-/unexpected-500]": "passed",
+    "tests/contracts/test_api_errors.py::test_explicit_5xx_http_exception_uses_generic_message": "passed",
+    "tests/contracts/test_api_errors.py::test_openapi_describes_error_envelope_and_request_header": "passed",
+    "tests/contracts/test_auth.py::test_trusted_identity_and_untrusted_filters": "passed",
+    "tests/contracts/test_auth.py::test_denies_unknown_user[headers0]": "passed",
+    "tests/contracts/test_auth.py::test_denies_unknown_user[headers1]": "passed",
+    "tests/integration/test_anti_03.py::test_anti_03": "passed",
+    "tests/kb/test_lifecycle_search.py::test_active_switch_removes_from_all_tools_and_inline[flag0]": "passed",
+    "tests/kb/test_lifecycle_search.py::test_active_switch_removes_from_all_tools_and_inline[flag1]": "passed",
+    "tests/kb/test_lifecycle_search.py::test_human_reviewer_lifecycle_scoped_and_uncapped": "passed",
+    "tests/workbench/test_anti_03_replay.py::test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title": "failed"
+  },
+  "skip_reasons": {},
+  "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-check/replay/.local_runtime/affected/run-pnkdno2c/w4/report.json: tests/ticket11c/test_graph.py::test_graph_visible_survivor_and_hidden_skill[ci-self-healing] call: failed , exit=1, see pytest.log for cleanup\n/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-check/replay/.local_runtime/affected/run-pnkdno2c/w6/report.json: tests/workbench/test_anti_03_replay.py::test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title call: failed , exit=1, see pytest.log for cleanup",
+  "wall_seconds": 32.80359633300395
+}

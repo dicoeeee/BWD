@@ -1,0 +1,78 @@
+cd backend && uv run --locked pytest -q tests/affected/test_selection.py -k "reexport_also or dynamic_alias or registered_graph or reflection_in_owner or divergent"
+FF.FF                                                                    [100%]
+=================================== FAILURES ===================================
+____________________ test_module_reexport_also_used_locally ____________________
+
+repo = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-161/test_module_reexport_also_used0')
+
+    def test_module_reexport_also_used_locally(repo: Path) -> None:
+        put(SRC + "facade.py", "import bwd.core as api\ndef local(): return api.two()\n")
+        put(TESTS + "test_chain.py", "from bwd.facade import api\ndef test_three(): api.one()\n")
+        snapshot()
+        put(CORE, START.replace("1", "4"))
+>       assert CHAIN in pick(repo).ids
+E       AssertionError: assert 'tests/test_chain.py::test_three' in ['tests/test_direct.py::test_one']
+E        +  where ['tests/test_direct.py::test_one'] = Selection(ids=['tests/test_direct.py::test_one'], reasons=defaultdict(<class 'list'>, {'tests/test_direct.py::test_one...e', 'base bwd.core:one -> tests.test_direct:*', 'current bwd.core:one', 'current bwd.core:one -> tests.test_direct:*']).ids
+E        +    where Selection(ids=['tests/test_direct.py::test_one'], reasons=defaultdict(<class 'list'>, {'tests/test_direct.py::test_one...e', 'base bwd.core:one -> tests.test_direct:*', 'current bwd.core:one', 'current bwd.core:one -> tests.test_direct:*']) = pick(PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-161/test_module_reexport_also_used0'))
+
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_selection.py:218: AssertionError
+__________________ test_decorator_argument_and_dynamic_alias ___________________
+
+repo = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-161/test_decorator_argument_and_dy0')
+
+    def test_decorator_argument_and_dynamic_alias(repo: Path) -> None:
+        put(CORE, "from importlib import import_module as load\n" + START)
+        snapshot()
+        put(CORE, Path(CORE).read_text().replace("return 1", "return load(key).run()"))
+>       assert pick(repo).ids == IDS
+E       AssertionError: assert ['tests/test_...::test_three'] == ['tests/test_...y::test_four']
+E         
+E         At index 1 diff: 'tests/test_chain.py::test_three' != 'tests/test_other.py::test_two'
+E         Right contains 2 more items, first extra item: 'tests/test_chain.py::test_three'
+E         Use -v to get more diff
+
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_selection.py:225: AssertionError
+________________ test_new_registered_graph_consumer_discovered _________________
+
+repo = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-161/test_new_registered_graph_cons0')
+
+    def test_new_registered_graph_consumer_discovered(repo: Path) -> None:
+        from .rules import API, GRAPH
+    
+        route = API + "kb_tools.py"
+        put(route, "from bwd.core import one\ndef tools_router():\n"
+            "    @router.post('/tools/graph')\n    def graph(): return one()\n")
+        put(API + "kb.py", "from .kb_tools import tools_router\n")
+        put(API + "main.py", "from .kb import tools_router\n")
+        put(TESTS + "test_unrelated.py",
+            "from bwd.apps.api.main import create_app\nURL = '/api/v1/kb/tools/graph'\n")
+        snapshot()
+        put(CORE, START.replace("1", "3"))
+        result = select(inspect_diff(repo), IDS, {(route, GRAPH): ("tests/test_chain.py",)})
+>       assert UNRELATED in result.ids and OTHER not in result.ids
+E       AssertionError: assert ('tests/test_unrelated.py::test_four' in ['tests/test_direct.py::test_one', 'tests/test_chain.py::test_three'])
+E        +  where ['tests/test_direct.py::test_one', 'tests/test_chain.py::test_three'] = Selection(ids=['tests/test_direct.py::test_one', 'tests/test_chain.py::test_three'], reasons=defaultdict(<class 'list'...-> bwd.bridge:*', 'current bwd.core:one -> bwd.facade:exported -> bwd.bridge:api -> bwd.loop:* -> tests.test_chain:*']).ids
+
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_selection.py:253: AssertionError
+_______ test_reflection_in_owner_outside_edit_cannot_hide_local_callers ________
+
+repo = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-161/test_reflection_in_owner_outsi0')
+
+    def test_reflection_in_owner_outside_edit_cannot_hide_local_callers(repo: Path) -> None:
+        code = START.replace("return 2", "return globals()[key]()")
+        put(CORE, code)
+        snapshot()
+        put(CORE, code.replace("1", "4"))
+>       assert OTHER in pick(repo).ids
+E       AssertionError: assert 'tests/test_other.py::test_two' in ['tests/test_direct.py::test_one', 'tests/test_chain.py::test_three']
+E        +  where ['tests/test_direct.py::test_one', 'tests/test_chain.py::test_three'] = Selection(ids=['tests/test_direct.py::test_one', 'tests/test_chain.py::test_three'], reasons=defaultdict(<class 'list'...-> bwd.bridge:*', 'current bwd.core:one -> bwd.facade:exported -> bwd.bridge:api -> bwd.loop:* -> tests.test_chain:*']).ids
+E        +    where Selection(ids=['tests/test_direct.py::test_one', 'tests/test_chain.py::test_three'], reasons=defaultdict(<class 'list'...-> bwd.bridge:*', 'current bwd.core:one -> bwd.facade:exported -> bwd.bridge:api -> bwd.loop:* -> tests.test_chain:*']) = pick(PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-161/test_reflection_in_owner_outsi0'))
+
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_selection.py:261: AssertionError
+=========================== short test summary info ============================
+FAILED tests/affected/test_selection.py::test_module_reexport_also_used_locally
+FAILED tests/affected/test_selection.py::test_decorator_argument_and_dynamic_alias
+FAILED tests/affected/test_selection.py::test_new_registered_graph_consumer_discovered
+FAILED tests/affected/test_selection.py::test_reflection_in_owner_outside_edit_cannot_hide_local_callers
+4 failed, 1 passed, 36 deselected in 18.35s
+make: *** [test] Error 1

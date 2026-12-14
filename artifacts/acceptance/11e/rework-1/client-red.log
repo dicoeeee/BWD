@@ -1,0 +1,31 @@
+cd backend && uv run --locked pytest -q -vv --tb=short -p no:cacheprovider --basetemp=/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/client-red-tmp tests/affected/test_rework.py::test_only_proven_unrelated_helper_can_be_pruned
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/affected/test_rework.py::test_only_proven_unrelated_helper_can_be_pruned FAILED [100%]
+
+=================================== FAILURES ===================================
+_______________ test_only_proven_unrelated_helper_can_be_pruned ________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:327: in test_only_proven_unrelated_helper_can_be_pruned
+    assert plan.ids == wanted
+E   AssertionError: assert ['tests/test_...test_request'] == ['tests/test_...test_request']
+E     
+E     At index 1 diff: 'tests/test_unknown.py::test_request' != 'tests/test_mixed.py::test_title'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E           'tests/test_direct.py::test_type',
+E     -     'tests/test_mixed.py::test_title',...
+E     
+E     ...Full output truncated, use '-vv' to show
+=========================== short test summary info ============================
+FAILED tests/affected/test_rework.py::test_only_proven_unrelated_helper_can_be_pruned
+============================== 1 failed in 0.35s ===============================
+make: *** [test] Error 1
+real 2.30
+user 1.34
+sys 0.45

@@ -1,0 +1,36 @@
+cd backend && uv run --locked pytest -q -svv tests/affected
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 0 items / 2 errors
+
+==================================== ERRORS ====================================
+_______________ ERROR collecting tests/affected/test_command.py ________________
+ImportError while importing test module '/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_command.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/affected/test_command.py:9: in <module>
+    from .command import run
+E   ModuleNotFoundError: No module named 'affected.command'
+______________ ERROR collecting tests/affected/test_selection.py _______________
+ImportError while importing test module '/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_selection.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/affected/test_selection.py:8: in <module>
+    from .changes import inspect_diff
+E   ModuleNotFoundError: No module named 'affected.changes'
+=========================== short test summary info ============================
+ERROR tests/affected/test_command.py
+ERROR tests/affected/test_selection.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+============================== 2 errors in 0.11s ===============================
+make: *** [test] Error 2

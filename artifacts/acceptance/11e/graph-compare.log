@@ -1,0 +1,22 @@
+broken required 9 of 33 selected. Chain:
+base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph
+broken-selected 33 planned=selected=executed {'passed': 28, 'failed': 5} 32.92 s workers (id, s, nodes, failed) [('w1', 28.61, 7, 0), ('w2', 26.93, 1, 0), ('w3', 13.9, 3, 0), ('w4', 13.37, 4, 4), ('w5', 4.84, 10, 0), ('w6', 17.36, 8, 1)]
+    verified cleanup, 0 warnings, 0 missing, duplicate or unexpected executions
+broken-full 1117 planned=selected=executed {'passed': 1111, 'skipped': 1, 'failed': 5} 635.35 s workers (id, s, nodes, failed) [('w1', 605.27, 210, 0), ('w2', 618.2, 196, 0), ('w3', 632.2, 186, 4), ('w4', 607.48, 202, 1), ('w5', 617.71, 106, 0), ('w6', 630.95, 217, 0)]
+    verified cleanup, 0 warnings, 0 missing, duplicate or unexpected executions
+full failures == selected failures 5
+     tests/ticket11c/test_graph.py::test_graph_visible_survivor_and_hidden_skill[ci-self-healing]
+     tests/ticket11c/test_graph.py::test_graph_visible_survivor_and_hidden_skill[other]
+     tests/ticket11c/test_graph.py::test_narrowed_caller_cannot_read_another_family_members_evidence[alpha-web]
+     tests/ticket11c/test_graph.py::test_narrowed_caller_cannot_read_another_family_members_evidence[beta-core]
+     tests/workbench/test_anti_03_replay.py::test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title
+all selected outcomes identical; full-only skip: BWD_RUN_LIVE_ICODE_SMOKE=1
+fixed required 9 of 33 selected. Chain:
+base bwd.domains.workbench.facade:pattern_titles -> bwd.apps.api.kb_tools:* -> backend/src/bwd/apps/api/kb_tools.py POST /api/v1/kb/tools/graph
+fixed-selected 33 planned=selected=executed {'passed': 33} 23.95 s workers (id, s, nodes, failed) [('w1', 20.95, 7, 0), ('w2', 20.01, 1, 0), ('w3', 11.46, 3, 0), ('w4', 10.78, 4, 0), ('w5', 3.82, 10, 0), ('w6', 13.84, 8, 0)]
+    verified cleanup, 0 warnings, 0 missing, duplicate or unexpected executions
+fixed-full 1117 planned=selected=executed {'passed': 1116, 'skipped': 1} 329.02 s workers (id, s, nodes, failed) [('w1', 321.76, 210, 0), ('w2', 317.5, 196, 0), ('w3', 325.91, 186, 0), ('w4', 307.13, 202, 0), ('w5', 320.09, 106, 0), ('w6', 327.45, 217, 0)]
+    verified cleanup, 0 warnings, 0 missing, duplicate or unexpected executions
+full failures == selected failures 0
+all selected outcomes identical; full-only skip: BWD_RUN_LIVE_ICODE_SMOKE=1
+same membership before and after repair

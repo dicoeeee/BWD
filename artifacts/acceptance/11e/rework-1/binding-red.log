@@ -1,0 +1,37 @@
+cd backend && uv run --locked pytest -q -vv --tb=short -p no:cacheprovider --basetemp=/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11e-r1/binding-red-tmp tests/affected/test_rework.py::test_unknown_registration_without_literal
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 3 items
+
+tests/affected/test_rework.py::test_unknown_registration_without_literal[attach = getattr(app, verb)\nattach(handler)] FAILED [ 33%]
+tests/affected/test_rework.py::test_unknown_registration_without_literal[attach = router.post if flag else router.get\nattach(PATH, handler)] FAILED [ 66%]
+tests/affected/test_rework.py::test_unknown_registration_without_literal[getattr(app, verb)(handler)] FAILED [100%]
+
+=================================== FAILURES ===================================
+_ test_unknown_registration_without_literal[attach = getattr(app, verb)\nattach(handler)] _
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:345: in test_unknown_registration_without_literal
+    assert any("UNMAPPED_ENTRYPOINT" in r and WORKER in r and "handler" in r for r in plan.fallback)
+E   assert False
+E    +  where False = any(<generator object test_unknown_registration_without_literal.<locals>.<genexpr> at 0x10b79f9f0>)
+_ test_unknown_registration_without_literal[attach = router.post if flag else router.get\nattach(PATH, handler)] _
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:345: in test_unknown_registration_without_literal
+    assert any("UNMAPPED_ENTRYPOINT" in r and WORKER in r and "handler" in r for r in plan.fallback)
+E   assert False
+E    +  where False = any(<generator object test_unknown_registration_without_literal.<locals>.<genexpr> at 0x10b98a0c0>)
+____ test_unknown_registration_without_literal[getattr(app, verb)(handler)] ____
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:345: in test_unknown_registration_without_literal
+    assert any("UNMAPPED_ENTRYPOINT" in r and WORKER in r and "handler" in r for r in plan.fallback)
+E   assert False
+E    +  where False = any(<generator object test_unknown_registration_without_literal.<locals>.<genexpr> at 0x10b850e10>)
+=========================== short test summary info ============================
+FAILED tests/affected/test_rework.py::test_unknown_registration_without_literal[attach = getattr(app, verb)\nattach(handler)]
+FAILED tests/affected/test_rework.py::test_unknown_registration_without_literal[attach = router.post if flag else router.get\nattach(PATH, handler)]
+FAILED tests/affected/test_rework.py::test_unknown_registration_without_literal[getattr(app, verb)(handler)]
+============================== 3 failed in 0.77s ===============================
+make: *** [test] Error 1
+real 2.42
+user 1.36
+sys 0.58

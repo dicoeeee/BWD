@@ -1,0 +1,63 @@
+BWD 11e rework 1 · main e6fb2620f85d8e35bafddcaf4e20872ef1571e19
+Run from the repository root. Each label has a separate ignored directory or file prefix.
+All sh helpers, input patches, IDs, worker snapshots and checks are in evidence.zip.
+The commands record the run in sequence. Use a fresh output directory for a new run.
+No BWD index update or checkout. The test harness creates disposable fixture repositories.
+
+d=$PWD/.local_runtime/11e-r1
+export d
+git rev-parse HEAD > "$d/base"
+git status --porcelain=v1 --untracked-files=all > "$d/original"
+backend/.venv/bin/python -B "$d/check-files.py" > "$d/original.files"
+sh "$d/protect.sh" > "$d/start-guard.log"
+
+# test.sh captures status and file hashes around /usr/bin/time -p make "$@".
+# Expected nonzero red runs at their respective source revisions (test prefixes in worktree.log).
+sh "$d/test.sh" regression-red test PYTEST_ARGS="-svv --tb=short -p no:cacheprovider --basetemp=$d/regression-red-tmp tests/affected/test_rework.py"
+sh "$d/test.sh" extra-red test PYTEST_ARGS="-svv --tb=short -p no:cacheprovider --basetemp=$d/extra-red-tmp tests/affected/test_rework.py -k 'unknown_registration or mutated_plugin'"
+sh "$d/test.sh" client-red test PYTEST_ARGS="-vv --tb=short -p no:cacheprovider --basetemp=$d/client-red-tmp tests/affected/test_rework.py::test_only_proven_unrelated_helper_can_be_pruned"
+sh "$d/test.sh" binding-red test PYTEST_ARGS="-vv --tb=short -p no:cacheprovider --basetemp=$d/binding-red-tmp tests/affected/test_rework.py::test_unknown_registration_without_literal"
+
+# First implementation and timing trial (logs moved to attempt-1/ before final runs).
+sh "$d/setup-graph.sh" graph-fixture
+sh "$d/graph-check.sh" graph-fixture
+
+# Final verification after the additional client/entry regressions.
+sh "$d/test.sh" arch-check-final arch-check
+sh "$d/test.sh" collection test PYTEST_ARGS="--collect-only -p no:cacheprovider"
+sh "$d/setup-graph.sh" graph-final
+sh "$d/verify.sh"
+# verify.sh unsets pytest filters and executes graph-check.sh, targeted, serial, bench.sh in order.
+# The first two graph-check.sh commands must fail for the one injected case each.
+# In the isolated fixture, each time with a one-file diff:
+#   /usr/bin/time -p make test-affected   (dispatch.diff, then http.diff, then graph-ok.diff)
+# In the main checkout:
+#   /usr/bin/time -p make test PYTEST_ARGS="-svv --tb=short -p no:cacheprovider --basetemp=$d/targeted-tmp tests/affected tests/parallel_runner"
+#   export TMPDIR="$d" TMP="$d" TEMP="$d"    (serial subprocess only, for historical seed replay)
+#   /usr/bin/time -p make test PYTEST_ARGS="-vv -rs --durations=0 --durations-min=0 -p no:cacheprovider --basetemp=$d/serial-tmp"
+#   bench.sh preserves existing .local_runtime/parallel/times.json under $d/prior-timings.json.
+#   /usr/bin/time -p make test-parallel      (cold, no history)
+#   /usr/bin/time -p make test-parallel      (warm, exact SHA-256 match with cold/times.json)
+
+# Separate original review inputs in the isolated fixture, no parallel suite started here.
+# review-plans.py reads just the three data blocks in probe-source.sh, never executes it.
+(cd "$d/graph-final" && PYTHONPATH=backend/tests backend/.venv/bin/python -B "$d/review-plans.py" > "$d/review-plans.log")
+backend/.venv/bin/python -B "$d/probes.py"
+backend/.venv/bin/python -B "$d/impact-audit.py" > "$d/impact.log"
+git status --porcelain=v1 --untracked-files=all > "$d/pre-archive.status"
+backend/.venv/bin/python -B "$d/check-files.py" > "$d/pre-archive.files"
+backend/.venv/bin/python -B "$d/parity.py" > "$d/parity.log"
+backend/.venv/bin/python -B "$d/worktree-audit.py" > "$d/worktree.log"
+sh "$d/protect.sh" > "$d/protected-zero-diff.log"
+git diff --check
+# Recheck protected paths, source line counts, original edits and index after archiving.
+
+# First pair was verified for parity and cleanup before moving it. The cold run exceeded
+# 360 seconds. The resource extract in timing-1/resources.log omits unrelated processes.
+sh "$d/final-checks.sh"
+sh "$d/retain-trial.sh"
+sh "$d/resource-sample.sh" | tee "$d/pre-retry.log"
+# Same code, 6 workers, timing data preserved separately. A ps/uptime sample every 20 s.
+sh "$d/rebenchmark.sh"
+sh "$d/final-checks.sh"
+backend/.venv/bin/python -B "$d/timing-groups.py" timing-1/cold timing-1/warm cold warm > "$d/timing.log"
