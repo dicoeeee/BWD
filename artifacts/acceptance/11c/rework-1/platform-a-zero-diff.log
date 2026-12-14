@@ -1,0 +1,5 @@
+Base 7c6d0e7bb1abaac69e8be6f825622b5fc03f2b2d docs(tasks): add Ticket 11c hardening spec and align tickets 12/13/15 and contracts
+git diff --exit-code 7c6d0e7 -- backend/src/bwd/ports/platform_a.py
+git status --porcelain=v1 --untracked-files=all -- backend/src/bwd/ports/platform_a.py
+PASS | 0 tracked differences and 0 untracked paths
+e982886c8dd2a92f9ea4cc4709f9b29194a6255dcd174012fc5aaf29ce77d6f5  backend/src/bwd/ports/platform_a.py

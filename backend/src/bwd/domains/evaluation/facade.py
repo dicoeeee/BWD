@@ -1,7 +1,5 @@
 """Public interface for the two-DB evaluation orchestration boundary."""
 
-import hashlib
-import logging
 from collections.abc import Callable
 
 from sqlalchemy import Engine, Select, select
@@ -28,15 +26,12 @@ from bwd.ports.eval_service import (
 from bwd.ports.skill_harness import SkillPathCheck
 from bwd.ports.storage import ObjectStoragePort
 
-from ._internal import attempts, batches, findings, reconcile
-from ._internal.anti_fake_fix import diff_hits
+from ._internal import archive, attempts, batches, findings, reconcile
 from ._internal.findings import Finding, FindingReview
 from ._internal.manifests import BatchDetail, BatchInput, BatchManifest, BatchSubmit, PreviewRequest
 from ._internal.output_spec_validator import check_output_spec
 from ._internal.selection import select_samples
 from ._internal.tiered import Fence, sample_ref
-
-log = logging.getLogger(__name__)
 
 __all__ = [
     "check_output_spec",
@@ -195,33 +190,7 @@ class Evaluation:
             self.get_batch(batch_id)
 
     def scan_archived(self) -> None:
-        after = ""
-        while True:
-            with self._sessions() as db:
-                keys = collector.archived_task_ids(db, after)
-            if not keys:
-                return
-            for key in keys:
-                with self._sessions.begin() as db:
-                    for uri in collector.archived_diff_uris(db, key):
-                        try:
-                            data = self._storage.get_bytes(uri)
-                        except Exception as exc:
-                            log.warning(
-                                "Archive scan skipped an unreadable Diff (%s, object_ref=%s)",
-                                type(exc).__name__,
-                                hashlib.sha256(uri.encode()).hexdigest()[:16],
-                                extra={"healing_task_id": key},
-                            )
-                            continue
-                        hits = diff_hits(data.decode(errors="replace"))
-                        if hits:
-                            digest = hashlib.sha256(data).hexdigest()
-                            findings.record(
-                                db, FindingSourceType.HEALING_TASK, key, hits, digest, digest
-                            )
-                            collector.attach_rule_hit(db, key)
-            after = keys[-1]
+        archive.scan(self._sessions, self._storage)
 
 
 type SampleEligibility = Callable[[EvalSampleVersionRecord | SampleRouting], bool]

@@ -1356,7 +1356,7 @@ export interface components {
         BindingDefinition: {
             /**
              * Binding Id
-             * @description One URL path segment. The names resolve, bindings, . and .. are reserved.
+             * @description One URL path segment. Reserved names are resolve, bindings, all, . and ..
              */
             binding_id?: string;
             entry_scenario: components["schemas"]["EntryScenario"];
@@ -3179,7 +3179,7 @@ export interface components {
             skill_dir: string;
             /**
              * Skill Id
-             * @description One URL path segment. The names resolve, bindings, . and .. are reserved.
+             * @description One URL path segment. Reserved names are resolve, bindings, all, . and ..
              */
             skill_id: string;
             /** @default active */
@@ -7381,7 +7381,6 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description One URL path segment. The names resolve, bindings, . and .. are reserved. */
                 skill_id: string;
             };
             cookie?: never;
@@ -7464,7 +7463,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description One URL path segment. The names resolve, bindings, . and .. are reserved. */
+                /** @description One URL path segment. Reserved names are resolve, bindings, all, . and .. */
                 skill_id: string;
             };
             cookie?: never;
@@ -7551,7 +7550,6 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description One URL path segment. The names resolve, bindings, . and .. are reserved. */
                 skill_id: string;
             };
             cookie?: never;
@@ -7634,7 +7632,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description One URL path segment. The names resolve, bindings, . and .. are reserved. */
+                /** @description One URL path segment. Reserved names are resolve, bindings, all, . and .. */
                 skill_id: string;
             };
             cookie?: never;
@@ -7721,9 +7719,9 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description One URL path segment. The names resolve, bindings, . and .. are reserved. */
+                /** @description One URL path segment. Reserved names are resolve, bindings, all, . and .. */
                 skill_id: string;
-                /** @description One URL path segment. The names resolve, bindings, . and .. are reserved. */
+                /** @description One URL path segment. Reserved names are resolve, bindings, all, . and .. */
                 binding_id: string;
             };
             cookie?: never;

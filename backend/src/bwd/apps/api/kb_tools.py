@@ -47,7 +47,11 @@ def tools_router(
     def graph(body: kb.Neighbors, who: Identity) -> kb.Graph:
         result = tools().graph(who, body)
         patterns = [n for n in result.nodes if n.node_type == "problem_pattern"]
-        titles = pattern_titles(service().engine, [n.node_ref.split(":", 1)[1] for n in patterns])
+        titles = pattern_titles(
+            service().engine,
+            [n.node_ref.split(":", 1)[1] for n in patterns],
+            caller=kb.narrow(who, body.product, body.project),
+        )
         for n in patterns:
             n.title = titles.get(n.node_ref.split(":", 1)[1], n.title)
         return result

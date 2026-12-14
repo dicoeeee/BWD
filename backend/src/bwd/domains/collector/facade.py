@@ -1,8 +1,9 @@
 """Public interface of the collector domain."""
 
+from collections.abc import Iterator
 from datetime import UTC, datetime
 
-from sqlalchemy import Engine, Select, select
+from sqlalchemy import Engine, Select, select, text
 from sqlalchemy.orm import Session
 
 from bwd.kernel.auth import TrustedCallerIdentity
@@ -160,15 +161,36 @@ def lock_visible_task(db: Session, caller: TrustedCallerIdentity, task_id: str) 
     return db.scalar(stmt.with_for_update(read=True)) is not None
 
 
-def archived_task_ids(db: Session, after: str, limit: int = 200) -> list[str]:
-    return list(
-        db.scalars(
-            select(HealingTask.healing_task_id)
-            .where(HealingTask.healing_task_id > after)
-            .order_by(HealingTask.healing_task_id)
-            .limit(limit)
+def archive_frontier(db: Session) -> int:
+    # Never cross an open writer: it can still publish an earlier row version.
+    return int(db.execute(text("SELECT pg_snapshot_xmin(pg_current_snapshot())")).scalar_one())
+
+
+def archive_changes(db: Session, since: int) -> Iterator[tuple[str, list[int]]]:
+    # PG16 assigns xmin on every insert/update, including round-only corrections.
+    # Lift 32-bit xmin into the snapshot's 64-bit epoch before comparing watermarks.
+    # Version vectors distinguish out-of-order commits to different rounds of one task.
+    query = text("""
+        WITH versions AS (
+            SELECT healing_task_id, 0 AS part, xmin::text::bigint AS xid FROM healing_tasks
+            UNION ALL
+            SELECT healing_task_id, round_no, xmin::text::bigint FROM healing_rounds
+        ), horizon AS (
+            SELECT pg_snapshot_xmax(pg_current_snapshot())::text::bigint AS next_id
+        ), revisions AS (
+            SELECT healing_task_id, part,
+                   next_id - 1 - mod(next_id - 1 - xid + 4294967296, 4294967296) AS revision
+              FROM versions CROSS JOIN horizon
         )
-    )
+        SELECT healing_task_id, array_agg(revision ORDER BY part) AS revisions
+          FROM revisions
+         GROUP BY healing_task_id
+        HAVING max(revision) >= :since
+         ORDER BY max(revision), healing_task_id
+    """)
+    result = db.execute(query.execution_options(yield_per=200), {"since": since})
+    for row in result:
+        yield row.healing_task_id, row.revisions
 
 
 def archived_diff_uris(db: Session, key: str) -> set[str]:
@@ -186,5 +208,10 @@ def archived_diff_uris(db: Session, key: str) -> set[str]:
     return uris
 
 
-def attach_rule_hit(db: Session, key: str) -> None:
-    Collector._apply_validation(db.get_one(HealingTask, key), rule_hit=True, manifest_error=False)
+def attach_rule_hit(db: Session, key: str) -> int | None:
+    task = db.get_one(HealingTask, key)
+    Collector._apply_validation(task, rule_hit=True, manifest_error=False)
+    if not db.is_modified(task):
+        return None
+    db.flush()
+    return int(db.execute(text("SELECT pg_current_xact_id()")).scalar_one())

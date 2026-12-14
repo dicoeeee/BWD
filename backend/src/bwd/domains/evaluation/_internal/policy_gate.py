@@ -59,6 +59,7 @@ def coverage(
     policy: FrozenPolicy,
     runs: list[EvalRunStatusResponse],
     reasons: Reasons,
+    uncertain_entries: set[str],
 ) -> dict[str, Any]:
     members = {s.sample_id: s for s in manifest.frozen_samples}
     passes: Counter[str] = Counter()
@@ -83,7 +84,9 @@ def coverage(
     missing = [e.value for e in entries if not passes[e]]
     if manifest.is_standard_release:
         for entry in missing:
-            reasons.add(GateStatus.BLOCK, "NO_PASSING_ENTRY", entry)
+            # Distinguish a missing KB binding from a demonstrated capability failure.
+            severity = GateStatus.INCONCLUSIVE if entry in uncertain_entries else GateStatus.BLOCK
+            reasons.add(severity, "NO_PASSING_ENTRY", entry)
     by_tier = {}
     for tier, refs in (
         ("generic", policy.required_generic_p0_refs),

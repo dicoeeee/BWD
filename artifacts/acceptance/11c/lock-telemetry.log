@@ -1,0 +1,20 @@
+make test PYTEST_ARGS='tests/ticket11c/test_operations.py -k slow_lock -W error -vv --log-cli-level=WARNING --log-cli-format="%(message)s lock_name=%(lock_name)s wait_ms=%(wait_ms)s hold_ms=%(hold_ms)s threshold_ms=%(threshold_ms)s"'
+cd backend && uv run --locked pytest -q tests/ticket11c/test_operations.py -k slow_lock -W error -vv --log-cli-level=WARNING --log-cli-format="%(message)s lock_name=%(lock_name)s wait_ms=%(wait_ms)s hold_ms=%(hold_ms)s threshold_ms=%(threshold_ms)s"
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 9 items / 7 deselected / 2 selected
+
+tests/ticket11c/test_operations.py::test_slow_lock_timing_survives_flush_and_rollback[True] 
+-------------------------------- live log call ---------------------------------
+Slow WORKBENCH_LOCK lock_name=bwd:workbench wait_ms=10.787 hold_ms=33.689 threshold_ms=1
+PASSED                                                                   [ 50%]
+tests/ticket11c/test_operations.py::test_slow_lock_timing_survives_flush_and_rollback[False] 
+-------------------------------- live log call ---------------------------------
+Slow WORKBENCH_LOCK lock_name=bwd:workbench wait_ms=8.914 hold_ms=27.922 threshold_ms=1
+PASSED                                                                   [100%]
+
+======================= 2 passed, 7 deselected in 0.36s ========================

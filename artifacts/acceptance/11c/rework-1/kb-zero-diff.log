@@ -1,0 +1,24 @@
+Base 7c6d0e7bb1abaac69e8be6f825622b5fc03f2b2d docs(tasks): add Ticket 11c hardening spec and align tickets 12/13/15 and contracts
+git diff --exit-code 7c6d0e7 -- backend/src/bwd/domains/kb
+git status --porcelain=v1 --untracked-files=all -- backend/src/bwd/domains/kb
+PASS | 0 tracked differences and 0 untracked paths
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  backend/src/bwd/domains/kb/__init__.py
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  backend/src/bwd/domains/kb/_internal/__init__.py
+013122ac3639870ce7547c31c5d90fd25793a274a42d85ba2f766b2d4f08b0c0  backend/src/bwd/domains/kb/_internal/budget.py
+8b75aa42a4989e92e6e5b7c20a48d39e44cedc68e1c2d44574f2c9d7717fb306  backend/src/bwd/domains/kb/_internal/ci_validator.py
+e37a7961be546c7d6713a958562b078e0912789b5aedf4e29bcf4809a0f66e65  backend/src/bwd/domains/kb/_internal/documents.py
+653a540b76fc21ef2a0a19581a95d0aa24eeea2680e98b8207a670c498e62056  backend/src/bwd/domains/kb/_internal/embedding.py
+456795fbce3c8879e0ae6b1027ed780f149a545c9b11236a6758a8598700e3b2  backend/src/bwd/domains/kb/_internal/files.py
+9ea1f39f7a7c55401c076af6799fec0cb292f6767e044afa662dd2e853708846  backend/src/bwd/domains/kb/_internal/frontmatter.py
+2bce3fdfc50c36d2127ad983dc7a8923d18ea30c2efee53bd48e51b90eed5d2d  backend/src/bwd/domains/kb/_internal/graph_query.py
+ce7a48c958cb3284980a032ade309b348c943ab89686544c2f83c277eb6ccac2  backend/src/bwd/domains/kb/_internal/indexer.py
+c87591046dca940527d5df7f2d9fe9c2de70402d729dd329419bcaff814c80aa  backend/src/bwd/domains/kb/_internal/items.py
+f484d1ed87f2142db85405430e0a42a9a650287fd3bdb2ad46cfadd51c310a98  backend/src/bwd/domains/kb/_internal/migration_git.py
+da56b233b65778feeb4b4addae9975e0ee576b9a4a65189586ce7229c0de4d8a  backend/src/bwd/domains/kb/_internal/migration_types.py
+5746cea644ca5a67279f468e8f36f55b476128e74d600b7f9bbfc7bce2aa1eae  backend/src/bwd/domains/kb/_internal/migrations.py
+45357c712238f2b5fd23c00c2c2b1e9e9b60fb20ae685e0116ab0de8737c656e  backend/src/bwd/domains/kb/_internal/reranker.py
+8c2ea49febe479c250f5e863e7cbc4b8fe567ea4f747dd15b82159a99a575964  backend/src/bwd/domains/kb/_internal/search.py
+f59b550c02d796bfa8f7e9ba9e5fcb842fa3396f2dbec118e5eddc7d638ada16  backend/src/bwd/domains/kb/_internal/tool_types.py
+3b6a63db37e33232e73925eb804ad9b607ae45884fbfc0ddcaeda110c9e04496  backend/src/bwd/domains/kb/_internal/tools.py
+84466d9c664c38f3c4d3ede05b2a3c6b7512a08b6e7fc4553a4a71538bd1f6b9  backend/src/bwd/domains/kb/_internal/views.py
+a74e5ea5ab46c57eee2f29785dd755173d356b9603105abb58548692c9ca3517  backend/src/bwd/domains/kb/facade.py

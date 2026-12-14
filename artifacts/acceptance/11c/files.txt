@@ -1,0 +1,48 @@
+11c working tree vs main@7c6d0e7. M = modified, ?? = untracked. No staging or commit.
+
+ M .env.example
+ M backend/src/bwd/apps/api/kb_tools.py
+ M backend/src/bwd/apps/api/skills.py
+ M backend/src/bwd/apps/bootstrap.py
+ M backend/src/bwd/domains/collector/_internal/ingest.py
+ M backend/src/bwd/domains/collector/facade.py
+ M backend/src/bwd/domains/evaluation/_internal/attempts.py
+ M backend/src/bwd/domains/evaluation/_internal/policy_gate.py
+ M backend/src/bwd/domains/evaluation/_internal/reconcile.py
+ M backend/src/bwd/domains/evaluation/facade.py
+ M backend/src/bwd/domains/workbench/_internal/facts.py
+ M backend/src/bwd/domains/workbench/_internal/proposals.py
+ M backend/src/bwd/domains/workbench/_internal/weekly.py
+ M backend/src/bwd/domains/workbench/facade.py
+ M backend/src/bwd/kernel/logging.py
+ M backend/src/bwd/kernel/settings.py
+ M backend/src/bwd/kernel/skills.py
+ M backend/tests/workbench/test_anti_03_replay.py
+ M contracts/api.md
+ M contracts/api/openapi.json
+ M contracts/ports.md
+ M tasks/11c-pre-release-cross-module-hardening.md
+ M tasks/STATUS.md
+ M web/src/api/schema.d.ts
+?? backend/src/bwd/domains/evaluation/_internal/archive.py
+?? backend/tests/ticket11c/test_collector.py
+?? backend/tests/ticket11c/test_graph.py
+?? backend/tests/ticket11c/test_operations.py
+?? backend/tests/ticket11c/test_snapshot.py
+
+Acceptance evidence
+?? artifacts/acceptance/11c/README.md
+?? artifacts/acceptance/11c/arch-check.log
+?? artifacts/acceptance/11c/files.txt
+?? artifacts/acceptance/11c/kb-zero-diff.log
+?? artifacts/acceptance/11c/lock-telemetry.log
+?? artifacts/acceptance/11c/openapi.log
+?? artifacts/acceptance/11c/platform-a-zero-diff.log
+?? artifacts/acceptance/11c/red.log
+?? artifacts/acceptance/11c/regressions.log
+?? artifacts/acceptance/11c/release-zero-diff.log
+?? artifacts/acceptance/11c/schema-zero-diff.log
+?? artifacts/acceptance/11c/source-lines.log
+?? artifacts/acceptance/11c/targeted.log
+?? artifacts/acceptance/11c/test.log
+?? artifacts/acceptance/11c/web-verify.log

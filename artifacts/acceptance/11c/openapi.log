@@ -1,0 +1,34 @@
+make openapi
+pnpm --dir web install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 321ms using pnpm v10.33.0
+cd backend && uv run --locked python ../scripts/export_openapi.py
+contracts/api/openapi.json
+pnpm --dir web openapi
+
+> bwd-web@0.1.0 openapi /Users/zhujiayi/personal/01_program/02_innersource/BWD/web
+> openapi-typescript ../contracts/api/openapi.json -o src/api/schema.d.ts
+
+✨ openapi-typescript 7.10.1
+🚀 ../contracts/api/openapi.json → src/api/schema.d.ts [128.4ms]
+make openapi
+pnpm --dir web install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 273ms using pnpm v10.33.0
+cd backend && uv run --locked python ../scripts/export_openapi.py
+contracts/api/openapi.json
+pnpm --dir web openapi
+
+> bwd-web@0.1.0 openapi /Users/zhujiayi/personal/01_program/02_innersource/BWD/web
+> openapi-typescript ../contracts/api/openapi.json -o src/api/schema.d.ts
+
+✨ openapi-typescript 7.10.1
+🚀 ../contracts/api/openapi.json → src/api/schema.d.ts [138.9ms]
+
+Two consecutive exports, SHA-256 identical (2/2)
+e6fb98f14203669da5d8230da438ae2b45cd105e116747c7751f907a4b39101e  contracts/api/openapi.json
+c6de1186fe497a581e120425a2abcfa54abd6c608dfef2a6bf11b1c4a0d49c97  web/src/api/schema.d.ts

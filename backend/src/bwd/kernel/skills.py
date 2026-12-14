@@ -18,7 +18,7 @@ SKILL_REGISTRY_LOCK = "bwd:skill_registry"
 Key = Annotated[str, Field(min_length=1, pattern=r"\S")]
 AccessScope = Annotated[str, AfterValidator(validate_access_scope)]
 LEVELS = tuple(BindingLevel)
-_RESERVED_SEGMENTS = (".", "..", "resolve", "bindings")
+_RESERVED_SEGMENTS = (".", "..", "resolve", "bindings", "all")
 
 
 def addressable_id(value: str) -> str:
@@ -32,7 +32,7 @@ RegistryId = Annotated[
     Field(
         min_length=1,
         pattern=r"^[^\s/\\?#%\x00-\x1f\x7f-\x9f]+$",
-        description="One URL path segment. The names resolve, bindings, . and .. are reserved.",
+        description="One URL path segment. Reserved names are resolve, bindings, all, . and ..",
         json_schema_extra={"not": {"enum": list(_RESERVED_SEGMENTS)}},
     ),
     AfterValidator(addressable_id),
@@ -148,6 +148,18 @@ class BindingConfig(BindingPatch):
     def coordinates(self) -> tuple[str | None, ...]:
         return self.product_id, self.project_id, self.repo_id
 
+    def covers(
+        self,
+        entry: EntryScenario,
+        product_id: str | None,
+        project_id: str | None,
+        repo_id: str | None,
+    ) -> bool:
+        coords = (product_id, project_id, repo_id)
+        return self.entry_scenario == entry and all(
+            want is None or want == got for want, got in zip(self.coordinates, coords, strict=True)
+        )
+
     def within(self, scope: str) -> bool:
         if scope == "internal-public":
             return True
@@ -184,16 +196,11 @@ def match_binding(
     project_id: str | None,
     repo_id: str | None,
 ) -> BindingView | None:
-    coords = (product_id, project_id, repo_id)
     return max(
         (
             b
             for b in bindings
-            if b.status == "active"
-            and b.entry_scenario == entry
-            and all(
-                want is None or want == got for want, got in zip(b.coordinates, coords, strict=True)
-            )
+            if b.status == "active" and b.covers(entry, product_id, project_id, repo_id)
         ),
         key=lambda b: LEVELS.index(b.scope_level),
         default=None,

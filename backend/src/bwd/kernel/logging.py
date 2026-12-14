@@ -20,6 +20,9 @@ class JsonFormatter(logging.Formatter):
         for key in ("healing_task_id", "batch_run_id", "snapshot_id", "release_id"):
             if value := getattr(record, key, None):
                 data[key] = value
+        for key in ("lock_name", "wait_ms", "hold_ms", "threshold_ms"):
+            if (value := getattr(record, key, None)) is not None:
+                data[key] = value
         if record.exc_info:
             data["exception"] = self.formatException(record.exc_info)
         return json.dumps(data, ensure_ascii=False)

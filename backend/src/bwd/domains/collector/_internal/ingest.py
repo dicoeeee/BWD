@@ -5,7 +5,7 @@ import json
 from datetime import UTC, datetime
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from bwd.kernel import skill_queries
@@ -19,7 +19,7 @@ from bwd.kernel.models.collector import (
     RoundAttempt,
     RoundClassification,
 )
-from bwd.kernel.skills import match_binding
+from bwd.kernel.skills import SKILL_REGISTRY_LOCK, match_binding
 from bwd.ports.ba import BaPlatformPort, BaRound, BaTaskBundle
 from bwd.ports.storage import ObjectStoragePort
 
@@ -174,7 +174,14 @@ def _save_round(db: Session, archive: Archive, task: HealingTask, item: BaRound)
         _save_attempts(db, item.invocation_id, attempts)
 
 
-def _resolve_skill(db: Session, storage: ObjectStoragePort, bundle: BaTaskBundle) -> dict[str, str]:
+def _execution_utc(stamp: datetime) -> datetime:
+    # Legacy BA timestamps without offsets denote UTC, regardless of host or DB timezone.
+    return stamp.replace(tzinfo=UTC) if stamp.utcoffset() is None else stamp.astimezone(UTC)
+
+
+def _resolve_skill(
+    db: Session, storage: ObjectStoragePort, bundle: BaTaskBundle, ref_ts: datetime
+) -> dict[str, str]:
     if bundle.skill_id is not None:
         try:
             skill_queries.skill(db, bundle.skill_id)
@@ -183,13 +190,15 @@ def _resolve_skill(db: Session, storage: ObjectStoragePort, bundle: BaTaskBundle
         return dict(skill_id=bundle.skill_id, skill_resolution_source="ba_explicit")
 
     task = bundle.task
-    binding = match_binding(
-        skill_queries.bindings(db),
-        task.entry_scenario,
-        task.product_id,
-        task.project_id,
-        task.repo_id,
-    )
+    db.execute(select(func.pg_advisory_xact_lock_shared(func.hashtext(SKILL_REGISTRY_LOCK))))
+    bindings = skill_queries.bindings(db, active=False)
+    scope = (task.entry_scenario, task.product_id, task.project_id, task.repo_id)
+    if any(ref_ts < b.updated_at <= task.ba_updated_at and b.covers(*scope) for b in bindings):
+        raise ConflictError(
+            f"Binding changed after execution of {task.healing_task_id}. "
+            "BA must supply the execution-time skill_id"
+        )
+    binding = match_binding(bindings, *scope)
     if binding is None:
         raise ConflictError(
             f"No Skill binding for BA task {task.healing_task_id} on {task.entry_scenario}"
@@ -218,6 +227,8 @@ def save_bundle(
             return
 
     archive = Archive(ba, storage, key)
+    started = _execution_utc(task.task_started_at)
+    finished = _execution_utc(task.task_finished_at) if task.task_finished_at else None
     fp = task.repro_env_meta.expected_failure_fingerprint if task.repro_env_meta else ""
     values = task.model_dump(mode="json")
     values.update(
@@ -225,8 +236,8 @@ def save_bundle(
             task.product_id, key, task.repo_id, task.mr_iid, " ".join(fp.split())
         ),
         ba_updated_at=task.ba_updated_at,
-        task_started_at=task.task_started_at,
-        task_finished_at=task.task_finished_at,
+        task_started_at=started,
+        task_finished_at=finished,
     )
     if task.repo_id and task.mr_iid:
         values["mr_ref"] = f"{task.repo_id}!{task.mr_iid}"
@@ -241,7 +252,8 @@ def save_bundle(
     )
     event = db.get(MrBackfillEvent, key) if row is not None else None
     if row is None:
-        row = HealingTask(**values, **_resolve_skill(db, storage, bundle))
+        route = _resolve_skill(db, storage, bundle, finished or started)
+        row = HealingTask(**values, **route)
         db.add(row)
     else:
         if event and (event.repo_id, event.mr_iid) != (task.repo_id, task.mr_iid):

@@ -1368,14 +1368,15 @@
         "additionalProperties": false,
         "properties": {
           "binding_id": {
-            "description": "One URL path segment. The names resolve, bindings, . and .. are reserved.",
+            "description": "One URL path segment. Reserved names are resolve, bindings, all, . and ..",
             "minLength": 1,
             "not": {
               "enum": [
                 ".",
                 "..",
                 "resolve",
-                "bindings"
+                "bindings",
+                "all"
               ]
             },
             "pattern": "^[^\\s/\\\\?#%\\x00-\\x1f\\x7f-\\x9f]+$",
@@ -7139,14 +7140,15 @@
             "type": "string"
           },
           "skill_id": {
-            "description": "One URL path segment. The names resolve, bindings, . and .. are reserved.",
+            "description": "One URL path segment. Reserved names are resolve, bindings, all, . and ..",
             "minLength": 1,
             "not": {
               "enum": [
                 ".",
                 "..",
                 "resolve",
-                "bindings"
+                "bindings",
+                "all"
               ]
             },
             "pattern": "^[^\\s/\\\\?#%\\x00-\\x1f\\x7f-\\x9f]+$",
@@ -15342,22 +15344,10 @@
         "operationId": "detail_api_v1_skills__skill_id__get",
         "parameters": [
           {
-            "description": "One URL path segment. The names resolve, bindings, . and .. are reserved.",
             "in": "path",
             "name": "skill_id",
             "required": true,
             "schema": {
-              "description": "One URL path segment. The names resolve, bindings, . and .. are reserved.",
-              "minLength": 1,
-              "not": {
-                "enum": [
-                  ".",
-                  "..",
-                  "resolve",
-                  "bindings"
-                ]
-              },
-              "pattern": "^[^\\s/\\\\?#%\\x00-\\x1f\\x7f-\\x9f]+$",
               "title": "Skill Id",
               "type": "string"
             }
@@ -15489,19 +15479,20 @@
         "operationId": "update_api_v1_skills__skill_id__patch",
         "parameters": [
           {
-            "description": "One URL path segment. The names resolve, bindings, . and .. are reserved.",
+            "description": "One URL path segment. Reserved names are resolve, bindings, all, . and ..",
             "in": "path",
             "name": "skill_id",
             "required": true,
             "schema": {
-              "description": "One URL path segment. The names resolve, bindings, . and .. are reserved.",
+              "description": "One URL path segment. Reserved names are resolve, bindings, all, . and ..",
               "minLength": 1,
               "not": {
                 "enum": [
                   ".",
                   "..",
                   "resolve",
-                  "bindings"
+                  "bindings",
+                  "all"
                 ]
               },
               "pattern": "^[^\\s/\\\\?#%\\x00-\\x1f\\x7f-\\x9f]+$",
@@ -15648,22 +15639,10 @@
         "operationId": "bindings_api_v1_skills__skill_id__bindings_get",
         "parameters": [
           {
-            "description": "One URL path segment. The names resolve, bindings, . and .. are reserved.",
             "in": "path",
             "name": "skill_id",
             "required": true,
             "schema": {
-              "description": "One URL path segment. The names resolve, bindings, . and .. are reserved.",
-              "minLength": 1,
-              "not": {
-                "enum": [
-                  ".",
-                  "..",
-                  "resolve",
-                  "bindings"
-                ]
-              },
-              "pattern": "^[^\\s/\\\\?#%\\x00-\\x1f\\x7f-\\x9f]+$",
               "title": "Skill Id",
               "type": "string"
             }
@@ -15799,19 +15778,20 @@
         "operationId": "create_binding_api_v1_skills__skill_id__bindings_post",
         "parameters": [
           {
-            "description": "One URL path segment. The names resolve, bindings, . and .. are reserved.",
+            "description": "One URL path segment. Reserved names are resolve, bindings, all, . and ..",
             "in": "path",
             "name": "skill_id",
             "required": true,
             "schema": {
-              "description": "One URL path segment. The names resolve, bindings, . and .. are reserved.",
+              "description": "One URL path segment. Reserved names are resolve, bindings, all, . and ..",
               "minLength": 1,
               "not": {
                 "enum": [
                   ".",
                   "..",
                   "resolve",
-                  "bindings"
+                  "bindings",
+                  "all"
                 ]
               },
               "pattern": "^[^\\s/\\\\?#%\\x00-\\x1f\\x7f-\\x9f]+$",
@@ -15958,19 +15938,20 @@
         "operationId": "update_binding_api_v1_skills__skill_id__bindings__binding_id__patch",
         "parameters": [
           {
-            "description": "One URL path segment. The names resolve, bindings, . and .. are reserved.",
+            "description": "One URL path segment. Reserved names are resolve, bindings, all, . and ..",
             "in": "path",
             "name": "skill_id",
             "required": true,
             "schema": {
-              "description": "One URL path segment. The names resolve, bindings, . and .. are reserved.",
+              "description": "One URL path segment. Reserved names are resolve, bindings, all, . and ..",
               "minLength": 1,
               "not": {
                 "enum": [
                   ".",
                   "..",
                   "resolve",
-                  "bindings"
+                  "bindings",
+                  "all"
                 ]
               },
               "pattern": "^[^\\s/\\\\?#%\\x00-\\x1f\\x7f-\\x9f]+$",
@@ -15979,19 +15960,20 @@
             }
           },
           {
-            "description": "One URL path segment. The names resolve, bindings, . and .. are reserved.",
+            "description": "One URL path segment. Reserved names are resolve, bindings, all, . and ..",
             "in": "path",
             "name": "binding_id",
             "required": true,
             "schema": {
-              "description": "One URL path segment. The names resolve, bindings, . and .. are reserved.",
+              "description": "One URL path segment. Reserved names are resolve, bindings, all, . and ..",
               "minLength": 1,
               "not": {
                 "enum": [
                   ".",
                   "..",
                   "resolve",
-                  "bindings"
+                  "bindings",
+                  "all"
                 ]
               },
               "pattern": "^[^\\s/\\\\?#%\\x00-\\x1f\\x7f-\\x9f]+$",

@@ -135,6 +135,7 @@ def build_workbench(settings: Settings, *, engine: Engine | None = None) -> Work
         build_agent(settings),
         build_storage(settings),
         observation_weeks=settings.pattern_observation_weeks,
+        settings=settings,
         drop_ratio=settings.pattern_drop_ratio,
         rebound_ratio=settings.pattern_rebound_ratio,
     )

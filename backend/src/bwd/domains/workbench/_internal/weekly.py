@@ -11,7 +11,8 @@ from sqlalchemy.orm import Session
 from bwd.domains.collector.facade import AttributionView, lock_visible_task
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.errors import ConflictError, NotFoundError
-from bwd.kernel.models import AttributionCard, HealingTask
+from bwd.kernel.models import AttributionCard, HealingTask, Skill
+from bwd.kernel.settings import Settings
 from bwd.kernel.skills import DEFAULT_SKILL
 
 from . import facts, patterns
@@ -31,53 +32,115 @@ from .views import (
     monday,
 )
 
-AUDIT_CAP = 20
 
-
-def sample(db: Session, rows: list[Facts], week: str) -> None:
-    if not rows:
-        return
-    used = (
-        db.scalar(
-            select(func.count())
-            .select_from(AttributionCard)
-            .where(
-                AttributionCard.sampled_for_audit_week == week,
-                AttributionCard.healing_task_id.in_(
-                    facts.scoped_tasks(skill_id=rows[0].task.skill_id)
-                ),
+def _priority(f: Facts, c: AttributionCard) -> int:
+    risk = (
+        patterns.safety(f)
+        or "FAKE_FIX_RULE_TRIGGERED" in f.task.signal_tags
+        or c.disposition_verdict == "compliance_violation"
+        or bool(
+            {"security", "policy", "manifest", "compliance"}.intersection(
+                f.category.casefold().split("/")
             )
         )
-        or 0
+        or c.improvement_target.get("layer") in ("enterprise_policy", "enterprise_output")
     )
+    return 0 if risk else 1 if c.confidence == "low" else 2
+
+
+def _order(week: str, f: Facts) -> str:
+    return hashlib.sha256(f"{week}:{f.key}".encode()).hexdigest()
+
+
+def _global_sample(db: Session, week: str, cap: int) -> None:
+    # Skills finish in separate transactions. Recompute ungraded slots under WORKBENCH_LOCK
+    # so a later Skill gets its turn regardless of worker order. Never move reviewed cards.
+    start = monday(week)
+    ids = (
+        select(HealingTask.healing_task_id)
+        .join(Skill)
+        .join(AttributionCard, AttributionCard.healing_task_id == HealingTask.healing_task_id)
+        .where(
+            Skill.status == "active",
+            HealingTask.task_started_at >= start,
+            HealingTask.task_started_at < start + patterns.WEEK,
+            AttributionCard.human_audit_accurate.is_(None),
+        )
+    )
+    # Archived and graded samples still consume their existing weekly slots.
+    pinned = Counter(
+        db.scalars(
+            select(HealingTask.skill_id)
+            .join(AttributionCard)
+            .where(AttributionCard.sampled_for_audit_week == week)
+        )
+    )
+    pools: dict[str, list[tuple[int, str, AttributionCard]]] = defaultdict(list)
+    for f in facts.load(db, ids):
+        c = f.card
+        if c is None or c.sampled_for_audit_week not in (None, week):
+            continue
+        if c.sampled_for_audit_week == week:
+            pinned[f.task.skill_id] -= 1
+            c.sampled_for_audit_week = None
+        if not f.excluded:
+            pools[f.task.skill_id].append((_priority(f, c), _order(week, f), c))
+    slots = max(cap - sum(pinned.values()), 0)
+    ranked = [
+        (turn, priority, skill, card)
+        for skill, pool in pools.items()
+        for turn, (priority, _, card) in enumerate(sorted(pool), start=pinned[skill])
+    ]
+    for _, _, _, card in sorted(ranked)[:slots]:
+        card.sampled_for_audit_week = week
+
+
+def sample(db: Session, rows: list[Facts], week: str, settings: Settings) -> None:
+    cap = settings.weekly_audit_cap
+    if settings.weekly_audit_cap_mode == "global":
+        _global_sample(db, week, cap)
+        return
+    if not rows:
+        return
+    skill_id = rows[0].task.skill_id
+    status = select(Skill.status).where(Skill.skill_id == skill_id).with_for_update(read=True)
+    if db.scalar(status) != "active":
+        return
+    sampled = select(AttributionCard.healing_task_id).where(
+        AttributionCard.sampled_for_audit_week == week,
+        AttributionCard.healing_task_id.in_(facts.scoped_tasks(skill_id=skill_id)),
+    )
+    used = db.scalar(select(func.count()).select_from(sampled.subquery())) or 0
+    if used > cap:
+        # A replay may contain only one task. Trim the whole existing Skill/week queue
+        # without admitting late arrivals or displacing any human decision.
+        removable = sorted(
+            (_priority(f, c), _order(week, f), c)
+            for f in facts.load(db, sampled)
+            if (c := f.card) is not None and c.human_audit_accurate is None
+        )
+        for _, _, card in removable[-(used - cap) :]:
+            card.sampled_for_audit_week = None
+        return
+    if used == cap:
+        return
     # Rotate between high-risk, low-confidence and ordinary cards within this Skill.
     strata: dict[int, dict[str, list[Facts]]] = defaultdict(lambda: defaultdict(list))
     for f in rows:
         c = f.card
         if f.excluded or c is None or c.sampled_for_audit_week is not None:
             continue
-        risk = (
-            patterns.safety(f)
-            or "FAKE_FIX_RULE_TRIGGERED" in f.task.signal_tags
-            or c.disposition_verdict == "compliance_violation"
-            or bool(
-                {"security", "policy", "manifest", "compliance"}.intersection(
-                    f.category.casefold().split("/")
-                )
-            )
-            or c.improvement_target.get("layer") in ("enterprise_policy", "enterprise_output")
-        )
-        strata[0 if risk else 1 if c.confidence == "low" else 2][f.category].append(f)
+        strata[_priority(f, c)][f.category].append(f)
     buckets = []
     for categories in (strata[i] for i in sorted(strata)):
         groups = deque(
-            deque(sorted(items, key=lambda f: hashlib.sha256(f"{week}:{f.key}".encode()).digest()))
+            deque(sorted(items, key=lambda f: _order(week, f)))
             for _, items in sorted(categories.items())
         )
         buckets.append(groups)
-    while used < AUDIT_CAP and any(buckets):
+    while used < cap and any(buckets):
         for groups in buckets:
-            if groups and used < AUDIT_CAP:
+            if groups and used < cap:
                 group = groups.popleft()
                 c = group.popleft().card
                 if c is not None:

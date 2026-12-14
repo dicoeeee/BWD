@@ -1,0 +1,380 @@
+TZ=Pacific/Honolulu make test PYTEST_ARGS='tests/ticket11c tests/workbench/test_anti_03_replay.py -vv -s --tb=short'
+cd backend && uv run --locked pytest -q tests/ticket11c tests/workbench/test_anti_03_replay.py -vv -s --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 48 items
+
+tests/ticket11c/test_collector.py::test_late_page_rollback_explicit_repair_and_pinning[active-True] PASSED
+tests/ticket11c/test_collector.py::test_late_page_rollback_explicit_repair_and_pinning[inactive-False] PASSED
+tests/ticket11c/test_collector.py::test_safe_binding_windows[at_finish] PASSED
+tests/ticket11c/test_collector.py::test_safe_binding_windows[after_upload] PASSED
+tests/ticket11c/test_collector.py::test_safe_binding_windows[other_repo] PASSED
+tests/ticket11c/test_collector.py::test_incremental_by_rule_and_task_or_round_update PASSED
+tests/ticket11c/test_collector.py::test_failure_does_not_checkpoint_past_gap_or_starve_later_rows PASSED
+tests/ticket11c/test_collector.py::test_watermark_waits_for_older_uncommitted_writer PASSED
+tests/ticket11c/test_collector.py::test_gap_retries_only_failed_task_and_later_changes PASSED
+tests/ticket11c/test_collector.py::test_rework1_naive_execution_time_is_utc_for_binding_and_storage[at_reference-finish] FAILED
+tests/ticket11c/test_collector.py::test_rework1_naive_execution_time_is_utc_for_binding_and_storage[at_reference-start] FAILED
+tests/ticket11c/test_collector.py::test_rework1_naive_execution_time_is_utc_for_binding_and_storage[inside_window-finish] FAILED
+tests/ticket11c/test_collector.py::test_rework1_naive_execution_time_is_utc_for_binding_and_storage[inside_window-start] FAILED
+tests/ticket11c/test_collector.py::test_rework1_aware_start_and_naive_finish_preserve_instants FAILED
+tests/ticket11c/test_collector.py::test_rework1_same_transaction_retry_reads_only_failed_tail same transaction, S3 get_bytes per scan [200, 199, 199, 0]
+FAILED
+tests/ticket11c/test_collector.py::test_rework1_same_group_retry_still_detects_independent_rewrite FAILED
+tests/ticket11c/test_graph.py::test_graph_visible_survivor_and_hidden_skill[ci-self-healing] {"time": "2026-12-14T01:13:40.708107+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "c837d8cd551e4ecf95e73d6fe5dbdedf", "pid": 5995}
+{"time": "2026-12-14T01:13:40.708249+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:40.719224+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "2461bd4317c7474e886d86455a67f309", "pid": 5995}
+{"time": "2026-12-14T01:13:40.719324+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:40.729001+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "d6a58aa54a684f348bb89c661ba22961", "pid": 5995}
+{"time": "2026-12-14T01:13:40.729091+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:40.739536+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "1b209d6e09b941a0b75268c0a633b20c", "pid": 5995}
+{"time": "2026-12-14T01:13:40.739633+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+PASSED
+tests/ticket11c/test_graph.py::test_graph_visible_survivor_and_hidden_skill[other] {"time": "2026-12-14T01:13:41.270866+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "b7f92dee4c274b04a7dfc9be5af6e1b7", "pid": 5995}
+{"time": "2026-12-14T01:13:41.271012+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:41.281828+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "30b0c076821045f784fa5852c82a1554", "pid": 5995}
+{"time": "2026-12-14T01:13:41.281944+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:41.291567+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "3d46d6e605b6478b981db1b7cd9524af", "pid": 5995}
+{"time": "2026-12-14T01:13:41.291663+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:41.301830+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "2f2a52cbca69495bafe4388324798bbb", "pid": 5995}
+{"time": "2026-12-14T01:13:41.301928+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+PASSED
+tests/ticket11c/test_graph.py::test_narrowed_caller_cannot_read_another_family_members_evidence[beta-core] {"time": "2026-12-14T01:13:41.905137+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "8a963d712abb4f6dad063fae1419344e", "pid": 5995}
+{"time": "2026-12-14T01:13:41.905275+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:41.915132+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "0cdb9225fd49497eb3ebb20257587130", "pid": 5995}
+{"time": "2026-12-14T01:13:41.915234+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:41.926836+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "c31019cd323248b5938f1c3681305c76", "pid": 5995}
+{"time": "2026-12-14T01:13:41.926933+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+PASSED
+tests/ticket11c/test_graph.py::test_narrowed_caller_cannot_read_another_family_members_evidence[alpha-web] {"time": "2026-12-14T01:13:42.488791+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "ca39fe7642af4dd9863af2e2ff541ba9", "pid": 5995}
+{"time": "2026-12-14T01:13:42.488931+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:42.498849+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "c5b3f4a7b9f448f1ac0a6db04c683e6b", "pid": 5995}
+{"time": "2026-12-14T01:13:42.498939+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:42.511288+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "a21687f2bd36447b962b1730d5c71ac3", "pid": 5995}
+{"time": "2026-12-14T01:13:42.511414+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+PASSED
+tests/ticket11c/test_operations.py::test_operational_defaults_and_bounds PASSED
+tests/ticket11c/test_operations.py::test_cap_across_skills_order_independent_and_repeatable[True-global] PASSED
+tests/ticket11c/test_operations.py::test_cap_across_skills_order_independent_and_repeatable[True-per_skill] PASSED
+tests/ticket11c/test_operations.py::test_cap_across_skills_order_independent_and_repeatable[False-global] PASSED
+tests/ticket11c/test_operations.py::test_cap_across_skills_order_independent_and_repeatable[False-per_skill] PASSED
+tests/ticket11c/test_operations.py::test_reserved_skill_and_binding_and_legacy_reads {"time": "2026-12-14T01:13:43.356566+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 422", "request_id": "cd1b14101b4547d7b5fe800dc3beb697", "pid": 5995}
+{"time": "2026-12-14T01:13:43.356685+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:43.357820+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/all/bindings 422", "request_id": "6ca47a5fa61f417299427e82a956b0f5", "pid": 5995}
+{"time": "2026-12-14T01:13:43.357887+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/all/bindings \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:43.358741+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/ci-self-healing/bindings 422", "request_id": "fff8201f922c4704b5c6850d3ed1f257", "pid": 5995}
+{"time": "2026-12-14T01:13:43.358815+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/ci-self-healing/bindings \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:43.369042+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/skills 200", "request_id": "843f5c35c56d4027a797df2b38200b3e", "pid": 5995}
+{"time": "2026-12-14T01:13:43.369133+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:43.373027+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/skills/all 200", "request_id": "4a5c244338694687909a871a09295b1c", "pid": 5995}
+{"time": "2026-12-14T01:13:43.373122+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/skills/all \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:43.375976+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/skills/all/bindings 200", "request_id": "08380577ea1a4b6086f5dd9645f443f0", "pid": 5995}
+{"time": "2026-12-14T01:13:43.376051+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/skills/all/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+PASSED
+tests/ticket11c/test_operations.py::test_slow_lock_timing_survives_flush_and_rollback[True] {"time": "2026-12-14T01:13:43.448031+00:00", "level": "WARNING", "logger": "bwd.domains.workbench._internal.facts", "message": "Slow WORKBENCH_LOCK", "request_id": "-", "pid": 5995, "lock_name": "bwd:workbench", "wait_ms": 6.097, "hold_ms": 21.96, "threshold_ms": 1}
+PASSED
+tests/ticket11c/test_operations.py::test_slow_lock_timing_survives_flush_and_rollback[False] {"time": "2026-12-14T01:13:43.516848+00:00", "level": "WARNING", "logger": "bwd.domains.workbench._internal.facts", "message": "Slow WORKBENCH_LOCK", "request_id": "-", "pid": 5995, "lock_name": "bwd:workbench", "wait_ms": 7.106, "hold_ms": 21.861, "threshold_ms": 1}
+PASSED
+tests/ticket11c/test_operations.py::test_global_replay_preserves_graded_slots_and_separates_weeks PASSED
+tests/ticket11c/test_operations.py::test_rework1_lower_per_skill_cap_preserves_grades_and_priority[trim-weekly] FAILED
+tests/ticket11c/test_operations.py::test_rework1_lower_per_skill_cap_preserves_grades_and_priority[trim-partial_replay] FAILED
+tests/ticket11c/test_operations.py::test_rework1_lower_per_skill_cap_preserves_grades_and_priority[fully_graded-weekly] FAILED
+tests/ticket11c/test_operations.py::test_rework1_lower_per_skill_cap_preserves_grades_and_priority[fully_graded-partial_replay] FAILED
+tests/ticket11c/test_operations.py::test_rework1_lower_per_skill_cap_preserves_grades_and_priority[over_graded-weekly] FAILED
+tests/ticket11c/test_operations.py::test_rework1_lower_per_skill_cap_preserves_grades_and_priority[over_graded-partial_replay] FAILED
+tests/ticket11c/test_operations.py::test_rework1_per_skill_queue_stable_and_archived_slots_untouched FAILED
+tests/ticket11c/test_snapshot.py::test_mismatch_excludes_pair_and_candidate_coverage[candidate-source0-next] PASSED
+tests/ticket11c/test_snapshot.py::test_mismatch_excludes_pair_and_candidate_coverage[baseline-source1-next] PASSED
+tests/ticket11c/test_snapshot.py::test_mismatch_excludes_pair_and_candidate_coverage[candidate-source2-next] PASSED
+tests/ticket11c/test_snapshot.py::test_mismatch_excludes_pair_and_candidate_coverage[candidate-source3-next] PASSED
+tests/ticket11c/test_snapshot.py::test_mismatch_excludes_pair_and_candidate_coverage[candidate-source4-None] PASSED
+tests/ticket11c/test_snapshot.py::test_unqueried_wiki_and_live_revision_drift PASSED
+tests/ticket11c/test_snapshot.py::test_generic_violation_takes_precedence_over_mismatch PASSED
+tests/ticket11c/test_snapshot.py::test_rework1_unfrozen_arm_rejects_any_bwd_source[omitted-candidate] FAILED
+tests/ticket11c/test_snapshot.py::test_rework1_unfrozen_arm_rejects_any_bwd_source[omitted-baseline] FAILED
+tests/ticket11c/test_snapshot.py::test_rework1_unfrozen_arm_rejects_any_bwd_source[null-candidate] FAILED
+tests/ticket11c/test_snapshot.py::test_rework1_unfrozen_arm_rejects_any_bwd_source[null-baseline] FAILED
+tests/workbench/test_anti_03_replay.py::test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title {"time": "2026-12-14T01:13:46.242615+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "2989eb9fbe834a8c8a47d45625d6095e", "pid": 5995}
+{"time": "2026-12-14T01:13:46.242749+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:46.249024+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 409", "request_id": "e9e21085c85843f784775abdf6d533d9", "pid": 5995}
+{"time": "2026-12-14T01:13:46.249113+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:46.258960+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 200", "request_id": "8ad41925ef3a4890a40df85914ce0815", "pid": 5995}
+{"time": "2026-12-14T01:13:46.259083+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:46.269359+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 200", "request_id": "4632201589d246709e9396871ccea846", "pid": 5995}
+{"time": "2026-12-14T01:13:46.269496+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:46.277270+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 409", "request_id": "2ab3c7d7d3d74a89b888be9674f78199", "pid": 5995}
+{"time": "2026-12-14T01:13:46.277460+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:46.283716+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/workbench/patterns/PAT-002 200", "request_id": "c36e4696bb4d43888b9cf6d6336cf07f", "pid": 5995}
+{"time": "2026-12-14T01:13:46.283830+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/workbench/patterns/PAT-002 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:46.309508+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 200", "request_id": "d2386b16784f4f58b7e3f68625c042bf", "pid": 5995}
+{"time": "2026-12-14T01:13:46.309606+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:46.316241+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 409", "request_id": "ab251269cfe441d0872102fe68e60b0b", "pid": 5995}
+{"time": "2026-12-14T01:13:46.316317+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:46.322262+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 409", "request_id": "a75858d35b2f489fa80e2ec2517e47bc", "pid": 5995}
+{"time": "2026-12-14T01:13:46.322335+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 5995}
+{"time": "2026-12-14T01:13:46.345589+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "3eb1bc2621ad4d87824a9ce40ff61013", "pid": 5995}
+{"time": "2026-12-14T01:13:46.345685+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 5995}
+PASSED
+
+=================================== FAILURES ===================================
+_ test_rework1_naive_execution_time_is_utc_for_binding_and_storage[at_reference-finish] _
+tests/ticket11c/test_collector.py:217: in test_rework1_naive_execution_time_is_utc_for_binding_and_storage
+    assert collector.sync_ba() == 5
+           ^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/collector/facade.py:69: in sync_ba
+    return sync.sync_ba(self._engine, self._ba, self._storage)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/collector/_internal/sync.py:75: in sync_ba
+    save_bundle(db, ba, storage, bundle)
+src/bwd/domains/collector/_internal/ingest.py:247: in save_bundle
+    row = HealingTask(**values, **_resolve_skill(db, storage, bundle))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/collector/_internal/ingest.py:190: in _resolve_skill
+    if any(ref_ts < b.updated_at <= task.ba_updated_at and b.covers(*scope) for b in bindings):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/collector/_internal/ingest.py:190: in <genexpr>
+    if any(ref_ts < b.updated_at <= task.ba_updated_at and b.covers(*scope) for b in bindings):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: can't compare offset-naive and offset-aware datetimes
+_ test_rework1_naive_execution_time_is_utc_for_binding_and_storage[at_reference-start] _
+tests/ticket11c/test_collector.py:217: in test_rework1_naive_execution_time_is_utc_for_binding_and_storage
+    assert collector.sync_ba() == 5
+           ^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/collector/facade.py:69: in sync_ba
+    return sync.sync_ba(self._engine, self._ba, self._storage)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/collector/_internal/sync.py:75: in sync_ba
+    save_bundle(db, ba, storage, bundle)
+src/bwd/domains/collector/_internal/ingest.py:247: in save_bundle
+    row = HealingTask(**values, **_resolve_skill(db, storage, bundle))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/collector/_internal/ingest.py:190: in _resolve_skill
+    if any(ref_ts < b.updated_at <= task.ba_updated_at and b.covers(*scope) for b in bindings):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/collector/_internal/ingest.py:190: in <genexpr>
+    if any(ref_ts < b.updated_at <= task.ba_updated_at and b.covers(*scope) for b in bindings):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: can't compare offset-naive and offset-aware datetimes
+_ test_rework1_naive_execution_time_is_utc_for_binding_and_storage[inside_window-finish] _
+tests/ticket11c/test_collector.py:209: in test_rework1_naive_execution_time_is_utc_for_binding_and_storage
+    collector.sync_ba()
+src/bwd/domains/collector/facade.py:69: in sync_ba
+    return sync.sync_ba(self._engine, self._ba, self._storage)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/collector/_internal/sync.py:75: in sync_ba
+    save_bundle(db, ba, storage, bundle)
+src/bwd/domains/collector/_internal/ingest.py:247: in save_bundle
+    row = HealingTask(**values, **_resolve_skill(db, storage, bundle))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/collector/_internal/ingest.py:190: in _resolve_skill
+    if any(ref_ts < b.updated_at <= task.ba_updated_at and b.covers(*scope) for b in bindings):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/collector/_internal/ingest.py:190: in <genexpr>
+    if any(ref_ts < b.updated_at <= task.ba_updated_at and b.covers(*scope) for b in bindings):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: can't compare offset-naive and offset-aware datetimes
+_ test_rework1_naive_execution_time_is_utc_for_binding_and_storage[inside_window-start] _
+tests/ticket11c/test_collector.py:209: in test_rework1_naive_execution_time_is_utc_for_binding_and_storage
+    collector.sync_ba()
+src/bwd/domains/collector/facade.py:69: in sync_ba
+    return sync.sync_ba(self._engine, self._ba, self._storage)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/collector/_internal/sync.py:75: in sync_ba
+    save_bundle(db, ba, storage, bundle)
+src/bwd/domains/collector/_internal/ingest.py:247: in save_bundle
+    row = HealingTask(**values, **_resolve_skill(db, storage, bundle))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/collector/_internal/ingest.py:190: in _resolve_skill
+    if any(ref_ts < b.updated_at <= task.ba_updated_at and b.covers(*scope) for b in bindings):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/collector/_internal/ingest.py:190: in <genexpr>
+    if any(ref_ts < b.updated_at <= task.ba_updated_at and b.covers(*scope) for b in bindings):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: can't compare offset-naive and offset-aware datetimes
+_________ test_rework1_aware_start_and_naive_finish_preserve_instants __________
+tests/ticket11c/test_collector.py:240: in test_rework1_aware_start_and_naive_finish_preserve_instants
+    assert collector.sync_ba() == 5
+           ^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/collector/facade.py:69: in sync_ba
+    return sync.sync_ba(self._engine, self._ba, self._storage)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/collector/_internal/sync.py:75: in sync_ba
+    save_bundle(db, ba, storage, bundle)
+src/bwd/domains/collector/_internal/ingest.py:247: in save_bundle
+    row = HealingTask(**values, **_resolve_skill(db, storage, bundle))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/collector/_internal/ingest.py:190: in _resolve_skill
+    if any(ref_ts < b.updated_at <= task.ba_updated_at and b.covers(*scope) for b in bindings):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/collector/_internal/ingest.py:190: in <genexpr>
+    if any(ref_ts < b.updated_at <= task.ba_updated_at and b.covers(*scope) for b in bindings):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: can't compare offset-naive and offset-aware datetimes
+__________ test_rework1_same_transaction_retry_reads_only_failed_tail __________
+tests/ticket11c/test_collector.py:268: in test_rework1_same_transaction_retry_reads_only_failed_tail
+    assert counts == [200, 1, 1, 0]
+E   AssertionError: assert [200, 199, 199, 0] == [200, 1, 1, 0]
+E     
+E     At index 1 diff: 199 != 1
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E           200,
+E     -     1,...
+E     
+E     ...Full output truncated, use '-vv' to show
+------------------------------ Captured log call -------------------------------
+WARNING  bwd.domains.evaluation._internal.archive:archive.py:28 Archive scan skipped an unreadable Diff (TimeoutError, object_ref=5a59b5ef8d598983)
+WARNING  bwd.domains.evaluation._internal.archive:archive.py:28 Archive scan skipped an unreadable Diff (TimeoutError, object_ref=5a59b5ef8d598983)
+_______ test_rework1_same_group_retry_still_detects_independent_rewrite ________
+tests/ticket11c/test_collector.py:282: in test_rework1_same_group_retry_still_detects_independent_rewrite
+    assert scan(domain, storage) == [missing]
+E   AssertionError: assert ['s3://test/o...://test/tail'] == ['s3://test/tail']
+E     
+E     At index 0 diff: 's3://test/old' != 's3://test/tail'
+E     Left contains one more item: 's3://test/tail'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E     +     's3://test/old',
+E           's3://test/tail',
+E       ]
+------------------------------ Captured log call -------------------------------
+WARNING  bwd.domains.evaluation._internal.archive:archive.py:28 Archive scan skipped an unreadable Diff (KeyError, object_ref=b2cecc92bb4a9d91)
+WARNING  bwd.domains.evaluation._internal.archive:archive.py:28 Archive scan skipped an unreadable Diff (KeyError, object_ref=b2cecc92bb4a9d91)
+_ test_rework1_lower_per_skill_cap_preserves_grades_and_priority[trim-weekly] __
+tests/ticket11c/test_operations.py:193: in test_rework1_lower_per_skill_cap_preserves_grades_and_priority
+    assert queue(engine) == expected
+E   AssertionError: assert {'three': ('C...e, None), ...} == {'right': ('C..., None, None)}
+E     
+E     Omitting 4 identical items, use -vv to show
+E     Left contains 2 more items:
+E     {'three': ('CARD-106387c13c1d4969b67d0a87b1ecde0b', None, None),
+E      'two': ('CARD-cc214814513e4971b66f76ed5c605857', None, None)}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)...
+E     
+E     ...Full output truncated, use '-vv' to show
+_ test_rework1_lower_per_skill_cap_preserves_grades_and_priority[trim-partial_replay] _
+tests/ticket11c/test_operations.py:193: in test_rework1_lower_per_skill_cap_preserves_grades_and_priority
+    assert queue(engine) == expected
+E   AssertionError: assert {'wrong': ('C...e, None), ...} == {'right': ('C..., None, None)}
+E     
+E     Omitting 4 identical items, use -vv to show
+E     Left contains 2 more items:
+E     {'three': ('CARD-cf0ba946244c473094bde157d7ba783a', None, None),
+E      'two': ('CARD-997832dc44004d779f40bb062f00f7b0', None, None)}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)...
+E     
+E     ...Full output truncated, use '-vv' to show
+_ test_rework1_lower_per_skill_cap_preserves_grades_and_priority[fully_graded-weekly] _
+tests/ticket11c/test_operations.py:193: in test_rework1_lower_per_skill_cap_preserves_grades_and_priority
+    assert queue(engine) == expected
+E   AssertionError: assert {'wrong': ('C...e, None), ...} == {'right': ('C...'keep wrong')}
+E     
+E     Omitting 2 identical items, use -vv to show
+E     Left contains 4 more items:
+E     {'one': ('CARD-762c6c0499de4baab70ab3b391cb1968', None, None),
+E      'risk': ('CARD-3834930873ac4430a13962068019c6f8', None, None),
+E      'three': ('CARD-490c7d9e5d314cee8910fd52b94856dd', None, None),
+E      'two': ('CARD-6204b38b2fd742bfa6ca0de48de33ec5', None, None)}...
+E     
+E     ...Full output truncated, use '-vv' to show
+_ test_rework1_lower_per_skill_cap_preserves_grades_and_priority[fully_graded-partial_replay] _
+tests/ticket11c/test_operations.py:193: in test_rework1_lower_per_skill_cap_preserves_grades_and_priority
+    assert queue(engine) == expected
+E   AssertionError: assert {'wrong': ('C...e, None), ...} == {'right': ('C...'keep wrong')}
+E     
+E     Omitting 2 identical items, use -vv to show
+E     Left contains 4 more items:
+E     {'one': ('CARD-cdc712b6042343eb8442157b582e2472', None, None),
+E      'risk': ('CARD-6228c1805ce9452388ff113e05e7f7a9', None, None),
+E      'three': ('CARD-c0b32056a5a34ba4b246d8165e8bea9f', None, None),
+E      'two': ('CARD-9609736979774f9281402e46ea2b606d', None, None)}...
+E     
+E     ...Full output truncated, use '-vv' to show
+_ test_rework1_lower_per_skill_cap_preserves_grades_and_priority[over_graded-weekly] _
+tests/ticket11c/test_operations.py:193: in test_rework1_lower_per_skill_cap_preserves_grades_and_priority
+    assert queue(engine) == expected
+E   AssertionError: assert {'two': ('CAR...e, None), ...} == {'right': ('C...'keep wrong')}
+E     
+E     Omitting 2 identical items, use -vv to show
+E     Left contains 4 more items:
+E     {'one': ('CARD-7a9ac6e562674794ac6389fb8a401ae3', None, None),
+E      'risk': ('CARD-7872c4dadd0c42e2a24ab0fee86de1fb', None, None),
+E      'three': ('CARD-712e682be21d4d5c90b2385d4c298b41', None, None),
+E      'two': ('CARD-26d473dc846d4785b3b49410fa4bafe6', None, None)}...
+E     
+E     ...Full output truncated, use '-vv' to show
+_ test_rework1_lower_per_skill_cap_preserves_grades_and_priority[over_graded-partial_replay] _
+tests/ticket11c/test_operations.py:193: in test_rework1_lower_per_skill_cap_preserves_grades_and_priority
+    assert queue(engine) == expected
+E   AssertionError: assert {'wrong': ('C...e, None), ...} == {'right': ('C...'keep wrong')}
+E     
+E     Omitting 2 identical items, use -vv to show
+E     Left contains 4 more items:
+E     {'one': ('CARD-d29f525d5c0b49aea5f3db45d4bbc2b0', None, None),
+E      'risk': ('CARD-7946dbf960714d0ab226cacba8990203', None, None),
+E      'three': ('CARD-b82b7cfeb1554e4a851ead1d4e33410b', None, None),
+E      'two': ('CARD-6c9f7b2ef68b456e8ea9c029092daf67', None, None)}...
+E     
+E     ...Full output truncated, use '-vv' to show
+_______ test_rework1_per_skill_queue_stable_and_archived_slots_untouched _______
+tests/ticket11c/test_operations.py:222: in test_rework1_per_skill_queue_stable_and_archived_slots_untouched
+    assert len(result) == 4
+E   AssertionError: assert 6 == 4
+E    +  where 6 = len({'old-a': ('CARD-5adfaff0988a449aa0dc2197524acb41', None, None), 'b': ('CARD-2d0e79b4bc3448d4bdbaab94c49a4eed', None, None), 'a': ('CARD-36554cac366944abb9fd935ddf7c073c', None, None), 'c': ('CARD-4c6d9c2cfc9b42bdae033e0e5297b893', None, None), ...})
+_____ test_rework1_unfrozen_arm_rejects_any_bwd_source[omitted-candidate] ______
+tests/ticket11c/test_snapshot.py:84: in test_rework1_unfrozen_arm_rejects_any_bwd_source
+    assert report.gate_status == "INCONCLUSIVE"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+______ test_rework1_unfrozen_arm_rejects_any_bwd_source[omitted-baseline] ______
+tests/ticket11c/test_snapshot.py:84: in test_rework1_unfrozen_arm_rejects_any_bwd_source
+    assert report.gate_status == "INCONCLUSIVE"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+_______ test_rework1_unfrozen_arm_rejects_any_bwd_source[null-candidate] _______
+tests/ticket11c/test_snapshot.py:84: in test_rework1_unfrozen_arm_rejects_any_bwd_source
+    assert report.gate_status == "INCONCLUSIVE"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+_______ test_rework1_unfrozen_arm_rejects_any_bwd_source[null-baseline] ________
+tests/ticket11c/test_snapshot.py:84: in test_rework1_unfrozen_arm_rejects_any_bwd_source
+    assert report.gate_status == "INCONCLUSIVE"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+=========================== short test summary info ============================
+FAILED tests/ticket11c/test_collector.py::test_rework1_naive_execution_time_is_utc_for_binding_and_storage[at_reference-finish]
+FAILED tests/ticket11c/test_collector.py::test_rework1_naive_execution_time_is_utc_for_binding_and_storage[at_reference-start]
+FAILED tests/ticket11c/test_collector.py::test_rework1_naive_execution_time_is_utc_for_binding_and_storage[inside_window-finish]
+FAILED tests/ticket11c/test_collector.py::test_rework1_naive_execution_time_is_utc_for_binding_and_storage[inside_window-start]
+FAILED tests/ticket11c/test_collector.py::test_rework1_aware_start_and_naive_finish_preserve_instants
+FAILED tests/ticket11c/test_collector.py::test_rework1_same_transaction_retry_reads_only_failed_tail
+FAILED tests/ticket11c/test_collector.py::test_rework1_same_group_retry_still_detects_independent_rewrite
+FAILED tests/ticket11c/test_operations.py::test_rework1_lower_per_skill_cap_preserves_grades_and_priority[trim-weekly]
+FAILED tests/ticket11c/test_operations.py::test_rework1_lower_per_skill_cap_preserves_grades_and_priority[trim-partial_replay]
+FAILED tests/ticket11c/test_operations.py::test_rework1_lower_per_skill_cap_preserves_grades_and_priority[fully_graded-weekly]
+FAILED tests/ticket11c/test_operations.py::test_rework1_lower_per_skill_cap_preserves_grades_and_priority[fully_graded-partial_replay]
+FAILED tests/ticket11c/test_operations.py::test_rework1_lower_per_skill_cap_preserves_grades_and_priority[over_graded-weekly]
+FAILED tests/ticket11c/test_operations.py::test_rework1_lower_per_skill_cap_preserves_grades_and_priority[over_graded-partial_replay]
+FAILED tests/ticket11c/test_operations.py::test_rework1_per_skill_queue_stable_and_archived_slots_untouched
+FAILED tests/ticket11c/test_snapshot.py::test_rework1_unfrozen_arm_rejects_any_bwd_source[omitted-candidate]
+FAILED tests/ticket11c/test_snapshot.py::test_rework1_unfrozen_arm_rejects_any_bwd_source[omitted-baseline]
+FAILED tests/ticket11c/test_snapshot.py::test_rework1_unfrozen_arm_rejects_any_bwd_source[null-candidate]
+FAILED tests/ticket11c/test_snapshot.py::test_rework1_unfrozen_arm_rejects_any_bwd_source[null-baseline]
+======================== 18 failed, 30 passed in 21.97s ========================
+make: *** [test] Error 1

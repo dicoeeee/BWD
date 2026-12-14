@@ -1,0 +1,42 @@
+make test PYTEST_ARGS='tests/ticket11c tests/workbench/test_anti_03_replay.py -vv --tb=short'
+cd backend && uv run --locked pytest -q tests/ticket11c tests/workbench/test_anti_03_replay.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 30 items
+
+tests/ticket11c/test_collector.py::test_late_page_rollback_explicit_repair_and_pinning[active-True] PASSED [  3%]
+tests/ticket11c/test_collector.py::test_late_page_rollback_explicit_repair_and_pinning[inactive-False] PASSED [  6%]
+tests/ticket11c/test_collector.py::test_safe_binding_windows[at_finish] PASSED [ 10%]
+tests/ticket11c/test_collector.py::test_safe_binding_windows[after_upload] PASSED [ 13%]
+tests/ticket11c/test_collector.py::test_safe_binding_windows[other_repo] PASSED [ 16%]
+tests/ticket11c/test_collector.py::test_incremental_by_rule_and_task_or_round_update PASSED [ 20%]
+tests/ticket11c/test_collector.py::test_failure_does_not_checkpoint_past_gap_or_starve_later_rows PASSED [ 23%]
+tests/ticket11c/test_collector.py::test_watermark_waits_for_older_uncommitted_writer PASSED [ 26%]
+tests/ticket11c/test_collector.py::test_gap_retries_only_failed_task_and_later_changes PASSED [ 30%]
+tests/ticket11c/test_graph.py::test_graph_visible_survivor_and_hidden_skill[ci-self-healing] PASSED [ 33%]
+tests/ticket11c/test_graph.py::test_graph_visible_survivor_and_hidden_skill[other] PASSED [ 36%]
+tests/ticket11c/test_graph.py::test_narrowed_caller_cannot_read_another_family_members_evidence[beta-core] PASSED [ 40%]
+tests/ticket11c/test_graph.py::test_narrowed_caller_cannot_read_another_family_members_evidence[alpha-web] PASSED [ 43%]
+tests/ticket11c/test_operations.py::test_operational_defaults_and_bounds PASSED [ 46%]
+tests/ticket11c/test_operations.py::test_cap_across_skills_order_independent_and_repeatable[True-global] PASSED [ 50%]
+tests/ticket11c/test_operations.py::test_cap_across_skills_order_independent_and_repeatable[True-per_skill] PASSED [ 53%]
+tests/ticket11c/test_operations.py::test_cap_across_skills_order_independent_and_repeatable[False-global] PASSED [ 56%]
+tests/ticket11c/test_operations.py::test_cap_across_skills_order_independent_and_repeatable[False-per_skill] PASSED [ 60%]
+tests/ticket11c/test_operations.py::test_reserved_skill_and_binding_and_legacy_reads PASSED [ 63%]
+tests/ticket11c/test_operations.py::test_slow_lock_timing_survives_flush_and_rollback[True] PASSED [ 66%]
+tests/ticket11c/test_operations.py::test_slow_lock_timing_survives_flush_and_rollback[False] PASSED [ 70%]
+tests/ticket11c/test_operations.py::test_global_replay_preserves_graded_slots_and_separates_weeks PASSED [ 73%]
+tests/ticket11c/test_snapshot.py::test_mismatch_excludes_pair_and_candidate_coverage[candidate-source0-next] PASSED [ 76%]
+tests/ticket11c/test_snapshot.py::test_mismatch_excludes_pair_and_candidate_coverage[baseline-source1-next] PASSED [ 80%]
+tests/ticket11c/test_snapshot.py::test_mismatch_excludes_pair_and_candidate_coverage[candidate-source2-next] PASSED [ 83%]
+tests/ticket11c/test_snapshot.py::test_mismatch_excludes_pair_and_candidate_coverage[candidate-source3-next] PASSED [ 86%]
+tests/ticket11c/test_snapshot.py::test_mismatch_excludes_pair_and_candidate_coverage[candidate-source4-None] PASSED [ 90%]
+tests/ticket11c/test_snapshot.py::test_unqueried_wiki_and_live_revision_drift PASSED [ 93%]
+tests/ticket11c/test_snapshot.py::test_generic_violation_takes_precedence_over_mismatch PASSED [ 96%]
+tests/workbench/test_anti_03_replay.py::test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title PASSED [100%]
+
+============================== 30 passed in 6.67s ==============================

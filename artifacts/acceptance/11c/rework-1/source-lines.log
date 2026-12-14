@@ -1,0 +1,24 @@
+All handwritten source and test files vs main@7c6d0e7, including untracked files. Generated OpenAPI and schema.d.ts excluded.
+   85  backend/src/bwd/apps/api/kb_tools.py
+   84  backend/src/bwd/apps/api/skills.py
+  249  backend/src/bwd/apps/bootstrap.py
+  277  backend/src/bwd/domains/collector/_internal/ingest.py
+  217  backend/src/bwd/domains/collector/facade.py
+   80  backend/src/bwd/domains/evaluation/_internal/archive.py
+  201  backend/src/bwd/domains/evaluation/_internal/attempts.py
+  130  backend/src/bwd/domains/evaluation/_internal/policy_gate.py
+  322  backend/src/bwd/domains/evaluation/_internal/reconcile.py
+  251  backend/src/bwd/domains/evaluation/facade.py
+  193  backend/src/bwd/domains/workbench/_internal/facts.py
+  349  backend/src/bwd/domains/workbench/_internal/proposals.py
+  334  backend/src/bwd/domains/workbench/_internal/weekly.py
+  350  backend/src/bwd/domains/workbench/facade.py
+   47  backend/src/bwd/kernel/logging.py
+  182  backend/src/bwd/kernel/settings.py
+  218  backend/src/bwd/kernel/skills.py
+  290  backend/tests/ticket11c/test_collector.py
+   88  backend/tests/ticket11c/test_graph.py
+  224  backend/tests/ticket11c/test_operations.py
+   94  backend/tests/ticket11c/test_snapshot.py
+   72  backend/tests/workbench/test_anti_03_replay.py
+PASS | 22 files, max 350 lines, 0 over 350

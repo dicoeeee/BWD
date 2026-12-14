@@ -1,0 +1,21 @@
+Base 7c6d0e7bb1abaac69e8be6f825622b5fc03f2b2d docs(tasks): add Ticket 11c hardening spec and align tickets 12/13/15 and contracts
+git diff --exit-code 7c6d0e7 -- contracts/db backend/src/bwd/kernel/models backend/alembic
+git status --porcelain=v1 --untracked-files=all -- contracts/db backend/src/bwd/kernel/models backend/alembic
+PASS | 0 tracked differences and 0 untracked paths
+d21cae5e6001bb6258df5df07a6f7dd0a2c5805109b51eaf9ce2ae94351b79f3  backend/alembic/env.py
+bec6f1e4c483eb483f54dc953af1730e4882900c7731d636390f2bd7542b18f1  backend/alembic/script.py.mako
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  backend/alembic/versions/.gitkeep
+db2698968ae1e34198d65e6623c041ea00038b2035d6a3c3752a93aa91710240  backend/alembic/versions/0001_phase1_initial.py
+5bc9aa2f6087f6604ecdae1b3894959b6a0b6c9a44eb854dc546f2e44e7e6ee7  backend/alembic/versions/0001_phase1_initial.sql
+65100b13be5d105f312bb737f26c0fcbe4b38fc261c7407c39ab9c18dfdb9619  backend/alembic/versions/0002_multi_skill_and_tiered_eval.py
+a6abfc4ec33f682b38de83a31cdbf0e4f286e8076a9164e55a5ff7770af6d73d  backend/alembic/versions/0002_multi_skill_and_tiered_eval.sql
+a7d57caeae58fbbb1396b031d3d896c74538d9ffcb30abe9dc0665da40f682e1  backend/src/bwd/kernel/models/__init__.py
+c22d202e17058de8856c3449ab9326a88f1dd242c91cf29601b4b133653db01b  backend/src/bwd/kernel/models/base.py
+824ffc9c6c50ec1798eff6e3c3d1f4ac15a996e39deb4b39f1b490d7bb13b1f4  backend/src/bwd/kernel/models/collector.py
+64b1c9a2e3b6d7626f79a3529b31c4247c4016656e53d9f9774501eed5bfe87a  backend/src/bwd/kernel/models/evaluation.py
+47848e02d2f6a284b957e675b3682730abbfa8b813b09c184cb3055da4ebde6a  backend/src/bwd/kernel/models/kb.py
+ee1ee2fdd4acfb85aa442c96d767d309eb913aded22ab65e8d2f5ac795c54a38  backend/src/bwd/kernel/models/legacy_eval.py
+553eaf11b92f950d8d315138298a0e2488e358aeb54ad684adfde8ac5cef5184  backend/src/bwd/kernel/models/release.py
+d823ba6f2a690427ae5394a5289e45f8512d1025709289a1d158ba589770ed55  backend/src/bwd/kernel/models/skills.py
+f3d74dd6c16503c2513fe8fe48e275a8a865027be3bfde9347910668cd9bcbad  backend/src/bwd/kernel/models/workbench.py
+f8fea11ceb6015588c754456158a4e37e42313eebe9d710238c68645d509e127  contracts/db/schema.sql

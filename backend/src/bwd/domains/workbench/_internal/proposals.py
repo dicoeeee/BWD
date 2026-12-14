@@ -133,7 +133,7 @@ class Proposals:
     ) -> ProposalView:
         proposal_scope.reviewer(who)
         with self.sessions.begin() as db:
-            facts.write_lock(db)
+            facts.write_lock(db, self.cfg)
             row = self._submit(db, body, who, key=proposal_id)
             return self._visible(db, row, who)
 
@@ -168,7 +168,7 @@ class Proposals:
         if who:
             proposal_scope.reviewer(who)
         with self.sessions.begin() as db:
-            facts.write_lock(db)
+            facts.write_lock(db, self.cfg)
             skill = authorized(db, skill_id, who, active=True)
             if skill.eval_dir is None:  # Exploration-only Skills have no S8a proof to review.
                 return
@@ -178,7 +178,7 @@ class Proposals:
     def review(self, who: TrustedCallerIdentity, key: str, body: Review) -> ProposalView:
         proposal_scope.reviewer(who)
         with self.sessions.begin() as db:
-            facts.write_lock(db)
+            facts.write_lock(db, self.cfg)
             row = db.get(ImprovementProposal, key, with_for_update=True)
             if row is None:
                 raise NotFoundError("Unknown proposal")
@@ -248,7 +248,7 @@ class Proposals:
     ) -> Candidate:
         proposal_scope.reviewer(who)
         with self.sessions.begin() as db:
-            facts.write_lock(db)
+            facts.write_lock(db, self.cfg)
             if skill_id is not None:
                 authorized(db, skill_id, who)
                 self.s8.require_suite(db, skill_id)

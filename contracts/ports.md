@@ -41,8 +41,12 @@ class BaPlatformPort(Protocol):
         resolves the primary task repo against active bindings and pins that skill_id immutably; if
         any matching binding (active or inactive) covering (entry_scenario, product_id, project_id,
         primary_repo_id) changed after task execution (task_finished_at or task_started_at) and at
-        or before ba_updated_at, BWD rejects the page before cursor checkpoint (requiring explicit
-        skill_id rather than guessing a post-execution route).
+        or before ba_updated_at, BWD raises ConflictError and rolls back the whole page before
+        cursor checkpoint. Retry with explicit skill_id. This includes non-winning bindings.
+        The interval is (task_finished_at or task_started_at, ba_updated_at]. BWD interprets
+        execution times without a UTC offset as UTC for both routing and storage. Explicit
+        offsets preserve the instant. ba_updated_at must include its offset. Archived tasks
+        retain their first Skill and binding snapshot even when the route later changes.
         An unknown explicit ID or unresolved route rolls back the page before checkpoint.
         Round updates may omit unchanged fields. A new outer_verify_run_id starts a new receipt.
         Its outer_verify_status stays unknown until BA supplies the result for that run.

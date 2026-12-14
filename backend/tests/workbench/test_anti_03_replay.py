@@ -67,4 +67,6 @@ def test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title(
     assert replay["edges"] == old["edges"]
     nodes = {node["node_ref"]: node["title"] for node in replay["nodes"]}
     assert nodes.keys() == {node["node_ref"] for node in old["nodes"]}
-    assert nodes["pat:PAT-002"] == "已复核的旧名称"
+    with Session(engine) as db:
+        assert db.get_one(ProblemPattern, "PAT-002").title == "已复核的旧名称"
+    assert nodes["pat:PAT-002"] == "PAT-003"

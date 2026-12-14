@@ -149,6 +149,18 @@ def standalone(
     return view(run, facts, bound, rows)
 
 
+def snapshot_matches(manifest: BatchManifest, run: EvalRunStatusResponse) -> bool:
+    frozen = (
+        manifest.candidate_snapshot_id if run.arm == "candidate" else manifest.baseline_snapshot_id
+    )
+    for source in run.actual_case_sources:
+        if source.get("case_source_id") != "bwd-kb":
+            continue
+        if not frozen or not frozen.strip() or source.get("snapshot_id") != frozen:
+            return False
+    return True
+
+
 def inspect(
     db: Session,
     manifest: BatchManifest,

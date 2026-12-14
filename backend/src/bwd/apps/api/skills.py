@@ -60,7 +60,7 @@ def skill_routes(settings: Settings) -> APIRouter:
         return registry.resolve(who, entry_scenario, product_id, project_id, repo_id)
 
     @router.get("/{skill_id}")
-    def detail(who: Identity, skill_id: RegistryId) -> SkillDetail:
+    def detail(who: Identity, skill_id: str) -> SkillDetail:
         return registry.detail(who, skill_id)
 
     @router.patch("/{skill_id}")
@@ -68,7 +68,7 @@ def skill_routes(settings: Settings) -> APIRouter:
         return registry.update(who, skill_id, body)
 
     @router.get("/{skill_id}/bindings")
-    def bindings(who: Identity, skill_id: RegistryId) -> tuple[BindingView, ...]:
+    def bindings(who: Identity, skill_id: str) -> tuple[BindingView, ...]:
         return registry.detail(who, skill_id).bindings
 
     @router.post("/{skill_id}/bindings")

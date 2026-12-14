@@ -1,0 +1,352 @@
+make test PYTEST_ARGS='tests/ticket11c tests/workbench/test_anti_03_replay.py -vv --tb=short'
+cd backend && uv run --locked pytest -q tests/ticket11c tests/workbench/test_anti_03_replay.py -vv --tb=short
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 27 items
+
+tests/ticket11c/test_collector.py::test_late_page_rollback_explicit_repair_and_pinning[active-True] FAILED [  3%]
+tests/ticket11c/test_collector.py::test_late_page_rollback_explicit_repair_and_pinning[inactive-False] FAILED [  7%]
+tests/ticket11c/test_collector.py::test_safe_binding_windows[at_finish] PASSED [ 11%]
+tests/ticket11c/test_collector.py::test_safe_binding_windows[after_upload] PASSED [ 14%]
+tests/ticket11c/test_collector.py::test_safe_binding_windows[other_repo] PASSED [ 18%]
+tests/ticket11c/test_collector.py::test_incremental_by_rule_and_task_or_round_update FAILED [ 22%]
+tests/ticket11c/test_collector.py::test_failure_does_not_checkpoint_past_gap_or_starve_later_rows FAILED [ 25%]
+tests/ticket11c/test_graph.py::test_graph_visible_survivor_and_hidden_skill[ci-self-healing] FAILED [ 29%]
+tests/ticket11c/test_graph.py::test_graph_visible_survivor_and_hidden_skill[other] FAILED [ 33%]
+tests/ticket11c/test_graph.py::test_narrowed_caller_cannot_read_another_family_members_evidence[beta-core] FAILED [ 37%]
+tests/ticket11c/test_graph.py::test_narrowed_caller_cannot_read_another_family_members_evidence[alpha-web] FAILED [ 40%]
+tests/ticket11c/test_operations.py::test_operational_defaults_and_bounds FAILED [ 44%]
+tests/ticket11c/test_operations.py::test_cap_across_skills_order_independent_and_repeatable[True-global] FAILED [ 48%]
+tests/ticket11c/test_operations.py::test_cap_across_skills_order_independent_and_repeatable[True-per_skill] FAILED [ 51%]
+tests/ticket11c/test_operations.py::test_cap_across_skills_order_independent_and_repeatable[False-global] FAILED [ 55%]
+tests/ticket11c/test_operations.py::test_cap_across_skills_order_independent_and_repeatable[False-per_skill] FAILED [ 59%]
+tests/ticket11c/test_operations.py::test_reserved_skill_and_binding_and_legacy_reads FAILED [ 62%]
+tests/ticket11c/test_operations.py::test_slow_lock_timing_survives_flush_and_rollback[True] FAILED [ 66%]
+tests/ticket11c/test_operations.py::test_slow_lock_timing_survives_flush_and_rollback[False] FAILED [ 70%]
+tests/ticket11c/test_snapshot.py::test_mismatch_excludes_pair_and_candidate_coverage[candidate-source0-next] FAILED [ 74%]
+tests/ticket11c/test_snapshot.py::test_mismatch_excludes_pair_and_candidate_coverage[baseline-source1-next] FAILED [ 77%]
+tests/ticket11c/test_snapshot.py::test_mismatch_excludes_pair_and_candidate_coverage[candidate-source2-next] FAILED [ 81%]
+tests/ticket11c/test_snapshot.py::test_mismatch_excludes_pair_and_candidate_coverage[candidate-source3-next] FAILED [ 85%]
+tests/ticket11c/test_snapshot.py::test_mismatch_excludes_pair_and_candidate_coverage[candidate-source4-None] FAILED [ 88%]
+tests/ticket11c/test_snapshot.py::test_unqueried_wiki_and_live_revision_drift PASSED [ 92%]
+tests/ticket11c/test_snapshot.py::test_generic_violation_takes_precedence_over_mismatch FAILED [ 96%]
+tests/workbench/test_anti_03_replay.py::test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title FAILED [100%]
+
+=================================== FAILURES ===================================
+_______ test_late_page_rollback_explicit_repair_and_pinning[active-True] _______
+tests/ticket11c/test_collector.py:52: in test_late_page_rollback_explicit_repair_and_pinning
+    with pytest.raises(ConflictError, match="skill_id"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConflictError
+_____ test_late_page_rollback_explicit_repair_and_pinning[inactive-False] ______
+tests/ticket11c/test_collector.py:52: in test_late_page_rollback_explicit_repair_and_pinning
+    with pytest.raises(ConflictError, match="skill_id"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConflictError
+______________ test_incremental_by_rule_and_task_or_round_update _______________
+tests/ticket11c/test_collector.py:107: in test_incremental_by_rule_and_task_or_round_update
+    assert scan(restarted, storage) == []  # Includes the scanner's own S2 update.
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert ['s3://test/old'] == []
+E     
+E     Left contains one more item: 's3://test/old'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     's3://test/old',
+E     + ]
+________ test_failure_does_not_checkpoint_past_gap_or_starve_later_rows ________
+tests/ticket11c/test_collector.py:144: in test_failure_does_not_checkpoint_past_gap_or_starve_later_rows
+    assert scan(domain, storage) == []
+E   AssertionError: assert ['s3://test/g...//test/retry'] == []
+E     
+E     Left contains 2 more items, first extra item: 's3://test/good'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     's3://test/good',
+E     +     's3://test/retry',
+E     + ]
+------------------------------ Captured log call -------------------------------
+WARNING  bwd.domains.evaluation.facade:facade.py:210 Archive scan skipped an unreadable Diff (KeyError, object_ref=60f608006d19b035)
+________ test_graph_visible_survivor_and_hidden_skill[ci-self-healing] _________
+tests/ticket11c/test_graph.py:58: in test_graph_visible_survivor_and_hidden_skill
+    assert title() == "current title"
+E   AssertionError: assert 'old title' == 'current title'
+E     
+E     - current title
+E     + old title
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-13T14:59:01.244506+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "3614cffb0d5d4f439e2b8b6aef577b82", "pid": 12609}
+{"time": "2026-12-13T14:59:01.244694+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 12609}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/kb/tools/graph 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/kb/tools/graph "HTTP/1.1 200 OK"
+_____________ test_graph_visible_survivor_and_hidden_skill[other] ______________
+tests/ticket11c/test_graph.py:58: in test_graph_visible_survivor_and_hidden_skill
+    assert title() == "current title"
+E   AssertionError: assert 'PAT-ALIAS' == 'current title'
+E     
+E     - current title
+E     + PAT-ALIAS
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-13T14:59:01.847513+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "a3f23333d98a4712be6ec9118bc22bd2", "pid": 12609}
+{"time": "2026-12-13T14:59:01.847669+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 12609}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/kb/tools/graph 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/kb/tools/graph "HTTP/1.1 200 OK"
+_ test_narrowed_caller_cannot_read_another_family_members_evidence[beta-core] __
+tests/ticket11c/test_graph.py:84: in test_narrowed_caller_cannot_read_another_family_members_evidence
+    assert title() == "PAT-ALIAS"
+E   AssertionError: assert 'private alias' == 'PAT-ALIAS'
+E     
+E     - PAT-ALIAS
+E     + private alias
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-13T14:59:02.452553+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "6dd877a15cc64d1491c2cd196b066973", "pid": 12609}
+{"time": "2026-12-13T14:59:02.452717+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 12609}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/kb/tools/graph 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/kb/tools/graph "HTTP/1.1 200 OK"
+_ test_narrowed_caller_cannot_read_another_family_members_evidence[alpha-web] __
+tests/ticket11c/test_graph.py:84: in test_narrowed_caller_cannot_read_another_family_members_evidence
+    assert title() == "PAT-ALIAS"
+E   AssertionError: assert 'private alias' == 'PAT-ALIAS'
+E     
+E     - PAT-ALIAS
+E     + private alias
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-13T14:59:03.053692+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "3865ff6764834cd484bb845a6e4402ef", "pid": 12609}
+{"time": "2026-12-13T14:59:03.053870+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 12609}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/kb/tools/graph 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/kb/tools/graph "HTTP/1.1 200 OK"
+_____________________ test_operational_defaults_and_bounds _____________________
+tests/ticket11c/test_operations.py:26: in test_operational_defaults_and_bounds
+    assert (cfg.weekly_audit_cap, cfg.weekly_audit_cap_mode) == (20, "per_skill")
+            ^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/pydantic/main.py:1110: in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E   AttributeError: 'Settings' object has no attribute 'weekly_audit_cap'
+_____ test_cap_across_skills_order_independent_and_repeatable[True-global] _____
+tests/ticket11c/test_operations.py:67: in test_cap_across_skills_order_independent_and_repeatable
+    assert Counter(selected.values()) == expected
+E   AssertionError: assert Counter({'sec...-healing': 5}) == {'ci-self-hea..., 'second': 1}
+E     
+E     Differing items:
+E     {'second': 5} != {'second': 1}
+E     {'ci-self-healing': 5} != {'ci-self-healing': 2}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - {...
+E     
+E     ...Full output truncated, use '-vv' to show
+___ test_cap_across_skills_order_independent_and_repeatable[True-per_skill] ____
+tests/ticket11c/test_operations.py:67: in test_cap_across_skills_order_independent_and_repeatable
+    assert Counter(selected.values()) == expected
+E   AssertionError: assert Counter({'sec...-healing': 5}) == {'ci-self-hea..., 'second': 3}
+E     
+E     Differing items:
+E     {'second': 5} != {'second': 3}
+E     {'ci-self-healing': 5} != {'ci-self-healing': 3}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - {...
+E     
+E     ...Full output truncated, use '-vv' to show
+____ test_cap_across_skills_order_independent_and_repeatable[False-global] _____
+tests/ticket11c/test_operations.py:67: in test_cap_across_skills_order_independent_and_repeatable
+    assert Counter(selected.values()) == expected
+E   AssertionError: assert Counter({'ci-... 'second': 5}) == {'ci-self-hea..., 'second': 1}
+E     
+E     Differing items:
+E     {'second': 5} != {'second': 1}
+E     {'ci-self-healing': 5} != {'ci-self-healing': 2}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - {...
+E     
+E     ...Full output truncated, use '-vv' to show
+___ test_cap_across_skills_order_independent_and_repeatable[False-per_skill] ___
+tests/ticket11c/test_operations.py:67: in test_cap_across_skills_order_independent_and_repeatable
+    assert Counter(selected.values()) == expected
+E   AssertionError: assert Counter({'ci-... 'second': 5}) == {'ci-self-hea..., 'second': 3}
+E     
+E     Differing items:
+E     {'second': 5} != {'second': 3}
+E     {'ci-self-healing': 5} != {'ci-self-healing': 3}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - {...
+E     
+E     ...Full output truncated, use '-vv' to show
+_______________ test_reserved_skill_and_binding_and_legacy_reads _______________
+tests/ticket11c/test_operations.py:89: in test_reserved_skill_and_binding_and_legacy_reads
+    assert [r.status_code for r in results] == [422, 422, 422]
+E   AssertionError: assert [409, 200, 409] == [422, 422, 422]
+E     
+E     At index 0 diff: 409 != 422
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E     -     422,
+E     ?      ^^...
+E     
+E     ...Full output truncated, use '-vv' to show
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-13T14:59:03.959190+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 409", "request_id": "2655c9b68727492b85d4d86e7341097e", "pid": 12609}
+{"time": "2026-12-13T14:59:03.959413+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 12609}
+{"time": "2026-12-13T14:59:03.965486+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/all/bindings 200", "request_id": "84bb753cebee451e8cec656597535b91", "pid": 12609}
+{"time": "2026-12-13T14:59:03.965591+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/all/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 12609}
+{"time": "2026-12-13T14:59:03.969121+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/ci-self-healing/bindings 409", "request_id": "d55f2bdf194b475abd1d3075d5ec4379", "pid": 12609}
+{"time": "2026-12-13T14:59:03.969210+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/ci-self-healing/bindings \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 12609}
+___________ test_slow_lock_timing_survives_flush_and_rollback[True] ____________
+tests/ticket11c/test_operations.py:117: in test_slow_lock_timing_survives_flush_and_rollback
+    assert len(records) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])
+___________ test_slow_lock_timing_survives_flush_and_rollback[False] ___________
+tests/ticket11c/test_operations.py:117: in test_slow_lock_timing_survives_flush_and_rollback
+    assert len(records) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])
+__ test_mismatch_excludes_pair_and_candidate_coverage[candidate-source0-next] __
+tests/ticket11c/test_snapshot.py:39: in test_mismatch_excludes_pair_and_candidate_coverage
+    assert report.gate_status == "INCONCLUSIVE"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+__ test_mismatch_excludes_pair_and_candidate_coverage[baseline-source1-next] ___
+tests/ticket11c/test_snapshot.py:39: in test_mismatch_excludes_pair_and_candidate_coverage
+    assert report.gate_status == "INCONCLUSIVE"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+__ test_mismatch_excludes_pair_and_candidate_coverage[candidate-source2-next] __
+tests/ticket11c/test_snapshot.py:39: in test_mismatch_excludes_pair_and_candidate_coverage
+    assert report.gate_status == "INCONCLUSIVE"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+__ test_mismatch_excludes_pair_and_candidate_coverage[candidate-source3-next] __
+tests/ticket11c/test_snapshot.py:39: in test_mismatch_excludes_pair_and_candidate_coverage
+    assert report.gate_status == "INCONCLUSIVE"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+__ test_mismatch_excludes_pair_and_candidate_coverage[candidate-source4-None] __
+tests/ticket11c/test_snapshot.py:39: in test_mismatch_excludes_pair_and_candidate_coverage
+    assert report.gate_status == "INCONCLUSIVE"
+E   AssertionError: assert <GateStatus.PASS: 'PASS'> == 'INCONCLUSIVE'
+E     
+E     - INCONCLUSIVE
+E     + PASS
+____________ test_generic_violation_takes_precedence_over_mismatch _____________
+tests/ticket11c/test_snapshot.py:71: in test_generic_violation_takes_precedence_over_mismatch
+    assert report.gate_report_json["tier_breakdown"]["entry_pass_counts"] == {MR: 0}
+E   AssertionError: assert mappingproxy(...pipeline': 1}) == {'mr_pipeline': 0}
+E     
+E     Differing items:
+E     {'mr_pipeline': 1} != {'mr_pipeline': 0}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - {
+E     + mappingproxy({...
+E     
+E     ...Full output truncated, use '-vv' to show
+_______ test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title ________
+tests/workbench/test_anti_03_replay.py:72: in test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title
+    assert nodes["pat:PAT-002"] == "PAT-003"
+E   AssertionError: assert '已复核的旧名称' == 'PAT-003'
+E     
+E     - PAT-003
+E     + 已复核的旧名称
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-13T14:59:05.585957+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "566e93f927e24883a3c941cb3b2219cf", "pid": 12609}
+{"time": "2026-12-13T14:59:05.586114+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 12609}
+{"time": "2026-12-13T14:59:05.592584+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 409", "request_id": "676faa2bb4a14fada7f40b973a49a4af", "pid": 12609}
+{"time": "2026-12-13T14:59:05.592669+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 12609}
+{"time": "2026-12-13T14:59:05.603719+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 200", "request_id": "af442393533e4cb4bce42fc287a094d6", "pid": 12609}
+{"time": "2026-12-13T14:59:05.603829+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 12609}
+{"time": "2026-12-13T14:59:05.613152+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 200", "request_id": "2021e8bf115045918f12972969a28d5d", "pid": 12609}
+{"time": "2026-12-13T14:59:05.613289+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 12609}
+{"time": "2026-12-13T14:59:05.620756+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 409", "request_id": "3b2ed27869d946478140336445e51841", "pid": 12609}
+{"time": "2026-12-13T14:59:05.620867+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 12609}
+{"time": "2026-12-13T14:59:05.626064+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/workbench/patterns/PAT-002 200", "request_id": "6db41728458a447a93660ca5da636e33", "pid": 12609}
+{"time": "2026-12-13T14:59:05.626148+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/workbench/patterns/PAT-002 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 12609}
+{"time": "2026-12-13T14:59:05.650239+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 200", "request_id": "e20164e526384d259d8ca91611c8947e", "pid": 12609}
+{"time": "2026-12-13T14:59:05.650354+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 12609}
+{"time": "2026-12-13T14:59:05.656752+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 409", "request_id": "ac546579b18b4569a3918ff3af387ce0", "pid": 12609}
+{"time": "2026-12-13T14:59:05.656840+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 12609}
+{"time": "2026-12-13T14:59:05.662732+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/patterns/merge 409", "request_id": "2ed8226b991e43dca2b50ac276e313af", "pid": 12609}
+{"time": "2026-12-13T14:59:05.662828+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 12609}
+{"time": "2026-12-13T14:59:05.685375+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 200", "request_id": "40da78743518446ab3c62707f345a466", "pid": 12609}
+{"time": "2026-12-13T14:59:05.685525+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 12609}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/kb/tools/graph 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/kb/tools/graph "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/patterns/merge 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge "HTTP/1.1 409 Conflict"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/patterns/merge 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/patterns/merge 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/patterns/merge 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge "HTTP/1.1 409 Conflict"
+INFO     bwd.apps.api.main:main.py:123 PATCH /api/v1/workbench/patterns/PAT-002 200
+INFO     httpx2:_client.py:1085 HTTP Request: PATCH http://testserver/api/v1/workbench/patterns/PAT-002 "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/patterns/merge 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/patterns/merge 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge "HTTP/1.1 409 Conflict"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/workbench/patterns/merge 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/patterns/merge "HTTP/1.1 409 Conflict"
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/kb/tools/graph 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/kb/tools/graph "HTTP/1.1 200 OK"
+=============================== warnings summary ===============================
+tests/ticket11c/test_graph.py::test_graph_visible_survivor_and_hidden_skill[ci-self-healing]
+tests/ticket11c/test_graph.py::test_graph_visible_survivor_and_hidden_skill[other]
+tests/ticket11c/test_graph.py::test_narrowed_caller_cannot_read_another_family_members_evidence[beta-core]
+tests/ticket11c/test_graph.py::test_narrowed_caller_cannot_read_another_family_members_evidence[alpha-web]
+tests/workbench/test_anti_03_replay.py::test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title
+tests/workbench/test_anti_03_replay.py::test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title
+  /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/workbench/facade.py:334: SADeprecationWarning: The Result.tuples() method is deprecated, Row now behaves like a tuple and can unpack types directly. (deprecated since: 2.1.0)
+    .tuples()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/ticket11c/test_collector.py::test_late_page_rollback_explicit_repair_and_pinning[active-True]
+FAILED tests/ticket11c/test_collector.py::test_late_page_rollback_explicit_repair_and_pinning[inactive-False]
+FAILED tests/ticket11c/test_collector.py::test_incremental_by_rule_and_task_or_round_update
+FAILED tests/ticket11c/test_collector.py::test_failure_does_not_checkpoint_past_gap_or_starve_later_rows
+FAILED tests/ticket11c/test_graph.py::test_graph_visible_survivor_and_hidden_skill[ci-self-healing]
+FAILED tests/ticket11c/test_graph.py::test_graph_visible_survivor_and_hidden_skill[other]
+FAILED tests/ticket11c/test_graph.py::test_narrowed_caller_cannot_read_another_family_members_evidence[beta-core]
+FAILED tests/ticket11c/test_graph.py::test_narrowed_caller_cannot_read_another_family_members_evidence[alpha-web]
+FAILED tests/ticket11c/test_operations.py::test_operational_defaults_and_bounds
+FAILED tests/ticket11c/test_operations.py::test_cap_across_skills_order_independent_and_repeatable[True-global]
+FAILED tests/ticket11c/test_operations.py::test_cap_across_skills_order_independent_and_repeatable[True-per_skill]
+FAILED tests/ticket11c/test_operations.py::test_cap_across_skills_order_independent_and_repeatable[False-global]
+FAILED tests/ticket11c/test_operations.py::test_cap_across_skills_order_independent_and_repeatable[False-per_skill]
+FAILED tests/ticket11c/test_operations.py::test_reserved_skill_and_binding_and_legacy_reads
+FAILED tests/ticket11c/test_operations.py::test_slow_lock_timing_survives_flush_and_rollback[True]
+FAILED tests/ticket11c/test_operations.py::test_slow_lock_timing_survives_flush_and_rollback[False]
+FAILED tests/ticket11c/test_snapshot.py::test_mismatch_excludes_pair_and_candidate_coverage[candidate-source0-next]
+FAILED tests/ticket11c/test_snapshot.py::test_mismatch_excludes_pair_and_candidate_coverage[baseline-source1-next]
+FAILED tests/ticket11c/test_snapshot.py::test_mismatch_excludes_pair_and_candidate_coverage[candidate-source2-next]
+FAILED tests/ticket11c/test_snapshot.py::test_mismatch_excludes_pair_and_candidate_coverage[candidate-source3-next]
+FAILED tests/ticket11c/test_snapshot.py::test_mismatch_excludes_pair_and_candidate_coverage[candidate-source4-None]
+FAILED tests/ticket11c/test_snapshot.py::test_generic_violation_takes_precedence_over_mismatch
+FAILED tests/workbench/test_anti_03_replay.py::test_anti_03_soft_merge_keeps_original_kb_anchor_and_live_title
+=================== 23 failed, 4 passed, 6 warnings in 6.35s ===================
+make: *** [test] Error 1

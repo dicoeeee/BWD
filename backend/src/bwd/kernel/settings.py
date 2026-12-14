@@ -101,6 +101,9 @@ class Settings(BaseSettings):
     pattern_observation_weeks: int = Field(default=2, ge=2, le=4)
     pattern_drop_ratio: float = Field(default=0.5, gt=0, lt=1)
     pattern_rebound_ratio: float = Field(default=0.8, gt=0, le=1)
+    weekly_audit_cap: int = Field(default=20, ge=1)
+    weekly_audit_cap_mode: Literal["per_skill", "global"] = "per_skill"
+    workbench_lock_warn_ms: int = Field(default=5000, ge=0)
     eval_fast_demo_mode: bool = False
     icode_bin: str = "icode"
     icode_agent: str = Field(default="default", min_length=1)

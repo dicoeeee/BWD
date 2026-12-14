@@ -1,11 +1,13 @@
 """Read one row per production task, with its ordered round and failure-object evidence."""
 
+import logging
 from dataclasses import dataclass, field
 from datetime import datetime
+from time import perf_counter
 from typing import Literal
 
-from sqlalchemy import Select, func, select
-from sqlalchemy.orm import Session
+from sqlalchemy import Select, event, func, select
+from sqlalchemy.orm import Session, SessionTransaction
 
 from bwd.domains.collector.facade import (
     classification_categories,
@@ -21,6 +23,7 @@ from bwd.kernel.models import (
     MrBackfillEvent,
     RoundClassification,
 )
+from bwd.kernel.settings import Settings
 from bwd.kernel.skills import DEFAULT_SKILL
 
 WORKBENCH_LOCK = "bwd:workbench"
@@ -92,10 +95,36 @@ class Facts:
         return causes[0] if causes else None
 
 
-def write_lock(db: Session) -> None:
+def _report_lock(db: Session, transaction: SessionTransaction) -> None:
+    if transaction.parent is not None:
+        return  # Flushes and savepoints do not end the owning transaction.
+    timing = db.info.pop(WORKBENCH_LOCK, None)
+    if timing is None:
+        return
+    acquired, wait_ms, threshold = timing
+    hold_ms = (perf_counter() - acquired) * 1000
+    if max(wait_ms, hold_ms) > threshold:
+        logging.getLogger(__name__).warning(
+            "Slow WORKBENCH_LOCK",
+            extra={
+                "lock_name": WORKBENCH_LOCK,
+                "wait_ms": round(wait_ms, 3),
+                "hold_ms": round(hold_ms, 3),
+                "threshold_ms": threshold,
+            },
+        )
+
+
+def write_lock(db: Session, settings: Settings | None = None) -> None:
     # Weeks overlap and merges change the global alias graph. Serialize these writers across
     # processes before reading membership, audit slots, or the current release binding.
+    threshold = (settings or Settings()).workbench_lock_warn_ms
+    if not event.contains(db, "after_transaction_end", _report_lock):
+        event.listen(db, "after_transaction_end", _report_lock)
+    start = perf_counter()
     db.execute(select(func.pg_advisory_xact_lock(func.hashtext(WORKBENCH_LOCK))))
+    acquired = perf_counter()
+    db.info.setdefault(WORKBENCH_LOCK, (acquired, (acquired - start) * 1000, threshold))
 
 
 def scoped_tasks(

@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.db import create_db_engine, session_factory
 from bwd.kernel.enums import ProposalStatus
-from bwd.kernel.errors import ForbiddenError
+from bwd.kernel.errors import ConflictError, ForbiddenError, NotFoundError
 from bwd.kernel.models import AttributionCard, HealingTask, ProblemPattern, SyncCursor
 from bwd.kernel.models.skills import Skill
 from bwd.kernel.settings import Settings
@@ -95,10 +95,12 @@ class Workbench:
         agent: AgentRuntimePort,
         storage: ObjectStoragePort,
         *,
+        settings: Settings | None = None,
         observation_weeks: int = 2,
         drop_ratio: float = 0.5,
         rebound_ratio: float = 0.8,
     ):
+        self._settings = settings or Settings()
         self._write = session_factory(engine)
         self._read = session_factory(engine.execution_options(isolation_level="REPEATABLE READ"))
         self._agent = agent
@@ -121,7 +123,7 @@ class Workbench:
             raise ValueError("Expected UTC ISO week YYYY-Www")
         end = start + patterns.WEEK
         with self._write.begin() as db:
-            facts.write_lock(db)
+            facts.write_lock(db, self._settings)
             authorized(db, skill_id, who, active=True)
             if who:
                 _reviewer(who)
@@ -137,7 +139,8 @@ class Workbench:
             attribution.attribute(db, rows, self._agent, self._storage)
             library = patterns.library(db, skill_id)
             patterns.assign(db, rows, library, self._agent)
-            weekly.sample(db, [f for f in rows if f.task.task_started_at >= start], week_key)
+            cohort = [f for f in rows if f.task.task_started_at >= start]
+            weekly.sample(db, cohort, week_key, self._settings)
             job = _cursor_key(skill_id)
             cursor = db.get(SyncCursor, job)
             if cursor and cursor.cursor and cursor.cursor > week_key:
@@ -167,7 +170,7 @@ class Workbench:
         self, db: Session, task_ids: list[str], *, catalog_ids: set[str] | None = None
     ) -> None:
         """Attribute recorded tasks, match their own catalogs, and fill their audit weeks."""
-        facts.write_lock(db)
+        facts.write_lock(db, self._settings)
         cohorts: dict[str, list[facts.Facts]] = defaultdict(list)
         for row in facts.load(
             db, select(HealingTask.healing_task_id).where(HealingTask.healing_task_id.in_(task_ids))
@@ -197,7 +200,7 @@ class Workbench:
             for row in rows:
                 by_week[week_of(row.task.task_started_at)].append(row)
             for week, cohort in by_week.items():
-                weekly.sample(db, cohort, week)
+                weekly.sample(db, cohort, week, self._settings)
         db.flush()
 
     @staticmethod
@@ -238,7 +241,7 @@ class Workbench:
     def grade(self, who: TrustedCallerIdentity, card_id: str, body: Grade) -> AuditSample:
         _reviewer(who)
         with self._write.begin() as db:
-            facts.write_lock(db)
+            facts.write_lock(db, self._settings)
             return weekly.grade(db, who, card_id, body)
 
     def list_patterns(
@@ -254,7 +257,7 @@ class Workbench:
     def patch(self, who: TrustedCallerIdentity, pattern_id: str, body: Patch) -> PatternView:
         _reviewer(who)
         with self._write.begin() as db:
-            facts.write_lock(db)
+            facts.write_lock(db, self._settings)
             visible_pattern(
                 db, who, pattern_id, body.skill_id if "skill_id" in body.model_fields_set else None
             )
@@ -263,7 +266,7 @@ class Workbench:
     def merge(self, who: TrustedCallerIdentity, body: Merge) -> PatternView:
         _reviewer(who)
         with self._write.begin() as db:
-            facts.write_lock(db)
+            facts.write_lock(db, self._settings)
             requested = body.skill_id if "skill_id" in body.model_fields_set else None
             src = visible_pattern(db, who, body.source_pattern_id, requested)
             visible_pattern(db, who, body.target_pattern_id, src.skill_id)
@@ -323,14 +326,25 @@ def revert_released(
         lifecycle.revert(db, release_id, proposal_ids, ProposalStatus(revert_proposal_status))
 
 
-def pattern_titles(engine: Engine, ids: list[str], skill_id: str = DEFAULT_SKILL) -> dict[str, str]:
-    with Session(engine) as db:
-        return dict(
-            db.execute(
-                select(ProblemPattern.pattern_id, ProblemPattern.title).where(
-                    ProblemPattern.skill_id == skill_id, ProblemPattern.pattern_id.in_(ids)
-                )
-            )
-            .tuples()
-            .all()
+def pattern_titles(
+    engine: Engine, ids: list[str], *, caller: TrustedCallerIdentity
+) -> dict[str, str]:
+    titles: dict[str, str] = {}
+    requested = set(ids)
+    if not requested:
+        return titles
+    with Session(engine.execution_options(isolation_level="REPEATABLE READ")) as db:
+        owners = (
+            select(ProblemPattern.skill_id)
+            .distinct()
+            .where(ProblemPattern.pattern_id.in_(requested))
         )
+        for skill_id in db.scalars(owners):
+            try:
+                catalog = visible_catalog(db, skill_id, caller)
+            except (NotFoundError, ConflictError):
+                # Hidden Skills or broken merge chains keep the original snapshot anchor.
+                continue
+            for key in catalog.keys() & requested:
+                titles[key] = catalog[patterns.survivor(catalog, key)].title
+    return titles

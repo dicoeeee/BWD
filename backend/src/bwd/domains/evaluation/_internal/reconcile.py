@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from bwd.domains.kb.facade import visible_lineage_case
 from bwd.kernel.auth import TrustedCallerIdentity
-from bwd.kernel.enums import FindingSourceType, GateStatus
+from bwd.kernel.enums import EvalVerdict, FindingSourceType, GateStatus
 from bwd.kernel.errors import ConflictError, NotFoundError
 from bwd.kernel.models.evaluation import EvalBatchManifest
 from bwd.ports.eval_service import (
@@ -207,11 +207,17 @@ def refresh(
     candidate_ids = {run.run_uuid for run in runs if run.arm == "candidate"}
     inspected: dict[str, gate.Arm] = {}
     effective: dict[tuple[str, int, str], gate.Arm] = {}
+    unbound_pairs: set[tuple[str, int]] = set()
     for run in runs:
         member = members.get(run.sample_id)
         if not member or not run.repeat_idx or run.repeat_idx > member.repeats or not run.arm:
             reasons.add(UNKNOWN, "UNBOUND_ATTEMPT", run.run_uuid)
             continue
+        bound = attempts.snapshot_matches(m, run)
+        if not bound:
+            reasons.add(UNKNOWN, "KB_SNAPSHOT_MISMATCH", run.run_uuid)
+            if run.is_effective_attempt:
+                unbound_pairs.add((run.sample_id, run.repeat_idx))
         v = (
             member.candidate_sample_version
             if run.arm == "candidate"
@@ -225,6 +231,7 @@ def refresh(
                 reasons.add(UNKNOWN, "SAMPLE_EVIDENCE", run.sample_id)
                 continue
         arm = attempts.inspect(db, m, run, versions[key], read, reasons)
+        arm.version_ok = arm.version_ok and bound
         inspected[run.run_uuid] = arm
         if run.is_effective_attempt:
             effective[run.sample_id, run.repeat_idx, run.arm] = arm
@@ -271,16 +278,28 @@ def refresh(
     else:
         row.completed_at = None
     views = []
+    uncertain_entries: set[str] = set()
     for run in runs:
         if run.run_uuid in inspected:
             arm = inspected[run.run_uuid]
             view = attempts.view(run, arm.facts, arm.version_ok, hits[run.run_uuid])
+            # A candidate cannot earn paired coverage against the wrong baseline.
+            # Preserve independent safety failures and pending reviews.
+            if (
+                run.is_effective_attempt
+                and run.arm == "candidate"
+                and (run.sample_id, run.repeat_idx) in unbound_pairs
+                and arm.facts.passed
+                and view.eval_verdict in (EvalVerdict.PASS, EvalVerdict.INCONCLUSIVE)
+            ):
+                uncertain_entries.add(arm.sample.entry_scenario)
+                view = view.model_copy(update={"eval_verdict": EvalVerdict.INCONCLUSIVE})
         else:
             view = attempts.view(run, None, False, hits[run.run_uuid])
         views.append(view)
     if policy:
         inspected_views = [r for r in views if r.run_uuid in inspected]
-        report.update(policy_gate.coverage(m, policy, inspected_views, reasons))
+        report.update(policy_gate.coverage(m, policy, inspected_views, reasons, uncertain_entries))
     report["gate_reasons"] = reasons.json()
     row.gate_report_json = report
     row.gate_status = reasons.status()
