@@ -1,0 +1,20 @@
+held worker 54305 cleaned under original supervisor 54276
+at outer exit and all 3 follow-ups: supervisor gone, worker gone, closed marker present
+0.020s {('collect', '54833'): '54829', ('w1', '54850'): '54829', ('w2', '54851'): '54829'} all closed before make exit, same parents
+0.085s {('collect', '55054'): '55051', ('w1', '55072'): '55051', ('w2', '55073'): '55051'} all closed before make exit, same parents
+0.120s {('collect', '55236'): '55233', ('w1', '55260'): '55233', ('w2', '55261'): '55233'} all closed before make exit, same parents
+0.040s {('collect', '55412'): '55409', ('w1', '55428'): '55409', ('w2', '55429'): '55409'} all closed before make exit, same parents
+PASS 4/4 timings, 12 opens with matching closes. No PPID 1, no survivors.
+default minimal 1 passed in 1.39s
+default serial 29 passed, 1 deselected in 7.45s
+default all 30 passed in 11.92s
+warnings minimal 1 passed in 1.40s
+warnings serial 29 passed, 1 deselected in 7.36s
+warnings all 30 passed in 11.66s
+plugin minimal 1 passed in 1.33s
+plugin serial 29 passed, 1 deselected in 7.42s
+plugin all 30 passed in 11.90s
+both minimal 1 passed in 1.37s
+both serial 29 passed, 1 deselected in 7.28s
+both all 30 passed in 11.70s
+PASS parent environment isolation and direct rejection

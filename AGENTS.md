@@ -62,6 +62,7 @@ Always verify through the repository `Makefile` rather than ad-hoc scripts:
 - `make demo-reset` — Cleanly reset and re-seed the rich local demo dataset for repeatable live demos
 - `make arch-check` — Run `import-linter`, `grimp` boundary guard (`pytest tests/arch/`), `ruff`, `mypy`, and frontend ESLint boundary checks
 - `make test` — Run full backend unit + contract + integration test suite (`pytest`)
+- `make test-parallel` — Optional full backend run with six workers (`TEST_WORKERS=2` overrides). Use the locked environment and healthy local PG, Redis and MinIO. Unset pytest filters. Logs and reports live in `.local_runtime/parallel/run-*/`, successful timings in `.local_runtime/parallel/times.json`. Keep `make test` for serial sign-off and targeted `PYTEST_ARGS`.
 - `make openapi` — Export `contracts/api/openapi.json` and regenerate `web/src/api/schema.d.ts`
 - `make web-verify` — Run `tsc --noEmit`, `pnpm build`, and (from Ticket `13` onward) Playwright screenshot & console-error checks
 

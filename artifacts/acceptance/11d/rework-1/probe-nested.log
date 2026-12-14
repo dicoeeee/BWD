@@ -1,0 +1,36 @@
+outer make 54229, inner supervisor 54276, inner worker 54305, inner group 54305
+outer exit=-2, delay=0.700s cd backend && exec uv run --locked python -B "/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/nested/probe/backend/tests/run_parallel.py"
+Run: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/nested/probe/.local_runtime/parallel/run-vo4vdoby
+collect exit=0 wall=0.32s
+collected=1 workers=1 history=0
+Interrupted, waiting for worker teardown
+w1 exit=2 wall=1.22s
+
+! KeyboardInterrupt
+supervisor 54276 exit=130
+Run: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/nested/probe/.local_runtime/parallel/run-vo4vdoby/w1/tmp/test_nested0/.local_runtime/parallel/run-wkzkxyrv
+collect exit=0 wall=0.16s
+collected=1 workers=1 history=0
+Interrupted, waiting for worker teardown
+w1 exit=2 wall=0.53s
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/nested/probe/backend/tests/parallel_worker.py:34: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+no tests ran in 0.40s
+
+test-parallel failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/nested/probe/.local_runtime/parallel/run-vo4vdoby/w1/tmp/test_nested0/.local_runtime/parallel/run-wkzkxyrv/w1/report.json: collection/cleanup: ['interrupted'], warnings: [], exit=2, see pytest.log for cleanup
+interrupted by signal 2 !
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/nested/probe/backend/tests/parallel_worker.py:34: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+no tests ran in 1.06s
+
+test-parallel failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/nested/probe/.local_runtime/parallel/run-vo4vdoby/w1/report.json: collection/cleanup: ['interrupted'], warnings: [], exit=2, see pytest.log for cleanup
+interrupted by signal 2
+make: *** [test-parallel] Error 130
+
+t=0.700s inner supervisor alive=False, inner worker alive=False, closed=True
+t=1.055s inner supervisor alive=False, inner worker alive=False, closed=True
+t=1.410s inner supervisor alive=False, inner worker alive=False, closed=True
+t=1.763s inner supervisor alive=False, inner worker alive=False, closed=True
+after independent release: inner worker alive False inner worker parent on cleanup 54276

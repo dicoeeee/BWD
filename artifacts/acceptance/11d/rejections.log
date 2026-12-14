@@ -1,0 +1,35 @@
+make test-parallel TEST_WORKERS=0
+cd backend && exec uv run --locked python -B "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py"
+test-parallel failed: TEST_WORKERS must be a positive integer
+make: *** [test-parallel] Error 1
+expected rejection, exit=2
+make test-parallel TEST_WORKERS=-1
+cd backend && exec uv run --locked python -B "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py"
+test-parallel failed: TEST_WORKERS must be a positive integer
+make: *** [test-parallel] Error 1
+expected rejection, exit=2
+make test-parallel TEST_WORKERS=not-a-number
+cd backend && exec uv run --locked python -B "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py"
+test-parallel failed: TEST_WORKERS must be a positive integer
+make: *** [test-parallel] Error 1
+expected rejection, exit=2
+make test-parallel TEST_WORKERS=
+cd backend && exec uv run --locked python -B "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py"
+test-parallel failed: TEST_WORKERS must be a positive integer
+make: *** [test-parallel] Error 1
+expected rejection, exit=2
+make test-parallel PYTEST_ARGS=tests/runtime
+cd backend && exec uv run --locked python -B "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py"
+test-parallel failed: PYTEST_ARGS is unsupported, use make test for selection
+make: *** [test-parallel] Error 1
+expected rejection, exit=2
+env PYTEST_ADDOPTS=-x make test-parallel
+cd backend && exec uv run --locked python -B "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py"
+test-parallel failed: PYTEST_ADDOPTS is unsupported, use make test for selection
+make: *** [test-parallel] Error 1
+expected rejection, exit=2
+env PYTEST_PLUGINS=foo make test-parallel
+cd backend && exec uv run --locked python -B "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py"
+test-parallel failed: PYTEST_PLUGINS is unsupported, use make test for selection
+make: *** [test-parallel] Error 1
+expected rejection, exit=2

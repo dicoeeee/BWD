@@ -1,0 +1,23 @@
+wc -l Makefile AGENTS.md backend/tests/parallel_runner/*.py backend/tests/parallel_worker.py backend/tests/run_parallel.py
+     108 Makefile
+      76 AGENTS.md
+       1 backend/tests/parallel_runner/__init__.py
+      88 backend/tests/parallel_runner/protocol.py
+     138 backend/tests/parallel_runner/schedule.py
+     189 backend/tests/parallel_runner/test_process.py
+      96 backend/tests/parallel_runner/test_protocol.py
+     134 backend/tests/parallel_worker.py
+     204 backend/tests/run_parallel.py
+    1034 total
+All 7 Python files within limit. Ruff and strict mypy scope from make arch-check:
+cd backend && uv run --locked ruff check src tests alembic ../scripts
+All checks passed!
+cd backend && uv run --locked mypy --strict src alembic/env.py alembic/versions/*.py ../scripts/*.py \
+		tests/parallel_runner tests/parallel_worker.py tests/run_parallel.py
+Success: no issues found in 187 source files
+Transient analysis commands, verified separately:
+All checks passed!
+Success: no issues found in 2 source files
+     236 .local_runtime/11d-check/parity.py
+      16 .local_runtime/11d-check/check-files.py
+     252 total

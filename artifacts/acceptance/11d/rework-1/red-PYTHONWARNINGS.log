@@ -1,0 +1,201 @@
+cd backend && uv run --locked pytest -q tests/parallel_runner -k "not live_peer"
+...FFFFFF...............                                                 [100%]
+=================================== FAILURES ===================================
+___________________ test_failure_and_truncation_keep_history ___________________
+
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-105/test_failure_and_truncation_ke0')
+
+    def test_failure_and_truncation_keep_history(tmp_path: Path) -> None:
+        cwd = project(tmp_path)
+        tests = cwd / "tests"
+        (tests / "test_ok.py").write_text(
+            "import pytest\n@pytest.mark.parametrize('x', [1, 2], ids=['a :: b] [*?', '空 格'])\n"
+            "def test_ok(x): assert x\n"
+        )
+        base = tmp_path / ".local_runtime/parallel"
+        history = base / "times.json"
+        history.parent.mkdir(parents=True)
+        history.write_text('{"obsolete": 321}')
+        broken = tests / "test_bad.py"
+        broken.write_text("def test_bad(): assert False, 'failure evidence'\n")
+        failed = run(cwd)
+>       assert failed.returncode and "test_bad" in failed.stdout, failed.stdout
+E       AssertionError: test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection
+E         
+E       assert (1 and 'test_bad' in 'test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n')
+E        +  where 1 = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhuj...rallel.py'], returncode=1, stdout='test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n').returncode
+E        +  and   'test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n' = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhuj...rallel.py'], returncode=1, stdout='test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n').stdout
+
+tests/parallel_runner/test_process.py:67: AssertionError
+_______________________ test_abnormal_exits[collection] ________________________
+
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-105/test_abnormal_exits_collection0')
+source = "raise RuntimeError('bad collection')", marker = 'bad collection'
+
+    @pytest.mark.parametrize(
+        ("source", "marker"),
+        [
+            ("raise RuntimeError('bad collection')", "bad collection"),
+            ("def test_crash(): import os; os._exit(23)", "exit=23"),
+            ("def test_skip(): import pytest; pytest.skip('other')", "unexpected skip"),
+            ("def test_warn(): import warnings; warnings.warn('visible')", "visible"),
+            (
+                "import pytest\n@pytest.fixture\ndef fail():\n    yield\n    assert False\n"
+                "def test_teardown(fail): pass",
+                "teardown: failed",
+            ),
+        ],
+        ids=["collection", "crash", "unexpected-skip", "warning", "teardown"],
+    )
+    def test_abnormal_exits(tmp_path: Path, source: str, marker: str) -> None:
+        cwd = project(tmp_path)
+        (cwd / "tests/test_error.py").write_text(source + "\n")
+        result = run(cwd)
+>       assert result.returncode and marker in result.stdout, result.stdout
+E       AssertionError: test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection
+E         
+E       assert (1 and 'bad collection' in 'test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n')
+E        +  where 1 = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhuj...rallel.py'], returncode=1, stdout='test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n').returncode
+E        +  and   'test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n' = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhuj...rallel.py'], returncode=1, stdout='test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n').stdout
+
+tests/parallel_runner/test_process.py:187: AssertionError
+__________________________ test_abnormal_exits[crash] __________________________
+
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-105/test_abnormal_exits_crash_0')
+source = 'def test_crash(): import os; os._exit(23)', marker = 'exit=23'
+
+    @pytest.mark.parametrize(
+        ("source", "marker"),
+        [
+            ("raise RuntimeError('bad collection')", "bad collection"),
+            ("def test_crash(): import os; os._exit(23)", "exit=23"),
+            ("def test_skip(): import pytest; pytest.skip('other')", "unexpected skip"),
+            ("def test_warn(): import warnings; warnings.warn('visible')", "visible"),
+            (
+                "import pytest\n@pytest.fixture\ndef fail():\n    yield\n    assert False\n"
+                "def test_teardown(fail): pass",
+                "teardown: failed",
+            ),
+        ],
+        ids=["collection", "crash", "unexpected-skip", "warning", "teardown"],
+    )
+    def test_abnormal_exits(tmp_path: Path, source: str, marker: str) -> None:
+        cwd = project(tmp_path)
+        (cwd / "tests/test_error.py").write_text(source + "\n")
+        result = run(cwd)
+>       assert result.returncode and marker in result.stdout, result.stdout
+E       AssertionError: test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection
+E         
+E       assert (1 and 'exit=23' in 'test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n')
+E        +  where 1 = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhuj...rallel.py'], returncode=1, stdout='test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n').returncode
+E        +  and   'test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n' = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhuj...rallel.py'], returncode=1, stdout='test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n').stdout
+
+tests/parallel_runner/test_process.py:187: AssertionError
+_____________________ test_abnormal_exits[unexpected-skip] _____________________
+
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-105/test_abnormal_exits_unexpected0')
+source = "def test_skip(): import pytest; pytest.skip('other')"
+marker = 'unexpected skip'
+
+    @pytest.mark.parametrize(
+        ("source", "marker"),
+        [
+            ("raise RuntimeError('bad collection')", "bad collection"),
+            ("def test_crash(): import os; os._exit(23)", "exit=23"),
+            ("def test_skip(): import pytest; pytest.skip('other')", "unexpected skip"),
+            ("def test_warn(): import warnings; warnings.warn('visible')", "visible"),
+            (
+                "import pytest\n@pytest.fixture\ndef fail():\n    yield\n    assert False\n"
+                "def test_teardown(fail): pass",
+                "teardown: failed",
+            ),
+        ],
+        ids=["collection", "crash", "unexpected-skip", "warning", "teardown"],
+    )
+    def test_abnormal_exits(tmp_path: Path, source: str, marker: str) -> None:
+        cwd = project(tmp_path)
+        (cwd / "tests/test_error.py").write_text(source + "\n")
+        result = run(cwd)
+>       assert result.returncode and marker in result.stdout, result.stdout
+E       AssertionError: test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection
+E         
+E       assert (1 and 'unexpected skip' in 'test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n')
+E        +  where 1 = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhuj...rallel.py'], returncode=1, stdout='test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n').returncode
+E        +  and   'test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n' = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhuj...rallel.py'], returncode=1, stdout='test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n').stdout
+
+tests/parallel_runner/test_process.py:187: AssertionError
+_________________________ test_abnormal_exits[warning] _________________________
+
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-105/test_abnormal_exits_warning_0')
+source = "def test_warn(): import warnings; warnings.warn('visible')"
+marker = 'visible'
+
+    @pytest.mark.parametrize(
+        ("source", "marker"),
+        [
+            ("raise RuntimeError('bad collection')", "bad collection"),
+            ("def test_crash(): import os; os._exit(23)", "exit=23"),
+            ("def test_skip(): import pytest; pytest.skip('other')", "unexpected skip"),
+            ("def test_warn(): import warnings; warnings.warn('visible')", "visible"),
+            (
+                "import pytest\n@pytest.fixture\ndef fail():\n    yield\n    assert False\n"
+                "def test_teardown(fail): pass",
+                "teardown: failed",
+            ),
+        ],
+        ids=["collection", "crash", "unexpected-skip", "warning", "teardown"],
+    )
+    def test_abnormal_exits(tmp_path: Path, source: str, marker: str) -> None:
+        cwd = project(tmp_path)
+        (cwd / "tests/test_error.py").write_text(source + "\n")
+        result = run(cwd)
+>       assert result.returncode and marker in result.stdout, result.stdout
+E       AssertionError: test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection
+E         
+E       assert (1 and 'visible' in 'test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n')
+E        +  where 1 = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhuj...rallel.py'], returncode=1, stdout='test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n').returncode
+E        +  and   'test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n' = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhuj...rallel.py'], returncode=1, stdout='test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n').stdout
+
+tests/parallel_runner/test_process.py:187: AssertionError
+________________________ test_abnormal_exits[teardown] _________________________
+
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-105/test_abnormal_exits_teardown_0')
+source = 'import pytest\n@pytest.fixture\ndef fail():\n    yield\n    assert False\ndef test_teardown(fail): pass'
+marker = 'teardown: failed'
+
+    @pytest.mark.parametrize(
+        ("source", "marker"),
+        [
+            ("raise RuntimeError('bad collection')", "bad collection"),
+            ("def test_crash(): import os; os._exit(23)", "exit=23"),
+            ("def test_skip(): import pytest; pytest.skip('other')", "unexpected skip"),
+            ("def test_warn(): import warnings; warnings.warn('visible')", "visible"),
+            (
+                "import pytest\n@pytest.fixture\ndef fail():\n    yield\n    assert False\n"
+                "def test_teardown(fail): pass",
+                "teardown: failed",
+            ),
+        ],
+        ids=["collection", "crash", "unexpected-skip", "warning", "teardown"],
+    )
+    def test_abnormal_exits(tmp_path: Path, source: str, marker: str) -> None:
+        cwd = project(tmp_path)
+        (cwd / "tests/test_error.py").write_text(source + "\n")
+        result = run(cwd)
+>       assert result.returncode and marker in result.stdout, result.stdout
+E       AssertionError: test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection
+E         
+E       assert (1 and 'teardown: failed' in 'test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n')
+E        +  where 1 = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhuj...rallel.py'], returncode=1, stdout='test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n').returncode
+E        +  and   'test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n' = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhuj...rallel.py'], returncode=1, stdout='test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n').stdout
+
+tests/parallel_runner/test_process.py:187: AssertionError
+=========================== short test summary info ============================
+FAILED tests/parallel_runner/test_process.py::test_failure_and_truncation_keep_history
+FAILED tests/parallel_runner/test_process.py::test_abnormal_exits[collection]
+FAILED tests/parallel_runner/test_process.py::test_abnormal_exits[crash] - As...
+FAILED tests/parallel_runner/test_process.py::test_abnormal_exits[unexpected-skip]
+FAILED tests/parallel_runner/test_process.py::test_abnormal_exits[warning] - ...
+FAILED tests/parallel_runner/test_process.py::test_abnormal_exits[teardown]
+6 failed, 18 passed, 1 deselected in 0.30s
+make: *** [test] Error 1

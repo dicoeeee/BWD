@@ -1,0 +1,22 @@
+pre-implementation base and HEAD: 061b5e5fe008cc2c5aee9cf7706b9b06fc82ccf6
+protected pathspecs: backend/src/
+protected pathspecs: contracts/
+protected pathspecs: backend/alembic/
+protected pathspecs: web/
+protected pathspecs: backend/uv.lock
+protected pathspecs: web/pnpm-lock.yaml
+protected pathspecs: *.lock
+protected pathspecs: *.lockb
+protected pathspecs: *-lock.*
+protected pathspecs: */npm-shrinkwrap.json
+protected pathspecs: */lockfile*
+protected pathspecs: */Pipfile.lock
+git diff --exit-code "$base" -- "$@"
+git diff --cached --exit-code "$base" -- "$@"
+git ls-files --others --exclude-standard -- "$@"
+git status --porcelain=v1 --untracked-files=all -- "$@"
+tracked and staged diffs empty; no untracked additions
+fe1029782e8ccb698dc99196772d18cecfa4a696372ec824fd5c1ee320c3c69b  backend/uv.lock
+a4bbc3dd15fba5b829804727afa570f8328b17c6656dcf7d73c2a5311072c523  web/pnpm-lock.yaml
+runtime indexed files = 0, nonignored files = 0
+PASS

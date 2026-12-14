@@ -1,0 +1,13 @@
+Mon Dec 14 03:10:15 UTC 2026
+061b5e5fe008cc2c5aee9cf7706b9b06fc82ccf6
+Darwin 27.2.0 arm64
+hw.ncpu: 10
+hw.memsize: 17179869184
+Docker CPUs=4 MemoryBytes=6198632448
+NAME          IMAGE                                                                                                  COMMAND                  SERVICE   CREATED      STATUS                  PORTS
+bwd-minio-1   minio/minio:RELEASE.2025-09-07T16-13-09Z                                                               "/usr/bin/minio serv…"   minio     8 days ago   Up 24 hours (healthy)   127.0.0.1:9000-9001->9000-9001/tcp
+bwd-pg-1      pgvector/pgvector:0.8.0-pg16@sha256:a132765ec351c65111b5b675928a3a0515a466a40f97277329db8b8209ad8bc9   "docker-entrypoint.s…"   pg        8 days ago   Up 24 hours (healthy)   127.0.0.1:5432->5432/tcp
+bwd-redis-1   redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe               "docker-entrypoint.s…"   redis     8 days ago   Up 24 hours (healthy)   127.0.0.1:6379->6379/tcp
+Python 3.12.12
+uv 0.13.0 (4ecd0eff2 2026-10-09 aarch64-apple-darwin)
+GNU Make 3.81

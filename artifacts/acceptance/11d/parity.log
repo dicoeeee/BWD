@@ -1,0 +1,66 @@
+baseline 1087 7af042976e2ca0271bfd89bb571982dbd2d665a6386d6b14db23562e3428415e retained, added 25
+current 1112 633fa7add3c72b6443baad33f9bd28975ba232048ce363eaa12bc358f1f18479
+only skip tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data BWD_RUN_LIVE_ICODE_SMOKE=1
+serial 1112 outcomes 3335 phases ['real 1357.38', 'user 514.41', 'sys 433.21']
+Retained pre-fix failure, excluded from successful timings [['tests/db/test_constraints.py::test_legacy_eval_and_no_diff_evidence', 'call', 'failed']]
+clean collect 1.4461897910005064 s 1087 IDs 7af042976e2ca0271bfd89bb571982dbd2d665a6386d6b14db23562e3428415e
+clean w1 157 nodes 0 skips wall=367.30s phases=364.35s exit=0
+clean w2 130 nodes 0 skips wall=327.20s phases=324.23s exit=0
+clean w3 180 nodes 0 skips wall=256.27s phases=253.25s exit=0
+clean w4 191 nodes 0 skips wall=287.14s phases=284.03s exit=0
+clean w5 163 nodes 1 skips wall=331.60s phases=328.47s exit=0
+clean w6 266 nodes 0 skips wall=218.08s phases=215.07s exit=0
+clean plan / selected / executed 1087 1087 1087 groups 131 0 missing, 0 duplicates, 0 unexpected, 0 outcome changes
+clean groups descending
+w1 97.41 tests/ticket11b/test_rework1.py
+w4 95.21 tests/workbench/test_rework_seed.py
+w1 91.25 tests/test_demo_seed.py::test_sync_after_seed_uses_ba_even_at_identical_timestamp
+w5 80.72 tests/test_rework1_seed.py
+w3 74.26 tests/test_demo_seed.py::test_repeat_seed_and_reset_touch_only_managed_main
+w2 68.43 tests/test_multi_skill_seed.py
+w6 64.59 tests/test_demo_seed.py::test_seed_after_ba_reconciles_adoption_and_preserves_task_fields
+w1 48.83 tests/test_rework3_draft.py
+w5 47.36 tests/test_rework2_patterns.py
+w3 38.00 tests/workbench/test_round1_inputs.py
+cold collect 0.9182901249987481 s 1112 IDs 633fa7add3c72b6443baad33f9bd28975ba232048ce363eaa12bc358f1f18479
+cold w1 182 nodes 0 skips wall=300.89s phases=295.00s exit=0
+cold w2 208 nodes 0 skips wall=295.95s phases=289.94s exit=0
+cold w3 172 nodes 1 skips wall=307.63s phases=303.76s exit=0
+cold w4 182 nodes 0 skips wall=288.82s phases=284.42s exit=0
+cold w5 248 nodes 0 skips wall=292.13s phases=287.00s exit=0
+cold w6 120 nodes 0 skips wall=302.54s phases=298.19s exit=0
+cold plan / selected / executed 1112 1112 1112 groups 133 0 missing, 0 duplicates, 0 unexpected, 0 outcome changes
+cold groups descending
+w1 103.76 tests/ticket11b/test_rework1.py
+w2 100.06 tests/workbench/test_rework_seed.py
+w3 97.22 tests/test_demo_seed.py::test_sync_after_seed_uses_ba_even_at_identical_timestamp
+w5 80.74 tests/test_demo_seed.py::test_repeat_seed_and_reset_touch_only_managed_main
+w4 79.83 tests/test_rework1_seed.py
+w6 72.29 tests/test_multi_skill_seed.py
+w6 64.07 tests/test_demo_seed.py::test_seed_after_ba_reconciles_adoption_and_preserves_task_fields
+w4 47.13 tests/test_rework2_patterns.py
+w5 42.56 tests/test_rework3_draft.py
+w1 38.81 tests/workbench/test_s8_merged_checks.py
+warm collect 1.3129773339969688 s 1112 IDs 633fa7add3c72b6443baad33f9bd28975ba232048ce363eaa12bc358f1f18479
+warm w1 180 nodes 0 skips wall=290.94s phases=285.39s exit=0
+warm w2 161 nodes 1 skips wall=295.52s phases=292.29s exit=0
+warm w3 166 nodes 0 skips wall=284.27s phases=279.19s exit=0
+warm w4 196 nodes 0 skips wall=288.68s phases=283.44s exit=0
+warm w5 171 nodes 0 skips wall=285.57s phases=280.35s exit=0
+warm w6 238 nodes 0 skips wall=289.28s phases=284.97s exit=0
+warm plan / selected / executed 1112 1112 1112 groups 133 0 missing, 0 duplicates, 0 unexpected, 0 outcome changes
+warm groups descending
+w1 94.83 tests/ticket11b/test_rework1.py
+w2 94.09 tests/workbench/test_rework_seed.py
+w3 87.47 tests/test_demo_seed.py::test_sync_after_seed_uses_ba_even_at_identical_timestamp
+w5 75.00 tests/test_rework1_seed.py
+w4 71.18 tests/test_demo_seed.py::test_repeat_seed_and_reset_touch_only_managed_main
+w6 63.82 tests/test_multi_skill_seed.py
+w6 60.54 tests/test_demo_seed.py::test_seed_after_ba_reconciles_adoption_and_preserves_task_fields
+w4 42.92 tests/test_rework3_draft.py
+w5 41.94 tests/test_rework2_patterns.py
+w2 36.53 tests/workbench/test_round3_observation.py
+cold and warm selected/setup order matches serial within every worker
+same post-fix cold plan as failing run; order correction without reassignment
+cold outer real 308.73 s PASS
+warm outer real 297.07 s PASS

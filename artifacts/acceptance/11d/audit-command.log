@@ -1,0 +1,239 @@
+# Recompute in a temporary directory with evidence.zip unpacked next to serial.log, clean.log, cold.log and warm.log.
+python3 - <<'END_OF_INPUT'
+"""Independent audit of raw pytest logs and JSON. No imports from the runner."""
+
+import hashlib
+import json
+import re
+from collections import Counter, defaultdict
+from pathlib import Path
+
+BASELINE = "7af042976e2ca0271bfd89bb571982dbd2d665a6386d6b14db23562e3428415e"
+LIVE = "tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data"
+REASON = "BWD_RUN_LIVE_ICODE_SMOKE=1"
+BASE = Path(__file__).parent
+SEEDS = (
+    "test_repeat_seed_and_reset_touch_only_managed_main",
+    "test_sync_after_seed_uses_ba_even_at_identical_timestamp",
+    "test_seed_after_ba_reconciles_adoption_and_preserves_task_fields",
+)
+
+
+def lines(name: str) -> list[str]:
+    return (BASE / name).read_text().splitlines()
+
+
+def ids(name: str) -> list[str]:
+    found = [s for s in lines(name) if s.startswith("tests/")]
+    assert len(found) == len(set(found))
+    return sorted(found)
+
+
+def canonical(nodes: list[str]) -> str:
+    return "".join(n + "\n" for n in sorted(nodes))
+
+
+def digest(nodes: list[str]) -> str:
+    return hashlib.sha256(canonical(nodes).encode()).hexdigest()
+
+
+def unit(node: str) -> str:
+    file, _, case = node.partition("::")
+    return node if file == "tests/test_demo_seed.py" and case in SEEDS else file
+
+
+def expected(node: str) -> str:
+    return f"skipped ({REASON})" if node == LIVE else "passed"
+
+
+def serial(nodes: list[str]) -> dict[str, float]:
+    raw = lines("serial.log")
+    assert lines("serial.exit") == ["0"]
+    assert any(f"{len(nodes) - 1} passed, 1 skipped in " in s for s in raw)
+    assert not any("warnings summary" in s for s in raw)
+    assert len([s for s in raw if s.startswith("SKIPPED [1]") and s.endswith(REASON)]) == 1
+    events = [
+        m.groups()
+        for s in raw
+        if (m := re.fullmatch(r"(tests/.*) (PASSED|SKIPPED) +\[ *\d+%\]", s))
+    ]
+    assert Counter(n for n, _ in events) == Counter(nodes), Counter(nodes) - Counter(
+        n for n, _ in events
+    )
+    assert all(expected(n).startswith(status.lower()) for n, status in events)
+    times: dict[str, float] = defaultdict(float)
+    phases: Counter[tuple[str, str]] = Counter()
+    for line in raw:
+        if m := re.fullmatch(r" *(\d+\.\d+)s +(setup|call|teardown) +(tests/.*)", line):
+            seconds, phase, node = m.groups()
+            phases[node, phase] += 1
+            times[node] += float(seconds)
+    assert phases == Counter(
+        (n, p) for n in nodes for p in ("setup", "call", "teardown") if n != LIVE or p != "call"
+    ), len(phases)
+    print("serial", len(events), "outcomes", len(phases), "phases", raw[-3:])
+    return dict(times)
+
+
+Result = dict[str, tuple[str, float]]
+
+
+def parallel(label: str, nodes: list[str]) -> Result:
+    log = lines(f"{label}.log")
+    assert lines(f"{label}.exit") == ["0"]
+    assert any(f"{len(nodes) - 1} passed, 1 skipped, 0 warnings" in s for s in log)
+    folder = BASE / ("clean-snapshot" if label == "clean" else label)
+    assert len(list(folder.glob("w*"))) == 6
+    assert (BASE / f"{label}.before").read_bytes() == (BASE / f"{label}.after").read_bytes()
+    inventory = Counter(nodes)
+    planned, selected, executed = [], [], []
+    result: Result = {}
+    groups: dict[str, str] = {}
+    totals: dict[str, float] = defaultdict(float)
+    for job in ["collect", *(f"w{i}" for i in range(1, 7))]:
+        root = folder / job
+        p = json.loads((root / "process.json").read_bytes())
+        report = json.loads((root / "report.json").read_bytes())
+        batch = json.loads((root / "assigned.json").read_bytes())
+        assert report["assigned"] == batch
+        assert p["exit"] == report["exit"] == 0 and not p["error"]
+        assert report["errors"] == report["warnings"] == []
+        assert report["cleanup"] == "verified" and not report["cancelled"]
+        assert Counter(report["discovered"]) == inventory
+        assert "Exact-name check: verified" in (root / "pytest.log").read_text()
+        if job == "collect":
+            assert batch is None and report["phases"] == []
+            assert Counter(report["selected"]) == inventory
+            print(label, "collect", p["wall"], "s", len(nodes), "IDs", digest(nodes))
+            continue
+        planned.extend(batch)
+        selected.extend(report["selected"])
+        assert Counter(batch) == Counter(report["selected"])
+        if label != "clean":
+            members = set(batch)
+            order = [n for n in lines("collection.log") if n in members]
+            assert order == report["selected"]
+            assert order == [row[0] for row in report["phases"] if row[1] == "setup"]
+        assert report["skips"] == ([LIVE] if LIVE in batch else [])
+        counts: Counter[tuple[str, str]] = Counter()
+        cost: dict[str, float] = defaultdict(float)
+        for node, phase, status, secs, reason in report["phases"]:
+            if (node, phase) == (LIVE, "setup"):
+                assert (status, reason) == ("skipped", REASON)
+            else:
+                assert (status, reason) == ("passed", "")
+            counts[node, phase] += 1
+            assert 0 <= secs < float("inf")
+            cost[node] += secs
+            if phase == "teardown":
+                executed.append(node)
+        assert counts == Counter(
+            (n, phase)
+            for n in batch
+            for phase in ("setup", "call", "teardown")
+            if n != LIVE or phase != "call"
+        )
+        for n, seconds in cost.items():
+            assert groups.setdefault(unit(n), job) == job
+            totals[unit(n)] += seconds
+            result[n] = (job, seconds)
+        print(
+            label,
+            job,
+            len(batch),
+            "nodes",
+            len(report["skips"]),
+            "skips",
+            f"wall={p['wall']:.2f}s phases={sum(cost.values()):.2f}s exit={p['exit']}",
+        )
+    assert Counter(planned) == Counter(selected) == Counter(executed) == inventory
+    assert json.loads((folder / "times.json").read_bytes()) == {
+        n: s for n, (_, s) in result.items()
+    }
+    print(
+        label,
+        "plan / selected / executed",
+        len(planned),
+        len(selected),
+        len(executed),
+        "groups",
+        len(groups),
+        "0 missing, 0 duplicates, 0 unexpected, 0 outcome changes",
+    )
+    print(label, "groups descending")
+    for key in sorted(totals, key=totals.__getitem__, reverse=True)[:10]:
+        print(groups[key], f"{totals[key]:.2f}", key)
+    return result
+
+
+def main() -> None:
+    baseline = ids("baseline.log")
+    assert baseline == ids("clean-collection.log")
+    assert len(baseline) == 1087 and digest(baseline) == BASELINE
+    nodes = ids("collection.log")
+    added = sorted(set(nodes) - set(baseline))
+    assert len(nodes) == len(baseline) + len(added)
+    assert all(s.startswith("tests/parallel_runner/") for s in added)
+    (BASE / "added-node-ids.txt").write_text(canonical(added))
+    print("baseline", len(baseline), digest(baseline), "retained, added", len(added))
+    print("current", len(nodes), digest(nodes))
+    print("only skip", LIVE, REASON)
+    durations = serial(nodes)
+    failure = BASE / "order-failure"
+    failed = json.loads((failure / "run/w5/report.json").read_bytes())
+    assert (failure / "cold.exit").read_text().strip() == "2"
+    assert failed["exit"] == 1 and failed["cleanup"] == "verified"
+    print(
+        "Retained pre-fix failure, excluded from successful timings",
+        [r[:3] for r in failed["phases"] if r[2] == "failed"],
+    )
+    clean = parallel("clean", baseline)
+    cold = parallel("cold", nodes)
+    warm = parallel("warm", nodes)
+    print("cold and warm selected/setup order matches serial within every worker")
+    print("same post-fix cold plan as failing run; order correction without reassignment")
+    for i in range(1, 7):
+        batch = f"w{i}/assigned.json"
+        assert (failure / "run" / batch).read_bytes() == (BASE / "cold" / batch).read_bytes()
+    with (BASE / "node-parity.tsv").open("w") as out:
+        print(
+            "origin",
+            "nodeid",
+            "serial",
+            "serial_s",
+            "clean_clone",
+            "cold",
+            "cold_worker",
+            "cold_s",
+            "warm",
+            "warm_worker",
+            "warm_s",
+            sep="\t",
+            file=out,
+        )
+        for n in nodes:
+            outcome = expected(n)
+            print(
+                "11d" if n in added else "11c",
+                n,
+                outcome,
+                f"{durations[n]:.2f}",
+                outcome if n in clean else "N/A",
+                outcome,
+                cold[n][0],
+                f"{cold[n][1]:.6f}",
+                outcome,
+                warm[n][0],
+                f"{warm[n][1]:.6f}",
+                sep="\t",
+                file=out,
+            )
+    for label in ("cold", "warm"):
+        raw = lines(label + ".log")
+        time = float(next(s.split()[1] for s in raw if s.startswith("real ")))
+        print(label, "outer real", time, "s", "PASS" if time <= 360 else "OPEN")
+
+
+if __name__ == "__main__":
+    main()
+END_OF_INPUT

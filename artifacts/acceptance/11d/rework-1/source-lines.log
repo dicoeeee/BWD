@@ -1,0 +1,23 @@
+11d rework. All changed Python sources for this ticket including initial delivery.
+       1 backend/tests/parallel_runner/__init__.py
+      88 backend/tests/parallel_runner/protocol.py
+     138 backend/tests/parallel_runner/schedule.py
+     158 backend/tests/parallel_runner/test_nested.py
+     230 backend/tests/parallel_runner/test_process.py
+      96 backend/tests/parallel_runner/test_protocol.py
+     134 backend/tests/parallel_worker.py
+     204 backend/tests/run_parallel.py
+    1049 total
+All 8 Python files <= 350 lines. make arch-check scope:
+cd backend && uv run --locked ruff check src tests alembic ../scripts
+All checks passed!
+cd backend && uv run --locked mypy --strict src alembic/env.py alembic/versions/*.py ../scripts/*.py \
+		tests/parallel_runner tests/parallel_worker.py tests/run_parallel.py
+Success: no issues found in 188 source files
+Additional one-off evidence checks:
+      49 .local_runtime/11d-rework-1/check-probes.py
+     239 .local_runtime/11d-rework-1/parity.py
+      16 .local_runtime/11d-rework-1/check-files.py
+     304 total
+All checks passed!
+Success: no issues found in 3 source files

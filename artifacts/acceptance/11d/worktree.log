@@ -1,0 +1,77 @@
+git status --porcelain=v1 --untracked-files=all (raw before/after files in evidence.zip)
+Script input and output fingerprints use names, modes and SHA-256 of contents for tracked and nonignored untracked files.
+     132 .local_runtime/11d-check/initial.status
+       0 .local_runtime/11d-check/clean.before
+       0 .local_runtime/11d-check/clean.after
+     141 .local_runtime/11d-check/cold.before
+     141 .local_runtime/11d-check/cold.after
+     141 .local_runtime/11d-check/warm.before
+     141 .local_runtime/11d-check/warm.after
+     141 .local_runtime/11d-check/pre-archive.status
+     837 total
+9210e58c1fe003d8893bff835519f24828ca94ddd18fbf0dfcfb337eee8b71a4  .local_runtime/11d-check/initial.status
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  .local_runtime/11d-check/clean.before
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  .local_runtime/11d-check/clean.after
+601d74837078525ed62d5e3f67a75efde2fe6b88149c83d134863e6045ad5e96  .local_runtime/11d-check/cold.before
+601d74837078525ed62d5e3f67a75efde2fe6b88149c83d134863e6045ad5e96  .local_runtime/11d-check/cold.after
+601d74837078525ed62d5e3f67a75efde2fe6b88149c83d134863e6045ad5e96  .local_runtime/11d-check/warm.before
+601d74837078525ed62d5e3f67a75efde2fe6b88149c83d134863e6045ad5e96  .local_runtime/11d-check/warm.after
+601d74837078525ed62d5e3f67a75efde2fe6b88149c83d134863e6045ad5e96  .local_runtime/11d-check/pre-archive.status
+cmp clean.before clean.after PASS (both empty)
+pre-fix order-failure: exit=2, cmp before/after and files-before/files-after PASS
+601d74837078525ed62d5e3f67a75efde2fe6b88149c83d134863e6045ad5e96  .local_runtime/11d-check/order-failure/cold.before
+601d74837078525ed62d5e3f67a75efde2fe6b88149c83d134863e6045ad5e96  .local_runtime/11d-check/order-failure/cold.after
+9cced23bfd1c0823992d74d3a71524820f8f136eafa831135f86c6c45375d025  .local_runtime/11d-check/order-failure/cold.files-after
+9cced23bfd1c0823992d74d3a71524820f8f136eafa831135f86c6c45375d025  .local_runtime/11d-check/order-failure/cold.files-before
+cmp cold.before cold.after PASS
+cmp warm.before warm.after PASS
+cmp cold.after warm.before PASS
+cmp warm.after pre-archive.status PASS
+    1307 .local_runtime/11d-check/cold.files-before
+1c799475eb69287ae18ac076e79adf1060e6de827ebdbd9642c81e3ea55b07a1  .local_runtime/11d-check/cold.files-after
+1c799475eb69287ae18ac076e79adf1060e6de827ebdbd9642c81e3ea55b07a1  .local_runtime/11d-check/cold.files-before
+1c799475eb69287ae18ac076e79adf1060e6de827ebdbd9642c81e3ea55b07a1  .local_runtime/11d-check/warm.files-after
+1c799475eb69287ae18ac076e79adf1060e6de827ebdbd9642c81e3ea55b07a1  .local_runtime/11d-check/warm.files-before
+cmp files-before vs files-after and between runs PASS
+No initial user paths lost:
+Only additions since initial status:
+ M AGENTS.md
+ M Makefile
+?? backend/tests/parallel_runner/__init__.py
+?? backend/tests/parallel_runner/protocol.py
+?? backend/tests/parallel_runner/schedule.py
+?? backend/tests/parallel_runner/test_process.py
+?? backend/tests/parallel_runner/test_protocol.py
+?? backend/tests/parallel_worker.py
+?? backend/tests/run_parallel.py
+Absent .local_runtime/parallel/times.json
+5b85760a02be2f72e83a73f3a4e7f1d5bc9a12896e245a003e04d8745d787f27  .local_runtime/parallel/times.json
+5b85760a02be2f72e83a73f3a4e7f1d5bc9a12896e245a003e04d8745d787f27  .local_runtime/11d-check/cold/times.json
+e3d3e4597571eceea73252dd7cf465f11cbb5df23ba0fe77a7c5f2a4d253c78d  .local_runtime/11d-check/warm/times.json
+cmp .local_runtime/parallel/times.json vs cold/times.json immediately before warm PASS
+git check-ignore -v
+.gitignore:10:.local_runtime/	.local_runtime/parallel/times.json
+.gitignore:10:.local_runtime/	.local_runtime/parallel/run-6tck8k59/collect/pytest.log
+.gitignore:10:.local_runtime/	.local_runtime/parallel/run-lsl3g78e/collect/pytest.log
+.gitignore:10:.local_runtime/	.local_runtime/parallel/run-uqo_vann/collect/pytest.log
+.gitignore:10:.local_runtime/	.local_runtime/parallel/run-6tck8k59/w1/report.json
+.gitignore:10:.local_runtime/	.local_runtime/parallel/run-6tck8k59/w2/report.json
+.gitignore:10:.local_runtime/	.local_runtime/parallel/run-6tck8k59/w3/report.json
+.gitignore:10:.local_runtime/	.local_runtime/parallel/run-6tck8k59/w4/report.json
+.gitignore:10:.local_runtime/	.local_runtime/parallel/run-6tck8k59/w5/report.json
+.gitignore:10:.local_runtime/	.local_runtime/parallel/run-6tck8k59/w6/report.json
+.gitignore:10:.local_runtime/	.local_runtime/parallel/run-lsl3g78e/w1/report.json
+.gitignore:10:.local_runtime/	.local_runtime/parallel/run-lsl3g78e/w2/report.json
+.gitignore:10:.local_runtime/	.local_runtime/parallel/run-lsl3g78e/w3/report.json
+.gitignore:10:.local_runtime/	.local_runtime/parallel/run-lsl3g78e/w4/report.json
+.gitignore:10:.local_runtime/	.local_runtime/parallel/run-lsl3g78e/w5/report.json
+.gitignore:10:.local_runtime/	.local_runtime/parallel/run-lsl3g78e/w6/report.json
+.gitignore:10:.local_runtime/	.local_runtime/parallel/run-uqo_vann/w1/report.json
+.gitignore:10:.local_runtime/	.local_runtime/parallel/run-uqo_vann/w2/report.json
+.gitignore:10:.local_runtime/	.local_runtime/parallel/run-uqo_vann/w3/report.json
+.gitignore:10:.local_runtime/	.local_runtime/parallel/run-uqo_vann/w4/report.json
+.gitignore:10:.local_runtime/	.local_runtime/parallel/run-uqo_vann/w5/report.json
+.gitignore:10:.local_runtime/	.local_runtime/parallel/run-uqo_vann/w6/report.json
+Every execution file matched git check-ignore -q before snapshot.
+git ls-files -- .local_runtime/
+Empty. PASS

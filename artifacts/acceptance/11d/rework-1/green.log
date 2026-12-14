@@ -1,0 +1,173 @@
+cd backend && uv run --locked pytest -q -svv tests/parallel_runner
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 30 items
+
+tests/parallel_runner/test_nested.py::test_outer_interrupt_reaps_nested_runner_and_preserves_peer outer/worker/inner/worker [52455, 52465, 52470, 52477] exit 130 alive [] Run: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-113/test_outer_interrupt_reaps_nes0/outer/.local_runtime/parallel/run-ual0j5ms
+collect exit=0 wall=0.31s
+collected=1 workers=1 history=1
+Interrupted, waiting for worker teardown
+w1 exit=2 wall=1.26s
+
+! KeyboardInterrupt
+supervisor 52470 exit=130
+Run: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-113/test_outer_interrupt_reaps_nes0/inner/.local_runtime/parallel/run-0jqgtr08
+collect exit=0 wall=0.16s
+collected=2 workers=1 history=1
+Interrupted, waiting for worker teardown
+w1 exit=2 wall=0.58s
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/parallel_worker.py:34: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+no tests ran in 0.43s
+
+test-parallel failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-113/test_outer_interrupt_reaps_nes0/inner/.local_runtime/parallel/run-0jqgtr08/w1/report.json: collection/cleanup: ['interrupted'], warnings: [], exit=2, see pytest.log for cleanup
+interrupted by signal 2 !
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/parallel_worker.py:34: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+no tests ran in 1.08s
+
+test-parallel failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-113/test_outer_interrupt_reaps_nes0/outer/.local_runtime/parallel/run-ual0j5ms/w1/report.json: collection/cleanup: ['interrupted'], warnings: [], exit=2, see pytest.log for cleanup
+interrupted by signal 2
+
+peer 52449 52454 exit 0, original parents, history unchanged
+PASSED
+tests/parallel_runner/test_nested.py::test_inherited_serial_environment_stays_in_parent[PYTHONWARNINGS-default] PASSED
+tests/parallel_runner/test_nested.py::test_inherited_serial_environment_stays_in_parent[PYTEST_PLUGINS-doctest] PASSED
+tests/parallel_runner/test_nested.py::test_timeout_waits_for_worker_before_propagating timeout preserved, supervisor and worker gone 52591 52615
+PASSED
+tests/parallel_runner/test_process.py::test_no_inherited_selection[PYTEST_ARGS] PASSED
+tests/parallel_runner/test_process.py::test_no_inherited_selection[PYTEST_ADDOPTS] PASSED
+tests/parallel_runner/test_process.py::test_no_inherited_selection[PYTEST_PLUGINS] PASSED
+tests/parallel_runner/test_process.py::test_no_inherited_selection[PYTHONWARNINGS] PASSED
+tests/parallel_runner/test_process.py::test_failure_and_truncation_keep_history Failure, truncation and successful peer Run: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-113/test_failure_and_truncation_ke0/.local_runtime/parallel/run-xh1zgr21
+collect exit=0 wall=0.16s
+collected=3 workers=2 history=1
+w1 exit=0 wall=0.16s
+w2 exit=1 wall=0.16s
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________________________ test_bad ___________________________________
+
+>   def test_bad(): assert False, 'failure evidence'
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: failure evidence
+E   assert False
+
+tests/test_bad.py:1: AssertionError
+1 failed, 2 deselected in 0.01s
+
+test-parallel failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-113/test_failure_and_truncation_ke0/.local_runtime/parallel/run-xh1zgr21/w2/report.json: tests/test_bad.py::test_bad call: failed , exit=1, see pytest.log for cleanup
+ Run: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-113/test_failure_and_truncation_ke0/.local_runtime/parallel/run-nkg84t3u
+collect exit=0 wall=0.11s
+collected=3 workers=2 history=1
+w1 exit=0 wall=0.17s
+w2 exit=0 wall=0.16s
+.                                                                        [100%]
+1 passed, 2 deselected in 0.00s
+
+test-parallel failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-113/test_failure_and_truncation_ke0/.local_runtime/parallel/run-nkg84t3u/w2/report.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1), exit=0, see pytest.log for cleanup
+ Run: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-113/test_failure_and_truncation_ke0/.local_runtime/parallel/run-a1yabwsi
+collect exit=0 wall=0.11s
+collected=3 workers=2 history=1
+w1 exit=0 wall=0.16s
+w2 exit=0 wall=0.16s
+3 passed, 0 skipped, 0 warnings
+0.00s tests/test_ok.py
+0.00s tests/test_bad.py
+
+PASSED
+tests/parallel_runner/test_process.py::test_interrupt_runner_with_live_peer live True {'databases': ['bwd_test_a37a463c7ae94d8ab1d1748abf06c7ed', 'bwd_tpl_3f575443bde447c99545264d02add0bf'], 'buckets': ['bwd-test-c639e1bf6f014101b284453fd0201490', 'bwd-test-e6f1eaac676441adb62ec9559e0df3ec']}
+live True {'databases': ['bwd_test_62fa917043f342fd83b6b56dc9b315b8', 'bwd_tpl_8fb97264c6d845df9bf5bd8c74d380ea'], 'buckets': ['bwd-test-d68666e545154dfd8bdfba0ad9db6757', 'bwd-test-db97ed4861fd470f81c81ad4675607df']}
+interrupt 130 Run: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-113/test_interrupt_runner_with_liv0/a/.local_runtime/parallel/run-rebnjdsf
+collect exit=0 wall=0.71s
+collected=1 workers=1 history=0
+Interrupted, waiting for worker teardown
+w1 exit=2 wall=3.18s
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/parallel_worker.py:34: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+no tests ran in 2.32s
+Exact-name check: verified 2 DBs, 2 buckets
+
+test-parallel failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-113/test_interrupt_runner_with_liv0/a/.local_runtime/parallel/run-rebnjdsf/w1/report.json: collection/cleanup: ['interrupted'], warnings: [], exit=2, see pytest.log for cleanup
+interrupted by signal 2
+
+live False {'databases': ['bwd_test_a37a463c7ae94d8ab1d1748abf06c7ed', 'bwd_tpl_3f575443bde447c99545264d02add0bf'], 'buckets': ['bwd-test-c639e1bf6f014101b284453fd0201490', 'bwd-test-e6f1eaac676441adb62ec9559e0df3ec']}
+live True {'databases': ['bwd_test_62fa917043f342fd83b6b56dc9b315b8', 'bwd_tpl_8fb97264c6d845df9bf5bd8c74d380ea'], 'buckets': ['bwd-test-d68666e545154dfd8bdfba0ad9db6757', 'bwd-test-db97ed4861fd470f81c81ad4675607df']}
+peer 0 Run: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-113/test_interrupt_runner_with_liv0/b/.local_runtime/parallel/run-amqoihvh
+collect exit=0 wall=0.86s
+collected=1 workers=1 history=0
+w1 exit=0 wall=2.00s
+1 passed, 0 skipped, 0 warnings
+1.09s tests/contracts/test_hold.py
+
+live False {'databases': ['bwd_test_62fa917043f342fd83b6b56dc9b315b8', 'bwd_tpl_8fb97264c6d845df9bf5bd8c74d380ea'], 'buckets': ['bwd-test-d68666e545154dfd8bdfba0ad9db6757', 'bwd-test-db97ed4861fd470f81c81ad4675607df']}
+working sentinel preserved, both worker groups gone
+PASSED
+tests/parallel_runner/test_process.py::test_abnormal_exits[collection] bad collection 1 or: bad collection
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+no tests collected, 1 error in 0.03s
+
+test-parallel failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-113/test_abnormal_exits_collection0/.local_runtime/parallel/run-wxy9667h/collect/report.json: collection/cleanup: ["tests/test_error.py: failed tests/test_error.py:1: in <module>\n    raise RuntimeError('bad collection')\nE   RuntimeError: bad collection"], warnings: [], exit=2, see pytest.log for cleanup
+
+PASSED
+tests/parallel_runner/test_process.py::test_abnormal_exits[crash] exit=23 1 ash_0/.local_runtime/parallel/run-vv2areji
+collect exit=0 wall=0.16s
+collected=1 workers=1 history=0
+w1 exit=23 wall=0.11s
+
+test-parallel failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-113/test_abnormal_exits_crash_0/.local_runtime/parallel/run-vv2areji/w1/report.json: [Errno 2] No such file or directory: '/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-113/test_abnormal_exits_crash_0/.local_runtime/parallel/run-vv2areji/w1/report.json', exit=23, cleanup unconfirmed
+
+PASSED
+tests/parallel_runner/test_process.py::test_abnormal_exits[unexpected-skip] unexpected skip 1 rkers=1 history=0
+w1 exit=0 wall=0.11s
+s                                                                        [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_error.py:1: other
+1 skipped in 0.00s
+
+test-parallel failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-113/test_abnormal_exits_unexpected0/.local_runtime/parallel/run-lcyoya_1/w1/report.json: tests/test_error.py::test_skip call: unexpected skip other, exit=0, see pytest.log for cleanup
+
+PASSED
+tests/parallel_runner/test_process.py::test_abnormal_exits[warning] visible 1 est-parallel failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-113/test_abnormal_exits_warning_0/.local_runtime/parallel/run-l3od0nqo/w1/report.json: collection/cleanup: [], warnings: ["runtest tests/test_error.py::test_warn: {message : UserWarning('visible'), category : 'UserWarning', filename : '/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-113/test_abnormal_exits_warning_0/backend/tests/test_error.py', lineno : 1, line : None}"], exit=1, see pytest.log for cleanup
+
+PASSED
+tests/parallel_runner/test_process.py::test_abnormal_exits[teardown] teardown: failed 1 ==========================
+______________________ ERROR at teardown of test_teardown ______________________
+
+    @pytest.fixture
+    def fail():
+        yield
+>       assert False
+E       assert False
+
+tests/test_error.py:5: AssertionError
+1 passed, 1 error in 0.01s
+
+test-parallel failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-113/test_abnormal_exits_teardown_0/.local_runtime/parallel/run-8qxy4o3k/w1/report.json: tests/test_error.py::test_teardown teardown: failed , exit=1, see pytest.log for cleanup
+
+PASSED
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[] PASSED
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[0] PASSED
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[-2] PASSED
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[1.5] PASSED
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[two] PASSED
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[ 1] PASSED
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[+1] PASSED
+tests/parallel_runner/test_protocol.py::test_largest_first_by_file_then_least_loaded PASSED
+tests/parallel_runner/test_protocol.py::test_corrupt_or_unknown_estimates[] PASSED
+tests/parallel_runner/test_protocol.py::test_corrupt_or_unknown_estimates[[1]] PASSED
+tests/parallel_runner/test_protocol.py::test_corrupt_or_unknown_estimates[{"x": -1, "y": true, "z": NaN, "w": 1e999}] PASSED
+tests/parallel_runner/test_protocol.py::test_split_full_history_only PASSED
+tests/parallel_runner/test_protocol.py::test_counter_detects_omission_even_when_total_matches PASSED
+tests/parallel_runner/test_protocol.py::test_reconcile_requires_all_phases_and_preserves_special_ids PASSED
+tests/parallel_runner/test_protocol.py::test_only_expected_skip_and_reason PASSED
+
+============================= 30 passed in 11.82s ==============================

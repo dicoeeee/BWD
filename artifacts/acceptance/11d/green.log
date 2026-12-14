@@ -1,0 +1,139 @@
+cd backend && uv run --locked pytest -q -svv tests/parallel_runner
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 25 items
+
+tests/parallel_runner/test_process.py::test_no_inherited_selection[PYTEST_ARGS] PASSED
+tests/parallel_runner/test_process.py::test_no_inherited_selection[PYTEST_ADDOPTS] PASSED
+tests/parallel_runner/test_process.py::test_no_inherited_selection[PYTEST_PLUGINS] PASSED
+tests/parallel_runner/test_process.py::test_failure_and_truncation_keep_history Failure, truncation and successful peer Run: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-83/test_failure_and_truncation_ke0/.local_runtime/parallel/run-b007gy90
+collect exit=0 wall=0.16s
+collected=3 workers=2 history=1
+w1 exit=0 wall=0.16s
+w2 exit=1 wall=0.16s
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________________________ test_bad ___________________________________
+
+>   def test_bad(): assert False, 'failure evidence'
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: failure evidence
+E   assert False
+
+tests/test_bad.py:1: AssertionError
+1 failed, 2 deselected in 0.01s
+
+test-parallel failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-83/test_failure_and_truncation_ke0/.local_runtime/parallel/run-b007gy90/w2/report.json: tests/test_bad.py::test_bad call: failed , exit=1, see pytest.log for cleanup
+ Run: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-83/test_failure_and_truncation_ke0/.local_runtime/parallel/run-bex59aph
+collect exit=0 wall=0.15s
+collected=3 workers=2 history=1
+w1 exit=0 wall=0.16s
+w2 exit=0 wall=0.16s
+.                                                                        [100%]
+1 passed, 2 deselected in 0.00s
+
+test-parallel failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-83/test_failure_and_truncation_ke0/.local_runtime/parallel/run-bex59aph/w2/report.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1), exit=0, see pytest.log for cleanup
+ Run: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-83/test_failure_and_truncation_ke0/.local_runtime/parallel/run-n6pfg6ux
+collect exit=0 wall=0.16s
+collected=3 workers=2 history=1
+w1 exit=0 wall=0.16s
+w2 exit=0 wall=0.15s
+3 passed, 0 skipped, 0 warnings
+0.00s tests/test_ok.py
+0.00s tests/test_bad.py
+
+PASSED
+tests/parallel_runner/test_process.py::test_interrupt_runner_with_live_peer live True {'databases': ['bwd_test_ff245d4c99264b489baab9d69a7a6999', 'bwd_tpl_4bb5f58bcb284735a7c6c1f05e10f129'], 'buckets': ['bwd-test-4251eb88988140e28e46853b514e5844', 'bwd-test-a20cb8b16b8a4d299ae226ac76ecc6bd']}
+live True {'databases': ['bwd_test_d5f3abe963c64642a97fe8f147ccea5f', 'bwd_tpl_8cc20480458d4351bb5702ffef3418a3'], 'buckets': ['bwd-test-32d5400b8868471f9c41eabf5a96d81b', 'bwd-test-e19b473e50e54c70b8acee2c3fe93df5']}
+interrupt 130 Run: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-83/test_interrupt_runner_with_liv0/a/.local_runtime/parallel/run-tmwlzoua
+collect exit=0 wall=0.84s
+collected=1 workers=1 history=0
+Interrupted, waiting for worker teardown
+w1 exit=2 wall=3.11s
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/parallel_worker.py:34: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+no tests ran in 2.32s
+Exact-name check: verified 2 DBs, 2 buckets
+
+test-parallel failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-83/test_interrupt_runner_with_liv0/a/.local_runtime/parallel/run-tmwlzoua/w1/report.json: collection/cleanup: ['interrupted'], warnings: [], exit=2, see pytest.log for cleanup
+interrupted by signal 2
+
+live False {'databases': ['bwd_test_ff245d4c99264b489baab9d69a7a6999', 'bwd_tpl_4bb5f58bcb284735a7c6c1f05e10f129'], 'buckets': ['bwd-test-4251eb88988140e28e46853b514e5844', 'bwd-test-a20cb8b16b8a4d299ae226ac76ecc6bd']}
+live True {'databases': ['bwd_test_d5f3abe963c64642a97fe8f147ccea5f', 'bwd_tpl_8cc20480458d4351bb5702ffef3418a3'], 'buckets': ['bwd-test-32d5400b8868471f9c41eabf5a96d81b', 'bwd-test-e19b473e50e54c70b8acee2c3fe93df5']}
+peer 0 Run: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-83/test_interrupt_runner_with_liv0/b/.local_runtime/parallel/run-c__cd0m2
+collect exit=0 wall=0.95s
+collected=1 workers=1 history=0
+w1 exit=0 wall=1.72s
+1 passed, 0 skipped, 0 warnings
+0.87s tests/contracts/test_hold.py
+
+live False {'databases': ['bwd_test_d5f3abe963c64642a97fe8f147ccea5f', 'bwd_tpl_8cc20480458d4351bb5702ffef3418a3'], 'buckets': ['bwd-test-32d5400b8868471f9c41eabf5a96d81b', 'bwd-test-e19b473e50e54c70b8acee2c3fe93df5']}
+working sentinel preserved, both worker groups gone
+PASSED
+tests/parallel_runner/test_process.py::test_abnormal_exits[collection] bad collection 1 ror: bad collection
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+no tests collected, 1 error in 0.03s
+
+test-parallel failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-83/test_abnormal_exits_collection0/.local_runtime/parallel/run-o87q6ys4/collect/report.json: collection/cleanup: ["tests/test_error.py: failed tests/test_error.py:1: in <module>\n    raise RuntimeError('bad collection')\nE   RuntimeError: bad collection"], warnings: [], exit=2, see pytest.log for cleanup
+
+PASSED
+tests/parallel_runner/test_process.py::test_abnormal_exits[crash] exit=23 1 crash_0/.local_runtime/parallel/run-v4uwcnax
+collect exit=0 wall=0.10s
+collected=1 workers=1 history=0
+w1 exit=23 wall=0.11s
+
+test-parallel failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-83/test_abnormal_exits_crash_0/.local_runtime/parallel/run-v4uwcnax/w1/report.json: [Errno 2] No such file or directory: '/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-83/test_abnormal_exits_crash_0/.local_runtime/parallel/run-v4uwcnax/w1/report.json', exit=23, cleanup unconfirmed
+
+PASSED
+tests/parallel_runner/test_process.py::test_abnormal_exits[unexpected-skip] unexpected skip 1 orkers=1 history=0
+w1 exit=0 wall=0.16s
+s                                                                        [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_error.py:1: other
+1 skipped in 0.00s
+
+test-parallel failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-83/test_abnormal_exits_unexpected0/.local_runtime/parallel/run-o988_o8q/w1/report.json: tests/test_error.py::test_skip call: unexpected skip other, exit=0, see pytest.log for cleanup
+
+PASSED
+tests/parallel_runner/test_process.py::test_abnormal_exits[warning] visible 1 
+test-parallel failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-83/test_abnormal_exits_warning_0/.local_runtime/parallel/run-glafhs6i/w1/report.json: collection/cleanup: [], warnings: ["runtest tests/test_error.py::test_warn: {message : UserWarning('visible'), category : 'UserWarning', filename : '/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-83/test_abnormal_exits_warning_0/backend/tests/test_error.py', lineno : 1, line : None}"], exit=1, see pytest.log for cleanup
+
+PASSED
+tests/parallel_runner/test_process.py::test_abnormal_exits[teardown] teardown: failed 1 ===========================
+______________________ ERROR at teardown of test_teardown ______________________
+
+    @pytest.fixture
+    def fail():
+        yield
+>       assert False
+E       assert False
+
+tests/test_error.py:5: AssertionError
+1 passed, 1 error in 0.01s
+
+test-parallel failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-83/test_abnormal_exits_teardown_0/.local_runtime/parallel/run-lcu7x8b6/w1/report.json: tests/test_error.py::test_teardown teardown: failed , exit=1, see pytest.log for cleanup
+
+PASSED
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[] PASSED
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[0] PASSED
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[-2] PASSED
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[1.5] PASSED
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[two] PASSED
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[ 1] PASSED
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[+1] PASSED
+tests/parallel_runner/test_protocol.py::test_largest_first_by_file_then_least_loaded PASSED
+tests/parallel_runner/test_protocol.py::test_corrupt_or_unknown_estimates[] PASSED
+tests/parallel_runner/test_protocol.py::test_corrupt_or_unknown_estimates[[1]] PASSED
+tests/parallel_runner/test_protocol.py::test_corrupt_or_unknown_estimates[{"x": -1, "y": true, "z": NaN, "w": 1e999}] PASSED
+tests/parallel_runner/test_protocol.py::test_split_full_history_only PASSED
+tests/parallel_runner/test_protocol.py::test_counter_detects_omission_even_when_total_matches PASSED
+tests/parallel_runner/test_protocol.py::test_reconcile_requires_all_phases_and_preserves_special_ids PASSED
+tests/parallel_runner/test_protocol.py::test_only_expected_skip_and_reason PASSED
+
+============================== 25 passed in 8.00s ==============================

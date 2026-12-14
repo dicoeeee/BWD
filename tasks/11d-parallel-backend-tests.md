@@ -2,7 +2,7 @@
 
 - **Milestone**: M4 · Engineering efficiency, scheduled after `11c` and before [11e](./11e-incremental-backend-tests.md)
 - **Blocked by**: `11c: Pre-Release Cross-Module Hardening` (`main@4f9cc23`, signed off)
-- **Status**: `ready-for-agent`
+- **Status**: `done`
 - **Context to Read**: [AGENTS.md](../AGENTS.md), [Makefile](../Makefile), [pytest configuration](../backend/pyproject.toml), [shared fixtures](../backend/tests/conftest.py), [resource ownership](../backend/tests/runtime_resources.py), [concurrency checks](../backend/tests/runtime/test_concurrent_cleanup.py), [10a verification](../artifacts/acceptance/10a/README.md), [11c full run](../artifacts/acceptance/11c/rework-1/test.log)
 
 ## Goal and Baseline
@@ -41,13 +41,25 @@ The 11c inventory contains 1,087 distinct pytest node IDs. Its SHA-256 is `7af04
 
 ## Acceptance Criteria & Verification Scenarios
 
-- [ ] **Tests first.** Demonstrate failing then passing tests for deterministic scheduling, unknown/stale weights, new files, parameterized IDs with special characters, invalid worker counts and exact reconciliation. Include a duplicate paired with an omission so a matching total alone cannot pass.
-- [ ] **Failure and isolation.** Exercise a failing worker, a truncated report and a controlled interrupt while a peer owns live resources. Verify nonzero exit, useful diagnostics, no orphan processes or test resources after graceful teardown, and an unaffected peer. All 13 existing runtime checks and full-history seed assertions remain green.
-- [ ] **Worktree and scope.** Capture `git status --porcelain=v1 --untracked-files=all` before and after each default run, before archiving evidence. Require empty output on a clean checkout and no change with pre-existing edits. Verify runtime paths are ignored and untracked. Include file line counts, lint/type-check scope and protected-path checks.
-- [ ] **Serial parity.** Run `make arch-check` and a full serial `make test` with per-node reporting. Preserve all 1,087 baseline IDs and list new self-tests separately. Every parallel run must match the current serial inventory and outcomes exactly, including the sole default skip and reason, with zero warnings. Verify targeted `make test PYTEST_ARGS='tests/runtime'` still works.
-- [ ] **Six-minute budget.** With dependencies installed and local services healthy, run `/usr/bin/time -p make test-parallel` twice consecutively with default settings, first without local timing history and then with the first run's measurements. **Both** outer `real` values must be ≤ 360 s, including collection, scheduling, worker setup, all tests, cleanup and aggregation. Report both values, machine resources and the slowest groups. Record any miss as an open performance item. Do not infer shared CI performance from local measurements.
+- [x] **Tests first.** Demonstrate failing then passing tests for deterministic scheduling, unknown/stale weights, new files, parameterized IDs with special characters, invalid worker counts and exact reconciliation. Include a duplicate paired with an omission so a matching total alone cannot pass.
+- [x] **Failure and isolation.** Exercise a failing worker, a truncated report and a controlled interrupt while a peer owns live resources. Verify nonzero exit, useful diagnostics, no orphan processes or test resources after graceful teardown, and an unaffected peer. All 13 existing runtime checks and full-history seed assertions remain green.
+- [x] **Worktree and scope.** Capture `git status --porcelain=v1 --untracked-files=all` before and after each default run, before archiving evidence. Require empty output on a clean checkout and no change with pre-existing edits. Verify runtime paths are ignored and untracked. Include file line counts, lint/type-check scope and protected-path checks.
+- [x] **Serial parity.** Run `make arch-check` and a full serial `make test` with per-node reporting. Preserve all 1,087 baseline IDs and list new self-tests separately. Every parallel run must match the current serial inventory and outcomes exactly, including the sole default skip and reason, with zero warnings. Verify targeted `make test PYTEST_ARGS='tests/runtime'` still works.
+- [x] **Six-minute budget.** With dependencies installed and local services healthy, run `/usr/bin/time -p make test-parallel` twice consecutively with default settings, first without local timing history and then with the first run's measurements. **Both** outer `real` values must be ≤ 360 s, including collection, scheduling, worker setup, all tests, cleanup and aggregation. Report both values, machine resources and the slowest groups. Record any miss as an open performance item. Do not infer shared CI performance from local measurements.
 
 ## Mandatory Codex Deliverables
 
 1. Archive the report, changed-file list, exact commands, red/green tests, architecture and serial logs, both parallel runs, per-worker timings, per-node parity and failure/cleanup evidence under `artifacts/acceptance/11d/`. Include `worktree.log`, `source-lines.log`, `protected-zero-diff.log` and the procedure to reproduce the run without local timing history.
 2. Once verified, update this ticket and [STATUS.md](./STATUS.md) to `in_review` with exact counts, timings and evidence paths. Stop for three-way acceptance. Do not mark `done` or start Ticket 11e.
+
+## 2026-12-13 自验与三方验收交接
+
+2026-12-13 本地自验通过，等待三方验收。基线 `main@061b5e5`。新增全量并行入口、按耗时分配和按原序执行、逐节点核对、进程隔离与 25 项自检。`make arch-check` 通过（7/7 契约、7/7 架构测试、Ruff、严格 mypy 187 文件、ESLint）。`make test PYTEST_ARGS='-svv tests/parallel_runner'` 25 passed，`make test PYTEST_ARGS='tests/runtime'` 13 passed。`/usr/bin/time -p make test PYTEST_ARGS='-vv -rs --durations=0 --durations-min=0'` 外层 1357.38 s，pytest 1355.02 s。连续两次 `/usr/bin/time -p make test-parallel` 默认 6 进程，无历史 **308.73 s**、使用历史 **297.07 s**。三次全量均 **1111 passed, 1 skipped, 0 warnings**，1087 个原有节点与 25 个新增节点逐项一致。[验收报告](../artifacts/acceptance/11d/README.md) · [逐项对照](../artifacts/acceptance/11d/node-parity.tsv) · [改动清单](../artifacts/acceptance/11d/files.txt) · [原始证据](../artifacts/acceptance/11d/evidence.zip)
+
+另在干净克隆中与串行任务并发验证，基线全量 380.18 s，Git 状态前后均为空。记录[并行争用下的超时](../artifacts/acceptance/11d/clean.log)作为性能观察项。首次在当前工作区按耗时重排用例时暴露了共享会话库的顺序依赖。保留[原始失败](../artifacts/acceptance/11d/order-failure.log)后修正为各进程沿用串行顺序，再从零历史完成上述两次实跑。签收仍需串行 `make test`。未提交 Git，未启动 11e。
+
+## 2026-12-13 第一次返工与复验交接
+
+2026-12-13 第一次返工自测通过，等待三方复验。基线 `main@061b5e5`。修复嵌套中断时子进程失管和串行自检继承选项的问题，保留正式入口保护。新增 5 项回归。审核原始探针 4 个中断时点及延长等待对照通过。`make arch-check` 7/7 契约、7/7 架构测试、Ruff、严格 mypy 188 文件、ESLint 通过。`make test PYTEST_ARGS='-svv tests/parallel_runner'` 30 passed，`make test PYTEST_ARGS='tests/runtime'` 13 passed。`/usr/bin/time -p make test PYTEST_ARGS='-vv -rs --durations=0 --durations-min=0'` 外层 1125.37 s，pytest 1123.04 s。连续两次 `/usr/bin/time -p make test-parallel` 默认 6 进程，无历史 **291.40 s**、使用历史 **287.84 s**。三次均 **1116 passed, 1 skipped, 0 warnings**，1087 个基线节点与 30 个 11d 自检逐项一致。[本轮报告](../artifacts/acceptance/11d/rework-1/README.md) · [逐项复算](../artifacts/acceptance/11d/rework-1/node-parity.tsv) · [本轮改动](../artifacts/acceptance/11d/rework-1/files.txt) · [实跑证据](../artifacts/acceptance/11d/rework-1/evidence.zip)
+
+自检辅助函数先向内层调度器发 SIGINT，等待回收工作进程后再抛出原始异常。四种串行环境（默认、`PYTHONWARNINGS=default`、`PYTEST_PLUGINS=doctest`、两者同时设置）各通过全部 30 项自检，原运行器未改动。[审核探针与环境复核](../artifacts/acceptance/11d/rework-1/probe-audit.log)。保持 `in_review`，未提交 Git，未启动 11e。

@@ -1,0 +1,301 @@
+cd backend && uv run --locked pytest -q tests/parallel_runner
+FFFFFFFFFFFFFFFFFFFF                                                     [100%]
+=================================== FAILURES ===================================
+___________________ test_no_inherited_selection[PYTEST_ARGS] ___________________
+
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-70/test_no_inherited_selection_PY0')
+option = 'PYTEST_ARGS'
+
+    @pytest.mark.parametrize("option", ["PYTEST_ARGS", "PYTEST_ADDOPTS", "PYTEST_PLUGINS"])
+    def test_no_inherited_selection(tmp_path: Path, option: str) -> None:
+        result = run(project(tmp_path), **{option: "-k partial"})
+>       assert result.returncode and option in result.stdout
+E       assert (2 and 'PYTEST_ARGS' in "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python: can't open file '/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py': [Errno 2] No such file or directory\n")
+E        +  where 2 = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhuj...zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py': [Errno 2] No such file or directory\n").returncode
+E        +  and   "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python: can't open file '/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py': [Errno 2] No such file or directory\n" = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhuj...zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py': [Errno 2] No such file or directory\n").stdout
+
+tests/parallel_runner/test_process.py:46: AssertionError
+_________________ test_no_inherited_selection[PYTEST_ADDOPTS] __________________
+
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-70/test_no_inherited_selection_PY1')
+option = 'PYTEST_ADDOPTS'
+
+    @pytest.mark.parametrize("option", ["PYTEST_ARGS", "PYTEST_ADDOPTS", "PYTEST_PLUGINS"])
+    def test_no_inherited_selection(tmp_path: Path, option: str) -> None:
+        result = run(project(tmp_path), **{option: "-k partial"})
+>       assert result.returncode and option in result.stdout
+E       assert (2 and 'PYTEST_ADDOPTS' in "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python: can't open file '/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py': [Errno 2] No such file or directory\n")
+E        +  where 2 = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhuj...zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py': [Errno 2] No such file or directory\n").returncode
+E        +  and   "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python: can't open file '/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py': [Errno 2] No such file or directory\n" = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhuj...zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py': [Errno 2] No such file or directory\n").stdout
+
+tests/parallel_runner/test_process.py:46: AssertionError
+_________________ test_no_inherited_selection[PYTEST_PLUGINS] __________________
+
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-70/test_no_inherited_selection_PY2')
+option = 'PYTEST_PLUGINS'
+
+    @pytest.mark.parametrize("option", ["PYTEST_ARGS", "PYTEST_ADDOPTS", "PYTEST_PLUGINS"])
+    def test_no_inherited_selection(tmp_path: Path, option: str) -> None:
+        result = run(project(tmp_path), **{option: "-k partial"})
+>       assert result.returncode and option in result.stdout
+E       assert (2 and 'PYTEST_PLUGINS' in "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python: can't open file '/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py': [Errno 2] No such file or directory\n")
+E        +  where 2 = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhuj...zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py': [Errno 2] No such file or directory\n").returncode
+E        +  and   "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python: can't open file '/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py': [Errno 2] No such file or directory\n" = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhuj...zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py': [Errno 2] No such file or directory\n").stdout
+
+tests/parallel_runner/test_process.py:46: AssertionError
+___________________ test_failure_and_truncation_keep_history ___________________
+
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-70/test_failure_and_truncation_ke0')
+
+    def test_failure_and_truncation_keep_history(tmp_path: Path) -> None:
+        cwd = project(tmp_path)
+        tests = cwd / "tests"
+        (tests / "test_ok.py").write_text(
+            "import pytest\n@pytest.mark.parametrize('x', [1, 2], ids=['a :: b] [*?', '空 格'])\n"
+            "def test_ok(x): assert x\n"
+        )
+        base = tmp_path / ".local_runtime/parallel"
+        history = base / "times.json"
+        history.parent.mkdir(parents=True)
+        history.write_text('{"obsolete": 321}')
+        broken = tests / "test_bad.py"
+        broken.write_text("def test_bad(): assert False, 'failure evidence'\n")
+        failed = run(cwd)
+>       assert failed.returncode and "test_bad" in failed.stdout, failed.stdout
+E       AssertionError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python: can't open file '/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py': [Errno 2] No such file or directory
+E         
+E       assert (2 and 'test_bad' in "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python: can't open file '/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py': [Errno 2] No such file or directory\n")
+E        +  where 2 = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhuj...zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py': [Errno 2] No such file or directory\n").returncode
+E        +  and   "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python: can't open file '/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py': [Errno 2] No such file or directory\n" = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhuj...zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py': [Errno 2] No such file or directory\n").stdout
+
+tests/parallel_runner/test_process.py:63: AssertionError
+_____________________ test_interrupt_runner_with_live_peer _____________________
+
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-70/test_interrupt_runner_with_liv0')
+db_factory = <function disposable_database at 0x10c4c7600>
+
+    def test_interrupt_runner_with_live_peer(
+        tmp_path: Path, db_factory: Callable[[], AbstractContextManager[Engine]],
+    ) -> None:
+        client = MinioStorage(Settings()).client
+    
+        def check(path: Path, live: bool) -> None:
+            registry = json.loads(path.read_text())
+            with working.connect() as conn:
+                names = {r[0] for r in conn.exec_driver_sql("SELECT datname FROM pg_database")}
+            for key in ("databases", "buckets"):
+                assert len(registry[key]) == 2
+            for name in registry["databases"]:
+                assert (name in names) is live
+            for bucket in registry["buckets"]:
+                assert client.bucket_exists(bucket) is live
+            if not live:
+                pid = json.loads((path.parent / "process.json").read_text())["pid"]
+                with pytest.raises(ProcessLookupError):
+                    os.killpg(pid, 0)
+            print("live", live, registry)
+    
+        with db_factory() as working:
+            with working.begin() as conn:
+                conn.exec_driver_sql("CREATE TABLE sentinel AS SELECT 42 AS value")
+>           with holding(tmp_path / "a", working) as (first, a), holding(tmp_path / "b", working) as (
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                peer, b,
+            ):
+
+tests/parallel_runner/test_process.py:131: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-70/test_interrupt_runner_with_liv0/a')
+working = Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_8d3d5de0293a442a9ee6a1bc16cb1066)
+
+    @contextmanager
+    def holding(root: Path, working: Engine) -> Iterator[tuple[subprocess.Popen[str], Path]]:
+        cwd = project(root)
+        targets = cwd / "tests/contracts"
+        targets.mkdir()
+        for name in ("conftest.py", "contracts/conftest.py"):
+            copyfile(TESTS / name, cwd / "tests" / name)
+        copyfile(TESTS / "contracts/runtime_worker.py", targets / "test_hold.py")
+        env = environment(BWD_DATABASE_URL=working.url.render_as_string(hide_password=False))
+        with subprocess.Popen(
+            COMMAND, cwd=cwd, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        ) as proc:
+            try:
+                deadline = monotonic() + 60
+                while not (ready := list(root.rglob("ready.json"))):
+>                   assert proc.poll() is None, proc.communicate()[0]
+E                   AssertionError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python: can't open file '/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py': [Errno 2] No such file or directory
+E                     
+E                   assert 2 is None
+E                    +  where 2 = poll()
+E                    +    where poll = <Popen: returncode: 2 args: ['/Users/zhujiayi/personal/01_program/02_innerso...>.poll
+
+tests/parallel_runner/test_process.py:97: AssertionError
+______________________ test_reject_invalid_worker_count[] ______________________
+
+raw = ''
+
+    @pytest.mark.parametrize("raw", ["", "0", "-2", "1.5", "two", " 1", "+1"])
+    def test_reject_invalid_worker_count(raw: str) -> None:
+>       from parallel_runner.schedule import worker_count
+E       ModuleNotFoundError: No module named 'parallel_runner.schedule'
+
+tests/parallel_runner/test_protocol.py:16: ModuleNotFoundError
+_____________________ test_reject_invalid_worker_count[0] ______________________
+
+raw = '0'
+
+    @pytest.mark.parametrize("raw", ["", "0", "-2", "1.5", "two", " 1", "+1"])
+    def test_reject_invalid_worker_count(raw: str) -> None:
+>       from parallel_runner.schedule import worker_count
+E       ModuleNotFoundError: No module named 'parallel_runner.schedule'
+
+tests/parallel_runner/test_protocol.py:16: ModuleNotFoundError
+_____________________ test_reject_invalid_worker_count[-2] _____________________
+
+raw = '-2'
+
+    @pytest.mark.parametrize("raw", ["", "0", "-2", "1.5", "two", " 1", "+1"])
+    def test_reject_invalid_worker_count(raw: str) -> None:
+>       from parallel_runner.schedule import worker_count
+E       ModuleNotFoundError: No module named 'parallel_runner.schedule'
+
+tests/parallel_runner/test_protocol.py:16: ModuleNotFoundError
+____________________ test_reject_invalid_worker_count[1.5] _____________________
+
+raw = '1.5'
+
+    @pytest.mark.parametrize("raw", ["", "0", "-2", "1.5", "two", " 1", "+1"])
+    def test_reject_invalid_worker_count(raw: str) -> None:
+>       from parallel_runner.schedule import worker_count
+E       ModuleNotFoundError: No module named 'parallel_runner.schedule'
+
+tests/parallel_runner/test_protocol.py:16: ModuleNotFoundError
+____________________ test_reject_invalid_worker_count[two] _____________________
+
+raw = 'two'
+
+    @pytest.mark.parametrize("raw", ["", "0", "-2", "1.5", "two", " 1", "+1"])
+    def test_reject_invalid_worker_count(raw: str) -> None:
+>       from parallel_runner.schedule import worker_count
+E       ModuleNotFoundError: No module named 'parallel_runner.schedule'
+
+tests/parallel_runner/test_protocol.py:16: ModuleNotFoundError
+_____________________ test_reject_invalid_worker_count[ 1] _____________________
+
+raw = ' 1'
+
+    @pytest.mark.parametrize("raw", ["", "0", "-2", "1.5", "two", " 1", "+1"])
+    def test_reject_invalid_worker_count(raw: str) -> None:
+>       from parallel_runner.schedule import worker_count
+E       ModuleNotFoundError: No module named 'parallel_runner.schedule'
+
+tests/parallel_runner/test_protocol.py:16: ModuleNotFoundError
+_____________________ test_reject_invalid_worker_count[+1] _____________________
+
+raw = '+1'
+
+    @pytest.mark.parametrize("raw", ["", "0", "-2", "1.5", "two", " 1", "+1"])
+    def test_reject_invalid_worker_count(raw: str) -> None:
+>       from parallel_runner.schedule import worker_count
+E       ModuleNotFoundError: No module named 'parallel_runner.schedule'
+
+tests/parallel_runner/test_protocol.py:16: ModuleNotFoundError
+_________________ test_largest_first_by_file_then_least_loaded _________________
+
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-70/test_largest_first_by_file_the0')
+
+    def test_largest_first_by_file_then_least_loaded(tmp_path: Path) -> None:
+>       from parallel_runner.schedule import plan, read_weights, worker_count
+E       ModuleNotFoundError: No module named 'parallel_runner.schedule'
+
+tests/parallel_runner/test_protocol.py:23: ModuleNotFoundError
+_____________________ test_corrupt_or_unknown_estimates[] ______________________
+
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-70/test_corrupt_or_unknown_estima0')
+data = ''
+
+    @pytest.mark.parametrize("data", ["", "[1]", '{"x": -1, "y": true, "z": NaN, "w": 1e999}'])
+    def test_corrupt_or_unknown_estimates(tmp_path: Path, data: str) -> None:
+>       from parallel_runner.schedule import plan, read_weights
+E       ModuleNotFoundError: No module named 'parallel_runner.schedule'
+
+tests/parallel_runner/test_protocol.py:39: ModuleNotFoundError
+____________________ test_corrupt_or_unknown_estimates[[1]] ____________________
+
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-70/test_corrupt_or_unknown_estima1')
+data = '[1]'
+
+    @pytest.mark.parametrize("data", ["", "[1]", '{"x": -1, "y": true, "z": NaN, "w": 1e999}'])
+    def test_corrupt_or_unknown_estimates(tmp_path: Path, data: str) -> None:
+>       from parallel_runner.schedule import plan, read_weights
+E       ModuleNotFoundError: No module named 'parallel_runner.schedule'
+
+tests/parallel_runner/test_protocol.py:39: ModuleNotFoundError
+_ test_corrupt_or_unknown_estimates[{"x": -1, "y": true, "z": NaN, "w": 1e999}] _
+
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-70/test_corrupt_or_unknown_estima2')
+data = '{"x": -1, "y": true, "z": NaN, "w": 1e999}'
+
+    @pytest.mark.parametrize("data", ["", "[1]", '{"x": -1, "y": true, "z": NaN, "w": 1e999}'])
+    def test_corrupt_or_unknown_estimates(tmp_path: Path, data: str) -> None:
+>       from parallel_runner.schedule import plan, read_weights
+E       ModuleNotFoundError: No module named 'parallel_runner.schedule'
+
+tests/parallel_runner/test_protocol.py:39: ModuleNotFoundError
+_________________________ test_split_full_history_only _________________________
+
+    def test_split_full_history_only() -> None:
+>       from parallel_runner.schedule import plan
+E       ModuleNotFoundError: No module named 'parallel_runner.schedule'
+
+tests/parallel_runner/test_protocol.py:49: ModuleNotFoundError
+____________ test_counter_detects_omission_even_when_total_matches _____________
+
+    def test_counter_detects_omission_even_when_total_matches() -> None:
+>       from parallel_runner.protocol import exact
+E       ModuleNotFoundError: No module named 'parallel_runner.protocol'
+
+tests/parallel_runner/test_protocol.py:61: ModuleNotFoundError
+_________ test_reconcile_requires_all_phases_and_preserves_special_ids _________
+
+    def test_reconcile_requires_all_phases_and_preserves_special_ids() -> None:
+>       from parallel_runner.protocol import reconcile
+E       ModuleNotFoundError: No module named 'parallel_runner.protocol'
+
+tests/parallel_runner/test_protocol.py:71: ModuleNotFoundError
+______________________ test_only_expected_skip_and_reason ______________________
+
+    def test_only_expected_skip_and_reason() -> None:
+>       from parallel_runner.protocol import reconcile
+E       ModuleNotFoundError: No module named 'parallel_runner.protocol'
+
+tests/parallel_runner/test_protocol.py:84: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/parallel_runner/test_process.py::test_no_inherited_selection[PYTEST_ARGS]
+FAILED tests/parallel_runner/test_process.py::test_no_inherited_selection[PYTEST_ADDOPTS]
+FAILED tests/parallel_runner/test_process.py::test_no_inherited_selection[PYTEST_PLUGINS]
+FAILED tests/parallel_runner/test_process.py::test_failure_and_truncation_keep_history
+FAILED tests/parallel_runner/test_process.py::test_interrupt_runner_with_live_peer
+FAILED tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[]
+FAILED tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[0]
+FAILED tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[-2]
+FAILED tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[1.5]
+FAILED tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[two]
+FAILED tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[ 1]
+FAILED tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[+1]
+FAILED tests/parallel_runner/test_protocol.py::test_largest_first_by_file_then_least_loaded
+FAILED tests/parallel_runner/test_protocol.py::test_corrupt_or_unknown_estimates[]
+FAILED tests/parallel_runner/test_protocol.py::test_corrupt_or_unknown_estimates[[1]]
+FAILED tests/parallel_runner/test_protocol.py::test_corrupt_or_unknown_estimates[{"x": -1, "y": true, "z": NaN, "w": 1e999}]
+FAILED tests/parallel_runner/test_protocol.py::test_split_full_history_only
+FAILED tests/parallel_runner/test_protocol.py::test_counter_detects_omission_even_when_total_matches
+FAILED tests/parallel_runner/test_protocol.py::test_reconcile_requires_all_phases_and_preserves_special_ids
+FAILED tests/parallel_runner/test_protocol.py::test_only_expected_skip_and_reason
+20 failed in 0.54s
+make: *** [test] Error 1

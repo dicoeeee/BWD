@@ -1,0 +1,198 @@
+# 11d / main / 061b5e5fe008cc2c5aee9cf7706b9b06fc82ccf6
+# Commands from repository root. Keep transient evidence in an ignored directory.
+d=.local_runtime/11d-check
+mkdir -p "$d"
+git rev-parse HEAD > "$d/commit"
+git status --porcelain=v1 --untracked-files=all > "$d/initial.status"
+make test PYTEST_ARGS='--collect-only' > "$d/baseline.log" 2>&1
+grep '^tests/' "$d/baseline.log" | LC_ALL=C sort | shasum -a 256
+# Early sandbox-only connectivity preflight. Operation not permitted on loopback.
+make test PYTEST_ARGS='tests/runtime' > "$d/runtime-pre.log" 2>&1
+# Rerun with local service access, no change to service switches.
+make test PYTEST_ARGS='tests/runtime' > "$d/runtime.log" 2>&1
+# Initial 20 tests without the runner. Expected failure.
+make test PYTEST_ARGS='tests/parallel_runner' > "$d/red.log" 2>&1
+# First green on those 20. Then five additional failure probes.
+make test PYTEST_ARGS='-svv tests/parallel_runner' > "$d/dev.log" 2>&1
+make test PYTEST_ARGS='tests/parallel_runner -k abnormal_exits'
+make test PYTEST_ARGS='--collect-only' > "$d/collection.log" 2>&1
+# Serial run with one result per node, full phase timings and skip details.
+/usr/bin/time -p make test PYTEST_ARGS='-vv -rs --durations=0 --durations-min=0' > "$d/serial.log" 2>&1
+echo "$?" > "$d/serial.exit"
+
+# Additional clean-checkout isolation run, on 061b5e5 before cold-weight calibration.
+# Executed during the serial run. This is separate from the two acceptance measurements.
+git clone --local --no-hardlinks --quiet . .local_runtime/11d-check/clean
+(
+    r=$PWD
+    cd "$d/clean" || exit 1
+    UV_OFFLINE=1 UV_CACHE_DIR="$r/.local_runtime/uv-cache" make test PYTEST_ARGS='--collect-only' > ../clean-collection.log 2>&1
+    git status --porcelain=v1 --untracked-files=all > ../clean.before
+    test ! -s ../clean.before && test ! -e .local_runtime/parallel/times.json || exit 1
+    UV_OFFLINE=1 UV_CACHE_DIR="$r/.local_runtime/uv-cache" /usr/bin/time -p make -f "$r/Makefile" test-parallel > ../clean.log 2>&1
+    rc=$?
+    git status --porcelain=v1 --untracked-files=all > ../clean.after
+    echo "$rc" > ../clean.exit
+    cmp ../clean.before ../clean.after || exit 1
+    exit "$rc"
+)
+# Snapshot after cmp. No private Git copies, pytest temp trees or service credentials.
+p=$(sed -n 's/^Run: //p' "$d/clean.log")
+mkdir -p "$d/clean-snapshot"
+cp "$d/clean/.local_runtime/parallel/times.json" "$p/groups.json" "$d/clean-snapshot/"
+for j in collect w1 w2 w3 w4 w5 w6; do
+    mkdir -p "$d/clean-snapshot/$j"
+    cp "$p/$j"/{assigned.json,pytest.log,report.json,process.json} "$d/clean-snapshot/$j/"
+done
+# Derivation of checked-in constants described in README, never needed to run tests.
+# After calibration and moving temporary tree cleanup into each worker.
+make test PYTEST_ARGS='-svv tests/parallel_runner' > "$d/green.log" 2>&1
+make test PYTEST_ARGS='tests/runtime' > "$d/runtime.log" 2>&1
+make test PYTEST_ARGS='--collect-only' > "$d/collection-final.log" 2>&1
+grep '^tests/' "$d/collection.log" > "$d/collected-initial"
+grep '^tests/' "$d/collection-final.log" > "$d/collected-final"
+cmp "$d/collected-initial" "$d/collected-final"
+make arch-check > "$d/arch-check.log" 2>&1
+sh "$d/rejections.sh" > "$d/rejections.log" 2>&1
+# After serial.exit = 0, first attempt stopped at make exit 2 (see order-failure.log).
+# Before changing code, compared status and file fingerprints and checked times.json absent.
+cmp "$d/cold.before" "$d/cold.after"
+cmp "$d/cold.files-before" "$d/cold.files-after"
+test ! -e .local_runtime/parallel/times.json
+mkdir -p "$d/order-failure"
+for f in "$d"/cold.*; do mv "$f" "$d/order-failure/"; done
+cp -R .local_runtime/parallel/run-uqo_vann "$d/order-failure/run"
+make test PYTEST_ARGS='-vv tests/evaluation/test_rework_gate.py tests/db/test_constraints.py::test_legacy_eval_and_no_diff_evidence' > "$d/order-red.log" 2>&1
+make test PYTEST_ARGS='-vv tests/db/test_constraints.py::test_legacy_eval_and_no_diff_evidence tests/evaluation/test_rework_gate.py' > "$d/order-green.log" 2>&1
+# After preserving serial order for each worker, repeated arch-check, 25 new tests,
+# 13 runtime checks and collection comparison above. No changes to serial tests.
+# See audit-command.log for the body of the separate parity command.
+# After serial.exit = 0. Both timed commands are unmodified /usr/bin/time -p make test-parallel.
+date -u
+git rev-parse HEAD
+uname -smr
+sysctl hw.ncpu hw.memsize
+docker --context colima-bwd-ticket-01 info --format 'Docker CPUs={{.NCPU}} MemoryBytes={{.MemTotal}}'
+docker --context colima-bwd-ticket-01 compose ps
+backend/.venv/bin/python --version
+uv --version
+/usr/bin/make --version | head -1
+sh "$d/measure.sh"
+backend/.venv/bin/python "$d/parity.py" > "$d/parity.log"
+sh "$d/protect.sh" > "$d/protected-zero-diff.log"
+wc -l Makefile AGENTS.md backend/tests/parallel_runner/*.py backend/tests/parallel_worker.py backend/tests/run_parallel.py
+git diff --check
+
+# rejections.sh
+cat > "$d/rejections.sh" <<'END_OF_INPUT'
+set -eu
+reject_option() {
+    echo "$*"
+    rc=0
+    "$@" || rc=$?
+    echo "expected rejection, exit=$rc"
+    test "$rc" -ne 0
+}
+reject_option make test-parallel TEST_WORKERS=0
+reject_option make test-parallel TEST_WORKERS=-1
+reject_option make test-parallel TEST_WORKERS=not-a-number
+reject_option make test-parallel TEST_WORKERS=
+reject_option make test-parallel PYTEST_ARGS=tests/runtime
+reject_option env PYTEST_ADDOPTS=-x make test-parallel
+reject_option env PYTEST_PLUGINS=foo make test-parallel
+END_OF_INPUT
+
+# measure.sh
+cat > "$d/measure.sh" <<'END_OF_INPUT'
+set -eu
+d=.local_runtime/11d-check
+runtime=.local_runtime/parallel
+test ! -e "$runtime/times.json"
+for name in cold warm
+do
+    test ! -e "$d/$name"
+    git status --porcelain=v1 --untracked-files=all > "$d/$name.before"
+    backend/.venv/bin/python "$d/check-files.py" > "$d/$name.files-before"
+    if test "$name" = warm
+    then
+        cmp "$runtime/times.json" "$d/cold/times.json"
+        shasum -a 256 "$runtime/times.json" > "$d/warm.history"
+    else
+        test ! -e "$runtime/times.json"
+        echo 'Absent .local_runtime/parallel/times.json' > "$d/cold.history"
+    fi
+    rc=0
+    /usr/bin/time -p make test-parallel > "$d/$name.log" 2>&1 || rc=$?
+    git status --porcelain=v1 --untracked-files=all > "$d/$name.after"
+    backend/.venv/bin/python "$d/check-files.py" > "$d/$name.files-after"
+    echo "$rc" > "$d/$name.exit"
+    cat "$d/$name.log"
+    cmp "$d/$name.before" "$d/$name.after"
+    cmp "$d/$name.files-before" "$d/$name.files-after"
+    test "$rc" = 0 || exit "$rc"
+    run=$(sed -n 's/^Run: //p' "$d/$name.log")
+    test -d "$run" && test -f "$run/groups.json"
+    mkdir "$d/$name"
+    cp "$runtime/times.json" "$run/groups.json" "$d/$name/"
+    for job in collect w1 w2 w3 w4 w5 w6
+    do
+        mkdir "$d/$name/$job"
+        for file in assigned.json process.json pytest.log report.json
+        do
+            git check-ignore -q "$run/$job/$file"
+            cp "$run/$job/$file" "$d/$name/$job"
+        done
+    done
+done
+END_OF_INPUT
+
+# protect.sh
+cat > "$d/protect.sh" <<'END_OF_INPUT'
+set -eu
+base=061b5e5fe008cc2c5aee9cf7706b9b06fc82ccf6
+test "$(git rev-parse HEAD)" = "$base"
+echo "pre-implementation base and HEAD: $base"
+set -- backend/src/ contracts/ backend/alembic/ web/ backend/uv.lock web/pnpm-lock.yaml \
+    '*.lock' '*.lockb' '*-lock.*' '*/npm-shrinkwrap.json' '*/lockfile*' '*/Pipfile.lock'
+printf 'protected pathspecs: %s\n' "$@"
+echo 'git diff --exit-code "$base" -- "$@"'
+git diff --exit-code "$base" -- "$@"
+echo 'git diff --cached --exit-code "$base" -- "$@"'
+git diff --cached --exit-code "$base" -- "$@"
+echo 'git ls-files --others --exclude-standard -- "$@"'
+extra=$(git ls-files --others --exclude-standard -- "$@")
+test -z "$extra" || { echo "$extra"; exit 1; }
+echo 'git status --porcelain=v1 --untracked-files=all -- "$@"'
+test -z "$(git status --porcelain=v1 --untracked-files=all -- "$@")"
+echo 'tracked and staged diffs empty; no untracked additions'
+for lock in backend/uv.lock web/pnpm-lock.yaml
+do
+    test "$(git hash-object "$lock")" = "$(git rev-parse "$base:$lock")"
+    shasum -a 256 "$lock"
+done
+test -z "$(git ls-files -- .local_runtime/)"
+test -z "$(git ls-files --others --exclude-standard -- .local_runtime/)"
+echo 'runtime indexed files = 0, nonignored files = 0'
+git diff --check "$base"
+echo 'PASS'
+END_OF_INPUT
+
+# check-files.py
+cat > "$d/check-files.py" <<'END_OF_INPUT'
+"""Fingerprint preexisting edits and tracked files independent of status text."""
+
+import hashlib
+import os
+import subprocess
+from pathlib import Path
+
+for group, args in [
+    ("tracked", ["ls-files", "-z"]),
+    ("extra", ["ls-files", "-z", "--others", "--exclude-standard"]),
+]:
+    files = subprocess.check_output(["git", *args]).split(b"\0")
+    for name in sorted(n for n in files if n):
+        path = Path(os.fsdecode(name))
+        data = os.readlink(path).encode() if path.is_symlink() else path.read_bytes()
+        print(group, oct(path.lstat().st_mode), hashlib.sha256(data).hexdigest(), name.decode())
+END_OF_INPUT

@@ -1,0 +1,184 @@
+
+SIGINT at inner collection + 0.020s, make exit=-2, elapsed=0.674s cd backend && exec uv run --locked python -B "/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/backend/tests/run_parallel.py"
+Run: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/.local_runtime/parallel/run-7f__zolu
+collect exit=0 wall=0.32s
+collected=1 workers=1 history=0
+Interrupted, waiting for worker teardown
+w1 exit=2 wall=0.91s
+
+! KeyboardInterrupt
+supervisor 54829 exit=130
+Run: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/.local_runtime/parallel/run-7f__zolu/w1/tmp/test_failure_and_truncation_ke0/.local_runtime/parallel/run-94fx2qzv
+collect exit=0 wall=0.16s
+collected=3 workers=2 history=1
+Interrupted, waiting for worker teardown
+w1 exit=2 wall=0.21s
+w2 exit=2 wall=0.21s
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/backend/tests/parallel_worker.py:70: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+1 deselected in 0.06s
+
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/backend/tests/parallel_worker.py:34: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+2 deselected in 0.06s
+
+test-parallel failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/.local_runtime/parallel/run-7f__zolu/w1/tmp/test_failure_and_truncation_ke0/.local_runtime/parallel/run-94fx2qzv/w1/report.json: collection/cleanup: ['interrupted'], warnings: [], exit=2, see pytest.log for cleanup
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/.local_runtime/parallel/run-7f__zolu/w1/tmp/test_failure_and_truncation_ke0/.local_runtime/parallel/run-94fx2qzv/w2/report.json: collection/cleanup: ['interrupted'], warnings: [], exit=2, see pytest.log for cleanup
+interrupted by signal 2 !
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/backend/tests/parallel_worker.py:34: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+no tests ran in 0.74s
+
+test-parallel failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/.local_runtime/parallel/run-7f__zolu/w1/report.json: collection/cleanup: ['interrupted'], warnings: [], exit=2, see pytest.log for cleanup
+interrupted by signal 2
+make: *** [test-parallel] Error 130
+
+Inner processes alive at make exit []
+opened collect pid 54833 ppid 54829 seconds relative to make exit -0.6988
+closed collect pid 54833 ppid 54829 seconds relative to make exit -0.6018
+opened w1 pid 54850 ppid 54829 seconds relative to make exit -0.4828
+opened w2 pid 54851 ppid 54829 seconds relative to make exit -0.4823
+closed w1 pid 54850 ppid 54829 seconds relative to make exit -0.3237
+closed w2 pid 54851 ppid 54829 seconds relative to make exit -0.3176
+Still running after 1.5s: []
+
+SIGINT at inner collection + 0.085s, make exit=-2, elapsed=0.545s cd backend && exec uv run --locked python -B "/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/backend/tests/run_parallel.py"
+Run: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/.local_runtime/parallel/run-7a79amdp
+collect exit=0 wall=0.32s
+collected=1 workers=1 history=0
+Interrupted, waiting for worker teardown
+w1 exit=2 wall=0.84s
+
+! KeyboardInterrupt
+supervisor 55051 exit=130
+Run: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/.local_runtime/parallel/run-7a79amdp/w1/tmp/test_failure_and_truncation_ke0/.local_runtime/parallel/run-1lr1uunj
+collect exit=0 wall=0.16s
+collected=3 workers=2 history=1
+Interrupted, waiting for worker teardown
+w1 exit=0 wall=0.16s
+w2 exit=1 wall=0.16s
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________________________ test_bad ___________________________________
+
+>   def test_bad(): assert False, 'failure evidence'
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: failure evidence
+E   assert False
+
+tests/test_bad.py:1: AssertionError
+1 failed, 2 deselected in 0.01s
+
+test-parallel failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/.local_runtime/parallel/run-7a79amdp/w1/tmp/test_failure_and_truncation_ke0/.local_runtime/parallel/run-1lr1uunj/w2/report.json: tests/test_bad.py::test_bad call: failed , exit=1, see pytest.log for cleanup
+interrupted by signal 2 !
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/backend/tests/parallel_worker.py:34: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+no tests ran in 0.68s
+
+test-parallel failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/.local_runtime/parallel/run-7a79amdp/w1/report.json: collection/cleanup: ['interrupted'], warnings: [], exit=2, see pytest.log for cleanup
+interrupted by signal 2
+make: *** [test-parallel] Error 130
+
+Inner processes alive at make exit []
+opened collect pid 55054 ppid 55051 seconds relative to make exit -0.6343
+closed collect pid 55054 ppid 55051 seconds relative to make exit -0.5374
+opened w1 pid 55072 ppid 55051 seconds relative to make exit -0.4176
+opened w2 pid 55073 ppid 55051 seconds relative to make exit -0.4166
+closed w1 pid 55072 ppid 55051 seconds relative to make exit -0.3222
+closed w2 pid 55073 ppid 55051 seconds relative to make exit -0.3071
+Still running after 1.5s: []
+
+SIGINT at inner collection + 0.120s, make exit=-2, elapsed=0.561s cd backend && exec uv run --locked python -B "/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/backend/tests/run_parallel.py"
+Run: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/.local_runtime/parallel/run-q4l17gwq
+collect exit=0 wall=0.31s
+collected=1 workers=1 history=0
+Interrupted, waiting for worker teardown
+w1 exit=2 wall=0.90s
+
+! KeyboardInterrupt
+supervisor 55233 exit=130
+Run: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/.local_runtime/parallel/run-q4l17gwq/w1/tmp/test_failure_and_truncation_ke0/.local_runtime/parallel/run-zahei142
+collect exit=0 wall=0.16s
+collected=3 workers=2 history=1
+w1 exit=0 wall=0.17s
+w2 exit=1 wall=0.16s
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________________________ test_bad ___________________________________
+
+>   def test_bad(): assert False, 'failure evidence'
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: failure evidence
+E   assert False
+
+tests/test_bad.py:1: AssertionError
+1 failed, 2 deselected in 0.02s
+
+test-parallel failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/.local_runtime/parallel/run-q4l17gwq/w1/tmp/test_failure_and_truncation_ke0/.local_runtime/parallel/run-zahei142/w2/report.json: tests/test_bad.py::test_bad call: failed , exit=1, see pytest.log for cleanup
+interrupted by signal 2 !
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/backend/tests/parallel_worker.py:34: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+no tests ran in 0.69s
+
+test-parallel failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/.local_runtime/parallel/run-q4l17gwq/w1/report.json: collection/cleanup: ['interrupted'], warnings: [], exit=2, see pytest.log for cleanup
+interrupted by signal 2
+make: *** [test-parallel] Error 130
+
+Inner processes alive at make exit []
+opened collect pid 55236 ppid 55233 seconds relative to make exit -0.6849
+closed collect pid 55236 ppid 55233 seconds relative to make exit -0.5896
+opened w1 pid 55260 ppid 55233 seconds relative to make exit -0.4700
+opened w2 pid 55261 ppid 55233 seconds relative to make exit -0.4691
+closed w1 pid 55260 ppid 55233 seconds relative to make exit -0.3711
+closed w2 pid 55261 ppid 55233 seconds relative to make exit -0.3569
+Still running after 1.5s: []
+
+SIGINT at inner collection + 0.040s, make exit=-2, elapsed=0.643s cd backend && exec uv run --locked python -B "/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/backend/tests/run_parallel.py"
+Run: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/.local_runtime/parallel/run-2vu4gei_
+collect exit=0 wall=0.32s
+collected=1 workers=1 history=0
+Interrupted, waiting for worker teardown
+w1 exit=2 wall=0.90s
+
+! KeyboardInterrupt
+supervisor 55409 exit=130
+Run: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/.local_runtime/parallel/run-2vu4gei_/w1/tmp/test_failure_and_truncation_ke0/.local_runtime/parallel/run-ca4w4yz3
+collect exit=0 wall=0.16s
+collected=3 workers=2 history=1
+Interrupted, waiting for worker teardown
+w1 exit=0 wall=0.16s
+w2 exit=1 wall=0.16s
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________________________ test_bad ___________________________________
+
+>   def test_bad(): assert False, 'failure evidence'
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: failure evidence
+E   assert False
+
+tests/test_bad.py:1: AssertionError
+1 failed, 2 deselected in 0.02s
+
+test-parallel failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/.local_runtime/parallel/run-2vu4gei_/w1/tmp/test_failure_and_truncation_ke0/.local_runtime/parallel/run-ca4w4yz3/w2/report.json: tests/test_bad.py::test_bad call: failed , exit=1, see pytest.log for cleanup
+interrupted by signal 2 !
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/backend/tests/parallel_worker.py:34: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+no tests ran in 0.69s
+
+test-parallel failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11d-rework-1/probes/observe/probe/.local_runtime/parallel/run-2vu4gei_/w1/report.json: collection/cleanup: ['interrupted'], warnings: [], exit=2, see pytest.log for cleanup
+interrupted by signal 2
+make: *** [test-parallel] Error 130
+
+Inner processes alive at make exit []
+opened collect pid 55412 ppid 55409 seconds relative to make exit -0.6864
+closed collect pid 55412 ppid 55409 seconds relative to make exit -0.5849
+opened w1 pid 55428 ppid 55409 seconds relative to make exit -0.4732
+opened w2 pid 55429 ppid 55409 seconds relative to make exit -0.4712
+closed w1 pid 55428 ppid 55409 seconds relative to make exit -0.3773
+closed w2 pid 55429 ppid 55409 seconds relative to make exit -0.3630
+Still running after 1.5s: []

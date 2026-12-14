@@ -1,0 +1,5 @@
+tests/parallel_runner/test_nested.py::test_inherited_serial_environment_stays_in_parent[PYTEST_PLUGINS-doctest]
+tests/parallel_runner/test_nested.py::test_inherited_serial_environment_stays_in_parent[PYTHONWARNINGS-default]
+tests/parallel_runner/test_nested.py::test_outer_interrupt_reaps_nested_runner_and_preserves_peer
+tests/parallel_runner/test_nested.py::test_timeout_waits_for_worker_before_propagating
+tests/parallel_runner/test_process.py::test_no_inherited_selection[PYTHONWARNINGS]

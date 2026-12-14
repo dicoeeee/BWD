@@ -1,0 +1,25 @@
+tests/parallel_runner/test_process.py::test_abnormal_exits[collection]
+tests/parallel_runner/test_process.py::test_abnormal_exits[crash]
+tests/parallel_runner/test_process.py::test_abnormal_exits[teardown]
+tests/parallel_runner/test_process.py::test_abnormal_exits[unexpected-skip]
+tests/parallel_runner/test_process.py::test_abnormal_exits[warning]
+tests/parallel_runner/test_process.py::test_failure_and_truncation_keep_history
+tests/parallel_runner/test_process.py::test_interrupt_runner_with_live_peer
+tests/parallel_runner/test_process.py::test_no_inherited_selection[PYTEST_ADDOPTS]
+tests/parallel_runner/test_process.py::test_no_inherited_selection[PYTEST_ARGS]
+tests/parallel_runner/test_process.py::test_no_inherited_selection[PYTEST_PLUGINS]
+tests/parallel_runner/test_protocol.py::test_corrupt_or_unknown_estimates[[1]]
+tests/parallel_runner/test_protocol.py::test_corrupt_or_unknown_estimates[]
+tests/parallel_runner/test_protocol.py::test_corrupt_or_unknown_estimates[{"x": -1, "y": true, "z": NaN, "w": 1e999}]
+tests/parallel_runner/test_protocol.py::test_counter_detects_omission_even_when_total_matches
+tests/parallel_runner/test_protocol.py::test_largest_first_by_file_then_least_loaded
+tests/parallel_runner/test_protocol.py::test_only_expected_skip_and_reason
+tests/parallel_runner/test_protocol.py::test_reconcile_requires_all_phases_and_preserves_special_ids
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[ 1]
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[+1]
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[-2]
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[0]
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[1.5]
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[]
+tests/parallel_runner/test_protocol.py::test_reject_invalid_worker_count[two]
+tests/parallel_runner/test_protocol.py::test_split_full_history_only

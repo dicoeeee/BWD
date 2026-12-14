@@ -1,0 +1,101 @@
+cd backend && uv run --locked pytest -q -svv tests/parallel_runner/test_nested.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 3 items
+
+tests/parallel_runner/test_nested.py::test_outer_interrupt_reaps_nested_runner_and_preserves_peer outer/worker/inner/worker [51106, 51111, 51112, 51114] exit 130 alive [51114] Run: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-108/test_outer_interrupt_reaps_nes0/outer/.local_runtime/parallel/run-kcu9wzp5
+collect exit=0 wall=0.27s
+collected=1 workers=1 history=1
+Interrupted, waiting for worker teardown
+w1 exit=2 wall=1.08s
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/parallel_worker.py:34: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+no tests ran in 0.89s
+
+test-parallel failed: /private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-108/test_outer_interrupt_reaps_nes0/outer/.local_runtime/parallel/run-kcu9wzp5/w1/report.json: collection/cleanup: ['interrupted'], warnings: [], exit=2, see pytest.log for cleanup
+interrupted by signal 2
+
+FAILED
+tests/parallel_runner/test_nested.py::test_inherited_serial_environment_stays_in_parent[PYTHONWARNINGS-default] FAILED
+tests/parallel_runner/test_nested.py::test_inherited_serial_environment_stays_in_parent[PYTEST_PLUGINS-doctest] FAILED
+
+=================================== FAILURES ===================================
+_________ test_outer_interrupt_reaps_nested_runner_and_preserves_peer __________
+
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-108/test_outer_interrupt_reaps_nes0')
+
+    def test_outer_interrupt_reaps_nested_runner_and_preserves_peer(tmp_path: Path) -> None:
+        outer = prepare(tmp_path / "outer", NEST)
+        inner = prepare(tmp_path / "inner", HOLD)
+        peer = prepare(tmp_path / "peer", HOLD)
+        with active(peer, peer) as (other, survivor, owner), active(outer, inner) as (
+            top, nested, scheduler,
+        ):
+            worker = int((outer / "worker").read_text())
+            pids = [top.pid, worker, scheduler, nested]
+            assert len(set(pids)) == 4 and all(map(alive, pids))
+            os.killpg(top.pid, signal.SIGINT)
+            out = top.communicate(timeout=30)[0]
+            remaining = [pid for pid in pids if alive(pid)]
+            print("outer/worker/inner/worker", pids, "exit", top.returncode, "alive", remaining, out)
+            assert top.returncode == 130
+>           assert not remaining
+E           assert not [51114]
+
+tests/parallel_runner/test_nested.py:108: AssertionError
+__ test_inherited_serial_environment_stays_in_parent[PYTHONWARNINGS-default] ___
+
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-108/test_inherited_serial_environm0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10c0a1610>
+option = 'PYTHONWARNINGS', value = 'default'
+
+    @pytest.mark.parametrize("option,value", [("PYTHONWARNINGS", "default"), ("PYTEST_PLUGINS", "doctest")])
+    def test_inherited_serial_environment_stays_in_parent(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, option: str, value: str
+    ) -> None:
+        monkeypatch.setenv(option, value)
+        cwd = runner.project(tmp_path)
+        (cwd / "tests/test_ok.py").write_text("def test_ok(): pass\n")
+        result = runner.run(cwd)
+        assert os.environ[option] == value
+>       assert result.returncode == 0, result.stdout
+E       AssertionError: test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py'], returncode=1, stdout='test-parallel failed: PYTHONWARNINGS is unsupported, use make test for selection\n').returncode
+
+tests/parallel_runner/test_nested.py:131: AssertionError
+__ test_inherited_serial_environment_stays_in_parent[PYTEST_PLUGINS-doctest] ___
+
+tmp_path = PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-108/test_inherited_serial_environm1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10c14e510>
+option = 'PYTEST_PLUGINS', value = 'doctest'
+
+    @pytest.mark.parametrize("option,value", [("PYTHONWARNINGS", "default"), ("PYTEST_PLUGINS", "doctest")])
+    def test_inherited_serial_environment_stays_in_parent(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, option: str, value: str
+    ) -> None:
+        monkeypatch.setenv(option, value)
+        cwd = runner.project(tmp_path)
+        (cwd / "tests/test_ok.py").write_text("def test_ok(): pass\n")
+        result = runner.run(cwd)
+        assert os.environ[option] == value
+>       assert result.returncode == 0, result.stdout
+E       AssertionError: test-parallel failed: PYTEST_PLUGINS is unsupported, use make test for selection
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python', '/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py'], returncode=1, stdout='test-parallel failed: PYTEST_PLUGINS is unsupported, use make test for selection\n').returncode
+
+tests/parallel_runner/test_nested.py:131: AssertionError
+=========================== short test summary info ============================
+FAILED tests/parallel_runner/test_nested.py::test_outer_interrupt_reaps_nested_runner_and_preserves_peer
+FAILED tests/parallel_runner/test_nested.py::test_inherited_serial_environment_stays_in_parent[PYTHONWARNINGS-default]
+FAILED tests/parallel_runner/test_nested.py::test_inherited_serial_environment_stays_in_parent[PYTEST_PLUGINS-doctest]
+============================== 3 failed in 2.35s ===============================
+make: *** [test] Error 1

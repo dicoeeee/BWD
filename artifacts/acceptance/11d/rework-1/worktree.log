@@ -1,0 +1,52 @@
+061b5e5fe008cc2c5aee9cf7706b9b06fc82ccf6
+git status --porcelain=v1 --untracked-files=all
+     168 .local_runtime/11d-rework-1/initial.status
+     169 .local_runtime/11d-rework-1/cold.before
+     169 .local_runtime/11d-rework-1/cold.after
+     169 .local_runtime/11d-rework-1/warm.before
+     169 .local_runtime/11d-rework-1/warm.after
+     169 .local_runtime/11d-rework-1/pre-archive.status
+    1013 total
+64e3a472556a25191c45ed55f285e5d6c089d43c7331699f15b25e6e34569386  .local_runtime/11d-rework-1/cold.before
+64e3a472556a25191c45ed55f285e5d6c089d43c7331699f15b25e6e34569386  .local_runtime/11d-rework-1/cold.after
+64e3a472556a25191c45ed55f285e5d6c089d43c7331699f15b25e6e34569386  .local_runtime/11d-rework-1/warm.before
+64e3a472556a25191c45ed55f285e5d6c089d43c7331699f15b25e6e34569386  .local_runtime/11d-rework-1/warm.after
+64e3a472556a25191c45ed55f285e5d6c089d43c7331699f15b25e6e34569386  .local_runtime/11d-rework-1/pre-archive.status
+cmp status cold before/after, warm before/after and between runs PASS
+Tracked + nonignored untracked paths, modes, content SHA-256 prior to archiving:
+    1333 .local_runtime/11d-rework-1/fixed.files
+aa29415b7e328a9ebddc17f2d2e4a6967be3e24b519233e30fed3cf667480d03  .local_runtime/11d-rework-1/fixed.files
+aa29415b7e328a9ebddc17f2d2e4a6967be3e24b519233e30fed3cf667480d03  .local_runtime/11d-rework-1/cold.files-after
+aa29415b7e328a9ebddc17f2d2e4a6967be3e24b519233e30fed3cf667480d03  .local_runtime/11d-rework-1/cold.files-before
+aa29415b7e328a9ebddc17f2d2e4a6967be3e24b519233e30fed3cf667480d03  .local_runtime/11d-rework-1/warm.files-after
+aa29415b7e328a9ebddc17f2d2e4a6967be3e24b519233e30fed3cf667480d03  .local_runtime/11d-rework-1/warm.files-before
+aa29415b7e328a9ebddc17f2d2e4a6967be3e24b519233e30fed3cf667480d03  .local_runtime/11d-rework-1/pre-archive.files
+cmp file fingerprints all runs PASS
+Paths changed by rework before evidence and docs:
+-extra 0o100644 6d245999859f5562e90e44b0ce52923b4fb2f698949aabd7e0d5e752617c8ee8 backend/tests/parallel_runner/test_process.py
++extra 0o100644 ed900974d24b9307355330792fc4092bad0a7627f2ea9db779f4b655f3109f5f backend/tests/parallel_runner/test_nested.py
++extra 0o100644 7c29eebeb92b53767e1846d8ef4e8a2aec0b2bda1345c0b81ba4e991e603e22c backend/tests/parallel_runner/test_process.py
+Previous timings backed up intact:
+e3d3e4597571eceea73252dd7cf465f11cbb5df23ba0fe77a7c5f2a4d253c78d  .local_runtime/11d-rework-1/prior-timings.json
+Absent .local_runtime/parallel/times.json
+cd710aa8d6dc67a55d54ee36e582503e710edde2278f7fcb5d4c28dd0636665f  .local_runtime/parallel/times.json
+cd710aa8d6dc67a55d54ee36e582503e710edde2278f7fcb5d4c28dd0636665f  .local_runtime/11d-rework-1/cold/times.json
+c06b19cc31a2def3a85fa37f709dfabfd4b843ebd6762b38b16c0eb498fcca5e  .local_runtime/11d-rework-1/warm/times.json
+cmp timing history vs first successful run before warm PASS
+.gitignore:10:.local_runtime/	.local_runtime/parallel/times.json
+.gitignore:10:.local_runtime/	/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/parallel/run-li89khnb/collect/pytest.log
+.gitignore:10:.local_runtime/	/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/parallel/run-li89khnb/w1/report.json
+.gitignore:10:.local_runtime/	/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/parallel/run-li89khnb/w2/report.json
+.gitignore:10:.local_runtime/	/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/parallel/run-li89khnb/w3/report.json
+.gitignore:10:.local_runtime/	/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/parallel/run-li89khnb/w4/report.json
+.gitignore:10:.local_runtime/	/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/parallel/run-li89khnb/w5/report.json
+.gitignore:10:.local_runtime/	/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/parallel/run-li89khnb/w6/report.json
+.gitignore:10:.local_runtime/	/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/parallel/run-7b37_x9s/collect/pytest.log
+.gitignore:10:.local_runtime/	/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/parallel/run-7b37_x9s/w1/report.json
+.gitignore:10:.local_runtime/	/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/parallel/run-7b37_x9s/w2/report.json
+.gitignore:10:.local_runtime/	/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/parallel/run-7b37_x9s/w3/report.json
+.gitignore:10:.local_runtime/	/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/parallel/run-7b37_x9s/w4/report.json
+.gitignore:10:.local_runtime/	/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/parallel/run-7b37_x9s/w5/report.json
+.gitignore:10:.local_runtime/	/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/parallel/run-7b37_x9s/w6/report.json
+git ls-files -- .local_runtime/ (must be empty)
+PASS. Unchanged runner clean-clone proof in ../worktree.log.
