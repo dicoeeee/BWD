@@ -61,17 +61,49 @@ Always verify through the repository `Makefile` rather than ad-hoc scripts:
 - `make demo` — One-command local full-stack demo: `up` → `db-upgrade` → `seed` → start FastAPI + Celery Worker + Vite Web (`http://localhost:5173`)
 - `make demo-reset` — Cleanly reset and re-seed the rich local demo dataset for repeatable live demos
 - `make arch-check` — Run `import-linter`, `grimp` boundary guard (`pytest tests/arch/`), `ruff`, `mypy`, and frontend ESLint boundary checks
-- `make test` — Run full backend unit + contract + integration test suite (`pytest`)
-- `make test-affected` — Incremental backend tests for local changes (`BASE_REF=<ref>` for branch changes); reuses `11d` parallel runner and falls back conservatively to full suite. See [docs/test-affected.md](docs/test-affected.md).
-- `make test-parallel` — Optional full backend run with six workers (`TEST_WORKERS=2` overrides). Use the locked environment and healthy local PG, Redis and MinIO. Unset pytest filters. Logs and reports live in `.local_runtime/parallel/run-*/`, successful timings in `.local_runtime/parallel/times.json`. Keep `make test` for serial sign-off and targeted `PYTEST_ARGS`.
+- `make test PYTEST_ARGS='...'` — Run focused backend tests. Plain `make test` runs the full suite serially for the cases in §5.1.
+- `make test-affected` — Default feedback for development and rework. Use `BASE_REF=<ref>` for branch changes. See [selection rules and fallback](docs/test-affected.md).
+- `make test-parallel` — Default full backend acceptance run with six workers (`TEST_WORKERS=2` overrides). Logs and reports live in `.local_runtime/parallel/run-*/`, successful timings in `.local_runtime/parallel/times.json`.
 - `make openapi` — Export `contracts/api/openapi.json` and regenerate `web/src/api/schema.d.ts`
 - `make web-verify` — Run `tsc --noEmit`, `pnpm build`, and (from Ticket `13` onward) Playwright screenshot & console-error checks
+
+## 5.1 Backend Test Execution Strategy
+
+### Development and Rework
+
+- Start with `make test PYTEST_ARGS='...'` for TDD and focused debugging. Use `make test-affected` to check the wider impact of local changes.
+- For `make test-affected` and `make test-parallel`, use the locked environment and healthy local PG, Redis and MinIO. Unset `PYTEST_ARGS`, `PYTEST_ADDOPTS`, `PYTEST_PLUGINS` and `PYTHONWARNINGS`.
+- When `FULL_FALLBACK` appears, inspect `fallback` in `.local_runtime/affected/run-*/report.json`, record the cause and investigate unexpected triggers, including unrelated untracked files.
+- Report `NO_APPLICABLE_CHANGES` as zero tests executed. Never count it as a test pass.
+- Keep temporary analysis files, generated reports and development artifacts under `.local_runtime/`. Copy only deliberate acceptance snapshots to `artifacts/acceptance/<ticket-id>/`.
+- Never delete, stash or ignore existing user files solely to narrow test selection.
+
+### Backend Acceptance
+
+- Run **one `make test-parallel`** on the final code state for routine backend acceptance, including rework. This section governs acceptance where older guides describe serial sign-off. Follow any explicit user or ticket requirements for additional checks or specific commands.
+- A successful `make test-affected` **`FULL_FALLBACK`** can satisfy routine acceptance for the same code state and verification objective. Subsets and `NO_APPLICABLE_CHANGES` never qualify.
+  - Verify exit 0, `mode=full`, `status=PASSED` and `selected=executed=total>0`. Check worker reports for exactly one execution per collected node, verified cleanup, zero warnings and only expected skips.
+  - Record the actual command, fallback cause and evidence path. Skip the duplicate full run.
+- Compare full serial `make test` and parallel results when changing the parallel runner, shared fixtures or resource isolation. Check node IDs, outcomes and skip reasons. Use a full serial run to investigate suspected order dependence, shared-state leakage or parallel-only failures.
+- Avoid running multiple full backend suites concurrently on the same machine. This includes serial `make test`, `make test-parallel` and full-suite fallbacks from `make test-affected`.
+- Avoid repeating a successful full run for the same code state and verification objective. After relevant changes, rerun the applicable checks. Never reuse stale results or weaken acceptance criteria.
+
+### Resources and Performance Measurement
+
+- Reserve cold/warm benchmarks for explicit performance requirements. A full fallback does not publish timing history. Use `make test-parallel` for both benchmark runs.
+- Run benchmarks separately from other heavy workloads whenever possible. Record wall-clock time, test counts, worker counts and known resource contention for performance acceptance.
+- Never terminate unrelated processes or change shared environment settings without authorization.
+
+### Incremental Test Maintenance
+
+- When adding, renaming or removing HTTP routes, worker tasks, injected services or subprocess entry points, review and update [the test mappings](backend/tests/affected/rules.py) as applicable.
+- Preserve relevant contract and ANTI integration coverage. Follow [the incremental testing guide](docs/test-affected.md) for mapping maintenance and conservative fallback behavior.
 
 ## 6. Workflow & Mandatory Completion Deliverables
 
 1. Work **strictly one ticket at a time** from `tasks/`, verifying all `Blocked by` tickets are `done` in `tasks/STATUS.md`. **STOP immediately after finishing that single ticket** — never auto-start the next ticket before 3-way acceptance sign-off!
 2. Write failing tests (especially contract tests and `ANTI-01`–`ANTI-04` red-line tests) before finalizing implementation.
 3. A ticket is ready for **3-way acceptance (`in_review`)** only when every deliverable below is produced and verified:
-   - **Backend tickets**: `make arch-check` passes, `make test` passes (with exact command + pass count), `make db-migrate` scratch round-trip passes if schema changed, `make openapi` updated if HTTP routes changed.
+   - **Backend tickets**: Pass `make arch-check` and the full suite under §5.1 (default `make test-parallel`). Record the exact command, pass and skip counts, skip reasons and evidence path. Pass the `make db-migrate` scratch round-trip if the schema changed and run `make openapi` if HTTP routes changed.
    - **Frontend tickets**: `make web-verify` passes with **0 console errors, 0 uncaught page errors, 0 HTTP 5xx**, AND **6 Playwright screenshots** saved under `artifacts/acceptance/<ticket-id>/` covering `1440x900` light mode, dark mode, 2 key interactive states, real empty state, and `?embed=1` mode.
    - **Handoff & Tracking**: Update `tasks/STATUS.md` status to **`in_review`** (NOT `done` — only human/3-way sign-off flips `in_review` → `done`) with exact verification commands, pass counts, changed file summary, and artifact paths. Keep changes cleanly reviewable via `git diff` against the previous signed-off commit.

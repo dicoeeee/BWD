@@ -1,7 +1,7 @@
 # 12: Unified `release_id` Orchestrator, Multi-Skill Rollback, `PENDING_MANUAL_CONFIRM`, Live Stats & ANTI-04 (M4)
 
 - **Milestone**: M4 · Skill Evolution Workbench & Release
-- **Blocked by**: `09: Verifiers, Anti-Fake-Fix 3-State Engine, Paired Gate & ANTI-01`, `11b: Multi-Skill Workbench Isolation, Parameterized S8 Engine & Multi-Skill Demo Seed`, `11c: Pre-Release Cross-Module Hardening`
+- **Blocked by**: `09: Verifiers, Anti-Fake-Fix 3-State Engine, Paired Gate & ANTI-01`, `11b: Multi-Skill Workbench Isolation, Parameterized S8 Engine & Multi-Skill Demo Seed`, `11c: Pre-Release Cross-Module Hardening`, [11e Incremental Backend Tests](./11e-incremental-backend-tests.md), [11f Fast Development Feedback Loop](./11f-fast-development-feedback-loop.md)
 - **Status**: `ready-for-agent`
 - **Context to Read**: `AGENTS.md`, `01_phase1_design/BWD_多Skill演进与分层分级评测增补设计.md`, `contracts/db/schema.sql` (§4), `contracts/ports.md` (§3), `contracts/api.md` (§5), `01_phase1_design/BWD_自愈Skill演进工作台设计方案.md` (§7), `01_phase1_design/BWD_评测工程与既有评测服务收编改造方案.md` (§4.1, §5.2 ANTI-04)
 
