@@ -178,10 +178,11 @@ def test_registration_alias_full_plan(
     report = exercise(sandbox, monkeypatch, {(WORKER, "TASK known"): (DIRECT,)}, 0)
     output = capsys.readouterr().out
     print(output)
-    for source in (str(report["fallback"]), output):
+    for source in (str(report["warnings"]), output):
         assert "UNMAPPED_ENTRYPOINT" in source and path in source and key in source
-    assert report["mode"] == "full" and report["selected"] == report["total"] == 2
-    assert PEER in report["outcomes"]
+    assert report["mode"] == "subset" and not report["fallback"]
+    assert DIRECT + ("::test_task" if worker else "::test_routes") in report["outcomes"]
+    assert PEER not in report["outcomes"]
     assert any("test_direct" in chain for chain in report["chains"])
 
 
@@ -237,9 +238,9 @@ def test_root_plugin_injection_fails_full_run(
     snapshot()
     put(TESTS + "review_plugin.py", PLUGIN.replace("1", "2"))
     report = exercise(sandbox, monkeypatch, {}, 1)
-    assert report["mode"] == "full" and report["executed"] == 3
+    assert report["mode"] == "subset" and report["executed"] == 2
     assert report["outcomes"]["tests/test_quota.py::test_quota"] == "failed"
-    assert "ROOT_FIXTURES backend/tests/conftest.py" in report["fallback"]
+    assert "ROOT_FIXTURES backend/tests/conftest.py" in report["warnings"]
 
 
 @pytest.mark.parametrize(
@@ -258,7 +259,7 @@ def test_scoped_plugin_and_dynamic_fallback(sandbox: Path, value: str) -> None:
     ]
     plan = select(inspect_diff(sandbox), [*wanted, PEER], {})
     if value == "load_plugins()":
-        assert plan.fallback and plan.ids == [*wanted, PEER]
+        assert not plan.fallback and "pytest_plugins" in str(plan.warnings)
     else:
         assert plan.ids == wanted and not plan.fallback
 
@@ -281,8 +282,8 @@ def test_unknown_registration_with_direct_test(sandbox: Path, registration: str)
     put(path, registration)
     ids = [DIRECT + "::test_direct", PEER]
     plan = select(inspect_diff(sandbox), ids, {})
-    assert any("UNMAPPED_ENTRYPOINT" in r and path in r and "/late" in r for r in plan.fallback)
-    assert plan.ids == ids
+    assert any("UNMAPPED_ENTRYPOINT" in r and path in r and "/late" in r for r in plan.warnings)
+    assert plan.ids == ids[:1] and not plan.fallback
 
 
 def test_mutated_plugin_declaration_is_unbounded(sandbox: Path) -> None:
@@ -291,7 +292,7 @@ def test_mutated_plugin_declaration_is_unbounded(sandbox: Path) -> None:
     put(CORE, START.replace("1", "0"))
     ids = [DIRECT + "::test_direct", PEER]
     plan = select(inspect_diff(sandbox), ids, {})
-    assert plan.ids == ids and any("pytest_plugins" in why for why in plan.fallback)
+    assert not plan.fallback and any("pytest_plugins" in why for why in plan.warnings)
 
 
 def test_only_proven_unrelated_helper_can_be_pruned(sandbox: Path) -> None:
@@ -342,5 +343,7 @@ def test_unknown_registration_without_literal(sandbox: Path, reg: str) -> None:
     put(WORKER, "def handler(): pass\n" + reg)
     ids = [DIRECT + "::test_direct", PEER]
     plan = select(inspect_diff(sandbox), ids, {})
-    assert any("UNMAPPED_ENTRYPOINT" in r and WORKER in r and "handler" in r for r in plan.fallback)
-    assert plan.ids == ids
+    assert any(
+        all(t in w for t in ("UNMAPPED_ENTRYPOINT", WORKER, "handler")) for w in plan.warnings
+    )
+    assert plan.ids == ids[:1] and not plan.fallback

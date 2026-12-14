@@ -180,3 +180,64 @@ RULES[WORKER, "TASK workbench.run_weekly_pipeline"] = (
     "tests/ticket11a/test_consumers.py",
     "tests/workbench/test_review_scope.py",
 )
+
+
+# P1. Domain-wide contracts and focused test files that own each implementation.
+# Use whole-file ownership for parameterized and future regressions alike.
+SMOKE = (BOOT, AUTH, "tests/contracts/test_health.py")
+ANTI = (ANTI_01, ANTI_02, ANTI_03)
+CONTRACTS = {
+    "collector": ("ba", "code_host", "storage"),
+    "evaluation": ("eval_runs", "eval_service", "skill_harness"),
+    "kb": ("kb_git", "corp_wiki", "auth"),
+    "workbench": ("skill_harness", "eval_runs", "auth"),
+}
+OWNERS: dict[str, tuple[str, ...]] = {
+    "backend/src/bwd/kernel/errors.py": ("tests/contracts/test_api_errors.py",),
+}
+
+
+def own(domain: str, modules: str, *files: str) -> None:
+    for name in modules.split():
+        folder = "" if name == "facade" else "_internal/"
+        path = f"{DOMAINS}{domain}/{folder}{name}.py"
+        OWNERS[path] = (*OWNERS.get(path, ()), *(f"tests/{file}.py" for file in files))
+
+
+own(
+    "collector", "facade ingest sync report", "collector/test_ingestion", "ticket11c/test_collector"
+)
+own("collector", "report", "collector/test_report")
+own("collector", "adoption backfill signals", "collector/test_s2", "collector/test_backfill")
+own("collector", "audit views", "collector/test_entries")
+own("kb", "budget tool_types tools facade", "kb/test_tool_budget")
+own("kb", "embedding reranker", "kb/test_offline_models")
+own("kb", "search graph_query tools views facade", "kb/test_lifecycle_search")
+own("kb", "graph_query", "ticket11c/test_graph", "workbench/test_anti_03_replay")
+own("kb", "ci_validator frontmatter documents", "kb/test_admission")
+own("kb", "files items indexer", "kb/test_snapshots")
+own("kb", "migration_git migration_types migrations", "kb/test_wiki_migrations")
+own(
+    "evaluation",
+    "archive findings",
+    "evaluation/test_rework_access_archive",
+    "ticket11c/test_collector",
+)
+own("evaluation", "attempts reconcile gate policy_gate replay", "ticket11c/test_snapshot")
+own("evaluation", "gate policy_gate tiered", "evaluation/test_gate_matrix", "ticket11a/test_gate")
+own("evaluation", "batches manifests facade", "evaluation/test_manifests")
+own("evaluation", "selection tiered", "ticket11a/test_tiered", "ticket11a/test_selection_limits")
+own("evaluation", "output_spec_validator verifiers", "workbench/test_s8_merged_checks")
+own("workbench", "attribution facts", "workbench/test_attribution")
+own("workbench", "patterns lifecycle", "workbench/test_patterns")
+own("workbench", "registry skill_scope", "ticket11a/test_registry")
+own(
+    "workbench",
+    "facade weekly efficiency views",
+    "workbench/test_weekly",
+    "ticket11c/test_operations",
+)
+own("workbench", "facade s7 proposals proposal_scope proposal_types", "workbench/test_s7_pipeline")
+own("workbench", "s8_checks s8_runner s8_offline", "workbench/test_s8_checks")
+own("workbench", "s8_checks", "workbench/test_s8_merged_checks")
+own("workbench", "policy_migrations", "workbench/test_round1_migrations")

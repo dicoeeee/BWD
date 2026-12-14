@@ -1,0 +1,85 @@
+A01 725 {'passed': 724, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A02 698 {'passed': 697, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A03 657 {'passed': 656, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A04 657 {'passed': 656, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A05 641 {'passed': 640, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A06 669 {'passed': 668, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A07 290 {'passed': 290} exact=yes warnings=0 cleanup=verified
+A08 190 {'passed': 190} exact=yes warnings=0 cleanup=verified
+A09 655 {'passed': 654, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A10 661 {'passed': 660, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+B01 657 {'passed': 654, 'skipped': 1, 'failed': 2} exact=yes warnings=0 cleanup=verified
+B02 698 {'passed': 692, 'skipped': 1, 'failed': 5} exact=yes warnings=0 cleanup=verified
+B03 669 {'passed': 662, 'skipped': 1, 'failed': 6} exact=yes warnings=0 cleanup=verified
+B04 661 {'passed': 653, 'skipped': 1, 'failed': 7} exact=yes warnings=0 cleanup=verified
+B05 658 {'passed': 653, 'failed': 4, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A sorted [37.21, 41.08, 55.48, 55.83, 56.07, 56.08, 56.17, 57.91, 58.06, 58.97] P90 58.06 full 0 of 10
+B 5 of 5
+A+B 9186 nodes
+C01 10 {'passed': 10} exact=yes warnings=0 cleanup=verified
+C02 4 {'failed': 1, 'passed': 3} exact=yes warnings=0 cleanup=verified
+C07 2 {'passed': 1, 'failed': 1} exact=yes warnings=0 cleanup=verified
+C08 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+C09 4 {'failed': 1, 'passed': 3} exact=yes warnings=0 cleanup=verified
+C10 4 {'passed': 3, 'failed': 1} exact=yes warnings=0 cleanup=verified
+C11 4 {'passed': 3, 'failed': 1} exact=yes warnings=0 cleanup=verified
+C12 4 {'passed': 3, 'failed': 1} exact=yes warnings=0 cleanup=verified
+C13 1 {'passed': 1} exact=yes warnings=0 cleanup=verified
+C14 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+C15 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+C16 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+C17 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+C18 4 {'failed': 1, 'passed': 3} exact=yes warnings=0 cleanup=verified
+C20 5 {'passed': 5} exact=yes warnings=0 cleanup=verified
+C21 3 {'passed': 3} exact=yes warnings=0 cleanup=verified
+C22 3 {'passed': 3} exact=yes warnings=0 cleanup=verified
+C23 3 {'passed': 3} exact=yes warnings=0 cleanup=verified
+C24 3 {'passed': 3} exact=yes warnings=0 cleanup=verified
+C25 8 {'passed': 8} exact=yes warnings=0 cleanup=verified
+C26 8 {'passed': 8} exact=yes warnings=0 cleanup=verified
+C32 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+C Counter({'complete': 22, 'fault': 11, 'empty': 2}) 51 6 82
+full 1237 {'passed': 1236, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+11e nodes preserved 1201 workers [('w1', 184, 257.7716337919992, 0), ('w2', 109, 297.84474404199864, 0), ('w3', 297, 288.52652616699925, 0), ('w4', 210, 278.93268995800463, 0), ('w5', 255, 303.57420904099126, 0), ('w6', 182, 324.1829405830067, 0)]
+CLI 4 {'passed': 4} exact=yes warnings=0 cleanup=verified
+CLI changed=2 retested= 2 passed= 4
+R01 3 {'failed': 2, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R02 3 {'failed': 2, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R03 3 {'failed': 2, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R04 3 {'failed': 2, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R05 5 {'failed': 3, 'passed': 2} exact=yes warnings=0 cleanup=verified
+R06 5 {'failed': 3, 'passed': 2} exact=yes warnings=0 cleanup=verified
+R07 5 {'failed': 3, 'passed': 2} exact=yes warnings=0 cleanup=verified
+R08 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R10 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R11 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+R12 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R14 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R15 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+R16 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R18 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R19 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+R20 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R22 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R23 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+R24 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R26 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R27 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+R29 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R30 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+R31 1 {'failed': 1} exact=yes warnings=0 cleanup=verified
+R33 1 {'passed': 1} exact=yes warnings=0 cleanup=verified
+R34 2 {'failed': 2} exact=yes warnings=0 cleanup=verified
+R1 {'complete': 27, 'selected': 65, 'changed': 38, 'retest': 13, 'path_nodes': 10, 'fault': 7} abnormal exits verified
+api-probe 528 {'passed': 527, 'failed': 1} exact=yes warnings=0 cleanup=verified
+ApiError 10/10 P1, independent broken file warned, targeted and subset failed at same assertion
+full 1237 {'passed': 1236, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+serial / parallel node IDs, outcomes, skip reasons and phases identical
+1237 nodes 3710 phases per run. Missing=duplicate=unexpected=0.
+Counter({'passed': 1236, 'skipped': 1}) warnings=0 ['SKIPPED [1] tests/contracts/test_agent_runtime.py:243: BWD_RUN_LIVE_ICODE_SMOKE=1']
+serial real 1486.47 parallel real 325.61
+all workers verified [('w1', 184, 257.7716337919992, 0), ('w2', 109, 297.84474404199864, 0), ('w3', 297, 288.52652616699925, 0), ('w4', 210, 278.93268995800463, 0), ('w5', 255, 303.57420904099126, 0), ('w6', 182, 324.1829405830067, 0)]
+Journal prefix hashes before final report match all six workers 1090 completed teardowns
+changed original 53 extended 91 all executed exactly once
+retry original 8 extended 21 all executed exactly once
+original integrity 9272 extended integrity 9865 unchanged worker evidence

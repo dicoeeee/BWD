@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import signal
 import sys
@@ -16,7 +17,8 @@ import pytest
 
 
 class Recorder:
-    def __init__(self, assigned: list[str] | None):
+    def __init__(self, assigned: list[str] | None, journal: Path):
+        self.journal = journal
         self.assigned = assigned
         self.discovered: list[str] = []
         self.selected: list[str] = []
@@ -80,7 +82,14 @@ class Recorder:
                 reason = report.longrepr[2].removeprefix("Skipped: ")
         if hasattr(report, "wasxfail"):
             self.errors.append(f"unexpected xfail/xpass: {report.nodeid}")
-        self.phases.append([report.nodeid, report.when, report.outcome, report.duration, reason])
+        row: list[object] = [report.nodeid, report.when, report.outcome, report.duration, reason]
+        # Each worker owns a private file. Commit the phase before pytest can
+        # enter another test, even if that test terminates via os._exit().
+        with self.journal.open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(row) + "\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        self.phases.append(row)
 
     def pytest_warning_recorded(
         self, warning_message: WarningMessage, when: str, nodeid: str
@@ -90,7 +99,7 @@ class Recorder:
 
 def main(root: Path) -> int:
     plan = json.loads((root / "assigned.json").read_bytes())
-    plugin = Recorder(plan)
+    plugin = Recorder(plan, root / "phases.jsonl")
     signal.signal(signal.SIGINT, plugin.cancel)
     args = ["-q", "-rs", "-p", "no:cacheprovider", "--basetemp", str(root / "tmp")]
     if plan is None:
@@ -126,6 +135,7 @@ def main(root: Path) -> int:
             cleanup = "incomplete"
             plugin.errors.append(f"temporary cleanup: {exc}")
     report = {**vars(plugin), "exit": int(code), "cleanup": cleanup, "pytest_args": args}
+    report.pop("journal")
     (root / "report.json").write_text(json.dumps(report))
     return int(code) or int(bool(plugin.errors or plugin.warnings))
 

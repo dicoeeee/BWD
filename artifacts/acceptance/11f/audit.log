@@ -1,0 +1,46 @@
+A01 725 {'passed': 724, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A02 698 {'passed': 697, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A03 657 {'passed': 656, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A04 657 {'passed': 656, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A05 641 {'passed': 640, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A06 669 {'passed': 668, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A07 290 {'passed': 290} exact=yes warnings=0 cleanup=verified
+A08 190 {'passed': 190} exact=yes warnings=0 cleanup=verified
+A09 655 {'passed': 654, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A10 661 {'passed': 660, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+B01 657 {'passed': 654, 'skipped': 1, 'failed': 2} exact=yes warnings=0 cleanup=verified
+B02 698 {'passed': 692, 'skipped': 1, 'failed': 5} exact=yes warnings=0 cleanup=verified
+B03 669 {'passed': 662, 'skipped': 1, 'failed': 6} exact=yes warnings=0 cleanup=verified
+B04 661 {'passed': 653, 'skipped': 1, 'failed': 7} exact=yes warnings=0 cleanup=verified
+B05 658 {'passed': 653, 'failed': 4, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A sorted [36.57, 40.11, 55.18, 55.72, 55.98, 56.46, 56.83, 58.25, 59.0, 62.39] P90 59.0 full 0 of 10
+B 5 of 5
+A+B 9186 nodes
+C01 10 {'passed': 10} exact=yes warnings=0 cleanup=verified
+C02 4 {'failed': 1, 'passed': 3} exact=yes warnings=0 cleanup=verified
+C07 2 {'passed': 1, 'failed': 1} exact=yes warnings=0 cleanup=verified
+C08 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+C09 4 {'failed': 1, 'passed': 3} exact=yes warnings=0 cleanup=verified
+C10 4 {'passed': 3, 'failed': 1} exact=yes warnings=0 cleanup=verified
+C11 4 {'passed': 3, 'failed': 1} exact=yes warnings=0 cleanup=verified
+C12 4 {'passed': 3, 'failed': 1} exact=yes warnings=0 cleanup=verified
+C13 1 {'passed': 1} exact=yes warnings=0 cleanup=verified
+C14 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+C15 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+C16 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+C17 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+C18 4 {'failed': 1, 'passed': 3} exact=yes warnings=0 cleanup=verified
+C20 5 {'passed': 5} exact=yes warnings=0 cleanup=verified
+C21 3 {'passed': 3} exact=yes warnings=0 cleanup=verified
+C22 3 {'passed': 3} exact=yes warnings=0 cleanup=verified
+C23 3 {'passed': 3} exact=yes warnings=0 cleanup=verified
+C24 3 {'passed': 3} exact=yes warnings=0 cleanup=verified
+C25 8 {'passed': 8} exact=yes warnings=0 cleanup=verified
+C26 8 {'passed': 8} exact=yes warnings=0 cleanup=verified
+C32 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+C Counter({'complete': 22, 'fault': 11, 'empty': 2}) 51 6 82
+full 1222 {'passed': 1221, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+11e nodes preserved 1201 workers [('w1', 243, 544.002789750004, 0), ('w2', 161, 534.292773041001, 0), ('w3', 175, 549.3833226250063, 0), ('w4', 271, 535.3136935000002, 0), ('w5', 210, 546.3649554580043, 0), ('w6', 162, 534.1502236250017, 0)]
+CLI 4 {'passed': 4} exact=yes warnings=0 cleanup=verified
+CLI changed=2 retested= 2 passed= 4
+Incremental integrity 9186 + 82 + 4 = 9272 exact. Changed 51 + 2 = 53. Failed retests 6 + 2 = 8.

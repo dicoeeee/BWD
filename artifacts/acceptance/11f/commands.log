@@ -1,0 +1,95 @@
+11f · main@259ee032ba27328e579dfc5959a5d3d9908d44cf
+From the BWD root. The entries below describe the run. Evidence.zip includes raw records
+and helpers. Extract it in a separate folder and use python3 -B audit.py and
+python3 -B check_cli.py for offline checks. They need no running services.
+Do not run setup over an existing experiment directory.
+
+d=$PWD/.local_runtime/11f
+unset PYTEST_ARGS PYTEST_PLUGINS PYTEST_ADDOPTS PYTHONWARNINGS BASE_REF TEST_WORKERS
+git status --porcelain=v1 -uall
+git rev-parse HEAD
+docker --context colima-bwd-ticket-01 compose ps
+backend/.venv/bin/python -B "$d/check-files.py" > "$d/original.files"
+cp .local_runtime/parallel/times.json "$d/history.json"
+
+# sh "$d/check.sh" <label> <args...> snapshots status and non-ignored file hashes
+# before/after every /usr/bin/time -p make <args...>. PYTHONDONTWRITEBYTECODE=1.
+# The following are actual arguments + exit statuses, with the machine-specific d expanded.
+red  <test> <PYTEST_ARGS=-svv --tb=short -p no:cacheprovider --basetemp=/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp tests/affected> exit=2
+initial  <test> <PYTEST_ARGS=-svv --tb=short -p no:cacheprovider --basetemp=/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/initial-tmp tests/affected> exit=2
+arch-dev  <arch-check> exit=0
+green-dev  <test> <PYTEST_ARGS=-svv --tb=short -p no:cacheprovider --basetemp=/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/green-dev-tmp tests/affected> exit=2
+green  <test> <PYTEST_ARGS=-svv --tb=short -p no:cacheprovider --basetemp=/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/green-tmp tests/affected tests/parallel_runner> exit=2
+targeted  <test> <PYTEST_ARGS=-svv --tb=short -p no:cacheprovider --basetemp=/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/targeted-tmp tests/affected tests/parallel_runner> exit=0
+arch-check  <arch-check> exit=0
+full  <test-parallel> exit=0
+
+# Red 43/101 followed the tests-only changes. See tdd/red-tests/.
+# Iteration logs initial, green-dev and green precede the final targeted run.
+# During development bash "$d/setup.sh" dry and estimate.py inspected plans only.
+# No elapsed/result entries from plan inspection enter either table.
+# Six local clones were prepared after the final changes.
+bash "$d/freeze.sh"
+# Each clone uses --no-hardlinks and disconnects its remote. Only in those disposable
+# clones, Git tree replacement fixes a test baseline without creating a commit.
+# The original BWD Git refs, HEAD, index and user files remain untouched.
+# Each copy runs an offline locked make test PYTEST_ARGS='--collect-only -p no:cacheprovider'
+# with UV_CACHE_DIR pointing at the original ignored cache.
+# machine.log records host, versions, Docker CPU and RAM, and service status.
+shasum -a 256 -c "$d/frozen.sha"
+backend/.venv/bin/python -B "$d/bench.py" A01 A02 A03 A04 A05 A06 A07 A08 A09 A10 B01 B02 B03 B04 B05
+# bench.py reads each patch on demand. No B run had started when the B01 injection
+# was refined to keep HTTP 408 and charge for the failed read, as in 07 red.log.
+# Only inputs/B01.patch and its explanatory text changed. See tdd/preflight,
+# frozen.date, scored.date and scored.sha. All A inputs and all target IDs stayed fixed.
+shasum -a 256 -c "$d/scored.sha"
+# Per sample, the commands and exit statuses below come from the captured process records.
+# A runs each have one equivalent edit. Each B copy starts without a failure file,
+# runs before on clean sources, then after and affected on the same diff.
+# Effective PYTEST_ARGS is passed as a single make argument. UTC only applies to that
+# child process environment, except B02 which uses Pacific/Honolulu. A inherits local TZ.
+# The Git documentation lookup via Context7 was unavailable. The replacement tree
+# was checked locally with git replace -h, git write-tree, clean status and git diff HEAD.
+A01 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A02 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A03 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A04 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A05 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A06 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A07 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A08 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A09 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A10 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+B01 before TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/kb/test_tool_budget.py::test_over_deadline_read_rolls_back_usage' [exit 0]
+B01 after TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/kb/test_tool_budget.py::test_over_deadline_read_rolls_back_usage' [exit 2]
+B01 affected TZ=UTC /usr/bin/time -p make test-affected [exit 2]
+B02 before TZ=Pacific/Honolulu make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_collector.py::test_rework1_naive_execution_time_is_utc_for_binding_and_storage' [exit 0]
+B02 after TZ=Pacific/Honolulu make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_collector.py::test_rework1_naive_execution_time_is_utc_for_binding_and_storage' [exit 2]
+B02 affected TZ=Pacific/Honolulu /usr/bin/time -p make test-affected [exit 2]
+B03 before TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_collector.py::test_rework1_same_transaction_retry_reads_only_failed_tail' [exit 0]
+B03 after TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_collector.py::test_rework1_same_transaction_retry_reads_only_failed_tail' [exit 2]
+B03 affected TZ=UTC /usr/bin/time -p make test-affected [exit 2]
+B04 before TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_operations.py::test_rework1_lower_per_skill_cap_preserves_grades_and_priority' [exit 0]
+B04 after TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_operations.py::test_rework1_lower_per_skill_cap_preserves_grades_and_priority' [exit 2]
+B04 affected TZ=UTC /usr/bin/time -p make test-affected [exit 2]
+B05 before TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_snapshot.py::test_rework1_unfrozen_arm_rejects_any_bwd_source' [exit 0]
+B05 after TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_snapshot.py::test_rework1_unfrozen_arm_rejects_any_bwd_source' [exit 2]
+B05 affected TZ=UTC /usr/bin/time -p make test-affected [exit 2]
+
+# verify_c.py reads targeted-tmp, not a second suite. collect.py copies reports.
+backend/.venv/bin/python -B "$d/verify_c.py"
+backend/.venv/bin/python -B "$d/collect.py" A01 A02 A03 A04 A05 A06 A07 A08 A09 A10 B01 B02 B03 B04
+sh "$d/endcheck.sh"
+# endcheck copies B05, checks A/B, then uses B01 only after scoring.
+# /usr/bin/time -p make test-affected (clean), exit 0, zero executed
+# /usr/bin/time -p make test-affected (new Collector test), exit 0, 4 passed
+sh "$d/final.sh"
+# final.sh checks source identity and existing jobs. One /usr/bin/time -p make test-parallel.
+backend/.venv/bin/python -B "$d/collect.py" full
+backend/.venv/bin/python -B "$d/proof/audit.py"
+backend/.venv/bin/python -B "$d/proof/check_cli.py"
+backend/.venv/bin/python -B "$d/proof/replay/check_red.py"
+backend/.venv/bin/python -B "$d/guard.py"
+git diff --check 259ee03
+# Snapshot after all checks. Only selected records from .local_runtime/11f/proof are archived.
+# See protected-zero-diff.log, worktree.log and source-lines.log for the final checks.

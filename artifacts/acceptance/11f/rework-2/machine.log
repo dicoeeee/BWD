@@ -1,0 +1,17 @@
+Mon Dec 14 14:50:06 UTC 2026
+ 6:50  up 1 day, 12:57, 4 users, load averages: 0.89 1.44 1.64
+hw.physicalcpu: 10
+hw.logicalcpu: 10
+hw.memsize: 17179869184
+machdep.cpu.brand_string: Apple M5
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+git version 2.50.1 (Apple Git-155)
+uv 0.13.0 (4ecd0eff2 2026-10-09 aarch64-apple-darwin)
+Python 3.12.12
+Docker CPUs=4 RAM=6198632448
+NAME          IMAGE                                                                                                  COMMAND                  SERVICE   CREATED      STATUS                  PORTS
+bwd-minio-1   minio/minio:RELEASE.2025-09-07T16-13-09Z                                                               "/usr/bin/minio serv…"   minio     9 days ago   Up 36 hours (healthy)   127.0.0.1:9000-9001->9000-9001/tcp
+bwd-pg-1      pgvector/pgvector:0.8.0-pg16@sha256:a132765ec351c65111b5b675928a3a0515a466a40f97277329db8b8209ad8bc9   "docker-entrypoint.s…"   pg        9 days ago   Up 36 hours (healthy)   127.0.0.1:5432->5432/tcp
+bwd-redis-1   redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe               "docker-entrypoint.s…"   redis     9 days ago   Up 36 hours (healthy)   127.0.0.1:6379->6379/tcp

@@ -1,0 +1,42 @@
+11f · rework 1 · delta against the in_review workspace on main@259ee03
+
+M backend/tests/affected/selection.py   Complete-path NFC comparison, early P1 contracts
+M backend/tests/affected/changes.py     Per-file base and current AST diagnostics
+M backend/tests/affected/rules.py       Shared error-to-contract ownership
+M backend/tests/affected/command.py     Reject incomplete outcomes, retain failure state
+A backend/tests/affected/results.py     Check reports against per-worker journals and process records
+M backend/tests/parallel_worker.py      Append, flush and fsync each phase in the worker directory
+A backend/tests/affected/test_round1.py 15 review tests
+M docs/test-affected.md                 Path identity and recovery behavior
+M tasks/11f-fast-development-feedback-loop.md
+M tasks/STATUS.md
+
+A artifacts/acceptance/11f/rework-1/
+  README.md
+  files.txt
+  commands.log
+  red.log
+  repro.log
+  targeted.log
+  round1.tsv
+  last-failed.log
+  abnormal.log
+  api-probe.log
+  cli.log
+  c-runs.tsv
+  latency.tsv
+  regressions.tsv
+  arch-check.log
+  serial.log
+  full.log
+  node-parity.tsv
+  audit.log
+  worktree.log
+  protected-zero-diff.log
+  source-lines.log
+  machine.log
+  evidence.zip
+  SHA256SUMS
+
+The original evidence is unchanged. evidence.zip contains the raw worker reports and
+journals, replay inputs, diagnostics and independent offline checks.

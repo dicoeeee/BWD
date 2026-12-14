@@ -1,0 +1,41 @@
+lines sha256 path
+ 70 34f7390f4b9cd25d05230a5b9fa9bcc53bd182809dfee02d2ac850510cf23fe5 backend/tests/affected/budget.py
+122 b5d6be67f47cd03a280c8ba11d223988b6cfa2cee9bfd45bd7935b1b5102fd44 backend/tests/affected/changes.py
+167 bf3f2e5c2d212b886e5c8aebb6c11bdecaac90a5fc2fb8c4852e5c52aff79765 backend/tests/affected/command.py
+ 52 b61345cfb20baeee8e1f5e2fd40cea214edc8aeb77d04152fd5b9cf6341d3298 backend/tests/affected/failures.py
+290 ee1364d3977083b554fb4ee5b2d2f5a2bea7021de77c79ec3b95ea9625430b86 backend/tests/affected/graph.py
+241 2273e5db71f55c97cae501a15c31438180e907017d248ca1aa338e455a8e95c1 backend/tests/affected/rules.py
+316 73b15df882b473ca49930bf7b808ee23aa296492caf6398d14db0906930aafb3 backend/tests/affected/selection.py
+142 9fe6feff28c6fc9c42442e71976417eaa6185b9baa04da0e5722d9d5ef95f68a backend/tests/affected/test_command.py
+304 d394780debab625f68a32622266bdea163428d4b1a848c81d07278059bb2de5a backend/tests/affected/test_feedback.py
+349 a48d6f4ae8d3655e2310851f625f4d554f69b72d392e9c9b794566613e9e9983 backend/tests/affected/test_rework.py
+272 16b5415d8848f463a3f7c0eb1126573002006a1417b5931146fe0a4528a190ab backend/tests/affected/test_selection.py
+ 67 35227ee3d266a7cf6bb4f3bcb52a0f7731e06aa9bb05826c4e5078ac754f327c docs/test-affected.md
+121 8ae333129003f0cd319f1e7c4303f4f3d734364fecc5a6e908277ab0c0c021d4 tasks/11f-fast-development-feedback-loop.md
+107 954e9a6dff29b83630e40e111ec3b012e899463f30a5c256daf0295b4bef81f7 tasks/STATUS.md
+ 38 9fd1c945fcff7bbecf2980e0dda35d023ca746e5b5faeec3bcfbe33b86933163 artifacts/acceptance/11f/files.txt
+ 95 6f99b0c4bee89c45fab65c5475e2241298e86c1ad5c78b10fc985574c7624cc0 artifacts/acceptance/11f/commands.log
+ 67 651af21cdc408d2c9d1c62a4c24f3403d47a1e01985d43a90c1995527b9cb071 artifacts/acceptance/11f/README.md
+187 d4f27d2df53e40703951509c3175024b737df696f45054327e540a75ee455344 /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/audit.py
+ 18 e36c17e1a5c812ae4b8be43e4b802a63f98162c7ab7bc0bfa7aa89c4b098bfd4 /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/check_cli.py
+  3 b65c191eed5d6c9c75451f0c4e5b30938a57997067535f07e5d9ffcd19ae56b1 /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/cli/test_local_feedback.py
+ 87 aa75425cf861e2a007702ea860eb0dcdd068e501197c73556aeeb5f82cd4cf5f /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/replay/bench.py
+ 16 6ca3eff76e117c5bd8d491ba8c526a2317fe821d41235230d98bcb6f07d6f974 /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/replay/check-files.py
+ 21 5b12f862c8fa32e1fd1b24bb6f318a6aef02c953fe0adbb96b55fa01f8a70900 /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/replay/check.sh
+ 29 eacd2c0583ed260d8a390fd2b69a902232ace4220b0f66cf4dca463e4ca65f5c /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/replay/check_red.py
+ 49 f4c6572a7383ab2e7ab6b90a7990cbf6b8579ff124f08f0d24f6962a941ec20b /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/replay/cli.py
+ 27 79b6fd085caca97d4b50ea5ba8470674921a5a0548d7cc6754123fdeffbfa486 /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/replay/collect.py
+ 30 0ff41add19076894678ec48952d2eb80e6026ed3292a4424847231ca4c8e0a43 /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/replay/commands.py
+ 10 aa4c4ee8862c01401c1e340e02809076116498037fb10a847824da782d5056c7 /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/replay/endcheck.sh
+ 20 71136129e4dfe94ee2e7f7b4931eb00d6d201eec7532c5d7dc27c4c6249d2ec9 /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/replay/final.sh
+ 12 fb390580ba76ee0884f94c150c94500b6d414c4bd4f4d515e913f1d21e62aa6a /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/replay/freeze.sh
+ 58 661ddc7f87be87f9ac200324e26f1e1630ee2b1d328cd3882709347ed735e595 /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/replay/guard.py
+ 46 6471f977d6e301b46c533752c78199f241bde8568253cd4f8f66c20396fdf93b /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/replay/prepare.py
+  6 479e3556eb8b89ae5462f33e54f7ac2f601403920222785a5c5bd1871067fe93 /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/replay/sample.sh
+ 22 851ac2bb159ed23d105d5f525ba0c30a7013248427ad9d7f09f9ca22269e947a /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/replay/setup.sh
+ 71 a96dd63fa75d50fa1421ce5dde43c7455a160554b8590372440c6576cbee3fb2 /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/replay/verify_c.py
+ 46 81d61e5427397ea50abc1b2116d7426b8f3afb723189623169c61304221cc035 /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/tdd/preflight/prepare.py
+142 f532f1ac50a87043afa328d176fe7cdcc52e0377b70a98730aed072462cccaaf /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/tdd/red-tests/test_command.py
+265 305baf8a86c10058d989fc09842a6552f4d44e23b21ce27e7d312916c5a06a69 /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/tdd/red-tests/test_feedback.py
+347 72e97593864f7fee8979d96304a572df9a6d7c6465f56a99163f63030a7cd07a /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/tdd/red-tests/test_rework.py
+270 9780d8bbd2417fdde96e6cd70718170cae704a4a532870ac3232d0d932a736dd /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/proof/tdd/red-tests/test_selection.py

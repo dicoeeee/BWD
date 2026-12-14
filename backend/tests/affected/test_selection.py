@@ -190,7 +190,11 @@ def test_mixed_full_precedes_subset(repo: Path, path: str) -> None:
     put(path, "# change")
     put(TESTS + "test_direct.py", "def test_one(): pass")
     result = pick(repo)
-    assert result.ids == IDS and any(path in cause for cause in result.fallback)
+    if path in ("unknown", "fixtures/skill/README.md"):
+        assert not result.fallback and path in str(result.warnings)
+        assert result.ids == [DIRECT]
+    else:
+        assert result.ids == IDS and any(path in cause for cause in result.fallback)
 
 
 @pytest.mark.parametrize("kind", ["parse", "empty", "deleted", "dynamic"])
@@ -207,7 +211,7 @@ def test_unknown_or_empty_never_succeeds_silently(repo: Path, kind: str) -> None
     else:
         put(orphan, "def (:" if kind == "parse" else "def not_called(): pass")
     result = pick(repo)
-    assert result.fallback and result.ids == IDS
+    assert result.warnings and not result.fallback
 
 
 def test_module_reexport_also_used_locally(repo: Path) -> None:
@@ -222,7 +226,9 @@ def test_dynamic_import_alias(repo: Path) -> None:
     put(CORE, "from importlib import import_module as load\n" + START)
     snapshot()
     put(CORE, Path(CORE).read_text().replace("return 1", "return load(key).run()"))
-    assert pick(repo).ids == IDS
+    plan = pick(repo)
+    assert {DIRECT, OTHER, CHAIN} <= set(plan.ids)
+    assert "dynamic import" in str(plan.warnings) and not plan.fallback
 
 
 def test_merge_base_of_divergent_branches(repo: Path) -> None:

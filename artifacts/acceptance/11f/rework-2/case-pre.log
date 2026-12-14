@@ -1,0 +1,85 @@
+true
+backend/tests/kernel/test_digests.py
+backend/tests/kernel/test_enums.py
+backend/tests/kernel/test_shared_types.py
+test_Digests.py
+test_enums.py
+test_shared_types.py
+16777234:104163370 backend/tests/kernel/test_digests.py
+16777234:104163370 backend/tests/kernel/test_Digests.py
+M	backend/tests/kernel/test_digests.py
+diff --git a/backend/tests/kernel/test_digests.py b/backend/tests/kernel/test_digests.py
+index 4f18a0a..f5a1f8a 100644
+--- a/backend/tests/kernel/test_digests.py
++++ b/backend/tests/kernel/test_digests.py
+@@ -122,3 +122,7 @@ def test_valid_scope(scope: str) -> None:
+ def test_scope_fails_closed(scope: str | None) -> None:
+     with pytest.raises(ValueError):
+         validate_access_scope(scope)
++
++@pytest.mark.parametrize("value", [1, 2], ids=["first::one", "two"])
++def test_case_rename(value):
++    assert value < 0
+cd backend && exec uv run --locked python -B tests/run_affected.py
+test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r2/pre/.local_runtime/affected/run-9085r5dj/report.json
+baseline=259ee032ba27328e579dfc5959a5d3d9908d44cf changed=1
+collect exit=0 wall=2.71s
+WARNING EMPTY_SELECTION backend/tests/kernel/test_digests.py
+test-affected subset selected=40/1239 {'P0': 0, 'P1': 40, 'P2': 0, 'P3': 0} history=loaded estimate=20.05s budget=90s over=None retry=0
+collected=40 workers=6 history=1201
+w6 exit=0 wall=3.92s
+w5 exit=0 wall=3.97s
+w3 exit=0 wall=4.48s
+w4 exit=0 wall=4.53s
+w2 exit=0 wall=6.09s
+w1 exit=0 wall=7.60s
+test-affected: 40 passed, 0 skipped, 0 warnings
+3.97s tests/integration/test_anti_01.py
+2.33s tests/integration/test_anti_03.py
+0.76s tests/contracts/test_health.py
+0.70s tests/integration/test_anti_02.py
+0.09s tests/contracts/test_bootstrap.py
+0.02s tests/contracts/test_auth.py
+Subset only. Full acceptance still required: make test-parallel
+PASSED wall=11.47s
+real 11.54
+user 27.93
+sys 3.08
+E   assert 2 < 0
+=========================== short test summary info ============================
+FAILED tests/kernel/test_Digests.py::test_case_rename[first::one] - assert 1 < 0
+FAILED tests/kernel/test_Digests.py::test_case_rename[two] - assert 2 < 0
+========================= 2 failed, 29 passed in 0.17s =========================
+make: *** [test] Error 1
+['backend/tests/kernel/test_digests.py'] collected 31 P0 0 executed 0
+tests/kernel/test_Digests.py::test_tree_order_bytes_modes_and_exclusions priority None outcome None
+tests/kernel/test_Digests.py::test_tracked_subtree_ignores_untracked_files priority None outcome None
+tests/kernel/test_Digests.py::test_no_symlink_escape priority None outcome None
+tests/kernel/test_Digests.py::test_untracked_package_inside_checkout priority None outcome None
+tests/kernel/test_Digests.py::test_lineage_priority priority None outcome None
+tests/kernel/test_Digests.py::test_anchor_prefix_is_never_a_product_repo[pat] priority None outcome None
+tests/kernel/test_Digests.py::test_anchor_prefix_is_never_a_product_repo[vocab] priority None outcome None
+tests/kernel/test_Digests.py::test_anchor_prefix_is_never_a_product_repo[shared] priority None outcome None
+tests/kernel/test_Digests.py::test_qualified_node_refs priority None outcome None
+tests/kernel/test_Digests.py::test_invalid_node_ref[] priority None outcome None
+tests/kernel/test_Digests.py::test_invalid_node_ref[CASE-01] priority None outcome None
+tests/kernel/test_Digests.py::test_invalid_node_ref[:id] priority None outcome None
+tests/kernel/test_Digests.py::test_invalid_node_ref[shared:] priority None outcome None
+tests/kernel/test_Digests.py::test_invalid_node_ref[ :id] priority None outcome None
+tests/kernel/test_Digests.py::test_valid_scope[internal-public] priority None outcome None
+tests/kernel/test_Digests.py::test_valid_scope[product:alpha] priority None outcome None
+tests/kernel/test_Digests.py::test_valid_scope[project:beta/shop-2] priority None outcome None
+tests/kernel/test_Digests.py::test_scope_fails_closed[None] priority None outcome None
+tests/kernel/test_Digests.py::test_scope_fails_closed[] priority None outcome None
+tests/kernel/test_Digests.py::test_scope_fails_closed[public] priority None outcome None
+tests/kernel/test_Digests.py::test_scope_fails_closed[product:] priority None outcome None
+tests/kernel/test_Digests.py::test_scope_fails_closed[product:a/b] priority None outcome None
+tests/kernel/test_Digests.py::test_scope_fails_closed[project:a] priority None outcome None
+tests/kernel/test_Digests.py::test_scope_fails_closed[project:/b] priority None outcome None
+tests/kernel/test_Digests.py::test_scope_fails_closed[project:a/] priority None outcome None
+tests/kernel/test_Digests.py::test_scope_fails_closed[project:a/b/c] priority None outcome None
+tests/kernel/test_Digests.py::test_scope_fails_closed[project:a/b:c] priority None outcome None
+tests/kernel/test_Digests.py::test_scope_fails_closed[product:*] priority None outcome None
+tests/kernel/test_Digests.py::test_scope_fails_closed[product:a\n] priority None outcome None
+tests/kernel/test_Digests.py::test_case_rename[first::one] priority None outcome None
+tests/kernel/test_Digests.py::test_case_rename[two] priority None outcome None

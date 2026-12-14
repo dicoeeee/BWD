@@ -1,0 +1,39 @@
+main 259ee032ba27328e579dfc5959a5d3d9908d44cf (index clean)
+git status --porcelain=v1 -uall, then mode and SHA-256 of tracked and non-ignored untracked files
+red status before=after 112cb42c3145fa3659ee1ababc75e10e2b7a3078fd569a95bb6c0d2be6384241 files before=after 25f446589ba8584c2cd84bab95f4a917e7a78c0d5ae8f56b0459c0bba620101a
+focused status before=after e680e6feb7376513ccc3610294bc714a259770c4c932c73966a43090f8b90061 files before=after b442eaf3ca1c7e339bd36b11bd31226ad1ada47e7b72e53d4111419b634672c5
+arch-dev status before=after e680e6feb7376513ccc3610294bc714a259770c4c932c73966a43090f8b90061 files before=after 18ec8545caf6c93d1c1186ea719dd28c796108d884cc96d2ac7ea081531881bb
+targeted status before=after e680e6feb7376513ccc3610294bc714a259770c4c932c73966a43090f8b90061 files before=after 18ec8545caf6c93d1c1186ea719dd28c796108d884cc96d2ac7ea081531881bb
+serial status before=after e680e6feb7376513ccc3610294bc714a259770c4c932c73966a43090f8b90061 files before=after 18ec8545caf6c93d1c1186ea719dd28c796108d884cc96d2ac7ea081531881bb
+full status before=after e680e6feb7376513ccc3610294bc714a259770c4c932c73966a43090f8b90061 files before=after 18ec8545caf6c93d1c1186ea719dd28c796108d884cc96d2ac7ea081531881bb
+Pre-existing untracked paths 155 unchanged (mode + bytes), aggregate SHA-256 81fac765a75b1cc046dc6708fd15495690654fb5e048f884d20ea5e6e988bc95
+Only rework sources, documentation, tracker and acceptance/11f/rework-1 differ. No changes to index or HEAD.
+11f originals 20 unchanged
+Rework delta (excluding evidence)
+backend/tests/affected/changes.py
+backend/tests/affected/command.py
+backend/tests/affected/results.py
+backend/tests/affected/rules.py
+backend/tests/affected/selection.py
+backend/tests/affected/test_round1.py
+backend/tests/parallel_worker.py
+docs/test-affected.md
+tasks/11f-fast-development-feedback-loop.md
+tasks/STATUS.md
+Before first red only backend/tests/affected/test_round1.py changed b3a622ba8bd50c49cef7f77885280be091a453bebcdeb3576f208be3a79869f4
+Same runner and tests in all seven copies and checked commands
+A01 before=after git status + diff + history d63cb466f2944af31a6a3658035da09b9c610c4d5733140c92688496dd340662 M backend/src/bwd/domains/collector/_internal/report.py
+A02 before=after git status + diff + history d63cb466f2944af31a6a3658035da09b9c610c4d5733140c92688496dd340662 M backend/src/bwd/domains/collector/_internal/ingest.py
+A03 before=after git status + diff + history d63cb466f2944af31a6a3658035da09b9c610c4d5733140c92688496dd340662 M backend/src/bwd/domains/kb/_internal/graph_query.py
+A04 before=after git status + diff + history d63cb466f2944af31a6a3658035da09b9c610c4d5733140c92688496dd340662 M backend/src/bwd/domains/kb/_internal/search.py
+A05 before=after git status + diff + history d63cb466f2944af31a6a3658035da09b9c610c4d5733140c92688496dd340662 M backend/src/bwd/domains/evaluation/_internal/output_spec_validator.py
+A06 before=after git status + diff + history d63cb466f2944af31a6a3658035da09b9c610c4d5733140c92688496dd340662 M backend/src/bwd/domains/evaluation/_internal/archive.py
+A07 before=after git status + diff + history d63cb466f2944af31a6a3658035da09b9c610c4d5733140c92688496dd340662 M backend/src/bwd/domains/evaluation/_internal/batches.py
+A08 before=after git status + diff + history d63cb466f2944af31a6a3658035da09b9c610c4d5733140c92688496dd340662 M backend/src/bwd/domains/workbench/facade.py
+A09 before=after git status + diff + history d63cb466f2944af31a6a3658035da09b9c610c4d5733140c92688496dd340662 M backend/src/bwd/domains/workbench/facade.py
+A10 before=after git status + diff + history d63cb466f2944af31a6a3658035da09b9c610c4d5733140c92688496dd340662 M backend/src/bwd/domains/workbench/_internal/weekly.py
+B01 before=after git status + diff + history d63cb466f2944af31a6a3658035da09b9c610c4d5733140c92688496dd340662 M backend/src/bwd/domains/kb/_internal/budget.py
+B02 before=after git status + diff + history d63cb466f2944af31a6a3658035da09b9c610c4d5733140c92688496dd340662 M backend/src/bwd/domains/collector/_internal/ingest.py
+B03 before=after git status + diff + history d63cb466f2944af31a6a3658035da09b9c610c4d5733140c92688496dd340662 M backend/src/bwd/domains/evaluation/_internal/archive.py
+B04 before=after git status + diff + history d63cb466f2944af31a6a3658035da09b9c610c4d5733140c92688496dd340662 M backend/src/bwd/domains/workbench/_internal/weekly.py
+B05 before=after git status + diff + history d63cb466f2944af31a6a3658035da09b9c610c4d5733140c92688496dd340662 M backend/src/bwd/domains/evaluation/_internal/attempts.py

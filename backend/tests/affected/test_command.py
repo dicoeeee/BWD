@@ -27,6 +27,7 @@ def project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     put(CORE, START)
     put(TESTS + "test_live.py", "def test_a(): pass\n")
     put(TESTS + "test_peer.py", "def test_b(): pass\n")
+    put(TESTS + "contracts/test_health.py", "def test_core(): pass\n")
     put(API + "registered.py", "from bwd.core import one\n" + ROUTE)
     put(WORKER, TASK)
     snapshot()
@@ -94,10 +95,15 @@ def test_full_fallback(
         put("../" + CORE, START.replace("1", "4"))
     else:
         put("../fixtures/sample.md", "input")
+    put("tests/test_peer.py", "def test_b(): assert True")
     report = invoke(project, stale=case == "stale")
     output = capsys.readouterr().out
-    assert report["mode"] == "full" and report["selected"] == report["executed"] == 2
-    cause = str(report["fallback"])
+    assert report["mode"] == "subset" and not report["fallback"]
+    assert report["outcomes"]["tests/test_peer.py::test_b"] == "passed"
+    assert report["outcomes"]["tests/contracts/test_health.py::test_core"] == "passed"
+    if case in {"impact", "removed", "stale"}:
+        assert report["outcomes"][TARGET + "::test_a"] == "passed"
+    cause = str(report["warnings"])
     if case != "markdown":
         key = "INVALID_MAPPING_TARGET" if case == "stale" else "UNMAPPED_ENTRYPOINT"
         assert key in cause and key in output

@@ -1,0 +1,4 @@
+before ['test', 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/contracts/test_api_errors.py'] 0 b''
+after ['test', 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/contracts/test_api_errors.py'] 2 b' M backend/src/bwd/apps/api/main.py\n?? scripts/unrelated_broken.py\n'
+affected ['test-affected'] 2 b' M backend/src/bwd/apps/api/main.py\n?? scripts/unrelated_broken.py\n'
+P1 10 actual 528 ['tests/contracts/test_api_errors.py::test_openapi_describes_error_envelope_and_request_header'] ['ANALYSIS_FAILED current scripts/unrelated_broken.py SyntaxError: invalid syntax (unrelated_broken.py, line 1)', 'EMPTY_SELECTION scripts/unrelated_broken.py', 'ROOT_FIXTURES backend/tests/conftest.py']

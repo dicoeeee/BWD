@@ -2,7 +2,7 @@
 
 - **Milestone**: M4 · 工程效率，排在 [11e](./11e-incremental-backend-tests.md) 与 [12](./12-release-orchestrator-and-live-observation.md) 之间
 - **Blocked by**: [11e 增量测试基础能力](./11e-incremental-backend-tests.md)。仅在 11e 三方签收且 [STATUS.md](./STATUS.md) 标记为 `done` 后开工。
-- **Status**: `ready-for-agent`
+- **Status**: `done`
 - **Context to Read**: [AGENTS.md §5.1](../AGENTS.md)、[Makefile](../Makefile)、[当前使用说明](../docs/test-affected.md)、[11e 返工记录](../artifacts/acceptance/11e/rework-1/README.md)、[选例器](../backend/tests/affected/selection.py)、[业务映射](../backend/tests/affected/rules.py)、[11d 调度器](../backend/tests/parallel_runner/schedule.py)
 
 ## 目标与边界
@@ -94,11 +94,11 @@
 
 ### C. 必跑与执行保障
 
-- [ ] 先写失败测试。覆盖未跟踪参数化用例、改名、混合差异、分支基线、重复命中、无历史、必跑项超预算和可选项取舍。
-- [ ] 实跑失败、无改动、改动其他模块、复测通过的连续过程，核对失败记录的保留、复测与清除。覆盖失效 ID、分支切换及同分支同提交的两个独立副本。
-- [ ] 在隔离仓库中依次切换 `main`、同提交的 detached HEAD、另一提交的 detached HEAD 并切回。分别让不同节点实际失败，验证失败复测只读取当前键，切回后原记录仍在，状态文件不出现在 Git 变更中。
-- [ ] 分别验证间接经过根夹具、未映射入口、失效目标时的告警和实际选例。直接修改全局设施时仍须全量回退。用微型隔离仓库覆盖未知改动、无可用测试、收集失败、worker 异常和清理失败。
-- [ ] 运行前后核对 Git 状态、用户已有改动及全量耗时文件。所有实验在隔离副本中进行，临时材料放入 `.local_runtime/`。
+- [x] 先写失败测试。覆盖未跟踪参数化用例、改名、混合差异、分支基线、重复命中、无历史、必跑项超预算和可选项取舍。
+- [x] 实跑失败、无改动、改动其他模块、复测通过的连续过程，核对失败记录的保留、复测与清除。覆盖失效 ID、分支切换及同分支同提交的两个独立副本。
+- [x] 在隔离仓库中依次切换 `main`、同提交的 detached HEAD、另一提交的 detached HEAD 并切回。分别让不同节点实际失败，验证失败复测只读取当前键，切回后原记录仍在，状态文件不出现在 Git 变更中。
+- [x] 分别验证间接经过根夹具、未映射入口、失效目标时的告警和实际选例。直接修改全局设施时仍须全量回退。用微型隔离仓库覆盖未知改动、无可用测试、收集失败、worker 异常和清理失败。
+- [x] 运行前后核对 Git 状态、用户已有改动及全量耗时文件。所有实验在隔离副本中进行，临时材料放入 `.local_runtime/`。
 
 ## 交付件与签收
 
@@ -110,3 +110,31 @@
    - 红绿测试日志、11e 冲突断言调整说明、失败复测与分支键及副本隔离证据、异常退出证据、`worktree.log`、`source-lines.log`、`protected-zero-diff.log`，以及架构检查和最终全量记录。
 4. **最终门禁**。通过 `make arch-check` 和 [AGENTS.md §5.1](../AGENTS.md) 规定的全量验收。默认在最终代码上执行一次 `make test-parallel`。同一状态和目的下已有符合 §5.1 的成功全量回退可复用。子集和空跑均不具备签收资格。涉及并行运行器、共享夹具或资源隔离时补做串并行对照。无需例行重复冷、热跑。
 5. 完成后同步本票和 [STATUS.md](./STATUS.md) 为 `in_review`，记录准确命令、结果及证据路径，等待三方签收。禁止自行标为 `done` 或启动 12。
+
+## 2026-12-14 本地验收交接
+
+基线为 `main@259ee03`。改动限于 `backend/tests/affected/` 中的选例、规则、预算、本地失败记录、报告和测试，以及使用说明、验收材料和本票状态。保留 11e 全部 1,201 个测试 ID，新增 21 项。受保护路径及 11e 原始证据零差异。
+
+- [表 A](../artifacts/acceptance/11f/latency.tsv) 10 次 `/usr/bin/time -p make test-affected` 均通过预定节点，外层 real 第 9 项 59.00 秒，实际全量 0/10。[表 B](../artifacts/acceptance/11f/regressions.tsv) 5 个独立缺陷全部由通用模块映射在首次增量子集检出。B02 至 B05 回放实际超过规划时间，未中断已选节点。
+- [C 节明细](../artifacts/acceptance/11f/c-runs.tsv)及[正式入口复测](../artifacts/acceptance/11f/cli.log)合计变更测试 53/53、失败复测 8/8。A、B、C 和 CLI 正常完成的已选节点合计 9,272/9,272，11 次异常注入均非零退出。空跑按零执行核算。
+- `d=$PWD/.local_runtime/11f`。专项 `make test PYTEST_ARGS="-svv --tb=short -p no:cacheprovider --basetemp=$d/targeted-tmp tests/affected tests/parallel_runner"` 135 passed。`make arch-check` 通过。最终一次默认 `make test-parallel` 外层 553.29 秒，1,221 passed、1 skipped、0 warnings，1,222 项逐例一致且资源清理完成。唯一跳过是未开启 `BWD_RUN_LIVE_ICODE_SMOKE=1` 的可选实机烟测。
+- [验收报告](../artifacts/acceptance/11f/README.md)、[命令](../artifacts/acceptance/11f/commands.log)、[改动文件](../artifacts/acceptance/11f/files.txt)、[原始记录与复核脚本](../artifacts/acceptance/11f/evidence.zip)。待三方签收，未提交 Git，未启动后续工单。
+
+## 2026-12-14 第 1 轮返工交接
+
+基于 `main@259ee03` 的原工作区修复 4 项 P1，仍为 `in_review`。完整路径按 NFC 比较并保留 pytest 原始 ID。明确映射的契约提前选中，基线和当前源码分别隔离坏文件。worker 逐阶段同步落盘，汇总时交叉核对执行阶段及报告，崩溃后恢复已确认失败，异常运行不清除历史失败。
+
+- [专项结果](../artifacts/acceptance/11f/rework-1/targeted.log)共 150 passed。新增 15 项对照在旧实现上有 12 项失败。真实 API 与坏脚本混合变更仍完整执行 10 项 P1 错误契约并暴露回归。
+- [表 A](../artifacts/acceptance/11f/rework-1/latency.tsv) 10 场景 `/usr/bin/time -p make test-affected` P90 58.06 秒，0/10 全量回退。[表 B](../artifacts/acceptance/11f/rework-1/regressions.tsv) 5/5 由首次增量子集检出。原口径变更执行 53/53、失败复测 8/8、完整性 9,272/9,272，加上返工新增场景后为 91/91、21/21、9,865/9,865。
+- `make arch-check` 通过。设置 `d=$PWD/.local_runtime/11f-r1` 后，`make test PYTEST_ARGS="-vv -rs --durations=0 --durations-min=0 -p no:cacheprovider --basetemp=$d/serial-tmp"` 与 `make test-parallel` 分别用时 1486.47、325.61 秒，均 1,236 passed、1 skipped、0 warnings，唯一跳过为可选 live iCode 烟测。[1,237 个节点及每轮 3,710 个阶段逐项一致](../artifacts/acceptance/11f/rework-1/node-parity.tsv)。
+- [返工报告](../artifacts/acceptance/11f/rework-1/README.md) · [命令与退出码](../artifacts/acceptance/11f/rework-1/commands.log) · [改动清单](../artifacts/acceptance/11f/rework-1/files.txt) · [原始证据和离线核验](../artifacts/acceptance/11f/rework-1/evidence.zip)。保护路径及 11e、11f 原始证据未改动，未提交 Git，未启动后续任务。
+
+## 2026-12-14 第 2 轮收尾返工交接
+
+在第一轮未提交工作区上收尾，基线 `main@259ee03`，保持 `in_review`。变更限于选例器、共用目标解析、12 项回归、增量说明、本票和状态表及[本轮验收包](../artifacts/acceptance/11f/rework-2/README.md)。
+
+- P1-05 在 macOS 真实复现。大小写改名并修改内容后，改名前后路径指向同一文件。按文件系统身份核对拼写后，变更节点从 [0/31](../artifacts/acceptance/11f/rework-2/case-pre.log) 恢复至 [31/31 P0](../artifacts/acceptance/11f/rework-2/case-post.log)，两个故意失败变体都以原始 ID 记录。
+- P1-06 统一 RULES、OWNERS、CONTRACTS 的逐项解析和失效告警。[真实 Collector 改名](../artifacts/acceptance/11f/rework-2/mapping.log)保留其他必跑项和冒烟，未触发全量。[正式红灯](../artifacts/acceptance/11f/rework-2/red.log) 11 失败、1 通过。[聚焦绿灯](../artifacts/acceptance/11f/rework-2/focused.log) 27 通过，含第 1 轮全部 15 项。
+- [表 A](../artifacts/acceptance/11f/rework-2/latency.tsv) 10 次 `/usr/bin/time -p make test-affected` P90 53.04 秒，0/10 全量。[表 B](../artifacts/acceptance/11f/rework-2/regressions.tsv) 5/5 首次子集检出。含两轮对照的变更执行 135/135、未解决失败复测 21/21、执行完整性 10,667/10,667。六项均为本轮实测。
+- `d=$PWD/.local_runtime/11f-r2`。运行 `make test PYTEST_ARGS="-svv --tb=short -p no:cacheprovider --basetemp=$d/targeted-tmp tests/affected tests/parallel_runner"` 162 passed。`make arch-check` 通过。共享执行与隔离未变，按 §5.1 仅执行一次 `make test-parallel`，281.86 秒，1,248 passed、1 skipped、0 warnings。唯一跳过为未设置 `BWD_RUN_LIVE_ICODE_SMOKE=1` 的可选实机烟测。1,249 节点逐例一致，清理完成。
+- [命令](../artifacts/acceptance/11f/rework-2/commands.log) · [改动清单](../artifacts/acceptance/11f/rework-2/files.txt) · [核验](../artifacts/acceptance/11f/rework-2/audit.log) · [原始记录](../artifacts/acceptance/11f/rework-2/evidence.zip)。保护路径和前轮证据均未改动，未提交 Git，等待三方最终签收。

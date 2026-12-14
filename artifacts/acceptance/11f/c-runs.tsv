@@ -1,0 +1,36 @@
+id	scenario	copy	key	status	mode	selected	setup	changed	retry	resolved	missing	fall_back_or_warning	classification
+C01	test_mixed_rename_untracked_br0	a	refs/heads/main	PASSED	subset	10	10	9	0	0	0	[]	complete
+C02	test_fail_clean_skip_collectio0	a	refs/heads/main	FAILED	subset	4	4	4	0	0	0	[]	complete
+C03	test_fail_clean_skip_collectio0	a	refs/heads/main	NO_APPLICABLE_CHANGES	none	0	0	0	0	0	0	[]	empty
+C04	test_fail_clean_skip_collectio0	a	refs/heads/main	NO_APPLICABLE_CHANGES	none	0	0	0	0	0	0	[]	empty
+C05	test_fail_clean_skip_collectio0	a	refs/heads/main	FAILED	none	0	0	0	0	0	0	[]	fault
+C06	test_fail_clean_skip_collectio0	a	refs/heads/main	FAILED	subset	2	2	0	0	0	0	[]	fault
+C07	test_fail_clean_skip_collectio0	a	refs/heads/main	FAILED	subset	2	2	1	1	0	0	[]	complete
+C08	test_fail_clean_skip_collectio0	a	refs/heads/main	PASSED	subset	2	2	1	1	1	0	[]	complete
+C09	test_branch_keys_and_clone0	a	refs/heads/main	FAILED	subset	4	4	4	0	0	0	[]	complete
+C10	test_branch_keys_and_clone0	a	detached:1490a8290702534cae1bf95f53e11e60fd3d126e	FAILED	subset	4	4	4	0	0	0	[]	complete
+C11	test_branch_keys_and_clone0	a	detached:27d36da249aa5a705ca97778d2373ae7aba9af46	FAILED	subset	4	4	4	0	0	0	[]	complete
+C12	test_branch_keys_and_clone0	a	refs/heads/topic	FAILED	subset	4	4	4	0	0	0	[]	complete
+C13	test_branch_keys_and_clone0	b	refs/heads/main	PASSED	subset	1	1	1	0	0	0	[]	complete
+C14	test_branch_keys_and_clone0	a	refs/heads/topic	PASSED	subset	2	2	1	1	1	0	[]	complete
+C15	test_branch_keys_and_clone0	a	detached:27d36da249aa5a705ca97778d2373ae7aba9af46	PASSED	subset	2	2	1	1	1	0	[]	complete
+C16	test_branch_keys_and_clone0	a	detached:1490a8290702534cae1bf95f53e11e60fd3d126e	PASSED	subset	2	2	1	1	1	0	[]	complete
+C17	test_branch_keys_and_clone0	a	refs/heads/main	PASSED	subset	2	2	1	1	1	0	[]	complete
+C18	test_missing_and_interrupted0	a	refs/heads/main	FAILED	subset	4	4	4	0	0	0	[]	complete
+C19	test_missing_and_interrupted0	a	refs/heads/main	FAILED	subset	5	5	0	0	0	0	[]	fault
+C20	test_missing_and_interrupted0	a	refs/heads/main	PASSED	subset	5	5	5	0	0	1	[]	complete
+C21	test_scoped_warning_or_high_ri0	a	refs/heads/main	PASSED	subset	3	3	1	0	0	0	['UNKNOWN_IMPACT fixtures/budget.md']	complete
+C22	test_scoped_warning_or_high_ri1	a	refs/heads/main	PASSED	subset	3	3	1	0	0	0	['EMPTY_SELECTION backend/src/bwd/apps/api/new.py', 'UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/new.py POST /x']	complete
+C23	test_scoped_warning_or_high_ri2	a	refs/heads/main	PASSED	subset	3	3	1	0	0	0	['INVALID_MAPPING_TARGET backend/src/bwd/core.py DI test -> tests/missing.py']	complete
+C24	test_scoped_warning_or_high_ri3	a	refs/heads/main	PASSED	subset	3	3	1	0	0	0	['ROOT_FIXTURES backend/tests/conftest.py']	complete
+C25	test_scoped_warning_or_high_ri4	a	refs/heads/main	PASSED	full	8	8	1	0	0	0	['GLOBAL_CHANGE backend/src/bwd/kernel/settings.py', 'GLOBAL_CHANGE backend/tests/conftest.py']	complete
+C26	test_scoped_warning_or_high_ri5	a	refs/heads/main	PASSED	full	8	8	0	0	0	0	['GIT_BASELINE fatal: Needed a single revision\n']	complete
+C27	test_abnormal_exit_no_match_0	a	refs/heads/main	FAILED	subset	0	0	0	0	0	0	['UNKNOWN_IMPACT unknown']	fault
+C28	test_abnormal_exit_empty_0	a	refs/heads/main	FAILED	none	0	0	0	0	0	0	[]	fault
+C29	test_abnormal_exit_crash_0	a	refs/heads/main	FAILED	subset	2	1	0	0	0	0	[]	fault
+C30	test_abnormal_exit_cleanup_0	a	refs/heads/main	FAILED	subset	1	1	0	0	0	0	[]	fault
+C31	test_abnormal_exit_collection_0	a	refs/heads/main	FAILED	none	0	0	0	0	0	0	[]	fault
+C32	test_budget_never_interrupts_m0	a	refs/heads/main	PASSED	subset	2	2	1	0	0	0	[]	complete
+C33	test_worker_corruption_is_not_0	a	refs/heads/main	FAILED	subset	1	0	0	0	0	0	[]	fault
+C34	test_worker_corruption_is_not_1	a	refs/heads/main	FAILED	subset	1	2	0	0	0	0	[]	fault
+C35	test_worker_corruption_is_not_2	a	refs/heads/main	FAILED	subset	1	1	0	0	0	0	[]	fault

@@ -1,0 +1,83 @@
+BWD 11f rework 1 · main@259ee032ba27328e579dfc5959a5d3d9908d44cf · no commit
+The commands below describe the recorded runs. Use audit.py, parity.py, check_cli.py,
+check_round1.py, check_api.py after extracting evidence.zip to validate them offline.
+Reproduction scripts under replay/ assume an unused scratch directory under .local_runtime.
+The original scratch directory contains evidence and should not be reused.
+
+d=$PWD/.local_runtime/11f-r1
+unset PYTEST_ARGS PYTEST_ADDOPTS PYTEST_PLUGINS PYTHONWARNINGS BASE_REF TEST_WORKERS
+git status --porcelain=v1 -uall
+git rev-parse HEAD
+docker --context colima-bwd-ticket-01 compose ps
+backend/.venv/bin/python -B "$d/check-files.py" > "$d/original.files"
+cp .local_runtime/parallel/times.json "$d/workspace-timings.json"
+# Use the original frozen full-run measurements as input to both A and B.
+cp .local_runtime/11f/history.json "$d/history.json"
+
+# For each row below, sh "$d/check.sh" label <args...> captures status before and after,
+# mode + hashes of all non-ignored files, and /usr/bin/time -p make <args...>.
+# The basetemp, TMPDIR and evidence directories are all under .local_runtime.
+red  <test> <PYTEST_ARGS=-svv --tb=short -p no:cacheprovider --basetemp=/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/red-tmp tests/affected/test_round1.py> exit=2
+focused  <test> <PYTEST_ARGS=-svv --tb=short -p no:cacheprovider --basetemp=/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/focused-tmp tests/affected/test_round1.py> exit=2
+arch-dev  <arch-check> exit=0
+targeted  <test> <PYTEST_ARGS=-svv --tb=short -p no:cacheprovider --basetemp=/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/targeted-tmp tests/affected tests/parallel_runner> exit=0
+serial  <test> <PYTEST_ARGS=-vv -rs --durations=0 --durations-min=0 -p no:cacheprovider --basetemp=/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/serial-tmp> exit=0
+full  <test-parallel> exit=0
+
+# Initial red introduced only test_round1.py. The first focused run identified
+# a missing staged baseline file in two fixture variants. After correcting the
+# test setup, the final tests ran against a separate copy of the original implementation.
+# old was built from git archive 259ee03 plus the pre-rework affected and worker files.
+(cd "$d/old" && UV_CACHE_DIR="$d/../uv-cache" UV_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 make test PYTEST_ARGS="-svv --tb=short -p no:cacheprovider --basetemp=$d/repro-tmp tests/affected/test_round1.py")
+# Expected exit 2. The two baseline variants and the final fixture source are in tdd/.
+
+bash "$d/freeze.sh"
+# Isolated clones use --no-hardlinks, no remote, and git replace on a tree only.
+# Input patches and expected IDs compared with original 11f by diff -qr.
+# All 7 copies run make test PYTEST_ARGS='--collect-only -p no:cacheprovider'.
+sh "$d/sequence.sh"
+# The following are the actual recorded subcommands from the A/B copies.
+A01 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A02 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A03 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A04 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A05 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A06 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A07 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A08 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A09 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A10 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+B01 before TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/kb/test_tool_budget.py::test_over_deadline_read_rolls_back_usage' [exit 0]
+B01 after TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/kb/test_tool_budget.py::test_over_deadline_read_rolls_back_usage' [exit 2]
+B01 affected TZ=UTC /usr/bin/time -p make test-affected [exit 2]
+B02 before TZ=Pacific/Honolulu make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_collector.py::test_rework1_naive_execution_time_is_utc_for_binding_and_storage' [exit 0]
+B02 after TZ=Pacific/Honolulu make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_collector.py::test_rework1_naive_execution_time_is_utc_for_binding_and_storage' [exit 2]
+B02 affected TZ=Pacific/Honolulu /usr/bin/time -p make test-affected [exit 2]
+B03 before TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_collector.py::test_rework1_same_transaction_retry_reads_only_failed_tail' [exit 0]
+B03 after TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_collector.py::test_rework1_same_transaction_retry_reads_only_failed_tail' [exit 2]
+B03 affected TZ=UTC /usr/bin/time -p make test-affected [exit 2]
+B04 before TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_operations.py::test_rework1_lower_per_skill_cap_preserves_grades_and_priority' [exit 0]
+B04 after TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_operations.py::test_rework1_lower_per_skill_cap_preserves_grades_and_priority' [exit 2]
+B04 affected TZ=UTC /usr/bin/time -p make test-affected [exit 2]
+B05 before TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_snapshot.py::test_rework1_unfrozen_arm_rejects_any_bwd_source' [exit 0]
+B05 after TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_snapshot.py::test_rework1_unfrozen_arm_rejects_any_bwd_source' [exit 2]
+B05 affected TZ=UTC /usr/bin/time -p make test-affected [exit 2]
+
+# After B05, reuse natural B01 state only for CLI recovery in its copy.
+backend/.venv/bin/python -B "$d/cli.py"
+# /usr/bin/time -p make test-affected on clean copy, then with a changed Collector test.
+backend/.venv/bin/python -B "$d/api_probe.py"
+# Two /usr/bin/time -p make test PYTEST_ARGS='-vv --tb=short -p no:cacheprovider tests/contracts/test_api_errors.py'
+# followed by /usr/bin/time -p make test-affected on the same isolated API + bad script diff.
+# The final full serial and parallel commands above run in order after these checks.
+backend/.venv/bin/python -B "$d/verify_c.py"
+backend/.venv/bin/python -B "$d/extract_r1.py"
+backend/.venv/bin/python -B "$d/collect.py" full
+backend/.venv/bin/python -B "$d/guard.py"
+git diff --check 259ee03
+# Offline verification, repeated after extracting the archive.
+python3 -B audit.py
+python3 -B parity.py
+python3 -B check_round1.py
+python3 -B check_api.py
+python3 -B check_cli.py

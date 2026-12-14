@@ -1,0 +1,21 @@
+main 259ee032ba27328e579dfc5959a5d3d9908d44cf
+git diff --exit-code 259ee03 -- <path> + git ls-files --others --exclude-standard -- <path>
+PASS tracked delta=0 untracked=0 backend/src/
+PASS tracked delta=0 untracked=0 contracts/
+PASS tracked delta=0 untracked=0 backend/alembic/
+PASS tracked delta=0 untracked=0 web/
+PASS tracked delta=0 untracked=0 backend/uv.lock
+PASS tracked delta=0 untracked=0 web/pnpm-lock.yaml
+PASS tracked delta=0 untracked=0 artifacts/acceptance/11e/
+PASS tracked delta=0 untracked=0 backend/tests/parallel_runner/
+PASS tracked delta=0 untracked=0 backend/tests/run_parallel.py
+PASS tracked delta=0 untracked=0 backend/tests/conftest.py
+PASS tracked delta=0 untracked=0 Makefile
+PASS parallel_worker.py byte-identical to R1 26e411f92588d79523d52578196406e574e30fc120ba7aa87a81def73d2c8110
+PASS tracked delta=0 untracked=0 *.lock
+PASS tracked delta=0 untracked=0 *lock.yaml
+PASS tracked delta=0 untracked=0 *lock.json
+PASS tracked delta=0 untracked=0 *lock.yml
+git check-ignore -v .gitignore:10:.local_runtime/	.local_runtime/affected/last-failed.json
+git check-ignore -v .gitignore:10:.local_runtime/	.local_runtime/affected/run-example/report.json
+git check-ignore -v .gitignore:10:.local_runtime/	.local_runtime/parallel/times.json

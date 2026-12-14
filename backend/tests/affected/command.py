@@ -1,4 +1,4 @@
-"""Run a current affected inventory through the existing supervisor, without publication."""
+"""Run the budgeted inventory through the existing supervisor without publication."""
 
 import json
 import sys
@@ -9,36 +9,19 @@ from typing import Any
 
 from run_parallel import Supervisor, configure
 
-from .changes import inspect_diff
+from .budget import BUDGET, choose, history
+from .changes import BaselineError, inspect_diff
+from .failures import branch_key, load, record
+from .results import outcomes
 from .rules import RULES, Rules
 from .selection import Selection, select
-
-
-def outcomes(root: Path, data: dict[str, Any]) -> None:
-    # Preserve partial results even if 11d rejects the session or a peer crashes.
-    results = {}
-    for report in sorted(root.glob("w*/report.json")):
-        try:
-            for node, phase, outcome, _, reason in json.loads(report.read_bytes())["phases"]:
-                if phase == "setup":
-                    data["executed"] += 1
-                    results[node] = "incomplete"
-                if outcome == "failed":
-                    results[node] = "failed"
-                elif outcome == "skipped":
-                    results[node] = "skipped"
-                    data["skip_reasons"][node] = reason
-                elif phase == "teardown" and results.get(node) == "incomplete":
-                    results[node] = "passed"
-        except (OSError, ValueError, KeyError, TypeError, RecursionError):
-            continue  # malformed evidence already fails the authoritative reconciliation
-    data["outcomes"] = results
 
 
 def run(ref: str = "", rules: Rules = RULES, *, cli: bool = False) -> int:
     start = monotonic()
     repo = Path.cwd().parent
     base = repo / ".local_runtime/affected"
+    state = base / "last-failed.json"
     base.mkdir(parents=True, exist_ok=True)
     root = Path(tempfile.mkdtemp(dir=base, prefix="run-"))
     report = root / "report.json"
@@ -60,16 +43,32 @@ def run(ref: str = "", rules: Rules = RULES, *, cli: bool = False) -> int:
         changed_symbols={},
         chains=[],
         fallback=[],
+        warnings=[],
         outcomes={},
         skip_reasons={},
+        budget_seconds=BUDGET,
+        estimated_seconds=0,
+        priorities=dict.fromkeys(("P0", "P1", "P2", "P3"), 0),
+        omitted={},
+        branch_key=None,
+        pending=[],
+        retested=[],
+        resolved=[],
+        missing_failed=[],
     )
     try:
         workers = configure(supervisor) if cli else 2
         try:
-            diff = inspect_diff(repo, ref)
+            data["branch_key"] = branch_key(repo)
         except (OSError, ValueError) as exc:
-            data["fallback"] = [f"ANALYSIS_FAILED {exc}"]
+            print(f"WARNING branch unavailable: {exc}")
+        try:
+            diff = inspect_diff(repo, ref)
+        except BaselineError as exc:
+            data["fallback"] = [f"GIT_BASELINE {exc}"]
             diff = None
+        if data["branch_key"]:
+            data["pending"] = load(state).get(data["branch_key"], [])
         if diff:
             data.update(
                 baseline=diff.baseline, changed_paths=diff.paths, excluded_paths=diff.excluded
@@ -86,33 +85,56 @@ def run(ref: str = "", rules: Rules = RULES, *, cli: bool = False) -> int:
         else:
             selection = Selection(fallback=data["fallback"])
             selection.finish(inventory)
+        retry = sorted(set(data["pending"]).intersection(inventory))
+        missing = sorted(set(data["pending"]).difference(inventory))
+        selection.add(retry, "LAST_FAILED", 0)
         mode = "full" if selection.fallback else "subset"
+        weights, source = history(base.parent / "parallel/times.json")
         data.update(
             mode=mode,
-            selected_ids=selection.ids,
             total=len(inventory),
-            selected=len(selection.ids),
-            unselected=len(inventory) - len(selection.ids),
+            history=source,
+            history_entries=len(weights),
             reasons=selection.reasons,
+            priority=selection.priority,
             chains=selection.chains,
             changed_symbols=selection.changed_symbols,
             fallback=selection.fallback,
+            warnings=selection.warnings,
+            retested=retry,
+            missing_failed=missing,
         )
-        for i, cause in enumerate(selection.fallback):
-            if i < 5 or cause.startswith(("INVALID_MAPPING_TARGET", "UNMAPPED_ENTRYPOINT")):
-                print(f"FULL_FALLBACK {cause}", flush=True)
-        if len(selection.fallback) > 5:
-            print(f"{len(selection.fallback)} fallback causes in report")
-        print(f"test-affected {mode} selected={len(selection.ids)}/{len(inventory)}", flush=True)
-        supervisor.run_inventory(root, workers, inventory, selection.ids)
+        data.update(choose(selection, inventory, weights, workers))
+        for cause in selection.fallback:
+            print(f"FULL_FALLBACK {cause}", flush=True)
+        for cause in selection.warnings:
+            print(f"WARNING {cause}", flush=True)
+        if missing:
+            print(f"missing failed IDs: {missing}")
+        print(
+            f"test-affected {mode} selected={data['selected']}/{len(inventory)} "
+            f"{data['priorities']} history={source} estimate={data['estimated_seconds']:.2f}s "
+            f"budget={BUDGET}s over={data['over_budget']} retry={len(retry)}",
+            flush=True,
+        )
+        if not data["selected_ids"]:
+            raise ValueError("NO_RUNNABLE_CANDIDATES for relevant changes")
+        try:
+            supervisor.run_inventory(root, workers, inventory, data["selected_ids"])
+        finally:
+            incomplete = outcomes(root, data, inventory)
+            record(state, data, incomplete or bool(supervisor.interrupt))
+        if incomplete:
+            raise ValueError(str(data["evidence_errors"]))
         data["status"] = "PASSED"
+        if mode == "subset":
+            print("Subset only. Full acceptance still required: make test-parallel")
         return 0
     except Exception as exc:
         data["error"] = f"{type(exc).__name__}: {exc}"
         print(f"test-affected failed: {exc}", file=sys.stderr)
         return 128 + supervisor.interrupt if supervisor.interrupt else 1
     finally:
-        outcomes(root, data)
         data["wall_seconds"] = monotonic() - start
         report.write_text(json.dumps(data, indent=2) + "\n")
         print(f"{data['status']} wall={data['wall_seconds']:.2f}s", flush=True)

@@ -1,43 +1,85 @@
 # Backend change-impact tests
 
-Run from the repository root with the locked backend environment and healthy local PostgreSQL, Redis and MinIO. Use the same prerequisites as [the parallel suite](../tasks/11d-parallel-backend-tests.md). Unset `PYTEST_ARGS`, `PYTEST_ADDOPTS`, `PYTEST_PLUGINS` and `PYTHONWARNINGS` first.
+Run from the repository root with the locked backend environment and healthy local PostgreSQL, Redis and MinIO. Follow [AGENTS.md §5.1](../AGENTS.md) for development and sign-off.
 
 ```sh
+unset PYTEST_ARGS PYTEST_ADDOPTS PYTEST_PLUGINS PYTHONWARNINGS
 make test-affected
 make test-affected BASE_REF=origin/main
 make test-affected TEST_WORKERS=2
 ```
 
-The first command examines staged, unstaged and non-ignored untracked paths against `HEAD`. The second resolves the merge base of `HEAD` and the locally available ref, so committed branch work is included even with a clean working tree. Git paths are NUL-delimited. Renames contribute both names. There is no fetch, checkout or index update. An invalid ref causes full fallback. The default worker limit is six.
+The default compares the index and working tree with HEAD and includes non-ignored untracked files. Renames contribute both names. BASE_REF uses a locally available ref and its merge base with HEAD to include committed branch work. There is no fetch, checkout or index update. Six workers are available by default.
 
-Use this during development and rework. Keep serial `make test` for acceptance, `make test PYTEST_ARGS='tests/kb'` for explicit filters and `make test-parallel` for full parallel feedback. A green subset only describes the tests it executed.
+A green subset covers the listed nodes only. Run `make test PYTEST_ARGS='tests/kb'` for a specific test directory. For final acceptance run `make arch-check` and one `make test-parallel` on the final code. A verified successful full fallback can replace that full run only under §5.1. Compare serial and parallel runs when changing the parallel runner, shared fixtures or isolation.
 
-## Reading the output
+## How the 90 second plan works
 
-The first line from the runner gives the path to `.local_runtime/affected/run-*/report.json`. The same directory holds the 11d collection and worker evidence. Each worker rescans the full inventory and checks its exact assigned IDs and original order. The existing duration estimates affect scheduling only. This command never publishes parallel history, including on full fallback.
+The [selector](../backend/tests/affected/selection.py) merges matches by complete pytest node ID. The strongest priority wins and all matching reasons remain in the report.
 
-| Console or report | Meaning |
+| Priority | Included tests |
 | --- | --- |
-| `NO_APPLICABLE_CHANGES` | Exit 0 with `reason=clean` or `reason=docs_only`. Zero selected and executed. No collection, worker or pass verdict. See `excluded_paths`. |
-| `subset` | The union of file, fixture, consumer and business-rule matches. Inspect `changed_symbols`, `chains` and per-node `reasons`. A star means module scope. |
-| `FULL_FALLBACK` | All discovered tests are scheduled. See `fallback` for all causes. A real failure still exits nonzero. |
-| `FAILED` | Inspect `error`, `outcomes`, `skip_reasons`, and the affected job's `pytest.log`, `process.json` and `report.json`. A crash can leave partial outcomes. |
+| P0, mandatory | All collected variants in changed, added, renamed or untracked test files and all collectible unresolved failures on the current key |
+| P1, mandatory | Same-name module tests, reviewed module owners and critical contracts in [rules.py](../backend/tests/affected/rules.py), domain contracts, ANTI-01 through ANTI-03 for BWD source changes, graph consumers and S8 checks for their owners |
+| P2, optional | Direct imports, nested fixture scopes and identified consumers of affected root fixtures |
+| P3, optional | Other transitive consumers, business integration, endpoint, task, DI and subprocess mappings |
 
-Only root `README.md`, `AGENTS.md` and Markdown under `docs/`, `tasks/` and `01_phase1_design/` are excluded. Fixture Markdown, unknown files, shared models, settings, contracts, migrations and root test or runner changes require full testing. A mixed diff inherits every full-run trigger. Analysis errors, unresolved deletions and empty selections for relevant changes also trigger the full suite.
+The [planner](../backend/tests/affected/budget.py) uses the [11d scheduler](../backend/tests/parallel_runner/schedule.py) and its actual worker limit and file groups. It reads `.local_runtime/parallel/times.json` from a successful full run. Missing or unusable history gives `history=missing` or `invalid`. Unmeasured nodes and invalid entries use 11d seed estimates, file estimates or 0.15 seconds per node. See `default_estimates` for the count among selected tests.
 
-## Updating coverage
+The estimate reserves 12 seconds for discovery, analysis and startup, then allows twice the largest predicted worker load for cold fixtures and contention. The planner tries P2 before P3, cheapest first within a tier with node ID as the tie-breaker. It recomputes placement before accepting each addition. Mandatory work can exceed 90 seconds. Inspect `mandatory_seconds` and `over_budget` in that case. There is no time-based cancellation. Workers run assigned nodes in collection order and verify discovery, phases, skips and cleanup. Even a full fallback leaves the full timing history unchanged.
 
-1. [Git and AST analysis](../backend/tests/affected/changes.py) reads the baseline blobs and current files. [Import analysis](../backend/tests/affected/graph.py) builds a grimp graph for each revision, including unpackaged test helpers and scripts. A method belongs to its class. Unique explicit imports and known module attributes allow narrowing. Unclear bindings, decorators, metaclasses, dynamic dispatch or module statements widen the affected branch. At each re-export, reflection or dynamic dispatch that can access an imported name widens the whole branch even if there is no direct name reference. An unbounded dynamic import forces a full run.
-2. [Resolution](../backend/tests/affected/selection.py) walks reverse imports with cycle protection. It includes all collected cases of edited tests, every parameter variant, and the directory subtree of an impacted `conftest.py`. [Plugin analysis](../backend/tests/affected/plugins.py) links literal `pytest_plugins` strings, lists and tuples to their registering scope. Reaching root fixtures triggers `ROOT_FIXTURES`. Dynamic or unresolved registrations require a full run. Discovery errors still exit nonzero.
-3. [HTTP client analysis](../backend/tests/affected/http_clients.py) checks requests through the app factory and shared test helpers. It follows unique string bindings, concatenation and f-strings. Unknown paths and opaque client uses stay in scope. A route string in a rule table alone is insufficient evidence of a request. Keep the explicit graph and ANTI cases in the mapping.
-4. When adding or moving an endpoint, task, injected service or subprocess, update [rules.py](../backend/tests/affected/rules.py). Keys pair the repository path with a method and path, task name, or named DI or subprocess rule. Use complete backend-relative filenames or `tests/path.py::test_function` as targets. Function targets include parameter variants. Keep contracts and the relevant ANTI integrations in each group. Update mounting prefixes and reviewed routing edges when changing router composition.
-5. [Registration scanning](../backend/tests/affected/entries.py) is independent of the targets. It follows import aliases and assignment chains such as `register = router.post` and `register = app.task`. Extend it for new registration syntax. Any ambiguous registration or missing impacted route or task on either side reports `UNMAPPED_ENTRYPOINT`. An empty or stale target anywhere reports `INVALID_MAPPING_TARGET`. Both include the offending key and trigger full fallback. Add fixture tests covering the previously missed entry and an unrelated consumer, then run the following checks.
+## Local failures
+
+`.local_runtime/affected/last-failed.json` belongs to this checkout. A branch uses its full `refs/heads/<branch>` name across commits. A detached HEAD uses `detached:<full SHA>` even when the same commit is a branch tip. BASE_REF has no effect on the key. Separate copies use separate files.
+
+Only actual failures from this command are added. A successful retest clears that node. A skipped case, interrupted run, collection failure, clean tree or docs-only run cannot clear pending failures. A disappeared ID remains pending and is listed under `missing_failed` until it can be verified again. There is no pass cache. A malformed failure file is reported as an error to preserve its contents.
+
+### Identity and crash recovery
+
+The [target resolver](../backend/tests/affected/targets.py) compares the NFC form of the complete changed path followed by the pytest delimiter. If this finds no nodes, Git may have kept the old spelling after a case-only rename. The resolver checks each directory entry by device and inode and retries with the on-disk spelling. It never folds case. Filenames and parameter labels can contain `::`. Assignment, reports and failure state keep the original pytest ID.
+
+Directly mapped contracts are selected before graph construction. A malformed Python file logs its path and revision, while analysis continues on the other files.
+
+Each worker writes and syncs one phase at a time to `w*/phases.jsonl`. On an abnormal exit, observed failures in the readable prefix are retained even without a final worker report. A node can clear a pending failure only after ordered, passing setup, call and teardown with consistent journal, process and report evidence. An incomplete run preserves every unresolved ID. Check `evidence_errors` for recovery diagnostics.
+
+## Reading results
+
+The first runner line gives the path to `.local_runtime/affected/run-*/report.json`. The same directory holds the 11d collection and worker evidence. A typical console excerpt might look like this.
+
+```text
+WARNING ROOT_FIXTURES backend/tests/conftest.py
+test-affected subset selected=17/1200 {'P0': 2, 'P1': 10, 'P2': 4, 'P3': 1} history=loaded estimate=38.00s budget=90s over=None retry=1
+Subset only. Full acceptance still required: make test-parallel
+```
+
+| Result | How to interpret it |
+| --- | --- |
+| NO_APPLICABLE_CHANGES | Clean or docs only. Exit 0 with zero executions and no pass verdict. Only root README.md, AGENTS.md and Markdown under docs/, tasks/ and 01_phase1_design/ qualify. Fixture Markdown is effective input. |
+| subset | Inspect baseline, changed_paths, changed_symbols, chains, priorities, selected_ids and reasons. A star means module scope. omitted separates unrelated nodes from candidates excluded for budget. worker_seconds gives planned loads. wall_seconds measures the runner. |
+| WARNING | Each unknown input, indirect root fixture, unmapped entry point, invalid target, unresolved deletion, empty impact or uncertain analysis is reported. Keep mandatory tests and identifiable consumers and add bootstrap, auth, health and ANTI smoke tests. No runnable candidates means failure. |
+| FULL_FALLBACK | Check every fallback reason. Triggered by an unresolved Git baseline or a direct change to the GLOBAL list in selection.py. It covers shared models, settings, DB wiring, contracts, migrations, root test infrastructure, runners, Makefile and backend build/test configuration. A mixed diff retains all direct triggers. |
+| FAILED | Inspect error, outcomes, skip_reasons and each worker's pytest.log, process.json and report.json for partial results. A crash, warning from pytest, incomplete cleanup or missing, extra or duplicate execution fails verification. Static selection warnings are separate. |
+
+## Invalid targets
+
+The selector checks every RULES target at discovery, every OWNERS target for a changed module and every CONTRACTS target for a changed domain. Each missing target produces its own console and report warning, even if another target matches or a global change forces full execution.
+
+```text
+WARNING INVALID_MAPPING_TARGET CONTRACTS collector -> tests/contracts/test_storage.py
+```
+
+Check renamed files and function IDs in [rules.py](../backend/tests/affected/rules.py). Valid targets keep their reasons and priorities. The selector retains mandatory nodes and adds core smoke tests. A stale mapping alone never forces a full run. Effective changes with no runnable candidates fail.
+
+## Maintaining coverage
+
+1. [Git and AST analysis](../backend/tests/affected/changes.py) compares baseline blobs with current files. [Import analysis](../backend/tests/affected/graph.py) builds both grimp graphs. Unique static bindings allow symbol narrowing. A method belongs to its class. Dynamic calls, decorators, reflection, re-exports and ambiguous bindings can expand scope. [Plugin analysis](../backend/tests/affected/plugins.py) follows literal pytest_plugins registrations.
+2. [HTTP client analysis](../backend/tests/affected/http_clients.py) follows the application factory, helpers, concatenation and f-strings. [Registration scanning](../backend/tests/affected/entries.py) follows import aliases and assignment chains. Static analysis can miss calls through an HTTP base_url containing a path, registration on a factory return value, in-module reflection or plugins registered across test files. A green subset may miss indirect regressions.
+3. Update OWNERS, CONTRACTS and RULES for new or moved modules, endpoints, worker tasks, injected services and subprocesses. Use backend-relative test files or function IDs for dispatch targets. Function targets include all parameter variants. Preserve contract and ANTI coverage and review prefixes and routing edges. Add an affected and an unrelated consumer to the regression tests.
 
 ```sh
-make test PYTEST_ARGS='-svv tests/affected'
+make test PYTEST_ARGS='-svv tests/affected tests/parallel_runner'
 make arch-check
-make test
 make test-parallel
 ```
 
-This is static analysis. Keep dispatch rules under review for calls that Python imports cannot express. See the [11e verification record](../artifacts/acceptance/11e/README.md) for the initial comparison and [rework 1](../artifacts/acceptance/11e/rework-1/README.md) for the reviewer probes and updated timings.
+See the [11f measurements](../artifacts/acceptance/11f/README.md) and the [historical 11e evidence](../artifacts/acceptance/11e/rework-1/README.md).

@@ -48,7 +48,13 @@ class Diff:
     def relevant(self) -> list[str]:
         return [p for p in self.paths if p not in self.excluded]
 
-    def trees(self) -> tuple[dict[str, ast.Module], dict[str, ast.Module]]:
+    def trees(self, warnings: list[str]) -> tuple[dict[str, ast.Module], dict[str, ast.Module]]:
+        def parse(tree: dict[str, ast.Module], revision: str, name: str, data: bytes) -> None:
+            try:
+                tree[name] = ast.parse(data, name)
+            except (SyntaxError, ValueError, UnicodeError) as exc:
+                warnings.append(f"ANALYSIS_FAILED {revision} {name} {type(exc).__name__}: {exc}")
+
         current: dict[str, ast.Module] = {}
         files = paths(self.root, "ls-files", "-z", "-co", "--exclude-standard", "--", *SOURCES)
         for name in sorted(files):
@@ -57,17 +63,15 @@ class Diff:
                 continue
             if path.resolve() != path:
                 raise ValueError(f"unbounded symlink {name}")
-            current[name] = ast.parse(path.read_bytes(), name)
+            parse(current, "current", name, path.read_bytes())
         previous = current.copy()
         tracked = paths(self.root, "ls-tree", "-rz", "--name-only", self.baseline, "--", *SOURCES)
         for name in self.relevant:
             if source(name):
+                previous.pop(name, None)
                 if name in tracked:
-                    previous[name] = ast.parse(
-                        git(self.root, "show", f"{self.baseline}:{name}"), name
-                    )
-                else:
-                    previous.pop(name, None)
+                    blob = git(self.root, "show", f"{self.baseline}:{name}")
+                    parse(previous, "base", name, blob)
         return previous, current
 
     def lines(self, path: str) -> tuple[list[range], list[range]]:
@@ -81,6 +85,10 @@ class Diff:
         return before, after
 
 
+class BaselineError(ValueError):
+    """No commit pair is available to compare."""
+
+
 def inspect_diff(root: Path, ref: str = "") -> Diff:
     def revision(value: str) -> str:
         return (
@@ -89,8 +97,11 @@ def inspect_diff(root: Path, ref: str = "") -> Diff:
             .strip()
         )
 
-    head = revision("HEAD")
-    base = git(root, "merge-base", head, revision(ref)).decode().strip() if ref else head
+    try:
+        head = revision("HEAD")
+        base = git(root, "merge-base", head, revision(ref)).decode().strip() if ref else head
+    except (OSError, ValueError) as exc:
+        raise BaselineError(str(exc)) from exc
     # Disable rename folding so deletion and addition are independent analysis roots.
     changed = paths(root, *DIFF, "--name-only", "-z", base, "--")
     changed |= paths(root, *DIFF, "--cached", "--name-only", "-z", base, "--")

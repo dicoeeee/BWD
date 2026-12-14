@@ -1,0 +1,89 @@
+11f Closure Rework, main@259ee032ba27328e579dfc5959a5d3d9908d44cf, uncommitted
+Record of executions. For offline verification extract evidence.zip and use python3 -B verify.py.
+Under replay/ the scripts describe the original experiments using a fresh .local_runtime/11f-r2.
+They are not intended to overwrite existing benchmark captures.
+
+d=$PWD/.local_runtime/11f-r2
+py=$PWD/backend/.venv/bin/python
+unset PYTEST_ARGS PYTEST_ADDOPTS PYTEST_PLUGINS PYTHONWARNINGS BASE_REF TEST_WORKERS
+git rev-parse HEAD main
+git status --porcelain=v1 -uall
+"$py" -B "$d/check-files.py" > "$d/original.files"
+cp .local_runtime/parallel/times.json "$d/workspace-timings.json"
+cp .local_runtime/11f-r1/history.json "$d/history.json"
+sh "$d/setup.sh" pre
+docker --context colima-bwd-ticket-01 compose ps
+sh "$d/case.sh" pre
+# Same two commands in pre and post, from each independent copy
+# /usr/bin/time -p make test-affected
+# make test PYTEST_ARGS="-vv --tb=short -p no:cacheprovider --basetemp=$d/$stage/.local_runtime/control tests/kernel/test_Digests.py"
+# Old incremental exit 0 incorrectly missed the file, control exit 2. Both post-fix commands exit 2 as expected.
+# check.sh records /usr/bin/time -p make with each argument below. Git state, modes and file digests compared.
+# Both red runs precede any production change. The first draft failed to pass the RULES fixture to probe.
+# draft.red.log documents that draft. red.log uses the same test source as focused, targeted and full.
+red  <test> <PYTEST_ARGS=-svv --tb=short -p no:cacheprovider --basetemp=/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r2/red-tmp tests/affected/test_closure.py> exit=2
+red  <test> <PYTEST_ARGS=-svv --tb=short -p no:cacheprovider --basetemp=/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r2/red-tmp tests/affected/test_closure.py> exit=2
+focused  <test> <PYTEST_ARGS=-svv --tb=short -p no:cacheprovider --basetemp=/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r2/focused-tmp tests/affected/test_closure.py tests/affected/test_round1.py> exit=0
+arch-check  <arch-check> exit=0
+
+sh "$d/setup.sh" post
+sh "$d/case.sh" post
+targeted  <test> <PYTEST_ARGS=-svv --tb=short -p no:cacheprovider --basetemp=/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r2/targeted-tmp tests/affected tests/parallel_runner> exit=0
+
+bash "$d/freeze.sh"
+# Fresh git clone --no-hardlinks into .local_runtime, remove origin, overlay affected tests, worker and docs.
+# git replace on the copy's HEAD tree fixes the local baseline. No BWD commit.
+# All copies use offline locked environments and make test PYTEST_ARGS='--collect-only -p no:cacheprovider'.
+diff -qr "$d/inputs" "$d/../11f-r1/inputs"
+cmp "$d/history.json" "$d/../11f-r1/history.json"
+sh "$d/sequence.sh"
+# Subcommands below run sequentially. The original 11d timing history is identical in all copies.
+A01 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A02 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A03 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A04 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A05 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A06 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A07 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A08 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A09 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+A10 affected TZ=local /usr/bin/time -p make test-affected [exit 0]
+B01 before TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/kb/test_tool_budget.py::test_over_deadline_read_rolls_back_usage' [exit 0]
+B01 after TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/kb/test_tool_budget.py::test_over_deadline_read_rolls_back_usage' [exit 2]
+B01 affected TZ=UTC /usr/bin/time -p make test-affected [exit 2]
+B02 before TZ=Pacific/Honolulu make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_collector.py::test_rework1_naive_execution_time_is_utc_for_binding_and_storage' [exit 0]
+B02 after TZ=Pacific/Honolulu make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_collector.py::test_rework1_naive_execution_time_is_utc_for_binding_and_storage' [exit 2]
+B02 affected TZ=Pacific/Honolulu /usr/bin/time -p make test-affected [exit 2]
+B03 before TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_collector.py::test_rework1_same_transaction_retry_reads_only_failed_tail' [exit 0]
+B03 after TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_collector.py::test_rework1_same_transaction_retry_reads_only_failed_tail' [exit 2]
+B03 affected TZ=UTC /usr/bin/time -p make test-affected [exit 2]
+B04 before TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_operations.py::test_rework1_lower_per_skill_cap_preserves_grades_and_priority' [exit 0]
+B04 after TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_operations.py::test_rework1_lower_per_skill_cap_preserves_grades_and_priority' [exit 2]
+B04 affected TZ=UTC /usr/bin/time -p make test-affected [exit 2]
+B05 before TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_snapshot.py::test_rework1_unfrozen_arm_rejects_any_bwd_source' [exit 0]
+B05 after TZ=UTC make test 'PYTEST_ARGS=-vv --tb=short -p no:cacheprovider tests/ticket11c/test_snapshot.py::test_rework1_unfrozen_arm_rejects_any_bwd_source' [exit 2]
+B05 affected TZ=UTC /usr/bin/time -p make test-affected [exit 2]
+
+"$py" -B "$d/cli.py"
+# B01 after scoring, clean then edit another module, /usr/bin/time -p make test-affected twice, exit 0.
+"$py" -B "$d/api_probe.py"
+# /usr/bin/time -p make test PYTEST_ARGS='-vv --tb=short -p no:cacheprovider tests/contracts/test_api_errors.py'
+# before exit 0, after exit 2, then /usr/bin/time -p make test-affected exit 2 as expected.
+sh "$d/setup.sh" mapping
+"$py" -B "$d/mapping.py"
+# Isolated git mv of storage contract plus A01 patch. /usr/bin/time -p make test-affected exit 0.
+cmp "$d/workspace-timings.json" .local_runtime/parallel/times.json
+shasum -a 256 -c "$d/frozen.sha"
+# Single final full run
+full  <test-parallel> exit=0
+
+"$py" -B "$d/verify_c.py"
+"$py" -B "$d/extract_r1.py"
+"$py" -B "$d/extract_closure.py"
+"$py" -B "$d/collect.py" full
+"$py" -B "$d/guard.py"
+git diff --check 259ee03
+# Repeated in the extracted archive
+python3 -B verify.py
+# In artifacts/acceptance/11f/rework-2
+shasum -a 256 -c SHA256SUMS

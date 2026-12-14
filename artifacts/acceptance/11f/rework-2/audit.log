@@ -1,0 +1,104 @@
+A01 725 {'passed': 724, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A02 698 {'passed': 697, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A03 657 {'passed': 656, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A04 657 {'passed': 656, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A05 641 {'passed': 640, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A06 669 {'passed': 668, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A07 290 {'passed': 290} exact=yes warnings=0 cleanup=verified
+A08 190 {'passed': 190} exact=yes warnings=0 cleanup=verified
+A09 655 {'passed': 654, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A10 661 {'passed': 660, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+B01 657 {'passed': 654, 'skipped': 1, 'failed': 2} exact=yes warnings=0 cleanup=verified
+B02 698 {'passed': 692, 'skipped': 1, 'failed': 5} exact=yes warnings=0 cleanup=verified
+B03 669 {'passed': 662, 'skipped': 1, 'failed': 6} exact=yes warnings=0 cleanup=verified
+B04 661 {'passed': 653, 'skipped': 1, 'failed': 7} exact=yes warnings=0 cleanup=verified
+B05 658 {'passed': 653, 'failed': 4, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+A sorted [34.14, 37.93, 51.21, 51.3, 51.57, 51.88, 52.07, 52.44, 53.04, 54.0] P90 53.04 full 0 of 10
+B 5 of 5
+A+B 9186 nodes
+C01 10 {'passed': 10} exact=yes warnings=0 cleanup=verified
+C02 4 {'failed': 1, 'passed': 3} exact=yes warnings=0 cleanup=verified
+C07 2 {'passed': 1, 'failed': 1} exact=yes warnings=0 cleanup=verified
+C08 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+C09 4 {'failed': 1, 'passed': 3} exact=yes warnings=0 cleanup=verified
+C10 4 {'passed': 3, 'failed': 1} exact=yes warnings=0 cleanup=verified
+C11 4 {'passed': 3, 'failed': 1} exact=yes warnings=0 cleanup=verified
+C12 4 {'passed': 3, 'failed': 1} exact=yes warnings=0 cleanup=verified
+C13 1 {'passed': 1} exact=yes warnings=0 cleanup=verified
+C14 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+C15 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+C16 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+C17 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+C18 4 {'failed': 1, 'passed': 3} exact=yes warnings=0 cleanup=verified
+C20 5 {'passed': 5} exact=yes warnings=0 cleanup=verified
+C21 3 {'passed': 3} exact=yes warnings=0 cleanup=verified
+C22 3 {'passed': 3} exact=yes warnings=0 cleanup=verified
+C23 3 {'passed': 3} exact=yes warnings=0 cleanup=verified
+C24 3 {'passed': 3} exact=yes warnings=0 cleanup=verified
+C25 8 {'passed': 8} exact=yes warnings=0 cleanup=verified
+C26 8 {'passed': 8} exact=yes warnings=0 cleanup=verified
+C32 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+C Counter({'complete': 22, 'fault': 11, 'empty': 2}) 51 6 82
+full 1249 {'passed': 1248, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+11e nodes preserved 1201 workers [('w1', 193, 276.43000429100357, 0), ('w2', 209, 268.77264399999694, 0), ('w3', 246, 278.4399816660007, 0), ('w4', 171, 269.51059591700323, 0), ('w5', 264, 280.30191495899635, 0), ('w6', 166, 274.4959627089993, 0)]
+CLI 4 {'passed': 4} exact=yes warnings=0 cleanup=verified
+CLI changed=2 retested= 2 passed= 4
+R01 3 {'failed': 2, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R02 3 {'failed': 2, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R03 3 {'failed': 2, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R04 3 {'failed': 2, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R05 5 {'failed': 3, 'passed': 2} exact=yes warnings=0 cleanup=verified
+R06 5 {'failed': 3, 'passed': 2} exact=yes warnings=0 cleanup=verified
+R07 5 {'failed': 3, 'passed': 2} exact=yes warnings=0 cleanup=verified
+R08 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R10 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R11 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+R12 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R14 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R15 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+R16 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R18 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R19 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+R20 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R22 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R23 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+R24 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R26 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R27 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+R29 2 {'failed': 1, 'passed': 1} exact=yes warnings=0 cleanup=verified
+R30 2 {'passed': 2} exact=yes warnings=0 cleanup=verified
+R31 1 {'failed': 1} exact=yes warnings=0 cleanup=verified
+R33 1 {'passed': 1} exact=yes warnings=0 cleanup=verified
+R34 2 {'failed': 2} exact=yes warnings=0 cleanup=verified
+R1 {'complete': 27, 'selected': 65, 'changed': 38, 'retest': 13, 'path_nodes': 10, 'fault': 7} abnormal exits verified
+api-probe 528 {'passed': 527, 'failed': 1} exact=yes warnings=0 cleanup=verified
+ApiError 10/10 P1, independent broken file warned, targeted and subset failed at same assertion
+pre-fix (excluded) 40 {'passed': 40} exact=yes warnings=0 cleanup=verified
+pre 31 collected P0 0 executed 0
+case-post 31 {'passed': 29, 'failed': 2} exact=yes warnings=0 cleanup=verified
+post 31 collected P0 31 executed 31
+D01 2 {'failed': 2} exact=yes warnings=0 cleanup=verified
+D02 3 {'passed': 3} exact=yes warnings=0 cleanup=verified
+D03 3 {'passed': 3} exact=yes warnings=0 cleanup=verified
+D04 3 {'passed': 3} exact=yes warnings=0 cleanup=verified
+D05 5 {'passed': 5} exact=yes warnings=0 cleanup=verified
+D06 5 {'passed': 5} exact=yes warnings=0 cleanup=verified
+D07 5 {'passed': 5} exact=yes warnings=0 cleanup=verified
+D08 4 {'passed': 4} exact=yes warnings=0 cleanup=verified
+D09 5 {'passed': 5} exact=yes warnings=0 cleanup=verified
+D10 11 {'passed': 11} exact=yes warnings=0 cleanup=verified
+collector-rename 725 {'passed': 724, 'skipped': 1} exact=yes warnings=0 cleanup=verified
+contracts/test_ba 4 P1
+contracts/test_code_host 3 P1
+collector/test_report 27 P1
+contracts/test_health 8 P1
+contracts/test_auth 3 P1
+contracts/test_bootstrap 13 P1
+integration/test_anti_01 14 P1
+integration/test_anti_02 1 P1
+integration/test_anti_03 1 P1
+Closure measured 802 changed 44
+changed original 53 including R1 91 including R2 135 executed exactly once
+retry original 8 including R1 21 including R2 21 executed exactly once
+original integrity 9272 including R1 9865 including R2 10667
+Full 1249 nodes 3746 phases

@@ -1,0 +1,3 @@
+ M backend/src/bwd/domains/collector/_internal/report.py
+R  backend/tests/contracts/test_storage.py -> backend/tests/contracts/test_moved_storage.py
+ exit 0 subset {'P0': 2, 'P1': 154, 'P2': 563, 'P3': 6} 725 ['INVALID_MAPPING_TARGET CONTRACTS collector -> tests/contracts/test_storage.py', 'ROOT_FIXTURES backend/tests/conftest.py']

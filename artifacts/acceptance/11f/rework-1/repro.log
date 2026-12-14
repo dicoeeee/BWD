@@ -1,0 +1,815 @@
+cd backend && uv run --locked pytest -q -svv --tb=short -p no:cacheprovider --basetemp=/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp tests/affected/test_round1.py
+Using CPython 3.12.12
+Creating virtual environment at: .venv
+   Building bwd @ file:///Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/old/backend
+      Built bwd @ file:///Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/old/backend
+Installed 83 packages in 133ms
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/old/backend/.venv/bin/python
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/old/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 15 items
+
+tests/affected/test_round1.py::test_path_identity[False-test_caf\xe9.py] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_path_identity_False_test_0/a/.local_runtime/affected/run-mdnms4zg/report.json
+baseline=909df4b158df325c4091e0d06a1e07647e2057ee changed=2
+collect exit=0 wall=0.27s
+WARNING UNRESOLVED_DELETION backend/tests/test_café.py
+test-affected subset selected=2/10 {'P0': 1, 'P1': 1, 'P2': 0, 'P3': 0} history=missing estimate=12.30s budget=90s over=None retry=0
+collected=2 workers=2 history=0
+w1 exit=0 wall=0.27s
+w2 exit=0 wall=0.27s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/contracts/test_health.py
+0.00s tests/test_secondary.py
+Subset only. Full acceptance still required: make test-parallel
+PASSED wall=0.78s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_path_identity_False_test_0/a/backend exit 0 state None
+{"status": "PASSED", "mode": "subset", "base_ref": "HEAD", "baseline": "909df4b158df325c4091e0d06a1e07647e2057ee", "changed_paths": ["backend/tests/test_café.py", "backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 2, "unselected": 8, "executed": 2, "total": 10, "selected_ids": ["tests/contracts/test_health.py::test_core", "tests/test_secondary.py::test_secondary"], "reasons": {"tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*"], "tests/contracts/test_health.py::test_core": ["CORE_SMOKE"]}, "changed_symbols": {"backend/tests/test_café.py": ["*"], "backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": [], "warnings": ["UNRESOLVED_DELETION backend/tests/test_café.py"], "outcomes": {"tests/contracts/test_health.py::test_core": "passed", "tests/test_secondary.py::test_secondary": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.3, "priorities": {"P0": 1, "P1": 1, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 8}, "branch_key": "refs/heads/main", "pending": [], "retested": [], "resolved": [], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_secondary.py::test_secondary": 0, "tests/contracts/test_health.py::test_core": 1}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.3, "worker_seconds": [0.15, 0.15], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 2, "wall_seconds": 0.7786917500052368}
+FAILED
+tests/affected/test_round1.py::test_path_identity[False-test_left::right.py] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_path_identity_False_test_1/a/.local_runtime/affected/run-alqbmhtd/report.json
+baseline=0452448868ba196189179a7dd1a4be963fdb3b3d changed=2
+collect exit=0 wall=0.27s
+test-affected subset selected=3/10 {'P0': 1, 'P1': 0, 'P2': 0, 'P3': 2} history=missing estimate=12.60s budget=90s over=None retry=0
+collected=3 workers=2 history=0
+w2 exit=0 wall=0.27s
+w1 exit=1 wall=0.33s
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____________________________ test_case[first::1] ______________________________
+
+n = 1
+
+    @pytest.mark.parametrize("n", [1, 2], ids=["first::1", "last"])
+>   def test_case(n): assert False
+                      ^^^^^^^^^^^^
+E   assert False
+
+tests/test_left::right.py:3: AssertionError
+_______________________________ test_case[last] ________________________________
+
+n = 2
+
+    @pytest.mark.parametrize("n", [1, 2], ids=["first::1", "last"])
+>   def test_case(n): assert False
+                      ^^^^^^^^^^^^
+E   assert False
+
+tests/test_left::right.py:3: AssertionError
+2 failed, 8 deselected in 0.02s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_path_identity_False_test_1/a/.local_runtime/affected/run-alqbmhtd/w1/report.json: tests/test_left::right.py::test_case[first::1] call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=0.84s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_path_identity_False_test_1/a/backend exit 1 state {
+  "refs/heads/main": [
+    "tests/test_left::right.py::test_case[first::1]",
+    "tests/test_left::right.py::test_case[last]"
+  ]
+}
+
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "0452448868ba196189179a7dd1a4be963fdb3b3d", "changed_paths": ["backend/tests/test_left::right.py", "backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 3, "unselected": 7, "executed": 3, "total": 10, "selected_ids": ["tests/test_left::right.py::test_case[first::1]", "tests/test_left::right.py::test_case[last]", "tests/test_secondary.py::test_secondary"], "reasons": {"tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*"], "tests/test_left::right.py::test_case[first::1]": ["current tests.test_left::right:*"], "tests/test_left::right.py::test_case[last]": ["current tests.test_left::right:*"]}, "changed_symbols": {"backend/tests/test_left::right.py": ["*"], "backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["current tests.test_left::right:*", "base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": [], "warnings": [], "outcomes": {"tests/test_left::right.py::test_case[first::1]": "failed", "tests/test_left::right.py::test_case[last]": "failed", "tests/test_secondary.py::test_secondary": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.6, "priorities": {"P0": 1, "P1": 0, "P2": 0, "P3": 2}, "omitted": {"budget": 0, "unrelated": 7}, "branch_key": "refs/heads/main", "pending": ["tests/test_left::right.py::test_case[first::1]", "tests/test_left::right.py::test_case[last]"], "retested": [], "resolved": [], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_secondary.py::test_secondary": 0, "tests/test_left::right.py::test_case[first::1]": 3, "tests/test_left::right.py::test_case[last]": 3}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.3, "worker_seconds": [0.3, 0.15], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 3, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_path_identity_False_test_1/a/.local_runtime/affected/run-alqbmhtd/w1/report.json: tests/test_left::right.py::test_case[first::1] call: failed , exit=1, see pytest.log for cleanup", "wall_seconds": 0.8380354159889976}
+FAILED
+tests/affected/test_round1.py::test_path_identity[True-test_caf\xe9.py] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_path_identity_True_test_c0/a/.local_runtime/affected/run-x71tqtdh/report.json
+baseline=651a2a7b40fa3dd4dcd3f612083e3d79c76386a1 changed=2
+collect exit=0 wall=0.27s
+WARNING UNRESOLVED_DELETION backend/tests/test_café.py
+test-affected subset selected=2/10 {'P0': 1, 'P1': 1, 'P2': 0, 'P3': 0} history=missing estimate=12.30s budget=90s over=None retry=0
+collected=2 workers=2 history=0
+w1 exit=0 wall=0.28s
+w2 exit=0 wall=0.28s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/contracts/test_health.py
+0.00s tests/test_secondary.py
+Subset only. Full acceptance still required: make test-parallel
+PASSED wall=0.77s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_path_identity_True_test_c0/a/backend exit 0 state None
+{"status": "PASSED", "mode": "subset", "base_ref": "HEAD", "baseline": "651a2a7b40fa3dd4dcd3f612083e3d79c76386a1", "changed_paths": ["backend/tests/test_café.py", "backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 2, "unselected": 8, "executed": 2, "total": 10, "selected_ids": ["tests/contracts/test_health.py::test_core", "tests/test_secondary.py::test_secondary"], "reasons": {"tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*"], "tests/contracts/test_health.py::test_core": ["CORE_SMOKE"]}, "changed_symbols": {"backend/tests/test_café.py": ["*"], "backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": [], "warnings": ["UNRESOLVED_DELETION backend/tests/test_café.py"], "outcomes": {"tests/contracts/test_health.py::test_core": "passed", "tests/test_secondary.py::test_secondary": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.3, "priorities": {"P0": 1, "P1": 1, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 8}, "branch_key": "refs/heads/main", "pending": [], "retested": [], "resolved": [], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_secondary.py::test_secondary": 0, "tests/contracts/test_health.py::test_core": 1}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.3, "worker_seconds": [0.15, 0.15], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 2, "wall_seconds": 0.7729134580004029}
+FAILED
+tests/affected/test_round1.py::test_path_identity[True-test_left::right.py] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_path_identity_True_test_l0/a/.local_runtime/affected/run-l0b5hbs6/report.json
+baseline=f9cad88ffa89ac5cca60e8889ce67c0943f5a79d changed=2
+collect exit=0 wall=0.28s
+test-affected subset selected=3/10 {'P0': 1, 'P1': 0, 'P2': 0, 'P3': 2} history=missing estimate=12.60s budget=90s over=None retry=0
+collected=3 workers=2 history=0
+w1 exit=1 wall=0.27s
+w2 exit=0 wall=0.27s
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____________________________ test_case[first::1] ______________________________
+
+n = 1
+
+    @pytest.mark.parametrize("n", [1, 2], ids=["first::1", "last"])
+>   def test_case(n): assert False
+                      ^^^^^^^^^^^^
+E   assert False
+
+tests/test_left::right.py:3: AssertionError
+_______________________________ test_case[last] ________________________________
+
+n = 2
+
+    @pytest.mark.parametrize("n", [1, 2], ids=["first::1", "last"])
+>   def test_case(n): assert False
+                      ^^^^^^^^^^^^
+E   assert False
+
+tests/test_left::right.py:3: AssertionError
+2 failed, 8 deselected in 0.02s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_path_identity_True_test_l0/a/.local_runtime/affected/run-l0b5hbs6/w1/report.json: tests/test_left::right.py::test_case[first::1] call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=0.80s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_path_identity_True_test_l0/a/backend exit 1 state {
+  "refs/heads/main": [
+    "tests/test_left::right.py::test_case[first::1]",
+    "tests/test_left::right.py::test_case[last]"
+  ]
+}
+
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "f9cad88ffa89ac5cca60e8889ce67c0943f5a79d", "changed_paths": ["backend/tests/test_left::right.py", "backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 3, "unselected": 7, "executed": 3, "total": 10, "selected_ids": ["tests/test_left::right.py::test_case[first::1]", "tests/test_left::right.py::test_case[last]", "tests/test_secondary.py::test_secondary"], "reasons": {"tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*"], "tests/test_left::right.py::test_case[first::1]": ["base tests.test_left::right:*", "current tests.test_left::right:*"], "tests/test_left::right.py::test_case[last]": ["base tests.test_left::right:*", "current tests.test_left::right:*"]}, "changed_symbols": {"backend/tests/test_left::right.py": ["*"], "backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["base tests.test_left::right:*", "current tests.test_left::right:*", "base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": [], "warnings": [], "outcomes": {"tests/test_left::right.py::test_case[first::1]": "failed", "tests/test_left::right.py::test_case[last]": "failed", "tests/test_secondary.py::test_secondary": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.6, "priorities": {"P0": 1, "P1": 0, "P2": 0, "P3": 2}, "omitted": {"budget": 0, "unrelated": 7}, "branch_key": "refs/heads/main", "pending": ["tests/test_left::right.py::test_case[first::1]", "tests/test_left::right.py::test_case[last]"], "retested": [], "resolved": [], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_secondary.py::test_secondary": 0, "tests/test_left::right.py::test_case[first::1]": 3, "tests/test_left::right.py::test_case[last]": 3}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.3, "worker_seconds": [0.3, 0.15], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 3, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_path_identity_True_test_l0/a/.local_runtime/affected/run-l0b5hbs6/w1/report.json: tests/test_left::right.py::test_case[first::1] call: failed , exit=1, see pytest.log for cleanup", "wall_seconds": 0.7970603750000009}
+FAILED
+tests/affected/test_round1.py::test_independent_syntax_errors[base] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_independent_syntax_errors0/a/.local_runtime/affected/run-eltgxbzf/report.json
+baseline=44df81fc37a2862de08fc9f9e16465ca7fe1024e changed=3
+collect exit=0 wall=0.27s
+WARNING ANALYSIS_FAILED SyntaxError: invalid syntax (broken.py, line 1)
+test-affected subset selected=2/11 {'P0': 0, 'P1': 2, 'P2': 0, 'P3': 0} history=missing estimate=12.30s budget=90s over=None retry=0
+collected=2 workers=2 history=0
+w1 exit=0 wall=0.28s
+w2 exit=0 wall=0.27s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/contracts/test_health.py
+0.00s tests/test_core.py
+Subset only. Full acceptance still required: make test-parallel
+PASSED wall=0.77s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_independent_syntax_errors0/a/backend exit 0 state None
+{"status": "PASSED", "mode": "subset", "base_ref": "HEAD", "baseline": "44df81fc37a2862de08fc9f9e16465ca7fe1024e", "changed_paths": ["backend/src/bwd/apps/api/main.py", "backend/src/bwd/core.py", "scripts/broken.py"], "excluded_paths": [], "selected": 2, "unselected": 9, "executed": 2, "total": 11, "selected_ids": ["tests/contracts/test_health.py::test_core", "tests/test_core.py::test_owner"], "reasons": {"tests/test_core.py::test_owner": ["OWNER backend/src/bwd/core.py"], "tests/contracts/test_health.py::test_core": ["CORE_SMOKE"]}, "changed_symbols": {}, "chains": [], "fallback": [], "warnings": ["ANALYSIS_FAILED SyntaxError: invalid syntax (broken.py, line 1)"], "outcomes": {"tests/contracts/test_health.py::test_core": "passed", "tests/test_core.py::test_owner": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.3, "priorities": {"P0": 0, "P1": 2, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 9}, "branch_key": "refs/heads/main", "pending": [], "retested": [], "resolved": [], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_core.py::test_owner": 1, "tests/contracts/test_health.py::test_core": 1}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.3, "worker_seconds": [0.15, 0.15], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 2, "wall_seconds": 0.7693655000039143}
+FAILED
+tests/affected/test_round1.py::test_independent_syntax_errors[current] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_independent_syntax_errors1/a/.local_runtime/affected/run-f7af85k0/report.json
+baseline=e0e4213ae40bbe79384852fea18c605e83ddb323 changed=3
+collect exit=0 wall=0.28s
+WARNING ANALYSIS_FAILED SyntaxError: invalid syntax (broken.py, line 1)
+test-affected subset selected=2/11 {'P0': 0, 'P1': 2, 'P2': 0, 'P3': 0} history=missing estimate=12.30s budget=90s over=None retry=0
+collected=2 workers=2 history=0
+w1 exit=0 wall=0.28s
+w2 exit=0 wall=0.28s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/contracts/test_health.py
+0.00s tests/test_core.py
+Subset only. Full acceptance still required: make test-parallel
+PASSED wall=0.74s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_independent_syntax_errors1/a/backend exit 0 state None
+{"status": "PASSED", "mode": "subset", "base_ref": "HEAD", "baseline": "e0e4213ae40bbe79384852fea18c605e83ddb323", "changed_paths": ["backend/src/bwd/apps/api/main.py", "backend/src/bwd/core.py", "scripts/broken.py"], "excluded_paths": [], "selected": 2, "unselected": 9, "executed": 2, "total": 11, "selected_ids": ["tests/contracts/test_health.py::test_core", "tests/test_core.py::test_owner"], "reasons": {"tests/test_core.py::test_owner": ["OWNER backend/src/bwd/core.py"], "tests/contracts/test_health.py::test_core": ["CORE_SMOKE"]}, "changed_symbols": {}, "chains": [], "fallback": [], "warnings": ["ANALYSIS_FAILED SyntaxError: invalid syntax (broken.py, line 1)"], "outcomes": {"tests/contracts/test_health.py::test_core": "passed", "tests/test_core.py::test_owner": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.3, "priorities": {"P0": 0, "P1": 2, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 9}, "branch_key": "refs/heads/main", "pending": [], "retested": [], "resolved": [], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_core.py::test_owner": 1, "tests/contracts/test_health.py::test_core": 1}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.3, "worker_seconds": [0.15, 0.15], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 2, "wall_seconds": 0.7398134170070989}
+FAILED
+tests/affected/test_round1.py::test_independent_syntax_errors[both] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_independent_syntax_errors2/a/.local_runtime/affected/run-uuh48jce/report.json
+baseline=d107b8a2538e9d1fe3bb6ab31ebebc545609b199 changed=3
+collect exit=0 wall=0.27s
+WARNING ANALYSIS_FAILED SyntaxError: invalid syntax (broken.py, line 1)
+test-affected subset selected=2/11 {'P0': 0, 'P1': 2, 'P2': 0, 'P3': 0} history=missing estimate=12.30s budget=90s over=None retry=0
+collected=2 workers=2 history=0
+w1 exit=0 wall=0.33s
+w2 exit=0 wall=0.33s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_core.py
+0.00s tests/contracts/test_health.py
+Subset only. Full acceptance still required: make test-parallel
+PASSED wall=0.78s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_independent_syntax_errors2/a/backend exit 0 state None
+{"status": "PASSED", "mode": "subset", "base_ref": "HEAD", "baseline": "d107b8a2538e9d1fe3bb6ab31ebebc545609b199", "changed_paths": ["backend/src/bwd/apps/api/main.py", "backend/src/bwd/core.py", "scripts/broken.py"], "excluded_paths": [], "selected": 2, "unselected": 9, "executed": 2, "total": 11, "selected_ids": ["tests/contracts/test_health.py::test_core", "tests/test_core.py::test_owner"], "reasons": {"tests/test_core.py::test_owner": ["OWNER backend/src/bwd/core.py"], "tests/contracts/test_health.py::test_core": ["CORE_SMOKE"]}, "changed_symbols": {}, "chains": [], "fallback": [], "warnings": ["ANALYSIS_FAILED SyntaxError: invalid syntax (broken.py, line 1)"], "outcomes": {"tests/contracts/test_health.py::test_core": "passed", "tests/test_core.py::test_owner": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.3, "priorities": {"P0": 0, "P1": 2, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 9}, "branch_key": "refs/heads/main", "pending": [], "retested": [], "resolved": [], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_core.py::test_owner": 1, "tests/contracts/test_health.py::test_core": 1}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.3, "worker_seconds": [0.15, 0.15], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 2, "wall_seconds": 0.7824644590000389}
+FAILED
+tests/affected/test_round1.py::test_invalid_success_cannot_resolve[call] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re0/a/.local_runtime/affected/run-sw3fpcan/report.json
+baseline=b0bb789a293214936d4d8005d719d40c1603d77a changed=1
+collect exit=0 wall=0.27s
+test-affected subset selected=2/10 {'P0': 2, 'P1': 0, 'P2': 0, 'P3': 0} history=missing estimate=12.60s budget=90s over=None retry=0
+collected=2 workers=1 history=0
+w1 exit=1 wall=0.32s
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+__________________________________ test_first __________________________________
+
+pytestconfig = <_pytest.config.Config object at 0x1059f37a0>
+
+    def test_first(pytestconfig):
+        path = pathlib.Path(pytestconfig.getoption('basetemp')).parent / 'report.json'
+        mode = os.getenv('DAMAGE')
+        def corrupt():
+            data = json.loads(path.read_text())
+            if mode == "cleanup":
+                data['cleanup'] = 'incomplete'
+            elif mode == "duration":
+                data['phases'][1][3] = -1
+            else:
+                data['phases'] = [row for row in data['phases'] if row[1] != mode]
+            path.write_text(json.dumps(data))
+        if mode:
+            atexit.register(corrupt)
+        else:
+>           assert not os.getenv('FAIL_FIRST')
+E           AssertionError: assert not '1'
+E            +  where '1' = <function getenv at 0x1058ee520>('FAIL_FIRST')
+E            +    where <function getenv at 0x1058ee520> = os.getenv
+
+tests/test_retry.py:18: AssertionError
+1 failed, 1 passed, 8 deselected in 0.02s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re0/a/.local_runtime/affected/run-sw3fpcan/w1/report.json: tests/test_retry.py::test_first call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=0.82s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re0/a/backend exit 1 state {
+  "refs/heads/main": [
+    "tests/test_retry.py::test_first"
+  ]
+}
+
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "b0bb789a293214936d4d8005d719d40c1603d77a", "changed_paths": ["backend/tests/test_retry.py"], "excluded_paths": [], "selected": 2, "unselected": 8, "executed": 2, "total": 10, "selected_ids": ["tests/test_retry.py::test_first", "tests/test_retry.py::test_second"], "reasons": {"tests/test_retry.py::test_first": ["CHANGED backend/tests/test_retry.py", "base tests.test_retry:*", "current tests.test_retry:*"], "tests/test_retry.py::test_second": ["CHANGED backend/tests/test_retry.py", "base tests.test_retry:*", "current tests.test_retry:*"]}, "changed_symbols": {"backend/tests/test_retry.py": ["*"]}, "chains": ["base tests.test_retry:*", "current tests.test_retry:*"], "fallback": [], "warnings": [], "outcomes": {"tests/test_retry.py::test_first": "failed", "tests/test_retry.py::test_second": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.6, "priorities": {"P0": 2, "P1": 0, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 8}, "branch_key": "refs/heads/main", "pending": ["tests/test_retry.py::test_first"], "retested": [], "resolved": [], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_retry.py::test_first": 0, "tests/test_retry.py::test_second": 0}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.6, "worker_seconds": [0.3], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 2, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re0/a/.local_runtime/affected/run-sw3fpcan/w1/report.json: tests/test_retry.py::test_first call: failed , exit=1, see pytest.log for cleanup", "wall_seconds": 0.8218776249996154}
+test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re0/a/.local_runtime/affected/run-obzocsle/report.json
+baseline=b0bb789a293214936d4d8005d719d40c1603d77a changed=1
+collect exit=0 wall=0.27s
+test-affected subset selected=2/10 {'P0': 2, 'P1': 0, 'P2': 0, 'P3': 0} history=missing estimate=12.30s budget=90s over=None retry=1
+collected=2 workers=2 history=0
+w1 exit=0 wall=0.33s
+w2 exit=0 wall=0.33s
+.                                                                        [100%]
+1 passed, 9 deselected in 0.01s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re0/a/.local_runtime/affected/run-obzocsle/w1/report.json: tests/test_retry.py::test_first: expected tests/test_retry.py::test_first call, got teardown, exit=0, see pytest.log for cleanup
+FAILED wall=0.83s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re0/a/backend exit 1 state {
+  "refs/heads/main": []
+}
+
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "b0bb789a293214936d4d8005d719d40c1603d77a", "changed_paths": ["backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 2, "unselected": 8, "executed": 2, "total": 10, "selected_ids": ["tests/test_retry.py::test_first", "tests/test_secondary.py::test_secondary"], "reasons": {"tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*"], "tests/test_retry.py::test_first": ["LAST_FAILED"]}, "changed_symbols": {"backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": [], "warnings": [], "outcomes": {"tests/test_retry.py::test_first": "passed", "tests/test_secondary.py::test_secondary": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.3, "priorities": {"P0": 2, "P1": 0, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 8}, "branch_key": "refs/heads/main", "pending": [], "retested": ["tests/test_retry.py::test_first"], "resolved": ["tests/test_retry.py::test_first"], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_secondary.py::test_secondary": 0, "tests/test_retry.py::test_first": 0}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.3, "worker_seconds": [0.15, 0.15], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 2, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re0/a/.local_runtime/affected/run-obzocsle/w1/report.json: tests/test_retry.py::test_first: expected tests/test_retry.py::test_first call, got teardown, exit=0, see pytest.log for cleanup", "wall_seconds": 0.8329110420017969}
+FAILED
+tests/affected/test_round1.py::test_invalid_success_cannot_resolve[setup] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re1/a/.local_runtime/affected/run-mfzx6rg4/report.json
+baseline=ce79a7c476682f3151d6ce01e8d32800ecc3c80f changed=1
+collect exit=0 wall=0.27s
+test-affected subset selected=2/10 {'P0': 2, 'P1': 0, 'P2': 0, 'P3': 0} history=missing estimate=12.60s budget=90s over=None retry=0
+collected=2 workers=1 history=0
+w1 exit=1 wall=0.27s
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+__________________________________ test_first __________________________________
+
+pytestconfig = <_pytest.config.Config object at 0x10188d310>
+
+    def test_first(pytestconfig):
+        path = pathlib.Path(pytestconfig.getoption('basetemp')).parent / 'report.json'
+        mode = os.getenv('DAMAGE')
+        def corrupt():
+            data = json.loads(path.read_text())
+            if mode == "cleanup":
+                data['cleanup'] = 'incomplete'
+            elif mode == "duration":
+                data['phases'][1][3] = -1
+            else:
+                data['phases'] = [row for row in data['phases'] if row[1] != mode]
+            path.write_text(json.dumps(data))
+        if mode:
+            atexit.register(corrupt)
+        else:
+>           assert not os.getenv('FAIL_FIRST')
+E           AssertionError: assert not '1'
+E            +  where '1' = <function getenv at 0x1006e6520>('FAIL_FIRST')
+E            +    where <function getenv at 0x1006e6520> = os.getenv
+
+tests/test_retry.py:18: AssertionError
+1 failed, 1 passed, 8 deselected in 0.02s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re1/a/.local_runtime/affected/run-mfzx6rg4/w1/report.json: tests/test_retry.py::test_first call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=0.78s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re1/a/backend exit 1 state {
+  "refs/heads/main": [
+    "tests/test_retry.py::test_first"
+  ]
+}
+
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "ce79a7c476682f3151d6ce01e8d32800ecc3c80f", "changed_paths": ["backend/tests/test_retry.py"], "excluded_paths": [], "selected": 2, "unselected": 8, "executed": 2, "total": 10, "selected_ids": ["tests/test_retry.py::test_first", "tests/test_retry.py::test_second"], "reasons": {"tests/test_retry.py::test_first": ["CHANGED backend/tests/test_retry.py", "base tests.test_retry:*", "current tests.test_retry:*"], "tests/test_retry.py::test_second": ["CHANGED backend/tests/test_retry.py", "base tests.test_retry:*", "current tests.test_retry:*"]}, "changed_symbols": {"backend/tests/test_retry.py": ["*"]}, "chains": ["base tests.test_retry:*", "current tests.test_retry:*"], "fallback": [], "warnings": [], "outcomes": {"tests/test_retry.py::test_first": "failed", "tests/test_retry.py::test_second": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.6, "priorities": {"P0": 2, "P1": 0, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 8}, "branch_key": "refs/heads/main", "pending": ["tests/test_retry.py::test_first"], "retested": [], "resolved": [], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_retry.py::test_first": 0, "tests/test_retry.py::test_second": 0}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.6, "worker_seconds": [0.3], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 2, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re1/a/.local_runtime/affected/run-mfzx6rg4/w1/report.json: tests/test_retry.py::test_first call: failed , exit=1, see pytest.log for cleanup", "wall_seconds": 0.7759298750024755}
+test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re1/a/.local_runtime/affected/run-xsekzw6f/report.json
+baseline=ce79a7c476682f3151d6ce01e8d32800ecc3c80f changed=1
+collect exit=0 wall=0.26s
+test-affected subset selected=2/10 {'P0': 2, 'P1': 0, 'P2': 0, 'P3': 0} history=missing estimate=12.30s budget=90s over=None retry=1
+collected=2 workers=2 history=0
+w1 exit=0 wall=0.28s
+w2 exit=0 wall=0.28s
+.                                                                        [100%]
+1 passed, 9 deselected in 0.00s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re1/a/.local_runtime/affected/run-xsekzw6f/w1/report.json: tests/test_retry.py::test_first: expected  setup, got call, exit=0, see pytest.log for cleanup
+FAILED wall=0.77s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re1/a/backend exit 1 state {
+  "refs/heads/main": [
+    "tests/test_retry.py::test_first"
+  ]
+}
+
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "ce79a7c476682f3151d6ce01e8d32800ecc3c80f", "changed_paths": ["backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 2, "unselected": 8, "executed": 1, "total": 10, "selected_ids": ["tests/test_retry.py::test_first", "tests/test_secondary.py::test_secondary"], "reasons": {"tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*"], "tests/test_retry.py::test_first": ["LAST_FAILED"]}, "changed_symbols": {"backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": [], "warnings": [], "outcomes": {"tests/test_secondary.py::test_secondary": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.3, "priorities": {"P0": 2, "P1": 0, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 8}, "branch_key": "refs/heads/main", "pending": ["tests/test_retry.py::test_first"], "retested": ["tests/test_retry.py::test_first"], "resolved": [], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_secondary.py::test_secondary": 0, "tests/test_retry.py::test_first": 0}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.3, "worker_seconds": [0.15, 0.15], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 2, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re1/a/.local_runtime/affected/run-xsekzw6f/w1/report.json: tests/test_retry.py::test_first: expected  setup, got call, exit=0, see pytest.log for cleanup", "wall_seconds": 0.7677991249947809}
+test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re1/a/.local_runtime/affected/run-rdh3bwe3/report.json
+baseline=ce79a7c476682f3151d6ce01e8d32800ecc3c80f changed=1
+collect exit=0 wall=0.27s
+test-affected subset selected=2/10 {'P0': 2, 'P1': 0, 'P2': 0, 'P3': 0} history=missing estimate=12.30s budget=90s over=None retry=1
+collected=2 workers=2 history=0
+w2 exit=0 wall=0.27s
+w1 exit=1 wall=0.33s
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________________ test_first __________________________________
+
+pytestconfig = <_pytest.config.Config object at 0x1049515e0>
+
+    def test_first(pytestconfig):
+        path = pathlib.Path(pytestconfig.getoption('basetemp')).parent / 'report.json'
+        mode = os.getenv('DAMAGE')
+        def corrupt():
+            data = json.loads(path.read_text())
+            if mode == "cleanup":
+                data['cleanup'] = 'incomplete'
+            elif mode == "duration":
+                data['phases'][1][3] = -1
+            else:
+                data['phases'] = [row for row in data['phases'] if row[1] != mode]
+            path.write_text(json.dumps(data))
+        if mode:
+            atexit.register(corrupt)
+        else:
+>           assert not os.getenv('FAIL_FIRST')
+E           AssertionError: assert not '1'
+E            +  where '1' = <function getenv at 0x10496e520>('FAIL_FIRST')
+E            +    where <function getenv at 0x10496e520> = os.getenv
+
+tests/test_retry.py:18: AssertionError
+1 failed, 9 deselected in 0.02s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re1/a/.local_runtime/affected/run-rdh3bwe3/w1/report.json: tests/test_retry.py::test_first call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=0.83s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re1/a/backend exit 1 state {
+  "refs/heads/main": [
+    "tests/test_retry.py::test_first"
+  ]
+}
+
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "ce79a7c476682f3151d6ce01e8d32800ecc3c80f", "changed_paths": ["backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 2, "unselected": 8, "executed": 2, "total": 10, "selected_ids": ["tests/test_retry.py::test_first", "tests/test_secondary.py::test_secondary"], "reasons": {"tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*"], "tests/test_retry.py::test_first": ["LAST_FAILED"]}, "changed_symbols": {"backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": [], "warnings": [], "outcomes": {"tests/test_retry.py::test_first": "failed", "tests/test_secondary.py::test_secondary": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.3, "priorities": {"P0": 2, "P1": 0, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 8}, "branch_key": "refs/heads/main", "pending": ["tests/test_retry.py::test_first"], "retested": ["tests/test_retry.py::test_first"], "resolved": [], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_secondary.py::test_secondary": 0, "tests/test_retry.py::test_first": 0}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.3, "worker_seconds": [0.15, 0.15], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 2, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re1/a/.local_runtime/affected/run-rdh3bwe3/w1/report.json: tests/test_retry.py::test_first call: failed , exit=1, see pytest.log for cleanup", "wall_seconds": 0.827519124999526}
+test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re1/a/.local_runtime/affected/run-1k9uqhyz/report.json
+baseline=ce79a7c476682f3151d6ce01e8d32800ecc3c80f changed=1
+collect exit=0 wall=0.27s
+test-affected subset selected=2/10 {'P0': 2, 'P1': 0, 'P2': 0, 'P3': 0} history=missing estimate=12.30s budget=90s over=None retry=1
+collected=2 workers=2 history=0
+w1 exit=0 wall=0.33s
+w2 exit=0 wall=0.32s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_retry.py
+0.00s tests/test_secondary.py
+Subset only. Full acceptance still required: make test-parallel
+PASSED wall=0.83s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re1/a/backend exit 0 state {
+  "refs/heads/main": []
+}
+
+{"status": "PASSED", "mode": "subset", "base_ref": "HEAD", "baseline": "ce79a7c476682f3151d6ce01e8d32800ecc3c80f", "changed_paths": ["backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 2, "unselected": 8, "executed": 2, "total": 10, "selected_ids": ["tests/test_retry.py::test_first", "tests/test_secondary.py::test_secondary"], "reasons": {"tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*"], "tests/test_retry.py::test_first": ["LAST_FAILED"]}, "changed_symbols": {"backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": [], "warnings": [], "outcomes": {"tests/test_retry.py::test_first": "passed", "tests/test_secondary.py::test_secondary": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.3, "priorities": {"P0": 2, "P1": 0, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 8}, "branch_key": "refs/heads/main", "pending": [], "retested": ["tests/test_retry.py::test_first"], "resolved": ["tests/test_retry.py::test_first"], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_secondary.py::test_secondary": 0, "tests/test_retry.py::test_first": 0}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.3, "worker_seconds": [0.15, 0.15], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 2, "wall_seconds": 0.8263515829894459}
+PASSED
+tests/affected/test_round1.py::test_invalid_success_cannot_resolve[teardown] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re2/a/.local_runtime/affected/run-gdy481sg/report.json
+baseline=71dc1d539d6d7444a482a79ec3bfeae3b206491b changed=1
+collect exit=0 wall=0.28s
+test-affected subset selected=2/10 {'P0': 2, 'P1': 0, 'P2': 0, 'P3': 0} history=missing estimate=12.60s budget=90s over=None retry=0
+collected=2 workers=1 history=0
+w1 exit=1 wall=0.28s
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+__________________________________ test_first __________________________________
+
+pytestconfig = <_pytest.config.Config object at 0x10208b860>
+
+    def test_first(pytestconfig):
+        path = pathlib.Path(pytestconfig.getoption('basetemp')).parent / 'report.json'
+        mode = os.getenv('DAMAGE')
+        def corrupt():
+            data = json.loads(path.read_text())
+            if mode == "cleanup":
+                data['cleanup'] = 'incomplete'
+            elif mode == "duration":
+                data['phases'][1][3] = -1
+            else:
+                data['phases'] = [row for row in data['phases'] if row[1] != mode]
+            path.write_text(json.dumps(data))
+        if mode:
+            atexit.register(corrupt)
+        else:
+>           assert not os.getenv('FAIL_FIRST')
+E           AssertionError: assert not '1'
+E            +  where '1' = <function getenv at 0x100f76520>('FAIL_FIRST')
+E            +    where <function getenv at 0x100f76520> = os.getenv
+
+tests/test_retry.py:18: AssertionError
+1 failed, 1 passed, 8 deselected in 0.02s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re2/a/.local_runtime/affected/run-gdy481sg/w1/report.json: tests/test_retry.py::test_first call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=0.78s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re2/a/backend exit 1 state {
+  "refs/heads/main": [
+    "tests/test_retry.py::test_first"
+  ]
+}
+
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "71dc1d539d6d7444a482a79ec3bfeae3b206491b", "changed_paths": ["backend/tests/test_retry.py"], "excluded_paths": [], "selected": 2, "unselected": 8, "executed": 2, "total": 10, "selected_ids": ["tests/test_retry.py::test_first", "tests/test_retry.py::test_second"], "reasons": {"tests/test_retry.py::test_first": ["CHANGED backend/tests/test_retry.py", "base tests.test_retry:*", "current tests.test_retry:*"], "tests/test_retry.py::test_second": ["CHANGED backend/tests/test_retry.py", "base tests.test_retry:*", "current tests.test_retry:*"]}, "changed_symbols": {"backend/tests/test_retry.py": ["*"]}, "chains": ["base tests.test_retry:*", "current tests.test_retry:*"], "fallback": [], "warnings": [], "outcomes": {"tests/test_retry.py::test_first": "failed", "tests/test_retry.py::test_second": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.6, "priorities": {"P0": 2, "P1": 0, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 8}, "branch_key": "refs/heads/main", "pending": ["tests/test_retry.py::test_first"], "retested": [], "resolved": [], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_retry.py::test_first": 0, "tests/test_retry.py::test_second": 0}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.6, "worker_seconds": [0.3], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 2, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re2/a/.local_runtime/affected/run-gdy481sg/w1/report.json: tests/test_retry.py::test_first call: failed , exit=1, see pytest.log for cleanup", "wall_seconds": 0.7810293750080746}
+test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re2/a/.local_runtime/affected/run-4u5q3x08/report.json
+baseline=71dc1d539d6d7444a482a79ec3bfeae3b206491b changed=1
+collect exit=0 wall=0.28s
+test-affected subset selected=2/10 {'P0': 2, 'P1': 0, 'P2': 0, 'P3': 0} history=missing estimate=12.30s budget=90s over=None retry=1
+collected=2 workers=2 history=0
+w1 exit=0 wall=0.28s
+w2 exit=0 wall=0.27s
+.                                                                        [100%]
+1 passed, 9 deselected in 0.00s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re2/a/.local_runtime/affected/run-4u5q3x08/w1/report.json: incomplete tests/test_retry.py::test_first: missing teardown, exit=0, see pytest.log for cleanup
+FAILED wall=0.78s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re2/a/backend exit 1 state {
+  "refs/heads/main": [
+    "tests/test_retry.py::test_first"
+  ]
+}
+
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "71dc1d539d6d7444a482a79ec3bfeae3b206491b", "changed_paths": ["backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 2, "unselected": 8, "executed": 2, "total": 10, "selected_ids": ["tests/test_retry.py::test_first", "tests/test_secondary.py::test_secondary"], "reasons": {"tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*"], "tests/test_retry.py::test_first": ["LAST_FAILED"]}, "changed_symbols": {"backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": [], "warnings": [], "outcomes": {"tests/test_retry.py::test_first": "incomplete", "tests/test_secondary.py::test_secondary": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.3, "priorities": {"P0": 2, "P1": 0, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 8}, "branch_key": "refs/heads/main", "pending": ["tests/test_retry.py::test_first"], "retested": ["tests/test_retry.py::test_first"], "resolved": [], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_secondary.py::test_secondary": 0, "tests/test_retry.py::test_first": 0}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.3, "worker_seconds": [0.15, 0.15], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 2, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re2/a/.local_runtime/affected/run-4u5q3x08/w1/report.json: incomplete tests/test_retry.py::test_first: missing teardown, exit=0, see pytest.log for cleanup", "wall_seconds": 0.7799825410038466}
+test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re2/a/.local_runtime/affected/run-_rie_zo0/report.json
+baseline=71dc1d539d6d7444a482a79ec3bfeae3b206491b changed=1
+collect exit=0 wall=0.27s
+test-affected subset selected=2/10 {'P0': 2, 'P1': 0, 'P2': 0, 'P3': 0} history=missing estimate=12.30s budget=90s over=None retry=1
+collected=2 workers=2 history=0
+w1 exit=1 wall=0.28s
+w2 exit=0 wall=0.28s
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________________ test_first __________________________________
+
+pytestconfig = <_pytest.config.Config object at 0x101c9b3e0>
+
+    def test_first(pytestconfig):
+        path = pathlib.Path(pytestconfig.getoption('basetemp')).parent / 'report.json'
+        mode = os.getenv('DAMAGE')
+        def corrupt():
+            data = json.loads(path.read_text())
+            if mode == "cleanup":
+                data['cleanup'] = 'incomplete'
+            elif mode == "duration":
+                data['phases'][1][3] = -1
+            else:
+                data['phases'] = [row for row in data['phases'] if row[1] != mode]
+            path.write_text(json.dumps(data))
+        if mode:
+            atexit.register(corrupt)
+        else:
+>           assert not os.getenv('FAIL_FIRST')
+E           AssertionError: assert not '1'
+E            +  where '1' = <function getenv at 0x101082520>('FAIL_FIRST')
+E            +    where <function getenv at 0x101082520> = os.getenv
+
+tests/test_retry.py:18: AssertionError
+1 failed, 9 deselected in 0.02s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re2/a/.local_runtime/affected/run-_rie_zo0/w1/report.json: tests/test_retry.py::test_first call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=0.78s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re2/a/backend exit 1 state {
+  "refs/heads/main": [
+    "tests/test_retry.py::test_first"
+  ]
+}
+
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "71dc1d539d6d7444a482a79ec3bfeae3b206491b", "changed_paths": ["backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 2, "unselected": 8, "executed": 2, "total": 10, "selected_ids": ["tests/test_retry.py::test_first", "tests/test_secondary.py::test_secondary"], "reasons": {"tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*"], "tests/test_retry.py::test_first": ["LAST_FAILED"]}, "changed_symbols": {"backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": [], "warnings": [], "outcomes": {"tests/test_retry.py::test_first": "failed", "tests/test_secondary.py::test_secondary": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.3, "priorities": {"P0": 2, "P1": 0, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 8}, "branch_key": "refs/heads/main", "pending": ["tests/test_retry.py::test_first"], "retested": ["tests/test_retry.py::test_first"], "resolved": [], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_secondary.py::test_secondary": 0, "tests/test_retry.py::test_first": 0}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.3, "worker_seconds": [0.15, 0.15], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 2, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re2/a/.local_runtime/affected/run-_rie_zo0/w1/report.json: tests/test_retry.py::test_first call: failed , exit=1, see pytest.log for cleanup", "wall_seconds": 0.776806875001057}
+test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re2/a/.local_runtime/affected/run-648ap_ca/report.json
+baseline=71dc1d539d6d7444a482a79ec3bfeae3b206491b changed=1
+collect exit=0 wall=0.27s
+test-affected subset selected=2/10 {'P0': 2, 'P1': 0, 'P2': 0, 'P3': 0} history=missing estimate=12.30s budget=90s over=None retry=1
+collected=2 workers=2 history=0
+w1 exit=0 wall=0.28s
+w2 exit=0 wall=0.28s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_retry.py
+0.00s tests/test_secondary.py
+Subset only. Full acceptance still required: make test-parallel
+PASSED wall=0.77s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re2/a/backend exit 0 state {
+  "refs/heads/main": []
+}
+
+{"status": "PASSED", "mode": "subset", "base_ref": "HEAD", "baseline": "71dc1d539d6d7444a482a79ec3bfeae3b206491b", "changed_paths": ["backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 2, "unselected": 8, "executed": 2, "total": 10, "selected_ids": ["tests/test_retry.py::test_first", "tests/test_secondary.py::test_secondary"], "reasons": {"tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*"], "tests/test_retry.py::test_first": ["LAST_FAILED"]}, "changed_symbols": {"backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": [], "warnings": [], "outcomes": {"tests/test_retry.py::test_first": "passed", "tests/test_secondary.py::test_secondary": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.3, "priorities": {"P0": 2, "P1": 0, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 8}, "branch_key": "refs/heads/main", "pending": [], "retested": ["tests/test_retry.py::test_first"], "resolved": ["tests/test_retry.py::test_first"], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_secondary.py::test_secondary": 0, "tests/test_retry.py::test_first": 0}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.3, "worker_seconds": [0.15, 0.15], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 2, "wall_seconds": 0.7746035830059554}
+PASSED
+tests/affected/test_round1.py::test_invalid_success_cannot_resolve[duration] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re3/a/.local_runtime/affected/run-p8606elb/report.json
+baseline=bdf14d561e4cd8ad081c044a9107f3804a2059dd changed=1
+collect exit=0 wall=0.27s
+test-affected subset selected=2/10 {'P0': 2, 'P1': 0, 'P2': 0, 'P3': 0} history=missing estimate=12.60s budget=90s over=None retry=0
+collected=2 workers=1 history=0
+w1 exit=1 wall=0.26s
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+__________________________________ test_first __________________________________
+
+pytestconfig = <_pytest.config.Config object at 0x101958d70>
+
+    def test_first(pytestconfig):
+        path = pathlib.Path(pytestconfig.getoption('basetemp')).parent / 'report.json'
+        mode = os.getenv('DAMAGE')
+        def corrupt():
+            data = json.loads(path.read_text())
+            if mode == "cleanup":
+                data['cleanup'] = 'incomplete'
+            elif mode == "duration":
+                data['phases'][1][3] = -1
+            else:
+                data['phases'] = [row for row in data['phases'] if row[1] != mode]
+            path.write_text(json.dumps(data))
+        if mode:
+            atexit.register(corrupt)
+        else:
+>           assert not os.getenv('FAIL_FIRST')
+E           AssertionError: assert not '1'
+E            +  where '1' = <function getenv at 0x101412520>('FAIL_FIRST')
+E            +    where <function getenv at 0x101412520> = os.getenv
+
+tests/test_retry.py:18: AssertionError
+1 failed, 1 passed, 8 deselected in 0.02s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re3/a/.local_runtime/affected/run-p8606elb/w1/report.json: tests/test_retry.py::test_first call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=0.75s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re3/a/backend exit 1 state {
+  "refs/heads/main": [
+    "tests/test_retry.py::test_first"
+  ]
+}
+
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "bdf14d561e4cd8ad081c044a9107f3804a2059dd", "changed_paths": ["backend/tests/test_retry.py"], "excluded_paths": [], "selected": 2, "unselected": 8, "executed": 2, "total": 10, "selected_ids": ["tests/test_retry.py::test_first", "tests/test_retry.py::test_second"], "reasons": {"tests/test_retry.py::test_first": ["CHANGED backend/tests/test_retry.py", "base tests.test_retry:*", "current tests.test_retry:*"], "tests/test_retry.py::test_second": ["CHANGED backend/tests/test_retry.py", "base tests.test_retry:*", "current tests.test_retry:*"]}, "changed_symbols": {"backend/tests/test_retry.py": ["*"]}, "chains": ["base tests.test_retry:*", "current tests.test_retry:*"], "fallback": [], "warnings": [], "outcomes": {"tests/test_retry.py::test_first": "failed", "tests/test_retry.py::test_second": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.6, "priorities": {"P0": 2, "P1": 0, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 8}, "branch_key": "refs/heads/main", "pending": ["tests/test_retry.py::test_first"], "retested": [], "resolved": [], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_retry.py::test_first": 0, "tests/test_retry.py::test_second": 0}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.6, "worker_seconds": [0.3], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 2, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re3/a/.local_runtime/affected/run-p8606elb/w1/report.json: tests/test_retry.py::test_first call: failed , exit=1, see pytest.log for cleanup", "wall_seconds": 0.7544378329912433}
+test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re3/a/.local_runtime/affected/run-35btj4f5/report.json
+baseline=bdf14d561e4cd8ad081c044a9107f3804a2059dd changed=1
+collect exit=0 wall=0.27s
+test-affected subset selected=2/10 {'P0': 2, 'P1': 0, 'P2': 0, 'P3': 0} history=missing estimate=12.30s budget=90s over=None retry=1
+collected=2 workers=2 history=0
+w1 exit=0 wall=0.32s
+w2 exit=0 wall=0.32s
+.                                                                        [100%]
+1 passed, 9 deselected in 0.00s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re3/a/.local_runtime/affected/run-35btj4f5/w1/report.json: invalid duration for tests/test_retry.py::test_first call, exit=0, see pytest.log for cleanup
+FAILED wall=0.83s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re3/a/backend exit 1 state {
+  "refs/heads/main": []
+}
+
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "bdf14d561e4cd8ad081c044a9107f3804a2059dd", "changed_paths": ["backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 2, "unselected": 8, "executed": 2, "total": 10, "selected_ids": ["tests/test_retry.py::test_first", "tests/test_secondary.py::test_secondary"], "reasons": {"tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*"], "tests/test_retry.py::test_first": ["LAST_FAILED"]}, "changed_symbols": {"backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": [], "warnings": [], "outcomes": {"tests/test_retry.py::test_first": "passed", "tests/test_secondary.py::test_secondary": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.3, "priorities": {"P0": 2, "P1": 0, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 8}, "branch_key": "refs/heads/main", "pending": [], "retested": ["tests/test_retry.py::test_first"], "resolved": ["tests/test_retry.py::test_first"], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_secondary.py::test_secondary": 0, "tests/test_retry.py::test_first": 0}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.3, "worker_seconds": [0.15, 0.15], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 2, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re3/a/.local_runtime/affected/run-35btj4f5/w1/report.json: invalid duration for tests/test_retry.py::test_first call, exit=0, see pytest.log for cleanup", "wall_seconds": 0.8279287910118001}
+FAILED
+tests/affected/test_round1.py::test_invalid_success_cannot_resolve[cleanup] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re4/a/.local_runtime/affected/run-hxiieokn/report.json
+baseline=e0cfdd2d99afda6bfa05efe83a367a445a72a775 changed=1
+collect exit=0 wall=0.27s
+test-affected subset selected=2/10 {'P0': 2, 'P1': 0, 'P2': 0, 'P3': 0} history=missing estimate=12.60s budget=90s over=None retry=0
+collected=2 workers=1 history=0
+w1 exit=1 wall=0.27s
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+__________________________________ test_first __________________________________
+
+pytestconfig = <_pytest.config.Config object at 0x10384bc20>
+
+    def test_first(pytestconfig):
+        path = pathlib.Path(pytestconfig.getoption('basetemp')).parent / 'report.json'
+        mode = os.getenv('DAMAGE')
+        def corrupt():
+            data = json.loads(path.read_text())
+            if mode == "cleanup":
+                data['cleanup'] = 'incomplete'
+            elif mode == "duration":
+                data['phases'][1][3] = -1
+            else:
+                data['phases'] = [row for row in data['phases'] if row[1] != mode]
+            path.write_text(json.dumps(data))
+        if mode:
+            atexit.register(corrupt)
+        else:
+>           assert not os.getenv('FAIL_FIRST')
+E           AssertionError: assert not '1'
+E            +  where '1' = <function getenv at 0x1037e2520>('FAIL_FIRST')
+E            +    where <function getenv at 0x1037e2520> = os.getenv
+
+tests/test_retry.py:18: AssertionError
+1 failed, 1 passed, 8 deselected in 0.02s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re4/a/.local_runtime/affected/run-hxiieokn/w1/report.json: tests/test_retry.py::test_first call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=0.77s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re4/a/backend exit 1 state {
+  "refs/heads/main": [
+    "tests/test_retry.py::test_first"
+  ]
+}
+
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "e0cfdd2d99afda6bfa05efe83a367a445a72a775", "changed_paths": ["backend/tests/test_retry.py"], "excluded_paths": [], "selected": 2, "unselected": 8, "executed": 2, "total": 10, "selected_ids": ["tests/test_retry.py::test_first", "tests/test_retry.py::test_second"], "reasons": {"tests/test_retry.py::test_first": ["CHANGED backend/tests/test_retry.py", "base tests.test_retry:*", "current tests.test_retry:*"], "tests/test_retry.py::test_second": ["CHANGED backend/tests/test_retry.py", "base tests.test_retry:*", "current tests.test_retry:*"]}, "changed_symbols": {"backend/tests/test_retry.py": ["*"]}, "chains": ["base tests.test_retry:*", "current tests.test_retry:*"], "fallback": [], "warnings": [], "outcomes": {"tests/test_retry.py::test_first": "failed", "tests/test_retry.py::test_second": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.6, "priorities": {"P0": 2, "P1": 0, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 8}, "branch_key": "refs/heads/main", "pending": ["tests/test_retry.py::test_first"], "retested": [], "resolved": [], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_retry.py::test_first": 0, "tests/test_retry.py::test_second": 0}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.6, "worker_seconds": [0.3], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 2, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re4/a/.local_runtime/affected/run-hxiieokn/w1/report.json: tests/test_retry.py::test_first call: failed , exit=1, see pytest.log for cleanup", "wall_seconds": 0.772920499992324}
+test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re4/a/.local_runtime/affected/run-u29i7joo/report.json
+baseline=e0cfdd2d99afda6bfa05efe83a367a445a72a775 changed=1
+collect exit=0 wall=0.27s
+test-affected subset selected=2/10 {'P0': 2, 'P1': 0, 'P2': 0, 'P3': 0} history=missing estimate=12.30s budget=90s over=None retry=1
+collected=2 workers=2 history=0
+w1 exit=0 wall=0.28s
+w2 exit=0 wall=0.28s
+.                                                                        [100%]
+1 passed, 9 deselected in 0.00s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re4/a/.local_runtime/affected/run-u29i7joo/w1/report.json: collection/cleanup: [], warnings: [], exit=0, see pytest.log for cleanup
+FAILED wall=0.77s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re4/a/backend exit 1 state {
+  "refs/heads/main": []
+}
+
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "e0cfdd2d99afda6bfa05efe83a367a445a72a775", "changed_paths": ["backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 2, "unselected": 8, "executed": 2, "total": 10, "selected_ids": ["tests/test_retry.py::test_first", "tests/test_secondary.py::test_secondary"], "reasons": {"tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*"], "tests/test_retry.py::test_first": ["LAST_FAILED"]}, "changed_symbols": {"backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": [], "warnings": [], "outcomes": {"tests/test_retry.py::test_first": "passed", "tests/test_secondary.py::test_secondary": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.3, "priorities": {"P0": 2, "P1": 0, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 8}, "branch_key": "refs/heads/main", "pending": [], "retested": ["tests/test_retry.py::test_first"], "resolved": ["tests/test_retry.py::test_first"], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_secondary.py::test_secondary": 0, "tests/test_retry.py::test_first": 0}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.3, "worker_seconds": [0.15, 0.15], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 2, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_invalid_success_cannot_re4/a/.local_runtime/affected/run-u29i7joo/w1/report.json: collection/cleanup: [], warnings: [], exit=0, see pytest.log for cleanup", "wall_seconds": 0.7744731249986216}
+FAILED
+tests/affected/test_round1.py::test_crash_keeps_same_worker_failure test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_crash_keeps_same_worker_f0/a/.local_runtime/affected/run-b97qqe0b/report.json
+baseline=b45faaf8dbf9625e0b21a469ccc153a9d25f527a changed=1
+collect exit=0 wall=0.27s
+test-affected subset selected=2/10 {'P0': 2, 'P1': 0, 'P2': 0, 'P3': 0} history=missing estimate=12.60s budget=90s over=None retry=0
+collected=2 workers=1 history=0
+w1 exit=23 wall=0.28s
+F
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_crash_keeps_same_worker_f0/a/.local_runtime/affected/run-b97qqe0b/w1/report.json: [Errno 2] No such file or directory: '/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_crash_keeps_same_worker_f0/a/.local_runtime/affected/run-b97qqe0b/w1/report.json', exit=23, cleanup unconfirmed
+FAILED wall=0.78s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_crash_keeps_same_worker_f0/a/backend exit 1 state None
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "b45faaf8dbf9625e0b21a469ccc153a9d25f527a", "changed_paths": ["backend/tests/test_retry.py"], "excluded_paths": [], "selected": 2, "unselected": 8, "executed": 0, "total": 10, "selected_ids": ["tests/test_retry.py::test_first", "tests/test_retry.py::test_second"], "reasons": {"tests/test_retry.py::test_first": ["CHANGED backend/tests/test_retry.py", "base tests.test_retry:*", "current tests.test_retry:*"], "tests/test_retry.py::test_second": ["CHANGED backend/tests/test_retry.py", "base tests.test_retry:*", "current tests.test_retry:*"]}, "changed_symbols": {"backend/tests/test_retry.py": ["*"]}, "chains": ["base tests.test_retry:*", "current tests.test_retry:*"], "fallback": [], "warnings": [], "outcomes": {}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.6, "priorities": {"P0": 2, "P1": 0, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 8}, "branch_key": "refs/heads/main", "pending": [], "retested": [], "resolved": [], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_retry.py::test_first": 0, "tests/test_retry.py::test_second": 0}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.6, "worker_seconds": [0.3], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 2, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_crash_keeps_same_worker_f0/a/.local_runtime/affected/run-b97qqe0b/w1/report.json: [Errno 2] No such file or directory: '/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_crash_keeps_same_worker_f0/a/.local_runtime/affected/run-b97qqe0b/w1/report.json', exit=23, cleanup unconfirmed", "wall_seconds": 0.7752617919904878}
+FAILED
+tests/affected/test_round1.py::test_crash_never_resolves_a_successful_peer test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_crash_never_resolves_a_su0/a/.local_runtime/affected/run-9_vjgmo3/report.json
+baseline=2e9ef651fec537d7efa27f6dc426a4c449126fe1 changed=1
+collect exit=0 wall=0.27s
+test-affected subset selected=1/10 {'P0': 1, 'P1': 0, 'P2': 0, 'P3': 0} history=missing estimate=12.30s budget=90s over=None retry=0
+collected=1 workers=1 history=0
+w1 exit=1 wall=0.28s
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________________ test_secondary ________________________________
+
+>   def test_secondary(): assert False
+                          ^^^^^^^^^^^^
+E   assert False
+
+tests/test_secondary.py:1: AssertionError
+1 failed, 9 deselected in 0.01s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_crash_never_resolves_a_su0/a/.local_runtime/affected/run-9_vjgmo3/w1/report.json: tests/test_secondary.py::test_secondary call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=0.77s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_crash_never_resolves_a_su0/a/backend exit 1 state {
+  "refs/heads/main": [
+    "tests/test_secondary.py::test_secondary"
+  ]
+}
+
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "2e9ef651fec537d7efa27f6dc426a4c449126fe1", "changed_paths": ["backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 1, "unselected": 9, "executed": 1, "total": 10, "selected_ids": ["tests/test_secondary.py::test_secondary"], "reasons": {"tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*"]}, "changed_symbols": {"backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": [], "warnings": [], "outcomes": {"tests/test_secondary.py::test_secondary": "failed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.3, "priorities": {"P0": 1, "P1": 0, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 9}, "branch_key": "refs/heads/main", "pending": ["tests/test_secondary.py::test_secondary"], "retested": [], "resolved": [], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_secondary.py::test_secondary": 0}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.3, "worker_seconds": [0.15], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 1, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_crash_never_resolves_a_su0/a/.local_runtime/affected/run-9_vjgmo3/w1/report.json: tests/test_secondary.py::test_secondary call: failed , exit=1, see pytest.log for cleanup", "wall_seconds": 0.7708406250021653}
+test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_crash_never_resolves_a_su0/a/.local_runtime/affected/run-pj40mp2o/report.json
+baseline=2e9ef651fec537d7efa27f6dc426a4c449126fe1 changed=2
+collect exit=0 wall=0.28s
+test-affected subset selected=3/10 {'P0': 3, 'P1': 0, 'P2': 0, 'P3': 0} history=missing estimate=12.60s budget=90s over=None retry=1
+collected=3 workers=2 history=0
+w1 exit=23 wall=0.28s
+w2 exit=0 wall=0.28s
+.
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_crash_never_resolves_a_su0/a/.local_runtime/affected/run-pj40mp2o/w1/report.json: [Errno 2] No such file or directory: '/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_crash_never_resolves_a_su0/a/.local_runtime/affected/run-pj40mp2o/w1/report.json', exit=23, cleanup unconfirmed
+FAILED wall=0.81s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_crash_never_resolves_a_su0/a/backend exit 1 state {
+  "refs/heads/main": [
+    "tests/test_secondary.py::test_secondary"
+  ]
+}
+
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "2e9ef651fec537d7efa27f6dc426a4c449126fe1", "changed_paths": ["backend/tests/test_retry.py", "backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 3, "unselected": 7, "executed": 1, "total": 10, "selected_ids": ["tests/test_retry.py::test_first", "tests/test_retry.py::test_second", "tests/test_secondary.py::test_secondary"], "reasons": {"tests/test_retry.py::test_first": ["CHANGED backend/tests/test_retry.py", "base tests.test_retry:*", "current tests.test_retry:*"], "tests/test_retry.py::test_second": ["CHANGED backend/tests/test_retry.py", "base tests.test_retry:*", "current tests.test_retry:*"], "tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*", "LAST_FAILED"]}, "changed_symbols": {"backend/tests/test_retry.py": ["*"], "backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["base tests.test_retry:*", "current tests.test_retry:*", "base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": [], "warnings": [], "outcomes": {"tests/test_secondary.py::test_secondary": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.6, "priorities": {"P0": 3, "P1": 0, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 7}, "branch_key": "refs/heads/main", "pending": ["tests/test_secondary.py::test_secondary"], "retested": ["tests/test_secondary.py::test_secondary"], "resolved": [], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_retry.py::test_first": 0, "tests/test_retry.py::test_second": 0, "tests/test_secondary.py::test_secondary": 0}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.6, "worker_seconds": [0.3, 0.15], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 3, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_crash_never_resolves_a_su0/a/.local_runtime/affected/run-pj40mp2o/w1/report.json: [Errno 2] No such file or directory: '/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_crash_never_resolves_a_su0/a/.local_runtime/affected/run-pj40mp2o/w1/report.json', exit=23, cleanup unconfirmed", "wall_seconds": 0.8090222079918021}
+test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_crash_never_resolves_a_su0/a/.local_runtime/affected/run-mtpuzyu9/report.json
+baseline=2e9ef651fec537d7efa27f6dc426a4c449126fe1 changed=1
+collect exit=0 wall=0.27s
+test-affected subset selected=1/10 {'P0': 1, 'P1': 0, 'P2': 0, 'P3': 0} history=missing estimate=12.30s budget=90s over=None retry=1
+collected=1 workers=1 history=0
+w1 exit=0 wall=0.27s
+test-affected: 1 passed, 0 skipped, 0 warnings
+0.00s tests/test_secondary.py
+Subset only. Full acceptance still required: make test-parallel
+PASSED wall=0.76s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_crash_never_resolves_a_su0/a/backend exit 0 state {
+  "refs/heads/main": []
+}
+
+{"status": "PASSED", "mode": "subset", "base_ref": "HEAD", "baseline": "2e9ef651fec537d7efa27f6dc426a4c449126fe1", "changed_paths": ["backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 1, "unselected": 9, "executed": 1, "total": 10, "selected_ids": ["tests/test_secondary.py::test_secondary"], "reasons": {"tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*", "LAST_FAILED"]}, "changed_symbols": {"backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": [], "warnings": [], "outcomes": {"tests/test_secondary.py::test_secondary": "passed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.3, "priorities": {"P0": 1, "P1": 0, "P2": 0, "P3": 0}, "omitted": {"budget": 0, "unrelated": 9}, "branch_key": "refs/heads/main", "pending": [], "retested": ["tests/test_secondary.py::test_secondary"], "resolved": ["tests/test_secondary.py::test_secondary"], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_secondary.py::test_secondary": 0}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.3, "worker_seconds": [0.15], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 1, "wall_seconds": 0.7618607500044163}
+PASSED
+tests/affected/test_round1.py::test_real_git_combined_spelling test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_real_git_combined_spellin0/a/.local_runtime/affected/run-7kaust0v/report.json
+baseline=a55c27a0c4226cd7440890974f6938fbe9573832 changed=1
+collect exit=0 wall=0.27s
+test-affected subset selected=2/10 {'P0': 0, 'P1': 0, 'P2': 0, 'P3': 2} history=missing estimate=12.60s budget=90s over=None retry=0
+collected=2 workers=1 history=0
+w1 exit=1 wall=0.27s
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____________________________ test_case[first::1] ______________________________
+
+n = 1
+
+    @pytest.mark.parametrize("n", [1, 2], ids=["first::1", "last"])
+>   def test_case(n): assert False
+                      ^^^^^^^^^^^^
+E   assert False
+
+tests/test_é::value.py:3: AssertionError
+_______________________________ test_case[last] ________________________________
+
+n = 2
+
+    @pytest.mark.parametrize("n", [1, 2], ids=["first::1", "last"])
+>   def test_case(n): assert False
+                      ^^^^^^^^^^^^
+E   assert False
+
+tests/test_é::value.py:3: AssertionError
+2 failed, 8 deselected in 0.02s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_real_git_combined_spellin0/a/.local_runtime/affected/run-7kaust0v/w1/report.json: tests/test_é::value.py::test_case[first::1] call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=0.75s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_real_git_combined_spellin0/a/backend exit 1 state {
+  "refs/heads/main": [
+    "tests/test_\u00e9::value.py::test_case[first::1]",
+    "tests/test_\u00e9::value.py::test_case[last]"
+  ]
+}
+
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "a55c27a0c4226cd7440890974f6938fbe9573832", "changed_paths": ["backend/tests/test_é::value.py"], "excluded_paths": [], "selected": 2, "unselected": 8, "executed": 2, "total": 10, "selected_ids": ["tests/test_é::value.py::test_case[first::1]", "tests/test_é::value.py::test_case[last]"], "reasons": {"tests/test_é::value.py::test_case[first::1]": ["current tests.test_é::value:*"], "tests/test_é::value.py::test_case[last]": ["current tests.test_é::value:*"]}, "changed_symbols": {"backend/tests/test_é::value.py": ["*"]}, "chains": ["current tests.test_é::value:*"], "fallback": [], "warnings": [], "outcomes": {"tests/test_é::value.py::test_case[first::1]": "failed", "tests/test_é::value.py::test_case[last]": "failed"}, "skip_reasons": {}, "budget_seconds": 90, "estimated_seconds": 12.6, "priorities": {"P0": 0, "P1": 0, "P2": 0, "P3": 2}, "omitted": {"budget": 0, "unrelated": 8}, "branch_key": "refs/heads/main", "pending": ["tests/test_é::value.py::test_case[first::1]", "tests/test_é::value.py::test_case[last]"], "retested": [], "resolved": [], "missing_failed": [], "history": "missing", "history_entries": 0, "priority": {"tests/test_é::value.py::test_case[first::1]": 3, "tests/test_é::value.py::test_case[last]": 3}, "startup_seconds": 12, "safety_factor": 2, "mandatory_seconds": 12.0, "worker_seconds": [0.3], "worker_limit": 2, "over_budget": null, "omitted_ids": [], "default_estimates": 2, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/repro-tmp/test_real_git_combined_spellin0/a/.local_runtime/affected/run-7kaust0v/w1/report.json: tests/test_é::value.py::test_case[first::1] call: failed , exit=1, see pytest.log for cleanup", "wall_seconds": 0.7540970829868456}
+FAILED
+
+=================================== FAILURES ===================================
+__________________ test_path_identity[False-test_caf\xe9.py] ___________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/old/backend/tests/affected/test_round1.py:57: in test_path_identity
+    report = probe(1)
+             ^^^^^^^^
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/old/backend/tests/affected/test_feedback.py:67: in probe
+    assert actual == exit_code
+E   assert 0 == 1
+________________ test_path_identity[False-test_left::right.py] _________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/old/backend/tests/affected/test_round1.py:61: in test_path_identity
+    assert report["priority"][n] == 0
+E   assert 3 == 0
+___________________ test_path_identity[True-test_caf\xe9.py] ___________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/old/backend/tests/affected/test_round1.py:57: in test_path_identity
+    report = probe(1)
+             ^^^^^^^^
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/old/backend/tests/affected/test_feedback.py:67: in probe
+    assert actual == exit_code
+E   assert 0 == 1
+_________________ test_path_identity[True-test_left::right.py] _________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/old/backend/tests/affected/test_round1.py:61: in test_path_identity
+    assert report["priority"][n] == 0
+E   assert 3 == 0
+_____________________ test_independent_syntax_errors[base] _____________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/old/backend/tests/affected/test_round1.py:93: in test_independent_syntax_errors
+    result = probe(1, rules={(main, "GET /healthz"): (api,)})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/old/backend/tests/affected/test_feedback.py:67: in probe
+    assert actual == exit_code
+E   assert 0 == 1
+___________________ test_independent_syntax_errors[current] ____________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/old/backend/tests/affected/test_round1.py:93: in test_independent_syntax_errors
+    result = probe(1, rules={(main, "GET /healthz"): (api,)})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/old/backend/tests/affected/test_feedback.py:67: in probe
+    assert actual == exit_code
+E   assert 0 == 1
+_____________________ test_independent_syntax_errors[both] _____________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/old/backend/tests/affected/test_round1.py:93: in test_independent_syntax_errors
+    result = probe(1, rules={(main, "GET /healthz"): (api,)})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/old/backend/tests/affected/test_feedback.py:67: in probe
+    assert actual == exit_code
+E   assert 0 == 1
+__________________ test_invalid_success_cannot_resolve[call] ___________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/old/backend/tests/affected/test_round1.py:145: in test_invalid_success_cannot_resolve
+    assert result["outcomes"].get(FIRST) != "passed"
+E   AssertionError: assert 'passed' != 'passed'
+E    +  where 'passed' = <built-in method get of dict object at 0x110416fc0>('tests/test_retry.py::test_first')
+E    +    where <built-in method get of dict object at 0x110416fc0> = {'tests/test_retry.py::test_first': 'passed', 'tests/test_secondary.py::test_secondary': 'passed'}.get
+________________ test_invalid_success_cannot_resolve[duration] _________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/old/backend/tests/affected/test_round1.py:145: in test_invalid_success_cannot_resolve
+    assert result["outcomes"].get(FIRST) != "passed"
+E   AssertionError: assert 'passed' != 'passed'
+E    +  where 'passed' = <built-in method get of dict object at 0x1102d3d40>('tests/test_retry.py::test_first')
+E    +    where <built-in method get of dict object at 0x1102d3d40> = {'tests/test_retry.py::test_first': 'passed', 'tests/test_secondary.py::test_secondary': 'passed'}.get
+_________________ test_invalid_success_cannot_resolve[cleanup] _________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/old/backend/tests/affected/test_round1.py:145: in test_invalid_success_cannot_resolve
+    assert result["outcomes"].get(FIRST) != "passed"
+E   AssertionError: assert 'passed' != 'passed'
+E    +  where 'passed' = <built-in method get of dict object at 0x110415280>('tests/test_retry.py::test_first')
+E    +    where <built-in method get of dict object at 0x110415280> = {'tests/test_retry.py::test_first': 'passed', 'tests/test_secondary.py::test_secondary': 'passed'}.get
+_____________________ test_crash_keeps_same_worker_failure _____________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/old/backend/tests/affected/test_round1.py:164: in test_crash_keeps_same_worker_failure
+    assert result["outcomes"].get(FIRST) == "failed" and pending() == [FIRST]
+E   AssertionError: assert (None == 'failed')
+E    +  where None = <built-in method get of dict object at 0x1103ef900>('tests/test_retry.py::test_first')
+E    +    where <built-in method get of dict object at 0x1103ef900> = {}.get
+_______________________ test_real_git_combined_spelling ________________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f-r1/old/backend/tests/affected/test_round1.py:198: in test_real_git_combined_spelling
+    assert data["priorities"]["P0"] == data["executed"] == 2
+E   assert 0 == 2
+=========================== short test summary info ============================
+FAILED tests/affected/test_round1.py::test_path_identity[False-test_caf\xe9.py]
+FAILED tests/affected/test_round1.py::test_path_identity[False-test_left::right.py]
+FAILED tests/affected/test_round1.py::test_path_identity[True-test_caf\xe9.py]
+FAILED tests/affected/test_round1.py::test_path_identity[True-test_left::right.py]
+FAILED tests/affected/test_round1.py::test_independent_syntax_errors[base] - ...
+FAILED tests/affected/test_round1.py::test_independent_syntax_errors[current]
+FAILED tests/affected/test_round1.py::test_independent_syntax_errors[both] - ...
+FAILED tests/affected/test_round1.py::test_invalid_success_cannot_resolve[call]
+FAILED tests/affected/test_round1.py::test_invalid_success_cannot_resolve[duration]
+FAILED tests/affected/test_round1.py::test_invalid_success_cannot_resolve[cleanup]
+FAILED tests/affected/test_round1.py::test_crash_keeps_same_worker_failure - ...
+FAILED tests/affected/test_round1.py::test_real_git_combined_spelling - asser...
+======================== 12 failed, 3 passed in 22.68s =========================
+make: *** [test] Error 1

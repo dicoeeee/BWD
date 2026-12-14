@@ -1,0 +1,50 @@
+工单 11f · 第 2 轮相对第 1 轮交接时未提交工作区的增量
+基线 main@259ee03，完整 11f 路径及行数见 source-lines.log。
+M backend/tests/affected/selection.py    在强制选例阶段调用文件身份解析和逐项映射校验。
+A backend/tests/affected/targets.py      NFC 完整路径、文件系统身份、文件及参数化节点目标校验。
+A backend/tests/affected/test_closure.py 12 项收尾回归测试。
+M docs/test-affected.md                 大小写改名、告警范围和处理示例。
+M tasks/11f-fast-development-feedback-loop.md   追加收尾交接，仍为 in_review。
+M tasks/STATUS.md                        仅更新 11f 行。
+A artifacts/acceptance/11f/rework-2/     本目录，含下列文件。
+
+README.md                  结论、口径与复核入口
+files.txt                  本清单
+commands.log               实跑命令、目录、参数与退出码
+machine.log                本机资源及服务检查
+red.log                    旧实现和最终 12 项测试
+focused.log                修复后 12 项与第一轮 15 项
+targeted.log               tests/affected 和 tests/parallel_runner 组合专项
+case-pre.log               旧实现改名、修改和单文件失败对照
+case-post.log              修复后同差异对照
+mapping.log                真实 Collector 变更和契约改名
+closure.tsv                新增对照的运行记录，含空候选非零退出
+round1.tsv                 第 1 轮四项 P1 本轮实测
+latency.tsv                表 A 10 次端到端计时
+regressions.tsv            表 B 5 个独立缺陷回放
+c-runs.tsv                 11f C 节微型仓库
+last-failed.log            失败历史、分支和副本隔离
+abnormal.log               C 节异常注入
+cli.log                    评分后 B01 自然失败复测
+api-probe.log              真实 API 契约与坏脚本混合回归
+arch-check.log             架构、严格类型和静态检查
+full.log                   最终一次默认六进程全量
+audit.log                  原始数据离线核验输出
+worktree.log               逐次命令前后状态及指纹
+source-lines.log           文件行数与摘要
+protected-zero-diff.log    保护路径、所有锁文件及忽略路径
+evidence.zip               原始记录、逐节点报告、重放脚本、标准库离线核验
+SHA256SUMS                 本目录文件的 SHA-256 清单
+
+evidence.zip 目录
+case-pre/ case-post/       实际差异、Git 状态、定向对照、增量证据
+closure/red/ closure/green/  新增微型实跑对照
+mapping/                   Collector 和改名契约，含前后 Git 状态、实际差异和控制台
+round1/green/ C/           上轮 P1 与原始保障项本轮实跑
+inputs/ A01..A10/ B01..B05/    补丁、预定 ID、实际结果、进程记录、逐阶段 JSONL
+api-probe/ cli/            真实入口、故障和清除对照
+full/ full-nodes.tsv       逐例阶段、结果、跳过原因、执行耗时
+tdd/                       测试初稿、红绿原始日志、相对第一轮的两份代码补丁
+setup/ replay/             隔离副本树与取证脚本
+verify.py                  离线复核入口，依次执行 audit.py、check_cli.py、check_round1.py、
+                           check_api.py 和 check_closure.py

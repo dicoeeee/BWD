@@ -1,0 +1,14 @@
+case	path	mode	status	changed	retry	selected	executed	p0	p1	warnings	fallback
+case-post	case-post/affected/run-wb30n5mj	subset	FAILED	31	0	31	31	31	0		
+D01 test_closure_case_rename0	closure/green/D01	subset	FAILED	2	0	2	2	2	0		
+D02 test_closure_each_target_False0	closure/green/D02	subset	PASSED	1	0	3	3	1	2	INVALID_MAPPING_TARGET RULES backend/src/bwd/domains/collector/_internal/example.py DI example -> tests/contracts/test_storage.py	
+D03 test_closure_each_target_False1	closure/green/D03	subset	PASSED	1	0	3	3	1	2	INVALID_MAPPING_TARGET OWNERS backend/src/bwd/domains/collector/_internal/example.py -> tests/contracts/test_storage.py	
+D04 test_closure_each_target_False2	closure/green/D04	subset	PASSED	1	0	3	3	1	2	INVALID_MAPPING_TARGET CONTRACTS collector -> tests/contracts/test_storage.py	
+D05 test_closure_each_target_True_0	closure/green/D05	subset	PASSED	1	0	5	5	1	4	INVALID_MAPPING_TARGET RULES backend/src/bwd/domains/collector/_internal/example.py DI example -> tests/contracts/test_gone.py | INVALID_MAPPING_TARGET RULES backend/src/bwd/domains/collector/_internal/example.py DI example -> tests/contracts/test_storage.py	
+D06 test_closure_each_target_True_1	closure/green/D06	subset	PASSED	1	0	5	5	1	4	INVALID_MAPPING_TARGET OWNERS backend/src/bwd/domains/collector/_internal/example.py -> tests/contracts/test_gone.py | INVALID_MAPPING_TARGET OWNERS backend/src/bwd/domains/collector/_internal/example.py -> tests/contracts/test_storage.py	
+D07 test_closure_each_target_True_2	closure/green/D07	subset	PASSED	1	0	5	5	1	4	INVALID_MAPPING_TARGET CONTRACTS collector -> tests/contracts/test_gone.py | INVALID_MAPPING_TARGET CONTRACTS collector -> tests/contracts/test_storage.py	
+D08 test_closure_real_contract_rem0	closure/green/D08	subset	PASSED	0	0	4	4	0	4	INVALID_MAPPING_TARGET CONTRACTS collector -> tests/contracts/test_storage.py | UNRESOLVED_DELETION backend/tests/contracts/test_storage.py	
+D09 test_closure_real_contract_rem1	closure/green/D09	subset	PASSED	1	0	5	5	1	4	INVALID_MAPPING_TARGET CONTRACTS collector -> tests/contracts/test_storage.py	
+D10 test_closure_overlap_and_globa0	closure/green/D10	full	PASSED	2	0	11	11	2	2	INVALID_MAPPING_TARGET CONTRACTS collector -> tests/contracts/test_storage.py | INVALID_MAPPING_TARGET OWNERS backend/src/bwd/domains/collector/_internal/example.py -> tests/contracts/test_storage.py | INVALID_MAPPING_TARGET RULES backend/src/bwd/domains/collector/_internal/example.py DI example -> tests/contracts/test_storage.py	GLOBAL_CHANGE backend/tests/conftest.py
+D11 test_closure_invalid_without_c0	closure/green/D11	subset	FAILED	0	0	0	0	0	0	EMPTY_SELECTION backend/src/bwd/domains/collector/_internal/example.py | INVALID_MAPPING_TARGET CONTRACTS collector -> tests/contracts/test_storage.py	
+collector-rename	mapping/run	subset	PASSED	2	0	725	725	2	154	INVALID_MAPPING_TARGET CONTRACTS collector -> tests/contracts/test_storage.py | ROOT_FIXTURES backend/tests/conftest.py	

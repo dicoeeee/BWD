@@ -1,0 +1,38 @@
+main@259ee03 · 14 source, test, documentation and tracking paths · no staging or commit
+
+M backend/tests/affected/changes.py        distinguish missing Git baseline from later errors
+M backend/tests/affected/command.py        run reports, retry and partial results, preserve 11d supervision
+A backend/tests/affected/budget.py         deterministic optional admission with the 11d scheduler
+A backend/tests/affected/failures.py       local branch / detached keys and atomic state updates
+M backend/tests/affected/graph.py          keep static dependencies when dynamic registration is uncertain
+M backend/tests/affected/rules.py          module owners, critical contracts, ANTI and smoke sets
+M backend/tests/affected/selection.py      priorities, retained reasons, fixture consumers and warning scope
+M backend/tests/affected/test_command.py   replace superseded full fallback expectations with worker results
+M backend/tests/affected/test_rework.py    alias, registration, plugin and root fixture regressions
+M backend/tests/affected/test_selection.py unknown impacts and dynamic imports
+A backend/tests/affected/test_feedback.py  21 new tests with real micro repositories and corruption probes
+M docs/test-affected.md                    workflow, limits, reports and acceptance
+M tasks/11f-fast-development-feedback-loop.md
+M tasks/STATUS.md
+
+A artifacts/acceptance/11f/
+  README.md
+  files.txt
+  commands.log
+  latency.tsv
+  regressions.tsv
+  c-runs.tsv
+  red.log
+  targeted.log
+  last-failed.log
+  abnormal.log
+  cli.log
+  worktree.log
+  source-lines.log
+  protected-zero-diff.log
+  arch-check.log
+  full.log
+  audit.log
+  machine.log
+  evidence.zip
+  SHA256SUMS

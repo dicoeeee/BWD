@@ -155,6 +155,8 @@ def attribute(node: ast.expr) -> str:
 
 class Graph:
     def __init__(self, files: dict[str, ast.Module]):
+        self.warnings: list[str] = []
+        self.opaque: set[str] = set()
         self.files = files
         self.paths = {module(p): p for p in files}
         if len(self.paths) != len(files):
@@ -177,12 +179,22 @@ class Graph:
             )
             for node in ast.walk(tree):
                 if isinstance(node, ast.Call) and attribute(node.func).split(".")[-1] in opaque:
-                    raise ValueError(f"unbounded dynamic import or execution in {path}")
+                    self.opaque.add(name)
+                    self.warnings.append(
+                        f"ANALYSIS_FAILED unbounded dynamic import or execution in {path}"
+                    )
             if path.startswith("backend/tests/"):
-                for plugin in registrations(tree, path):
+                try:
+                    plugins = list(registrations(tree, path))
+                except ValueError as exc:
+                    self.warnings.append(f"ANALYSIS_FAILED {exc}")
+                    plugins = []
+                for plugin in plugins:
                     providers = ({plugin} | aliases[plugin]) & self.paths.keys()
                     if not providers:
-                        raise ValueError(f"unresolved pytest_plugins {plugin} in {path}")
+                        self.warnings.append(
+                            f"ANALYSIS_FAILED unresolved pytest_plugins {plugin} in {path}"
+                        )
                     for provider in providers:
                         self.link(name, provider, Binding("*", "*", False))
             package = name if path.endswith("/__init__.py") else name.rpartition(".")[0]
@@ -209,7 +221,7 @@ class Graph:
 
     def follow(self, name: str, target: str, symbol: str) -> set[str]:
         """Empty set proves independence. '*' propagates module scope irreversibly."""
-        if symbol == "*":
+        if symbol == "*" or name in self.opaque or target in self.opaque:
             return {"*"}
         tree = self.files[self.paths[target]]
         result = set()

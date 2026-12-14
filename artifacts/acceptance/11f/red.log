@@ -1,0 +1,913 @@
+cd backend && uv run --locked pytest -q -svv --tb=short -p no:cacheprovider --basetemp=/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp tests/affected
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 101 items
+
+tests/affected/test_command.py::test_no_change[clean] PASSED
+tests/affected/test_command.py::test_no_change[docs_only] PASSED
+tests/affected/test_command.py::test_warning_preserves_targets[new-POST /old] FAILED
+tests/affected/test_command.py::test_warning_preserves_targets[task-TASK extra] FAILED
+tests/affected/test_command.py::test_warning_preserves_targets[renamed-POST /old] FAILED
+tests/affected/test_command.py::test_warning_preserves_targets[impact-GET /extra] FAILED
+tests/affected/test_command.py::test_warning_preserves_targets[removed-GET /extra] FAILED
+tests/affected/test_command.py::test_warning_preserves_targets[stale-tests/gone.py] FAILED
+tests/affected/test_command.py::test_warning_preserves_targets[markdown-fixtures/sample.md] FAILED
+tests/affected/test_command.py::test_committed_uses_merge_base test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_committed_uses_merge_base0/.local_runtime/affected/run-lhobbww9/report.json
+baseline=5ab383e1b1c0c4a123f8896c1c90843a3f61b3b7 changed=1
+collect exit=0 wall=0.16s
+test-affected subset selected=1/3
+collected=1 workers=1 history=1201
+w1 exit=0 wall=0.16s
+test-affected: 1 passed, 0 skipped, 0 warnings
+0.00s tests/test_live.py
+PASSED wall=0.57s
+PASSED
+tests/affected/test_command.py::test_untracked_parameters_and_failures[] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_untracked_parameters_and_0/.local_runtime/affected/run-t320zg11/report.json
+baseline=62801bb2a7fd337ab4ed28fe068e906da848f9f5 changed=1
+collect exit=0 wall=0.11s
+test-affected subset selected=2/5
+collected=2 workers=1 history=1201
+w1 exit=0 wall=0.16s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_new case.py
+PASSED wall=0.47s
+PASSED
+tests/affected/test_command.py::test_untracked_parameters_and_failures[failure] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_untracked_parameters_and_1/.local_runtime/affected/run-akn5rzmw/report.json
+baseline=62801bb2a7fd337ab4ed28fe068e906da848f9f5 changed=1
+collect exit=0 wall=0.11s
+test-affected subset selected=2/5
+collected=2 workers=1 history=1201
+w1 exit=1 wall=0.17s
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_______________________________ test_p[a :: b]] ________________________________
+
+x = 1
+
+    @pytest.mark.parametrize('x', [1,2], ids=['a :: b]', '空 格'])
+>   def test_p(x): assert False
+                   ^^^^^^^^^^^^
+E   assert False
+
+tests/test_new case.py:3: AssertionError
+____________________________ test_p[\u7a7a \u683c] _____________________________
+
+x = 2
+
+    @pytest.mark.parametrize('x', [1,2], ids=['a :: b]', '空 格'])
+>   def test_p(x): assert False
+                   ^^^^^^^^^^^^
+E   assert False
+
+tests/test_new case.py:3: AssertionError
+2 failed, 3 deselected in 0.01s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_untracked_parameters_and_1/.local_runtime/affected/run-akn5rzmw/w1/report.json: tests/test_new case.py::test_p[a :: b]] call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=0.47s
+failure ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_untracked_parameters_and_1/.local_runtime/affected/run-akn5rzmw/w1/report.json: tests/test_new case.py::test_p[a :: b]] call: failed , exit=1, see pytest.log for cleanup
+PASSED
+tests/affected/test_command.py::test_untracked_parameters_and_failures[crash] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_untracked_parameters_and_2/.local_runtime/affected/run-fl_3pjdg/report.json
+baseline=306bd75830dc79a7ae26c5ade43d105b1f68ea69 changed=1
+collect exit=0 wall=0.16s
+test-affected subset selected=2/5
+collected=2 workers=1 history=1201
+w1 exit=28 wall=0.11s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_untracked_parameters_and_2/.local_runtime/affected/run-fl_3pjdg/w1/report.json: [Errno 2] No such file or directory: '/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_untracked_parameters_and_2/.local_runtime/affected/run-fl_3pjdg/w1/report.json', exit=28, cleanup unconfirmed
+FAILED wall=0.46s
+crash ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_untracked_parameters_and_2/.local_runtime/affected/run-fl_3pjdg/w1/report.json: [Errno 2] No such file or directory: '/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_untracked_parameters_and_2/.local_runtime/affected/run-fl_3pjdg/w1/report.json', exit=28, cleanup unconfirmed
+PASSED
+tests/affected/test_command.py::test_untracked_parameters_and_failures[collection] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_untracked_parameters_and_3/.local_runtime/affected/run-urcm9jh2/report.json
+baseline=306bd75830dc79a7ae26c5ade43d105b1f68ea69 changed=1
+collect exit=2 wall=0.16s
+tests/test_live.py::test_a
+tests/test_peer.py::test_b
+tests/test_smoke.py::test_core
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_new case.py ____________________
+tests/test_new case.py:1: in <module>
+    raise ValueError('collect')
+E   ValueError: collect
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+3 tests collected, 1 error in 0.04s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_untracked_parameters_and_3/.local_runtime/affected/run-urcm9jh2/collect/report.json: collection/cleanup: ["tests/test_new case.py: failed tests/test_new case.py:1: in <module>\n    raise ValueError('collect')\nE   ValueError: collect"], warnings: [], exit=2, see pytest.log for cleanup
+FAILED wall=0.26s
+collection ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_untracked_parameters_and_3/.local_runtime/affected/run-urcm9jh2/collect/report.json: collection/cleanup: ["tests/test_new case.py: failed tests/test_new case.py:1: in <module>\n    raise ValueError('collect')\nE   ValueError: collect"], warnings: [], exit=2, see pytest.log for cleanup
+PASSED
+tests/affected/test_feedback.py::test_mixed_rename_untracked_branch_and_history test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_mixed_rename_untracked_br0/a/.local_runtime/affected/run-dwo15pv8/report.json
+baseline=8d21117a6b41d58472a8df9b2f0d825899f52c5a changed=5
+collect exit=0 wall=0.16s
+test-affected subset selected=10/12
+collected=10 workers=2 history=1201
+w1 exit=0 wall=0.16s
+w2 exit=0 wall=0.15s
+test-affected: 10 passed, 0 skipped, 0 warnings
+0.00s tests/test_after.py
+0.00s tests/test_new.py
+0.00s tests/test_core.py
+0.00s tests/test_secondary.py
+PASSED wall=0.58s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_mixed_rename_untracked_br0/a/backend exit 0 state None
+{"status": "PASSED", "mode": "subset", "base_ref": "8d21117a6b41d58472a8df9b2f0d825899f52c5a", "baseline": "8d21117a6b41d58472a8df9b2f0d825899f52c5a", "changed_paths": ["backend/src/bwd/core.py", "backend/tests/test_after.py", "backend/tests/test_new.py", "backend/tests/test_secondary.py", "backend/tests/test_values.py"], "excluded_paths": [], "selected": 10, "unselected": 2, "executed": 10, "total": 12, "selected_ids": ["tests/test_after.py::test_value[main]", "tests/test_after.py::test_value[head]", "tests/test_after.py::test_value[old]", "tests/test_after.py::test_value[topic]", "tests/test_core.py::test_owner", "tests/test_new.py::test_value[main]", "tests/test_new.py::test_value[head]", "tests/test_new.py::test_value[old]", "tests/test_new.py::test_value[topic]", "tests/test_secondary.py::test_secondary"], "reasons": {"tests/test_core.py::test_owner": ["OWNER backend/src/bwd/core.py"], "tests/test_new.py::test_value[main]": ["CHANGED backend/tests/test_new.py", "current tests.test_new:*"], "tests/test_new.py::test_value[head]": ["CHANGED backend/tests/test_new.py", "current tests.test_new:*"], "tests/test_new.py::test_value[old]": ["CHANGED backend/tests/test_new.py", "current tests.test_new:*"], "tests/test_new.py::test_value[topic]": ["CHANGED backend/tests/test_new.py", "current tests.test_new:*"], "tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*"], "tests/test_after.py::test_value[main]": ["CHANGED backend/tests/test_after.py", "current tests.test_after:*"], "tests/test_after.py::test_value[head]": ["CHANGED backend/tests/test_after.py", "current tests.test_after:*"], "tests/test_after.py::test_value[old]": ["CHANGED backend/tests/test_after.py", "current tests.test_after:*"], "tests/test_after.py::test_value[topic]": ["CHANGED backend/tests/test_after.py", "current tests.test_after:*"]}, "changed_symbols": {"backend/src/bwd/core.py": ["one"], "backend/tests/test_new.py": ["*"], "backend/tests/test_secondary.py": ["test_secondary"], "backend/tests/test_values.py": ["*"], "backend/tests/test_after.py": ["*"]}, "chains": ["base bwd.core:*", "current bwd.core:*", "current tests.test_new:*", "base tests.test_secondary:*", "current tests.test_secondary:*", "base tests.test_values:*", "current tests.test_after:*"], "fallback": [], "outcomes": {"tests/test_after.py::test_value[main]": "passed", "tests/test_after.py::test_value[head]": "passed", "tests/test_after.py::test_value[old]": "passed", "tests/test_after.py::test_value[topic]": "passed", "tests/test_core.py::test_owner": "passed", "tests/test_new.py::test_value[main]": "passed", "tests/test_new.py::test_value[head]": "passed", "tests/test_new.py::test_value[old]": "passed", "tests/test_new.py::test_value[topic]": "passed", "tests/test_secondary.py::test_secondary": "passed"}, "skip_reasons": {}, "wall_seconds": 0.5784080000012182}
+FAILED
+tests/affected/test_feedback.py::test_planning_keeps_reasons_and_prices_actual_bins FAILED
+tests/affected/test_feedback.py::test_fail_clean_skip_collection_and_fix test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_fail_clean_skip_collectio0/a/.local_runtime/affected/run-hdv1v87v/report.json
+baseline=703220d5eed47b253ffcd3a1f521fafd2aefe3ba changed=1
+collect exit=0 wall=0.11s
+test-affected subset selected=4/8
+collected=4 workers=1 history=1201
+w1 exit=1 wall=0.16s
+F...                                                                     [100%]
+=================================== FAILURES ===================================
+_______________________________ test_value[main] _______________________________
+
+value = 'main'
+
+    @pytest.mark.parametrize('value', ['main', 'head', 'old', 'topic'])
+    def test_value(value):
+        if value == os.getenv("SKIP_CASE"): pytest.skip("deferred")
+>       assert value != os.getenv("FAIL_CASE")
+E       AssertionError: assert 'main' != 'main'
+E        +  where 'main' = <function getenv at 0x100e5a2a0>('FAIL_CASE')
+E        +    where <function getenv at 0x100e5a2a0> = os.getenv
+
+tests/test_values.py:5: AssertionError
+1 failed, 3 passed, 4 deselected in 0.01s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_fail_clean_skip_collectio0/a/.local_runtime/affected/run-hdv1v87v/w1/report.json: tests/test_values.py::test_value[main] call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=0.48s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_fail_clean_skip_collectio0/a/backend exit 1 state None
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "703220d5eed47b253ffcd3a1f521fafd2aefe3ba", "changed_paths": ["backend/tests/test_values.py"], "excluded_paths": [], "selected": 4, "unselected": 4, "executed": 4, "total": 8, "selected_ids": ["tests/test_values.py::test_value[main]", "tests/test_values.py::test_value[head]", "tests/test_values.py::test_value[old]", "tests/test_values.py::test_value[topic]"], "reasons": {"tests/test_values.py::test_value[main]": ["CHANGED backend/tests/test_values.py", "base tests.test_values:*", "current tests.test_values:*"], "tests/test_values.py::test_value[head]": ["CHANGED backend/tests/test_values.py", "base tests.test_values:*", "current tests.test_values:*"], "tests/test_values.py::test_value[old]": ["CHANGED backend/tests/test_values.py", "base tests.test_values:*", "current tests.test_values:*"], "tests/test_values.py::test_value[topic]": ["CHANGED backend/tests/test_values.py", "base tests.test_values:*", "current tests.test_values:*"]}, "changed_symbols": {"backend/tests/test_values.py": ["*"]}, "chains": ["base tests.test_values:*", "current tests.test_values:*"], "fallback": [], "outcomes": {"tests/test_values.py::test_value[main]": "failed", "tests/test_values.py::test_value[head]": "passed", "tests/test_values.py::test_value[old]": "passed", "tests/test_values.py::test_value[topic]": "passed"}, "skip_reasons": {}, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_fail_clean_skip_collectio0/a/.local_runtime/affected/run-hdv1v87v/w1/report.json: tests/test_values.py::test_value[main] call: failed , exit=1, see pytest.log for cleanup", "wall_seconds": 0.48263837499689544}
+FAILED
+tests/affected/test_feedback.py::test_branch_keys_and_clone test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_branch_keys_and_clone0/a/.local_runtime/affected/run-6gqyrgfl/report.json
+baseline=703220d5eed47b253ffcd3a1f521fafd2aefe3ba changed=2
+collect exit=0 wall=0.16s
+test-affected subset selected=4/8
+collected=4 workers=1 history=1201
+w1 exit=1 wall=0.17s
+F...                                                                     [100%]
+=================================== FAILURES ===================================
+_______________________________ test_value[main] _______________________________
+
+value = 'main'
+
+    @pytest.mark.parametrize('value', ['main', 'head', 'old', 'topic'])
+    def test_value(value):
+        if value == os.getenv("SKIP_CASE"): pytest.skip("deferred")
+>       assert value != os.getenv("FAIL_CASE")
+E       AssertionError: assert 'main' != 'main'
+E        +  where 'main' = <function getenv at 0x10260a2a0>('FAIL_CASE')
+E        +    where <function getenv at 0x10260a2a0> = os.getenv
+
+tests/test_values.py:5: AssertionError
+1 failed, 3 passed, 4 deselected in 0.01s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_branch_keys_and_clone0/a/.local_runtime/affected/run-6gqyrgfl/w1/report.json: tests/test_values.py::test_value[main] call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=0.57s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_branch_keys_and_clone0/a/backend exit 1 state None
+{"status": "FAILED", "mode": "subset", "base_ref": "703220d5eed47b253ffcd3a1f521fafd2aefe3ba", "baseline": "703220d5eed47b253ffcd3a1f521fafd2aefe3ba", "changed_paths": ["README.md", "backend/tests/test_values.py"], "excluded_paths": ["README.md"], "selected": 4, "unselected": 4, "executed": 4, "total": 8, "selected_ids": ["tests/test_values.py::test_value[main]", "tests/test_values.py::test_value[head]", "tests/test_values.py::test_value[old]", "tests/test_values.py::test_value[topic]"], "reasons": {"tests/test_values.py::test_value[main]": ["CHANGED backend/tests/test_values.py", "base tests.test_values:*", "current tests.test_values:*"], "tests/test_values.py::test_value[head]": ["CHANGED backend/tests/test_values.py", "base tests.test_values:*", "current tests.test_values:*"], "tests/test_values.py::test_value[old]": ["CHANGED backend/tests/test_values.py", "base tests.test_values:*", "current tests.test_values:*"], "tests/test_values.py::test_value[topic]": ["CHANGED backend/tests/test_values.py", "base tests.test_values:*", "current tests.test_values:*"]}, "changed_symbols": {"backend/tests/test_values.py": ["*"]}, "chains": ["base tests.test_values:*", "current tests.test_values:*"], "fallback": [], "outcomes": {"tests/test_values.py::test_value[main]": "failed", "tests/test_values.py::test_value[head]": "passed", "tests/test_values.py::test_value[old]": "passed", "tests/test_values.py::test_value[topic]": "passed"}, "skip_reasons": {}, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_branch_keys_and_clone0/a/.local_runtime/affected/run-6gqyrgfl/w1/report.json: tests/test_values.py::test_value[main] call: failed , exit=1, see pytest.log for cleanup", "wall_seconds": 0.571774459000153}
+FAILED
+tests/affected/test_feedback.py::test_missing_and_interrupted test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_missing_and_interrupted0/a/.local_runtime/affected/run-34cw8_ny/report.json
+baseline=152efe5aa76c7b82236cfa4beedcd210439952fd changed=1
+collect exit=0 wall=0.11s
+test-affected subset selected=4/8
+collected=4 workers=1 history=1201
+w1 exit=1 wall=0.15s
+F...                                                                     [100%]
+=================================== FAILURES ===================================
+_______________________________ test_value[main] _______________________________
+
+value = 'main'
+
+    @pytest.mark.parametrize('value', ['main', 'head', 'old', 'topic'])
+    def test_value(value):
+        if value == os.getenv("SKIP_CASE"): pytest.skip("deferred")
+>       assert value != os.getenv("FAIL_CASE")
+E       AssertionError: assert 'main' != 'main'
+E        +  where 'main' = <function getenv at 0x101a0e2a0>('FAIL_CASE')
+E        +    where <function getenv at 0x101a0e2a0> = os.getenv
+
+tests/test_values.py:5: AssertionError
+1 failed, 3 passed, 4 deselected in 0.01s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_missing_and_interrupted0/a/.local_runtime/affected/run-34cw8_ny/w1/report.json: tests/test_values.py::test_value[main] call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=0.48s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_missing_and_interrupted0/a/backend exit 1 state None
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "152efe5aa76c7b82236cfa4beedcd210439952fd", "changed_paths": ["backend/tests/test_values.py"], "excluded_paths": [], "selected": 4, "unselected": 4, "executed": 4, "total": 8, "selected_ids": ["tests/test_values.py::test_value[main]", "tests/test_values.py::test_value[head]", "tests/test_values.py::test_value[old]", "tests/test_values.py::test_value[topic]"], "reasons": {"tests/test_values.py::test_value[main]": ["CHANGED backend/tests/test_values.py", "base tests.test_values:*", "current tests.test_values:*"], "tests/test_values.py::test_value[head]": ["CHANGED backend/tests/test_values.py", "base tests.test_values:*", "current tests.test_values:*"], "tests/test_values.py::test_value[old]": ["CHANGED backend/tests/test_values.py", "base tests.test_values:*", "current tests.test_values:*"], "tests/test_values.py::test_value[topic]": ["CHANGED backend/tests/test_values.py", "base tests.test_values:*", "current tests.test_values:*"]}, "changed_symbols": {"backend/tests/test_values.py": ["*"]}, "chains": ["base tests.test_values:*", "current tests.test_values:*"], "fallback": [], "outcomes": {"tests/test_values.py::test_value[main]": "failed", "tests/test_values.py::test_value[head]": "passed", "tests/test_values.py::test_value[old]": "passed", "tests/test_values.py::test_value[topic]": "passed"}, "skip_reasons": {}, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_missing_and_interrupted0/a/.local_runtime/affected/run-34cw8_ny/w1/report.json: tests/test_values.py::test_value[main] call: failed , exit=1, see pytest.log for cleanup", "wall_seconds": 0.4824285830036388}
+FAILED
+tests/affected/test_feedback.py::test_scoped_warning_or_high_risk[unknown] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_scoped_warning_or_high_ri0/a/.local_runtime/affected/run-i7g1kc23/report.json
+baseline=152efe5aa76c7b82236cfa4beedcd210439952fd changed=3
+collect exit=0 wall=0.11s
+FULL_FALLBACK UNKNOWN_IMPACT fixtures/budget.md
+test-affected full selected=8/8
+collected=8 workers=2 history=1201
+w1 exit=0 wall=0.16s
+w2 exit=0 wall=0.16s
+test-affected: 8 passed, 0 skipped, 0 warnings
+0.00s tests/test_values.py
+0.00s tests/test_core.py
+0.00s tests/test_secondary.py
+0.00s tests/test_smoke.py
+0.00s tests/test_unrelated.py
+PASSED wall=0.51s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_scoped_warning_or_high_ri0/a/backend exit 0 state None
+{"status": "PASSED", "mode": "full", "base_ref": "HEAD", "baseline": "152efe5aa76c7b82236cfa4beedcd210439952fd", "changed_paths": ["backend/src/bwd/core.py", "backend/tests/test_secondary.py", "fixtures/budget.md"], "excluded_paths": [], "selected": 8, "unselected": 0, "executed": 8, "total": 8, "selected_ids": ["tests/test_core.py::test_owner", "tests/test_secondary.py::test_secondary", "tests/test_smoke.py::test_core", "tests/test_unrelated.py::test_unrelated", "tests/test_values.py::test_value[main]", "tests/test_values.py::test_value[head]", "tests/test_values.py::test_value[old]", "tests/test_values.py::test_value[topic]"], "reasons": {"tests/test_core.py::test_owner": ["OWNER backend/src/bwd/core.py", "FULL_FALLBACK"], "tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*", "FULL_FALLBACK"], "tests/test_smoke.py::test_core": ["FULL_FALLBACK"], "tests/test_unrelated.py::test_unrelated": ["FULL_FALLBACK"], "tests/test_values.py::test_value[main]": ["FULL_FALLBACK"], "tests/test_values.py::test_value[head]": ["FULL_FALLBACK"], "tests/test_values.py::test_value[old]": ["FULL_FALLBACK"], "tests/test_values.py::test_value[topic]": ["FULL_FALLBACK"]}, "changed_symbols": {"backend/src/bwd/core.py": ["one"], "backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["base bwd.core:*", "current bwd.core:*", "base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": ["UNKNOWN_IMPACT fixtures/budget.md"], "outcomes": {"tests/test_values.py::test_value[main]": "passed", "tests/test_values.py::test_value[head]": "passed", "tests/test_values.py::test_value[old]": "passed", "tests/test_values.py::test_value[topic]": "passed", "tests/test_core.py::test_owner": "passed", "tests/test_secondary.py::test_secondary": "passed", "tests/test_smoke.py::test_core": "passed", "tests/test_unrelated.py::test_unrelated": "passed"}, "skip_reasons": {}, "wall_seconds": 0.5081654579989845}
+FAILED
+tests/affected/test_feedback.py::test_scoped_warning_or_high_risk[unmapped] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_scoped_warning_or_high_ri1/a/.local_runtime/affected/run-c9eluojh/report.json
+baseline=385e1b9dec3e3f77529b81c6d638716d60683d18 changed=3
+collect exit=0 wall=0.16s
+FULL_FALLBACK EMPTY_SELECTION backend/src/bwd/apps/api/new.py
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/new.py POST /x
+test-affected full selected=8/8
+collected=8 workers=2 history=1201
+w1 exit=0 wall=0.17s
+w2 exit=0 wall=0.17s
+test-affected: 8 passed, 0 skipped, 0 warnings
+0.00s tests/test_values.py
+0.00s tests/test_core.py
+0.00s tests/test_secondary.py
+0.00s tests/test_smoke.py
+0.00s tests/test_unrelated.py
+PASSED wall=0.56s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_scoped_warning_or_high_ri1/a/backend exit 0 state None
+{"status": "PASSED", "mode": "full", "base_ref": "HEAD", "baseline": "385e1b9dec3e3f77529b81c6d638716d60683d18", "changed_paths": ["backend/src/bwd/apps/api/new.py", "backend/src/bwd/core.py", "backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 8, "unselected": 0, "executed": 8, "total": 8, "selected_ids": ["tests/test_core.py::test_owner", "tests/test_secondary.py::test_secondary", "tests/test_smoke.py::test_core", "tests/test_unrelated.py::test_unrelated", "tests/test_values.py::test_value[main]", "tests/test_values.py::test_value[head]", "tests/test_values.py::test_value[old]", "tests/test_values.py::test_value[topic]"], "reasons": {"tests/test_core.py::test_owner": ["OWNER backend/src/bwd/core.py", "FULL_FALLBACK"], "tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*", "FULL_FALLBACK"], "tests/test_smoke.py::test_core": ["FULL_FALLBACK"], "tests/test_unrelated.py::test_unrelated": ["FULL_FALLBACK"], "tests/test_values.py::test_value[main]": ["FULL_FALLBACK"], "tests/test_values.py::test_value[head]": ["FULL_FALLBACK"], "tests/test_values.py::test_value[old]": ["FULL_FALLBACK"], "tests/test_values.py::test_value[topic]": ["FULL_FALLBACK"]}, "changed_symbols": {"backend/src/bwd/apps/api/new.py": ["*"], "backend/src/bwd/core.py": ["one"], "backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["current bwd.apps.api.new:*", "base bwd.core:*", "current bwd.core:*", "base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": ["EMPTY_SELECTION backend/src/bwd/apps/api/new.py", "UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/new.py POST /x"], "outcomes": {"tests/test_values.py::test_value[main]": "passed", "tests/test_values.py::test_value[head]": "passed", "tests/test_values.py::test_value[old]": "passed", "tests/test_values.py::test_value[topic]": "passed", "tests/test_core.py::test_owner": "passed", "tests/test_secondary.py::test_secondary": "passed", "tests/test_smoke.py::test_core": "passed", "tests/test_unrelated.py::test_unrelated": "passed"}, "skip_reasons": {}, "wall_seconds": 0.5608413750014734}
+FAILED
+tests/affected/test_feedback.py::test_scoped_warning_or_high_risk[invalid] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_scoped_warning_or_high_ri2/a/.local_runtime/affected/run-0wefo03y/report.json
+baseline=098f5cf68a95e2ec267dceb0c8b12d76cbad0fc2 changed=2
+collect exit=0 wall=0.16s
+FULL_FALLBACK INVALID_MAPPING_TARGET backend/src/bwd/core.py DI test -> tests/missing.py
+test-affected full selected=8/8
+collected=8 workers=2 history=1201
+w1 exit=0 wall=0.17s
+w2 exit=0 wall=0.17s
+test-affected: 8 passed, 0 skipped, 0 warnings
+0.00s tests/test_values.py
+0.00s tests/test_core.py
+0.00s tests/test_secondary.py
+0.00s tests/test_smoke.py
+0.00s tests/test_unrelated.py
+PASSED wall=0.57s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_scoped_warning_or_high_ri2/a/backend exit 0 state None
+{"status": "PASSED", "mode": "full", "base_ref": "HEAD", "baseline": "098f5cf68a95e2ec267dceb0c8b12d76cbad0fc2", "changed_paths": ["backend/src/bwd/core.py", "backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 8, "unselected": 0, "executed": 8, "total": 8, "selected_ids": ["tests/test_core.py::test_owner", "tests/test_secondary.py::test_secondary", "tests/test_smoke.py::test_core", "tests/test_unrelated.py::test_unrelated", "tests/test_values.py::test_value[main]", "tests/test_values.py::test_value[head]", "tests/test_values.py::test_value[old]", "tests/test_values.py::test_value[topic]"], "reasons": {"tests/test_core.py::test_owner": ["OWNER backend/src/bwd/core.py", "FULL_FALLBACK"], "tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*", "FULL_FALLBACK"], "tests/test_smoke.py::test_core": ["FULL_FALLBACK"], "tests/test_unrelated.py::test_unrelated": ["FULL_FALLBACK"], "tests/test_values.py::test_value[main]": ["FULL_FALLBACK"], "tests/test_values.py::test_value[head]": ["FULL_FALLBACK"], "tests/test_values.py::test_value[old]": ["FULL_FALLBACK"], "tests/test_values.py::test_value[topic]": ["FULL_FALLBACK"]}, "changed_symbols": {"backend/src/bwd/core.py": ["one"], "backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["base bwd.core:*", "current bwd.core:*", "base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": ["INVALID_MAPPING_TARGET backend/src/bwd/core.py DI test -> tests/missing.py"], "outcomes": {"tests/test_values.py::test_value[main]": "passed", "tests/test_values.py::test_value[head]": "passed", "tests/test_values.py::test_value[old]": "passed", "tests/test_values.py::test_value[topic]": "passed", "tests/test_core.py::test_owner": "passed", "tests/test_secondary.py::test_secondary": "passed", "tests/test_smoke.py::test_core": "passed", "tests/test_unrelated.py::test_unrelated": "passed"}, "skip_reasons": {}, "wall_seconds": 0.5716001249966212}
+FAILED
+tests/affected/test_feedback.py::test_scoped_warning_or_high_risk[root] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_scoped_warning_or_high_ri3/a/.local_runtime/affected/run-otgf4xxj/report.json
+baseline=e74e1270a502beffda76e035ce74afa1889b7049 changed=2
+collect exit=0 wall=0.11s
+FULL_FALLBACK ROOT_FIXTURES backend/tests/conftest.py
+test-affected full selected=8/8
+collected=8 workers=2 history=1201
+w1 exit=0 wall=0.17s
+w2 exit=0 wall=0.16s
+test-affected: 8 passed, 0 skipped, 0 warnings
+0.00s tests/test_values.py
+0.00s tests/test_core.py
+0.00s tests/test_secondary.py
+0.00s tests/test_smoke.py
+0.00s tests/test_unrelated.py
+PASSED wall=0.52s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_scoped_warning_or_high_ri3/a/backend exit 0 state None
+{"status": "PASSED", "mode": "full", "base_ref": "HEAD", "baseline": "e74e1270a502beffda76e035ce74afa1889b7049", "changed_paths": ["backend/src/bwd/core.py", "backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 8, "unselected": 0, "executed": 8, "total": 8, "selected_ids": ["tests/test_core.py::test_owner", "tests/test_secondary.py::test_secondary", "tests/test_smoke.py::test_core", "tests/test_unrelated.py::test_unrelated", "tests/test_values.py::test_value[main]", "tests/test_values.py::test_value[head]", "tests/test_values.py::test_value[old]", "tests/test_values.py::test_value[topic]"], "reasons": {"tests/test_core.py::test_owner": ["base bwd.core:one -> tests.conftest:one", "current bwd.core:one -> tests.conftest:one", "OWNER backend/src/bwd/core.py", "FULL_FALLBACK"], "tests/test_secondary.py::test_secondary": ["base bwd.core:one -> tests.conftest:one", "current bwd.core:one -> tests.conftest:one", "CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*", "FULL_FALLBACK"], "tests/test_smoke.py::test_core": ["base bwd.core:one -> tests.conftest:one", "current bwd.core:one -> tests.conftest:one", "FULL_FALLBACK"], "tests/test_unrelated.py::test_unrelated": ["base bwd.core:one -> tests.conftest:one", "current bwd.core:one -> tests.conftest:one", "FULL_FALLBACK"], "tests/test_values.py::test_value[main]": ["base bwd.core:one -> tests.conftest:one", "current bwd.core:one -> tests.conftest:one", "FULL_FALLBACK"], "tests/test_values.py::test_value[head]": ["base bwd.core:one -> tests.conftest:one", "current bwd.core:one -> tests.conftest:one", "FULL_FALLBACK"], "tests/test_values.py::test_value[old]": ["base bwd.core:one -> tests.conftest:one", "current bwd.core:one -> tests.conftest:one", "FULL_FALLBACK"], "tests/test_values.py::test_value[topic]": ["base bwd.core:one -> tests.conftest:one", "current bwd.core:one -> tests.conftest:one", "FULL_FALLBACK"]}, "changed_symbols": {"backend/src/bwd/core.py": ["one"], "backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["base bwd.core:one", "base bwd.core:one -> tests.conftest:one", "current bwd.core:one", "current bwd.core:one -> tests.conftest:one", "base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": ["ROOT_FIXTURES backend/tests/conftest.py"], "outcomes": {"tests/test_values.py::test_value[main]": "passed", "tests/test_values.py::test_value[head]": "passed", "tests/test_values.py::test_value[old]": "passed", "tests/test_values.py::test_value[topic]": "passed", "tests/test_core.py::test_owner": "passed", "tests/test_secondary.py::test_secondary": "passed", "tests/test_smoke.py::test_core": "passed", "tests/test_unrelated.py::test_unrelated": "passed"}, "skip_reasons": {}, "wall_seconds": 0.5159157919988502}
+FAILED
+tests/affected/test_feedback.py::test_scoped_warning_or_high_risk[global] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_scoped_warning_or_high_ri4/a/.local_runtime/affected/run-1164fxb5/report.json
+baseline=72579e730b23774ac3befe5eabb413d418dd45c0 changed=4
+collect exit=0 wall=0.11s
+FULL_FALLBACK GLOBAL_CHANGE backend/src/bwd/kernel/settings.py
+FULL_FALLBACK GLOBAL_CHANGE backend/tests/conftest.py
+test-affected full selected=8/8
+collected=8 workers=2 history=1201
+w1 exit=0 wall=0.17s
+w2 exit=0 wall=0.16s
+test-affected: 8 passed, 0 skipped, 0 warnings
+0.00s tests/test_values.py
+0.00s tests/test_core.py
+0.00s tests/test_secondary.py
+0.00s tests/test_smoke.py
+0.00s tests/test_unrelated.py
+PASSED wall=0.52s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_scoped_warning_or_high_ri4/a/backend exit 0 state None
+{"status": "PASSED", "mode": "full", "base_ref": "HEAD", "baseline": "72579e730b23774ac3befe5eabb413d418dd45c0", "changed_paths": ["backend/src/bwd/core.py", "backend/src/bwd/kernel/settings.py", "backend/tests/conftest.py", "backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 8, "unselected": 0, "executed": 8, "total": 8, "selected_ids": ["tests/test_core.py::test_owner", "tests/test_secondary.py::test_secondary", "tests/test_smoke.py::test_core", "tests/test_unrelated.py::test_unrelated", "tests/test_values.py::test_value[main]", "tests/test_values.py::test_value[head]", "tests/test_values.py::test_value[old]", "tests/test_values.py::test_value[topic]"], "reasons": {"tests/test_core.py::test_owner": ["OWNER backend/src/bwd/core.py", "FULL_FALLBACK"], "tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*", "FULL_FALLBACK"], "tests/test_smoke.py::test_core": ["FULL_FALLBACK"], "tests/test_unrelated.py::test_unrelated": ["FULL_FALLBACK"], "tests/test_values.py::test_value[main]": ["FULL_FALLBACK"], "tests/test_values.py::test_value[head]": ["FULL_FALLBACK"], "tests/test_values.py::test_value[old]": ["FULL_FALLBACK"], "tests/test_values.py::test_value[topic]": ["FULL_FALLBACK"]}, "changed_symbols": {"backend/src/bwd/core.py": ["one"], "backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["base bwd.core:*", "current bwd.core:*", "base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": ["GLOBAL_CHANGE backend/src/bwd/kernel/settings.py", "GLOBAL_CHANGE backend/tests/conftest.py"], "outcomes": {"tests/test_values.py::test_value[main]": "passed", "tests/test_values.py::test_value[head]": "passed", "tests/test_values.py::test_value[old]": "passed", "tests/test_values.py::test_value[topic]": "passed", "tests/test_core.py::test_owner": "passed", "tests/test_secondary.py::test_secondary": "passed", "tests/test_smoke.py::test_core": "passed", "tests/test_unrelated.py::test_unrelated": "passed"}, "skip_reasons": {}, "wall_seconds": 0.5171226660022512}
+PASSED
+tests/affected/test_feedback.py::test_scoped_warning_or_high_risk[bad-ref] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_scoped_warning_or_high_ri5/a/.local_runtime/affected/run-hnhnj3zr/report.json
+collect exit=0 wall=0.11s
+FULL_FALLBACK ANALYSIS_FAILED fatal: Needed a single revision
+
+test-affected full selected=8/8
+collected=8 workers=2 history=1201
+w1 exit=0 wall=0.17s
+w2 exit=0 wall=0.17s
+test-affected: 8 passed, 0 skipped, 0 warnings
+0.00s tests/test_values.py
+0.00s tests/test_core.py
+0.00s tests/test_secondary.py
+0.00s tests/test_smoke.py
+0.00s tests/test_unrelated.py
+PASSED wall=0.41s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_scoped_warning_or_high_ri5/a/backend exit 0 state None
+{"status": "PASSED", "mode": "full", "base_ref": "absent", "baseline": null, "changed_paths": [], "excluded_paths": [], "selected": 8, "unselected": 0, "executed": 8, "total": 8, "selected_ids": ["tests/test_core.py::test_owner", "tests/test_secondary.py::test_secondary", "tests/test_smoke.py::test_core", "tests/test_unrelated.py::test_unrelated", "tests/test_values.py::test_value[main]", "tests/test_values.py::test_value[head]", "tests/test_values.py::test_value[old]", "tests/test_values.py::test_value[topic]"], "reasons": {"tests/test_core.py::test_owner": ["FULL_FALLBACK"], "tests/test_secondary.py::test_secondary": ["FULL_FALLBACK"], "tests/test_smoke.py::test_core": ["FULL_FALLBACK"], "tests/test_unrelated.py::test_unrelated": ["FULL_FALLBACK"], "tests/test_values.py::test_value[main]": ["FULL_FALLBACK"], "tests/test_values.py::test_value[head]": ["FULL_FALLBACK"], "tests/test_values.py::test_value[old]": ["FULL_FALLBACK"], "tests/test_values.py::test_value[topic]": ["FULL_FALLBACK"]}, "changed_symbols": {}, "chains": [], "fallback": ["ANALYSIS_FAILED fatal: Needed a single revision\n"], "outcomes": {"tests/test_values.py::test_value[main]": "passed", "tests/test_values.py::test_value[head]": "passed", "tests/test_values.py::test_value[old]": "passed", "tests/test_values.py::test_value[topic]": "passed", "tests/test_core.py::test_owner": "passed", "tests/test_secondary.py::test_secondary": "passed", "tests/test_smoke.py::test_core": "passed", "tests/test_unrelated.py::test_unrelated": "passed"}, "skip_reasons": {}, "wall_seconds": 0.4140973340035998}
+PASSED
+tests/affected/test_feedback.py::test_abnormal_exit[no_match] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_abnormal_exit_no_match_0/a/.local_runtime/affected/run-ka3bmnv6/report.json
+baseline=d8408de6389da8faadc8a51132997e5817230e01 changed=1
+collect exit=0 wall=0.11s
+FULL_FALLBACK UNKNOWN_IMPACT unknown
+test-affected full selected=7/7
+collected=7 workers=2 history=1201
+w1 exit=0 wall=0.17s
+w2 exit=0 wall=0.16s
+test-affected: 7 passed, 0 skipped, 0 warnings
+0.00s tests/test_values.py
+0.00s tests/test_core.py
+0.00s tests/test_secondary.py
+0.00s tests/test_unrelated.py
+PASSED wall=0.43s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_abnormal_exit_no_match_0/a/backend exit 0 state None
+{"status": "PASSED", "mode": "full", "base_ref": "HEAD", "baseline": "d8408de6389da8faadc8a51132997e5817230e01", "changed_paths": ["unknown"], "excluded_paths": [], "selected": 7, "unselected": 0, "executed": 7, "total": 7, "selected_ids": ["tests/test_core.py::test_owner", "tests/test_secondary.py::test_secondary", "tests/test_unrelated.py::test_unrelated", "tests/test_values.py::test_value[main]", "tests/test_values.py::test_value[head]", "tests/test_values.py::test_value[old]", "tests/test_values.py::test_value[topic]"], "reasons": {"tests/test_core.py::test_owner": ["FULL_FALLBACK"], "tests/test_secondary.py::test_secondary": ["FULL_FALLBACK"], "tests/test_unrelated.py::test_unrelated": ["FULL_FALLBACK"], "tests/test_values.py::test_value[main]": ["FULL_FALLBACK"], "tests/test_values.py::test_value[head]": ["FULL_FALLBACK"], "tests/test_values.py::test_value[old]": ["FULL_FALLBACK"], "tests/test_values.py::test_value[topic]": ["FULL_FALLBACK"]}, "changed_symbols": {}, "chains": [], "fallback": ["UNKNOWN_IMPACT unknown"], "outcomes": {"tests/test_values.py::test_value[main]": "passed", "tests/test_values.py::test_value[head]": "passed", "tests/test_values.py::test_value[old]": "passed", "tests/test_values.py::test_value[topic]": "passed", "tests/test_core.py::test_owner": "passed", "tests/test_secondary.py::test_secondary": "passed", "tests/test_unrelated.py::test_unrelated": "passed"}, "skip_reasons": {}, "wall_seconds": 0.4338018749986077}
+FAILED
+tests/affected/test_feedback.py::test_abnormal_exit[empty] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_abnormal_exit_empty_0/a/.local_runtime/affected/run-zwnkv2t3/report.json
+baseline=5fb36df3f07db196a157517389311e0a9e42e8ec changed=5
+collect exit=5 wall=0.11s
+
+no tests collected in 0.00s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_abnormal_exit_empty_0/a/.local_runtime/affected/run-zwnkv2t3/collect/report.json: discovered: missing [], unexpected [], duplicate [], exit=5, see pytest.log for cleanup
+FAILED wall=0.21s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_abnormal_exit_empty_0/a/backend exit 1 state None
+{"status": "FAILED", "mode": "none", "base_ref": "HEAD", "baseline": "5fb36df3f07db196a157517389311e0a9e42e8ec", "changed_paths": ["backend/tests/test_core.py", "backend/tests/test_secondary.py", "backend/tests/test_smoke.py", "backend/tests/test_unrelated.py", "backend/tests/test_values.py"], "excluded_paths": [], "selected": 0, "unselected": 0, "executed": 0, "total": 0, "selected_ids": [], "reasons": {}, "changed_symbols": {}, "chains": [], "fallback": [], "outcomes": {}, "skip_reasons": {}, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_abnormal_exit_empty_0/a/.local_runtime/affected/run-zwnkv2t3/collect/report.json: discovered: missing [], unexpected [], duplicate [], exit=5, see pytest.log for cleanup", "wall_seconds": 0.20862129099987214}
+PASSED
+tests/affected/test_feedback.py::test_abnormal_exit[crash] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_abnormal_exit_crash_0/a/.local_runtime/affected/run-f01tdu2k/report.json
+baseline=5fb36df3f07db196a157517389311e0a9e42e8ec changed=2
+collect exit=0 wall=0.16s
+test-affected subset selected=2/8
+collected=2 workers=2 history=1201
+w1 exit=23 wall=0.11s
+w2 exit=0 wall=0.16s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_abnormal_exit_crash_0/a/.local_runtime/affected/run-f01tdu2k/w1/report.json: [Errno 2] No such file or directory: '/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_abnormal_exit_crash_0/a/.local_runtime/affected/run-f01tdu2k/w1/report.json', exit=23, cleanup unconfirmed
+FAILED wall=0.56s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_abnormal_exit_crash_0/a/backend exit 1 state None
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "5fb36df3f07db196a157517389311e0a9e42e8ec", "changed_paths": ["backend/tests/test_secondary.py", "backend/tests/test_unrelated.py"], "excluded_paths": [], "selected": 2, "unselected": 6, "executed": 1, "total": 8, "selected_ids": ["tests/test_secondary.py::test_secondary", "tests/test_unrelated.py::test_unrelated"], "reasons": {"tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*"], "tests/test_unrelated.py::test_unrelated": ["CHANGED backend/tests/test_unrelated.py", "base tests.test_unrelated:*", "current tests.test_unrelated:*"]}, "changed_symbols": {"backend/tests/test_secondary.py": ["test_secondary"], "backend/tests/test_unrelated.py": ["test_unrelated"]}, "chains": ["base tests.test_secondary:*", "current tests.test_secondary:*", "base tests.test_unrelated:*", "current tests.test_unrelated:*"], "fallback": [], "outcomes": {"tests/test_unrelated.py::test_unrelated": "passed"}, "skip_reasons": {}, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_abnormal_exit_crash_0/a/.local_runtime/affected/run-f01tdu2k/w1/report.json: [Errno 2] No such file or directory: '/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_abnormal_exit_crash_0/a/.local_runtime/affected/run-f01tdu2k/w1/report.json', exit=23, cleanup unconfirmed", "wall_seconds": 0.5634004160019686}
+PASSED
+tests/affected/test_feedback.py::test_abnormal_exit[cleanup] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_abnormal_exit_cleanup_0/a/.local_runtime/affected/run-doks6s_p/report.json
+baseline=c990093f4d99a09f32c507933196c4e1d233b724 changed=1
+collect exit=0 wall=0.11s
+test-affected subset selected=1/8
+collected=1 workers=1 history=1201
+w1 exit=1 wall=0.16s
+.                                                                        [100%]Traceback (most recent call last):
+  File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/parallel_worker.py", line 104, in main
+    registry.verify_cleanup()
+  File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_abnormal_exit_cleanup_0/a/backend/tests/test_secondary.py", line 3, in fail
+    def fail(): raise RuntimeError('cleanup')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: cleanup
+
+1 passed, 7 deselected in 0.00s
+Exact-name check: incomplete 0 DBs, 0 buckets
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_abnormal_exit_cleanup_0/a/.local_runtime/affected/run-doks6s_p/w1/report.json: collection/cleanup: ['incomplete resource cleanup'], warnings: [], exit=1, see pytest.log for cleanup
+FAILED wall=0.49s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_abnormal_exit_cleanup_0/a/backend exit 1 state None
+{"status": "FAILED", "mode": "subset", "base_ref": "HEAD", "baseline": "c990093f4d99a09f32c507933196c4e1d233b724", "changed_paths": ["backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 1, "unselected": 7, "executed": 1, "total": 8, "selected_ids": ["tests/test_secondary.py::test_secondary"], "reasons": {"tests/test_secondary.py::test_secondary": ["CHANGED backend/tests/test_secondary.py", "base tests.test_secondary:*", "current tests.test_secondary:*"]}, "changed_symbols": {"backend/tests/test_secondary.py": ["test_secondary"]}, "chains": ["base tests.test_secondary:*", "current tests.test_secondary:*"], "fallback": [], "outcomes": {"tests/test_secondary.py::test_secondary": "passed"}, "skip_reasons": {}, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_abnormal_exit_cleanup_0/a/.local_runtime/affected/run-doks6s_p/w1/report.json: collection/cleanup: ['incomplete resource cleanup'], warnings: [], exit=1, see pytest.log for cleanup", "wall_seconds": 0.48507970799983013}
+PASSED
+tests/affected/test_feedback.py::test_abnormal_exit[collection] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_abnormal_exit_collection_0/a/.local_runtime/affected/run-8_2056qv/report.json
+baseline=c990093f4d99a09f32c507933196c4e1d233b724 changed=1
+collect exit=2 wall=0.15s
+tests/test_core.py::test_owner
+tests/test_smoke.py::test_core
+tests/test_unrelated.py::test_unrelated
+tests/test_values.py::test_value[main]
+tests/test_values.py::test_value[head]
+tests/test_values.py::test_value[old]
+tests/test_values.py::test_value[topic]
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_secondary.py ___________________
+tests/test_secondary.py:1: in <module>
+    raise RuntimeError('collection')
+E   RuntimeError: collection
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+7 tests collected, 1 error in 0.03s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_abnormal_exit_collection_0/a/.local_runtime/affected/run-8_2056qv/collect/report.json: collection/cleanup: ["tests/test_secondary.py: failed tests/test_secondary.py:1: in <module>\n    raise RuntimeError('collection')\nE   RuntimeError: collection"], warnings: [], exit=2, see pytest.log for cleanup
+FAILED wall=0.25s
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_abnormal_exit_collection_0/a/backend exit 1 state None
+{"status": "FAILED", "mode": "none", "base_ref": "HEAD", "baseline": "c990093f4d99a09f32c507933196c4e1d233b724", "changed_paths": ["backend/tests/test_secondary.py"], "excluded_paths": [], "selected": 0, "unselected": 0, "executed": 0, "total": 0, "selected_ids": [], "reasons": {}, "changed_symbols": {}, "chains": [], "fallback": [], "outcomes": {}, "skip_reasons": {}, "error": "ValueError: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_abnormal_exit_collection_0/a/.local_runtime/affected/run-8_2056qv/collect/report.json: collection/cleanup: [\"tests/test_secondary.py: failed tests/test_secondary.py:1: in <module>\\n    raise RuntimeError('collection')\\nE   RuntimeError: collection\"], warnings: [], exit=2, see pytest.log for cleanup", "wall_seconds": 0.2501218749966938}
+PASSED
+tests/affected/test_feedback.py::test_parse_error_cannot_remove_mandatory FAILED
+tests/affected/test_rework.py::test_graph_composed_url_fails_incremental_run test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_graph_composed_url_fails_0/.local_runtime/affected/run-ks03fg1w/report.json
+baseline=357bdcbf9e51cfeac0bfcb5db8f1d9e1b3593816 changed=1
+collect exit=0 wall=0.22s
+test-affected subset selected=2/3
+collected=2 workers=2 history=1201
+w1 exit=1 wall=0.33s
+w2 exit=0 wall=0.33s
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________________ test_title __________________________________
+
+    def test_title():
+        with TestClient(create_app()) as http:
+            result = http.post(f"{PREFIX}/tools/graph")
+            assert result.status_code == 200
+>           assert result.json() == "review title"
+E           AssertionError: assert 'PAT-REVIEW' == 'review title'
+E             
+E             - review title
+E             + PAT-REVIEW
+
+tests/test_composed.py:8: AssertionError
+1 failed, 2 deselected in 0.17s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_graph_composed_url_fails_0/.local_runtime/affected/run-ks03fg1w/w1/report.json: tests/test_composed.py::test_title call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=0.76s
+exit 1 subset {'tests/test_composed.py::test_title': 'failed', 'tests/test_direct.py::test_type': 'passed'} []
+PASSED
+tests/affected/test_rework.py::test_dynamic_http_consumers_and_rule_text PASSED
+tests/affected/test_rework.py::test_registration_alias_warning[new_route] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_registration_alias_warnin0/.local_runtime/affected/run-ynd11nlh/report.json
+baseline=3abecf986fbb8c2f2656a0573b1c4ab791437d1d changed=1
+collect exit=0 wall=0.22s
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/review_route.py POST /review-alias
+test-affected full selected=2/2
+collected=2 workers=2 history=1201
+w1 exit=0 wall=0.27s
+w2 exit=0 wall=0.27s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_peer.py
+0.00s tests/test_direct.py
+PASSED wall=0.68s
+exit 0 full {'tests/test_direct.py::test_routes': 'passed', 'tests/test_peer.py::test_peer': 'passed'} ['UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/review_route.py POST /review-alias']
+
+FAILED
+tests/affected/test_rework.py::test_registration_alias_warning[task] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_registration_alias_warnin1/.local_runtime/affected/run-pgzhnx5_/report.json
+baseline=78adcf0a2d3becc6e05b612087db54194c6b57e1 changed=1
+collect exit=0 wall=0.22s
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/worker/main.py TASK review.alias
+test-affected full selected=2/2
+collected=2 workers=2 history=1201
+w2 exit=0 wall=0.17s
+w1 exit=0 wall=0.22s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.01s tests/test_direct.py
+0.00s tests/test_peer.py
+PASSED wall=0.66s
+exit 0 full {'tests/test_direct.py::test_task': 'passed', 'tests/test_peer.py::test_peer': 'passed'} ['UNMAPPED_ENTRYPOINT backend/src/bwd/apps/worker/main.py TASK review.alias']
+
+FAILED
+tests/affected/test_rework.py::test_registration_alias_warning[removed] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_registration_alias_warnin2/.local_runtime/affected/run-j2sxwdhy/report.json
+baseline=cf1ef0d7bdaa768d0239cd941ccac15fe7f8c893 changed=1
+collect exit=0 wall=0.22s
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/review_route.py POST /review-alias
+test-affected full selected=2/2
+collected=2 workers=2 history=1201
+w1 exit=0 wall=0.22s
+w2 exit=0 wall=0.22s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_peer.py
+0.00s tests/test_direct.py
+PASSED wall=0.65s
+exit 0 full {'tests/test_direct.py::test_routes': 'passed', 'tests/test_peer.py::test_peer': 'passed'} ['UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/review_route.py POST /review-alias']
+
+FAILED
+tests/affected/test_rework.py::test_registration_alias_warning[call] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_registration_alias_warnin3/.local_runtime/affected/run-l4lp8ppm/report.json
+baseline=0e71ac9b7aa1787bc8d669c2ded78b96a3107cba changed=1
+collect exit=0 wall=0.16s
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/worker/main.py TASK review.alias
+test-affected full selected=2/2
+collected=2 workers=2 history=1201
+w1 exit=0 wall=0.21s
+w2 exit=0 wall=0.21s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_direct.py
+0.00s tests/test_peer.py
+PASSED wall=0.60s
+exit 0 full {'tests/test_direct.py::test_task': 'passed', 'tests/test_peer.py::test_peer': 'passed'} ['UNMAPPED_ENTRYPOINT backend/src/bwd/apps/worker/main.py TASK review.alias']
+
+FAILED
+tests/affected/test_rework.py::test_registration_alias_warning[ambiguous] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_registration_alias_warnin4/.local_runtime/affected/run-zgnqz4q1/report.json
+baseline=2d49e5450eb9b3084becb2dea2fc5fc37c990e53 changed=1
+collect exit=0 wall=0.22s
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/review_route.py UNKNOWN register('/review-alias') (extra)
+test-affected full selected=2/2
+collected=2 workers=2 history=1201
+w1 exit=0 wall=0.27s
+w2 exit=0 wall=0.26s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_direct.py
+0.00s tests/test_peer.py
+PASSED wall=0.69s
+exit 0 full {'tests/test_direct.py::test_routes': 'passed', 'tests/test_peer.py::test_peer': 'passed'} ["UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/review_route.py UNKNOWN register('/review-alias') (extra)"]
+
+FAILED
+tests/affected/test_rework.py::test_registration_alias_warning[indirect] test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_registration_alias_warnin5/.local_runtime/affected/run-21i4w9pt/report.json
+baseline=fbc6429447ad862e6cdd4b673bdd25ea4a7961f8 changed=1
+collect exit=0 wall=0.22s
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/review_route.py UNKNOWN register('/review-alias') (register)
+FULL_FALLBACK UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/review_route.py UNKNOWN register('/review-alias')(extra) ()
+test-affected full selected=2/2
+collected=2 workers=2 history=1201
+w1 exit=0 wall=0.27s
+w2 exit=0 wall=0.27s
+test-affected: 2 passed, 0 skipped, 0 warnings
+0.00s tests/test_direct.py
+0.00s tests/test_peer.py
+PASSED wall=0.69s
+exit 0 full {'tests/test_direct.py::test_routes': 'passed', 'tests/test_peer.py::test_peer': 'passed'} ["UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/review_route.py UNKNOWN register('/review-alias') (register)", "UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/review_route.py UNKNOWN register('/review-alias')(extra) ()"]
+
+FAILED
+tests/affected/test_rework.py::test_globals_forwarder_reaches_failure test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_globals_forwarder_reaches0/.local_runtime/affected/run-rswfijyu/report.json
+baseline=f201cdae29fba8b1dcab742eb70818ebe2c6d317 changed=1
+collect exit=0 wall=0.17s
+test-affected subset selected=2/3
+collected=2 workers=2 history=1201
+w1 exit=0 wall=0.16s
+w2 exit=1 wall=0.16s
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________________ test_value __________________________________
+
+>   def test_value(): assert dispatched() == 1
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E   assert 2 == 1
+E    +  where 2 = dispatched()
+
+tests/test_downstream.py:2: AssertionError
+1 failed, 2 deselected in 0.02s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_globals_forwarder_reaches0/.local_runtime/affected/run-rswfijyu/w2/report.json: tests/test_downstream.py::test_value call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=0.55s
+exit 1 subset {'tests/test_direct.py::test_type': 'passed', 'tests/test_downstream.py::test_value': 'failed'} []
+PASSED
+tests/affected/test_rework.py::test_unsafe_transit_expands_branch[locals()] PASSED
+tests/affected/test_rework.py::test_unsafe_transit_expands_branch[vars()] PASSED
+tests/affected/test_rework.py::test_unsafe_transit_expands_branch[getattr(mod, key)] PASSED
+tests/affected/test_rework.py::test_unsafe_transit_expands_branch[handlers[key]()] PASSED
+tests/affected/test_rework.py::test_root_plugin_injection_fails_subset test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_root_plugin_injection_fai0/.local_runtime/affected/run-g46lkuu4/report.json
+baseline=1e22d6e3bca9650e21e1983ff14193133d54ce79 changed=1
+collect exit=0 wall=0.16s
+FULL_FALLBACK ROOT_FIXTURES backend/tests/conftest.py
+test-affected full selected=3/3
+collected=3 workers=2 history=1201
+w1 exit=1 wall=0.17s
+w2 exit=0 wall=0.16s
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+__________________________________ test_quota __________________________________
+
+review_quota = 2
+
+>   def test_quota(review_quota): assert review_quota == 1
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+E   assert 2 == 1
+
+tests/test_quota.py:1: AssertionError
+1 failed, 1 passed, 1 deselected in 0.01s
+
+test-affected failed: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/11f/red-tmp/test_root_plugin_injection_fai0/.local_runtime/affected/run-g46lkuu4/w1/report.json: tests/test_quota.py::test_quota call: failed , exit=1, see pytest.log for cleanup
+FAILED wall=0.55s
+exit 1 full {'tests/test_direct.py::test_type': 'passed', 'tests/test_quota.py::test_quota': 'failed', 'tests/test_peer.py::test_peer': 'passed'} ['ROOT_FIXTURES backend/tests/conftest.py']
+FAILED
+tests/affected/test_rework.py::test_scoped_plugin_and_dynamic_fallback['review_plugin'] PASSED
+tests/affected/test_rework.py::test_scoped_plugin_and_dynamic_fallback[('review_plugin',)] PASSED
+tests/affected/test_rework.py::test_scoped_plugin_and_dynamic_fallback[['review_plugin']] PASSED
+tests/affected/test_rework.py::test_scoped_plugin_and_dynamic_fallback[load_plugins()] FAILED
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[reg = router.post\nalias = reg\n@alias('/late')\ndef late(): pass] FAILED
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[register = router.post\nregister = router.get\n@register('/late')\ndef late(): pass] FAILED
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[getattr(router, verb)('/late')(handler)] FAILED
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[reg = factory()\nreg('/late')(handler)] FAILED
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[register = getattr(router, name)\nregister('/late', handler)] FAILED
+tests/affected/test_rework.py::test_unknown_registration_with_direct_test[register = router.add_api_route\nregister('/late', endpoint)] FAILED
+tests/affected/test_rework.py::test_mutated_plugin_declaration_is_unbounded FAILED
+tests/affected/test_rework.py::test_only_proven_unrelated_helper_can_be_pruned PASSED
+tests/affected/test_rework.py::test_unknown_registration_without_literal[attach = getattr(app, verb)\nattach(handler)] FAILED
+tests/affected/test_rework.py::test_unknown_registration_without_literal[attach = router.post if flag else router.get\nattach(PATH, handler)] FAILED
+tests/affected/test_rework.py::test_unknown_registration_without_literal[getattr(app, verb)(handler)] FAILED
+tests/affected/test_selection.py::test_branch_index_worktree_and_new_cases PASSED
+tests/affected/test_selection.py::test_direct_alias_reexport_transitive_cycle_and_reasons PASSED
+tests/affected/test_selection.py::test_two_revisions[rename] PASSED
+tests/affected/test_selection.py::test_two_revisions[delete] PASSED
+tests/affected/test_selection.py::test_two_revisions[add] PASSED
+tests/affected/test_selection.py::test_two_revisions[method] PASSED
+tests/affected/test_selection.py::test_two_revisions[move] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[flag = 123\ndef one(): return 1\ndef two(): return 2\n] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[@wrap\ndef one(): return 1\ndef two(): return 2\n] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[class one(metaclass=Meta): pass\ndef two(): pass] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[from external import *\ndef one(): return 1\ndef two(): return 2\n] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[def one(): return getattr(obj, name)()\ndef two(): return 2\n] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[def one(): return handlers[key]()\ndef two(): return 2\n] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[def one(): return globals()['run']()\ndef two(): return 2\n] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[def one(): return 1\ndef two(): return 2\none = replacement\n] PASSED
+tests/affected/test_selection.py::test_module_wide_for_ambiguous_changes[def one(): return exec(code)\ndef two(): return 2\n] PASSED
+tests/affected/test_selection.py::test_ambiguous_binding_propagates_to_all_downstream[from bwd.core import *] PASSED
+tests/affected/test_selection.py::test_ambiguous_binding_propagates_to_all_downstream[import bwd.core as c\ngetattr(c, key)()] PASSED
+tests/affected/test_selection.py::test_ambiguous_binding_propagates_to_all_downstream[import bwd.core as c\ndispatch(c)] PASSED
+tests/affected/test_selection.py::test_ambiguous_binding_propagates_to_all_downstream[from bwd.core import one as api\nfrom somewhere import other as api] PASSED
+tests/affected/test_selection.py::test_ambiguous_binding_propagates_to_all_downstream[from bwd.core import one as api\napi = other] PASSED
+tests/affected/test_selection.py::test_ambiguous_binding_propagates_to_all_downstream[import bwd.core as c\nother = c] PASSED
+tests/affected/test_selection.py::test_nested_conftest_and_shared_helpers PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[contracts/db/schema.sql] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[backend/alembic/versions/new.py] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[backend/src/bwd/kernel/models/a.py] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[backend/src/bwd/kernel/settings.py] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[backend/tests/conftest.py] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[backend/tests/run_parallel.py] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[backend/tests/affected/rules.py] PASSED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[fixtures/skill/README.md] FAILED
+tests/affected/test_selection.py::test_mixed_full_precedes_subset[unknown] FAILED
+tests/affected/test_selection.py::test_unknown_or_empty_never_succeeds_silently[parse] FAILED
+tests/affected/test_selection.py::test_unknown_or_empty_never_succeeds_silently[empty] FAILED
+tests/affected/test_selection.py::test_unknown_or_empty_never_succeeds_silently[deleted] FAILED
+tests/affected/test_selection.py::test_unknown_or_empty_never_succeeds_silently[dynamic] FAILED
+tests/affected/test_selection.py::test_module_reexport_also_used_locally PASSED
+tests/affected/test_selection.py::test_dynamic_import_alias FAILED
+tests/affected/test_selection.py::test_merge_base_of_divergent_branches PASSED
+tests/affected/test_selection.py::test_new_registered_graph_consumer_discovered PASSED
+tests/affected/test_selection.py::test_reflection_in_owner_outside_edit_cannot_hide_local_callers PASSED
+
+=================================== FAILURES ===================================
+________________ test_warning_preserves_targets[new-POST /old] _________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_command.py:101: in test_warning_preserves_targets
+    assert report["mode"] == "subset" and not report["fallback"]
+E   AssertionError: assert ('full' == 'subset'
+E     
+E     - subset
+E     + full)
+_______________ test_warning_preserves_targets[task-TASK extra] ________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_command.py:101: in test_warning_preserves_targets
+    assert report["mode"] == "subset" and not report["fallback"]
+E   AssertionError: assert ('full' == 'subset'
+E     
+E     - subset
+E     + full)
+______________ test_warning_preserves_targets[renamed-POST /old] _______________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_command.py:101: in test_warning_preserves_targets
+    assert report["mode"] == "subset" and not report["fallback"]
+E   AssertionError: assert ('full' == 'subset'
+E     
+E     - subset
+E     + full)
+______________ test_warning_preserves_targets[impact-GET /extra] _______________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_command.py:101: in test_warning_preserves_targets
+    assert report["mode"] == "subset" and not report["fallback"]
+E   AssertionError: assert ('full' == 'subset'
+E     
+E     - subset
+E     + full)
+______________ test_warning_preserves_targets[removed-GET /extra] ______________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_command.py:101: in test_warning_preserves_targets
+    assert report["mode"] == "subset" and not report["fallback"]
+E   AssertionError: assert ('full' == 'subset'
+E     
+E     - subset
+E     + full)
+_____________ test_warning_preserves_targets[stale-tests/gone.py] ______________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_command.py:101: in test_warning_preserves_targets
+    assert report["mode"] == "subset" and not report["fallback"]
+E   AssertionError: assert ('full' == 'subset'
+E     
+E     - subset
+E     + full)
+_________ test_warning_preserves_targets[markdown-fixtures/sample.md] __________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_command.py:101: in test_warning_preserves_targets
+    assert report["mode"] == "subset" and not report["fallback"]
+E   AssertionError: assert ('full' == 'subset'
+E     
+E     - subset
+E     + full)
+________________ test_mixed_rename_untracked_branch_and_history ________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_feedback.py:85: in test_mixed_rename_untracked_branch_and_history
+    assert data["priorities"] == {"P0": 9, "P1": 1, "P2": 0, "P3": 0}
+           ^^^^^^^^^^^^^^^^^^
+E   KeyError: 'priorities'
+______________ test_planning_keeps_reasons_and_prices_actual_bins ______________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_feedback.py:94: in test_planning_keeps_reasons_and_prices_actual_bins
+    plan.add(ids[:1], "direct", 2)
+E   TypeError: Selection.add() takes 3 positional arguments but 4 were given
+___________________ test_fail_clean_skip_collection_and_fix ____________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_feedback.py:122: in test_fail_clean_skip_collection_and_fix
+    assert first["history"] == "missing"
+           ^^^^^^^^^^^^^^^^
+E   KeyError: 'history'
+__________________________ test_branch_keys_and_clone __________________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_feedback.py:163: in test_branch_keys_and_clone
+    assert report["branch_key"] == key and report["retested"] == []
+           ^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'branch_key'
+_________________________ test_missing_and_interrupted _________________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_feedback.py:187: in test_missing_and_interrupted
+    saved = STATE.read_bytes()
+            ^^^^^^^^^^^^^^^^^^
+/Users/zhujiayi/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+/Users/zhujiayi/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '../.local_runtime/affected/last-failed.json'
+__________________ test_scoped_warning_or_high_risk[unknown] ___________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_feedback.py:225: in test_scoped_warning_or_high_risk
+    assert not data["fallback"] and marker in str(data["warnings"])
+E   AssertionError: assert (not ['UNKNOWN_IMPACT fixtures/budget.md'])
+__________________ test_scoped_warning_or_high_risk[unmapped] __________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_feedback.py:225: in test_scoped_warning_or_high_risk
+    assert not data["fallback"] and marker in str(data["warnings"])
+E   AssertionError: assert (not ['EMPTY_SELECTION backend/src/bwd/apps/api/new.py', 'UNMAPPED_ENTRYPOINT backend/src/bwd/apps/api/new.py POST /x'])
+__________________ test_scoped_warning_or_high_risk[invalid] ___________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_feedback.py:225: in test_scoped_warning_or_high_risk
+    assert not data["fallback"] and marker in str(data["warnings"])
+E   AssertionError: assert (not ['INVALID_MAPPING_TARGET backend/src/bwd/core.py DI test -> tests/missing.py'])
+____________________ test_scoped_warning_or_high_risk[root] ____________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_feedback.py:225: in test_scoped_warning_or_high_risk
+    assert not data["fallback"] and marker in str(data["warnings"])
+E   AssertionError: assert (not ['ROOT_FIXTURES backend/tests/conftest.py'])
+_________________________ test_abnormal_exit[no_match] _________________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_feedback.py:251: in test_abnormal_exit
+    report = probe(1)
+             ^^^^^^^^
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_feedback.py:67: in probe
+    assert actual == exit_code
+E   assert 0 == 1
+___________________ test_parse_error_cannot_remove_mandatory ___________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_feedback.py:264: in test_parse_error_cannot_remove_mandatory
+    assert result.ids == ids and result.warnings and not result.fallback
+                                 ^^^^^^^^^^^^^^^
+E   AttributeError: 'Selection' object has no attribute 'warnings'
+__________________ test_registration_alias_warning[new_route] __________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:181: in test_registration_alias_warning
+    for source in (str(report["warnings"]), output):
+                       ^^^^^^^^^^^^^^^^^^
+E   KeyError: 'warnings'
+____________________ test_registration_alias_warning[task] _____________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:181: in test_registration_alias_warning
+    for source in (str(report["warnings"]), output):
+                       ^^^^^^^^^^^^^^^^^^
+E   KeyError: 'warnings'
+___________________ test_registration_alias_warning[removed] ___________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:181: in test_registration_alias_warning
+    for source in (str(report["warnings"]), output):
+                       ^^^^^^^^^^^^^^^^^^
+E   KeyError: 'warnings'
+____________________ test_registration_alias_warning[call] _____________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:181: in test_registration_alias_warning
+    for source in (str(report["warnings"]), output):
+                       ^^^^^^^^^^^^^^^^^^
+E   KeyError: 'warnings'
+__________________ test_registration_alias_warning[ambiguous] __________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:181: in test_registration_alias_warning
+    for source in (str(report["warnings"]), output):
+                       ^^^^^^^^^^^^^^^^^^
+E   KeyError: 'warnings'
+__________________ test_registration_alias_warning[indirect] ___________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:181: in test_registration_alias_warning
+    for source in (str(report["warnings"]), output):
+                       ^^^^^^^^^^^^^^^^^^
+E   KeyError: 'warnings'
+___________________ test_root_plugin_injection_fails_subset ____________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:241: in test_root_plugin_injection_fails_subset
+    assert report["mode"] == "subset" and report["executed"] == 2
+E   AssertionError: assert ('full' == 'subset'
+E     
+E     - subset
+E     + full)
+___________ test_scoped_plugin_and_dynamic_fallback[load_plugins()] ____________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:262: in test_scoped_plugin_and_dynamic_fallback
+    assert not plan.fallback and "pytest_plugins" in str(plan.warnings)
+E   AssertionError: assert (not ['ANALYSIS_FAILED ValueError: dynamic pytest_plugins in backend/tests/area/conftest.py'])
+E    +  where ['ANALYSIS_FAILED ValueError: dynamic pytest_plugins in backend/tests/area/conftest.py'] = Selection(ids=['tests/test_direct.py::test_type', 'tests/area/test_use.py::test_it', 'tests/area/sub/test_x.py::test_x', 'tests/test_peer.py::test_peer'], reasons=defaultdict(<class 'list'>, {'tests/test_direct.py::test_type': ['FULL_FALLBACK'], 'tests/area/test_use.py::test_it': ['FULL_FALLBACK'], 'tests/area/sub/test_x.py::test_x': ['FULL_FALLBACK'], 'tests/test_peer.py::test_peer': ['FULL_FALLBACK']}), fallback=['ANALYSIS_FAILED ValueError: dynamic pytest_plugins in backend/tests/area/conftest.py'], changed_symbols={}, chains=[]).fallback
+_ test_unknown_registration_with_direct_test[reg = router.post\nalias = reg\n@alias('/late')\ndef late(): pass] _
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:285: in test_unknown_registration_with_direct_test
+    assert any("UNMAPPED_ENTRYPOINT" in r and path in r and "/late" in r for r in plan.warnings)
+                                                                                  ^^^^^^^^^^^^^
+E   AttributeError: 'Selection' object has no attribute 'warnings'
+_ test_unknown_registration_with_direct_test[register = router.post\nregister = router.get\n@register('/late')\ndef late(): pass] _
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:285: in test_unknown_registration_with_direct_test
+    assert any("UNMAPPED_ENTRYPOINT" in r and path in r and "/late" in r for r in plan.warnings)
+                                                                                  ^^^^^^^^^^^^^
+E   AttributeError: 'Selection' object has no attribute 'warnings'
+_ test_unknown_registration_with_direct_test[getattr(router, verb)('/late')(handler)] _
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:285: in test_unknown_registration_with_direct_test
+    assert any("UNMAPPED_ENTRYPOINT" in r and path in r and "/late" in r for r in plan.warnings)
+                                                                                  ^^^^^^^^^^^^^
+E   AttributeError: 'Selection' object has no attribute 'warnings'
+_ test_unknown_registration_with_direct_test[reg = factory()\nreg('/late')(handler)] _
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:285: in test_unknown_registration_with_direct_test
+    assert any("UNMAPPED_ENTRYPOINT" in r and path in r and "/late" in r for r in plan.warnings)
+                                                                                  ^^^^^^^^^^^^^
+E   AttributeError: 'Selection' object has no attribute 'warnings'
+_ test_unknown_registration_with_direct_test[register = getattr(router, name)\nregister('/late', handler)] _
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:285: in test_unknown_registration_with_direct_test
+    assert any("UNMAPPED_ENTRYPOINT" in r and path in r and "/late" in r for r in plan.warnings)
+                                                                                  ^^^^^^^^^^^^^
+E   AttributeError: 'Selection' object has no attribute 'warnings'
+_ test_unknown_registration_with_direct_test[register = router.add_api_route\nregister('/late', endpoint)] _
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:285: in test_unknown_registration_with_direct_test
+    assert any("UNMAPPED_ENTRYPOINT" in r and path in r and "/late" in r for r in plan.warnings)
+                                                                                  ^^^^^^^^^^^^^
+E   AttributeError: 'Selection' object has no attribute 'warnings'
+_________________ test_mutated_plugin_declaration_is_unbounded _________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:295: in test_mutated_plugin_declaration_is_unbounded
+    assert not plan.fallback and any("pytest_plugins" in why for why in plan.warnings)
+E   AssertionError: assert (not ['ANALYSIS_FAILED ValueError: dynamic pytest_plugins in backend/tests/conftest.py'])
+E    +  where ['ANALYSIS_FAILED ValueError: dynamic pytest_plugins in backend/tests/conftest.py'] = Selection(ids=['tests/test_direct.py::test_direct', 'tests/test_peer.py::test_peer'], reasons=defaultdict(<class 'list'>, {'tests/test_direct.py::test_direct': ['FULL_FALLBACK'], 'tests/test_peer.py::test_peer': ['FULL_FALLBACK']}), fallback=['ANALYSIS_FAILED ValueError: dynamic pytest_plugins in backend/tests/conftest.py'], changed_symbols={}, chains=[]).fallback
+_ test_unknown_registration_without_literal[attach = getattr(app, verb)\nattach(handler)] _
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:346: in test_unknown_registration_without_literal
+    assert "UNMAPPED_ENTRYPOINT" in str(plan.warnings) and "handler" in str(plan.warnings)
+                                        ^^^^^^^^^^^^^
+E   AttributeError: 'Selection' object has no attribute 'warnings'
+_ test_unknown_registration_without_literal[attach = router.post if flag else router.get\nattach(PATH, handler)] _
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:346: in test_unknown_registration_without_literal
+    assert "UNMAPPED_ENTRYPOINT" in str(plan.warnings) and "handler" in str(plan.warnings)
+                                        ^^^^^^^^^^^^^
+E   AttributeError: 'Selection' object has no attribute 'warnings'
+____ test_unknown_registration_without_literal[getattr(app, verb)(handler)] ____
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_rework.py:346: in test_unknown_registration_without_literal
+    assert "UNMAPPED_ENTRYPOINT" in str(plan.warnings) and "handler" in str(plan.warnings)
+                                        ^^^^^^^^^^^^^
+E   AttributeError: 'Selection' object has no attribute 'warnings'
+__________ test_mixed_full_precedes_subset[fixtures/skill/README.md] ___________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_selection.py:194: in test_mixed_full_precedes_subset
+    assert not result.fallback and path in str(result.warnings)
+E   AssertionError: assert (not ['UNKNOWN_IMPACT fixtures/skill/README.md'])
+E    +  where ['UNKNOWN_IMPACT fixtures/skill/README.md'] = Selection(ids=['tests/test_direct.py::test_one', 'tests/test_other.py::test_two', 'tests/test_chain.py::test_three', 'tests/test_unrelated.py::test_four'], reasons=defaultdict(<class 'list'>, {'tests/test_direct.py::test_one': ['CHANGED backend/tests/test_direct.py', 'base tests.test_direct:*', 'current tests.test_direct:*', 'FULL_FALLBACK'], 'tests/test_other.py::test_two': ['FULL_FALLBACK'], 'tests/test_chain.py::test_three': ['FULL_FALLBACK'], 'tests/test_unrelated.py::test_four': ['FULL_FALLBACK']}), fallback=['UNKNOWN_IMPACT fixtures/skill/README.md'], changed_symbols={'backend/tests/test_direct.py': ['*']}, chains=['base tests.test_direct:*', 'current tests.test_direct:*']).fallback
+___________________ test_mixed_full_precedes_subset[unknown] ___________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_selection.py:194: in test_mixed_full_precedes_subset
+    assert not result.fallback and path in str(result.warnings)
+E   AssertionError: assert (not ['UNKNOWN_IMPACT unknown'])
+E    +  where ['UNKNOWN_IMPACT unknown'] = Selection(ids=['tests/test_direct.py::test_one', 'tests/test_other.py::test_two', 'tests/test_chain.py::test_three', 'tests/test_unrelated.py::test_four'], reasons=defaultdict(<class 'list'>, {'tests/test_direct.py::test_one': ['CHANGED backend/tests/test_direct.py', 'base tests.test_direct:*', 'current tests.test_direct:*', 'FULL_FALLBACK'], 'tests/test_other.py::test_two': ['FULL_FALLBACK'], 'tests/test_chain.py::test_three': ['FULL_FALLBACK'], 'tests/test_unrelated.py::test_four': ['FULL_FALLBACK']}), fallback=['UNKNOWN_IMPACT unknown'], changed_symbols={'backend/tests/test_direct.py': ['*']}, chains=['base tests.test_direct:*', 'current tests.test_direct:*']).fallback
+_____________ test_unknown_or_empty_never_succeeds_silently[parse] _____________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_selection.py:214: in test_unknown_or_empty_never_succeeds_silently
+    assert result.warnings and not result.fallback
+           ^^^^^^^^^^^^^^^
+E   AttributeError: 'Selection' object has no attribute 'warnings'
+_____________ test_unknown_or_empty_never_succeeds_silently[empty] _____________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_selection.py:214: in test_unknown_or_empty_never_succeeds_silently
+    assert result.warnings and not result.fallback
+           ^^^^^^^^^^^^^^^
+E   AttributeError: 'Selection' object has no attribute 'warnings'
+____________ test_unknown_or_empty_never_succeeds_silently[deleted] ____________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_selection.py:214: in test_unknown_or_empty_never_succeeds_silently
+    assert result.warnings and not result.fallback
+           ^^^^^^^^^^^^^^^
+E   AttributeError: 'Selection' object has no attribute 'warnings'
+____________ test_unknown_or_empty_never_succeeds_silently[dynamic] ____________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_selection.py:214: in test_unknown_or_empty_never_succeeds_silently
+    assert result.warnings and not result.fallback
+           ^^^^^^^^^^^^^^^
+E   AttributeError: 'Selection' object has no attribute 'warnings'
+__________________________ test_dynamic_import_alias ___________________________
+/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/affected/test_selection.py:229: in test_dynamic_import_alias
+    assert "dynamic import" in str(pick(repo).warnings)
+                                   ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Selection' object has no attribute 'warnings'
+=========================== short test summary info ============================
+FAILED tests/affected/test_command.py::test_warning_preserves_targets[new-POST /old]
+FAILED tests/affected/test_command.py::test_warning_preserves_targets[task-TASK extra]
+FAILED tests/affected/test_command.py::test_warning_preserves_targets[renamed-POST /old]
+FAILED tests/affected/test_command.py::test_warning_preserves_targets[impact-GET /extra]
+FAILED tests/affected/test_command.py::test_warning_preserves_targets[removed-GET /extra]
+FAILED tests/affected/test_command.py::test_warning_preserves_targets[stale-tests/gone.py]
+FAILED tests/affected/test_command.py::test_warning_preserves_targets[markdown-fixtures/sample.md]
+FAILED tests/affected/test_feedback.py::test_mixed_rename_untracked_branch_and_history
+FAILED tests/affected/test_feedback.py::test_planning_keeps_reasons_and_prices_actual_bins
+FAILED tests/affected/test_feedback.py::test_fail_clean_skip_collection_and_fix
+FAILED tests/affected/test_feedback.py::test_branch_keys_and_clone - KeyError...
+FAILED tests/affected/test_feedback.py::test_missing_and_interrupted - FileNo...
+FAILED tests/affected/test_feedback.py::test_scoped_warning_or_high_risk[unknown]
+FAILED tests/affected/test_feedback.py::test_scoped_warning_or_high_risk[unmapped]
+FAILED tests/affected/test_feedback.py::test_scoped_warning_or_high_risk[invalid]
+FAILED tests/affected/test_feedback.py::test_scoped_warning_or_high_risk[root]
+FAILED tests/affected/test_feedback.py::test_abnormal_exit[no_match] - assert...
+FAILED tests/affected/test_feedback.py::test_parse_error_cannot_remove_mandatory
+FAILED tests/affected/test_rework.py::test_registration_alias_warning[new_route]
+FAILED tests/affected/test_rework.py::test_registration_alias_warning[task]
+FAILED tests/affected/test_rework.py::test_registration_alias_warning[removed]
+FAILED tests/affected/test_rework.py::test_registration_alias_warning[call]
+FAILED tests/affected/test_rework.py::test_registration_alias_warning[ambiguous]
+FAILED tests/affected/test_rework.py::test_registration_alias_warning[indirect]
+FAILED tests/affected/test_rework.py::test_root_plugin_injection_fails_subset
+FAILED tests/affected/test_rework.py::test_scoped_plugin_and_dynamic_fallback[load_plugins()]
+FAILED tests/affected/test_rework.py::test_unknown_registration_with_direct_test[reg = router.post\nalias = reg\n@alias('/late')\ndef late(): pass]
+FAILED tests/affected/test_rework.py::test_unknown_registration_with_direct_test[register = router.post\nregister = router.get\n@register('/late')\ndef late(): pass]
+FAILED tests/affected/test_rework.py::test_unknown_registration_with_direct_test[getattr(router, verb)('/late')(handler)]
+FAILED tests/affected/test_rework.py::test_unknown_registration_with_direct_test[reg = factory()\nreg('/late')(handler)]
+FAILED tests/affected/test_rework.py::test_unknown_registration_with_direct_test[register = getattr(router, name)\nregister('/late', handler)]
+FAILED tests/affected/test_rework.py::test_unknown_registration_with_direct_test[register = router.add_api_route\nregister('/late', endpoint)]
+FAILED tests/affected/test_rework.py::test_mutated_plugin_declaration_is_unbounded
+FAILED tests/affected/test_rework.py::test_unknown_registration_without_literal[attach = getattr(app, verb)\nattach(handler)]
+FAILED tests/affected/test_rework.py::test_unknown_registration_without_literal[attach = router.post if flag else router.get\nattach(PATH, handler)]
+FAILED tests/affected/test_rework.py::test_unknown_registration_without_literal[getattr(app, verb)(handler)]
+FAILED tests/affected/test_selection.py::test_mixed_full_precedes_subset[fixtures/skill/README.md]
+FAILED tests/affected/test_selection.py::test_mixed_full_precedes_subset[unknown]
+FAILED tests/affected/test_selection.py::test_unknown_or_empty_never_succeeds_silently[parse]
+FAILED tests/affected/test_selection.py::test_unknown_or_empty_never_succeeds_silently[empty]
+FAILED tests/affected/test_selection.py::test_unknown_or_empty_never_succeeds_silently[deleted]
+FAILED tests/affected/test_selection.py::test_unknown_or_empty_never_succeeds_silently[dynamic]
+FAILED tests/affected/test_selection.py::test_dynamic_import_alias - Attribut...
+======================== 43 failed, 58 passed in 33.09s ========================
+make: *** [test] Error 1
+real 34.81
+user 19.06
+sys 10.97
