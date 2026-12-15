@@ -1,0 +1,80 @@
+{
+  "calls": [
+    {
+      "method": "get_active_version",
+      "locks": []
+    },
+    {
+      "method": "get_active_version",
+      "locks": []
+    },
+    {
+      "method": "get_active_version",
+      "locks": []
+    },
+    {
+      "method": "rollback_to_version",
+      "locks": []
+    }
+  ],
+  "kb_pid": 599816,
+  "release_pid": 599797,
+  "workbench_pid": 599796,
+  "locks": [
+    {
+      "pid": 599796,
+      "name": "bwd:workbench",
+      "granted": true,
+      "blocked_by": []
+    },
+    {
+      "pid": 599797,
+      "name": "bwd:workbench",
+      "granted": false,
+      "blocked_by": [
+        599796
+      ]
+    },
+    {
+      "pid": 599797,
+      "name": "bwd:kb:compose",
+      "granted": true,
+      "blocked_by": [
+        599796
+      ]
+    }
+  ],
+  "cycle": [
+    {
+      "pid": 599816,
+      "name": "bwd:kb:compose",
+      "granted": false,
+      "blocked_by": [
+        599797
+      ]
+    },
+    {
+      "pid": 599796,
+      "name": "bwd:workbench",
+      "granted": true,
+      "blocked_by": []
+    },
+    {
+      "pid": 599797,
+      "name": "bwd:workbench",
+      "granted": false,
+      "blocked_by": [
+        599796
+      ]
+    },
+    {
+      "pid": 599797,
+      "name": "bwd:kb:compose",
+      "granted": true,
+      "blocked_by": [
+        599796
+      ]
+    }
+  ],
+  "remaining_locks": []
+}

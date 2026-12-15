@@ -1,0 +1,575 @@
+{
+  "previous_read": {
+    "case_source_id": "bwd-kb",
+    "snapshot_id": "kb-09431093564a77311f10066f612880f46427394973613f2dffabcbc34bc1fe25",
+    "node_ref": "bwd-kb-beta:CASE-0003",
+    "node_type": "case",
+    "wiki_page_id": null,
+    "version": "d2aa0aab8e59615443a8b91b6f0157f2bd49ab9c",
+    "source_url": "/api/v1/kb/items/bwd-kb-beta/CASE-0003?snapshot_id=kb-09431093564a77311f10066f612880f46427394973613f2dffabcbc34bc1fe25",
+    "read_at": "2026-12-15T02:52:09.944467Z",
+    "rendered_markdown": "---\nid: CASE-0003\ntype: case\ntitle: 组件路径大小写在 Linux 上不匹配\nsummary: 通过临时文件名完成 Git 重命名，再统一引用并开启路径大小写检查。\ncategory: build/compile\nscope:\n  level: product\n  ref: beta\nstatus: needs_review\nai_access: true\naccess_scope: product:beta\nerror_fingerprints:\n- 'TS2307: Cannot find module ./OrderCard'\ntech_entities:\n- id: tech:ts:5\n  role: env\nowner: bwd-beta\nupdated_at: '2026-12-01'\nrelated_playbooks:\n- KNW-0003\npitfalls:\n- PIT-0003\nevidence_refs:\n- example:beta/0003\n---\n\n## 现象与报错\n\n组件路径大小写在 Linux 上不匹配，日志出现 `TS2307: Cannot find module ./OrderCard`。\n\n## 适用条件（含已知不适用边界）\n\n本地文件系统忽略大小写，Linux 流水线使用严格的路径匹配。\n\n## 根因机制\n\n组件重命名只改了大小写，提交中保留了旧路径。\n\n## 有效处置动作\n\n用 git ls-files 查看实际文件名，对比入口导入路径与测试目录引用。通过临时文件名完成 Git 重命名，再统一引用并开启路径大小写检查。\n\n## 验证方法与通过标准\n\n在 Linux 干净检出执行 tsc --noEmit 和组件测试，确认仅保留一个组件路径。\n\n\n> HAS_PITFALL · bwd-kb-beta:PIT-0003 · 增加两份大小写不同的同名组件\n> 在大小写不敏感的环境会覆盖文件并隐藏导入冲突。",
+    "inline_refs": [
+      "bwd-kb-beta:PIT-0003"
+    ]
+  },
+  "live_snapshot": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+  "probes": {
+    "ls": {
+      "url": "http://testserver/api/v1/kb/tools/ls",
+      "request": {
+        "product": "beta",
+        "run_id": "confirm-access",
+        "failure_object_key": "bwd-kb-beta:CASE-0003",
+        "dir": "cases/build/compile"
+      },
+      "status": 200,
+      "response": {
+        "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+        "items": []
+      }
+    },
+    "grep": {
+      "url": "http://testserver/api/v1/kb/tools/grep",
+      "request": {
+        "product": "beta",
+        "run_id": "confirm-access",
+        "failure_object_key": "bwd-kb-beta:CASE-0003",
+        "dir": "cases/build/compile",
+        "pattern": "CASE-0003"
+      },
+      "status": 200,
+      "response": {
+        "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+        "items": [],
+        "next_offset": null
+      }
+    },
+    "search": {
+      "url": "http://testserver/api/v1/kb/tools/search",
+      "request": {
+        "product": "beta",
+        "run_id": "confirm-access",
+        "failure_object_key": "bwd-kb-beta:CASE-0003",
+        "query": "CASE-0003",
+        "limit": 20
+      },
+      "status": 200,
+      "response": {
+        "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+        "items": [
+          {
+            "node_ref": "bwd-kb-shared:CASE-0003",
+            "node_type": "case",
+            "file_path": "cases/build/toolchain/CASE-0003.md",
+            "title": "Gradle 守护进程沿用了旧 JDK",
+            "summary": "移除过期的用户级路径，使用镜像自带的 JDK 21 并重启旧守护进程。",
+            "kind": "file",
+            "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "version": "fdfd9a1a3a32cd7c5af3a2b5b79b679900f3ddf7",
+            "source_url": "/api/v1/kb/items/bwd-kb-shared/CASE-0003?snapshot_id=kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "scope": {
+              "level": "stack_family",
+              "ref": "java-gradle"
+            },
+            "access_scope": "internal-public",
+            "status": "published",
+            "ai_access": true,
+            "match_reason": "fingerprint, text, vector",
+            "applicability_hint": "插件按 Java 21 构建，项目 Wrapper 已支持该运行时。",
+            "pitfall_count": 1,
+            "related_playbooks": [
+              "bwd-kb-shared:KNW-0003"
+            ],
+            "conflict_warnings": []
+          },
+          {
+            "node_ref": "bwd-kb-beta:KNW-0003",
+            "node_type": "knowledge",
+            "file_path": "knowledge/build/compile/KNW-0003.md",
+            "title": "编译排查指南 · 组件路径大小写在 Linux 上不匹配",
+            "summary": "用 git ls-files 查看实际文件名，对比入口导入路径与测试目录引用。",
+            "kind": "file",
+            "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "version": "a779195a998817c4a6c6e21d83c0eea84f4f7ffe",
+            "source_url": "/api/v1/kb/items/bwd-kb-beta/KNW-0003?snapshot_id=kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "scope": {
+              "level": "product",
+              "ref": "beta"
+            },
+            "access_scope": "product:beta",
+            "status": "published",
+            "ai_access": true,
+            "match_reason": "fingerprint, vector",
+            "applicability_hint": "本地文件系统忽略大小写，Linux 流水线使用严格的路径匹配。",
+            "pitfall_count": 1,
+            "related_playbooks": [],
+            "conflict_warnings": []
+          },
+          {
+            "node_ref": "bwd-kb-beta:PIT-0003",
+            "node_type": "pitfall",
+            "file_path": "pitfalls/PIT-0003.md",
+            "title": "增加两份大小写不同的同名组件",
+            "summary": "在大小写不敏感的环境会覆盖文件并隐藏导入冲突。",
+            "kind": "file",
+            "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "version": "429b43e75a8eaa557b0227162a2bec398aa94f54",
+            "source_url": "/api/v1/kb/items/bwd-kb-beta/PIT-0003?snapshot_id=kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "scope": {
+              "level": "product",
+              "ref": "beta"
+            },
+            "access_scope": "product:beta",
+            "status": "published",
+            "ai_access": true,
+            "match_reason": "fingerprint, vector",
+            "applicability_hint": "在大小写不敏感的环境会覆盖文件并隐藏导入冲突。",
+            "pitfall_count": 0,
+            "related_playbooks": [],
+            "conflict_warnings": []
+          },
+          {
+            "node_ref": "bwd-kb-beta:CASE-0001",
+            "node_type": "case",
+            "file_path": "cases/build/dependency-resolution/CASE-0001.md",
+            "title": "门户流水线沿用 pnpm 8 读取新版锁文件",
+            "summary": "把项目的 packageManager 固定为 pnpm@9.15.0，使用工具缓存中相同版本安装。",
+            "kind": "file",
+            "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "version": "c08c661f29376d5acb7d80a44c46cf4b8632afd7",
+            "source_url": "/api/v1/kb/items/bwd-kb-beta/CASE-0001?snapshot_id=kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "scope": {
+              "level": "product",
+              "ref": "beta"
+            },
+            "access_scope": "product:beta",
+            "status": "published",
+            "ai_access": true,
+            "match_reason": "fingerprint, vector",
+            "applicability_hint": "团队统一使用 pnpm 9，依赖清单没有变化。新增依赖的提交需另查锁文件。",
+            "pitfall_count": 1,
+            "related_playbooks": [
+              "bwd-kb-beta:KNW-0001"
+            ],
+            "conflict_warnings": []
+          },
+          {
+            "node_ref": "bwd-kb-beta:KNW-0001",
+            "node_type": "knowledge",
+            "file_path": "knowledge/build/dependency-resolution/KNW-0001.md",
+            "title": "依赖解析排查指南 · 门户流水线沿用 pnpm 8 读取新版锁文件",
+            "summary": "对比流水线工具版本、packageManager 声明及 lockfileVersion。",
+            "kind": "file",
+            "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "version": "b1cc47854d4cfd3daf0947c3aa37a3213c154a63",
+            "source_url": "/api/v1/kb/items/bwd-kb-beta/KNW-0001?snapshot_id=kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "scope": {
+              "level": "product",
+              "ref": "beta"
+            },
+            "access_scope": "product:beta",
+            "status": "published",
+            "ai_access": true,
+            "match_reason": "fingerprint, vector",
+            "applicability_hint": "团队统一使用 pnpm 9，依赖清单没有变化。新增依赖的提交需另查锁文件。",
+            "pitfall_count": 1,
+            "related_playbooks": [],
+            "conflict_warnings": []
+          },
+          {
+            "node_ref": "bwd-kb-beta:PIT-0002",
+            "node_type": "pitfall",
+            "file_path": "pitfalls/PIT-0002.md",
+            "title": "在 CI 中关闭冻结安装",
+            "summary": "构建将随仓库时间变化重新解析依赖，无法复现验收时的版本。",
+            "kind": "file",
+            "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "version": "8cf2e4da9b6e9d8e2a804e869f4ef062bed2278b",
+            "source_url": "/api/v1/kb/items/bwd-kb-beta/PIT-0002?snapshot_id=kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "scope": {
+              "level": "product",
+              "ref": "beta"
+            },
+            "access_scope": "product:beta",
+            "status": "published",
+            "ai_access": true,
+            "match_reason": "text, vector",
+            "applicability_hint": "构建将随仓库时间变化重新解析依赖，无法复现验收时的版本。",
+            "pitfall_count": 0,
+            "related_playbooks": [],
+            "conflict_warnings": []
+          },
+          {
+            "node_ref": "bwd-kb-beta:KNW-0004",
+            "node_type": "knowledge",
+            "file_path": "knowledge/build/toolchain/KNW-0004.md",
+            "title": "工具链排查指南 · 离线节点缺少匹配架构的 wheel",
+            "summary": "在目标节点查看 pip debug 的兼容标签，核对 wheelhouse 的平台和 ABI。",
+            "kind": "file",
+            "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "version": "b4c7972d4e54e99e84188a85704d3d39e9dd5bc9",
+            "source_url": "/api/v1/kb/items/bwd-kb-beta/KNW-0004?snapshot_id=kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "scope": {
+              "level": "project",
+              "ref": "beta/web"
+            },
+            "access_scope": "project:beta/web",
+            "status": "published",
+            "ai_access": true,
+            "match_reason": "fingerprint, vector",
+            "applicability_hint": "离线构建仅允许使用已审核的二进制包，节点为 Linux ARM64。",
+            "pitfall_count": 1,
+            "related_playbooks": [],
+            "conflict_warnings": []
+          },
+          {
+            "node_ref": "bwd-kb-beta:PIT-0001",
+            "node_type": "pitfall",
+            "file_path": "pitfalls/PIT-0001.md",
+            "title": "用旧版工具重建锁文件",
+            "summary": "这会改写整个工作区的依赖解析结果，增加无关升级风险。",
+            "kind": "file",
+            "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "version": "127335298712e4d35cd1a0e1bbdb86ef408cefce",
+            "source_url": "/api/v1/kb/items/bwd-kb-beta/PIT-0001?snapshot_id=kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "scope": {
+              "level": "product",
+              "ref": "beta"
+            },
+            "access_scope": "product:beta",
+            "status": "published",
+            "ai_access": true,
+            "match_reason": "fingerprint, vector",
+            "applicability_hint": "这会改写整个工作区的依赖解析结果，增加无关升级风险。",
+            "pitfall_count": 0,
+            "related_playbooks": [],
+            "conflict_warnings": []
+          },
+          {
+            "node_ref": "bwd-kb-shared:CASE-0002",
+            "node_type": "case",
+            "file_path": "cases/build/dependency-resolution/CASE-0002.md",
+            "title": "隔离网络中私仓只能通过统一代理访问",
+            "summary": "删除该仓库 ID 对应的排除项，在服务器配置中使用代理的镜像 ID 绑定凭据。",
+            "kind": "file",
+            "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "version": "efcf2d3851ef6384a8957af34798ae42ea7e9816",
+            "source_url": "/api/v1/kb/items/bwd-kb-shared/CASE-0002?snapshot_id=kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "scope": {
+              "level": "stack_family",
+              "ref": "java-maven"
+            },
+            "access_scope": "internal-public",
+            "status": "published",
+            "ai_access": true,
+            "match_reason": "fingerprint, vector",
+            "applicability_hint": "仅适用于构建节点无直连权限且内部代理已配置对应上游的场景。",
+            "pitfall_count": 1,
+            "related_playbooks": [
+              "bwd-kb-shared:KNW-0002"
+            ],
+            "conflict_warnings": []
+          },
+          {
+            "node_ref": "bwd-kb-beta:PIT-0004",
+            "node_type": "pitfall",
+            "file_path": "pitfalls/PIT-0004.md",
+            "title": "手动替换 wheel 文件名中的平台标签",
+            "summary": "包内的本机代码架构仍然不兼容，运行时会加载失败。",
+            "kind": "file",
+            "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "version": "071e124236a4622b4257041647127fa0aa9d0897",
+            "source_url": "/api/v1/kb/items/bwd-kb-beta/PIT-0004?snapshot_id=kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "scope": {
+              "level": "project",
+              "ref": "beta/web"
+            },
+            "access_scope": "project:beta/web",
+            "status": "published",
+            "ai_access": true,
+            "match_reason": "fingerprint, vector",
+            "applicability_hint": "包内的本机代码架构仍然不兼容，运行时会加载失败。",
+            "pitfall_count": 0,
+            "related_playbooks": [],
+            "conflict_warnings": []
+          },
+          {
+            "node_ref": "bwd-kb-shared:KNW-0002",
+            "node_type": "knowledge",
+            "file_path": "knowledge/build/dependency-resolution/KNW-0002.md",
+            "title": "依赖解析排查指南 · 隔离网络中私仓只能通过统一代理访问",
+            "summary": "对比交互环境和 CI 使用的 settings.xml，核实有效镜像规则中被排除的仓库 ID。",
+            "kind": "file",
+            "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "version": "c7cabbe6aa571561e6fdf4b296264d75a2f64e1e",
+            "source_url": "/api/v1/kb/items/bwd-kb-shared/KNW-0002?snapshot_id=kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "scope": {
+              "level": "stack_family",
+              "ref": "java-maven"
+            },
+            "access_scope": "internal-public",
+            "status": "published",
+            "ai_access": true,
+            "match_reason": "fingerprint, vector",
+            "applicability_hint": "仅适用于构建节点无直连权限且内部代理已配置对应上游的场景。",
+            "pitfall_count": 1,
+            "related_playbooks": [],
+            "conflict_warnings": [
+              "CONFLICTS_WITH bwd-kb-shared:KNW-0001"
+            ]
+          },
+          {
+            "node_ref": "bwd-kb-shared:CASE-0005",
+            "node_type": "case",
+            "file_path": "cases/build/link/CASE-0005.md",
+            "title": "静态库链接顺序导致未定义符号",
+            "summary": "为引用方目标声明 target_link_libraries 依赖，让 CMake 生成正确的传递链接顺序。",
+            "kind": "file",
+            "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "version": "4440a2e7e497a30e353958c579de02d337218cb1",
+            "source_url": "/api/v1/kb/items/bwd-kb-shared/CASE-0005?snapshot_id=kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "scope": {
+              "level": "stack_family",
+              "ref": "cpp"
+            },
+            "access_scope": "internal-public",
+            "status": "published",
+            "ai_access": true,
+            "match_reason": "fingerprint, vector",
+            "applicability_hint": "适用于 GNU 链接器和按需提取成员的静态归档库。",
+            "pitfall_count": 1,
+            "related_playbooks": [
+              "bwd-kb-shared:KNW-0005"
+            ],
+            "conflict_warnings": []
+          },
+          {
+            "node_ref": "bwd-kb-shared:KNW-0003",
+            "node_type": "knowledge",
+            "file_path": "knowledge/build/toolchain/KNW-0003.md",
+            "title": "工具链排查指南 · Gradle 守护进程沿用了旧 JDK",
+            "summary": "对比 java -version、./gradlew --version 和用户级 org.gradle.java.home。",
+            "kind": "file",
+            "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "version": "b4152f3a21424cbc55aa92ed8469cf08700d6197",
+            "source_url": "/api/v1/kb/items/bwd-kb-shared/KNW-0003?snapshot_id=kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "scope": {
+              "level": "stack_family",
+              "ref": "java-gradle"
+            },
+            "access_scope": "internal-public",
+            "status": "published",
+            "ai_access": true,
+            "match_reason": "fingerprint, vector",
+            "applicability_hint": "插件按 Java 21 构建，项目 Wrapper 已支持该运行时。",
+            "pitfall_count": 1,
+            "related_playbooks": [],
+            "conflict_warnings": []
+          },
+          {
+            "node_ref": "bwd-kb-shared:CASE-0004",
+            "node_type": "case",
+            "file_path": "cases/build/dependency-resolution/CASE-0004.md",
+            "title": "安装后找不到构建用的 TypeScript 编译器",
+            "summary": "在构建阶段显式安装开发依赖，运行阶段只复制编译产物和运行依赖。",
+            "kind": "file",
+            "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "version": "7b1fcb946bdcf38058c3daaf3e9b3bb96eea4568",
+            "source_url": "/api/v1/kb/items/bwd-kb-shared/CASE-0004?snapshot_id=kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "scope": {
+              "level": "stack_family",
+              "ref": "node"
+            },
+            "access_scope": "internal-public",
+            "status": "published",
+            "ai_access": true,
+            "match_reason": "fingerprint, vector",
+            "applicability_hint": "构建阶段使用 npm ci，typescript 已列入开发依赖。最终运行镜像仍可裁剪依赖。",
+            "pitfall_count": 1,
+            "related_playbooks": [
+              "bwd-kb-shared:KNW-0004"
+            ],
+            "conflict_warnings": []
+          },
+          {
+            "node_ref": "bwd-kb-shared:PIT-0003",
+            "node_type": "pitfall",
+            "file_path": "pitfalls/PIT-0003.md",
+            "title": "只修改源码的 targetCompatibility",
+            "summary": "它改变编译输出版本，无法影响加载插件的 JVM。",
+            "kind": "file",
+            "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "version": "200f1e8a965d2f837a60d7be654ab6893c753e7b",
+            "source_url": "/api/v1/kb/items/bwd-kb-shared/PIT-0003?snapshot_id=kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "scope": {
+              "level": "stack_family",
+              "ref": "java-gradle"
+            },
+            "access_scope": "internal-public",
+            "status": "published",
+            "ai_access": true,
+            "match_reason": "fingerprint, vector",
+            "applicability_hint": "它改变编译输出版本，无法影响加载插件的 JVM。",
+            "pitfall_count": 0,
+            "related_playbooks": [],
+            "conflict_warnings": []
+          },
+          {
+            "node_ref": "bwd-kb-shared:KNW-0004",
+            "node_type": "knowledge",
+            "file_path": "knowledge/build/dependency-resolution/KNW-0004.md",
+            "title": "依赖解析排查指南 · 安装后找不到构建用的 TypeScript 编译器",
+            "summary": "查看 npm config get omit 和安装阶段 NODE_ENV，检查 node_modules/.bin/tsc。",
+            "kind": "file",
+            "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "version": "f89124bde3d3882f0471783da46e9c8371967383",
+            "source_url": "/api/v1/kb/items/bwd-kb-shared/KNW-0004?snapshot_id=kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "scope": {
+              "level": "stack_family",
+              "ref": "node"
+            },
+            "access_scope": "internal-public",
+            "status": "published",
+            "ai_access": true,
+            "match_reason": "fingerprint, vector",
+            "applicability_hint": "构建阶段使用 npm ci，typescript 已列入开发依赖。最终运行镜像仍可裁剪依赖。",
+            "pitfall_count": 1,
+            "related_playbooks": [],
+            "conflict_warnings": []
+          },
+          {
+            "node_ref": "bwd-kb-shared:PIT-0002",
+            "node_type": "pitfall",
+            "file_path": "pitfalls/PIT-0002.md",
+            "title": "把私仓继续加入镜像排除名单",
+            "summary": "排除项使构建节点直接访问源站，和隔离网络的出口策略冲突。",
+            "kind": "file",
+            "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "version": "f6e8bdc862420dacdaf7267733314a374a00e3f6",
+            "source_url": "/api/v1/kb/items/bwd-kb-shared/PIT-0002?snapshot_id=kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "scope": {
+              "level": "stack_family",
+              "ref": "java-maven"
+            },
+            "access_scope": "internal-public",
+            "status": "published",
+            "ai_access": true,
+            "match_reason": "fingerprint, vector",
+            "applicability_hint": "排除项使构建节点直接访问源站，和隔离网络的出口策略冲突。",
+            "pitfall_count": 0,
+            "related_playbooks": [],
+            "conflict_warnings": []
+          },
+          {
+            "node_ref": "bwd-kb-shared:PIT-0005",
+            "node_type": "pitfall",
+            "file_path": "pitfalls/PIT-0005.md",
+            "title": "在多个目录复制同名静态库",
+            "summary": "复制无法改变扫描顺序，还会掩盖构建实际链接的版本。",
+            "kind": "file",
+            "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "version": "beebf9358ea459899c92fed055999642311d1061",
+            "source_url": "/api/v1/kb/items/bwd-kb-shared/PIT-0005?snapshot_id=kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "scope": {
+              "level": "stack_family",
+              "ref": "cpp"
+            },
+            "access_scope": "internal-public",
+            "status": "published",
+            "ai_access": true,
+            "match_reason": "fingerprint, vector",
+            "applicability_hint": "复制无法改变扫描顺序，还会掩盖构建实际链接的版本。",
+            "pitfall_count": 0,
+            "related_playbooks": [],
+            "conflict_warnings": []
+          },
+          {
+            "node_ref": "bwd-kb-shared:KNW-0005",
+            "node_type": "knowledge",
+            "file_path": "knowledge/build/link/KNW-0005.md",
+            "title": "链接排查指南 · 静态库链接顺序导致未定义符号",
+            "summary": "用 nm 查看定义所在的归档，再在 verbose 构建日志中检查引用方和提供方的顺序。",
+            "kind": "file",
+            "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "version": "a6a6065837a7f1b5b1b09faa2ac3b4f5d9a7975e",
+            "source_url": "/api/v1/kb/items/bwd-kb-shared/KNW-0005?snapshot_id=kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "scope": {
+              "level": "stack_family",
+              "ref": "cpp"
+            },
+            "access_scope": "internal-public",
+            "status": "published",
+            "ai_access": true,
+            "match_reason": "fingerprint, vector",
+            "applicability_hint": "适用于 GNU 链接器和按需提取成员的静态归档库。",
+            "pitfall_count": 1,
+            "related_playbooks": [],
+            "conflict_warnings": []
+          },
+          {
+            "node_ref": "bwd-kb-shared:PIT-0004",
+            "node_type": "pitfall",
+            "file_path": "pitfalls/PIT-0004.md",
+            "title": "全局安装最新版本的 tsc",
+            "summary": "全局版本绕过项目锁文件，同一源码在不同节点上的类型检查结果可能不同。",
+            "kind": "file",
+            "snapshot_id": "kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "version": "ee991d0037841aa02ad24f4188264a16c05868d1",
+            "source_url": "/api/v1/kb/items/bwd-kb-shared/PIT-0004?snapshot_id=kb-f6f516dbd0217955ca0efae1c72908336ddec8510c7eff5b93c66df6b103ae21",
+            "scope": {
+              "level": "stack_family",
+              "ref": "node"
+            },
+            "access_scope": "internal-public",
+            "status": "published",
+            "ai_access": true,
+            "match_reason": "fingerprint, vector",
+            "applicability_hint": "全局版本绕过项目锁文件，同一源码在不同节点上的类型检查结果可能不同。",
+            "pitfall_count": 0,
+            "related_playbooks": [],
+            "conflict_warnings": []
+          }
+        ],
+        "expanded_node_refs": [
+          "bwd-kb-beta:CASE-0002",
+          "bwd-kb-beta:KNW-0002",
+          "bwd-kb-shared:KNW-0001",
+          "pat:PAT-DEMO-003"
+        ]
+      }
+    },
+    "read": {
+      "url": "http://testserver/api/v1/kb/tools/read",
+      "request": {
+        "product": "beta",
+        "run_id": "confirm-access",
+        "failure_object_key": "bwd-kb-beta:CASE-0003",
+        "node_ref": "bwd-kb-beta:CASE-0003"
+      },
+      "status": 404,
+      "response": {
+        "code": "NOT_FOUND",
+        "message": "Not Found",
+        "detail": {},
+        "request_id": "f9ba635cbded45ce9363389085c56ff5"
+      }
+    },
+    "graph": {
+      "url": "http://testserver/api/v1/kb/tools/graph",
+      "request": {
+        "product": "beta",
+        "run_id": "confirm-access",
+        "failure_object_key": "bwd-kb-beta:CASE-0003",
+        "node_ref": "bwd-kb-beta:CASE-0003"
+      },
+      "status": 404,
+      "response": {
+        "code": "NOT_FOUND",
+        "message": "Not Found",
+        "detail": {},
+        "request_id": "4d4e0149c87149b492af6cdd885de820"
+      }
+    }
+  }
+}

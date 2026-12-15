@@ -58,6 +58,7 @@ async def test_readiness_reports_each_dependency(failed: set[str]) -> None:
         "status": "degraded" if failed else "ready",
         **{name: name not in failed for name in ("pg", "redis", "storage")},
         "adapter_modes": Settings(_env_file=None).adapter_modes,
+        "mock_faults_enabled": True,
     }
     assert sorted(probes.calls) == ["pg", "redis", "storage"]
     assert "private connection information" not in response.text

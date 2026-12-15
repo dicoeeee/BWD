@@ -106,6 +106,36 @@ def _receipt(
     return release, proposals
 
 
+def _receivable(p: ProblemPattern) -> None:
+    # A merged family may inherit a resolved release alongside a pending candidate.
+    supersedes = p.status == "resolved" and p.linked_release_id and p.observation_started_at
+    if p.status not in ("proposed", "released_observing") and not supersedes:
+        raise ConflictError("Pattern has no proposal awaiting release")
+
+
+def release_proposals(
+    db: Session, skill_id: str, ids: list[str], *, lock: bool
+) -> list[ImprovementProposal]:
+    """Resolve the same merged owners as mark, under the workbench writer lock on POST."""
+    if lock:
+        facts.write_lock(db)
+    patterns = library(db, skill_id)
+    proposals = []
+    for key in sorted(ids):
+        p = db.get(ImprovementProposal, key, with_for_update=lock, populate_existing=True)
+        if (
+            not p
+            or p.status != "s8b_verified"
+            or p.skill_id != skill_id
+            or p.recommended_eval_tags.get("approved_s8a_receipt_id") != p.s8a_receipt_id
+        ):
+            raise ConflictError("Missing current approval for a bundled proposal")
+        if p.pattern_id:
+            _receivable(patterns[survivor(patterns, p.pattern_id)])
+        proposals.append(p)
+    return proposals
+
+
 def mark(db: Session, release_id: str, proposal_ids: list[str], activated_at: datetime) -> None:
     release, proposals = _receipt(db, release_id, proposal_ids)
     if (
@@ -122,14 +152,7 @@ def mark(db: Session, release_id: str, proposal_ids: list[str], activated_at: da
         if p and p.linked_release_id != release_id:
             if p.observation_started_at and p.observation_started_at >= activated_at:
                 continue
-            # A merged family can inherit a resolved release alongside a pending candidate.
-            supersedes_resolved = (
-                p.status == "resolved"
-                and bool(p.linked_release_id)
-                and p.observation_started_at is not None
-            )
-            if p.status not in ("proposed", "released_observing") and not supersedes_resolved:
-                raise ConflictError("Pattern has no proposal awaiting release")
+            _receivable(p)
             p.status = "released_observing"
             p.linked_release_id, p.observation_started_at = release_id, activated_at
 

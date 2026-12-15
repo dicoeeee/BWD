@@ -21,7 +21,9 @@ from bwd.ports.storage import ObjectStoragePort
 
 from ._internal import attribution, facts, lifecycle, patterns, weekly
 from ._internal.facts import WORKBENCH_LOCK
+from ._internal.lifecycle import release_proposals
 from ._internal.patterns import pattern_origin
+from ._internal.proposal_scope import view as proposal_view
 from ._internal.proposal_types import (
     Candidate,
     ConfigFile,
@@ -49,17 +51,8 @@ from ._internal.views import (
 )
 
 __all__ = [
-    "WorkbenchWrite",
-    "SkillRegistry",
-    "Proposals",
-    "S8Runner",
-    "Candidate",
-    "ConfigFile",
-    "ManualProposal",
-    "PipelineRun",
-    "ProposalView",
-    "Review",
-    "Verify",
+    "WorkbenchWrite", "SkillRegistry", "Proposals", "S8Runner", "Candidate",
+    "ConfigFile", "ManualProposal", "PipelineRun", "ProposalView", "Review", "Verify",
     "ANALYSIS_WEEK_JOB",
     "WORKBENCH_LOCK",
     "AuditSample",
@@ -71,6 +64,8 @@ __all__ = [
     "WeekKey",
     "Workbench",
     "mark_released",
+    "release_proposals",
+    "proposal_view",
     "pattern_titles",
     "pattern_origin",
     "revert_released",
@@ -292,7 +287,11 @@ class Workbench:
 
 
 @contextmanager
-def _receipt_transaction(engine: Engine | None) -> Iterator[Session]:
+def _receipt_transaction(engine: Engine | None, parent: Session | None) -> Iterator[Session]:
+    if parent is not None:
+        facts.write_lock(parent)
+        yield parent
+        return
     owned = engine is None
     engine = engine or create_db_engine(Settings())
     try:
@@ -308,22 +307,21 @@ def mark_released(
     release_id: str,
     proposal_ids: list[str],
     activated_at: datetime,
-    *,
-    engine: Engine | None = None,
+    *, engine: Engine | None = None, db: Session | None = None,
 ) -> None:
-    with _receipt_transaction(engine) as db:
-        lifecycle.mark(db, release_id, proposal_ids, activated_at)
+    with _receipt_transaction(engine, db) as transaction:
+        lifecycle.mark(transaction, release_id, proposal_ids, activated_at)
 
 
 def revert_released(
     release_id: str,
     proposal_ids: list[str],
     revert_proposal_status: str,
-    *,
-    engine: Engine | None = None,
+    *, engine: Engine | None = None, db: Session | None = None,
 ) -> None:
-    with _receipt_transaction(engine) as db:
-        lifecycle.revert(db, release_id, proposal_ids, ProposalStatus(revert_proposal_status))
+    with _receipt_transaction(engine, db) as transaction:
+        status = ProposalStatus(revert_proposal_status)
+        lifecycle.revert(transaction, release_id, proposal_ids, status)
 
 
 def pattern_titles(

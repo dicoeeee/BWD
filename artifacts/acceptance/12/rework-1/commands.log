@@ -1,0 +1,53 @@
+# 工单 12 第 1 轮返工。仓库根目录 main@9a48dfe，无 Git 提交。
+unset PYTEST_ARGS PYTEST_ADDOPTS PYTEST_PLUGINS PYTHONWARNINGS
+base=.local_runtime/12/rework-1
+mkdir -p "$base/json"
+
+# 五类回归先红灯，再按模块调试。
+make test PYTEST_ARGS='-vv --tb=short tests/release/test_release_admission.py tests/release/test_release_scope.py' > "$base/red.log" 2>&1
+make test PYTEST_ARGS='-vv --tb=short tests/release/test_release_admission.py' > "$base/admission.log" 2>&1
+make test PYTEST_ARGS='-vv --tb=short tests/release/test_release_scope.py tests/release/test_kb_release.py' > "$base/scope.log" 2>&1
+make arch-check > "$base/arch-dev.log" 2>&1
+# 在开发期修正集合类型注解后执行。全量回退只覆盖当时的 1,314 项。
+{ /usr/bin/time -p make test-affected; } > "$base/affected.log" 2>&1
+python3 "$base/reconcile.py" .local_runtime/affected/run-6pwh2qri > "$base/affected-summary.log"
+
+# 扩展验证。撤回审批及回滚权限复核后，追加嵌套审计副本和撤回提案。
+make test PYTEST_ARGS='-vv --tb=short tests/release/test_release_scope.py::test_pending_wiki_approval_withdrawn tests/release/test_release_scope.py::test_scope_rollback_audit tests/release/test_release_scope.py::test_disable_searchable_needs_review tests/release/test_release_admission.py::test_actual_pattern_conflict_after_platform_accepts tests/release/test_release_admission.py::test_release_detail_respects_workbench_scope' > "$base/expanded-red.log" 2>&1
+make test PYTEST_ARGS='-vv --tb=short tests/release/test_release_scope.py::test_pending_wiki_approval_withdrawn tests/release/test_release_scope.py::test_scope_rollback_audit tests/release/test_release_scope.py::test_disable_searchable_needs_review tests/release/test_release_admission.py::test_actual_pattern_conflict_after_platform_accepts tests/release/test_release_admission.py::test_release_detail_respects_workbench_scope' > "$base/expanded-green.log" 2>&1
+make test PYTEST_ARGS='-vv --tb=short tests/release/test_release_scope.py::test_scope_wiki_release_and_audit tests/release/test_release_admission.py::test_actual_pattern_conflict_after_platform_accepts' > "$base/audit-red.log" 2>&1
+
+# 最终代码，含全部新增回归。两轮生成使用 cmp 检查两份产物。
+set -e
+base=.local_runtime/12/rework-1
+make arch-check > "$base/arch-check.log" 2>&1
+{
+echo '$ make openapi (1)'
+make openapi
+cp contracts/api/openapi.json "$base/openapi.first.json"
+cp web/src/api/schema.d.ts "$base/schema.first.d.ts"
+shasum -a 256 contracts/api/openapi.json web/src/api/schema.d.ts
+echo '$ make openapi (2)'
+make openapi
+shasum -a 256 contracts/api/openapi.json web/src/api/schema.d.ts
+cmp "$base/openapi.first.json" contracts/api/openapi.json
+cmp "$base/schema.first.d.ts" web/src/api/schema.d.ts
+echo '2/2 byte identical'
+} > "$base/openapi.log" 2>&1
+make web-verify > "$base/web-verify.log" 2>&1
+mkdir -p .local_runtime/12/rework-1/json; BWD_RELEASE_EVIDENCE="$PWD/.local_runtime/12/rework-1/json" make test PYTEST_ARGS='-vv --tb=short tests/integration/test_anti_04.py tests/release tests/contracts/test_health.py tests/contracts/test_platform_a.py tests/affected/test_release_mapping.py' > .local_runtime/12/rework-1/targeted.log 2>&1
+# 临时数据库、存储桶、Git 仓库和 Mock 状态文件均独立。
+# seed_check.py 执行 make db-upgrade、两次 make seed、HTTP 故障注入和 make demo-reset。
+( export UV_CACHE_DIR="$PWD/.local_runtime/uv-cache"; cd backend && uv run --locked python ../.local_runtime/12/rework-1/seed_check.py > ../.local_runtime/12/rework-1/seed.log 2>&1 )
+python3 "$base/check_inputs.py" > "$base/pre-parallel.log"
+python3 "$base/check_receipts.py" > "$base/receipts.log"
+
+# 最终一次六进程后端全量。下列路径为本轮实际执行时生成。
+unset PYTEST_ARGS PYTEST_ADDOPTS PYTEST_PLUGINS PYTHONWARNINGS
+{ /usr/bin/time -p make test-parallel; } > .local_runtime/12/rework-1/test.log 2>&1
+python3 "$base/reconcile.py" .local_runtime/parallel/run-g1a94s_8 > "$base/parallel-summary.log"
+python3 "$base/check_inputs.py" > "$base/input-check.log"
+git diff --check
+git diff --exit-code 5a1df2d -- contracts/db backend/src/bwd/kernel/models backend/alembic backend/src/bwd/ports/platform_a.py
+git diff --exit-code 9a48dfe -- contracts/db backend/src/bwd/kernel/models backend/alembic backend/src/bwd/ports/platform_a.py
+(cd artifacts/acceptance/12/rework-1 && shasum -a 256 -c SHA256SUMS)

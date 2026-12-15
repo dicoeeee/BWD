@@ -1,0 +1,10 @@
+w1 135 cleanup verified, warnings 0, process exit 0
+w2 248 cleanup verified, warnings 0, process exit 0
+w3 299 cleanup verified, warnings 0, process exit 0
+w4 184 cleanup verified, warnings 0, process exit 0
+w5 217 cleanup verified, warnings 0, process exit 0
+w6 190 cleanup verified, warnings 0, process exit 0
+.local_runtime/affected/run-wntw8w4h
+Collected 1273, executed 1273, passed 1272, skipped 1, warnings 0, missing 0, duplicate 0.
+[('tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data', 'BWD_RUN_LIVE_ICODE_SMOKE=1')]
+full PASSED ['GLOBAL_CHANGE backend/src/bwd/kernel/settings.py', 'GLOBAL_CHANGE backend/tests/affected/rules.py']

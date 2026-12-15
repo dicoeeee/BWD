@@ -1,0 +1,104 @@
+{
+  "url": "http://testserver/api/v1/releases/rel-cb339c414f6e4e31be0bc7490ff6539a/resume",
+  "method": "POST",
+  "status": 200,
+  "response": {
+    "release_id": "rel-cb339c414f6e4e31be0bc7490ff6539a",
+    "release_kind": "standard",
+    "skill_id": "ci-self-healing-local",
+    "batch_run_id": "release-12",
+    "status": "PENDING_MANUAL_CONFIRM",
+    "pending_operation": "activate",
+    "proposal_ids": [
+      "demo-11b-local-handoff"
+    ],
+    "created_at": "2026-12-15T02:50:12.497045Z",
+    "created_by": "reviewer",
+    "activated_at": null,
+    "completed_at": null,
+    "expected_old_snapshot_id": "kb-0d8dc363633b5632dcc0d5c09de8b5ba20e33c40243fc8d5d0d09d1193f6900a",
+    "expected_old_skill_version": "candidate-demo-11b-local-baseline",
+    "target_skill_version": "candidate-s8-fa740544b822434aaf6ea3bb2ee28c2f",
+    "target_generic_skill_sha256": "2db7cdc3784ade54fced2ae92957a1904f84e990b0f541d0e0be134469d66b43",
+    "target_enterprise_bundle_sha256": "1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248",
+    "target_snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+    "precondition_receipt_json": {
+      "pre": {
+        "snapshot_id": "kb-0d8dc363633b5632dcc0d5c09de8b5ba20e33c40243fc8d5d0d09d1193f6900a",
+        "skill_version": "candidate-demo-11b-local-baseline",
+        "enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5"
+      },
+      "post": {
+        "snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+        "skill_version": "candidate-s8-fa740544b822434aaf6ea3bb2ee28c2f",
+        "enterprise_bundle_sha256": "1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248"
+      },
+      "candidate": {
+        "skill_id": "ci-self-healing-local",
+        "package_root": "bundle",
+        "proposal_ids": [
+          "demo-11b-local-handoff"
+        ],
+        "candidate_tag": "candidate-s8-fa740544b822434aaf6ea3bb2ee28c2f",
+        "candidate_repo": "mini_skill_repo",
+        "candidate_commit": "fa79c649b9584f551614edb5479953a4f1b9a6c4",
+        "generic_skill_sha256": "2db7cdc3784ade54fced2ae92957a1904f84e990b0f541d0e0be134469d66b43",
+        "candidate_snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+        "enterprise_bundle_sha256": "1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248"
+      },
+      "kb_changed": true,
+      "target_refs": {
+        "verified_ref": "fa79c649b9584f551614edb5479953a4f1b9a6c4",
+        "verified_enterprise_ref": "4a250e0395dbb0c1904f17f07fbc32eb4ef4de21"
+      },
+      "previous_refs": {
+        "verified_ref": "refs/bwd/seed-multi-skill",
+        "verified_enterprise_ref": "refs/bwd/seed"
+      },
+      "s8b_receipt_id": "s8-fa740544b822434aaf6ea3bb2ee28c2f",
+      "idempotency_key": "rel-cb339c414f6e4e31be0bc7490ff6539a",
+      "platform_a_name": "ci-self-healing-local"
+    },
+    "kb_switch_receipt": {
+      "target": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+      "previous": "kb-0d8dc363633b5632dcc0d5c09de8b5ba20e33c40243fc8d5d0d09d1193f6900a",
+      "switched_at": "2026-12-15T02:50:14.055235+00:00"
+    },
+    "platform_a_receipt": null,
+    "is_kb_only": false,
+    "manual_confirm_reason": "Standard release requires an active Skill, suite, S8b and PASS gate",
+    "manual_decision_by": null,
+    "manual_decision_action": null,
+    "manual_decision_at": null,
+    "rolled_back_to_release_id": null,
+    "audit_events": [
+      {
+        "event_id": 6,
+        "event_type": "lock_acquired",
+        "detail_json": {
+          "operation": "activate"
+        },
+        "created_at": "2026-12-15T02:50:12.519106Z"
+      },
+      {
+        "event_id": 7,
+        "event_type": "kb_switched",
+        "detail_json": {
+          "target": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+          "previous": "kb-0d8dc363633b5632dcc0d5c09de8b5ba20e33c40243fc8d5d0d09d1193f6900a",
+          "switched_at": "2026-12-15T02:50:14.055235+00:00"
+        },
+        "created_at": "2026-12-15T02:50:14.055262Z"
+      },
+      {
+        "event_id": 8,
+        "event_type": "manual_confirm_paused",
+        "detail_json": {
+          "reason": "Standard release requires an active Skill, suite, S8b and PASS gate",
+          "operation": "activate"
+        },
+        "created_at": "2026-12-15T02:50:15.115574Z"
+      }
+    ]
+  }
+}

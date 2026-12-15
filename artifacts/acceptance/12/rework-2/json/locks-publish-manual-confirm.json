@@ -1,0 +1,186 @@
+{
+  "calls": [
+    {
+      "method": "get_active_version",
+      "locks": []
+    }
+  ],
+  "kb_pid": 602008,
+  "release_pid": 601988,
+  "workbench_pid": 601987,
+  "locks": [
+    {
+      "pid": 601987,
+      "name": "bwd:workbench",
+      "granted": true,
+      "blocked_by": []
+    },
+    {
+      "pid": 601988,
+      "name": "bwd:workbench",
+      "granted": false,
+      "blocked_by": [
+        601987
+      ]
+    }
+  ],
+  "completion_locks": [
+    {
+      "pid": 601988,
+      "name": "bwd:kb:compose",
+      "granted": true,
+      "blocked_by": []
+    },
+    {
+      "pid": 601988,
+      "name": "bwd:workbench",
+      "granted": true,
+      "blocked_by": []
+    }
+  ],
+  "remaining_locks": [],
+  "release": {
+    "release_id": "rel-7c593b832ea24645bd6e6033cd16ad94",
+    "release_kind": "standard",
+    "skill_id": "ci-self-healing-local",
+    "batch_run_id": "release-12",
+    "status": "completed",
+    "pending_operation": null,
+    "proposal_ids": [
+      "demo-11b-local-handoff"
+    ],
+    "created_at": "2026-12-15T02:51:33.412237Z",
+    "created_by": "reviewer",
+    "activated_at": "2026-12-15T02:51:38.593168Z",
+    "completed_at": "2026-12-15T02:51:38.593168Z",
+    "expected_old_snapshot_id": "kb-c158531a03b15d95895c25680b7acc278c35ce2223ef7c3a551f1f20754c260d",
+    "expected_old_skill_version": "candidate-demo-11b-local-baseline",
+    "target_skill_version": "candidate-s8-7b1462061b3f4f16bb70ec88634ae8ea",
+    "target_generic_skill_sha256": "2db7cdc3784ade54fced2ae92957a1904f84e990b0f541d0e0be134469d66b43",
+    "target_enterprise_bundle_sha256": "1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248",
+    "target_snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+    "precondition_receipt_json": {
+      "pre": {
+        "snapshot_id": "kb-c158531a03b15d95895c25680b7acc278c35ce2223ef7c3a551f1f20754c260d",
+        "skill_version": "candidate-demo-11b-local-baseline",
+        "enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5"
+      },
+      "post": {
+        "snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+        "skill_version": "candidate-s8-7b1462061b3f4f16bb70ec88634ae8ea",
+        "enterprise_bundle_sha256": "1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248"
+      },
+      "candidate": {
+        "skill_id": "ci-self-healing-local",
+        "package_root": "bundle",
+        "proposal_ids": [
+          "demo-11b-local-handoff"
+        ],
+        "candidate_tag": "candidate-s8-7b1462061b3f4f16bb70ec88634ae8ea",
+        "candidate_repo": "mini_skill_repo",
+        "candidate_commit": "fd84fa898f1dd84f52c5e6c9120e863bb4336035",
+        "generic_skill_sha256": "2db7cdc3784ade54fced2ae92957a1904f84e990b0f541d0e0be134469d66b43",
+        "candidate_snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+        "enterprise_bundle_sha256": "1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248"
+      },
+      "kb_changed": true,
+      "target_refs": {
+        "verified_ref": "fd84fa898f1dd84f52c5e6c9120e863bb4336035",
+        "verified_enterprise_ref": "4a250e0395dbb0c1904f17f07fbc32eb4ef4de21"
+      },
+      "previous_refs": {
+        "verified_ref": "refs/bwd/seed-multi-skill",
+        "verified_enterprise_ref": "refs/bwd/seed"
+      },
+      "s8b_receipt_id": "s8-7b1462061b3f4f16bb70ec88634ae8ea",
+      "idempotency_key": "rel-7c593b832ea24645bd6e6033cd16ad94",
+      "platform_a_name": "ci-self-healing-local"
+    },
+    "kb_switch_receipt": {
+      "target": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+      "previous": "kb-c158531a03b15d95895c25680b7acc278c35ce2223ef7c3a551f1f20754c260d",
+      "switched_at": "2026-12-15T02:51:35.051555+00:00"
+    },
+    "platform_a_receipt": {
+      "in_flight": false,
+      "active_version": "candidate-s8-7b1462061b3f4f16bb70ec88634ae8ea",
+      "human_verified": false,
+      "active_enterprise_bundle_sha256": "1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248"
+    },
+    "is_kb_only": false,
+    "manual_confirm_reason": "Workbench receipt conflict after activation",
+    "manual_decision_by": "reviewer",
+    "manual_decision_action": "complete_release",
+    "manual_decision_at": "2026-12-15T02:51:38.587313Z",
+    "rolled_back_to_release_id": null,
+    "audit_events": [
+      {
+        "event_id": 6,
+        "event_type": "lock_acquired",
+        "detail_json": {
+          "operation": "activate"
+        },
+        "created_at": "2026-12-15T02:51:33.430122Z"
+      },
+      {
+        "event_id": 7,
+        "event_type": "kb_switched",
+        "detail_json": {
+          "target": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+          "previous": "kb-c158531a03b15d95895c25680b7acc278c35ce2223ef7c3a551f1f20754c260d",
+          "switched_at": "2026-12-15T02:51:35.051555+00:00"
+        },
+        "created_at": "2026-12-15T02:51:35.051578Z"
+      },
+      {
+        "event_id": 8,
+        "event_type": "platform_a_activated",
+        "detail_json": {},
+        "created_at": "2026-12-15T02:51:35.946149Z"
+      },
+      {
+        "event_id": 10,
+        "event_type": "manual_confirm_paused",
+        "detail_json": {
+          "reason": "Workbench receipt conflict after activation",
+          "operation": "activate"
+        },
+        "created_at": "2026-12-15T02:51:35.967604Z"
+      },
+      {
+        "event_id": 11,
+        "event_type": "manual_confirm_decided",
+        "detail_json": {
+          "actor": "reviewer",
+          "action": "complete_release",
+          "operation": "activate"
+        },
+        "created_at": "2026-12-15T02:51:38.589496Z"
+      },
+      {
+        "event_id": 12,
+        "event_type": "completed",
+        "detail_json": {
+          "kb_preserved": false
+        },
+        "created_at": "2026-12-15T02:51:38.593173Z"
+      }
+    ]
+  },
+  "s8b": {
+    "package_root": "bundle",
+    "skill_id": "ci-self-healing",
+    "receipt_id": "s8-d7ab7ad50ab6440b8e07159b199e4e32",
+    "candidate_tag": "candidate-s8-d7ab7ad50ab6440b8e07159b199e4e32",
+    "candidate_repo": "mini_skill_repo",
+    "candidate_commit": "510bfbccf25746947262ba92c3b98223958c12dd",
+    "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+    "enterprise_bundle_sha256": "ebc09d2cd518c26d573c185d58d0c40f96376aee88adc15c83fbed2796fd83d7",
+    "candidate_snapshot_id": "kb-2cd67f89a2ab7ca924185206ea5cf6c1a1fdfc5ae26a8275cc1c0e6a57076ae2",
+    "proposal_ids": [
+      "prop-a3bea36be91247038af56aa2c66d2e47"
+    ],
+    "recommended_eval_tags": [],
+    "policy_migrations": []
+  }
+}

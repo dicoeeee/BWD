@@ -1,0 +1,12 @@
+37 files, 30 handwritten, 349 max
+Unchanged existing operations, zero removed schemas. Modified components ['EvalDemoMode', 'Readiness']
+get /api/v1/releases
+get /api/v1/releases/active
+get /api/v1/releases/eligibility
+get /api/v1/releases/{release_id}
+get /api/v1/releases/{release_id}/live-observation
+post /api/v1/releases
+post /api/v1/releases/{release_id}/manual-confirm
+post /api/v1/releases/{release_id}/resume
+post /api/v1/releases/{release_id}/rollback
+Final inputs byte-identical to parallel test inputs

@@ -1,0 +1,13 @@
+{
+  "url": "http://testserver/api/v1/releases/rel-6f9293974d1143b986ec4e8be9e3b7fb/resume",
+  "method": "POST",
+  "status": 409,
+  "response": {
+    "code": "CONFLICT",
+    "message": "Release gate changed",
+    "detail": {
+      "release_id": "rel-6f9293974d1143b986ec4e8be9e3b7fb"
+    },
+    "request_id": "d9277139197242a580431b8c3957b1ac"
+  }
+}

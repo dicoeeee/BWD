@@ -1,0 +1,121 @@
+{
+  "method": "POST",
+  "url": "http://testserver/api/v1/releases",
+  "request": {
+    "release_kind": "standard",
+    "skill_id": "ci-self-healing",
+    "batch_run_id": "publish-B",
+    "proposal_ids": [
+      "prop-e52137fc013a4ff0875f9290f755eab6"
+    ]
+  },
+  "response": {
+    "release_id": "rel-2f11b3156b9f46d3819721fdcdb95536",
+    "release_kind": "standard",
+    "skill_id": "ci-self-healing",
+    "batch_run_id": "publish-B",
+    "status": "completed",
+    "pending_operation": null,
+    "proposal_ids": [
+      "prop-e52137fc013a4ff0875f9290f755eab6"
+    ],
+    "created_at": "2026-12-14T16:57:13.202289Z",
+    "created_by": "reviewer",
+    "activated_at": "2026-12-14T16:57:13.956725Z",
+    "completed_at": "2026-12-14T16:57:13.956725Z",
+    "expected_old_snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+    "expected_old_skill_version": "demo-1",
+    "target_skill_version": "candidate-s8-59254d67c4e84f23bd8d483dcfefb554",
+    "target_generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+    "target_enterprise_bundle_sha256": "ebc09d2cd518c26d573c185d58d0c40f96376aee88adc15c83fbed2796fd83d7",
+    "target_snapshot_id": "kb-dc94750b5a1390d1d07467faa191734b5af2640dfebdf1e51f4416ea31ffeee4",
+    "precondition_receipt_json": {
+      "pre": {
+        "snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+        "skill_version": "demo-1",
+        "enterprise_bundle_sha256": "06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db"
+      },
+      "post": {
+        "snapshot_id": "kb-dc94750b5a1390d1d07467faa191734b5af2640dfebdf1e51f4416ea31ffeee4",
+        "skill_version": "candidate-s8-59254d67c4e84f23bd8d483dcfefb554",
+        "enterprise_bundle_sha256": "ebc09d2cd518c26d573c185d58d0c40f96376aee88adc15c83fbed2796fd83d7"
+      },
+      "candidate": {
+        "skill_id": "ci-self-healing",
+        "package_root": "bundle",
+        "proposal_ids": [
+          "prop-e52137fc013a4ff0875f9290f755eab6"
+        ],
+        "candidate_tag": "candidate-s8-59254d67c4e84f23bd8d483dcfefb554",
+        "candidate_repo": "mini_skill_repo",
+        "candidate_commit": "2739eedf9709e1bda2bc506d98abe56f61414f28",
+        "generic_skill_sha256": "3f197dc17a12a4a93ab671b995290a8761665156c4b6a64355c3614707cb2f91",
+        "candidate_snapshot_id": "kb-dc94750b5a1390d1d07467faa191734b5af2640dfebdf1e51f4416ea31ffeee4",
+        "enterprise_bundle_sha256": "ebc09d2cd518c26d573c185d58d0c40f96376aee88adc15c83fbed2796fd83d7"
+      },
+      "kb_changed": true,
+      "target_refs": {
+        "verified_ref": "2739eedf9709e1bda2bc506d98abe56f61414f28",
+        "verified_enterprise_ref": "15d9eed985bb9122b2d1522a5e8197880a6fa14a"
+      },
+      "previous_refs": {
+        "verified_ref": "refs/bwd/seed",
+        "verified_enterprise_ref": "refs/bwd/seed"
+      },
+      "idempotency_key": "rel-2f11b3156b9f46d3819721fdcdb95536",
+      "platform_a_name": "ci-self-healing"
+    },
+    "kb_switch_receipt": {
+      "target": "kb-dc94750b5a1390d1d07467faa191734b5af2640dfebdf1e51f4416ea31ffeee4",
+      "previous": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+      "switched_at": "2026-12-14T16:57:13.885444+00:00"
+    },
+    "platform_a_receipt": {
+      "active_version": "candidate-s8-59254d67c4e84f23bd8d483dcfefb554",
+      "active_enterprise_bundle_sha256": "ebc09d2cd518c26d573c185d58d0c40f96376aee88adc15c83fbed2796fd83d7",
+      "in_flight": false,
+      "skill_name": "ci-self-healing",
+      "previous_version": "demo-1"
+    },
+    "is_kb_only": false,
+    "manual_confirm_reason": null,
+    "manual_decision_by": null,
+    "manual_decision_action": null,
+    "manual_decision_at": null,
+    "rolled_back_to_release_id": null,
+    "audit_events": [
+      {
+        "event_id": 10,
+        "event_type": "lock_acquired",
+        "detail_json": {
+          "operation": "activate"
+        },
+        "created_at": "2026-12-14T16:57:13.279298Z"
+      },
+      {
+        "event_id": 11,
+        "event_type": "kb_switched",
+        "detail_json": {
+          "target": "kb-dc94750b5a1390d1d07467faa191734b5af2640dfebdf1e51f4416ea31ffeee4",
+          "previous": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+          "switched_at": "2026-12-14T16:57:13.885444+00:00"
+        },
+        "created_at": "2026-12-14T16:57:13.885456Z"
+      },
+      {
+        "event_id": 12,
+        "event_type": "platform_a_activated",
+        "detail_json": {},
+        "created_at": "2026-12-14T16:57:13.951583Z"
+      },
+      {
+        "event_id": 13,
+        "event_type": "completed",
+        "detail_json": {
+          "kb_preserved": false
+        },
+        "created_at": "2026-12-14T16:57:13.962712Z"
+      }
+    ]
+  }
+}

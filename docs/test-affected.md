@@ -20,7 +20,7 @@ The [selector](../backend/tests/affected/selection.py) merges matches by complet
 | Priority | Included tests |
 | --- | --- |
 | P0, mandatory | All collected variants in changed, added, renamed or untracked test files and all collectible unresolved failures on the current key |
-| P1, mandatory | Same-name module tests, reviewed module owners and critical contracts in [rules.py](../backend/tests/affected/rules.py), domain contracts, ANTI-01 through ANTI-03 for BWD source changes, graph consumers and S8 checks for their owners |
+| P1, mandatory | Same-name module tests, reviewed module owners and critical contracts in [rules.py](../backend/tests/affected/rules.py), domain contracts, ANTI-01 through ANTI-04 for BWD source changes, graph consumers and S8 checks for their owners |
 | P2, optional | Direct imports, nested fixture scopes and identified consumers of affected root fixtures |
 | P3, optional | Other transitive consumers, business integration, endpoint, task, DI and subprocess mappings |
 

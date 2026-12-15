@@ -1,0 +1,37 @@
+normal completed rel-a65d0f1a4cf54b1ba29837e383249d41
+timeout_but_activated completed rel-b9181d163d5e42b888085423dc05da70
+explicit_terminal_failure rolled_back_auto rel-a79ddd3820594c15bb6b0d9128c795eb
+timeout_and_old_not_in_flight rolled_back_auto rel-ad2ea42c683949b3b18d57a3bdc8b2a7
+timeout_and_in_flight_old PENDING_MANUAL_CONFIRM rel-28da5bb93fde42bdac4042711d34fa04
+timeout_and_digest_mismatch PENDING_MANUAL_CONFIRM rel-0580dbedcf9d4697b0a319ee1b2c2625
+timeout_and_query_fails PENDING_MANUAL_CONFIRM rel-afb479e7fcb44b48acd8695295f59482
+timeout_and_third_version PENDING_MANUAL_CONFIRM rel-c0d5037ececa4d1a934544c51290e3f0
+activate-complete_release rel-b83562e33834447b85e225d5ad4f6e5d completed identical readback
+activate-rollback_compensate rel-a5207ea9603346a8811c933fd5dd4068 rolled_back_manual identical readback
+rollback-complete_release rel-1be7e96a439846319d60e8f75f97e2b7 completed identical readback
+rollback-rollback_compensate rel-062ebd9748f04f319a57052206581b04 rolled_back_manual identical readback
+Interleaved rel-242873decb284130b2733ebdf82a3213 rel-99c369313eb244d691022fe31221b27f rel-06fa6735c79d40b1b2332bb04f3b7970 retained kb-5b43c71a0907fa519292003fe2a2c8504d00f807a1ef5652acb2e75aed7aec0e
+Seed {'rel-002': 187, 'rel-003': 16, 'rel-004': 160} {'demo-gate-09': 'PENDING_REVIEW', 'demo-gate-11b': 'PASS'}
+Receipt groups verified 80 release and probe JSON files plus full seed report
+pending-suite 409 failed Standard release requires an active Skill, suite, S8b and PASS gate
+pending-entry 409 failed ENTRY_COVERAGE
+pending-generic 409 failed required_generic_p0_refs: demo-tier-generic-compile@2
+pending-scoped 409 failed required_scoped_p0_refs: demo-tier-alpha-product@2
+pending-s8b 409 failed Skill inputs differ from the receipt. Rerun S8
+pending-pattern 409 failed Pattern has no proposal awaiting release
+kb_switched-suite 200 PENDING_MANUAL_CONFIRM Standard release requires an active Skill, suite, S8b and PASS gate
+kb_switched-entry 200 PENDING_MANUAL_CONFIRM ENTRY_COVERAGE
+kb_switched-generic 200 PENDING_MANUAL_CONFIRM required_generic_p0_refs: demo-tier-generic-compile@2
+kb_switched-scoped 200 PENDING_MANUAL_CONFIRM required_scoped_p0_refs: demo-tier-alpha-product@2
+kb_switched-s8b 200 PENDING_MANUAL_CONFIRM Skill inputs differ from the receipt. Rerun S8
+kb_switched-pattern 200 PENDING_MANUAL_CONFIRM Pattern has no proposal awaiting release
+Confirmed after Workbench conflict notification rel-0d46ccadf8b1470a92b684e25472d6fc
+Confirmed after Workbench conflict pattern-drift rel-5c28f6cf7d08452ead14645f1e83056f
+Confirmed after Workbench conflict proposal-drift rel-f6e0a18c4cec492cabe0f201a8bfe33b
+Wiki product and emergency project redaction verified, including nested audit details
+Rejected unapproved delta initial Every changed file must belong to this approved Wiki batch
+Rejected unapproved delta alpha Every changed file must belong to this approved Wiki batch
+Rejected unapproved delta beta Every changed file must belong to this approved Wiki batch
+Rejected unapproved delta shared Every changed file must belong to this approved Wiki batch
+needs_review access verified live probes {'ls': 200, 'grep': 200, 'search': 200, 'read': 404, 'graph': 404}
+needs_review deprecated verified live probes {'ls': 200, 'grep': 200, 'search': 200, 'read': 404, 'graph': 404}

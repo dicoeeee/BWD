@@ -22,6 +22,7 @@ from seed_multi_skill import (
 from seed_ownership import preflight_fixed_rows, seed_pattern
 from seed_proposals import preflight_draft, preflight_proposals, seed_proposals
 from seed_registry import LOCAL, SKILL_FIXTURE, register_demo_skills, seed_archived_history
+from seed_release import collector_counts, preflight_releases, seed_releases
 from seed_workbench import seed_workbench
 from sqlalchemy import Connection, delete, exists, func, select, update
 from sqlalchemy.dialects.postgresql import insert
@@ -40,9 +41,7 @@ from bwd.domains.workbench.facade import WORKBENCH_LOCK
 from bwd.kernel.db import Base, create_db_engine
 from bwd.kernel.digests import compute_lineage_id
 from bwd.kernel.models.collector import (
-    HealingRound,
     HealingTask,
-    MrBackfillEvent,
     RoundAttempt,
     RoundClassification,
     SyncCursor,
@@ -99,6 +98,8 @@ def check_config(settings: Settings) -> None:
             raise ValueError(f"Fixture tree missing: {subpath}")
         check_repo(root / f"{name}.git")
     if settings.seed_profile == "multi":
+        if settings.adapter_modes["platform_a"] != "mock":
+            raise ValueError("Multi-Skill replay requires mock Platform A")
         if not (sources / SKILL_FIXTURE).is_dir():
             raise ValueError(f"Fixture tree missing: {SKILL_FIXTURE}")
         check_repo(root / f"{settings.s8_generic_repo}.git")
@@ -200,26 +201,6 @@ def seed_history(db: Session, collector: Collector, task_ids: dict[str, bool], r
     db.flush()
 
 
-def collector_counts(db: Session, keys: list[str]) -> tuple[int, int, list[int]]:
-    week = func.date_trunc("week", func.timezone("UTC", HealingTask.task_started_at))
-    weeks = db.scalars(
-        select(func.count())
-        .select_from(HealingTask)
-        .where(HealingTask.healing_task_id.in_(keys))
-        .group_by(week)
-        .order_by(week)
-    )
-    rounds = db.execute(
-        select(func.count()).select_from(HealingRound).where(HealingRound.healing_task_id.in_(keys))
-    ).scalar_one()
-    mrs = db.execute(
-        select(func.count())
-        .select_from(MrBackfillEvent)
-        .where(MrBackfillEvent.healing_task_id.in_(keys))
-    ).scalar_one()
-    return rounds, mrs, list(weeks)
-
-
 def seed(settings: Settings, reset: bool) -> None:
     check_config(settings)
     root = settings.demo_git_dir.resolve()
@@ -241,6 +222,7 @@ def seed(settings: Settings, reset: bool) -> None:
             preflight_fixed_rows(conn, history, patterns)
             preflight_proposals(conn, multi=settings.seed_profile == "multi")
             if settings.seed_profile == "multi":
+                preflight_releases(conn, reset)
                 tiered_port, definitions, frozen, existing = preflight_multi(
                     settings, conn, storage, root, reset
                 )
@@ -325,6 +307,7 @@ def seed(settings: Settings, reset: bool) -> None:
                 gate += seed_standard_batch(
                     settings, engine, evaluation, tiered, baseline, candidate
                 )
+                seed_releases(conn, settings, snapshot.snapshot_id, baseline, keys, reset)
     finally:
         engine.dispose()
     print(

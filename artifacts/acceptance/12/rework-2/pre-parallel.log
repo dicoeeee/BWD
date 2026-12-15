@@ -1,0 +1,18 @@
+43 files, 36 handwritten, 349 max
+Unchanged existing operations, zero removed schemas. Modified components ['EvalDemoMode', 'Readiness']
+get /api/v1/releases
+get /api/v1/releases/active
+get /api/v1/releases/eligibility
+get /api/v1/releases/{release_id}
+get /api/v1/releases/{release_id}/live-observation
+post /api/v1/releases
+post /api/v1/releases/{release_id}/manual-confirm
+post /api/v1/releases/{release_id}/resume
+post /api/v1/releases/{release_id}/rollback
+6 round 2 changes against round 1 hash inventory plus tracking docs
+Generated schemas byte-identical to round 1. No shared fixture or runner changes.
+Round 2 scope verified against the previous handoff. Changed Python files:
+310 backend/src/bwd/domains/release/_internal/policy.py
+219 backend/src/bwd/domains/release/_internal/records.py
+341 backend/tests/affected/rules.py
+245 backend/tests/release/test_release_lock_order.py

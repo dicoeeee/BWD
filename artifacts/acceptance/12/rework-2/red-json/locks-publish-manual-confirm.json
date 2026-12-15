@@ -1,0 +1,68 @@
+{
+  "calls": [
+    {
+      "method": "get_active_version",
+      "locks": []
+    }
+  ],
+  "kb_pid": 599930,
+  "release_pid": 599911,
+  "workbench_pid": 599910,
+  "locks": [
+    {
+      "pid": 599911,
+      "name": "bwd:workbench",
+      "granted": false,
+      "blocked_by": [
+        599910
+      ]
+    },
+    {
+      "pid": 599911,
+      "name": "bwd:kb:compose",
+      "granted": true,
+      "blocked_by": [
+        599910
+      ]
+    },
+    {
+      "pid": 599910,
+      "name": "bwd:workbench",
+      "granted": true,
+      "blocked_by": []
+    }
+  ],
+  "cycle": [
+    {
+      "pid": 599911,
+      "name": "bwd:workbench",
+      "granted": false,
+      "blocked_by": [
+        599910
+      ]
+    },
+    {
+      "pid": 599911,
+      "name": "bwd:kb:compose",
+      "granted": true,
+      "blocked_by": [
+        599910
+      ]
+    },
+    {
+      "pid": 599910,
+      "name": "bwd:workbench",
+      "granted": true,
+      "blocked_by": []
+    },
+    {
+      "pid": 599930,
+      "name": "bwd:kb:compose",
+      "granted": false,
+      "blocked_by": [
+        599911
+      ]
+    }
+  ],
+  "remaining_locks": []
+}

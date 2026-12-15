@@ -1,0 +1,99 @@
+{
+  "method": "POST",
+  "url": "http://testserver/api/v1/releases/rel-1388ac7f0b584dcfad74a881471d8aed/rollback",
+  "request": {
+    "kb_compatible": true
+  },
+  "response": {
+    "release_id": "rel-1f52bee81a2045ac971154d6d4e21a39",
+    "release_kind": "rollback",
+    "skill_id": "ci-self-healing-local",
+    "batch_run_id": null,
+    "status": "completed",
+    "pending_operation": null,
+    "proposal_ids": [
+      "demo-11b-local-handoff"
+    ],
+    "created_at": "2026-12-15T02:48:33.158909Z",
+    "created_by": "reviewer",
+    "activated_at": "2026-12-15T02:48:33.204584Z",
+    "completed_at": "2026-12-15T02:48:33.204584Z",
+    "expected_old_snapshot_id": "kb-18f5fee9596c55b31a081105f08df9b3b496a9fbce73b249e80d9ee07858c6f4",
+    "expected_old_skill_version": "candidate-s8-6b1c54c51b1043399ed3d0a45ce5ec02",
+    "target_skill_version": "candidate-demo-11b-local-baseline",
+    "target_generic_skill_sha256": "2db7cdc3784ade54fced2ae92957a1904f84e990b0f541d0e0be134469d66b43",
+    "target_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+    "target_snapshot_id": "kb-18f5fee9596c55b31a081105f08df9b3b496a9fbce73b249e80d9ee07858c6f4",
+    "precondition_receipt_json": {
+      "pre": {
+        "snapshot_id": "kb-18f5fee9596c55b31a081105f08df9b3b496a9fbce73b249e80d9ee07858c6f4",
+        "skill_version": "candidate-s8-6b1c54c51b1043399ed3d0a45ce5ec02",
+        "enterprise_bundle_sha256": "1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248"
+      },
+      "post": {
+        "snapshot_id": "kb-18f5fee9596c55b31a081105f08df9b3b496a9fbce73b249e80d9ee07858c6f4",
+        "skill_version": "candidate-demo-11b-local-baseline",
+        "enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5"
+      },
+      "kb_changed": false,
+      "target_refs": {
+        "verified_ref": "refs/bwd/seed-multi-skill",
+        "verified_enterprise_ref": "refs/bwd/seed"
+      },
+      "kb_preserved": true,
+      "previous_refs": {
+        "verified_ref": "2a27b9f54b4f2f365718e2b00821350cbd961f61",
+        "verified_enterprise_ref": "4a250e0395dbb0c1904f17f07fbc32eb4ef4de21"
+      },
+      "platform_a_name": "ci-self-healing-local",
+      "reverted_release_id": "rel-1388ac7f0b584dcfad74a881471d8aed"
+    },
+    "kb_switch_receipt": null,
+    "platform_a_receipt": {
+      "active_version": "candidate-demo-11b-local-baseline",
+      "active_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "in_flight": false,
+      "skill_name": "ci-self-healing-local",
+      "previous_version": "candidate-s8-6b1c54c51b1043399ed3d0a45ce5ec02"
+    },
+    "is_kb_only": false,
+    "manual_confirm_reason": null,
+    "manual_decision_by": null,
+    "manual_decision_action": null,
+    "manual_decision_at": null,
+    "rolled_back_to_release_id": "rel-005",
+    "audit_events": [
+      {
+        "event_id": 14,
+        "event_type": "lock_acquired",
+        "detail_json": {
+          "operation": "rollback"
+        },
+        "created_at": "2026-12-15T02:48:33.181400Z"
+      },
+      {
+        "event_id": 15,
+        "event_type": "rollback_started",
+        "detail_json": {
+          "kb_preserved": true,
+          "reverted_release_id": "rel-1388ac7f0b584dcfad74a881471d8aed"
+        },
+        "created_at": "2026-12-15T02:48:33.185386Z"
+      },
+      {
+        "event_id": 16,
+        "event_type": "platform_a_activated",
+        "detail_json": {},
+        "created_at": "2026-12-15T02:48:33.201799Z"
+      },
+      {
+        "event_id": 17,
+        "event_type": "completed",
+        "detail_json": {
+          "kb_preserved": true
+        },
+        "created_at": "2026-12-15T02:48:33.204591Z"
+      }
+    ]
+  }
+}

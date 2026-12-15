@@ -1,0 +1,33 @@
+red-json
+locks-publish-direct Workbench lock held during Platform A query, remaining locks 0
+locks-publish-manual-confirm release 599911 waits on workbench 599910, which calls KB 599930 waiting on 599911. Remaining locks 0.
+locks-publish-resume release 599829 waits on workbench 599828, which calls KB 599857 waiting on 599829. Remaining locks 0.
+locks-rollback-direct release 599797 waits on workbench 599796, which calls KB 599816 waiting on 599797. Remaining locks 0.
+locks-rollback-manual-confirm release 599951 waits on workbench 599950, which calls KB 599971 waiting on 599951. Remaining locks 0.
+locks-rollback-resume release 599870 waits on workbench 599869, which calls KB 599889 waiting on 599870. Remaining locks 0.
+green-json
+locks-publish-direct release 600295, workbench 600285, KB 600306. Waited without compose, acquired both, no locks left.
+  rel-7bb77267f43a466d852a88728273d34b s8-1399cd324e9d46e1b41a264430c4f6dd Platform A calls without locks 4
+locks-publish-manual-confirm release 600408, workbench 600407, KB 600427. Waited without compose, acquired both, no locks left.
+  rel-2d8bb4ba774a4509a52a53e42640cfe9 s8-830c61d7c10d43789e062b0df3007b31 Platform A calls without locks 1
+locks-publish-resume release 600343, workbench 600342, KB 600370. Waited without compose, acquired both, no locks left.
+  rel-ba6b08afbf324805bb91f86f0029ca71 s8-971e5f31f22d4ba79e0d1048c4a7bce1 Platform A calls without locks 1
+locks-rollback-direct release 600319, workbench 600318, KB 600338. Waited without compose, acquired both, no locks left.
+  rel-6b28c7d037f34028b3d5e2af2d747fd3 s8-c9457dba722447e19bfa9dab4c05d407 Platform A calls without locks 4
+locks-rollback-manual-confirm release 600440, workbench 600439, KB 600459. Waited without compose, acquired both, no locks left.
+  rel-a14a1f391a3d453e8d3925d74153599d s8-8dddbaba96eb492bba2c9c5941f1fe71 Platform A calls without locks 1
+locks-rollback-resume release 600375, workbench 600374, KB 600395. Waited without compose, acquired both, no locks left.
+  rel-2513a645120d4dcda4757bc5b1448a05 s8-972d69a3b0a34caaa28677fd5b267bb7 Platform A calls without locks 1
+json
+locks-publish-direct release 601872, workbench 601861, KB 601881. Waited without compose, acquired both, no locks left.
+  rel-91b18fec0e0248138f63ee9e36ec0fe5 s8-f22158a2034a45c8ba68ea8f27bd593a Platform A calls without locks 4
+locks-publish-manual-confirm release 601988, workbench 601987, KB 602008. Waited without compose, acquired both, no locks left.
+  rel-7c593b832ea24645bd6e6033cd16ad94 s8-d7ab7ad50ab6440b8e07159b199e4e32 Platform A calls without locks 1
+locks-publish-resume release 601924, workbench 601923, KB 601945. Waited without compose, acquired both, no locks left.
+  rel-e4ad5818d3c848d29ec6c94ae8734dae s8-50dd4f4053414264aa87bad97f20226c Platform A calls without locks 1
+locks-rollback-direct release 601893, workbench 601892, KB 601912. Waited without compose, acquired both, no locks left.
+  rel-c274e120ea4a4626b42012faf2bb7a34 s8-1bdb77bde4b54870934196679a828b4b Platform A calls without locks 4
+locks-rollback-manual-confirm release 602013, workbench 602012, KB 602040. Waited without compose, acquired both, no locks left.
+  rel-1d7c39b084454aeaa231aca23552cc6b s8-76fcf7992210433ab962e6101a582c71 Platform A calls without locks 1
+locks-rollback-resume release 601958, workbench 601957, KB 601976. Waited without compose, acquired both, no locks left.
+  rel-a10b1fc0c3c94d2ea91b2947b897f6ec s8-4a89182fe7794a47a5c232c03329f523 Platform A calls without locks 1

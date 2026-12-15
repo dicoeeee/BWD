@@ -23,13 +23,16 @@ from bwd.adapters.mock.corp_wiki import CorpWikiMock
 from bwd.adapters.mock.eval_service_mock import EvalServiceMock
 from bwd.adapters.mock.kb_git import LocalBareGit
 from bwd.adapters.mock.platform_a import PlatformAMock
+from bwd.adapters.mock.platform_a import PlatformAMode as PlatformAMode
 from bwd.adapters.mock.skill_harness import MiniFixtureHarness
 from bwd.adapters.mock.storage import MinioStorage
 from bwd.adapters.readiness import InfrastructureProbes
 from bwd.adapters.skill_harness import check_skill_paths
+from bwd.apps import release_hooks
 from bwd.domains.collector.facade import Collector
 from bwd.domains.evaluation.facade import Evaluation
 from bwd.domains.kb.facade import KnowledgeBase, Retrieval, WikiMigrations
+from bwd.domains.release.facade import Releases, Services
 from bwd.domains.workbench.facade import Proposals, S8Runner, Workbench
 from bwd.kernel.db import create_db_engine
 from bwd.kernel.settings import Settings
@@ -40,7 +43,7 @@ from bwd.ports.code_host import CodeHostMrPort
 from bwd.ports.corp_wiki import CorpWikiPort
 from bwd.ports.eval_service import EvalServicePort
 from bwd.ports.kb_git import KbGitPort
-from bwd.ports.platform_a import PlatformAPort
+from bwd.ports.platform_a import PlatformAActiveState, PlatformAPort
 from bwd.ports.readiness import ReadinessProbes
 from bwd.ports.skill_harness import SkillEvalHarnessPort, SkillPathCheck
 from bwd.ports.storage import ObjectStoragePort
@@ -229,16 +232,37 @@ def eval_demo_mode(service: EvalServicePort, enabled: bool | None = None) -> boo
     return service.fast_demo_mode
 
 
+def build_platform_a(settings: Settings) -> PlatformAPort:
+    if settings.adapter_modes["platform_a"] != "mock":
+        return EnterprisePlatformA()
+    return PlatformAMock(
+        settings.fixtures_dir / "mini_skill_repo", state_file=settings.platform_state_path
+    )
+
+
+def mock_faults_enabled(settings: Settings) -> bool:
+    return settings.adapter_mode == "mock" and any(
+        settings.adapter_modes[k] == "mock" for k in ("eval_service", "platform_a")
+    )
+
+
+def platform_mode(settings: Settings, mode: PlatformAMode | None = None) -> PlatformAMode | None:
+    port = build_platform_a(settings)
+    if not isinstance(port, PlatformAMock):
+        if mode is not None:
+            raise ValueError("Platform A mock is disabled")
+        return None
+    if mode is not None:
+        port.set_mode(mode)
+    return port.read_mode()
+
+
 def build_ports(settings: Settings, *, engine: Engine | None = None) -> Ports:
-    modes = settings.adapter_modes
-    package = settings.fixtures_dir / "mini_skill_repo"
     storage = build_storage(settings)
     return Ports(
         ba=build_ba(settings),
         code_host=build_code_host(settings),
-        platform_a=PlatformAMock(package)
-        if modes["platform_a"] == "mock"
-        else EnterprisePlatformA(),
+        platform_a=build_platform_a(settings),
         corp_wiki=build_wiki(settings),
         storage=storage,
         eval_service=build_eval_service(settings, engine or create_db_engine(settings), storage),
@@ -246,4 +270,29 @@ def build_ports(settings: Settings, *, engine: Engine | None = None) -> Ports:
         skill_harness=build_harness(settings),
         kb_git=build_kb_git(settings),
         auth=build_auth(settings),
+    )
+
+
+def seed_platform(settings: Settings, states: dict[str, PlatformAActiveState], reset: bool) -> None:
+    platform = build_platform_a(settings)
+    if not isinstance(platform, PlatformAMock):
+        raise ValueError("Demo requires a mock platform")
+    platform.seed(states, reset)
+
+
+def build_releases(settings: Settings, engine: Engine, external: Engine) -> Releases:
+    kb = build_kb(settings, engine=engine)
+    proposals = build_proposals(settings, engine=engine)
+    return Releases(
+        engine,
+        Services(
+            platform=build_platform_a(settings),
+            evaluation=build_evaluation(settings, engine=engine, service_engine=external),
+            kb=kb,
+            tools=build_retrieval(settings, kb),
+            candidate=partial(release_hooks.candidate, proposals),
+            notify=release_hooks.notify,
+            visible=partial(release_hooks.visible, settings),
+            min_lineages=settings.live_obs_min_lineages,
+        ),
     )

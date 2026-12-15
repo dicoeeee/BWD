@@ -1,0 +1,111 @@
+{
+  "method": "POST",
+  "url": "http://testserver/api/v1/releases/rel-b889430ea85b4ea0be3e83d6af640fc3/resume",
+  "request": null,
+  "response": {
+    "release_id": "rel-b889430ea85b4ea0be3e83d6af640fc3",
+    "release_kind": "rollback",
+    "skill_id": "ci-self-healing-local",
+    "batch_run_id": null,
+    "status": "completed",
+    "pending_operation": null,
+    "proposal_ids": [
+      "demo-11b-local-handoff"
+    ],
+    "created_at": "2026-12-15T02:04:55.872024Z",
+    "created_by": "reviewer",
+    "activated_at": "2026-12-15T02:04:55.946830Z",
+    "completed_at": "2026-12-15T02:04:55.946830Z",
+    "expected_old_snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+    "expected_old_skill_version": "candidate-s8-78bb332d16d14e4e8951143ac1a332e7",
+    "target_skill_version": "candidate-demo-11b-local-baseline",
+    "target_generic_skill_sha256": "2db7cdc3784ade54fced2ae92957a1904f84e990b0f541d0e0be134469d66b43",
+    "target_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+    "target_snapshot_id": "kb-c8acc2388ded7796054ef3a955ab5a3a0b87ef3f30357856f7d3f9058f06a7a0",
+    "precondition_receipt_json": {
+      "pre": {
+        "snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+        "skill_version": "candidate-s8-78bb332d16d14e4e8951143ac1a332e7",
+        "enterprise_bundle_sha256": "1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248"
+      },
+      "post": {
+        "snapshot_id": "kb-c8acc2388ded7796054ef3a955ab5a3a0b87ef3f30357856f7d3f9058f06a7a0",
+        "skill_version": "candidate-demo-11b-local-baseline",
+        "enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5"
+      },
+      "kb_changed": true,
+      "target_refs": {
+        "verified_ref": "refs/bwd/seed-multi-skill",
+        "verified_enterprise_ref": "refs/bwd/seed"
+      },
+      "kb_preserved": false,
+      "previous_refs": {
+        "verified_ref": "dab0d39ab4786c3a91a621c96306f8719e5d3f9d",
+        "verified_enterprise_ref": "4a250e0395dbb0c1904f17f07fbc32eb4ef4de21"
+      },
+      "platform_a_name": "ci-self-healing-local",
+      "reverted_release_id": "rel-4a8d8dbede8243ceb6dc371d17177f39"
+    },
+    "kb_switch_receipt": {
+      "target": "kb-c8acc2388ded7796054ef3a955ab5a3a0b87ef3f30357856f7d3f9058f06a7a0",
+      "previous": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+      "switched_at": "2026-12-15T02:04:55.914221+00:00"
+    },
+    "platform_a_receipt": {
+      "active_version": "candidate-demo-11b-local-baseline",
+      "active_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+      "in_flight": false,
+      "skill_name": "ci-self-healing-local",
+      "previous_version": "candidate-s8-78bb332d16d14e4e8951143ac1a332e7"
+    },
+    "is_kb_only": false,
+    "manual_confirm_reason": null,
+    "manual_decision_by": null,
+    "manual_decision_action": null,
+    "manual_decision_at": null,
+    "rolled_back_to_release_id": "rel-005",
+    "audit_events": [
+      {
+        "event_id": 10,
+        "event_type": "lock_acquired",
+        "detail_json": {
+          "operation": "rollback"
+        },
+        "created_at": "2026-12-15T02:04:55.887273Z"
+      },
+      {
+        "event_id": 11,
+        "event_type": "rollback_started",
+        "detail_json": {
+          "kb_preserved": false,
+          "reverted_release_id": "rel-4a8d8dbede8243ceb6dc371d17177f39"
+        },
+        "created_at": "2026-12-15T02:04:55.891293Z"
+      },
+      {
+        "event_id": 12,
+        "event_type": "kb_switched",
+        "detail_json": {
+          "target": "kb-c8acc2388ded7796054ef3a955ab5a3a0b87ef3f30357856f7d3f9058f06a7a0",
+          "previous": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+          "switched_at": "2026-12-15T02:04:55.914221+00:00"
+        },
+        "created_at": "2026-12-15T02:04:55.914230Z"
+      },
+      {
+        "event_id": 13,
+        "event_type": "platform_a_activated",
+        "detail_json": {},
+        "created_at": "2026-12-15T02:04:55.943404Z"
+      },
+      {
+        "event_id": 14,
+        "event_type": "completed",
+        "detail_json": {
+          "kb_preserved": false
+        },
+        "created_at": "2026-12-15T02:04:55.954492Z"
+      }
+    ]
+  }
+}

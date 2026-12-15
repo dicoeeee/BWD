@@ -1,0 +1,31 @@
+cd backend && uv run --locked pytest -q -vv --tb=short tests/release/test_release_scope.py tests/release/test_kb_release.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 20 items
+
+tests/release/test_release_scope.py::test_scope_wiki_release_and_audit PASSED [  5%]
+tests/release/test_release_scope.py::test_project_restricted_node_and_audit PASSED [ 10%]
+tests/release/test_release_scope.py::test_wiki_approval_never_covers_another_file[beta] PASSED [ 15%]
+tests/release/test_release_scope.py::test_wiki_approval_never_covers_another_file[alpha] PASSED [ 20%]
+tests/release/test_release_scope.py::test_wiki_approval_never_covers_another_file[shared] PASSED [ 25%]
+tests/release/test_release_scope.py::test_wiki_approval_never_covers_another_file[initial] PASSED [ 30%]
+tests/release/test_release_scope.py::test_successive_approved_delta_keeps_other_repos PASSED [ 35%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[access] PASSED [ 40%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[deprecated] PASSED [ 45%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[body] PASSED [ 50%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[links] PASSED [ 55%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[vocab] PASSED [ 60%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[promote] PASSED [ 65%]
+tests/release/test_kb_release.py::test_cold_and_disable PASSED           [ 70%]
+tests/release/test_kb_release.py::test_pending_kb_resume PASSED          [ 75%]
+tests/release/test_kb_release.py::test_disable_rejects_unrelated_changes[body] PASSED [ 80%]
+tests/release/test_kb_release.py::test_disable_rejects_unrelated_changes[links] PASSED [ 85%]
+tests/release/test_kb_release.py::test_disable_rejects_unrelated_changes[vocab] PASSED [ 90%]
+tests/release/test_kb_release.py::test_resume_unexpected_kb PASSED       [ 95%]
+tests/release/test_kb_release.py::test_pure_rollback_uses_standard_predecessor PASSED [100%]
+
+============================= 20 passed in 52.95s ==============================

@@ -1,0 +1,169 @@
+cd backend && uv run --locked pytest -q -vv --tb=short tests/release/test_release_scope.py::test_pending_wiki_approval_withdrawn tests/release/test_release_scope.py::test_scope_rollback_audit tests/release/test_release_scope.py::test_disable_searchable_needs_review tests/release/test_release_admission.py::test_actual_pattern_conflict_after_platform_accepts tests/release/test_release_admission.py::test_release_detail_respects_workbench_scope
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 10 items
+
+tests/release/test_release_scope.py::test_pending_wiki_approval_withdrawn FAILED [ 10%]
+tests/release/test_release_scope.py::test_scope_rollback_audit FAILED    [ 20%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[access] PASSED [ 30%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[access] ERROR [ 30%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[deprecated] PASSED [ 40%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[deprecated] ERROR [ 40%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[body] PASSED [ 50%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[links] PASSED [ 60%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[vocab] PASSED [ 70%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[promote] PASSED [ 80%]
+tests/release/test_release_admission.py::test_actual_pattern_conflict_after_platform_accepts PASSED [ 90%]
+tests/release/test_release_admission.py::test_release_detail_respects_workbench_scope PASSED [100%]
+
+==================================== ERRORS ====================================
+______ ERROR at teardown of test_disable_searchable_needs_review[access] _______
+tests/conftest.py:75: in engine
+    with db_factory(template=migration_template) as engine:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:144: in __exit__
+    next(self.gen)
+tests/runtime_resources.py:88: in disposable_database
+    _drop_database(settings, name, force=failed)
+tests/runtime_resources.py:56: in _drop_database
+    admin.execute(sql.SQL("DROP DATABASE IF EXISTS {}").format(ident))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:304: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.ObjectInUse: database "bwd_test_53b3e9e322614c868a6d6ada2c033c62" is being accessed by other users
+E   DETAIL:  There is 1 other session using the database.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:58:50.981252+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "3712a3da76de4cb7b2273c3a626463ea", "pid": 87510}
+{"time": "2026-12-15T01:58:50.981513+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87510}
+{"time": "2026-12-15T01:58:51.960923+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "f3e23d99580e457ca66b68fc7b2636f0", "pid": 87510}
+{"time": "2026-12-15T01:58:51.961168+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87510}
+{"time": "2026-12-15T01:58:52.008849+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/read 200", "request_id": "d32b847bbb65427f8b461dbda21ca30e", "pid": 87510}
+{"time": "2026-12-15T01:58:52.008983+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/read \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87510}
+{"time": "2026-12-15T01:58:52.016998+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/ls 200", "request_id": "07458f9cf5e64e16abb67059339e227d", "pid": 87510}
+{"time": "2026-12-15T01:58:52.017105+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/ls \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87510}
+{"time": "2026-12-15T01:58:52.026733+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/grep 200", "request_id": "d08f87906d22426389f36874599671d9", "pid": 87510}
+{"time": "2026-12-15T01:58:52.026846+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/grep \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87510}
+{"time": "2026-12-15T01:58:52.050352+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/search 200", "request_id": "2a3ef0c617cb4515a71c0c7323bef193", "pid": 87510}
+{"time": "2026-12-15T01:58:52.050471+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/search \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87510}
+{"time": "2026-12-15T01:58:52.055946+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/read 404", "request_id": "f8b3fd903fe940968b2924950b8c297b", "pid": 87510}
+{"time": "2026-12-15T01:58:52.056090+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/read \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 87510}
+{"time": "2026-12-15T01:58:52.062429+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 404", "request_id": "66a762b1b0994401ad9c2bbf8cebff0a", "pid": 87510}
+{"time": "2026-12-15T01:58:52.062515+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 87510}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/kb/tools/read 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/kb/tools/read "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/kb/tools/ls 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/kb/tools/ls "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/kb/tools/grep 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/kb/tools/grep "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/kb/tools/search 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/kb/tools/search "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/kb/tools/read 404
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/kb/tools/read "HTTP/1.1 404 Not Found"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/kb/tools/graph 404
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/kb/tools/graph "HTTP/1.1 404 Not Found"
+____ ERROR at teardown of test_disable_searchable_needs_review[deprecated] _____
+tests/conftest.py:75: in engine
+    with db_factory(template=migration_template) as engine:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:144: in __exit__
+    next(self.gen)
+tests/runtime_resources.py:88: in disposable_database
+    _drop_database(settings, name, force=failed)
+tests/runtime_resources.py:56: in _drop_database
+    admin.execute(sql.SQL("DROP DATABASE IF EXISTS {}").format(ident))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:304: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.ObjectInUse: database "bwd_test_44bb07a776da40338d09029f1320c0df" is being accessed by other users
+E   DETAIL:  There is 1 other session using the database.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:58:59.108785+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "d6c1288a229c4765a361f39181d4ae56", "pid": 87510}
+{"time": "2026-12-15T01:58:59.109028+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87510}
+{"time": "2026-12-15T01:59:00.098844+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "c5bda987e64d4f579ad29c455631a5a4", "pid": 87510}
+{"time": "2026-12-15T01:59:00.099152+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87510}
+{"time": "2026-12-15T01:59:00.157458+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/read 200", "request_id": "a180083e32474013ad9700a6beb610d5", "pid": 87510}
+{"time": "2026-12-15T01:59:00.157624+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/read \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87510}
+{"time": "2026-12-15T01:59:00.166276+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/ls 200", "request_id": "712993161e854a9e8dc0308e0b0d53e2", "pid": 87510}
+{"time": "2026-12-15T01:59:00.166403+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/ls \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87510}
+{"time": "2026-12-15T01:59:00.178407+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/grep 200", "request_id": "4636c598acef4c9d88de432f753de6bc", "pid": 87510}
+{"time": "2026-12-15T01:59:00.178546+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/grep \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87510}
+{"time": "2026-12-15T01:59:00.211676+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/search 200", "request_id": "396eaba30f224173ab7a93de5a61e5e1", "pid": 87510}
+{"time": "2026-12-15T01:59:00.211832+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/search \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87510}
+{"time": "2026-12-15T01:59:00.220548+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/read 404", "request_id": "d02b79c1a8bd4ebeb517f2d42d0f7da1", "pid": 87510}
+{"time": "2026-12-15T01:59:00.220689+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/read \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 87510}
+{"time": "2026-12-15T01:59:00.231902+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/graph 404", "request_id": "7668e78b61484e5d9016478b3cfce87b", "pid": 87510}
+{"time": "2026-12-15T01:59:00.232059+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/graph \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 87510}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/kb/tools/read 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/kb/tools/read "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/kb/tools/ls 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/kb/tools/ls "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/kb/tools/grep 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/kb/tools/grep "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/kb/tools/search 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/kb/tools/search "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/kb/tools/read 404
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/kb/tools/read "HTTP/1.1 404 Not Found"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/kb/tools/graph 404
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/kb/tools/graph "HTTP/1.1 404 Not Found"
+=================================== FAILURES ===================================
+_____________________ test_pending_wiki_approval_withdrawn _____________________
+tests/release/test_release_scope.py:239: in test_pending_wiki_approval_withdrawn
+    assert client.post(url + "/resume").status_code == 409
+E   AssertionError: assert 200 == 409
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = post(('/api/v1/releases/rel-4589eb9a400f476191ff1105de5ea580' + '/resume'))
+E    +      where post = <starlette.testclient.TestClient object at 0x10c4728a0>.post
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:58:46.686458+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 87510}
+{"time": "2026-12-15T01:58:46.726501+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-4589eb9a400f476191ff1105de5ea580/resume 200", "request_id": "06685d1fb8ab4e9aa9d2c3ab5d963ca6", "pid": 87510}
+{"time": "2026-12-15T01:58:46.726678+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-4589eb9a400f476191ff1105de5ea580/resume \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87510}
+------------------------------ Captured log call -------------------------------
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 500 Internal Server Error"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-4589eb9a400f476191ff1105de5ea580/resume 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-4589eb9a400f476191ff1105de5ea580/resume "HTTP/1.1 200 OK"
+__________________________ test_scope_rollback_audit ___________________________
+tests/release/test_release_scope.py:263: in test_scope_rollback_audit
+    observed["precondition_receipt_json"]["reverted_release_id"] == released["release_id"]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'reverted_release_id'
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:58:48.405892+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "906477c48aa544b393402e9b5da5c24c", "pid": 87510}
+{"time": "2026-12-15T01:58:48.406125+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87510}
+{"time": "2026-12-15T01:58:49.338675+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "5755e721e0514f09bec6e933f1a24413", "pid": 87510}
+{"time": "2026-12-15T01:58:49.339026+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87510}
+{"time": "2026-12-15T01:58:49.421240+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-c5a32281ccc240d6aa42eced9925b4c4/rollback 200", "request_id": "8dad0270042048a0a8ff3966cf814f7c", "pid": 87510}
+{"time": "2026-12-15T01:58:49.421395+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-c5a32281ccc240d6aa42eced9925b4c4/rollback \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87510}
+{"time": "2026-12-15T01:58:49.435524+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases 200", "request_id": "d501ce21bc444f66be950f5880bff9f0", "pid": 87510}
+{"time": "2026-12-15T01:58:49.435634+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87510}
+{"time": "2026-12-15T01:58:49.440841+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/rel-663f70ef085b48d585e52120e00f89e5 200", "request_id": "a2796c21dc52468f8a561d1d5d9084e9", "pid": 87510}
+{"time": "2026-12-15T01:58:49.440945+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/rel-663f70ef085b48d585e52120e00f89e5 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87510}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-c5a32281ccc240d6aa42eced9925b4c4/rollback 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-c5a32281ccc240d6aa42eced9925b4c4/rollback "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/releases/rel-663f70ef085b48d585e52120e00f89e5 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/releases/rel-663f70ef085b48d585e52120e00f89e5 "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED tests/release/test_release_scope.py::test_pending_wiki_approval_withdrawn
+FAILED tests/release/test_release_scope.py::test_scope_rollback_audit - KeyEr...
+ERROR tests/release/test_release_scope.py::test_disable_searchable_needs_review[access]
+ERROR tests/release/test_release_scope.py::test_disable_searchable_needs_review[deprecated]
+==================== 2 failed, 8 passed, 2 errors in 58.01s ====================
+make: *** [test] Error 1

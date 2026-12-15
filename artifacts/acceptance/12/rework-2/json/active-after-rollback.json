@@ -1,0 +1,40 @@
+{
+  "method": "GET",
+  "url": "http://testserver/api/v1/releases/active",
+  "request": null,
+  "response": {
+    "snapshot_id": "kb-18f5fee9596c55b31a081105f08df9b3b496a9fbce73b249e80d9ee07858c6f4",
+    "skills": [
+      {
+        "skill_id": "alpha-core-version",
+        "release_id": null,
+        "platform_a_name": "alpha-core-version",
+        "live": {
+          "active_version": "demo-1",
+          "active_enterprise_bundle_sha256": "06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db",
+          "in_flight": false
+        }
+      },
+      {
+        "skill_id": "ci-self-healing",
+        "release_id": "rel-cf9683b37d2f43c2b79ef64a00d1256b",
+        "platform_a_name": "ci-self-healing",
+        "live": {
+          "active_version": "candidate-s8-524e1f1cd8d14095a75befa995aa5f7d",
+          "active_enterprise_bundle_sha256": "ebc09d2cd518c26d573c185d58d0c40f96376aee88adc15c83fbed2796fd83d7",
+          "in_flight": false
+        }
+      },
+      {
+        "skill_id": "ci-self-healing-local",
+        "release_id": "rel-1f52bee81a2045ac971154d6d4e21a39",
+        "platform_a_name": "ci-self-healing-local",
+        "live": {
+          "active_version": "candidate-demo-11b-local-baseline",
+          "active_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+          "in_flight": false
+        }
+      }
+    ]
+  }
+}

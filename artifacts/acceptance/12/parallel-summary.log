@@ -1,0 +1,9 @@
+w1 266 cleanup verified, warnings 0, process exit 0
+w2 220 cleanup verified, warnings 0, process exit 0
+w3 188 cleanup verified, warnings 0, process exit 0
+w4 233 cleanup verified, warnings 0, process exit 0
+w5 186 cleanup verified, warnings 0, process exit 0
+w6 193 cleanup verified, warnings 0, process exit 0
+.local_runtime/parallel/run-zxqe95o1
+Collected 1286, executed 1286, passed 1285, skipped 1, warnings 0, missing 0, duplicate 0.
+[('tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data', 'BWD_RUN_LIVE_ICODE_SMOKE=1')]

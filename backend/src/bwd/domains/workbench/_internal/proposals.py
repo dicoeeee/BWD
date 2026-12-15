@@ -211,7 +211,7 @@ class Proposals:
                     row.spec_review_items = [i | {"confirmed_by": who.user_id} for i in items]
                     self._check(db, row)
                 if body.action == "approve" and row.status == "pending_review":
-                    self._checked_receipt(db, row)
+                    self.check_receipt(db, row)
                     policy_migrations.confirm(
                         db,
                         row,
@@ -229,7 +229,7 @@ class Proposals:
             return self._visible(db, row, who)
 
     @staticmethod
-    def _checked_receipt(db: Session, row: ImprovementProposal) -> None:
+    def check_receipt(db: Session, row: ImprovementProposal) -> None:
         r = db.get(S8CheckReceipt, row.s8a_receipt_id) if row.s8a_receipt_id else None
         if (
             r is None
@@ -272,7 +272,7 @@ class Proposals:
                     or p.recommended_eval_tags.get("approved_s8a_receipt_id") != p.s8a_receipt_id
                 ):
                     raise ConflictError("S8b requires currently approved content")
-                self._checked_receipt(db, p)
+                self.check_receipt(db, p)
             r = self.s8.run(db, rows, merged=True)
             if not r.blocking_error:
                 for p in rows:

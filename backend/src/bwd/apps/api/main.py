@@ -17,9 +17,10 @@ from starlette.middleware.base import RequestResponseEndpoint
 from bwd.apps.api.collector import collector_routes
 from bwd.apps.api.evaluation import eval_routes
 from bwd.apps.api.kb import kb_routes
+from bwd.apps.api.releases import release_routes
 from bwd.apps.api.skills import skill_routes
 from bwd.apps.api.workbench import workbench_routes
-from bwd.apps.bootstrap import build_probes
+from bwd.apps.bootstrap import build_probes, mock_faults_enabled
 from bwd.domains.kb.facade import AdmissionError, BudgetExhausted, DeadlineExceeded
 from bwd.kernel.errors import ConflictError, ForbiddenError, NotFoundError
 from bwd.kernel.logging import configure_logging, request_id
@@ -35,6 +36,7 @@ class Liveness(BaseModel):
 
 class Readiness(BaseModel):
     status: Literal["ready", "degraded"]
+    mock_faults_enabled: bool
     pg: bool
     redis: bool
     storage: bool
@@ -108,6 +110,7 @@ def create_app(settings: Settings | None = None, probes: ReadinessProbes | None 
         skill_routes(config), responses={403: error_schema, 404: error_schema, 409: error_schema}
     )
     api.include_router(workbench_routes(config), responses={403: error_schema, 409: error_schema})
+    api.include_router(release_routes(config), responses={403: error_schema, 409: error_schema})
     api.include_router(eval_routes(config), responses={403: error_schema, 409: error_schema})
     api.include_router(
         kb_routes(config),
@@ -194,6 +197,7 @@ def create_app(settings: Settings | None = None, probes: ReadinessProbes | None 
         return Readiness(
             status="ready" if ready else "degraded",
             pg=pg,
+            mock_faults_enabled=mock_faults_enabled(config),
             redis=redis,
             storage=storage,
             adapter_modes=config.adapter_modes,

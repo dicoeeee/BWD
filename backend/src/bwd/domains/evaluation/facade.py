@@ -249,3 +249,46 @@ def latest_gate_statuses(
         )
     )
     return {key: status for key, status in db.execute(query) if key is not None}
+
+
+def release_coverage(db: Session, service: EvalServicePort, batch: BatchManifest) -> list[str]:
+    """Check today's obligations without reinterpreting a frozen gate or binding digest."""
+    fence = Fence.load(db, batch.skill_id)
+    reasons = []
+    policy = batch.selection_policy_json or {}
+    if (
+        policy.get("policy_version") != "v2"
+        or policy.get("skill_id") != batch.skill_id
+        or not set(fence.skill.supported_entry_scenarios)
+        <= set(policy.get("supported_entry_scenarios", ()))
+        & {s.entry_scenario for s in batch.frozen_samples}
+    ):
+        reasons.append("ENTRY_COVERAGE")
+    frozen = {
+        (s.sample_id, s.candidate_sample_version) for s in batch.frozen_samples if s.is_must_pass
+    }
+    for sample in service.list_sample_routing():
+        if sample.is_must_pass and fence.includes(sample):
+            key = (
+                "required_generic_p0_refs"
+                if sample.sample_tier == "generic"
+                else "required_scoped_p0_refs"
+            )
+            if (sample.sample_id, sample.sample_version) not in frozen or sample_ref(
+                sample
+            ).model_dump() not in policy.get(key, ()):
+                reasons.append(f"{key}: {sample.sample_id}@{sample.sample_version}")
+    candidates = {
+        r.run_uuid for r in service.list_batch_runs(batch.batch_run_id) if r.arm == "candidate"
+    }
+    if db.scalar(
+        select(EvalFakeFixFinding.finding_id)
+        .where(
+            EvalFakeFixFinding.source_type == "eval_run",
+            EvalFakeFixFinding.source_ref_id.in_(candidates),
+            EvalFakeFixFinding.state == "rule_triggered",
+        )
+        .limit(1)
+    ):
+        reasons.append("RULE_TRIGGERED")
+    return reasons

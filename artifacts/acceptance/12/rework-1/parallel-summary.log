@@ -1,0 +1,9 @@
+w1 254 cleanup verified, warnings 0, process exit 0
+w2 254 cleanup verified, warnings 0, process exit 0
+w3 182 cleanup verified, warnings 0, process exit 0
+w4 172 cleanup verified, warnings 0, process exit 0
+w5 295 cleanup verified, warnings 0, process exit 0
+w6 162 cleanup verified, warnings 0, process exit 0
+.local_runtime/parallel/run-g1a94s_8
+Collected 1319, executed 1319, passed 1318, skipped 1, warnings 0, missing 0, duplicate 0.
+[('tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data', 'BWD_RUN_LIVE_ICODE_SMOKE=1')]

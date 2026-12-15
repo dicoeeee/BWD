@@ -1,0 +1,17 @@
+cd backend && uv run --locked pytest -q -vv --tb=short tests/release/test_release_lock_order.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/release/test_release_lock_order.py::test_s8b_lock_order[direct-publish] PASSED [ 16%]
+tests/release/test_release_lock_order.py::test_s8b_lock_order[direct-rollback] PASSED [ 33%]
+tests/release/test_release_lock_order.py::test_s8b_lock_order[resume-publish] PASSED [ 50%]
+tests/release/test_release_lock_order.py::test_s8b_lock_order[resume-rollback] PASSED [ 66%]
+tests/release/test_release_lock_order.py::test_s8b_lock_order[manual-confirm-publish] PASSED [ 83%]
+tests/release/test_release_lock_order.py::test_s8b_lock_order[manual-confirm-rollback] PASSED [100%]
+
+============================== 6 passed in 54.37s ==============================

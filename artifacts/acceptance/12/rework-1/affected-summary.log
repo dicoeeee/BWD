@@ -1,0 +1,10 @@
+w1 248 cleanup verified, warnings 0, process exit 0
+w2 238 cleanup verified, warnings 0, process exit 0
+w3 157 cleanup verified, warnings 0, process exit 0
+w4 233 cleanup verified, warnings 0, process exit 0
+w5 274 cleanup verified, warnings 0, process exit 0
+w6 164 cleanup verified, warnings 0, process exit 0
+.local_runtime/affected/run-6pwh2qri
+Collected 1314, executed 1314, passed 1313, skipped 1, warnings 0, missing 0, duplicate 0.
+[('tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data', 'BWD_RUN_LIVE_ICODE_SMOKE=1')]
+full PASSED ['GLOBAL_CHANGE backend/src/bwd/kernel/settings.py', 'GLOBAL_CHANGE backend/tests/affected/rules.py', 'GLOBAL_CHANGE backend/tests/affected/test_release_mapping.py', 'GLOBAL_CHANGE contracts/api.md', 'GLOBAL_CHANGE contracts/api/openapi.json']

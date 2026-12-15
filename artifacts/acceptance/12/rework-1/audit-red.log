@@ -1,0 +1,69 @@
+cd backend && uv run --locked pytest -q -vv --tb=short tests/release/test_release_scope.py::test_scope_wiki_release_and_audit tests/release/test_release_admission.py::test_actual_pattern_conflict_after_platform_accepts
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 3 items
+
+tests/release/test_release_scope.py::test_scope_wiki_release_and_audit FAILED [ 33%]
+tests/release/test_release_admission.py::test_actual_pattern_conflict_after_platform_accepts[pattern] PASSED [ 66%]
+tests/release/test_release_admission.py::test_actual_pattern_conflict_after_platform_accepts[proposal] FAILED [100%]
+
+=================================== FAILURES ===================================
+______________________ test_scope_wiki_release_and_audit _______________________
+tests/release/test_release_scope.py:59: in test_scope_wiki_release_and_audit
+    assert alpha["audit_events"][-1]["detail_json"] == {"nested": visible}
+E   AssertionError: assert {'nested': {'...8e4c28dc835'}} == {'nested': {'...-stub512'}}}}}
+E     
+E     Differing items:
+E     {'nested': {'files': [{'commit': 'a31c47c9e03d0887e69c20c38182a24e76d9d795', 'repo_id': 'bwd-kb-alpha', 'blob_sha': '3...99b6667feffb24a5c74451b525e', 'indexer_version': 'v1-stub512'}}}, 'wiki_batch_id': 'd8cea501bf2848d8af1b48e4c28dc835'}} != {'nested': {'wiki_batch_id': 'd8cea501bf2848d8af1b48e4c28dc835', 'files': [{'commit': 'a31c47c9e03d0887e69c20c38182a24...512'}, 'bwd-kb-shared': {'commit_sha': '7956568f6f1bc99b6667feffb24a5c74451b525e', 'indexer_version': 'v1-stub512'}}}}}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       {
+E           'nested'...
+E     
+E     ...Full output truncated, use '-vv' to show
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T02:01:18.662553+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "3f6a6eaa96ba4de88fcef69226dd33e5", "pid": 93000}
+{"time": "2026-12-15T02:01:18.662844+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93000}
+{"time": "2026-12-15T02:01:18.679711+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases 200", "request_id": "22efb41a89e54148b47f45bcee147bc4", "pid": 93000}
+{"time": "2026-12-15T02:01:18.679860+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93000}
+{"time": "2026-12-15T02:01:18.687959+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/rel-896a62d93ba94523ad479af09cd08a66 200", "request_id": "11af2dfb85654dab84960a33c57a19b6", "pid": 93000}
+{"time": "2026-12-15T02:01:18.688090+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/rel-896a62d93ba94523ad479af09cd08a66 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93000}
+{"time": "2026-12-15T02:01:18.696820+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases 200", "request_id": "b54eea6800e94bbfb42157536756218f", "pid": 93000}
+{"time": "2026-12-15T02:01:18.696920+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93000}
+{"time": "2026-12-15T02:01:18.704528+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/rel-896a62d93ba94523ad479af09cd08a66 200", "request_id": "0a0a1e64f5514fdb8cb4af5c51c92863", "pid": 93000}
+{"time": "2026-12-15T02:01:18.704636+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/rel-896a62d93ba94523ad479af09cd08a66 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93000}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/releases/rel-896a62d93ba94523ad479af09cd08a66 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/releases/rel-896a62d93ba94523ad479af09cd08a66 "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/releases/rel-896a62d93ba94523ad479af09cd08a66 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/releases/rel-896a62d93ba94523ad479af09cd08a66 "HTTP/1.1 200 OK"
+________ test_actual_pattern_conflict_after_platform_accepts[proposal] _________
+tests/release/test_release_admission.py:192: in test_actual_pattern_conflict_after_platform_accepts
+    assert row["status"] == PAUSED and row["pending_operation"] == "activate"
+E   AssertionError: assert ('completed' == 'PENDING_MANUAL_CONFIRM'
+E     
+E     - PENDING_MANUAL_CONFIRM
+E     + completed)
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T02:01:43.758963+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 93000}
+{"time": "2026-12-15T02:01:43.809233+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-39631fcf57674588b71a63f258d34d71/resume 200", "request_id": "07af3db60f5a48d5b02cf937653d025e", "pid": 93000}
+{"time": "2026-12-15T02:01:43.809386+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-39631fcf57674588b71a63f258d34d71/resume \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 93000}
+------------------------------ Captured log call -------------------------------
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 500 Internal Server Error"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-39631fcf57674588b71a63f258d34d71/resume 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-39631fcf57674588b71a63f258d34d71/resume "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED tests/release/test_release_scope.py::test_scope_wiki_release_and_audit
+FAILED tests/release/test_release_admission.py::test_actual_pattern_conflict_after_platform_accepts[proposal]
+========================= 2 failed, 1 passed in 28.69s =========================
+make: *** [test] Error 1

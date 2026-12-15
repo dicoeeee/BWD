@@ -1,0 +1,68 @@
+{
+  "history": [
+    [
+      "rel-001",
+      null,
+      "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8"
+    ],
+    [
+      "rel-002",
+      "demo-1",
+      "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8"
+    ],
+    [
+      "rel-003",
+      "demo-rehearsal",
+      "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8"
+    ],
+    [
+      "rel-004",
+      "demo-1",
+      "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8"
+    ],
+    [
+      "rel-005",
+      "candidate-demo-11b-local-baseline",
+      "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8"
+    ]
+  ],
+  "active": {
+    "snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+    "skills": [
+      {
+        "skill_id": "alpha-core-version",
+        "release_id": null,
+        "platform_a_name": "alpha-core-version",
+        "live": {
+          "active_version": "demo-1",
+          "active_enterprise_bundle_sha256": "06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db",
+          "in_flight": false
+        }
+      },
+      {
+        "skill_id": "ci-self-healing",
+        "release_id": "rel-004",
+        "platform_a_name": "ci-self-healing",
+        "live": {
+          "active_version": "demo-1",
+          "active_enterprise_bundle_sha256": "06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db",
+          "in_flight": false
+        }
+      },
+      {
+        "skill_id": "ci-self-healing-local",
+        "release_id": "rel-005",
+        "platform_a_name": "ci-self-healing-local",
+        "live": {
+          "active_version": "candidate-demo-11b-local-baseline",
+          "active_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+          "in_flight": false
+        }
+      }
+    ]
+  },
+  "eligibility": {
+    "eligible": true,
+    "reasons": []
+  }
+}

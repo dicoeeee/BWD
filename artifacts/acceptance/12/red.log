@@ -1,0 +1,510 @@
+cd backend && uv run --locked pytest -q -vv --tb=short tests/integration/test_anti_04.py tests/release tests/contracts/test_health.py tests/contracts/test_platform_a.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 48 items
+
+tests/integration/test_anti_04.py::test_fault_matrix[normal-completed] FAILED [  2%]
+tests/integration/test_anti_04.py::test_fault_matrix[explicit_terminal_failure-rolled_back_auto] FAILED [  4%]
+tests/integration/test_anti_04.py::test_fault_matrix[timeout_but_activated-completed] FAILED [  6%]
+tests/integration/test_anti_04.py::test_fault_matrix[timeout_and_old_not_in_flight-rolled_back_auto] FAILED [  8%]
+tests/integration/test_anti_04.py::test_fault_matrix[timeout_and_in_flight_old-PENDING_MANUAL_CONFIRM] FAILED [ 10%]
+tests/integration/test_anti_04.py::test_fault_matrix[timeout_and_digest_mismatch-PENDING_MANUAL_CONFIRM] FAILED [ 12%]
+tests/integration/test_anti_04.py::test_fault_matrix[timeout_and_query_fails-PENDING_MANUAL_CONFIRM] FAILED [ 14%]
+tests/integration/test_anti_04.py::test_fault_matrix[timeout_and_third_version-PENDING_MANUAL_CONFIRM] FAILED [ 16%]
+tests/integration/test_anti_04.py::test_task_pinned_across_activation FAILED [ 18%]
+tests/integration/test_anti_04.py::test_task_pinned_across_activation ERROR [ 18%]
+tests/release/test_controls.py::test_state_file FAILED                   [ 20%]
+tests/release/test_kb_release.py::test_cold_and_disable FAILED           [ 22%]
+tests/release/test_kb_release.py::test_pending_kb_resume FAILED          [ 25%]
+tests/release/test_observation.py::test_live_window FAILED               [ 27%]
+tests/release/test_policy.py::test_eligibility FAILED                    [ 29%]
+tests/release/test_policy.py::test_interleaved FAILED                    [ 31%]
+tests/release/test_recovery.py::test_manual_gate[complete_release-activate] FAILED [ 33%]
+tests/release/test_recovery.py::test_manual_gate[complete_release-rollback] FAILED [ 35%]
+tests/release/test_recovery.py::test_manual_gate[rollback_compensate-activate] FAILED [ 37%]
+tests/release/test_recovery.py::test_manual_gate[rollback_compensate-rollback] FAILED [ 39%]
+tests/release/test_recovery.py::test_resume[pending] FAILED              [ 41%]
+tests/release/test_recovery.py::test_resume[kb_switched] FAILED          [ 43%]
+tests/release/test_recovery.py::test_resume[after_rollback] FAILED       [ 45%]
+tests/release/test_seed.py::test_seed_and_reset FAILED                   [ 47%]
+tests/contracts/test_health.py::test_liveness_never_contacts_dependencies PASSED [ 50%]
+tests/contracts/test_health.py::test_readiness_reports_each_dependency[failed0] FAILED [ 52%]
+tests/contracts/test_health.py::test_readiness_reports_each_dependency[failed1] FAILED [ 54%]
+tests/contracts/test_health.py::test_readiness_reports_each_dependency[failed2] FAILED [ 56%]
+tests/contracts/test_health.py::test_readiness_reports_each_dependency[failed3] FAILED [ 58%]
+tests/contracts/test_health.py::test_readiness_reports_each_dependency[failed4] FAILED [ 60%]
+tests/contracts/test_health.py::test_missing_bucket_is_degraded PASSED   [ 62%]
+tests/contracts/test_health.py::test_openapi_documents_readiness_failure PASSED [ 64%]
+tests/contracts/test_platform_a.py::test_zip_and_tree_share_digest_across_skills PASSED [ 66%]
+tests/contracts/test_platform_a.py::test_normal_activate_replay_and_conditional_rollback PASSED [ 68%]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[explicit_terminal_failure-activate] PASSED [ 70%]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[explicit_terminal_failure-rollback] PASSED [ 72%]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_but_activated-activate] PASSED [ 75%]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_but_activated-rollback] PASSED [ 77%]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_old_not_in_flight-activate] PASSED [ 79%]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_old_not_in_flight-rollback] PASSED [ 81%]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_in_flight_old-activate] PASSED [ 83%]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_in_flight_old-rollback] PASSED [ 85%]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_digest_mismatch-activate] PASSED [ 87%]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_digest_mismatch-rollback] PASSED [ 89%]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_query_fails-activate] PASSED [ 91%]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_query_fails-rollback] PASSED [ 93%]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_third_version-activate] PASSED [ 95%]
+tests/contracts/test_platform_a.py::test_anti_04_query_after_fault[timeout_and_third_version-rollback] PASSED [ 97%]
+tests/contracts/test_platform_a.py::test_bad_digest_or_unsafe_archive_cannot_activate PASSED [100%]
+
+==================================== ERRORS ====================================
+___________ ERROR at teardown of test_task_pinned_across_activation ____________
+tests/release_support.py:103: in standard
+    with db_factory(template=name) as engine:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:144: in __exit__
+    next(self.gen)
+tests/runtime_resources.py:88: in disposable_database
+    _drop_database(settings, name, force=failed)
+tests/runtime_resources.py:56: in _drop_database
+    admin.execute(sql.SQL("DROP DATABASE IF EXISTS {}").format(ident))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:304: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.ObjectInUse: database "bwd_test_3caee1debbd948d09b914863ba1347c1" is being accessed by other users
+E   DETAIL:  There is 1 other session using the database.
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:33:24.505583+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/read 200", "request_id": "90bbb3c05d1542329123d7c39ca1d32e", "pid": 87614}
+{"time": "2026-12-14T16:33:24.505720+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/read \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87614}
+{"time": "2026-12-14T16:33:24.530081+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 404", "request_id": "6a7ae589e7f44d448840bfbfdf7ea5b7", "pid": 87614}
+{"time": "2026-12-14T16:33:24.530168+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 87614}
+=================================== FAILURES ===================================
+_____________________ test_fault_matrix[normal-completed] ______________________
+tests/integration/test_anti_04.py:45: in test_fault_matrix
+    fault(client, mode)
+tests/release_support.py:175: in fault
+    assert checked(client.post(DEV, json={"platform_a_mode": mode}))["platform_a_mode"] == mode
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/release_support.py:45: in checked
+    assert response.status_code == 200, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"VALIDATION_ERROR","message":"Request validation failed","detail":{"errors":[{"loc":["body","eval_fast_demo_mode"],"msg":"Field required","type":"missing"},{"loc":["body","platform_a_mode"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"}]},"request_id":"72311a6b055e442289e4f706b07e6a9a"}
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-14T16:33:22.895681+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "8728761f8a594f9885b94725ceb18898", "pid": 87614}
+{"time": "2026-12-14T16:33:22.896413+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87614}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:33:23.100528+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/dev/mock-faults 422", "request_id": "72311a6b055e442289e4f706b07e6a9a", "pid": 87614}
+{"time": "2026-12-14T16:33:23.100657+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/dev/mock-faults \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 87614}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/dev/mock-faults 422
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/dev/mock-faults "HTTP/1.1 422 Unprocessable Content"
+________ test_fault_matrix[explicit_terminal_failure-rolled_back_auto] _________
+tests/integration/test_anti_04.py:45: in test_fault_matrix
+    fault(client, mode)
+tests/release_support.py:175: in fault
+    assert checked(client.post(DEV, json={"platform_a_mode": mode}))["platform_a_mode"] == mode
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/release_support.py:45: in checked
+    assert response.status_code == 200, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"VALIDATION_ERROR","message":"Request validation failed","detail":{"errors":[{"loc":["body","eval_fast_demo_mode"],"msg":"Field required","type":"missing"},{"loc":["body","platform_a_mode"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"}]},"request_id":"54b679e52b074becac135bfce18a097b"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:33:23.341626+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/dev/mock-faults 422", "request_id": "54b679e52b074becac135bfce18a097b", "pid": 87614}
+{"time": "2026-12-14T16:33:23.341748+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/dev/mock-faults \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 87614}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/dev/mock-faults 422
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/dev/mock-faults "HTTP/1.1 422 Unprocessable Content"
+______________ test_fault_matrix[timeout_but_activated-completed] ______________
+tests/integration/test_anti_04.py:45: in test_fault_matrix
+    fault(client, mode)
+tests/release_support.py:175: in fault
+    assert checked(client.post(DEV, json={"platform_a_mode": mode}))["platform_a_mode"] == mode
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/release_support.py:45: in checked
+    assert response.status_code == 200, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"VALIDATION_ERROR","message":"Request validation failed","detail":{"errors":[{"loc":["body","eval_fast_demo_mode"],"msg":"Field required","type":"missing"},{"loc":["body","platform_a_mode"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"}]},"request_id":"46cd6582968a444eb5393373015b766d"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:33:23.485145+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/dev/mock-faults 422", "request_id": "46cd6582968a444eb5393373015b766d", "pid": 87614}
+{"time": "2026-12-14T16:33:23.485271+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/dev/mock-faults \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 87614}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/dev/mock-faults 422
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/dev/mock-faults "HTTP/1.1 422 Unprocessable Content"
+______ test_fault_matrix[timeout_and_old_not_in_flight-rolled_back_auto] _______
+tests/integration/test_anti_04.py:45: in test_fault_matrix
+    fault(client, mode)
+tests/release_support.py:175: in fault
+    assert checked(client.post(DEV, json={"platform_a_mode": mode}))["platform_a_mode"] == mode
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/release_support.py:45: in checked
+    assert response.status_code == 200, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"VALIDATION_ERROR","message":"Request validation failed","detail":{"errors":[{"loc":["body","eval_fast_demo_mode"],"msg":"Field required","type":"missing"},{"loc":["body","platform_a_mode"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"}]},"request_id":"1e58ee2804814f04975c95988b0f09ee"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:33:23.615903+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/dev/mock-faults 422", "request_id": "1e58ee2804814f04975c95988b0f09ee", "pid": 87614}
+{"time": "2026-12-14T16:33:23.616022+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/dev/mock-faults \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 87614}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/dev/mock-faults 422
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/dev/mock-faults "HTTP/1.1 422 Unprocessable Content"
+_____ test_fault_matrix[timeout_and_in_flight_old-PENDING_MANUAL_CONFIRM] ______
+tests/integration/test_anti_04.py:45: in test_fault_matrix
+    fault(client, mode)
+tests/release_support.py:175: in fault
+    assert checked(client.post(DEV, json={"platform_a_mode": mode}))["platform_a_mode"] == mode
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/release_support.py:45: in checked
+    assert response.status_code == 200, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"VALIDATION_ERROR","message":"Request validation failed","detail":{"errors":[{"loc":["body","eval_fast_demo_mode"],"msg":"Field required","type":"missing"},{"loc":["body","platform_a_mode"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"}]},"request_id":"3b45357b73e14b6a89abe211ed795387"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:33:23.753061+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/dev/mock-faults 422", "request_id": "3b45357b73e14b6a89abe211ed795387", "pid": 87614}
+{"time": "2026-12-14T16:33:23.753186+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/dev/mock-faults \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 87614}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/dev/mock-faults 422
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/dev/mock-faults "HTTP/1.1 422 Unprocessable Content"
+____ test_fault_matrix[timeout_and_digest_mismatch-PENDING_MANUAL_CONFIRM] _____
+tests/integration/test_anti_04.py:45: in test_fault_matrix
+    fault(client, mode)
+tests/release_support.py:175: in fault
+    assert checked(client.post(DEV, json={"platform_a_mode": mode}))["platform_a_mode"] == mode
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/release_support.py:45: in checked
+    assert response.status_code == 200, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"VALIDATION_ERROR","message":"Request validation failed","detail":{"errors":[{"loc":["body","eval_fast_demo_mode"],"msg":"Field required","type":"missing"},{"loc":["body","platform_a_mode"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"}]},"request_id":"b8f85d135247432e94f8c6358b116ffa"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:33:23.937687+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/dev/mock-faults 422", "request_id": "b8f85d135247432e94f8c6358b116ffa", "pid": 87614}
+{"time": "2026-12-14T16:33:23.937819+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/dev/mock-faults \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 87614}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/dev/mock-faults 422
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/dev/mock-faults "HTTP/1.1 422 Unprocessable Content"
+______ test_fault_matrix[timeout_and_query_fails-PENDING_MANUAL_CONFIRM] _______
+tests/integration/test_anti_04.py:45: in test_fault_matrix
+    fault(client, mode)
+tests/release_support.py:175: in fault
+    assert checked(client.post(DEV, json={"platform_a_mode": mode}))["platform_a_mode"] == mode
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/release_support.py:45: in checked
+    assert response.status_code == 200, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"VALIDATION_ERROR","message":"Request validation failed","detail":{"errors":[{"loc":["body","eval_fast_demo_mode"],"msg":"Field required","type":"missing"},{"loc":["body","platform_a_mode"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"}]},"request_id":"df15e34417c4446e8d5cc143913f5f6d"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:33:24.103996+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/dev/mock-faults 422", "request_id": "df15e34417c4446e8d5cc143913f5f6d", "pid": 87614}
+{"time": "2026-12-14T16:33:24.104143+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/dev/mock-faults \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 87614}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/dev/mock-faults 422
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/dev/mock-faults "HTTP/1.1 422 Unprocessable Content"
+_____ test_fault_matrix[timeout_and_third_version-PENDING_MANUAL_CONFIRM] ______
+tests/integration/test_anti_04.py:45: in test_fault_matrix
+    fault(client, mode)
+tests/release_support.py:175: in fault
+    assert checked(client.post(DEV, json={"platform_a_mode": mode}))["platform_a_mode"] == mode
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/release_support.py:45: in checked
+    assert response.status_code == 200, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"VALIDATION_ERROR","message":"Request validation failed","detail":{"errors":[{"loc":["body","eval_fast_demo_mode"],"msg":"Field required","type":"missing"},{"loc":["body","platform_a_mode"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"}]},"request_id":"0fc40cdb275b4bb4830315361a34b2f8"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:33:24.259595+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/dev/mock-faults 422", "request_id": "0fc40cdb275b4bb4830315361a34b2f8", "pid": 87614}
+{"time": "2026-12-14T16:33:24.259725+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/dev/mock-faults \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 87614}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/dev/mock-faults 422
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/dev/mock-faults "HTTP/1.1 422 Unprocessable Content"
+______________________ test_task_pinned_across_activation ______________________
+tests/integration/test_anti_04.py:102: in test_task_pinned_across_activation
+    assert checked(client.post(API, json=body), "standard")["status"] == "completed"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/release_support.py:45: in checked
+    assert response.status_code == 200, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"HTTP_404","message":"Not Found","detail":{},"request_id":"6a7ae589e7f44d448840bfbfdf7ea5b7"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:33:24.505583+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/tools/read 200", "request_id": "90bbb3c05d1542329123d7c39ca1d32e", "pid": 87614}
+{"time": "2026-12-14T16:33:24.505720+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/tools/read \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87614}
+{"time": "2026-12-14T16:33:24.530081+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 404", "request_id": "6a7ae589e7f44d448840bfbfdf7ea5b7", "pid": 87614}
+{"time": "2026-12-14T16:33:24.530168+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 87614}
+_______________________________ test_state_file ________________________________
+tests/release/test_controls.py:17: in test_state_file
+    assert client.get("/readyz").json()["mock_faults_enabled"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'mock_faults_enabled'
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:33:30.148671+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /readyz 200", "request_id": "85a1c1a908944d0a8b2e224933f9eb20", "pid": 87614}
+{"time": "2026-12-14T16:33:30.148807+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/readyz \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87614}
+____________________________ test_cold_and_disable _____________________________
+tests/release/test_kb_release.py:52: in test_cold_and_disable
+    assert client.post(API, json=body | {"target_skill_version": "v2"}).status_code in (409, 422)
+E   AssertionError: assert 404 in (409, 422)
+E    +  where 404 = <Response [404 Not Found]>.status_code
+E    +    where <Response [404 Not Found]> = post('/api/v1/releases', json=({'release_kind': 'kb_cold_start', 'target_snapshot_id': 'kb-1786472918f99b563af610ba73596a6939ddbf58f799e7f239aa6e4ad92d1c12', 'expected_old_snapshot_id': None, 'wiki_batch_id': '5cd3ac368c4440eca996566d6c519674', ...} | {'target_skill_version': 'v2'}))
+E    +      where post = <starlette.testclient.TestClient object at 0x10d30c770>.post
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:33:31.694591+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 404", "request_id": "d695fb27c4be4d76a4303d66ec1fe1f4", "pid": 87614}
+{"time": "2026-12-14T16:33:31.694763+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 87614}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/releases 404
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 404 Not Found"
+____________________________ test_pending_kb_resume ____________________________
+tests/release/test_kb_release.py:94: in test_pending_kb_resume
+    from bwd.domains.release.facade import Releases
+E   ImportError: cannot import name 'Releases' from 'bwd.domains.release.facade' (/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/release/facade.py)
+_______________________________ test_live_window _______________________________
+tests/release/test_observation.py:69: in test_live_window
+    result = checked(client.get(url), "observation")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/release_support.py:45: in checked
+    assert response.status_code == 200, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"HTTP_404","message":"Not Found","detail":{},"request_id":"2422ace712e7424f81032d3ee6cdd8c1"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:33:33.057709+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/R1/live-observation 404", "request_id": "2422ace712e7424f81032d3ee6cdd8c1", "pid": 87614}
+{"time": "2026-12-14T16:33:33.057840+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/R1/live-observation \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 87614}
+_______________________________ test_eligibility _______________________________
+tests/release/test_policy.py:23: in test_eligibility
+    assert client.post(API, json=body, headers={"x-bwd-user": "alpha"}).status_code == 403
+E   AssertionError: assert 404 == 403
+E    +  where 404 = <Response [404 Not Found]>.status_code
+E    +    where <Response [404 Not Found]> = post('/api/v1/releases', json={'release_kind': 'standard', 'skill_id': 'ci-self-healing-local', 'batch_run_id': 'release-12', 'target_snapshot_id': 'kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8', ...}, headers={'x-bwd-user': 'alpha'})
+E    +      where post = <starlette.testclient.TestClient object at 0x10cddeba0>.post
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-14T16:33:51.181755+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "22bd70c59aae419fb8afa508ee117342", "pid": 87614}
+{"time": "2026-12-14T16:33:51.182094+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87614}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:33:51.399217+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 404", "request_id": "e181415ef84e40e6bc6e519427b93d01", "pid": 87614}
+{"time": "2026-12-14T16:33:51.399343+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 87614}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/releases 404
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 404 Not Found"
+_______________________________ test_interleaved _______________________________
+tests/release/test_policy.py:59: in test_interleaved
+    first = checked(client.post(API, json=body))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/release_support.py:45: in checked
+    assert response.status_code == 200, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"HTTP_404","message":"Not Found","detail":{},"request_id":"ea6ac37b71854d7f8d46b8de06ba976d"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:33:51.603865+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 404", "request_id": "ea6ac37b71854d7f8d46b8de06ba976d", "pid": 87614}
+{"time": "2026-12-14T16:33:51.603991+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 87614}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/releases 404
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 404 Not Found"
+_________________ test_manual_gate[complete_release-activate] __________________
+tests/release/test_recovery.py:40: in test_manual_gate
+    fault(client, "timeout_and_query_fails")
+tests/release_support.py:175: in fault
+    assert checked(client.post(DEV, json={"platform_a_mode": mode}))["platform_a_mode"] == mode
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/release_support.py:45: in checked
+    assert response.status_code == 200, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"VALIDATION_ERROR","message":"Request validation failed","detail":{"errors":[{"loc":["body","eval_fast_demo_mode"],"msg":"Field required","type":"missing"},{"loc":["body","platform_a_mode"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"}]},"request_id":"9e9c5ebc2ea44142a218d1c7cdd0b98c"}
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-14T16:34:10.562566+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "4f69c369705b44fcbca79dc140a732ba", "pid": 87614}
+{"time": "2026-12-14T16:34:10.562794+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87614}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:34:10.728812+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/dev/mock-faults 422", "request_id": "9e9c5ebc2ea44142a218d1c7cdd0b98c", "pid": 87614}
+{"time": "2026-12-14T16:34:10.728936+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/dev/mock-faults \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 87614}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/dev/mock-faults 422
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/dev/mock-faults "HTTP/1.1 422 Unprocessable Content"
+_________________ test_manual_gate[complete_release-rollback] __________________
+tests/release/test_recovery.py:38: in test_manual_gate
+    url = rollback_url(checked(client.post(API, json=body)))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/release_support.py:45: in checked
+    assert response.status_code == 200, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"HTTP_404","message":"Not Found","detail":{},"request_id":"ef8641e6785545608899846b265685f0"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:34:10.900531+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 404", "request_id": "ef8641e6785545608899846b265685f0", "pid": 87614}
+{"time": "2026-12-14T16:34:10.900651+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 87614}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/releases 404
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 404 Not Found"
+________________ test_manual_gate[rollback_compensate-activate] ________________
+tests/release/test_recovery.py:40: in test_manual_gate
+    fault(client, "timeout_and_query_fails")
+tests/release_support.py:175: in fault
+    assert checked(client.post(DEV, json={"platform_a_mode": mode}))["platform_a_mode"] == mode
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/release_support.py:45: in checked
+    assert response.status_code == 200, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"VALIDATION_ERROR","message":"Request validation failed","detail":{"errors":[{"loc":["body","eval_fast_demo_mode"],"msg":"Field required","type":"missing"},{"loc":["body","platform_a_mode"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"}]},"request_id":"26d3390549e34b66aac197c29442c7ad"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:34:11.046594+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/dev/mock-faults 422", "request_id": "26d3390549e34b66aac197c29442c7ad", "pid": 87614}
+{"time": "2026-12-14T16:34:11.046714+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/dev/mock-faults \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 87614}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/dev/mock-faults 422
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/dev/mock-faults "HTTP/1.1 422 Unprocessable Content"
+________________ test_manual_gate[rollback_compensate-rollback] ________________
+tests/release/test_recovery.py:38: in test_manual_gate
+    url = rollback_url(checked(client.post(API, json=body)))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/release_support.py:45: in checked
+    assert response.status_code == 200, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"HTTP_404","message":"Not Found","detail":{},"request_id":"0229770d70e241aba82d4c0825c5494f"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:34:11.256961+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 404", "request_id": "0229770d70e241aba82d4c0825c5494f", "pid": 87614}
+{"time": "2026-12-14T16:34:11.257090+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 87614}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 POST /api/v1/releases 404
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 404 Not Found"
+_____________________________ test_resume[pending] _____________________________
+tests/release/test_recovery.py:78: in test_resume
+    from bwd.domains.release.facade import Releases
+E   ImportError: cannot import name 'Releases' from 'bwd.domains.release.facade' (/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/release/facade.py)
+___________________________ test_resume[kb_switched] ___________________________
+tests/release/test_recovery.py:78: in test_resume
+    from bwd.domains.release.facade import Releases
+E   ImportError: cannot import name 'Releases' from 'bwd.domains.release.facade' (/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/release/facade.py)
+_________________________ test_resume[after_rollback] __________________________
+tests/release/test_recovery.py:78: in test_resume
+    from bwd.domains.release.facade import Releases
+E   ImportError: cannot import name 'Releases' from 'bwd.domains.release.facade' (/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/src/bwd/domains/release/facade.py)
+_____________________________ test_seed_and_reset ______________________________
+tests/release/test_seed.py:30: in test_seed_and_reset
+    initial = state()
+              ^^^^^^^
+tests/release/test_seed.py:18: in state
+    assert len(rows) >= 5 and all(
+E   assert (0 >= 5)
+E    +  where 0 = len([])
+_______________ test_readiness_reports_each_dependency[failed0] ________________
+tests/contracts/test_health.py:57: in test_readiness_reports_each_dependency
+    assert response.json() == {
+E   AssertionError: assert {'status': 'r...e': True, ...} == {'status': 'r...e': True, ...}
+E     
+E     Omitting 5 identical items, use -vv to show
+E     Right contains 1 more item:
+E     {'mock_faults_enabled': True}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       {...
+E     
+E     ...Full output truncated, use '-vv' to show
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:34:25.948511+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /readyz 200", "request_id": "e60248955f67423a8a828ff9f8072969", "pid": 87614}
+{"time": "2026-12-14T16:34:25.948744+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: GET http://test/readyz \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 87614}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:123 GET /readyz 200
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/readyz "HTTP/1.1 200 OK"
+_______________ test_readiness_reports_each_dependency[failed1] ________________
+tests/contracts/test_health.py:57: in test_readiness_reports_each_dependency
+    assert response.json() == {
+E   AssertionError: assert {'status': 'd...e': True, ...} == {'status': 'd...e': True, ...}
+E     
+E     Omitting 5 identical items, use -vv to show
+E     Right contains 1 more item:
+E     {'mock_faults_enabled': True}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       {...
+E     
+E     ...Full output truncated, use '-vv' to show
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:34:25.994756+00:00", "level": "WARNING", "logger": "bwd.apps.api.main", "message": "Readiness check failed for pg (ConnectionError)", "request_id": "3fc5a2183552457e979711f1dba10986", "pid": 87614}
+{"time": "2026-12-14T16:34:25.995056+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /readyz 503", "request_id": "3fc5a2183552457e979711f1dba10986", "pid": 87614}
+{"time": "2026-12-14T16:34:25.995204+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: GET http://test/readyz \"HTTP/1.1 503 Service Unavailable\"", "request_id": "-", "pid": 87614}
+------------------------------ Captured log call -------------------------------
+WARNING  bwd.apps.api.main:main.py:81 Readiness check failed for pg (ConnectionError)
+INFO     bwd.apps.api.main:main.py:123 GET /readyz 503
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/readyz "HTTP/1.1 503 Service Unavailable"
+_______________ test_readiness_reports_each_dependency[failed2] ________________
+tests/contracts/test_health.py:57: in test_readiness_reports_each_dependency
+    assert response.json() == {
+E   AssertionError: assert {'status': 'd...e': True, ...} == {'status': 'd...e': True, ...}
+E     
+E     Omitting 5 identical items, use -vv to show
+E     Right contains 1 more item:
+E     {'mock_faults_enabled': True}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       {...
+E     
+E     ...Full output truncated, use '-vv' to show
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:34:26.037968+00:00", "level": "WARNING", "logger": "bwd.apps.api.main", "message": "Readiness check failed for redis (ConnectionError)", "request_id": "e05dbd28e10e4ccfb38d7fc5f8351e7f", "pid": 87614}
+{"time": "2026-12-14T16:34:26.038144+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /readyz 503", "request_id": "e05dbd28e10e4ccfb38d7fc5f8351e7f", "pid": 87614}
+{"time": "2026-12-14T16:34:26.038296+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: GET http://test/readyz \"HTTP/1.1 503 Service Unavailable\"", "request_id": "-", "pid": 87614}
+------------------------------ Captured log call -------------------------------
+WARNING  bwd.apps.api.main:main.py:81 Readiness check failed for redis (ConnectionError)
+INFO     bwd.apps.api.main:main.py:123 GET /readyz 503
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/readyz "HTTP/1.1 503 Service Unavailable"
+_______________ test_readiness_reports_each_dependency[failed3] ________________
+tests/contracts/test_health.py:57: in test_readiness_reports_each_dependency
+    assert response.json() == {
+E   AssertionError: assert {'status': 'd...': False, ...} == {'status': 'd...': False, ...}
+E     
+E     Omitting 5 identical items, use -vv to show
+E     Right contains 1 more item:
+E     {'mock_faults_enabled': True}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       {...
+E     
+E     ...Full output truncated, use '-vv' to show
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:34:26.080847+00:00", "level": "WARNING", "logger": "bwd.apps.api.main", "message": "Readiness check failed for storage (ConnectionError)", "request_id": "bf5aef1fc90f46bcb97699e08eae51f6", "pid": 87614}
+{"time": "2026-12-14T16:34:26.080993+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /readyz 503", "request_id": "bf5aef1fc90f46bcb97699e08eae51f6", "pid": 87614}
+{"time": "2026-12-14T16:34:26.081139+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: GET http://test/readyz \"HTTP/1.1 503 Service Unavailable\"", "request_id": "-", "pid": 87614}
+------------------------------ Captured log call -------------------------------
+WARNING  bwd.apps.api.main:main.py:81 Readiness check failed for storage (ConnectionError)
+INFO     bwd.apps.api.main:main.py:123 GET /readyz 503
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/readyz "HTTP/1.1 503 Service Unavailable"
+_______________ test_readiness_reports_each_dependency[failed4] ________________
+tests/contracts/test_health.py:57: in test_readiness_reports_each_dependency
+    assert response.json() == {
+E   AssertionError: assert {'status': 'd...e': True, ...} == {'status': 'd...e': True, ...}
+E     
+E     Omitting 5 identical items, use -vv to show
+E     Right contains 1 more item:
+E     {'mock_faults_enabled': True}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       {...
+E     
+E     ...Full output truncated, use '-vv' to show
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-14T16:34:26.167943+00:00", "level": "WARNING", "logger": "bwd.apps.api.main", "message": "Readiness check failed for pg (ConnectionError)", "request_id": "4e7a4a13a6734731a98b4b8d7685a5dd", "pid": 87614}
+{"time": "2026-12-14T16:34:26.168140+00:00", "level": "WARNING", "logger": "bwd.apps.api.main", "message": "Readiness check failed for redis (ConnectionError)", "request_id": "4e7a4a13a6734731a98b4b8d7685a5dd", "pid": 87614}
+{"time": "2026-12-14T16:34:26.168311+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /readyz 503", "request_id": "4e7a4a13a6734731a98b4b8d7685a5dd", "pid": 87614}
+{"time": "2026-12-14T16:34:26.168478+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: GET http://test/readyz \"HTTP/1.1 503 Service Unavailable\"", "request_id": "-", "pid": 87614}
+------------------------------ Captured log call -------------------------------
+WARNING  bwd.apps.api.main:main.py:81 Readiness check failed for pg (ConnectionError)
+WARNING  bwd.apps.api.main:main.py:81 Readiness check failed for redis (ConnectionError)
+INFO     bwd.apps.api.main:main.py:123 GET /readyz 503
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/readyz "HTTP/1.1 503 Service Unavailable"
+=========================== short test summary info ============================
+FAILED tests/integration/test_anti_04.py::test_fault_matrix[normal-completed]
+FAILED tests/integration/test_anti_04.py::test_fault_matrix[explicit_terminal_failure-rolled_back_auto]
+FAILED tests/integration/test_anti_04.py::test_fault_matrix[timeout_but_activated-completed]
+FAILED tests/integration/test_anti_04.py::test_fault_matrix[timeout_and_old_not_in_flight-rolled_back_auto]
+FAILED tests/integration/test_anti_04.py::test_fault_matrix[timeout_and_in_flight_old-PENDING_MANUAL_CONFIRM]
+FAILED tests/integration/test_anti_04.py::test_fault_matrix[timeout_and_digest_mismatch-PENDING_MANUAL_CONFIRM]
+FAILED tests/integration/test_anti_04.py::test_fault_matrix[timeout_and_query_fails-PENDING_MANUAL_CONFIRM]
+FAILED tests/integration/test_anti_04.py::test_fault_matrix[timeout_and_third_version-PENDING_MANUAL_CONFIRM]
+FAILED tests/integration/test_anti_04.py::test_task_pinned_across_activation
+FAILED tests/release/test_controls.py::test_state_file - KeyError: 'mock_faul...
+FAILED tests/release/test_kb_release.py::test_cold_and_disable - AssertionErr...
+FAILED tests/release/test_kb_release.py::test_pending_kb_resume - ImportError...
+FAILED tests/release/test_observation.py::test_live_window - AssertionError: ...
+FAILED tests/release/test_policy.py::test_eligibility - AssertionError: asser...
+FAILED tests/release/test_policy.py::test_interleaved - AssertionError: {"cod...
+FAILED tests/release/test_recovery.py::test_manual_gate[complete_release-activate]
+FAILED tests/release/test_recovery.py::test_manual_gate[complete_release-rollback]
+FAILED tests/release/test_recovery.py::test_manual_gate[rollback_compensate-activate]
+FAILED tests/release/test_recovery.py::test_manual_gate[rollback_compensate-rollback]
+FAILED tests/release/test_recovery.py::test_resume[pending] - ImportError: ca...
+FAILED tests/release/test_recovery.py::test_resume[kb_switched] - ImportError...
+FAILED tests/release/test_recovery.py::test_resume[after_rollback] - ImportEr...
+FAILED tests/release/test_seed.py::test_seed_and_reset - assert (0 >= 5)
+FAILED tests/contracts/test_health.py::test_readiness_reports_each_dependency[failed0]
+FAILED tests/contracts/test_health.py::test_readiness_reports_each_dependency[failed1]
+FAILED tests/contracts/test_health.py::test_readiness_reports_each_dependency[failed2]
+FAILED tests/contracts/test_health.py::test_readiness_reports_each_dependency[failed3]
+FAILED tests/contracts/test_health.py::test_readiness_reports_each_dependency[failed4]
+ERROR tests/integration/test_anti_04.py::test_task_pinned_across_activation
+============== 28 failed, 20 passed, 1 error in 81.82s (0:01:21) ===============
+make: *** [test] Error 1

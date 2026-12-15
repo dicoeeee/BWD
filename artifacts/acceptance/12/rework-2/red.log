@@ -1,0 +1,552 @@
+cd backend && uv run --locked pytest -q -vv --tb=short tests/release/test_release_lock_order.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/release/test_release_lock_order.py::test_s8b_lock_order[direct-publish] FAILED [ 16%]
+tests/release/test_release_lock_order.py::test_s8b_lock_order[direct-rollback] FAILED [ 33%]
+tests/release/test_release_lock_order.py::test_s8b_lock_order[resume-publish] FAILED [ 50%]
+tests/release/test_release_lock_order.py::test_s8b_lock_order[resume-rollback] FAILED [ 66%]
+tests/release/test_release_lock_order.py::test_s8b_lock_order[manual-confirm-publish] FAILED [ 83%]
+tests/release/test_release_lock_order.py::test_s8b_lock_order[manual-confirm-rollback] FAILED [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_s8b_lock_order[direct-publish] ______________________
+tests/release/test_release_lock_order.py:184: in test_s8b_lock_order
+    wait_at(online, release)
+tests/release/test_release_lock_order.py:125: in wait_at
+    pytest.fail(f"Expected rendezvous before {task.result()}")
+                                              ^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py:449: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_client.py:1204: in post
+    return self.request(
+.venv/lib/python3.12/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+.venv/lib/python3.12/site-packages/httpx2/_client.py:794: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_client.py:991: in send
+    raise exc
+.venv/lib/python3.12/site-packages/httpx2/_client.py:985: in send
+    response.read()
+.venv/lib/python3.12/site-packages/httpx2/_models.py:891: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_models.py:907: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_models.py:962: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_client.py:138: in __iter__
+    yield from self._stream
+.venv/lib/python3.12/site-packages/starlette/testclient.py:384: in iter_body
+    exit_stack.close()
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:618: in close
+    self.__exit__(None, None, None)
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+.venv/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/applications.py:1224: in __call__
+    await super().__call__(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/base.py:203: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/apps/api/main.py:124: in identify
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/starlette/middleware/base.py:179: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+.venv/lib/python3.12/site-packages/starlette/middleware/base.py:149: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:2930: in app
+    await route.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1917: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:3016: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1946: in _handle_selected
+    await original_route.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1374: in handle
+    await effective_context.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:176: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:162: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/fastapi/routing.py:763: in app
+    raw_response = await run_endpoint_function(
+.venv/lib/python3.12/site-packages/fastapi/routing.py:384: in run_endpoint_function
+    return await run_in_threadpool(
+.venv/lib/python3.12/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+src/bwd/apps/api/releases.py:64: in publish
+    return releases().publish(caller(request), body)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/release/facade.py:145: in publish
+    policy.verify(db, self.svc, who, b, r)
+src/bwd/domains/release/_internal/policy.py:159: in verify
+    live = svc.platform.get_active_version(owner.platform_a_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/release/test_release_lock_order.py:158: in call
+    assert not held, f"Release held a coordination lock during Platform A {name}: {held}"
+E   AssertionError: Release held a coordination lock during Platform A get_active_version: [{'pid': 599784, 'name': 'bwd:workbench', 'granted': True, 'blocked_by': []}]
+E   assert not [{'pid': 599784, 'name': 'bwd:workbench', 'granted': True, 'blocked_by': []}]
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-15T02:44:09.097643+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "bc111285a37a40b1ba1f55d983277044", "pid": 97321}
+{"time": "2026-12-15T02:44:09.098408+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T02:44:10.495455+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "515da1aa9bca4f98a4ccc5cc5e9b5452", "pid": 97321}
+{"time": "2026-12-15T02:44:10.495758+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+{"time": "2026-12-15T02:44:10.518399+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-ee91edb78c6f412abf1e1f25df9a7c34/review 200", "request_id": "81dff35a3d70402dbe574c6792af9318", "pid": 97321}
+{"time": "2026-12-15T02:44:10.518524+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-ee91edb78c6f412abf1e1f25df9a7c34/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+{"time": "2026-12-15T02:44:11.266078+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 97321}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/workbench/proposals/prop-ee91edb78c6f412abf1e1f25df9a7c34/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-ee91edb78c6f412abf1e1f25df9a7c34/review "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 500 Internal Server Error"
+_____________________ test_s8b_lock_order[direct-rollback] _____________________
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+.venv/lib/python3.12/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.LockNotAvailable: canceling statement due to lock timeout
+
+The above exception was the direct cause of the following exception:
+tests/release/test_release_lock_order.py:206: in test_s8b_lock_order
+    candidate = verify.result(timeout=30)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/proposals.py:276: in verify
+    r = self.s8.run(db, rows, merged=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/s8_runner.py:290: in run
+    snapshot = self.kb.build(
+src/bwd/domains/kb/facade.py:110: in build
+    return indexer.build(
+src/bwd/domains/kb/_internal/indexer.py:253: in build
+    db.execute(select(func.pg_advisory_lock(lock)))
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:2555: in execute
+    return self._execute_internal(
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:2455: in _execute_internal
+    result = conn.execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1494: in execute
+    return meth(
+.venv/lib/python3.12/site-packages/sqlalchemy/sql/elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1868: in _execute_context
+    return self._exec_single_context(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+.venv/lib/python3.12/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   sqlalchemy.exc.OperationalError: (psycopg.errors.LockNotAvailable) canceling statement due to lock timeout
+E   [SQL: SELECT pg_advisory_lock(hashtext(%(hashtext_1)s::VARCHAR)) AS pg_advisory_lock_1]
+E   [parameters: {'hashtext_1': 'bwd:kb:compose'}]
+E   (Background on this error at: https://sqlalche.me/e/21/e3q8)
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T02:44:14.182834+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "2475e275cf8e44328450b4775d1bd19b", "pid": 97321}
+{"time": "2026-12-15T02:44:14.183082+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+{"time": "2026-12-15T02:44:15.341216+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "b159849f5c4d4cfd99b4d63701cb4bff", "pid": 97321}
+{"time": "2026-12-15T02:44:15.341486+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+{"time": "2026-12-15T02:44:15.364169+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-537bac3d6ba64bf5a701678616baf97f/review 200", "request_id": "a7b115e856bc4732a581723a7ad7d053", "pid": 97321}
+{"time": "2026-12-15T02:44:15.364297+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-537bac3d6ba64bf5a701678616baf97f/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+{"time": "2026-12-15T02:44:18.749411+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-80211453c9704f54b6985bc6222877d5/rollback 200", "request_id": "0eff0b932e5b411dac48a78bce09d392", "pid": 97321}
+{"time": "2026-12-15T02:44:18.749662+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-80211453c9704f54b6985bc6222877d5/rollback \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/workbench/proposals/prop-537bac3d6ba64bf5a701678616baf97f/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-537bac3d6ba64bf5a701678616baf97f/review "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-80211453c9704f54b6985bc6222877d5/rollback 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-80211453c9704f54b6985bc6222877d5/rollback "HTTP/1.1 200 OK"
+_____________________ test_s8b_lock_order[resume-publish] ______________________
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+.venv/lib/python3.12/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.LockNotAvailable: canceling statement due to lock timeout
+
+The above exception was the direct cause of the following exception:
+tests/release/test_release_lock_order.py:206: in test_s8b_lock_order
+    candidate = verify.result(timeout=30)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/proposals.py:276: in verify
+    r = self.s8.run(db, rows, merged=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/s8_runner.py:290: in run
+    snapshot = self.kb.build(
+src/bwd/domains/kb/facade.py:110: in build
+    return indexer.build(
+src/bwd/domains/kb/_internal/indexer.py:253: in build
+    db.execute(select(func.pg_advisory_lock(lock)))
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:2555: in execute
+    return self._execute_internal(
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:2455: in _execute_internal
+    result = conn.execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1494: in execute
+    return meth(
+.venv/lib/python3.12/site-packages/sqlalchemy/sql/elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1868: in _execute_context
+    return self._exec_single_context(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+.venv/lib/python3.12/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   sqlalchemy.exc.OperationalError: (psycopg.errors.LockNotAvailable) canceling statement due to lock timeout
+E   [SQL: SELECT pg_advisory_lock(hashtext(%(hashtext_1)s::VARCHAR)) AS pg_advisory_lock_1]
+E   [parameters: {'hashtext_1': 'bwd:kb:compose'}]
+E   (Background on this error at: https://sqlalche.me/e/21/e3q8)
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T02:44:21.417169+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 97321}
+{"time": "2026-12-15T02:44:22.609129+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "a278874a036447cda2e7bf496ca6c748", "pid": 97321}
+{"time": "2026-12-15T02:44:22.609349+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+{"time": "2026-12-15T02:44:22.631977+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-14617ea7af694771a82ec6e3fadc1ad3/review 200", "request_id": "38bc8d8b280945e585f10d43ddc2c160", "pid": 97321}
+{"time": "2026-12-15T02:44:22.632084+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-14617ea7af694771a82ec6e3fadc1ad3/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+{"time": "2026-12-15T02:44:26.298274+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-99b1f2d59c1b4920a3d6987b5dd86510/resume 200", "request_id": "534187cb5c45492cb6cdb02e437fa045", "pid": 97321}
+{"time": "2026-12-15T02:44:26.298565+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-99b1f2d59c1b4920a3d6987b5dd86510/resume \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+------------------------------ Captured log call -------------------------------
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 500 Internal Server Error"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/workbench/proposals/prop-14617ea7af694771a82ec6e3fadc1ad3/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-14617ea7af694771a82ec6e3fadc1ad3/review "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-99b1f2d59c1b4920a3d6987b5dd86510/resume 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-99b1f2d59c1b4920a3d6987b5dd86510/resume "HTTP/1.1 200 OK"
+_____________________ test_s8b_lock_order[resume-rollback] _____________________
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+.venv/lib/python3.12/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.LockNotAvailable: canceling statement due to lock timeout
+
+The above exception was the direct cause of the following exception:
+tests/release/test_release_lock_order.py:206: in test_s8b_lock_order
+    candidate = verify.result(timeout=30)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/proposals.py:276: in verify
+    r = self.s8.run(db, rows, merged=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/s8_runner.py:290: in run
+    snapshot = self.kb.build(
+src/bwd/domains/kb/facade.py:110: in build
+    return indexer.build(
+src/bwd/domains/kb/_internal/indexer.py:253: in build
+    db.execute(select(func.pg_advisory_lock(lock)))
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:2555: in execute
+    return self._execute_internal(
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:2455: in _execute_internal
+    result = conn.execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1494: in execute
+    return meth(
+.venv/lib/python3.12/site-packages/sqlalchemy/sql/elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1868: in _execute_context
+    return self._exec_single_context(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+.venv/lib/python3.12/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   sqlalchemy.exc.OperationalError: (psycopg.errors.LockNotAvailable) canceling statement due to lock timeout
+E   [SQL: SELECT pg_advisory_lock(hashtext(%(hashtext_1)s::VARCHAR)) AS pg_advisory_lock_1]
+E   [parameters: {'hashtext_1': 'bwd:kb:compose'}]
+E   (Background on this error at: https://sqlalche.me/e/21/e3q8)
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T02:44:29.258351+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "f6a14ce3b7e64b68848d835c41b928ef", "pid": 97321}
+{"time": "2026-12-15T02:44:29.258622+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+{"time": "2026-12-15T02:44:29.328213+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-555b7057d02c4dca91d5366a0663557b/rollback \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 97321}
+{"time": "2026-12-15T02:44:30.657200+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "cb116775a2bd4666ae7ec1bd65055ab5", "pid": 97321}
+{"time": "2026-12-15T02:44:30.657457+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+{"time": "2026-12-15T02:44:30.681817+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-ab2b273ab6d44a12b282d61dddcb9ef6/review 200", "request_id": "92309d4e0fb6477d8ecaea168d337be6", "pid": 97321}
+{"time": "2026-12-15T02:44:30.682031+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-ab2b273ab6d44a12b282d61dddcb9ef6/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+{"time": "2026-12-15T02:44:34.105175+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-bed4c14fb48b41f3b6c09b96e2f08285/resume 200", "request_id": "6cea9d88a4024dc38d0334b806eef003", "pid": 97321}
+{"time": "2026-12-15T02:44:34.105418+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-bed4c14fb48b41f3b6c09b96e2f08285/resume \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-555b7057d02c4dca91d5366a0663557b/rollback "HTTP/1.1 500 Internal Server Error"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/workbench/proposals/prop-ab2b273ab6d44a12b282d61dddcb9ef6/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-ab2b273ab6d44a12b282d61dddcb9ef6/review "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-bed4c14fb48b41f3b6c09b96e2f08285/resume 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-bed4c14fb48b41f3b6c09b96e2f08285/resume "HTTP/1.1 200 OK"
+_________________ test_s8b_lock_order[manual-confirm-publish] __________________
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+.venv/lib/python3.12/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.LockNotAvailable: canceling statement due to lock timeout
+
+The above exception was the direct cause of the following exception:
+tests/release/test_release_lock_order.py:206: in test_s8b_lock_order
+    candidate = verify.result(timeout=30)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/proposals.py:276: in verify
+    r = self.s8.run(db, rows, merged=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/s8_runner.py:290: in run
+    snapshot = self.kb.build(
+src/bwd/domains/kb/facade.py:110: in build
+    return indexer.build(
+src/bwd/domains/kb/_internal/indexer.py:253: in build
+    db.execute(select(func.pg_advisory_lock(lock)))
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:2555: in execute
+    return self._execute_internal(
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:2455: in _execute_internal
+    result = conn.execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1494: in execute
+    return meth(
+.venv/lib/python3.12/site-packages/sqlalchemy/sql/elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1868: in _execute_context
+    return self._exec_single_context(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+.venv/lib/python3.12/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   sqlalchemy.exc.OperationalError: (psycopg.errors.LockNotAvailable) canceling statement due to lock timeout
+E   [SQL: SELECT pg_advisory_lock(hashtext(%(hashtext_1)s::VARCHAR)) AS pg_advisory_lock_1]
+E   [parameters: {'hashtext_1': 'bwd:kb:compose'}]
+E   (Background on this error at: https://sqlalche.me/e/21/e3q8)
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T02:44:36.770923+00:00", "level": "ERROR", "logger": "bwd.domains.release._internal.records", "message": "manual_confirm_paused: Workbench receipt conflict after activation (activate)", "request_id": "f29b830c4ab24fde98da2287c9526510", "pid": 97321, "snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8", "release_id": "rel-1b7232e08a8b41a28d5bf262af4fabbc"}
+{"time": "2026-12-15T02:44:36.781870+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "f29b830c4ab24fde98da2287c9526510", "pid": 97321}
+{"time": "2026-12-15T02:44:36.782059+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+{"time": "2026-12-15T02:44:38.406679+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "e56f51513c064c868a30430155396852", "pid": 97321}
+{"time": "2026-12-15T02:44:38.406939+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+{"time": "2026-12-15T02:44:38.429722+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-e6c5cd51857b4c048fb11266b6330a0d/review 200", "request_id": "4c52a0c394d343778c540419edc1d493", "pid": 97321}
+{"time": "2026-12-15T02:44:38.429944+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-e6c5cd51857b4c048fb11266b6330a0d/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+{"time": "2026-12-15T02:44:42.123855+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-1b7232e08a8b41a28d5bf262af4fabbc/manual-confirm 200", "request_id": "bda96b030d6142b9b75c01a213f3c7b7", "pid": 97321}
+{"time": "2026-12-15T02:44:42.124176+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-1b7232e08a8b41a28d5bf262af4fabbc/manual-confirm \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+------------------------------ Captured log call -------------------------------
+ERROR    bwd.domains.release._internal.records:records.py:199 manual_confirm_paused: Workbench receipt conflict after activation (activate)
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/workbench/proposals/prop-e6c5cd51857b4c048fb11266b6330a0d/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-e6c5cd51857b4c048fb11266b6330a0d/review "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-1b7232e08a8b41a28d5bf262af4fabbc/manual-confirm 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-1b7232e08a8b41a28d5bf262af4fabbc/manual-confirm "HTTP/1.1 200 OK"
+_________________ test_s8b_lock_order[manual-confirm-rollback] _________________
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+.venv/lib/python3.12/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.LockNotAvailable: canceling statement due to lock timeout
+
+The above exception was the direct cause of the following exception:
+tests/release/test_release_lock_order.py:206: in test_s8b_lock_order
+    candidate = verify.result(timeout=30)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/proposals.py:276: in verify
+    r = self.s8.run(db, rows, merged=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/s8_runner.py:290: in run
+    snapshot = self.kb.build(
+src/bwd/domains/kb/facade.py:110: in build
+    return indexer.build(
+src/bwd/domains/kb/_internal/indexer.py:253: in build
+    db.execute(select(func.pg_advisory_lock(lock)))
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:2555: in execute
+    return self._execute_internal(
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:2455: in _execute_internal
+    result = conn.execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1494: in execute
+    return meth(
+.venv/lib/python3.12/site-packages/sqlalchemy/sql/elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1868: in _execute_context
+    return self._exec_single_context(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+.venv/lib/python3.12/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   sqlalchemy.exc.OperationalError: (psycopg.errors.LockNotAvailable) canceling statement due to lock timeout
+E   [SQL: SELECT pg_advisory_lock(hashtext(%(hashtext_1)s::VARCHAR)) AS pg_advisory_lock_1]
+E   [parameters: {'hashtext_1': 'bwd:kb:compose'}]
+E   (Background on this error at: https://sqlalche.me/e/21/e3q8)
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T02:44:45.153111+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "9036db316f14446a8289827ca1091f85", "pid": 97321}
+{"time": "2026-12-15T02:44:45.153440+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+{"time": "2026-12-15T02:44:45.292625+00:00", "level": "ERROR", "logger": "bwd.domains.release._internal.records", "message": "manual_confirm_paused: Workbench receipt conflict after activation (rollback)", "request_id": "e81f8b91847e4704ba998bbe5c49ab8f", "pid": 97321, "snapshot_id": "kb-e7dfbd61f331d8fb33c84012fec15699bf2c3452b80e64a29f8f33d41b970664", "release_id": "rel-132328430c754d0fa5a97733b02298fc"}
+{"time": "2026-12-15T02:44:45.311084+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-7be6972a7ff246248b1ba3234235ef45/rollback 200", "request_id": "e81f8b91847e4704ba998bbe5c49ab8f", "pid": 97321}
+{"time": "2026-12-15T02:44:45.311241+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-7be6972a7ff246248b1ba3234235ef45/rollback \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+{"time": "2026-12-15T02:44:46.714335+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "5da5ef4fa93446259ebc5b5f36adc3f4", "pid": 97321}
+{"time": "2026-12-15T02:44:46.714609+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+{"time": "2026-12-15T02:44:46.737438+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-087440e5b2d243578e9140b1dfcd4196/review 200", "request_id": "77aed62fbd6843dc9f581d0e00821983", "pid": 97321}
+{"time": "2026-12-15T02:44:46.737588+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-087440e5b2d243578e9140b1dfcd4196/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+{"time": "2026-12-15T02:44:50.329662+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-132328430c754d0fa5a97733b02298fc/manual-confirm 200", "request_id": "e9009f9939f74311b8b8118469ee48f5", "pid": 97321}
+{"time": "2026-12-15T02:44:50.329976+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-132328430c754d0fa5a97733b02298fc/manual-confirm \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97321}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+ERROR    bwd.domains.release._internal.records:records.py:199 manual_confirm_paused: Workbench receipt conflict after activation (rollback)
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-7be6972a7ff246248b1ba3234235ef45/rollback 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-7be6972a7ff246248b1ba3234235ef45/rollback "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/workbench/proposals/prop-087440e5b2d243578e9140b1dfcd4196/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-087440e5b2d243578e9140b1dfcd4196/review "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-132328430c754d0fa5a97733b02298fc/manual-confirm 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-132328430c754d0fa5a97733b02298fc/manual-confirm "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED tests/release/test_release_lock_order.py::test_s8b_lock_order[direct-publish]
+FAILED tests/release/test_release_lock_order.py::test_s8b_lock_order[direct-rollback]
+FAILED tests/release/test_release_lock_order.py::test_s8b_lock_order[resume-publish]
+FAILED tests/release/test_release_lock_order.py::test_s8b_lock_order[resume-rollback]
+FAILED tests/release/test_release_lock_order.py::test_s8b_lock_order[manual-confirm-publish]
+FAILED tests/release/test_release_lock_order.py::test_s8b_lock_order[manual-confirm-rollback]
+========================= 6 failed in 63.66s (0:01:03) =========================
+make: *** [test] Error 1

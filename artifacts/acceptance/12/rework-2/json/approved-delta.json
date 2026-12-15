@@ -1,0 +1,109 @@
+{
+  "method": "POST",
+  "url": "http://testserver/api/v1/releases",
+  "request": {
+    "release_kind": "kb_cold_start",
+    "target_snapshot_id": "kb-5def7401a7ec6a20e9b07802ad79466b9971b7ff3478bea5e09d49bbb1988a6f",
+    "expected_old_snapshot_id": "kb-3acf8d2797ac6eaf8b860742fef478b090ca7499f074797abc301380895cde02",
+    "wiki_batch_id": "81711b61212e4ac08eb944da7ae327c9",
+    "is_kb_only": true
+  },
+  "response": {
+    "release_id": "rel-fa1b0d45f86341b7b3e9246eaf0d714b",
+    "release_kind": "kb_cold_start",
+    "skill_id": null,
+    "batch_run_id": null,
+    "status": "completed",
+    "pending_operation": null,
+    "proposal_ids": [],
+    "created_at": "2026-12-15T02:52:05.790220Z",
+    "created_by": "reviewer",
+    "activated_at": "2026-12-15T02:52:06.851718Z",
+    "completed_at": "2026-12-15T02:52:06.851718Z",
+    "expected_old_snapshot_id": "kb-3acf8d2797ac6eaf8b860742fef478b090ca7499f074797abc301380895cde02",
+    "expected_old_skill_version": null,
+    "target_skill_version": null,
+    "target_generic_skill_sha256": null,
+    "target_enterprise_bundle_sha256": null,
+    "target_snapshot_id": "kb-5def7401a7ec6a20e9b07802ad79466b9971b7ff3478bea5e09d49bbb1988a6f",
+    "precondition_receipt_json": {
+      "pre": {
+        "snapshot_id": "kb-3acf8d2797ac6eaf8b860742fef478b090ca7499f074797abc301380895cde02",
+        "skill_version": null,
+        "enterprise_bundle_sha256": null
+      },
+      "post": {
+        "snapshot_id": "kb-5def7401a7ec6a20e9b07802ad79466b9971b7ff3478bea5e09d49bbb1988a6f",
+        "skill_version": null,
+        "enterprise_bundle_sha256": null
+      },
+      "files": [
+        {
+          "commit": "12f6f59a6c786a4b0d79fcf630dfea44cd38382e",
+          "repo_id": "bwd-kb-beta",
+          "blob_sha": "cf54f667b53d33daaf22ee288a8ed82a06a67126",
+          "file_path": "knowledge/wiki/KNW-WIKI-4e58f3c803e5c99417e2.md"
+        }
+      ],
+      "git_ci": {
+        "snapshot_id": "kb-5def7401a7ec6a20e9b07802ad79466b9971b7ff3478bea5e09d49bbb1988a6f",
+        "repo_commits": {
+          "bwd-kb-beta": {
+            "commit_sha": "12f6f59a6c786a4b0d79fcf630dfea44cd38382e",
+            "indexer_version": "v1-stub512"
+          },
+          "bwd-kb-alpha": {
+            "commit_sha": "6856db623a787fbc144b087a19cc9079a8d37924",
+            "indexer_version": "v1-stub512"
+          },
+          "bwd-kb-shared": {
+            "commit_sha": "7067dc3318be5e9a671bfa92cd166316b84ddb48",
+            "indexer_version": "v1-stub512"
+          }
+        }
+      },
+      "kb_changed": true,
+      "wiki_batch_id": "81711b61212e4ac08eb944da7ae327c9"
+    },
+    "kb_switch_receipt": {
+      "previous": "kb-3acf8d2797ac6eaf8b860742fef478b090ca7499f074797abc301380895cde02",
+      "target": "kb-5def7401a7ec6a20e9b07802ad79466b9971b7ff3478bea5e09d49bbb1988a6f",
+      "switched_at": "2026-12-15T02:52:06.848330+00:00"
+    },
+    "platform_a_receipt": null,
+    "is_kb_only": true,
+    "manual_confirm_reason": null,
+    "manual_decision_by": null,
+    "manual_decision_action": null,
+    "manual_decision_at": null,
+    "rolled_back_to_release_id": null,
+    "audit_events": [
+      {
+        "event_id": 4,
+        "event_type": "lock_acquired",
+        "detail_json": {
+          "operation": "activate"
+        },
+        "created_at": "2026-12-15T02:52:05.806666Z"
+      },
+      {
+        "event_id": 5,
+        "event_type": "kb_switched",
+        "detail_json": {
+          "target": "kb-5def7401a7ec6a20e9b07802ad79466b9971b7ff3478bea5e09d49bbb1988a6f",
+          "previous": "kb-3acf8d2797ac6eaf8b860742fef478b090ca7499f074797abc301380895cde02",
+          "switched_at": "2026-12-15T02:52:06.848330+00:00"
+        },
+        "created_at": "2026-12-15T02:52:06.848352Z"
+      },
+      {
+        "event_id": 6,
+        "event_type": "completed",
+        "detail_json": {
+          "kb_preserved": false
+        },
+        "created_at": "2026-12-15T02:52:06.851726Z"
+      }
+    ]
+  }
+}

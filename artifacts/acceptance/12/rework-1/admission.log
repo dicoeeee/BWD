@@ -1,0 +1,26 @@
+cd backend && uv run --locked pytest -q -vv --tb=short tests/release/test_release_admission.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 15 items
+
+tests/release/test_release_admission.py::test_revalidate_before_resume[pending-suite] PASSED [  6%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[pending-entry] PASSED [ 13%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[pending-s8b] PASSED [ 20%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[pending-generic] PASSED [ 26%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[pending-scoped] PASSED [ 33%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[pending-pattern] PASSED [ 40%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[kb_switched-suite] PASSED [ 46%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[kb_switched-entry] PASSED [ 53%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[kb_switched-s8b] PASSED [ 60%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[kb_switched-generic] PASSED [ 66%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[kb_switched-scoped] PASSED [ 73%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[kb_switched-pattern] PASSED [ 80%]
+tests/release/test_release_admission.py::test_reconcile_after_activation_despite_removed_suite PASSED [ 86%]
+tests/release/test_release_admission.py::test_workbench_preflight PASSED [ 93%]
+tests/release/test_release_admission.py::test_conflict_after_activation_has_manual_exit PASSED [100%]
+
+============================= 15 passed in 53.23s ==============================

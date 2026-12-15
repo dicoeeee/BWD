@@ -1,0 +1,40 @@
+# Working tree main@9a48dfe, repository root. No Git commit.
+unset PYTEST_ARGS PYTEST_ADDOPTS PYTEST_PLUGINS PYTHONWARNINGS
+
+# Initial red suite, expected nonzero. See red.log. Added hardening cases after the first pass.
+make test PYTEST_ARGS='-vv --tb=short tests/integration/test_anti_04.py tests/release tests/contracts/test_health.py tests/contracts/test_platform_a.py'
+# Red subset after test module rename, then green development full fallback.
+make test-affected
+make test-affected
+# Earlier focused checks during implementation
+make test PYTEST_ARGS='tests/contracts/test_health.py tests/contracts/test_platform_a.py tests/release/test_controls.py -vv --tb=short'
+make test PYTEST_ARGS='-vv --tb=short tests/release/test_kb_release.py tests/release/test_observation.py tests/release/test_controls.py tests/kb/test_lifecycle_search.py'
+BWD_RELEASE_EVIDENCE="$PWD/.local_runtime/12/json" make test PYTEST_ARGS='-vv --tb=short tests/release/test_policy.py'
+# Final 62 cases, includes real TestClient request and response capture
+mkdir -p .local_runtime/12/json; BWD_RELEASE_EVIDENCE="$PWD/.local_runtime/12/json" make test PYTEST_ARGS='-vv --tb=short tests/integration/test_anti_04.py tests/release tests/contracts/test_health.py tests/contracts/test_platform_a.py tests/affected/test_release_mapping.py'
+# Full multi-profile demo in a disposable database, bucket, Git root and state file.
+# The harness sets temporary environment values and runs make db-upgrade, make seed twice,
+# an HTTP fault injection, and make demo-reset. Do not reset a shared demo for this check.
+( export UV_CACHE_DIR="$PWD/.local_runtime/uv-cache"; cd backend && uv run --locked python ../.local_runtime/12/seed_check.py )
+# Architecture, two byte-for-byte generations and frontend
+make arch-check
+make openapi
+cp contracts/api/openapi.json .local_runtime/12/openapi.first.json
+cp web/src/api/schema.d.ts .local_runtime/12/schema.first.d.ts
+shasum -a 256 contracts/api/openapi.json web/src/api/schema.d.ts
+make openapi
+shasum -a 256 contracts/api/openapi.json web/src/api/schema.d.ts
+cmp .local_runtime/12/openapi.first.json contracts/api/openapi.json
+cmp .local_runtime/12/schema.first.d.ts web/src/api/schema.d.ts
+make web-verify
+# Single parallel acceptance on final inputs
+unset PYTEST_ARGS PYTEST_ADDOPTS PYTEST_PLUGINS PYTHONWARNINGS
+/usr/bin/time -p make test-parallel
+# Independent evidence checks, no reruns. Use the new run directories on a future run.
+python3 .local_runtime/12/reconcile.py .local_runtime/affected/run-wntw8w4h
+python3 .local_runtime/12/reconcile.py .local_runtime/parallel/run-zxqe95o1
+python3 .local_runtime/12/check_inputs.py
+python3 .local_runtime/12/check_receipts.py
+git diff --check
+git diff --exit-code 5a1df2d -- contracts/db backend/src/bwd/kernel/models backend/alembic backend/src/bwd/ports/platform_a.py
+git diff --exit-code 9a48dfe -- contracts/db backend/src/bwd/kernel/models backend/alembic backend/src/bwd/ports/platform_a.py

@@ -79,6 +79,13 @@ class Settings(BaseSettings):
     kb_model_sha256: str | None = None
     kb_reranker_sha256: str | None = None
     demo_git_dir: Path = ROOT / ".local_runtime/kb_repos"
+    platform_a_state_file: Path | None = None
+    live_obs_min_lineages: int = Field(default=10, ge=1)
+
+    @property
+    def platform_state_path(self) -> Path:
+        return self.platform_a_state_file or self.demo_git_dir / ".platform-a.json"
+
     kb_repo_ids: tuple[str, ...] = ("bwd-kb-shared", "bwd-kb-alpha", "bwd-kb-beta")
     fixtures_dir: Path = ROOT / "fixtures"
     seed_profile: Literal["multi", "legacy"] = "multi"

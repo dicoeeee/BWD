@@ -1,0 +1,19 @@
+{
+  "request": {
+    "release_kind": "kb_cold_start",
+    "target_snapshot_id": "kb-5863c889e7487287c912978132549c74bee6eefa99c0766fbb1c609081742529",
+    "expected_old_snapshot_id": "kb-c8151d1ea8552cf4ccaffa1a1e7a371c9dc145f8eb909c641310ee72431865c7",
+    "wiki_batch_id": "f035722dfd3846d48fef42fca57b1bca",
+    "is_kb_only": true
+  },
+  "status": 409,
+  "response": {
+    "code": "CONFLICT",
+    "message": "Every changed file must belong to this approved Wiki batch",
+    "detail": {
+      "release_id": "rel-cd8a515395c048b88cd9ecb354bbb59c"
+    },
+    "request_id": "a1f3b34f67bb4f8faa09b2520389f506"
+  },
+  "active": "kb-c8151d1ea8552cf4ccaffa1a1e7a371c9dc145f8eb909c641310ee72431865c7"
+}

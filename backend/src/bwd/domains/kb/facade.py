@@ -17,7 +17,7 @@ from ._internal.budget import BudgetExhausted, DeadlineExceeded
 from ._internal.ci_validator import validate_commits
 from ._internal.documents import SHARED, AdmissionError, parse_member
 from ._internal.embedding import Models
-from ._internal.graph_query import allowed_repos, narrow, ready_snapshot
+from ._internal.graph_query import READABLE_STATES, allowed_repos, narrow, ready_snapshot
 from ._internal.migration_types import BatchRequest, BatchView, Decision, MigrationView
 from ._internal.migrations import WikiMigrations
 from ._internal.tool_types import (
@@ -66,6 +66,8 @@ __all__ = [
     "KnowledgeBase",
     "Snapshot",
     "narrow",
+    "allowed_repos",
+    "READABLE_STATES",
     "validate_commits",
     "file_access_scopes",
 ]

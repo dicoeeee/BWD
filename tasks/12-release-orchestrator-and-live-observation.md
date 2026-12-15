@@ -2,7 +2,7 @@
 
 - **Milestone**: M4 · Skill Evolution Workbench & Release
 - **Blocked by**: `09: Verifiers, Anti-Fake-Fix 3-State Engine, Paired Gate & ANTI-01`, `11b: Multi-Skill Workbench Isolation, Parameterized S8 Engine & Multi-Skill Demo Seed`, `11c: Pre-Release Cross-Module Hardening`, [11e Incremental Backend Tests](./11e-incremental-backend-tests.md), [11f Fast Development Feedback Loop](./11f-fast-development-feedback-loop.md)
-- **Status**: `ready-for-agent`
+- **Status**: `done`
 - **Context to Read**: `AGENTS.md`, `01_phase1_design/BWD_多Skill演进与分层分级评测增补设计.md`, `contracts/db/schema.sql` (§4), `contracts/ports.md` (§3), `contracts/api.md` (§5), `01_phase1_design/BWD_自愈Skill演进工作台设计方案.md` (§7), `01_phase1_design/BWD_评测工程与既有评测服务收编改造方案.md` (§4.1, §5.2 ANTI-04)
 
 ## What to Build
@@ -49,19 +49,54 @@ Implement `domains/release/` (`facade.py` + `_internal/`) as the **sole owner of
 - Do NOT build MR scheduler admission delay queues.
 
 ## Acceptance Criteria & Verification Scenarios
-- [ ] **`ANTI-04` Automated Integration Test Passes**:
+- [x] **`ANTI-04` Automated Integration Test Passes**:
   1. `timeout_but_activated` (matching digest) → completes cleanly, BWD stays on target, `mark_released` transitions proposals → `released` & patterns → `released_observing`;
   2. Explicit terminal failure **AND** `timeout_and_old_not_in_flight` (`active=old`, matching old digest, `in_flight=False`) → auto-roll back BWD (`target→FALSE` then `expected_old→TRUE`, `rolled_back_auto`) verified with two distinct snapshots, and release lock;
   3. `timeout_and_in_flight_old`, `timeout_and_digest_mismatch`, `timeout_and_query_fails`, `timeout_and_third_version` → BWD NOT rolled back, `status='PENDING_MANUAL_CONFIRM'`, `pending_operation='activate'`, writing `manual_confirm_paused` audit event + alert log;
   4. **Interleaved Multi-Skill & Shared-KB Rollback**: Skill A activates with `K1`, Skill B activates with `K2`; rolling back Skill A reverts ONLY Skill A to A's pre-state while preserving global KB `K2` (never reverting KB to `K1`); explicit dual-side rollback with KB drift fails cleanly (`409` pre-lock / `PENDING_MANUAL_CONFIRM` in-lock); Skill A's S8b receipt cannot release Skill B (`409`);
   5. **Worker crash at `pending` / `kb_switched` & cross-process concurrency**: `idx_releases_single_open` blocks concurrent release or rollback; `/resume` recovers cleanly from both `pending` and `kb_switched` (incl. **pure-KB crash at `pending` resuming cleanly with `0` `PlatformAPort` calls**, and Skill rollback `/resume` querying `get_active_version` before conditional `rollback_to_version`); 2×2 manual-confirm replays idempotently and rejects opposite decision with `409`; first cold-start rollback returns `409`;
   6. Concurrent in-flight task pinned to `BWD_SNAPSHOT_ID` continues reading the same snapshot across rounds while a new release activates.
-- [ ] Pure-KB releases (`skill_id IS NULL`, never calling `PlatformAPort`; rejecting Skill package fields; `kb_cold_start` & `kb_emergency_disable` strict 5-tool smoke + `(repo_id, node_id)` diff guard) commit `status='completed'` in one transaction; `eval_dir=NULL` Skill & `is_standard_release=False` `PASS` batch rejected (`409`); `GET /api/v1/releases/eligibility` matches authoritative `POST /api/v1/releases` rules; non-reviewer write returns `403`.
-- [ ] Live observation test verifies `lineage_id` deduplication, per-`skill_id` next-release end-cap (Skill B release does NOT truncate Skill A's 14d window, while surfacing global KB switch in `kb_confounding_events[]`), `unqueried` vs `corp_wiki` ratio, `±30m` vs out-of-window mismatches, and configurable `low_sample_warning`.
-- [ ] Seeded release demo history (`rel-001` cold start, `rel-002` standard release reusing/remapping existing 363 history tasks via `release_id` backfill without inserting extra rows that break `10a`'s `assert_full_demo`, `rel-003` rehearsal release, `rel-004` rollback reverting `rel-003`, plus multi-skill live release & ready `PASS` batch without holding `idx_releases_single_open`) passes `make seed` idempotency and `make demo-reset` restoration.
-- [ ] `make arch-check`, `make openapi`, `make web-verify`, and `make test` ALL pass.
+- [x] Pure-KB releases (`skill_id IS NULL`, never calling `PlatformAPort`; rejecting Skill package fields; `kb_cold_start` & `kb_emergency_disable` strict 5-tool smoke + `(repo_id, node_id)` diff guard) commit `status='completed'` in one transaction; `eval_dir=NULL` Skill & `is_standard_release=False` `PASS` batch rejected (`409`); `GET /api/v1/releases/eligibility` matches authoritative `POST /api/v1/releases` rules; non-reviewer write returns `403`.
+- [x] Live observation test verifies `lineage_id` deduplication, per-`skill_id` next-release end-cap (Skill B release does NOT truncate Skill A's 14d window, while surfacing global KB switch in `kb_confounding_events[]`), `unqueried` vs `corp_wiki` ratio, `±30m` vs out-of-window mismatches, and configurable `low_sample_warning`.
+- [x] Seeded release demo history (`rel-001` cold start, `rel-002` standard release reusing/remapping existing 363 history tasks via `release_id` backfill without inserting extra rows that break `10a`'s `assert_full_demo`, `rel-003` rehearsal release, `rel-004` rollback reverting `rel-003`, plus multi-skill live release & ready `PASS` batch without holding `idx_releases_single_open`) passes `make seed` idempotency and `make demo-reset` restoration.
+- [x] `make arch-check`, `make openapi`, `make web-verify`, and the full backend suite pass. This run used `make test-parallel` under AGENTS.md §5.1 and the explicit acceptance instructions.
 
 ## Mandatory Codex Deliverables
 1. Evidence bundle under **`artifacts/acceptance/12/`** (`rework-N/`): `README.md`, `files.txt`, `source-lines.log`, `red.log` vs `targeted.log`, `arch-check.log`, `openapi.log`, `web-verify.log`, `test.log`, `schema-zero-diff.log` (vs `11a`), and real request/response JSON snapshots (all 4 `release_kind` receipts, interleaved Multi-Skill rollback preserving `K2`, `PENDING_MANUAL_CONFIRM` 2×2 decision readback, `eligibility` readback, 2-week live observation with `kb_confounding_events[]`, and `seed-report.json`).
 2. `pytest` pass report including `tests/integration/test_anti_04.py`, interleaved Multi-Skill rollback, stale-gate & cross-Skill rejection, 2×2 manual-confirm, cross-process `PlatformAMock` state file, `/readyz` `mock_faults_enabled`, and live observation tests.
 3. Submit `12` as `in_review` in this ticket and `tasks/STATUS.md` and stop for acceptance.
+
+## 2026-12-14 本地验收交接
+
+基线 `main@9a48dfe`。依赖 09、11b、11c、11e、11f 均已签收。仅完成工单 12，等待三方验收，未提交 Git。
+
+- 发布域接管全局 KB 和按 Skill 选择的平台版本，提供 9 个 HTTP 操作。持久锁覆盖发布、回滚和人工确认。应用层在完成事务中协调工作台回调与 Skill 基线。补齐跨进程 Mock、观察统计、演示回放和增量选测映射。
+- `make test PYTEST_ARGS='-vv --tb=short tests/integration/test_anti_04.py tests/release tests/contracts/test_health.py tests/contracts/test_platform_a.py tests/affected/test_release_mapping.py'` 通过 62 项。开发阶段 `make test-affected` 因 settings.py 和 rules.py 触发全量回退，1,272 passed、1 skipped、0 warnings。之后增加回归和校验。
+- `make arch-check` 通过 7 项导入契约、7 项架构测试、Ruff、严格 mypy 218 文件和 ESLint。`make openapi` 两轮产物逐字节一致，`make web-verify` 通过。相对 `11a@5a1df2d` 和开发基线，数据库契约、模型、迁移及 PlatformAPort 零差异。手写源码最长 349 行。
+- 隔离环境中 `make db-upgrade`、两次 `make seed` 和一次 `make demo-reset` 通过。重用 363 条业务任务并保留 11b 的单条归档样例。待发布批次 demo-gate-11b 保持 PASS。
+- 最终 `make test-parallel` 默认六进程 336.20 秒，**1,285 passed、1 skipped、0 warnings**。仅跳过未启用的 `BWD_RUN_LIVE_ICODE_SMOKE=1` 实机烟测。独立复核 1,286 个节点逐项单次执行，临时资源清理全部通过。
+
+[验收报告](../artifacts/acceptance/12/README.md) · [文件清单](../artifacts/acceptance/12/files.txt) · [完整命令](../artifacts/acceptance/12/commands.log) · [回执核对](../artifacts/acceptance/12/receipts.log) · [全量复算](../artifacts/acceptance/12/parallel-summary.log)
+
+## 2026-12-14 第 1 轮返工交接
+
+原工作区 `main@9a48dfe`，状态保持 `in_review`。5 类 P1 均已修复，等待三方复验，未提交 Git。
+
+- 尚需线上切换时复核当前套件、S8b、入口与两档 P0。未切换且门禁失效时返回 409 并释放锁，已切 KB 时暂停等待核实。两端均已生效时只补本地事务。应用层接入工作台预检，回调冲突保留线上回执并支持修复后人工确认。
+- 发布列表、详情、回滚与嵌套审计按产品和项目权限投影。冷启动按完整 Git 差异绑定已落盘审批。紧急停用覆盖 published 和 needs_review，使用 Beta 身份在默认线上快照复查五个工具。同步更新增量路由、DI、域代码和集成测试映射。
+- 首批回归 22 failed、6 passed。开发 `make test-affected` 全量回退 1,313 passed、1 skipped、0 warnings。后续补齐审批撤回、权限及回调回归。最终 `make test PYTEST_ARGS='-vv --tb=short tests/integration/test_anti_04.py tests/release tests/contracts/test_health.py tests/contracts/test_platform_a.py tests/affected/test_release_mapping.py'` 通过 95 项。
+- `make arch-check`、两轮 `make openapi` 逐字节比对、`make web-verify` 通过。隔离 `make db-upgrade`、两次 `make seed` 及故障后 `make demo-reset` 通过。相对 11a 和 main，数据库契约、模型、迁移及 PlatformAPort 零差异。手写文件最长 349 行，未改并行执行器和共享夹具。
+- 最终代码执行一次 `make test-parallel`，六进程 409.26 秒，**1,318 passed、1 skipped、0 warnings**。仅跳过未启用的 `BWD_RUN_LIVE_ICODE_SMOKE=1` 实机烟测。1,319 个节点逐项单次执行，清理通过。
+
+[本轮验收报告](../artifacts/acceptance/12/rework-1/README.md) · [本轮改动](../artifacts/acceptance/12/rework-1/rework-files.txt) · [实跑命令](../artifacts/acceptance/12/rework-1/commands.log) · [回执核对](../artifacts/acceptance/12/rework-1/receipts.log) · [全量复算](../artifacts/acceptance/12/rework-1/parallel-summary.log)
+
+## 2026-12-14 第 2 轮返工交接
+
+保持 `main@9a48dfe` 和 `in_review`，等待复验签收，未提交 Git。本轮仅收口 S8b 与发布完成之间的锁顺序。
+
+- 共用完成事务通过现有 apps 回调先获取 WORKBENCH_LOCK，再获取 bwd:kb:compose，保留同一保存点。平台查询和上传不跨越工作台写锁。生产改动仅涉及 release 域的 policy.py 和 records.py。同步新增并发回归及选测映射。
+- `make test PYTEST_ARGS='-vv --tb=short tests/release/test_release_lock_order.py'` 先 6 failed 后 6 passed。真实多连接覆盖正向与 Skill+KB 回滚各自的直接完成、/resume、manual-confirm。首轮捕获 5 组三连接循环和 1 次平台查询持锁。修复后双方事务均提交，无残留锁或空闲未结束事务。
+- `make test PYTEST_ARGS='-vv --tb=short tests/integration/test_anti_04.py tests/release tests/contracts/test_health.py tests/contracts/test_platform_a.py tests/affected/test_release_mapping.py'` 101 passed。`make arch-check` 通过，两轮 `make openapi` 及上轮产物逐字节一致。双基线保护路径零差异。本轮改动最长 341 行，并行执行器及共享夹具未改。
+- 最终一次 `make test-parallel` 六进程 462.58 秒，**1,324 passed、1 skipped、0 warnings**。仅跳过未启用 `BWD_RUN_LIVE_ICODE_SMOKE=1` 的实机烟测。1,325 个节点无遗漏和重复，资源清理通过。
+
+[收口报告](../artifacts/acceptance/12/rework-2/README.md) · [本轮改动](../artifacts/acceptance/12/rework-2/rework-files.txt) · [并发复核](../artifacts/acceptance/12/rework-2/lock-verification.log) · [命令](../artifacts/acceptance/12/rework-2/commands.log) · [全量复算](../artifacts/acceptance/12/rework-2/parallel-summary.log)

@@ -1,0 +1,89 @@
+{
+  "method": "GET",
+  "url": "http://testserver/api/v1/releases/rel-88796b3c5c314ac4b174de8357cf24c6",
+  "request": null,
+  "response": {
+    "release_id": "rel-88796b3c5c314ac4b174de8357cf24c6",
+    "release_kind": "kb_cold_start",
+    "skill_id": null,
+    "batch_run_id": null,
+    "status": "failed",
+    "pending_operation": null,
+    "proposal_ids": [],
+    "created_at": "2026-12-15T02:06:56.750157Z",
+    "created_by": "reviewer",
+    "activated_at": null,
+    "completed_at": "2026-12-15T02:06:57.352542Z",
+    "expected_old_snapshot_id": null,
+    "expected_old_skill_version": null,
+    "target_skill_version": null,
+    "target_generic_skill_sha256": null,
+    "target_enterprise_bundle_sha256": null,
+    "target_snapshot_id": "kb-ee2724d4e8f66c31381f958d86be6fdf4778a89d065fdc9a0d84e89162b9ab35",
+    "precondition_receipt_json": {
+      "pre": {
+        "snapshot_id": null,
+        "skill_version": null,
+        "enterprise_bundle_sha256": null
+      },
+      "post": {
+        "snapshot_id": "kb-ee2724d4e8f66c31381f958d86be6fdf4778a89d065fdc9a0d84e89162b9ab35",
+        "skill_version": null,
+        "enterprise_bundle_sha256": null
+      },
+      "files": [
+        {
+          "commit": "3515a080516616872331184f8b152c7d74593fb9",
+          "repo_id": "bwd-kb-alpha",
+          "blob_sha": "3fc8ff5b384dc44eb2abbc5be7b330cbf8a9381f",
+          "file_path": "knowledge/wiki/KNW-WIKI-6ac83dea0e7752346f52.md"
+        }
+      ],
+      "git_ci": {
+        "snapshot_id": "kb-ee2724d4e8f66c31381f958d86be6fdf4778a89d065fdc9a0d84e89162b9ab35",
+        "repo_commits": {
+          "bwd-kb-beta": {
+            "commit_sha": "21ffd0ef7e8e77fcb880030e204ce788ed23597a",
+            "indexer_version": "v1-stub512"
+          },
+          "bwd-kb-alpha": {
+            "commit_sha": "3515a080516616872331184f8b152c7d74593fb9",
+            "indexer_version": "v1-stub512"
+          },
+          "bwd-kb-shared": {
+            "commit_sha": "4e5a77629ab47092cee20e992799a81bd7a9d3c7",
+            "indexer_version": "v1-stub512"
+          }
+        }
+      },
+      "kb_changed": true,
+      "wiki_batch_id": "79bc016abdec4946a752c21d7a84868a"
+    },
+    "kb_switch_receipt": null,
+    "platform_a_receipt": null,
+    "is_kb_only": true,
+    "manual_confirm_reason": null,
+    "manual_decision_by": null,
+    "manual_decision_action": null,
+    "manual_decision_at": null,
+    "rolled_back_to_release_id": null,
+    "audit_events": [
+      {
+        "event_id": 1,
+        "event_type": "lock_acquired",
+        "detail_json": {
+          "operation": "activate"
+        },
+        "created_at": "2026-12-15T02:06:56.761618Z"
+      },
+      {
+        "event_id": 2,
+        "event_type": "failed",
+        "detail_json": {
+          "reason": "Missing approved Wiki sampling evidence"
+        },
+        "created_at": "2026-12-15T02:06:57.352553Z"
+      }
+    ]
+  }
+}

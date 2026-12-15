@@ -1,0 +1,131 @@
+{
+  "method": "POST",
+  "url": "http://testserver/api/v1/releases/rel-6e3583cb9c754bcfb78759cda09b2fc4/manual-confirm",
+  "request": {
+    "action": "rollback_compensate",
+    "verified_platform": {
+      "active_version": "candidate-s8-d76865e83838436e846b8c30af0e6210",
+      "active_enterprise_bundle_sha256": "1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248",
+      "in_flight": false
+    }
+  },
+  "response": {
+    "release_id": "rel-6e3583cb9c754bcfb78759cda09b2fc4",
+    "release_kind": "rollback",
+    "skill_id": "ci-self-healing-local",
+    "batch_run_id": null,
+    "status": "rolled_back_manual",
+    "pending_operation": null,
+    "proposal_ids": [
+      "demo-11b-local-handoff"
+    ],
+    "created_at": "2026-12-14T16:57:38.218900Z",
+    "created_by": "reviewer",
+    "activated_at": null,
+    "completed_at": "2026-12-14T16:57:38.337658Z",
+    "expected_old_snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+    "expected_old_skill_version": "candidate-s8-d76865e83838436e846b8c30af0e6210",
+    "target_skill_version": "candidate-demo-11b-local-baseline",
+    "target_generic_skill_sha256": "2db7cdc3784ade54fced2ae92957a1904f84e990b0f541d0e0be134469d66b43",
+    "target_enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5",
+    "target_snapshot_id": "kb-a7f9bc2a87101f03ce6e97081e76571ead0bdd17c6dd504c32de59760f2731b0",
+    "precondition_receipt_json": {
+      "pre": {
+        "snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+        "skill_version": "candidate-s8-d76865e83838436e846b8c30af0e6210",
+        "enterprise_bundle_sha256": "1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248"
+      },
+      "post": {
+        "snapshot_id": "kb-a7f9bc2a87101f03ce6e97081e76571ead0bdd17c6dd504c32de59760f2731b0",
+        "skill_version": "candidate-demo-11b-local-baseline",
+        "enterprise_bundle_sha256": "025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5"
+      },
+      "kb_changed": true,
+      "target_refs": {
+        "verified_ref": "refs/bwd/seed-multi-skill",
+        "verified_enterprise_ref": "refs/bwd/seed"
+      },
+      "kb_preserved": false,
+      "previous_refs": {
+        "verified_ref": "0cef2a9b5095c4199d4f2b06834e282a0a07815c",
+        "verified_enterprise_ref": "4a250e0395dbb0c1904f17f07fbc32eb4ef4de21"
+      },
+      "platform_a_name": "ci-self-healing-local",
+      "reverted_release_id": "rel-ac309fe94f1d4c009998bc6c24c0a830"
+    },
+    "kb_switch_receipt": {
+      "target": "kb-a7f9bc2a87101f03ce6e97081e76571ead0bdd17c6dd504c32de59760f2731b0",
+      "previous": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+      "switched_at": "2026-12-14T16:57:38.309981+00:00",
+      "compensated_to": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8"
+    },
+    "platform_a_receipt": {
+      "in_flight": false,
+      "active_version": "candidate-s8-d76865e83838436e846b8c30af0e6210",
+      "human_verified": true,
+      "active_enterprise_bundle_sha256": "1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248"
+    },
+    "is_kb_only": false,
+    "manual_confirm_reason": "Platform A response lost and activation unresolved",
+    "manual_decision_by": "reviewer",
+    "manual_decision_action": "rollback_compensate",
+    "manual_decision_at": "2026-12-14T16:57:38.332987Z",
+    "rolled_back_to_release_id": "rel-005",
+    "audit_events": [
+      {
+        "event_id": 10,
+        "event_type": "lock_acquired",
+        "detail_json": {
+          "operation": "rollback"
+        },
+        "created_at": "2026-12-14T16:57:38.297589Z"
+      },
+      {
+        "event_id": 11,
+        "event_type": "rollback_started",
+        "detail_json": {
+          "kb_preserved": false,
+          "reverted_release_id": "rel-ac309fe94f1d4c009998bc6c24c0a830"
+        },
+        "created_at": "2026-12-14T16:57:38.299352Z"
+      },
+      {
+        "event_id": 12,
+        "event_type": "kb_switched",
+        "detail_json": {
+          "target": "kb-a7f9bc2a87101f03ce6e97081e76571ead0bdd17c6dd504c32de59760f2731b0",
+          "previous": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+          "switched_at": "2026-12-14T16:57:38.309981+00:00"
+        },
+        "created_at": "2026-12-14T16:57:38.309992Z"
+      },
+      {
+        "event_id": 13,
+        "event_type": "platform_a_timeout_queried",
+        "detail_json": {
+          "query_failed": true
+        },
+        "created_at": "2026-12-14T16:57:38.316280Z"
+      },
+      {
+        "event_id": 14,
+        "event_type": "manual_confirm_paused",
+        "detail_json": {
+          "reason": "Platform A response lost and activation unresolved",
+          "operation": "rollback"
+        },
+        "created_at": "2026-12-14T16:57:38.316303Z"
+      },
+      {
+        "event_id": 15,
+        "event_type": "manual_confirm_decided",
+        "detail_json": {
+          "actor": "reviewer",
+          "action": "rollback_compensate",
+          "operation": "rollback"
+        },
+        "created_at": "2026-12-14T16:57:38.334739Z"
+      }
+    ]
+  }
+}

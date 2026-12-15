@@ -12,12 +12,45 @@ ROUTERS = {API + "kb_tools.py": API + "kb.py", API + "kb.py": API + "main.py"}
 HANDLERS = {(API + "kb_tools.py", "/tools/graph"): GRAPH}
 ANTI_01 = "tests/integration/test_anti_01.py"
 ANTI_02 = "tests/integration/test_anti_02.py"
+ANTI_04 = "tests/integration/test_anti_04.py"
+PLATFORM = "tests/contracts/test_platform_a.py"
+CONTROLS = "tests/release/test_controls.py"
+SEED = "tests/release/test_release_seed.py"
+RECOVERY = "tests/release/test_recovery.py"
+LOCK_ORDER = "tests/release/test_release_lock_order.py"
+POLICY = "tests/release/test_policy.py"
+OBSERVE = "tests/release/test_observation.py"
+KB_RELEASE = "tests/release/test_kb_release.py"
+ADMISSION = "tests/release/test_release_admission.py"
+SCOPE = "tests/release/test_release_scope.py"
 ANTI_03 = "tests/integration/test_anti_03.py"
 AUTH = "tests/contracts/test_auth.py"
 BOOT = "tests/contracts/test_bootstrap.py"
 S8 = "tests/workbench/test_s8_merged_checks.py"
 RULES: Rules = {
-    (APPS + "bootstrap.py", "DI ports"): (BOOT, AUTH),
+    (APPS + "bootstrap.py", "DI ports"): (BOOT, AUTH, PLATFORM, ANTI_04, CONTROLS),
+    (APPS + "bootstrap.py", "DI build_releases"): (
+        ANTI_04,
+        PLATFORM,
+        RECOVERY,
+        LOCK_ORDER,
+        POLICY,
+        OBSERVE,
+        KB_RELEASE,
+        ADMISSION,
+        SCOPE,
+        SEED,
+    ),
+    (APPS + "release_hooks.py", "DI S8b completion"): (
+        ANTI_04,
+        S8,
+        POLICY,
+        RECOVERY,
+        LOCK_ORDER,
+        ADMISSION,
+        SCOPE,
+    ),
+    ("scripts/seed_release.py", "SUBPROCESS release replay"): (SEED, ANTI_04, PLATFORM),
     (APPS + "s8_gate.py", "DI S8"): (S8, ANTI_01, "tests/workbench/test_s8_gate.py"),
     (DOMAINS + "workbench/_internal/s8_checks.py", "DI merged package"): (
         S8,
@@ -30,6 +63,7 @@ RULES: Rules = {
     ),
     (WORKER, "SUBPROCESS celery"): ("tests/test_worker_logging.py",),
     ("scripts/seed_demo.py", "SUBPROCESS seed"): (
+        SEED,
         "tests/test_demo_seed.py",
         "tests/test_multi_skill_seed.py",
         "tests/test_rework1_seed.py",
@@ -65,6 +99,7 @@ routes(
     "main",
     "",
     "GET:/healthz GET:/readyz",
+    CONTROLS,
     "tests/contracts/test_health.py",
     "tests/contracts/test_pg_deadline.py",
     "tests/contracts/test_api_errors.py",
@@ -147,7 +182,6 @@ PATCH:/eval/samples/{sample_id} POST:/eval/samples/{sample_id}/verify-repro
 POST:/eval/datasets/freeze POST:/eval/runs GET:/eval/runs/{run_uuid}
 POST:/eval/runs/{run_uuid}/cancel POST:/eval/batches GET:/eval/batches
 GET:/eval/batches/{batch_run_id} GET:/eval/findings POST:/eval/findings/{finding_id}/review
-GET:/dev/mock-faults POST:/dev/mock-faults
 """,
     "tests/evaluation/test_eval_http.py",
     "tests/evaluation/test_finding_review.py",
@@ -169,6 +203,44 @@ POST:/{skill_id}/bindings PATCH:/{skill_id}/bindings/{binding_id}
     AUTH,
 )
 
+routes(
+    "evaluation",
+    "/api/v1",
+    "GET:/dev/mock-faults POST:/dev/mock-faults",
+    "tests/evaluation/test_eval_http.py",
+    "tests/evaluation/test_demo_pool.py",
+    CONTROLS,
+    PLATFORM,
+    AUTH,
+    ANTI_01,
+    ANTI_04,
+    "tests/contracts/test_eval_service.py",
+    "tests/contracts/test_eval_runs.py",
+    "tests/evaluation/test_finding_review.py",
+)
+routes(
+    "releases",
+    "/api/v1/releases",
+    """
+GET: POST: GET:/active GET:/eligibility GET:/{release_id}
+POST:/{release_id}/rollback POST:/{release_id}/resume POST:/{release_id}/manual-confirm
+GET:/{release_id}/live-observation
+""",
+    ANTI_04,
+    AUTH,
+    PLATFORM,
+    POLICY,
+    KB_RELEASE,
+    ADMISSION,
+    SCOPE,
+    OBSERVE,
+    RECOVERY,
+    LOCK_ORDER,
+    SEED,
+    "tests/contracts/test_eval_runs.py",
+    "tests/contracts/test_kb_git.py",
+)
+
 for job in ("SYNC_BA_JOB", "SYNC_MR_JOB"):
     RULES[WORKER, "TASK " + job] = ("tests/collector/test_entries.py", ANTI_02)
 for job in ("kb.wiki.scan", "kb.wiki.import"):
@@ -185,14 +257,16 @@ RULES[WORKER, "TASK workbench.run_weekly_pipeline"] = (
 # P1. Domain-wide contracts and focused test files that own each implementation.
 # Use whole-file ownership for parameterized and future regressions alike.
 SMOKE = (BOOT, AUTH, "tests/contracts/test_health.py")
-ANTI = (ANTI_01, ANTI_02, ANTI_03)
+ANTI = (ANTI_01, ANTI_02, ANTI_03, ANTI_04)
 CONTRACTS = {
+    "release": ("platform_a", "auth", "eval_runs", "eval_service", "kb_git", "skill_harness"),
     "collector": ("ba", "code_host", "storage"),
     "evaluation": ("eval_runs", "eval_service", "skill_harness"),
     "kb": ("kb_git", "corp_wiki", "auth"),
     "workbench": ("skill_harness", "eval_runs", "auth"),
 }
 OWNERS: dict[str, tuple[str, ...]] = {
+    "backend/src/bwd/adapters/mock/platform_a.py": (CONTROLS, PLATFORM, ANTI_04),
     "backend/src/bwd/kernel/errors.py": ("tests/contracts/test_api_errors.py",),
 }
 
@@ -241,3 +315,27 @@ own("workbench", "facade s7 proposals proposal_scope proposal_types", "workbench
 own("workbench", "s8_checks s8_runner s8_offline", "workbench/test_s8_checks")
 own("workbench", "s8_checks", "workbench/test_s8_merged_checks")
 own("workbench", "policy_migrations", "workbench/test_round1_migrations")
+
+own(
+    "release",
+    "facade types activation records",
+    "integration/test_anti_04",
+    "release/test_recovery",
+    "release/test_policy",
+)
+own("release", "facade policy", "release/test_policy", "release/test_release_seed")
+own("release", "facade kb_guard", "release/test_kb_release", "kb/test_lifecycle_search")
+own("release", "facade observation", "release/test_observation")
+own("evaluation", "facade tiered", "release/test_policy")
+own("workbench", "facade lifecycle", "release/test_recovery")
+
+own("release", "facade types activation records policy", "release/test_release_admission")
+own("release", "facade types records visibility kb_guard", "release/test_release_scope")
+own("evaluation", "facade tiered", "release/test_release_admission")
+own("workbench", "facade lifecycle proposals s8_offline", "release/test_release_admission")
+own("workbench", "facade proposal_scope", "release/test_release_scope")
+own("kb", "facade graph_query migrations migration_git", "release/test_release_scope")
+
+own("release", "facade activation records policy", "release/test_release_lock_order")
+own("workbench", "facade facts lifecycle proposals s8_runner", "release/test_release_lock_order")
+own("kb", "facade indexer", "release/test_release_lock_order")

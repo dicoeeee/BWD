@@ -1,0 +1,37 @@
+# main@9a48dfe, 工单 12 第 2 轮，仓库根目录
+unset PYTEST_ARGS PYTEST_ADDOPTS PYTEST_PLUGINS PYTHONWARNINGS
+base=.local_runtime/12/rework-2
+mkdir -p "$base/red-json"
+BWD_RELEASE_EVIDENCE="$PWD/$base/red-json" make test PYTEST_ARGS='-vv --tb=short tests/release/test_release_lock_order.py' > "$base/red.log" 2>&1
+# 修正加锁顺序，并在并发测试中增加完成时两把锁归属相同的断言。
+base=.local_runtime/12/rework-2; mkdir -p "$base/green-json"; BWD_RELEASE_EVIDENCE="$PWD/$base/green-json" make test PYTEST_ARGS='-vv --tb=short tests/release/test_release_lock_order.py' > "$base/green.log" 2>&1
+# 发布专项和架构、契约检查
+mkdir -p .local_runtime/12/rework-2/json; BWD_RELEASE_EVIDENCE="$PWD/.local_runtime/12/rework-2/json" make test PYTEST_ARGS='-vv --tb=short tests/integration/test_anti_04.py tests/release tests/contracts/test_health.py tests/contracts/test_platform_a.py tests/affected/test_release_mapping.py' > .local_runtime/12/rework-2/targeted.log 2>&1
+set -e
+base=.local_runtime/12/rework-2
+make arch-check > "$base/arch-check.log" 2>&1
+{
+echo '$ make openapi (1)'
+make openapi
+cp contracts/api/openapi.json "$base/openapi.first.json"
+cp web/src/api/schema.d.ts "$base/schema.first.d.ts"
+shasum -a 256 contracts/api/openapi.json web/src/api/schema.d.ts
+echo '$ make openapi (2)'
+make openapi
+shasum -a 256 contracts/api/openapi.json web/src/api/schema.d.ts
+cmp "$base/openapi.first.json" contracts/api/openapi.json
+cmp "$base/schema.first.d.ts" web/src/api/schema.d.ts
+echo '2/2 byte identical'
+} > "$base/openapi.log" 2>&1
+python3 "$base/check_inputs.py" > "$base/pre-parallel.log"
+(cd artifacts/acceptance/12/rework-1 && shasum -a 256 -c SHA256SUMS > ../../../../.local_runtime/12/rework-2/prior-integrity.log)
+python3 "$base/check_concurrency.py" --targeted > "$base/lock-verification.log"
+# 最终代码唯一一次后端全量
+unset PYTEST_ARGS PYTEST_ADDOPTS PYTEST_PLUGINS PYTHONWARNINGS
+{ /usr/bin/time -p make test-parallel; } > .local_runtime/12/rework-2/test.log 2>&1
+python3 "$base/reconcile.py" .local_runtime/parallel/run-68f0hvdb > "$base/parallel-summary.log"
+python3 "$base/check_inputs.py" > "$base/input-check.log"
+git diff --check
+git diff --exit-code 5a1df2d -- contracts/db backend/src/bwd/kernel/models backend/alembic backend/src/bwd/ports/platform_a.py
+git diff --exit-code 9a48dfe -- contracts/db backend/src/bwd/kernel/models backend/alembic backend/src/bwd/ports/platform_a.py
+(cd artifacts/acceptance/12/rework-2 && shasum -a 256 -c SHA256SUMS)

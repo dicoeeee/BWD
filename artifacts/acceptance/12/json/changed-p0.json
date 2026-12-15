@@ -1,0 +1,11 @@
+{
+  "method": "GET",
+  "url": "http://testserver/api/v1/releases/eligibility?batch_run_id=release-12",
+  "request": null,
+  "response": {
+    "eligible": false,
+    "reasons": [
+      "required_scoped_p0_refs: demo-tier-alpha-product@2, required_generic_p0_refs: demo-tier-generic-compile@2"
+    ]
+  }
+}

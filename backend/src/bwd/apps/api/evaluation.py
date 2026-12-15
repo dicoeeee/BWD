@@ -60,7 +60,8 @@ class VerifyRepro(Record):
 
 
 class EvalDemoMode(Record):
-    eval_fast_demo_mode: bool
+    eval_fast_demo_mode: bool | None = None
+    platform_a_mode: bootstrap.PlatformAMode | None = None
 
 
 def eval_input_errors() -> Iterator[None]:
@@ -204,15 +205,30 @@ def eval_routes(settings: Settings) -> APIRouter:
         return evaluation.review_finding(finding_id, body, auth.resolve_caller(request.headers))
 
     router.include_router(api)
-    if settings.adapter_mode == "mock" and settings.adapter_modes["eval_service"] == "mock":
+    if bootstrap.mock_faults_enabled(settings):
 
         @router.get("/dev/mock-faults")
         def read_mock_faults() -> EvalDemoMode:
-            return EvalDemoMode(eval_fast_demo_mode=bootstrap.eval_demo_mode(evaluation.service))
+            return EvalDemoMode(
+                eval_fast_demo_mode=bootstrap.eval_demo_mode(evaluation.service)
+                if settings.adapter_modes["eval_service"] == "mock"
+                else None,
+                platform_a_mode=bootstrap.platform_mode(settings),
+            )
 
         @router.post("/dev/mock-faults", dependencies=[Depends(reviewer)])
         def set_mock_faults(body: EvalDemoMode) -> EvalDemoMode:
-            bootstrap.eval_demo_mode(evaluation.service, body.eval_fast_demo_mode)
-            return body
+            if body.eval_fast_demo_mode is None and body.platform_a_mode is None:
+                raise HTTPException(422, "Specify a mock control")
+            if (
+                body.eval_fast_demo_mode is not None
+                and settings.adapter_modes["eval_service"] != "mock"
+            ):
+                raise HTTPException(422, "Mock evaluation is disabled")
+            if body.platform_a_mode is not None:
+                bootstrap.platform_mode(settings, body.platform_a_mode)
+            if body.eval_fast_demo_mode is not None:
+                bootstrap.eval_demo_mode(evaluation.service, body.eval_fast_demo_mode)
+            return read_mock_faults()
 
     return router

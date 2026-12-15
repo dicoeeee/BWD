@@ -1,0 +1,15 @@
+test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/affected/run-xwka4hui/report.json
+baseline=9a48dfe3c90a443c1854edd33853d2f0a87e7c5a changed=143
+collect exit=0 wall=1.02s
+test-affected subset selected=63/1272 {'P0': 31, 'P1': 32, 'P2': 0, 'P3': 0} history=loaded estimate=20.16s budget=90s over=None retry=0
+w5 exit=1 wall=3.15s
+w2 exit=0 wall=4.16s
+w1 exit=0 wall=5.52s
+w4 exit=1 wall=20.55s
+w3 exit=1 wall=21.01s
+w6 exit=1 wall=36.65s
+Exact-name check: verified 11 DBs, 1 buckets
+Exact-name check: verified 9 DBs, 1 buckets
+Exact-name check: verified 2 DBs, 0 buckets
+Exact-name check: verified 8 DBs, 4 buckets
+FAILED wall=38.82s

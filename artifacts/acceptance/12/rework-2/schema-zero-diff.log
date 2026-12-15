@@ -1,0 +1,9 @@
+Base 5a1df2dc8635bdd166a24a44d04142224630edf8
+$ git diff --exit-code 5a1df2d -- contracts/db backend/src/bwd/kernel/models backend/alembic backend/src/bwd/ports/platform_a.py
+exit 0, no diff or untracked files
+Base 9a48dfe3c90a443c1854edd33853d2f0a87e7c5a
+$ git diff --exit-code 9a48dfe -- contracts/db backend/src/bwd/kernel/models backend/alembic backend/src/bwd/ports/platform_a.py
+exit 0, no diff or untracked files
+$ git diff --exit-code 9a48dfe -- backend/tests/parallel_runner backend/tests/parallel_worker.py backend/tests/run_parallel.py backend/tests/conftest.py backend/tests/runtime_resources.py backend/tests/seed_fixtures.py backend/tests/kb_fixtures.py
+exit 0. release_support.py SHA256 unchanged since original handoff.
+No staged paths. Branch main. HEAD 9a48dfe3c90a443c1854edd33853d2f0a87e7c5a

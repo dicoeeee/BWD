@@ -1,0 +1,15 @@
+normal completed rel-b22526fa76144f80b90b8d01048181cf
+timeout_but_activated completed rel-ddc6530c43da4fba84d092f2716e320a
+explicit_terminal_failure rolled_back_auto rel-592f725bcfbd42f89edaa90a6e67e32b
+timeout_and_old_not_in_flight rolled_back_auto rel-2c7a3f13cce94f1786247f620ba9b239
+timeout_and_in_flight_old PENDING_MANUAL_CONFIRM rel-7e79cf1a4d08463d9554114b7b9d41dd
+timeout_and_digest_mismatch PENDING_MANUAL_CONFIRM rel-05b3d98811e3425aa7aa8a4d3299e325
+timeout_and_query_fails PENDING_MANUAL_CONFIRM rel-55b5bfb26e8b4d53a2615e39a91106e4
+timeout_and_third_version PENDING_MANUAL_CONFIRM rel-e05e84ea9bce441ba1f18911ebc35fc3
+activate-complete_release rel-a4501776d43944bca2ec5bf34c325cb8 completed identical readback
+activate-rollback_compensate rel-975422240f5943a7b793472afd6b15ce rolled_back_manual identical readback
+rollback-complete_release rel-34f331720b7b4c6ba1ce8e9e732c6710 completed identical readback
+rollback-rollback_compensate rel-6e3583cb9c754bcfb78759cda09b2fc4 rolled_back_manual identical readback
+Interleaved rel-6185ed0cecbc416095871028a52162ed rel-2f11b3156b9f46d3819721fdcdb95536 rel-9f5fd27f15ae4b72bde5329be6e40b74 retained kb-dc94750b5a1390d1d07467faa191734b5af2640dfebdf1e51f4416ea31ffeee4
+Seed {'rel-002': 187, 'rel-003': 16, 'rel-004': 160} {'demo-gate-09': 'PENDING_REVIEW', 'demo-gate-11b': 'PASS'}
+Receipt groups verified 35 HTTP snapshots and full seed report

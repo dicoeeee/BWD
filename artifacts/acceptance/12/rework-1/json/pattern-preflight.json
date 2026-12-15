@@ -1,0 +1,11 @@
+{
+  "method": "GET",
+  "url": "http://testserver/api/v1/releases/eligibility?batch_run_id=release-12",
+  "request": null,
+  "response": {
+    "eligible": false,
+    "reasons": [
+      "Pattern has no proposal awaiting release"
+    ]
+  }
+}

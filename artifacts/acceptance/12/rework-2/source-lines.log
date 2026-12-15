@@ -1,0 +1,44 @@
+Changed handwritten source and tests, including untracked files
+238 backend/src/bwd/adapters/mock/platform_a.py
+234 backend/src/bwd/apps/api/evaluation.py
+217 backend/src/bwd/apps/api/main.py
+ 82 backend/src/bwd/apps/api/releases.py
+298 backend/src/bwd/apps/bootstrap.py
+ 59 backend/src/bwd/apps/release_hooks.py
+294 backend/src/bwd/domains/evaluation/facade.py
+225 backend/src/bwd/domains/kb/facade.py
+221 backend/src/bwd/domains/release/_internal/activation.py
+278 backend/src/bwd/domains/release/_internal/kb_guard.py
+132 backend/src/bwd/domains/release/_internal/observation.py
+310 backend/src/bwd/domains/release/_internal/policy.py
+219 backend/src/bwd/domains/release/_internal/records.py
+171 backend/src/bwd/domains/release/_internal/types.py
+109 backend/src/bwd/domains/release/_internal/visibility.py
+211 backend/src/bwd/domains/release/facade.py
+338 backend/src/bwd/domains/workbench/_internal/lifecycle.py
+349 backend/src/bwd/domains/workbench/_internal/proposals.py
+348 backend/src/bwd/domains/workbench/facade.py
+189 backend/src/bwd/kernel/settings.py
+341 backend/tests/affected/rules.py
+ 39 backend/tests/affected/test_release_mapping.py
+ 76 backend/tests/contracts/test_health.py
+110 backend/tests/integration/test_anti_04.py
+ 58 backend/tests/release/test_controls.py
+211 backend/tests/release/test_kb_release.py
+ 79 backend/tests/release/test_observation.py
+298 backend/tests/release/test_policy.py
+229 backend/tests/release/test_recovery.py
+232 backend/tests/release/test_release_admission.py
+245 backend/tests/release/test_release_lock_order.py
+273 backend/tests/release/test_release_scope.py
+ 55 backend/tests/release/test_release_seed.py
+175 backend/tests/release_support.py
+333 scripts/seed_demo.py
+208 scripts/seed_release.py
+files 36 max 349 over limit 0
+116 .env.example
+174 contracts/api.md
+ 85 docs/test-affected.md
+102 tasks/12-release-orchestrator-and-live-observation.md
+107 tasks/STATUS.md
+All handwritten files including docs: 41 max 349

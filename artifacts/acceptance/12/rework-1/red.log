@@ -1,0 +1,461 @@
+cd backend && uv run --locked pytest -q -vv --tb=short tests/release/test_release_admission.py tests/release/test_release_scope.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 28 items
+
+tests/release/test_release_admission.py::test_revalidate_before_resume[pending-suite] FAILED [  3%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[pending-entry] FAILED [  7%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[pending-s8b] FAILED [ 10%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[pending-generic] FAILED [ 14%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[pending-scoped] FAILED [ 17%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[pending-pattern] FAILED [ 21%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[kb_switched-suite] FAILED [ 25%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[kb_switched-entry] FAILED [ 28%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[kb_switched-s8b] FAILED [ 32%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[kb_switched-generic] FAILED [ 35%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[kb_switched-scoped] FAILED [ 39%]
+tests/release/test_release_admission.py::test_revalidate_before_resume[kb_switched-pattern] FAILED [ 42%]
+tests/release/test_release_admission.py::test_reconcile_after_activation_despite_removed_suite PASSED [ 46%]
+tests/release/test_release_admission.py::test_workbench_preflight FAILED [ 50%]
+tests/release/test_release_admission.py::test_conflict_after_activation_has_manual_exit FAILED [ 53%]
+tests/release/test_release_scope.py::test_scope_wiki_release_and_audit FAILED [ 57%]
+tests/release/test_release_scope.py::test_project_restricted_node_and_audit FAILED [ 60%]
+tests/release/test_release_scope.py::test_wiki_approval_never_covers_another_file[beta] FAILED [ 64%]
+tests/release/test_release_scope.py::test_wiki_approval_never_covers_another_file[alpha] FAILED [ 67%]
+tests/release/test_release_scope.py::test_wiki_approval_never_covers_another_file[shared] FAILED [ 71%]
+tests/release/test_release_scope.py::test_wiki_approval_never_covers_another_file[initial] FAILED [ 75%]
+tests/release/test_release_scope.py::test_successive_approved_delta_keeps_other_repos PASSED [ 78%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[access] FAILED [ 82%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[deprecated] FAILED [ 85%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[body] PASSED [ 89%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[links] PASSED [ 92%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[vocab] PASSED [ 96%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[promote] PASSED [100%]
+
+=================================== FAILURES ===================================
+_________________ test_revalidate_before_resume[pending-suite] _________________
+tests/release/test_release_admission.py:89: in test_revalidate_before_resume
+    upload.assert_not_called()
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:216: in assert_not_called
+    return mock.assert_not_called(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:910: in assert_not_called
+    raise AssertionError(msg)
+E   AssertionError: Expected 'upload_and_activate' to not have been called. Called 1 times.
+E   Calls: [call(<bwd.adapters.mock.platform_a.PlatformAMock object at 0x10e41c620>, 'ci-self-healing-local', 'candidate-s8-5ea1cdfb611b4770a103c711e44d4071', PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/tmpvlbgyz2a/checkout/bundle'), '1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248', 'rel-f5e493bda6154f9c903835e3623d1d54')].
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-15T01:47:22.598286+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "cb7e667d73f04ee7b5ec540734b86b25", "pid": 97780}
+{"time": "2026-12-15T01:47:22.598857+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:23.495626+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:23.625883+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-f5e493bda6154f9c903835e3623d1d54/resume 200", "request_id": "c6e68235bc73431b92cb2574330342a6", "pid": 97780}
+{"time": "2026-12-15T01:47:23.626135+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-f5e493bda6154f9c903835e3623d1d54/resume \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 500 Internal Server Error"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-f5e493bda6154f9c903835e3623d1d54/resume 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-f5e493bda6154f9c903835e3623d1d54/resume "HTTP/1.1 200 OK"
+_________________ test_revalidate_before_resume[pending-entry] _________________
+tests/release/test_release_admission.py:89: in test_revalidate_before_resume
+    upload.assert_not_called()
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:216: in assert_not_called
+    return mock.assert_not_called(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:910: in assert_not_called
+    raise AssertionError(msg)
+E   AssertionError: Expected 'upload_and_activate' to not have been called. Called 1 times.
+E   Calls: [call(<bwd.adapters.mock.platform_a.PlatformAMock object at 0x10dfdb7d0>, 'ci-self-healing-local', 'candidate-s8-5ea1cdfb611b4770a103c711e44d4071', PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/tmpzhnfqrlj/checkout/bundle'), '1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248', 'rel-07dd8383bed244d699b9c6f301b9eaf6')].
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:24.627685+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:24.753688+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-07dd8383bed244d699b9c6f301b9eaf6/resume 200", "request_id": "f96b0ef4606641f0bef051c36577876b", "pid": 97780}
+{"time": "2026-12-15T01:47:24.753921+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-07dd8383bed244d699b9c6f301b9eaf6/resume \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 500 Internal Server Error"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-07dd8383bed244d699b9c6f301b9eaf6/resume 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-07dd8383bed244d699b9c6f301b9eaf6/resume "HTTP/1.1 200 OK"
+__________________ test_revalidate_before_resume[pending-s8b] __________________
+tests/release/test_release_admission.py:89: in test_revalidate_before_resume
+    upload.assert_not_called()
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:216: in assert_not_called
+    return mock.assert_not_called(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:910: in assert_not_called
+    raise AssertionError(msg)
+E   AssertionError: Expected 'upload_and_activate' to not have been called. Called 1 times.
+E   Calls: [call(<bwd.adapters.mock.platform_a.PlatformAMock object at 0x10eacb950>, 'ci-self-healing-local', 'candidate-s8-5ea1cdfb611b4770a103c711e44d4071', PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/tmplhryqpsn/checkout/bundle'), '1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248', 'rel-289bb01d3f964e6caf430afb6b1e56ba')].
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:25.641751+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:25.774299+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-289bb01d3f964e6caf430afb6b1e56ba/resume 200", "request_id": "18df7784d0fa415296efc8aec5a93133", "pid": 97780}
+{"time": "2026-12-15T01:47:25.774526+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-289bb01d3f964e6caf430afb6b1e56ba/resume \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 500 Internal Server Error"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-289bb01d3f964e6caf430afb6b1e56ba/resume 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-289bb01d3f964e6caf430afb6b1e56ba/resume "HTTP/1.1 200 OK"
+________________ test_revalidate_before_resume[pending-generic] ________________
+tests/release/test_release_admission.py:89: in test_revalidate_before_resume
+    upload.assert_not_called()
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:216: in assert_not_called
+    return mock.assert_not_called(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:910: in assert_not_called
+    raise AssertionError(msg)
+E   AssertionError: Expected 'upload_and_activate' to not have been called. Called 1 times.
+E   Calls: [call(<bwd.adapters.mock.platform_a.PlatformAMock object at 0x10ef59a30>, 'ci-self-healing-local', 'candidate-s8-5ea1cdfb611b4770a103c711e44d4071', PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/tmpsfc4be98/checkout/bundle'), '1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248', 'rel-cc31e8e5d3734f229e32db7e00e17265')].
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:26.868723+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:26.977331+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-cc31e8e5d3734f229e32db7e00e17265/resume 200", "request_id": "8106b053c5064860ac230a0b0b400f69", "pid": 97780}
+{"time": "2026-12-15T01:47:26.977593+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-cc31e8e5d3734f229e32db7e00e17265/resume \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 500 Internal Server Error"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-cc31e8e5d3734f229e32db7e00e17265/resume 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-cc31e8e5d3734f229e32db7e00e17265/resume "HTTP/1.1 200 OK"
+________________ test_revalidate_before_resume[pending-scoped] _________________
+tests/release/test_release_admission.py:89: in test_revalidate_before_resume
+    upload.assert_not_called()
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:216: in assert_not_called
+    return mock.assert_not_called(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:910: in assert_not_called
+    raise AssertionError(msg)
+E   AssertionError: Expected 'upload_and_activate' to not have been called. Called 1 times.
+E   Calls: [call(<bwd.adapters.mock.platform_a.PlatformAMock object at 0x10e1e3bf0>, 'ci-self-healing-local', 'candidate-s8-5ea1cdfb611b4770a103c711e44d4071', PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/tmp3wuetjox/checkout/bundle'), '1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248', 'rel-d30d9b80a9de42668d26b688ae0e94bc')].
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:27.878548+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:28.005035+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-d30d9b80a9de42668d26b688ae0e94bc/resume 200", "request_id": "709b0c14fa8b4f908cc5eefd8b494eb7", "pid": 97780}
+{"time": "2026-12-15T01:47:28.005341+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-d30d9b80a9de42668d26b688ae0e94bc/resume \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 500 Internal Server Error"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-d30d9b80a9de42668d26b688ae0e94bc/resume 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-d30d9b80a9de42668d26b688ae0e94bc/resume "HTTP/1.1 200 OK"
+________________ test_revalidate_before_resume[pending-pattern] ________________
+tests/release/test_release_admission.py:89: in test_revalidate_before_resume
+    upload.assert_not_called()
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:216: in assert_not_called
+    return mock.assert_not_called(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:910: in assert_not_called
+    raise AssertionError(msg)
+E   AssertionError: Expected 'upload_and_activate' to not have been called. Called 1 times.
+E   Calls: [call(<bwd.adapters.mock.platform_a.PlatformAMock object at 0x10e2087a0>, 'ci-self-healing-local', 'candidate-s8-5ea1cdfb611b4770a103c711e44d4071', PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/tmp_k1snt3h/checkout/bundle'), '1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248', 'rel-e0056d2dcd3541b185a957ad74046897')].
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:28.951276+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:29.049372+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-e0056d2dcd3541b185a957ad74046897/resume 409", "request_id": "327eda69c8764119a2c2e4bfe6430df1", "pid": 97780}
+{"time": "2026-12-15T01:47:29.049601+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-e0056d2dcd3541b185a957ad74046897/resume \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 500 Internal Server Error"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-e0056d2dcd3541b185a957ad74046897/resume 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-e0056d2dcd3541b185a957ad74046897/resume "HTTP/1.1 409 Conflict"
+_______________ test_revalidate_before_resume[kb_switched-suite] _______________
+tests/release/test_release_admission.py:89: in test_revalidate_before_resume
+    upload.assert_not_called()
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:216: in assert_not_called
+    return mock.assert_not_called(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:910: in assert_not_called
+    raise AssertionError(msg)
+E   AssertionError: Expected 'upload_and_activate' to not have been called. Called 1 times.
+E   Calls: [call(<bwd.adapters.mock.platform_a.PlatformAMock object at 0x10e761520>, 'ci-self-healing-local', 'candidate-s8-5ea1cdfb611b4770a103c711e44d4071', PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/tmpr8_fdu45/checkout/bundle'), '1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248', 'rel-61eaac5238764eac9744d12065f20479')].
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:30.253312+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:30.369447+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-61eaac5238764eac9744d12065f20479/resume 200", "request_id": "5d4f758d581345b4b24d93ed90dd1696", "pid": 97780}
+{"time": "2026-12-15T01:47:30.369672+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-61eaac5238764eac9744d12065f20479/resume \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 500 Internal Server Error"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-61eaac5238764eac9744d12065f20479/resume 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-61eaac5238764eac9744d12065f20479/resume "HTTP/1.1 200 OK"
+_______________ test_revalidate_before_resume[kb_switched-entry] _______________
+tests/release/test_release_admission.py:89: in test_revalidate_before_resume
+    upload.assert_not_called()
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:216: in assert_not_called
+    return mock.assert_not_called(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:910: in assert_not_called
+    raise AssertionError(msg)
+E   AssertionError: Expected 'upload_and_activate' to not have been called. Called 1 times.
+E   Calls: [call(<bwd.adapters.mock.platform_a.PlatformAMock object at 0x10e989490>, 'ci-self-healing-local', 'candidate-s8-5ea1cdfb611b4770a103c711e44d4071', PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/tmp4rqnlmz6/checkout/bundle'), '1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248', 'rel-404de04cbc68420391bb08e711e55df1')].
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:31.390683+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:31.505563+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-404de04cbc68420391bb08e711e55df1/resume 200", "request_id": "2ee72d1c80ef4b909656ede5b6c9fc8e", "pid": 97780}
+{"time": "2026-12-15T01:47:31.505819+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-404de04cbc68420391bb08e711e55df1/resume \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 500 Internal Server Error"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-404de04cbc68420391bb08e711e55df1/resume 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-404de04cbc68420391bb08e711e55df1/resume "HTTP/1.1 200 OK"
+________________ test_revalidate_before_resume[kb_switched-s8b] ________________
+tests/release/test_release_admission.py:89: in test_revalidate_before_resume
+    upload.assert_not_called()
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:216: in assert_not_called
+    return mock.assert_not_called(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:910: in assert_not_called
+    raise AssertionError(msg)
+E   AssertionError: Expected 'upload_and_activate' to not have been called. Called 1 times.
+E   Calls: [call(<bwd.adapters.mock.platform_a.PlatformAMock object at 0x10f07edb0>, 'ci-self-healing-local', 'candidate-s8-5ea1cdfb611b4770a103c711e44d4071', PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/tmpd7ychhbl/checkout/bundle'), '1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248', 'rel-46a175a62ecb4e36a9a7391d5c46885d')].
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:32.661249+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:32.778265+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-46a175a62ecb4e36a9a7391d5c46885d/resume 200", "request_id": "528b1b24a219448c94ef4994d150280c", "pid": 97780}
+{"time": "2026-12-15T01:47:32.778488+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-46a175a62ecb4e36a9a7391d5c46885d/resume \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 500 Internal Server Error"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-46a175a62ecb4e36a9a7391d5c46885d/resume 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-46a175a62ecb4e36a9a7391d5c46885d/resume "HTTP/1.1 200 OK"
+______________ test_revalidate_before_resume[kb_switched-generic] ______________
+tests/release/test_release_admission.py:89: in test_revalidate_before_resume
+    upload.assert_not_called()
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:216: in assert_not_called
+    return mock.assert_not_called(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:910: in assert_not_called
+    raise AssertionError(msg)
+E   AssertionError: Expected 'upload_and_activate' to not have been called. Called 1 times.
+E   Calls: [call(<bwd.adapters.mock.platform_a.PlatformAMock object at 0x10de07bc0>, 'ci-self-healing-local', 'candidate-s8-5ea1cdfb611b4770a103c711e44d4071', PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/tmp1hnd3zs_/checkout/bundle'), '1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248', 'rel-7e4f7eadcf3543959d2e2d253f1b8cf3')].
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:33.764445+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:33.892001+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-7e4f7eadcf3543959d2e2d253f1b8cf3/resume 200", "request_id": "2b00dc49f9aa4dbdb346b2a8d8ce4441", "pid": 97780}
+{"time": "2026-12-15T01:47:33.892239+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-7e4f7eadcf3543959d2e2d253f1b8cf3/resume \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 500 Internal Server Error"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-7e4f7eadcf3543959d2e2d253f1b8cf3/resume 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-7e4f7eadcf3543959d2e2d253f1b8cf3/resume "HTTP/1.1 200 OK"
+______________ test_revalidate_before_resume[kb_switched-scoped] _______________
+tests/release/test_release_admission.py:89: in test_revalidate_before_resume
+    upload.assert_not_called()
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:216: in assert_not_called
+    return mock.assert_not_called(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:910: in assert_not_called
+    raise AssertionError(msg)
+E   AssertionError: Expected 'upload_and_activate' to not have been called. Called 1 times.
+E   Calls: [call(<bwd.adapters.mock.platform_a.PlatformAMock object at 0x10e91b590>, 'ci-self-healing-local', 'candidate-s8-5ea1cdfb611b4770a103c711e44d4071', PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/tmp485nwlto/checkout/bundle'), '1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248', 'rel-498888e5f8214d27b70714464a1a5b57')].
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:34.974396+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:35.071758+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-498888e5f8214d27b70714464a1a5b57/resume 200", "request_id": "a3ab2addea0b4fc188f0896951043a1f", "pid": 97780}
+{"time": "2026-12-15T01:47:35.071969+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-498888e5f8214d27b70714464a1a5b57/resume \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 500 Internal Server Error"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-498888e5f8214d27b70714464a1a5b57/resume 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-498888e5f8214d27b70714464a1a5b57/resume "HTTP/1.1 200 OK"
+______________ test_revalidate_before_resume[kb_switched-pattern] ______________
+tests/release/test_release_admission.py:89: in test_revalidate_before_resume
+    upload.assert_not_called()
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:216: in assert_not_called
+    return mock.assert_not_called(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py:910: in assert_not_called
+    raise AssertionError(msg)
+E   AssertionError: Expected 'upload_and_activate' to not have been called. Called 1 times.
+E   Calls: [call(<bwd.adapters.mock.platform_a.PlatformAMock object at 0x10e88c1d0>, 'ci-self-healing-local', 'candidate-s8-5ea1cdfb611b4770a103c711e44d4071', PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/tmp1plg_nic/checkout/bundle'), '1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248', 'rel-21e1f7784eab4727be821294f681f57a')].
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:36.268388+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:36.366086+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-21e1f7784eab4727be821294f681f57a/resume 409", "request_id": "321fb3eae66441538c3cd735a6088bce", "pid": 97780}
+{"time": "2026-12-15T01:47:36.366304+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-21e1f7784eab4727be821294f681f57a/resume \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 500 Internal Server Error"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-21e1f7784eab4727be821294f681f57a/resume 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-21e1f7784eab4727be821294f681f57a/resume "HTTP/1.1 409 Conflict"
+___________________________ test_workbench_preflight ___________________________
+tests/release/test_release_admission.py:125: in test_workbench_preflight
+    assert not result["eligible"] and result["reasons"]
+E   assert (not True)
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:38.089749+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/eligibility 200", "request_id": "f54d04f76a8344c2b9b7d5a63f2bf5a3", "pid": 97780}
+{"time": "2026-12-15T01:47:38.089959+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/eligibility?batch_run_id=release-12 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/releases/eligibility 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/releases/eligibility?batch_run_id=release-12 "HTTP/1.1 200 OK"
+________________ test_conflict_after_activation_has_manual_exit ________________
+tests/release/test_release_admission.py:146: in test_conflict_after_activation_has_manual_exit
+    row = checked(client.post(API, json=body), "notification-paused")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/release_support.py:45: in checked
+    assert response.status_code == 200, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"CONFLICT","message":"Workbench changed while activating","detail":{},"request_id":"4268ac5730ed4127990f88c9f07e530f"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:39.403189+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 409", "request_id": "4268ac5730ed4127990f88c9f07e530f", "pid": 97780}
+{"time": "2026-12-15T01:47:39.403453+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 409 Conflict"
+______________________ test_scope_wiki_release_and_audit _______________________
+tests/release/test_release_scope.py:65: in test_scope_wiki_release_and_audit
+    assert all(value not in json.dumps(beta) for value in hidden)
+E   assert False
+E    +  where False = all(<generator object test_scope_wiki_release_and_audit.<locals>.<genexpr> at 0x10ea08120>)
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:41.478915+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "4694a937c4db431bba47b72ff5535e00", "pid": 97780}
+{"time": "2026-12-15T01:47:41.479173+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:41.494156+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases 200", "request_id": "1605aade1c4148ca9725b0e28c4f6f67", "pid": 97780}
+{"time": "2026-12-15T01:47:41.494288+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:41.500659+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/rel-cc0d8b0c78d14c71857d3574aee42a09 200", "request_id": "acb53ab30b934bbe8a5009687c9fc5d9", "pid": 97780}
+{"time": "2026-12-15T01:47:41.500764+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/rel-cc0d8b0c78d14c71857d3574aee42a09 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:41.507182+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases 200", "request_id": "4b954a010aa84bc8969ad3777b99cf9b", "pid": 97780}
+{"time": "2026-12-15T01:47:41.507284+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:41.513307+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/rel-cc0d8b0c78d14c71857d3574aee42a09 200", "request_id": "327aebaad34644e4933ee8068b6484b8", "pid": 97780}
+{"time": "2026-12-15T01:47:41.513397+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/rel-cc0d8b0c78d14c71857d3574aee42a09 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/releases/rel-cc0d8b0c78d14c71857d3574aee42a09 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/releases/rel-cc0d8b0c78d14c71857d3574aee42a09 "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/releases/rel-cc0d8b0c78d14c71857d3574aee42a09 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/releases/rel-cc0d8b0c78d14c71857d3574aee42a09 "HTTP/1.1 200 OK"
+____________________ test_project_restricted_node_and_audit ____________________
+tests/release/test_release_scope.py:110: in test_project_restricted_node_and_audit
+    assert value not in json.dumps(limited)
+E   assert 'bwd-kb-alpha:CASE-0005' not in '{"release_i....033500Z"}]}'
+E     
+E     'bwd-kb-alpha:CASE-0005' is contained here:
+E       {"release_id": "rel-ef691447af9e4314b285f72313761f34", "release_kind": "kb_emergency_disable", "skill_id": null, "batch_run_id": null, "status": "completed", "pending_operation": null, "proposal_ids": [], "created_at": "2026-12-15T01:47:43.453360Z", "created_by": "reviewer", "activated_at": "2026-12-15T01:47:44.026341Z", "completed_at": "2026-12-15T01:47:44.026341Z", "expected_old_snapshot_id": "kb-602fcc56ec588167f6d42840f59df5a0b7337f1f69fb51c22417efb11fbcf19c", "expected_old_skill_version": null, "target_skill_version": null, ...
+E     
+E     ...Full output truncated, use '-vv' to show
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:43.059892+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "0c7f4e49081443258eccd185edd4651b", "pid": 97780}
+{"time": "2026-12-15T01:47:43.060157+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:44.035057+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "44ce68a621d14f8bad9d30aa92c4ddcf", "pid": 97780}
+{"time": "2026-12-15T01:47:44.035366+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:44.047976+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases 200", "request_id": "4a00c3bc00334ba2a7756dd7ff0486da", "pid": 97780}
+{"time": "2026-12-15T01:47:44.048120+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:44.053791+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/rel-ef691447af9e4314b285f72313761f34 200", "request_id": "82671b5fc5554a39a8a398c51e8f864c", "pid": 97780}
+{"time": "2026-12-15T01:47:44.053936+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/rel-ef691447af9e4314b285f72313761f34 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:44.060895+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases 200", "request_id": "0bd930cf0e064806824f2712e997e968", "pid": 97780}
+{"time": "2026-12-15T01:47:44.061014+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:44.065851+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/rel-ef691447af9e4314b285f72313761f34 200", "request_id": "9aeafd6bf78f4913a2c2e4b7de242ad0", "pid": 97780}
+{"time": "2026-12-15T01:47:44.065937+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/rel-ef691447af9e4314b285f72313761f34 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/releases/rel-ef691447af9e4314b285f72313761f34 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/releases/rel-ef691447af9e4314b285f72313761f34 "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/releases/rel-ef691447af9e4314b285f72313761f34 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/releases/rel-ef691447af9e4314b285f72313761f34 "HTTP/1.1 200 OK"
+______________ test_wiki_approval_never_covers_another_file[beta] ______________
+tests/release/test_release_scope.py:128: in test_wiki_approval_never_covers_another_file
+    assert response.status_code == 409
+E   assert 200 == 409
+E    +  where 200 = <Response [200 OK]>.status_code
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:45.660188+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "c878617a911b469e86ef95dbedc8d2db", "pid": 97780}
+{"time": "2026-12-15T01:47:45.660483+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:46.324786+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "3de5dc13dcb34bff8e1ab9c83f8a70bc", "pid": 97780}
+{"time": "2026-12-15T01:47:46.325030+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+_____________ test_wiki_approval_never_covers_another_file[alpha] ______________
+tests/release/test_release_scope.py:128: in test_wiki_approval_never_covers_another_file
+    assert response.status_code == 409
+E   assert 200 == 409
+E    +  where 200 = <Response [200 OK]>.status_code
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:47.867929+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "614f23d6ee7143bda271e278c3b7fb6f", "pid": 97780}
+{"time": "2026-12-15T01:47:47.868192+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:48.477609+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "7d62d5a196a746238e5f13fde126e703", "pid": 97780}
+{"time": "2026-12-15T01:47:48.477844+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+_____________ test_wiki_approval_never_covers_another_file[shared] _____________
+tests/release/test_release_scope.py:128: in test_wiki_approval_never_covers_another_file
+    assert response.status_code == 409
+E   assert 200 == 409
+E    +  where 200 = <Response [200 OK]>.status_code
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:49.936754+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "6b65cf6ec8fc411191496e496c393f44", "pid": 97780}
+{"time": "2026-12-15T01:47:49.936993+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:50.559576+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "ee8c4889957c40378cbf6882a5fe2807", "pid": 97780}
+{"time": "2026-12-15T01:47:50.559821+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+____________ test_wiki_approval_never_covers_another_file[initial] _____________
+tests/release/test_release_scope.py:128: in test_wiki_approval_never_covers_another_file
+    assert response.status_code == 409
+E   assert 200 == 409
+E    +  where 200 = <Response [200 OK]>.status_code
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:52.579772+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "d8d78af909404fc9b2905d12223ddbeb", "pid": 97780}
+{"time": "2026-12-15T01:47:52.580044+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+_________________ test_disable_searchable_needs_review[access] _________________
+tests/release/test_release_scope.py:182: in test_disable_searchable_needs_review
+    row = checked(response, "needs-review-" + extra)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/release_support.py:45: in checked
+    assert response.status_code == 200, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"CONFLICT","message":"Only ai_access=false or status=deprecated is permitted","detail":{"release_id":"rel-65d4dcf467c74bba9e855788f41735c3"},"request_id":"f990311412ed4341a49184027b3fbefb"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:57.024317+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "5415e4b0da324b42969ee4cd63860e5d", "pid": 97780}
+{"time": "2026-12-15T01:47:57.024577+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:47:57.919215+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 409", "request_id": "f990311412ed4341a49184027b3fbefb", "pid": 97780}
+{"time": "2026-12-15T01:47:57.919460+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 409 Conflict"
+_______________ test_disable_searchable_needs_review[deprecated] _______________
+tests/release/test_release_scope.py:182: in test_disable_searchable_needs_review
+    row = checked(response, "needs-review-" + extra)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/release_support.py:45: in checked
+    assert response.status_code == 200, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"code":"CONFLICT","message":"Only ai_access=false or status=deprecated is permitted","detail":{"release_id":"rel-c777da10396e46d19bf8a5b56615aa9b"},"request_id":"e3d53d2a25db453c8ac81b3585b52b2b"}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T01:47:59.496964+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "a91c882f20fa4baeb828cb5ea054b0a0", "pid": 97780}
+{"time": "2026-12-15T01:47:59.497330+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 97780}
+{"time": "2026-12-15T01:48:00.379368+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 409", "request_id": "e3d53d2a25db453c8ac81b3585b52b2b", "pid": 97780}
+{"time": "2026-12-15T01:48:00.379608+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 97780}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 409 Conflict"
+=========================== short test summary info ============================
+FAILED tests/release/test_release_admission.py::test_revalidate_before_resume[pending-suite]
+FAILED tests/release/test_release_admission.py::test_revalidate_before_resume[pending-entry]
+FAILED tests/release/test_release_admission.py::test_revalidate_before_resume[pending-s8b]
+FAILED tests/release/test_release_admission.py::test_revalidate_before_resume[pending-generic]
+FAILED tests/release/test_release_admission.py::test_revalidate_before_resume[pending-scoped]
+FAILED tests/release/test_release_admission.py::test_revalidate_before_resume[pending-pattern]
+FAILED tests/release/test_release_admission.py::test_revalidate_before_resume[kb_switched-suite]
+FAILED tests/release/test_release_admission.py::test_revalidate_before_resume[kb_switched-entry]
+FAILED tests/release/test_release_admission.py::test_revalidate_before_resume[kb_switched-s8b]
+FAILED tests/release/test_release_admission.py::test_revalidate_before_resume[kb_switched-generic]
+FAILED tests/release/test_release_admission.py::test_revalidate_before_resume[kb_switched-scoped]
+FAILED tests/release/test_release_admission.py::test_revalidate_before_resume[kb_switched-pattern]
+FAILED tests/release/test_release_admission.py::test_workbench_preflight - as...
+FAILED tests/release/test_release_admission.py::test_conflict_after_activation_has_manual_exit
+FAILED tests/release/test_release_scope.py::test_scope_wiki_release_and_audit
+FAILED tests/release/test_release_scope.py::test_project_restricted_node_and_audit
+FAILED tests/release/test_release_scope.py::test_wiki_approval_never_covers_another_file[beta]
+FAILED tests/release/test_release_scope.py::test_wiki_approval_never_covers_another_file[alpha]
+FAILED tests/release/test_release_scope.py::test_wiki_approval_never_covers_another_file[shared]
+FAILED tests/release/test_release_scope.py::test_wiki_approval_never_covers_another_file[initial]
+FAILED tests/release/test_release_scope.py::test_disable_searchable_needs_review[access]
+FAILED tests/release/test_release_scope.py::test_disable_searchable_needs_review[deprecated]
+=================== 22 failed, 6 passed in 69.19s (0:01:09) ====================
+make: *** [test] Error 1

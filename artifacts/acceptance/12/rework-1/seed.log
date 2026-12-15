@@ -1,0 +1,66 @@
+Expanded red run teardown recovered both temporary databases. Remaining 0
+$ make db-upgrade
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked alembic upgrade head
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked alembic current
+0002_multi_skill_and_tiered_eval (head)
+$ make seed
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-81a7f636ea2d45f18d55d89df916ace7 candidate-s8-81a7f636ea2d45f18d55d89df916ace7; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+{"time": "2026-12-15T02:03:09.484875+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/active 200", "request_id": "ee8fe99dd66a46e39400ea7cbf57e6c9", "pid": 96144}
+{"time": "2026-12-15T02:03:09.485024+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/active \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 96144}
+{"time": "2026-12-15T02:03:09.821109+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/eligibility 200", "request_id": "e3b5e417fc4c4f0a99927d3fc2ed63b0", "pid": 96144}
+{"time": "2026-12-15T02:03:09.821337+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/eligibility?batch_run_id=demo-gate-11b \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 96144}
+{"time": "2026-12-15T02:03:09.839062+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/rel-002/live-observation 200", "request_id": "e857a65774e548e7bd286c16ed154e56", "pid": 96144}
+{"time": "2026-12-15T02:03:09.839186+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/rel-002/live-observation \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 96144}
+{"time": "2026-12-15T02:03:09.848814+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/dev/mock-faults 200", "request_id": "4c02917be126417bbaea3132e1afde2e", "pid": 96144}
+{"time": "2026-12-15T02:03:09.848923+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/dev/mock-faults \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 96144}
+$ make seed
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-81a7f636ea2d45f18d55d89df916ace7 candidate-s8-81a7f636ea2d45f18d55d89df916ace7; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+{"time": "2026-12-15T02:03:16.833882+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/active 200", "request_id": "52c5ffbf6b46429980e93bdcd1cb62de", "pid": 96144}
+{"time": "2026-12-15T02:03:16.834077+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/active \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 96144}
+{"time": "2026-12-15T02:03:17.165582+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/eligibility 200", "request_id": "c7361bbd966d4d7bb7fd300ce1109bd3", "pid": 96144}
+{"time": "2026-12-15T02:03:17.165808+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/eligibility?batch_run_id=demo-gate-11b \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 96144}
+{"time": "2026-12-15T02:03:17.180295+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/rel-002/live-observation 200", "request_id": "e6dc60e9d6b24bbdaea71962143d48b7", "pid": 96144}
+{"time": "2026-12-15T02:03:17.180434+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/rel-002/live-observation \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 96144}
+{"time": "2026-12-15T02:03:17.190029+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/dev/mock-faults 200", "request_id": "37b160fb84634829b4a4bb2dc3ccbe54", "pid": 96144}
+{"time": "2026-12-15T02:03:17.190142+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/dev/mock-faults \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 96144}
+{"time": "2026-12-15T02:03:17.239904+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/dev/mock-faults 200", "request_id": "b534e1d14650447c8249aa885b10c0a9", "pid": 96144}
+{"time": "2026-12-15T02:03:17.240021+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/dev/mock-faults \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 96144}
+{"time": "2026-12-15T02:03:18.755239+00:00", "level": "ERROR", "logger": "bwd.domains.release._internal.records", "message": "manual_confirm_paused: Platform A response lost and activation unresolved (activate)", "request_id": "fde72b27802c4805b4451690fab7bf59", "pid": 96144, "snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8", "release_id": "rel-c4714e2bbf244eb383fec0267f300187"}
+{"time": "2026-12-15T02:03:18.762791+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "fde72b27802c4805b4451690fab7bf59", "pid": 96144}
+{"time": "2026-12-15T02:03:18.762963+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 96144}
+$ make demo-reset
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py --check-config
+/Applications/Xcode.app/Contents/Developer/usr/bin/make up
+sh scripts/prepare_minio.sh docker compose
+docker compose up -d --wait pg redis minio
+ Container bwd-minio-1 Running 
+ Container bwd-pg-1 Running 
+ Container bwd-redis-1 Running 
+ Container bwd-minio-1 Waiting 
+ Container bwd-pg-1 Waiting 
+ Container bwd-redis-1 Waiting 
+ Container bwd-pg-1 Healthy 
+ Container bwd-redis-1 Healthy 
+ Container bwd-minio-1 Healthy 
+docker compose run --rm --no-deps minio-init
+ Container bwd-minio-init-run-8aa43cb39768 Creating 
+ Container bwd-minio-init-run-8aa43cb39768 Created 
+Added `bwd` successfully.
+Bucket created successfully `bwd/bwd-test-12acfa7b7ef24596aec7e195b235a8d8`.
+/Applications/Xcode.app/Contents/Developer/usr/bin/make db-upgrade
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked alembic upgrade head
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked alembic current
+0002_multi_skill_and_tiered_eval (head)
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py --reset
+Reset OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-81a7f636ea2d45f18d55d89df916ace7 candidate-s8-81a7f636ea2d45f18d55d89df916ace7; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+{"time": "2026-12-15T02:03:36.459529+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/active 200", "request_id": "4e5dd2b303ca4c1fa263adc5ae7b183d", "pid": 96144}
+{"time": "2026-12-15T02:03:36.459689+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/active \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 96144}
+{"time": "2026-12-15T02:03:36.835294+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/eligibility 200", "request_id": "9a012a867f6f451db81fe7a618bb8334", "pid": 96144}
+{"time": "2026-12-15T02:03:36.835518+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/eligibility?batch_run_id=demo-gate-11b \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 96144}
+{"time": "2026-12-15T02:03:36.853553+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/rel-002/live-observation 200", "request_id": "9f60573aac784e1580ce1ce04348198c", "pid": 96144}
+{"time": "2026-12-15T02:03:36.853681+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/rel-002/live-observation \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 96144}
+{"time": "2026-12-15T02:03:36.863746+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/dev/mock-faults 200", "request_id": "9ab9c5044471480fb5a73e2f599f7cc8", "pid": 96144}
+{"time": "2026-12-15T02:03:36.863862+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/dev/mock-faults \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 96144}
+Verified equal seed/reseed/reset; isolated database and bucket removed.

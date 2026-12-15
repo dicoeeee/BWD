@@ -1,0 +1,6 @@
+backend/src/bwd/domains/release/_internal/policy.py
+backend/src/bwd/domains/release/_internal/records.py
+backend/tests/affected/rules.py
+backend/tests/release/test_release_lock_order.py
+tasks/12-release-orchestrator-and-live-observation.md
+tasks/STATUS.md

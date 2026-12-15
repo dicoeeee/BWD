@@ -1,0 +1,21 @@
+cd backend && uv run --locked pytest -q -vv --tb=short tests/release/test_release_scope.py::test_pending_wiki_approval_withdrawn tests/release/test_release_scope.py::test_scope_rollback_audit tests/release/test_release_scope.py::test_disable_searchable_needs_review tests/release/test_release_admission.py::test_actual_pattern_conflict_after_platform_accepts tests/release/test_release_admission.py::test_release_detail_respects_workbench_scope
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 10 items
+
+tests/release/test_release_scope.py::test_pending_wiki_approval_withdrawn PASSED [ 10%]
+tests/release/test_release_scope.py::test_scope_rollback_audit PASSED    [ 20%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[access] PASSED [ 30%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[deprecated] PASSED [ 40%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[body] PASSED [ 50%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[links] PASSED [ 60%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[vocab] PASSED [ 70%]
+tests/release/test_release_scope.py::test_disable_searchable_needs_review[promote] PASSED [ 80%]
+tests/release/test_release_admission.py::test_actual_pattern_conflict_after_platform_accepts PASSED [ 90%]
+tests/release/test_release_admission.py::test_release_detail_respects_workbench_scope PASSED [100%]
+
+============================= 10 passed in 50.31s ==============================

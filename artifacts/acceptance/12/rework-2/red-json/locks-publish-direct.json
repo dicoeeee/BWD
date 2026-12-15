@@ -1,0 +1,16 @@
+{
+  "calls": [
+    {
+      "method": "get_active_version",
+      "locks": [
+        {
+          "pid": 599784,
+          "name": "bwd:workbench",
+          "granted": true,
+          "blocked_by": []
+        }
+      ]
+    }
+  ],
+  "remaining_locks": []
+}

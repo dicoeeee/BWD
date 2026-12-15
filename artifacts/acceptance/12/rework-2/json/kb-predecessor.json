@@ -1,0 +1,91 @@
+{
+  "method": "POST",
+  "url": "http://testserver/api/v1/releases/rel-812e62352a584907a4b957184eb3e556/rollback",
+  "request": null,
+  "response": {
+    "release_id": "rel-9cd561a0d63f41a09f57c43ee7eca9ec",
+    "release_kind": "rollback",
+    "skill_id": null,
+    "batch_run_id": null,
+    "status": "completed",
+    "pending_operation": null,
+    "proposal_ids": [],
+    "created_at": "2026-12-15T02:48:00.700895Z",
+    "created_by": "reviewer",
+    "activated_at": "2026-12-15T02:48:00.725961Z",
+    "completed_at": "2026-12-15T02:48:00.725961Z",
+    "expected_old_snapshot_id": "kb-bf0e15234c4a9d587b24787248def68a06548c18ab943e33ea576c53b6d3e1c8",
+    "expected_old_skill_version": null,
+    "target_skill_version": null,
+    "target_generic_skill_sha256": null,
+    "target_enterprise_bundle_sha256": null,
+    "target_snapshot_id": "kb-5b092bb8c3d223bf51a7d18273a79c388e9e34ca416094fa312ebcb5f4602a1f",
+    "precondition_receipt_json": {
+      "pre": {
+        "snapshot_id": "kb-bf0e15234c4a9d587b24787248def68a06548c18ab943e33ea576c53b6d3e1c8",
+        "skill_version": null,
+        "enterprise_bundle_sha256": null
+      },
+      "post": {
+        "snapshot_id": "kb-5b092bb8c3d223bf51a7d18273a79c388e9e34ca416094fa312ebcb5f4602a1f",
+        "skill_version": null,
+        "enterprise_bundle_sha256": null
+      },
+      "kb_changed": true,
+      "target_refs": null,
+      "kb_preserved": false,
+      "previous_refs": null,
+      "platform_a_name": null,
+      "reverted_release_id": "rel-812e62352a584907a4b957184eb3e556"
+    },
+    "kb_switch_receipt": {
+      "previous": "kb-bf0e15234c4a9d587b24787248def68a06548c18ab943e33ea576c53b6d3e1c8",
+      "target": "kb-5b092bb8c3d223bf51a7d18273a79c388e9e34ca416094fa312ebcb5f4602a1f",
+      "switched_at": "2026-12-15T02:48:00.724467+00:00"
+    },
+    "platform_a_receipt": null,
+    "is_kb_only": true,
+    "manual_confirm_reason": null,
+    "manual_decision_by": null,
+    "manual_decision_action": null,
+    "manual_decision_at": null,
+    "rolled_back_to_release_id": "kb-via-standard",
+    "audit_events": [
+      {
+        "event_id": 7,
+        "event_type": "lock_acquired",
+        "detail_json": {
+          "operation": "rollback"
+        },
+        "created_at": "2026-12-15T02:48:00.717074Z"
+      },
+      {
+        "event_id": 8,
+        "event_type": "rollback_started",
+        "detail_json": {
+          "kb_preserved": false,
+          "reverted_release_id": "rel-812e62352a584907a4b957184eb3e556"
+        },
+        "created_at": "2026-12-15T02:48:00.718382Z"
+      },
+      {
+        "event_id": 9,
+        "event_type": "kb_switched",
+        "detail_json": {
+          "target": "kb-5b092bb8c3d223bf51a7d18273a79c388e9e34ca416094fa312ebcb5f4602a1f",
+          "previous": "kb-bf0e15234c4a9d587b24787248def68a06548c18ab943e33ea576c53b6d3e1c8",
+          "switched_at": "2026-12-15T02:48:00.724467+00:00"
+        },
+        "created_at": "2026-12-15T02:48:00.724476Z"
+      },
+      {
+        "event_id": 10,
+        "event_type": "completed",
+        "detail_json": {
+          "kb_preserved": false
+        },
+        "created_at": "2026-12-15T02:48:00.725967Z"
+      }
+    ]
+  }
+}

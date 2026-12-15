@@ -1,0 +1,10 @@
+{
+  "time": "2026-12-15T02:03:18.755239+00:00",
+  "level": "ERROR",
+  "logger": "bwd.domains.release._internal.records",
+  "message": "manual_confirm_paused: Platform A response lost and activation unresolved (activate)",
+  "request_id": "fde72b27802c4805b4451690fab7bf59",
+  "pid": 96144,
+  "snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8",
+  "release_id": "rel-c4714e2bbf244eb383fec0267f300187"
+}

@@ -1,0 +1,183 @@
+{
+  "alpha": {
+    "release_id": "rel-e145dbf84b8d4d28985ab69e7709d474",
+    "release_kind": "kb_cold_start",
+    "skill_id": null,
+    "batch_run_id": null,
+    "status": "completed",
+    "pending_operation": null,
+    "proposal_ids": [],
+    "created_at": "2026-12-15T02:51:46.679350Z",
+    "created_by": "reviewer",
+    "activated_at": "2026-12-15T02:51:47.513692Z",
+    "completed_at": "2026-12-15T02:51:47.513692Z",
+    "expected_old_snapshot_id": null,
+    "expected_old_skill_version": null,
+    "target_skill_version": null,
+    "target_generic_skill_sha256": null,
+    "target_enterprise_bundle_sha256": null,
+    "target_snapshot_id": "kb-eacb8a1d01d43b5d0032b33ca00e322bc2acd7352d633961da63b85da710c741",
+    "precondition_receipt_json": {
+      "pre": {
+        "snapshot_id": null,
+        "skill_version": null,
+        "enterprise_bundle_sha256": null
+      },
+      "post": {
+        "snapshot_id": "kb-eacb8a1d01d43b5d0032b33ca00e322bc2acd7352d633961da63b85da710c741",
+        "skill_version": null,
+        "enterprise_bundle_sha256": null
+      },
+      "files": [
+        {
+          "commit": "586ea3cca142d16f7053758f7c9d933635527b11",
+          "repo_id": "bwd-kb-alpha",
+          "blob_sha": "3fc8ff5b384dc44eb2abbc5be7b330cbf8a9381f",
+          "file_path": "knowledge/wiki/KNW-WIKI-6ac83dea0e7752346f52.md"
+        }
+      ],
+      "git_ci": {
+        "snapshot_id": "kb-eacb8a1d01d43b5d0032b33ca00e322bc2acd7352d633961da63b85da710c741",
+        "repo_commits": {
+          "bwd-kb-alpha": {
+            "commit_sha": "586ea3cca142d16f7053758f7c9d933635527b11",
+            "indexer_version": "v1-stub512"
+          },
+          "bwd-kb-shared": {
+            "commit_sha": "7067dc3318be5e9a671bfa92cd166316b84ddb48",
+            "indexer_version": "v1-stub512"
+          }
+        }
+      },
+      "kb_changed": true,
+      "wiki_batch_id": "226943d475eb42568b7c35743589e488"
+    },
+    "kb_switch_receipt": {
+      "target": "kb-eacb8a1d01d43b5d0032b33ca00e322bc2acd7352d633961da63b85da710c741",
+      "previous": null,
+      "switched_at": "2026-12-15T02:51:47.511847+00:00"
+    },
+    "platform_a_receipt": null,
+    "is_kb_only": true,
+    "manual_confirm_reason": null,
+    "manual_decision_by": null,
+    "manual_decision_action": null,
+    "manual_decision_at": null,
+    "rolled_back_to_release_id": null,
+    "audit_events": [
+      {
+        "event_id": 1,
+        "event_type": "lock_acquired",
+        "detail_json": {
+          "operation": "activate"
+        },
+        "created_at": "2026-12-15T02:51:46.697606Z"
+      },
+      {
+        "event_id": 2,
+        "event_type": "kb_switched",
+        "detail_json": {
+          "target": "kb-eacb8a1d01d43b5d0032b33ca00e322bc2acd7352d633961da63b85da710c741",
+          "previous": null,
+          "switched_at": "2026-12-15T02:51:47.511847+00:00"
+        },
+        "created_at": "2026-12-15T02:51:47.511876Z"
+      },
+      {
+        "event_id": 3,
+        "event_type": "completed",
+        "detail_json": {
+          "kb_preserved": false
+        },
+        "created_at": "2026-12-15T02:51:47.513701Z"
+      },
+      {
+        "event_id": 4,
+        "event_type": "completed",
+        "detail_json": {
+          "nested": {
+            "files": [
+              {
+                "commit": "586ea3cca142d16f7053758f7c9d933635527b11",
+                "repo_id": "bwd-kb-alpha",
+                "blob_sha": "3fc8ff5b384dc44eb2abbc5be7b330cbf8a9381f",
+                "file_path": "knowledge/wiki/KNW-WIKI-6ac83dea0e7752346f52.md"
+              }
+            ],
+            "git_ci": {
+              "snapshot_id": "kb-eacb8a1d01d43b5d0032b33ca00e322bc2acd7352d633961da63b85da710c741",
+              "repo_commits": {
+                "bwd-kb-alpha": {
+                  "commit_sha": "586ea3cca142d16f7053758f7c9d933635527b11",
+                  "indexer_version": "v1-stub512"
+                },
+                "bwd-kb-shared": {
+                  "commit_sha": "7067dc3318be5e9a671bfa92cd166316b84ddb48",
+                  "indexer_version": "v1-stub512"
+                }
+              }
+            },
+            "wiki_batch_id": "226943d475eb42568b7c35743589e488"
+          }
+        },
+        "created_at": "2026-12-15T02:51:47.510385Z"
+      }
+    ]
+  },
+  "beta": {
+    "release_id": "rel-e145dbf84b8d4d28985ab69e7709d474",
+    "release_kind": "kb_cold_start",
+    "skill_id": null,
+    "batch_run_id": null,
+    "status": "completed",
+    "pending_operation": null,
+    "proposal_ids": [],
+    "created_at": "2026-12-15T02:51:46.679350Z",
+    "created_by": "reviewer",
+    "activated_at": "2026-12-15T02:51:47.513692Z",
+    "completed_at": "2026-12-15T02:51:47.513692Z",
+    "expected_old_snapshot_id": null,
+    "expected_old_skill_version": null,
+    "target_skill_version": null,
+    "target_generic_skill_sha256": null,
+    "target_enterprise_bundle_sha256": null,
+    "target_snapshot_id": "kb-eacb8a1d01d43b5d0032b33ca00e322bc2acd7352d633961da63b85da710c741",
+    "precondition_receipt_json": {
+      "kb_changed": true
+    },
+    "kb_switch_receipt": null,
+    "platform_a_receipt": null,
+    "is_kb_only": true,
+    "manual_confirm_reason": null,
+    "manual_decision_by": null,
+    "manual_decision_action": null,
+    "manual_decision_at": null,
+    "rolled_back_to_release_id": null,
+    "audit_events": [
+      {
+        "event_id": 1,
+        "event_type": "lock_acquired",
+        "detail_json": {},
+        "created_at": "2026-12-15T02:51:46.697606Z"
+      },
+      {
+        "event_id": 2,
+        "event_type": "kb_switched",
+        "detail_json": {},
+        "created_at": "2026-12-15T02:51:47.511876Z"
+      },
+      {
+        "event_id": 3,
+        "event_type": "completed",
+        "detail_json": {},
+        "created_at": "2026-12-15T02:51:47.513701Z"
+      },
+      {
+        "event_id": 4,
+        "event_type": "completed",
+        "detail_json": {},
+        "created_at": "2026-12-15T02:51:47.510385Z"
+      }
+    ]
+  }
+}
