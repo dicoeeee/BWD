@@ -1,0 +1,35 @@
+# 工单 12 第 3 轮，仓库根目录 main@e1f263a。测试使用 Makefile 的 uv run --locked。
+git -c core.quotepath=false status --short --branch
+git rev-parse HEAD
+docker --context colima-bwd-ticket-01 compose ps
+unset PYTEST_ARGS PYTEST_ADDOPTS PYTEST_PLUGINS PYTHONWARNINGS
+base=.local_runtime/12/rework-3
+mkdir -p "$base/red-json" "$base/green-json" "$base/json"
+# 先添加回归，生产代码仍为 e1f263a。make exit 2，pytest 15 failed、1 passed。
+BWD_RELEASE_EVIDENCE="$PWD/$base/red-json" make test PYTEST_ARGS="-vv --tb=short tests/release/test_release_admission.py tests/release/test_recovery.py tests/release/test_observation.py -k 'repository_drift or busy_before_platform_call or committed_switch_timeline'" > "$base/red.log" 2>&1
+# 首轮修复，同组定向回归
+BWD_RELEASE_EVIDENCE="$PWD/$base/green-json" make test PYTEST_ARGS="-vv --tb=short tests/release/test_release_admission.py tests/release/test_recovery.py tests/release/test_observation.py -k 'repository_drift or busy_before_platform_call or committed_switch_timeline'" > "$base/green.log" 2>&1
+# 补充仅发 Skill 的上传中断及未实际切换就补偿的对照测试，合并查询审计回执。
+BWD_RELEASE_EVIDENCE="$PWD/$base/json" make test PYTEST_ARGS="-vv --tb=short tests/integration/test_anti_04.py tests/release tests/contracts/test_health.py tests/contracts/test_platform_a.py tests/affected/test_release_mapping.py" > "$base/targeted.log" 2>&1
+# 专项运行期间修正 mypy 发现的可空时间局部变量类型标注，无执行逻辑变化。
+make arch-check > "$base/arch-check.log" 2>&1
+cp "$base/arch-check.log" "$base/arch-initial.log"
+# 显式标注 switched 为 datetime | None
+make arch-check > "$base/arch-check.log" 2>&1
+shasum -a 256 contracts/api/openapi.json web/src/api/schema.d.ts
+make openapi
+shasum -a 256 contracts/api/openapi.json web/src/api/schema.d.ts
+git diff --exit-code e1f263a -- contracts/api/openapi.json web/src/api/schema.d.ts
+git diff --name-only e1f263a -- backend | xargs shasum -a256 > "$base/backend.sha256"
+python3 "$base/verify_inputs.py" > "$base/pre-parallel.log"
+backend/.venv/bin/python "$base/verify_receipts.py" > "$base/receipts.log"
+# 本轮最终全量只运行一次
+unset PYTEST_ARGS PYTEST_ADDOPTS PYTEST_PLUGINS PYTHONWARNINGS
+{ /usr/bin/time -p make test-parallel; } > "$base/test.log" 2>&1
+python3 "$base/reconcile.py" .local_runtime/parallel/run-bx9wpogg > "$base/parallel-summary.log"
+# 更新任务记录并复核
+python3 "$base/verify_inputs.py" > "$base/input-check.log"
+git diff --check
+git diff --exit-code e1f263a -- contracts/db backend/src/bwd/kernel/models backend/alembic backend/src/bwd/ports/platform_a.py
+git diff --exit-code 5a1df2d -- contracts/db backend/src/bwd/kernel/models backend/alembic backend/src/bwd/ports/platform_a.py
+(cd artifacts/acceptance/12/rework-3 && shasum -a 256 -c SHA256SUMS)

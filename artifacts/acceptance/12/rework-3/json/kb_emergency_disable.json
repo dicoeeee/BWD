@@ -1,0 +1,116 @@
+{
+  "method": "POST",
+  "url": "http://testserver/api/v1/releases",
+  "request": {
+    "release_kind": "kb_emergency_disable",
+    "disabled_nodes": [
+      "bwd-kb-alpha:PIT-0001"
+    ],
+    "target_snapshot_id": "kb-41f94675f0496f6e24b51a88661dfb60183a1ec875ba7a21b2febaa067d67c67",
+    "expected_old_snapshot_id": "kb-c48f43ad00721e85bd361c35dee1f81d923330c7f4699e33b0de7ac03e0dc1f2"
+  },
+  "response": {
+    "release_id": "rel-758a2cd05dd941d68c48f782b968e607",
+    "release_kind": "kb_emergency_disable",
+    "skill_id": null,
+    "batch_run_id": null,
+    "status": "completed",
+    "pending_operation": null,
+    "proposal_ids": [],
+    "created_at": "2026-12-15T11:40:39.099565Z",
+    "created_by": "reviewer",
+    "activated_at": "2026-12-15T11:40:39.746048Z",
+    "completed_at": "2026-12-15T11:40:39.746048Z",
+    "expected_old_snapshot_id": "kb-c48f43ad00721e85bd361c35dee1f81d923330c7f4699e33b0de7ac03e0dc1f2",
+    "expected_old_skill_version": null,
+    "target_skill_version": null,
+    "target_generic_skill_sha256": null,
+    "target_enterprise_bundle_sha256": null,
+    "target_snapshot_id": "kb-41f94675f0496f6e24b51a88661dfb60183a1ec875ba7a21b2febaa067d67c67",
+    "precondition_receipt_json": {
+      "pre": {
+        "snapshot_id": "kb-c48f43ad00721e85bd361c35dee1f81d923330c7f4699e33b0de7ac03e0dc1f2",
+        "skill_version": null,
+        "enterprise_bundle_sha256": null
+      },
+      "post": {
+        "snapshot_id": "kb-41f94675f0496f6e24b51a88661dfb60183a1ec875ba7a21b2febaa067d67c67",
+        "skill_version": null,
+        "enterprise_bundle_sha256": null
+      },
+      "smoke": {
+        "tools": [
+          "ls",
+          "grep",
+          "search",
+          "read",
+          "graph"
+        ],
+        "run_id": "disable-1dd57e7cfb204c9d8686309017ca9474",
+        "elapsed_ms": 117,
+        "snapshot_id": "kb-41f94675f0496f6e24b51a88661dfb60183a1ec875ba7a21b2febaa067d67c67",
+        "disabled_nodes": [
+          "bwd-kb-alpha:PIT-0001"
+        ]
+      },
+      "git_ci": {
+        "snapshot_id": "kb-41f94675f0496f6e24b51a88661dfb60183a1ec875ba7a21b2febaa067d67c67",
+        "repo_commits": {
+          "bwd-kb-beta": {
+            "commit_sha": "6cbc6170552381126c8c42261141c4eb5172d515",
+            "indexer_version": "v1-stub512"
+          },
+          "bwd-kb-alpha": {
+            "commit_sha": "fbfe7acea51f02d3cfb991045ffcff8a40e5ebf1",
+            "indexer_version": "v1-stub512"
+          },
+          "bwd-kb-shared": {
+            "commit_sha": "b56e6a2f2178b8351c23a3af3c001521d0e08920",
+            "indexer_version": "v1-stub512"
+          }
+        }
+      },
+      "kb_changed": true
+    },
+    "kb_switch_receipt": {
+      "previous": "kb-c48f43ad00721e85bd361c35dee1f81d923330c7f4699e33b0de7ac03e0dc1f2",
+      "target": "kb-41f94675f0496f6e24b51a88661dfb60183a1ec875ba7a21b2febaa067d67c67",
+      "switched_at": "2026-12-15T11:40:39.742906+00:00"
+    },
+    "platform_a_receipt": null,
+    "is_kb_only": true,
+    "manual_confirm_reason": null,
+    "manual_decision_by": null,
+    "manual_decision_action": null,
+    "manual_decision_at": null,
+    "rolled_back_to_release_id": null,
+    "audit_events": [
+      {
+        "event_id": 8,
+        "event_type": "lock_acquired",
+        "detail_json": {
+          "operation": "activate"
+        },
+        "created_at": "2026-12-15T11:40:39.184439Z"
+      },
+      {
+        "event_id": 9,
+        "event_type": "kb_switched",
+        "detail_json": {
+          "target": "kb-41f94675f0496f6e24b51a88661dfb60183a1ec875ba7a21b2febaa067d67c67",
+          "previous": "kb-c48f43ad00721e85bd361c35dee1f81d923330c7f4699e33b0de7ac03e0dc1f2",
+          "switched_at": "2026-12-15T11:40:39.742906+00:00"
+        },
+        "created_at": "2026-12-15T11:40:39.742924Z"
+      },
+      {
+        "event_id": 10,
+        "event_type": "completed",
+        "detail_json": {
+          "kb_preserved": false
+        },
+        "created_at": "2026-12-15T11:40:39.746057Z"
+      }
+    ]
+  }
+}

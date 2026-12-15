@@ -13,7 +13,7 @@ from bwd.kernel.skills import check_tree_path
 from bwd.ports.platform_a import PlatformAActiveState
 
 from .kb_guard import recheck_wiki
-from .policy import refs, revalidate
+from .policy import revalidate
 from .records import (
     PAUSED,
     active,
@@ -24,6 +24,7 @@ from .records import (
     matches,
     pause,
     receipt,
+    registration_matches,
     switch,
 )
 from .types import Candidate, ManualConfirmation, Services
@@ -40,15 +41,7 @@ def query(svc: Services, r: Release) -> PlatformAActiveState | None:
 
 
 def unchanged(db: Session, r: Release) -> bool:
-    if not r.skill_id:
-        return True
-    owner = db.get_one(Skill, r.skill_id)
-    proof = receipt(r)
-    return (
-        owner.platform_a_name == proof["platform_a_name"]
-        and refs(owner) == proof["previous_refs"]
-        and owner.status == "active"
-    )
+    return r.skill_id is None or registration_matches(db.get_one(Skill, r.skill_id), r)
 
 
 def start_ok(db: Session, svc: Services, r: Release) -> bool:
@@ -83,7 +76,9 @@ def invoke(svc: Services, r: Release) -> PlatformAActiveState:
         )
 
 
-def dispatch(db: Session, svc: Services, r: Release, who: TrustedCallerIdentity) -> None:
+def dispatch(
+    db: Session, svc: Services, r: Release, who: TrustedCallerIdentity, *, publishing: bool
+) -> None:
     """Row lock held across query, conditional switch and local completion."""
     proof = receipt(r)
     if r.pending_operation not in ("activate", "rollback") or (
@@ -109,7 +104,21 @@ def dispatch(db: Session, svc: Services, r: Release, who: TrustedCallerIdentity)
         return
     live = query(svc, r)
     if live is None or live.in_flight:
-        pause(db, r, "Platform A unavailable or transition in flight")
+        # With a KB change, pending proves the upload could not have started.
+        # Skill-only recovery can still be pending after a lost upload response.
+        if (
+            live is not None
+            and r.pending_operation == "activate"
+            and r.status == "pending"
+            and not r.kb_switch_receipt
+            and not r.platform_a_receipt
+            and (publishing or proof["kb_changed"])
+            and matches(live, proof["pre"])
+            and active(db) == r.expected_old_snapshot_id
+        ):
+            fail(db, r, "Platform A busy before activation")
+        else:
+            pause(db, r, "Platform A unavailable or transition in flight")
         return
     at_target = matches(live, proof["post"])
     at_baseline = matches(live, proof["pre"])

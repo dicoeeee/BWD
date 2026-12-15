@@ -1,0 +1,20 @@
+repository-new-enterprise conflict=409, restored=completed rel-8d0b4bd62bce44e085f06337570254c2
+repository-standalone conflict=409, restored=completed rel-0a4b81ecc94745329afc34fe8ad7fe2c
+repository-new-source conflict=409, restored=completed rel-d73abbb161fb4b2d8b8bd6b1a67928c8
+repository-moved conflict=409, restored=completed rel-34acedcda1244a27b27c3ad71918fce9
+rollback before-rollback PENDING_MANUAL_CONFIRM -> rolled_back_manual
+rollback after-platform PENDING_MANUAL_CONFIRM -> completed
+Only suite removed after activation: completed
+pending queries 2 HTTP 409 failed, no open operation or switch
+resume queries 1 HTTP 409 failed, no open operation or switch
+skill_only queries 2 HTTP 409 failed, no open operation or switch
+busy-kb_switched PENDING_MANUAL_CONFIRM
+busy-interrupted-upload PENDING_MANUAL_CONFIRM
+timeout_and_in_flight_old PENDING_MANUAL_CONFIRM
+kb_switched events ['K2'] days/tasks/mismatches/excluded (14.0, 5, 2, 2) scoped visibility OK
+PENDING_MANUAL_CONFIRM events ['K2'] days/tasks/mismatches/excluded (14.0, 5, 2, 2) scoped visibility OK
+completed events ['K2'] days/tasks/mismatches/excluded (14.0, 5, 2, 2) scoped visibility OK
+rolled_back_auto events ['K2', 'K1'] days/tasks/mismatches/excluded (14.0, 4, 1, 3) scoped visibility OK
+rolled_back_manual events ['K2', 'K1'] days/tasks/mismatches/excluded (14.0, 4, 1, 3) scoped visibility OK
+same-skill events ['K2'] days/tasks/mismatches/excluded (4.0, 3, 1, 2) scoped visibility OK
+No forward switch = no compensation event, audit-only fallback verified

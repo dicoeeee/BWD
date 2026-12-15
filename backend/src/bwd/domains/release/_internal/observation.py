@@ -4,13 +4,13 @@ from collections import defaultdict
 from datetime import UTC, datetime, timedelta
 
 from pydantic import BaseModel
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from bwd.domains.collector.facade import visible_task_ids
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.errors import ConflictError
-from bwd.kernel.models import AttributionCard, HealingTask, Release, Skill
+from bwd.kernel.models import AttributionCard, HealingTask, Release, ReleaseAuditEvent, Skill
 
 
 class Switch(BaseModel):
@@ -39,37 +39,77 @@ class Observation(BaseModel):
     lineages_by_category: dict[str, int]
 
 
+def kb_timeline(
+    db: Session, who: TrustedCallerIdentity, start: datetime, end: datetime
+) -> list[Switch]:
+    # The KB commit can precede Skill activation by hours, or outlive a crash.
+    # Read one event per switch, preferring the timestamp frozen in its receipt.
+    rows = db.execute(
+        select(Release, Skill.access_scope, func.min(ReleaseAuditEvent.created_at))
+        .outerjoin(Skill, Release.skill_id == Skill.skill_id)
+        .outerjoin(
+            ReleaseAuditEvent,
+            (ReleaseAuditEvent.release_id == Release.release_id)
+            & (ReleaseAuditEvent.event_type == "kb_switched"),
+        )
+        .where(
+            Release.expected_old_snapshot_id.is_distinct_from(Release.target_snapshot_id),
+            Release.completed_at.is_(None) | (Release.completed_at > start),
+        )
+        .group_by(Release.release_id, Skill.access_scope)
+    )
+    switches = []
+    for row, scope, audited_at in rows:
+        proof = row.kb_switch_receipt or {}
+        stamp = proof.get("switched_at")
+        switched: datetime | None = datetime.fromisoformat(stamp) if stamp else audited_at
+        if not switched and row.status == "completed":
+            # Recorded history predating timestamped switch receipts.
+            if (row.precondition_receipt_json or {}).get("kb_changed"):
+                switched = row.activated_at
+        if not switched:
+            continue
+        visible = row.skill_id is None or who.can_read(scope)
+        key = row.release_id if visible else None
+        if start < switched < end:
+            switches.append(
+                Switch(release_id=key, activated_at=switched, snapshot_id=row.target_snapshot_id)
+            )
+        # Compensation and completed_at are committed in the same transaction.
+        restored = row.completed_at
+        if (
+            row.status in ("rolled_back_auto", "rolled_back_manual")
+            and restored
+            and start < restored < end
+            and row.expected_old_snapshot_id is not None
+        ):
+            switches.append(
+                Switch(
+                    release_id=key, activated_at=restored, snapshot_id=row.expected_old_snapshot_id
+                )
+            )
+    return sorted(switches, key=lambda change: change.activated_at)
+
+
 def observe(db: Session, who: TrustedCallerIdentity, r: Release, minimum: int) -> Observation:
     start = r.activated_at
     if not start or r.status != "completed":
         raise ConflictError("Only effective releases have a live window")
     end = min(start + timedelta(days=14), datetime.now(UTC))
     boundary = [start]
-    switches = []
-    changes = db.scalars(
-        select(Release)
-        .where(
-            Release.status == "completed", Release.activated_at > start, Release.activated_at <= end
+    successor = db.scalar(
+        select(func.min(Release.activated_at)).where(
+            Release.skill_id == r.skill_id,
+            Release.status == "completed",
+            Release.activated_at > start,
+            Release.activated_at <= end,
         )
-        .order_by(Release.activated_at)
     )
-    for row in changes:
-        assert row.activated_at
-        if row.skill_id == r.skill_id:
-            boundary.append(row.activated_at)
-            end = row.activated_at
-            break
-        if (row.precondition_receipt_json or {}).get("kb_changed"):
-            owner = db.get(Skill, row.skill_id) if row.skill_id else None
-            visible = not owner or who.can_read(owner.access_scope)
-            switches.append(
-                Switch(
-                    release_id=row.release_id if visible else None,
-                    activated_at=row.activated_at,
-                    snapshot_id=row.target_snapshot_id,
-                )
-            )
-            boundary.append(row.activated_at)
+    if successor:
+        end = successor
+        boundary.append(end)
+    switches = kb_timeline(db, who, start, end)
+    boundary.extend(change.activated_at for change in switches)
     tasks = db.execute(
         select(HealingTask, AttributionCard.primary_category)
         .outerjoin(AttributionCard, HealingTask.healing_task_id == AttributionCard.healing_task_id)

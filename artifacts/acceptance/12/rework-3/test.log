@@ -1,0 +1,22 @@
+cd backend && exec uv run --locked python -B "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py"
+Run: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/parallel/run-bx9wpogg
+collect exit=0 wall=1.40s
+collected=1348 workers=6 history=1330
+w2 exit=0 wall=387.99s
+w1 exit=0 wall=393.87s
+w3 exit=0 wall=397.51s
+w5 exit=0 wall=399.50s
+w6 exit=0 wall=415.14s
+w4 exit=0 wall=420.65s
+1347 passed, 1 skipped, 0 warnings
+113.26s tests/release/test_release_admission.py
+99.05s tests/workbench/test_rework_seed.py
+96.80s tests/release/test_recovery.py
+94.49s tests/ticket11b/test_rework1.py
+87.43s tests/test_demo_seed.py::test_sync_after_seed_uses_ba_even_at_identical_timestamp
+79.16s tests/test_rework1_seed.py
+75.95s tests/test_demo_seed.py::test_repeat_seed_and_reset_touch_only_managed_main
+73.49s tests/release/test_release_lock_order.py
+real 422.33
+user 902.90
+sys 755.56

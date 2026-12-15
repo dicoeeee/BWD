@@ -1,0 +1,10 @@
+backend/src/bwd/domains/release/_internal/activation.py
+backend/src/bwd/domains/release/_internal/observation.py
+backend/src/bwd/domains/release/_internal/policy.py
+backend/src/bwd/domains/release/_internal/records.py
+backend/src/bwd/domains/release/facade.py
+backend/tests/release/test_observation.py
+backend/tests/release/test_recovery.py
+backend/tests/release/test_release_admission.py
+tasks/12-release-orchestrator-and-live-observation.md
+tasks/STATUS.md

@@ -100,3 +100,16 @@ Implement `domains/release/` (`facade.py` + `_internal/`) as the **sole owner of
 - 最终一次 `make test-parallel` 六进程 462.58 秒，**1,324 passed、1 skipped、0 warnings**。仅跳过未启用 `BWD_RUN_LIVE_ICODE_SMOKE=1` 的实机烟测。1,325 个节点无遗漏和重复，资源清理通过。
 
 [收口报告](../artifacts/acceptance/12/rework-2/README.md) · [本轮改动](../artifacts/acceptance/12/rework-2/rework-files.txt) · [并发复核](../artifacts/acceptance/12/rework-2/lock-verification.log) · [命令](../artifacts/acceptance/12/rework-2/commands.log) · [全量复算](../artifacts/acceptance/12/rework-2/parallel-summary.log)
+
+## 2026-12-15 第 3 轮追补交接
+
+以 `main@e1f263a` 为基线，仅处理独立复验的 2 项 P1 和 1 项 P2。第 2 轮签收保留为历史记录，本轮回到 `in_review` 等待复验。未提交 Git。
+
+- P1 · 发布冻结源仓、Skill 目录、企业仓和分层形态，回滚继承被撤发布的身份。恢复、人工确认和持行锁写回前核对，冲突时暂停或返回 409。恢复原配置后可完成，平台激活后仅删除评测套件仍能写回。
+- P1 · 正向发布在双端仍处起点且能排除上传时，再查平台繁忙会记为 failed、清空操作并返回 409。回滚起点异常、KB 已切换或上传结果未明时继续持锁。
+- P2 · 观察期以同 Skill 下一次实际生效、当前时间、14 天三者最早值为截止。按提交的 KB 切换回执和补偿完成时间推演每项任务的快照、±30 分钟过渡窗及混杂事件。无权限时隐藏两次事件的发布 ID。
+- 改动涉及发布域 facade、activation、policy、records、observation 和 3 份回归测试。首轮 15 failed、1 passed，修复后 16 passed，另补 2 项边界测试。`make test PYTEST_ARGS='-vv --tb=short tests/integration/test_anti_04.py tests/release tests/contracts/test_health.py tests/contracts/test_platform_a.py tests/affected/test_release_mapping.py'` **119 passed**。
+- `make arch-check` 通过 7 项导入契约、7 项架构测试、Ruff、严格 mypy 219 个文件及 ESLint。`make openapi` 生成物零差异。相对当前基线与 11a，数据库契约、ORM、迁移和 PlatformAPort 均无变化。最长手写文件 324 行。
+- 最终一次 `make test-parallel` 六进程 422.33 秒，**1,347 passed、1 skipped、0 warnings**。仅跳过未启用 `BWD_RUN_LIVE_ICODE_SMOKE=1` 的 iCode 实机烟测。1,348 个节点逐一核对无遗漏、无重复，资源清理通过。
+
+[本轮报告与兼容性说明](../artifacts/acceptance/12/rework-3/README.md) · [命令](../artifacts/acceptance/12/rework-3/commands.log) · [回执核对](../artifacts/acceptance/12/rework-3/receipts.log) · [全量复算](../artifacts/acceptance/12/rework-3/parallel-summary.log)

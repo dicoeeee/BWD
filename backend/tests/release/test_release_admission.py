@@ -230,3 +230,95 @@ def test_release_detail_respects_workbench_scope(standard):
             row["precondition_receipt_json"]["candidate"]["candidate_commit"],
         ):
             assert (sensitive in json.dumps(result)) == (user == "reviewer")
+
+
+@pytest.mark.parametrize(
+    ("field", "replacement", "manual"),
+    [
+        ("enterprise_repo_id", "new-enterprise", True),
+        ("enterprise_repo_id", None, False),
+        ("git_repo_id", "new-source", False),
+        ("skill_dir", "skills/moved", True),
+    ],
+    ids=["enterprise", "standalone", "source", "directory"],
+)
+def test_repository_drift_after_activation(standard, field, replacement, manual):
+    engine, client, body = standard
+    with Session(engine) as db, db.begin():
+        owner = db.get_one(Skill, LOCAL)
+        original = getattr(owner, field)
+        if replacement is None:
+            # Layered Skills can still be using the implicit enterprise seed.
+            owner.verified_enterprise_ref = None
+    before = refs(engine)
+    interrupt = ConflictError("notification interrupted") if manual else RuntimeError()
+    with patch.object(workbench, "mark_released", side_effect=interrupt):
+        if manual:
+            assert checked(client.post(API, json=body))["status"] == PAUSED
+        else:
+            with pytest.raises(RuntimeError):
+                client.post(API, json=body)
+    key = open_release(engine).release_id
+    label = "repository-" + (replacement or "standalone").split("/")[-1]
+    with Session(engine) as db, db.begin():
+        setattr(db.get_one(Skill, LOCAL), field, replacement)
+    confirm = f"{API}/{key}/manual-confirm"
+    decision = {"action": "complete_release"}
+    with patch.object(PlatformAMock, "upload_and_activate", side_effect=AssertionError):
+        if not manual:
+            paused = checked(client.post(f"{API}/{key}/resume"), label + "-resume")
+            assert paused["status"] == PAUSED
+        refused = client.post(confirm, json=decision)
+        evidence(label + "-refused", status=refused.status_code, response=refused.json())
+        assert refused.status_code == 409 and refs(engine) == before
+        assert open_release(engine).manual_decision_action is None
+        assert active(engine) == body["target_snapshot_id"]
+        with Session(engine) as db, db.begin():
+            assert db.get_one(ImprovementProposal, PROPOSAL).status == "s8b_verified"
+            setattr(db.get_one(Skill, LOCAL), field, original)
+        final = checked(client.post(confirm, json=decision), label + "-restored")
+    assert final["status"] == "completed" and open_release(engine) is None
+    target = final["precondition_receipt_json"]["target_refs"]
+    assert refs(engine) == (target["verified_ref"], target["verified_enterprise_ref"])
+
+
+@pytest.mark.parametrize("when", ["before-rollback", "after-platform"])
+def test_rollback_repository_drift(standard, when):
+    engine, client, body = standard
+    baseline = refs(engine)
+    first = checked(client.post(API, json=body))
+    released = refs(engine)
+    with Session(engine) as db:
+        original = db.get_one(Skill, LOCAL).enterprise_repo_id
+
+    def change(repo):
+        with Session(engine) as db, db.begin():
+            db.get_one(Skill, LOCAL).enterprise_repo_id = repo
+
+    rollback = PlatformAMock.rollback_to_version
+
+    def switch(*args):
+        assert when == "after-platform"
+        result = rollback(*args)
+        change("replacement")
+        return result
+
+    url = f"{API}/{first['release_id']}/rollback"
+    if when == "before-rollback":
+        change("replacement")
+    with patch.object(PlatformAMock, "rollback_to_version", switch):
+        paused = checked(client.post(url), "repository-" + when)
+    assert paused["status"] == PAUSED and refs(engine) == released
+    assert paused["pending_operation"] == "rollback"
+    assert paused["precondition_receipt_json"]["skill_repository"] == (
+        first["precondition_receipt_json"]["skill_repository"]
+    )
+    confirm = f"{API}/{paused['release_id']}/manual-confirm"
+    action = "complete_release" if when == "after-platform" else "rollback_compensate"
+    assert client.post(confirm, json={"action": action}).status_code == 409
+    change(original)
+    final = checked(client.post(confirm, json={"action": action}), "restored-" + when)
+    if when == "before-rollback":
+        assert final["status"] == "rolled_back_manual" and not paused["kb_switch_receipt"]
+        final = checked(client.post(url))
+    assert final["status"] == "completed" and refs(engine) == baseline

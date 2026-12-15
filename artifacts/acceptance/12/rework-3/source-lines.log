@@ -1,0 +1,12 @@
+230 backend/src/bwd/domains/release/_internal/activation.py
+172 backend/src/bwd/domains/release/_internal/observation.py
+314 backend/src/bwd/domains/release/_internal/policy.py
+252 backend/src/bwd/domains/release/_internal/records.py
+213 backend/src/bwd/domains/release/facade.py
+196 backend/tests/release/test_observation.py
+306 backend/tests/release/test_recovery.py
+324 backend/tests/release/test_release_admission.py
+115 tasks/12-release-orchestrator-and-live-observation.md
+107 tasks/STATUS.md
+ 33 artifacts/acceptance/12/rework-3/README.md
+Maximum 324 files over 350 = 0

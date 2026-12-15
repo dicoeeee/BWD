@@ -1,0 +1,14 @@
+{
+  "status": 409,
+  "response": {
+    "code": "CONFLICT",
+    "message": "Release gate changed",
+    "detail": {
+      "release_id": "rel-a8f82613878e488e8bf5023aea72b536"
+    },
+    "request_id": "82d0145accf44a5d8463fa750d69bc67"
+  },
+  "calls": [
+    "ci-self-healing-local"
+  ]
+}

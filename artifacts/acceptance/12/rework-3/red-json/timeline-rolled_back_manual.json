@@ -1,0 +1,28 @@
+{
+  "method": "GET",
+  "url": "http://testserver/api/v1/releases/R1/live-observation",
+  "request": null,
+  "response": {
+    "release_id": "R1",
+    "activated_at": "2026-11-23T00:00:00Z",
+    "observation_end": "2026-12-07T00:00:00Z",
+    "net_exposure_days": 14.0,
+    "task_count": 7,
+    "effective_lineages": 7,
+    "successful_lineages": 0,
+    "unqueried_count": 0,
+    "unqueried_ratio": 0.0,
+    "mismatch_count": 3,
+    "excluded_mismatches": 0,
+    "mismatch_alert": true,
+    "low_sample_warning": true,
+    "min_lineages": 10,
+    "kb_confounding_events": [],
+    "lineages_by_product": {
+      "alpha": 7
+    },
+    "lineages_by_category": {
+      "unclassified": 7
+    }
+  }
+}

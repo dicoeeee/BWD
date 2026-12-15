@@ -1,0 +1,601 @@
+cd backend && uv run --locked pytest -q -vv --tb=short tests/release/test_release_admission.py tests/release/test_recovery.py tests/release/test_observation.py -k 'repository_drift or busy_before_platform_call or committed_switch_timeline'
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 46 items / 30 deselected / 16 selected
+
+tests/release/test_release_admission.py::test_repository_drift_after_activation[enterprise] FAILED [  6%]
+tests/release/test_release_admission.py::test_repository_drift_after_activation[standalone] FAILED [ 12%]
+tests/release/test_release_admission.py::test_repository_drift_after_activation[source] FAILED [ 18%]
+tests/release/test_release_admission.py::test_repository_drift_after_activation[directory] FAILED [ 25%]
+tests/release/test_release_admission.py::test_rollback_repository_drift[before-rollback] FAILED [ 31%]
+tests/release/test_release_admission.py::test_rollback_repository_drift[after-platform] FAILED [ 37%]
+tests/release/test_recovery.py::test_busy_before_platform_call[pending] FAILED [ 43%]
+tests/release/test_recovery.py::test_busy_before_platform_call[resume] FAILED [ 50%]
+tests/release/test_recovery.py::test_busy_before_platform_call[kb_switched] PASSED [ 56%]
+tests/release/test_recovery.py::test_busy_before_platform_call[skill_only] FAILED [ 62%]
+tests/release/test_observation.py::test_committed_switch_timeline[kb_switched] FAILED [ 68%]
+tests/release/test_observation.py::test_committed_switch_timeline[PENDING_MANUAL_CONFIRM] FAILED [ 75%]
+tests/release/test_observation.py::test_committed_switch_timeline[completed] FAILED [ 81%]
+tests/release/test_observation.py::test_committed_switch_timeline[rolled_back_auto] FAILED [ 87%]
+tests/release/test_observation.py::test_committed_switch_timeline[rolled_back_manual] FAILED [ 93%]
+tests/release/test_observation.py::test_committed_switch_timeline[same-skill] FAILED [100%]
+
+=================================== FAILURES ===================================
+______________ test_repository_drift_after_activation[enterprise] ______________
+tests/release/test_release_admission.py:273: in test_repository_drift_after_activation
+    assert refused.status_code == 409 and refs(engine) == before
+E   assert (200 == 409)
+E    +  where 200 = <Response [200 OK]>.status_code
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-15T11:34:37.155454+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "a88bce4e0b60407d918fc7426da6d53d", "pid": 66803}
+{"time": "2026-12-15T11:34:37.156009+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 66803}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T11:34:39.779604+00:00", "level": "ERROR", "logger": "bwd.domains.release._internal.records", "message": "manual_confirm_paused: Workbench receipt conflict after activation (activate)", "request_id": "ab60aa391b1b483ea863fd3fd08f3b71", "pid": 66803, "snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8", "release_id": "rel-3b2fea41251e4716911d3cf7a822934e"}
+{"time": "2026-12-15T11:34:39.785551+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "ab60aa391b1b483ea863fd3fd08f3b71", "pid": 66803}
+{"time": "2026-12-15T11:34:39.785757+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 66803}
+{"time": "2026-12-15T11:34:39.813295+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-3b2fea41251e4716911d3cf7a822934e/manual-confirm 200", "request_id": "ad3245eed2c2427ba930d06a7521c1fa", "pid": 66803}
+{"time": "2026-12-15T11:34:39.813421+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-3b2fea41251e4716911d3cf7a822934e/manual-confirm \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 66803}
+------------------------------ Captured log call -------------------------------
+ERROR    bwd.domains.release._internal.records:records.py:202 manual_confirm_paused: Workbench receipt conflict after activation (activate)
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-3b2fea41251e4716911d3cf7a822934e/manual-confirm 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-3b2fea41251e4716911d3cf7a822934e/manual-confirm "HTTP/1.1 200 OK"
+______________ test_repository_drift_after_activation[standalone] ______________
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+.venv/lib/python3.12/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.CheckViolation: new row for relation "skills" violates check constraint "chk_skill_enterprise_ref"
+E   DETAIL:  Failing row contains (ci-self-healing-local, CI Self-Healing Local, ci-self-healing-local, mini_skill_repo, skills/ci-self-healing-local, f983b7225ac978298187468000eeefc411a47627, evals/ci-self-healing-local, evals/ci-self-healing-local/sealed, null, null, 4a250e0395dbb0c1904f17f07fbc32eb4ef4de21, {}, {}, {local_compile,local_log_download}, {}, {}, internal-public, active, 2026-12-15 11:34:17.427409+00, 2026-12-15 11:34:42.361309+00).
+
+The above exception was the direct cause of the following exception:
+tests/release/test_release_admission.py:269: in test_repository_drift_after_activation
+    paused = checked(client.post(f"{API}/{key}/resume"), label + "-resume")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_client.py:1204: in post
+    return self.request(
+.venv/lib/python3.12/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+.venv/lib/python3.12/site-packages/httpx2/_client.py:794: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_client.py:991: in send
+    raise exc
+.venv/lib/python3.12/site-packages/httpx2/_client.py:985: in send
+    response.read()
+.venv/lib/python3.12/site-packages/httpx2/_models.py:891: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_models.py:907: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_models.py:962: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_client.py:138: in __iter__
+    yield from self._stream
+.venv/lib/python3.12/site-packages/starlette/testclient.py:384: in iter_body
+    exit_stack.close()
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:618: in close
+    self.__exit__(None, None, None)
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+.venv/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/applications.py:1224: in __call__
+    await super().__call__(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/base.py:203: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/apps/api/main.py:124: in identify
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/starlette/middleware/base.py:179: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+.venv/lib/python3.12/site-packages/starlette/middleware/base.py:149: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:2930: in app
+    await route.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1917: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:3016: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1946: in _handle_selected
+    await original_route.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1374: in handle
+    await effective_context.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:176: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:162: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/fastapi/routing.py:763: in app
+    raw_response = await run_endpoint_function(
+.venv/lib/python3.12/site-packages/fastapi/routing.py:384: in run_endpoint_function
+    return await run_in_threadpool(
+.venv/lib/python3.12/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+src/bwd/apps/api/releases.py:72: in resume
+    return releases().resume(caller(request), release_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/release/facade.py:180: in resume
+    return self._drive(who, key)
+           ^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/release/facade.py:193: in _drive
+    activation.dispatch(db, self.svc, r, who)
+src/bwd/domains/release/_internal/activation.py:135: in dispatch
+    finish(db, r, svc)
+src/bwd/domains/release/_internal/records.py:157: in finish
+    with db.begin_nested():
+         ^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/util.py:144: in __exit__
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/util.py:142: in __exit__
+    self.commit()
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>:2: in commit
+    return target(fn, self, _to_root=_to_root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:1412: in commit
+    self._prepare_impl()
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>:2: in _prepare_impl
+    return target(fn, self)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:1386: in _prepare_impl
+    self.session.flush()
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:4769: in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:4730: in _flush
+    flush_context.execute()
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/unitofwork.py:467: in execute
+    rec.execute(self)
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/unitofwork.py:643: in execute
+    util.preloaded.orm_persistence._save_obj(
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/persistence.py:84: in _save_obj
+    _emit_update_statements(
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/persistence.py:929: in _emit_update_statements
+    c = connection.execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1494: in execute
+    return meth(
+.venv/lib/python3.12/site-packages/sqlalchemy/sql/elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1868: in _execute_context
+    return self._exec_single_context(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+.venv/lib/python3.12/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   sqlalchemy.exc.IntegrityError: (psycopg.errors.CheckViolation) new row for relation "skills" violates check constraint "chk_skill_enterprise_ref"
+E   DETAIL:  Failing row contains (ci-self-healing-local, CI Self-Healing Local, ci-self-healing-local, mini_skill_repo, skills/ci-self-healing-local, f983b7225ac978298187468000eeefc411a47627, evals/ci-self-healing-local, evals/ci-self-healing-local/sealed, null, null, 4a250e0395dbb0c1904f17f07fbc32eb4ef4de21, {}, {}, {local_compile,local_log_download}, {}, {}, internal-public, active, 2026-12-15 11:34:17.427409+00, 2026-12-15 11:34:42.361309+00).
+E   [SQL: UPDATE skills SET verified_ref=%(verified_ref)s::VARCHAR, verified_enterprise_ref=%(verified_enterprise_ref)s::VARCHAR, updated_at=%(updated_at)s::TIMESTAMP WITH TIME ZONE WHERE skills.skill_id = %(skills_skill_id)s::VARCHAR]
+E   [parameters: {'verified_ref': 'f983b7225ac978298187468000eeefc411a47627', 'verified_enterprise_ref': '4a250e0395dbb0c1904f17f07fbc32eb4ef4de21', 'updated_at': datetime.datetime(2026, 12, 15, 11, 34, 42, 361309, tzinfo=datetime.timezone.utc), 'skills_skill_id': 'ci-self-healing-local'}]
+E   (Background on this error at: https://sqlalche.me/e/21/gkpj)
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T11:34:42.336072+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 66803}
+{"time": "2026-12-15T11:34:42.389017+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-67942428334840afb732d773124f8035/resume \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 66803}
+------------------------------ Captured log call -------------------------------
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 500 Internal Server Error"
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-67942428334840afb732d773124f8035/resume "HTTP/1.1 500 Internal Server Error"
+________________ test_repository_drift_after_activation[source] ________________
+tests/release/test_release_admission.py:270: in test_repository_drift_after_activation
+    assert paused["status"] == PAUSED
+E   AssertionError: assert 'completed' == 'PENDING_MANUAL_CONFIRM'
+E     
+E     - PENDING_MANUAL_CONFIRM
+E     + completed
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T11:34:45.135402+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 66803}
+{"time": "2026-12-15T11:34:45.203315+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-f7e4ef41444643e8b3e2180b8cc8f2ac/resume 200", "request_id": "24eb5636cc014087a52dc17cb0b30ba6", "pid": 66803}
+{"time": "2026-12-15T11:34:45.203491+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-f7e4ef41444643e8b3e2180b8cc8f2ac/resume \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 66803}
+------------------------------ Captured log call -------------------------------
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 500 Internal Server Error"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-f7e4ef41444643e8b3e2180b8cc8f2ac/resume 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-f7e4ef41444643e8b3e2180b8cc8f2ac/resume "HTTP/1.1 200 OK"
+______________ test_repository_drift_after_activation[directory] _______________
+tests/release/test_release_admission.py:273: in test_repository_drift_after_activation
+    assert refused.status_code == 409 and refs(engine) == before
+E   assert (200 == 409)
+E    +  where 200 = <Response [200 OK]>.status_code
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T11:34:47.973379+00:00", "level": "ERROR", "logger": "bwd.domains.release._internal.records", "message": "manual_confirm_paused: Workbench receipt conflict after activation (activate)", "request_id": "fd56192a70fe4dddae226514740ebbd5", "pid": 66803, "snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8", "release_id": "rel-ae88814fc8ff48e484dbba093bdbd223"}
+{"time": "2026-12-15T11:34:48.004336+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "fd56192a70fe4dddae226514740ebbd5", "pid": 66803}
+{"time": "2026-12-15T11:34:48.004564+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 66803}
+{"time": "2026-12-15T11:34:48.039564+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-ae88814fc8ff48e484dbba093bdbd223/manual-confirm 200", "request_id": "bc1093f0dded4b97870975dafb276dab", "pid": 66803}
+{"time": "2026-12-15T11:34:48.039740+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-ae88814fc8ff48e484dbba093bdbd223/manual-confirm \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 66803}
+------------------------------ Captured log call -------------------------------
+ERROR    bwd.domains.release._internal.records:records.py:202 manual_confirm_paused: Workbench receipt conflict after activation (activate)
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-ae88814fc8ff48e484dbba093bdbd223/manual-confirm 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-ae88814fc8ff48e484dbba093bdbd223/manual-confirm "HTTP/1.1 200 OK"
+_______________ test_rollback_repository_drift[before-rollback] ________________
+tests/release/test_release_admission.py:310: in test_rollback_repository_drift
+    paused = checked(client.post(url), "repository-" + when)
+                     ^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_client.py:1204: in post
+    return self.request(
+.venv/lib/python3.12/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+.venv/lib/python3.12/site-packages/httpx2/_client.py:794: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_client.py:991: in send
+    raise exc
+.venv/lib/python3.12/site-packages/httpx2/_client.py:985: in send
+    response.read()
+.venv/lib/python3.12/site-packages/httpx2/_models.py:891: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_models.py:907: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_models.py:962: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_client.py:138: in __iter__
+    yield from self._stream
+.venv/lib/python3.12/site-packages/starlette/testclient.py:384: in iter_body
+    exit_stack.close()
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:618: in close
+    self.__exit__(None, None, None)
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+.venv/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/applications.py:1224: in __call__
+    await super().__call__(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/base.py:203: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/apps/api/main.py:124: in identify
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/starlette/middleware/base.py:179: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+.venv/lib/python3.12/site-packages/starlette/middleware/base.py:149: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:2930: in app
+    await route.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1917: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:3016: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1946: in _handle_selected
+    await original_route.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1374: in handle
+    await effective_context.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:176: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:162: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/fastapi/routing.py:763: in app
+    raw_response = await run_endpoint_function(
+.venv/lib/python3.12/site-packages/fastapi/routing.py:384: in run_endpoint_function
+    return await run_in_threadpool(
+.venv/lib/python3.12/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+src/bwd/apps/api/releases.py:68: in rollback
+    return releases().rollback(caller(request), release_id, body or Rollback())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/release/facade.py:176: in rollback
+    return self._drive(who, r.release_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/release/facade.py:193: in _drive
+    activation.dispatch(db, self.svc, r, who)
+src/bwd/domains/release/_internal/activation.py:145: in dispatch
+    actual = invoke(svc, r)
+             ^^^^^^^^^^^^^^
+src/bwd/domains/release/_internal/activation.py:70: in invoke
+    return svc.platform.rollback_to_version(
+tests/release/test_release_admission.py:301: in switch
+    assert when == "after-platform"
+E   AssertionError: assert 'before-rollback' == 'after-platform'
+E     
+E     - after-platform
+E     + before-rollback
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T11:34:50.558125+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "cacecb00a5b846c598a1271821fd0eb2", "pid": 66803}
+{"time": "2026-12-15T11:34:50.558394+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 66803}
+{"time": "2026-12-15T11:34:50.624126+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-a1aa673b145e4910bdaef6f9d31e0d3f/rollback \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 66803}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-a1aa673b145e4910bdaef6f9d31e0d3f/rollback "HTTP/1.1 500 Internal Server Error"
+________________ test_rollback_repository_drift[after-platform] ________________
+tests/release/test_release_admission.py:311: in test_rollback_repository_drift
+    assert paused["status"] == PAUSED and refs(engine) == released
+E   AssertionError: assert ('completed' == 'PENDING_MANUAL_CONFIRM'
+E     
+E     - PENDING_MANUAL_CONFIRM
+E     + completed)
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T11:34:53.445620+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "1fe73bd1c49f4e86bc53653c86a507ac", "pid": 66803}
+{"time": "2026-12-15T11:34:53.445875+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 66803}
+{"time": "2026-12-15T11:34:53.538912+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-ae47b3510a7f479e81e3cc311cc05190/rollback 200", "request_id": "6f010d63e19e4005b5ac9aebaefc0c7e", "pid": 66803}
+{"time": "2026-12-15T11:34:53.539095+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-ae47b3510a7f479e81e3cc311cc05190/rollback \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 66803}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-ae47b3510a7f479e81e3cc311cc05190/rollback 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-ae47b3510a7f479e81e3cc311cc05190/rollback "HTTP/1.1 200 OK"
+___________________ test_busy_before_platform_call[pending] ____________________
+tests/release/test_recovery.py:274: in test_busy_before_platform_call
+    assert response.status_code == 409 and active(engine) == old
+E   assert (200 == 409)
+E    +  where 200 = <Response [200 OK]>.status_code
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-15T11:35:14.228999+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "5ade3d8b537a49118a245be82a0be5a3", "pid": 66803}
+{"time": "2026-12-15T11:35:14.229337+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 66803}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T11:35:15.209396+00:00", "level": "ERROR", "logger": "bwd.domains.release._internal.records", "message": "manual_confirm_paused: Platform A unavailable or transition in flight (activate)", "request_id": "e3215499fef34c87b1ab158759876f0a", "pid": 66803, "snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8", "release_id": "rel-e63da264e7dd41fa8295ab21968e2e0d"}
+{"time": "2026-12-15T11:35:15.223591+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "e3215499fef34c87b1ab158759876f0a", "pid": 66803}
+{"time": "2026-12-15T11:35:15.223796+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 66803}
+------------------------------ Captured log call -------------------------------
+ERROR    bwd.domains.release._internal.records:records.py:202 manual_confirm_paused: Platform A unavailable or transition in flight (activate)
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+____________________ test_busy_before_platform_call[resume] ____________________
+tests/release/test_recovery.py:274: in test_busy_before_platform_call
+    assert response.status_code == 409 and active(engine) == old
+E   assert (200 == 409)
+E    +  where 200 = <Response [200 OK]>.status_code
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T11:35:16.175062+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 66803}
+{"time": "2026-12-15T11:35:16.191616+00:00", "level": "ERROR", "logger": "bwd.domains.release._internal.records", "message": "manual_confirm_paused: Platform A unavailable or transition in flight (activate)", "request_id": "3c30c6a70cf246d59df9ad7b80b07d14", "pid": 66803, "snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8", "release_id": "rel-6c6ed022984041eb925dba3ec4b6ebe3"}
+{"time": "2026-12-15T11:35:16.201235+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-6c6ed022984041eb925dba3ec4b6ebe3/resume 200", "request_id": "3c30c6a70cf246d59df9ad7b80b07d14", "pid": 66803}
+{"time": "2026-12-15T11:35:16.201442+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-6c6ed022984041eb925dba3ec4b6ebe3/resume \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 66803}
+------------------------------ Captured log call -------------------------------
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 500 Internal Server Error"
+ERROR    bwd.domains.release._internal.records:records.py:202 manual_confirm_paused: Platform A unavailable or transition in flight (activate)
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-6c6ed022984041eb925dba3ec4b6ebe3/resume 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-6c6ed022984041eb925dba3ec4b6ebe3/resume "HTTP/1.1 200 OK"
+__________________ test_busy_before_platform_call[skill_only] __________________
+tests/release/test_recovery.py:274: in test_busy_before_platform_call
+    assert response.status_code == 409 and active(engine) == old
+E   assert (200 == 409)
+E    +  where 200 = <Response [200 OK]>.status_code
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T11:35:19.018115+00:00", "level": "ERROR", "logger": "bwd.domains.release._internal.records", "message": "manual_confirm_paused: Platform A unavailable or transition in flight (activate)", "request_id": "8428f91406014a479f3315abafa8d76c", "pid": 66803, "snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8", "release_id": "rel-4ec75881033a4ed498429b8f4e34cb93"}
+{"time": "2026-12-15T11:35:19.030864+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "8428f91406014a479f3315abafa8d76c", "pid": 66803}
+{"time": "2026-12-15T11:35:19.031068+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 66803}
+------------------------------ Captured log call -------------------------------
+ERROR    bwd.domains.release._internal.records:records.py:202 manual_confirm_paused: Platform A unavailable or transition in flight (activate)
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+_________________ test_committed_switch_timeline[kb_switched] __________________
+tests/release/test_observation.py:148: in test_committed_switch_timeline
+    assert [(datetime.fromisoformat(e["activated_at"]), e["snapshot_id"]) for e in events] == (
+E   AssertionError: assert [] == [(datetime.da...e.utc), 'K2')]
+E     
+E     Right contains one more item: (datetime.datetime(2026, 11, 25, 0, 0, tzinfo=datetime.timezone.utc), 'K2')
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     + []
+E     - [
+E     -     (...
+E     
+E     ...Full output truncated, use '-vv' to show
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T11:35:19.260099+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/R1/live-observation 200", "request_id": "7ec8a3a242c94f0994fb83a08a553804", "pid": 66803}
+{"time": "2026-12-15T11:35:19.260239+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/R1/live-observation \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 66803}
+____________ test_committed_switch_timeline[PENDING_MANUAL_CONFIRM] ____________
+tests/release/test_observation.py:148: in test_committed_switch_timeline
+    assert [(datetime.fromisoformat(e["activated_at"]), e["snapshot_id"]) for e in events] == (
+E   AssertionError: assert [] == [(datetime.da...e.utc), 'K2')]
+E     
+E     Right contains one more item: (datetime.datetime(2026, 11, 25, 0, 0, tzinfo=datetime.timezone.utc), 'K2')
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     + []
+E     - [
+E     -     (...
+E     
+E     ...Full output truncated, use '-vv' to show
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T11:35:19.389554+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/R1/live-observation 200", "request_id": "9d5aadab85874eac8611e2d57fedad1d", "pid": 66803}
+{"time": "2026-12-15T11:35:19.389709+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/R1/live-observation \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 66803}
+__________________ test_committed_switch_timeline[completed] ___________________
+tests/release/test_observation.py:148: in test_committed_switch_timeline
+    assert [(datetime.fromisoformat(e["activated_at"]), e["snapshot_id"]) for e in events] == (
+E   AssertionError: assert [(datetime.da...e.utc), 'K2')] == [(datetime.da...e.utc), 'K2')]
+E     
+E     At index 0 diff: (datetime.datetime(2026, 11, 27, 0, 0, tzinfo=datetime.timezone.utc), 'K2') != (datetime.datetime(2026, 11, 25, 0, 0, tzinfo=datetime.timezone.utc), 'K2')
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E           (
+E     -         datetime.datetime(2026, 11, 25, 0, 0, tzinfo=datetime.timezone.utc),...
+E     
+E     ...Full output truncated, use '-vv' to show
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T11:35:19.511866+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/R1/live-observation 200", "request_id": "dd437f3333f04659b679bd76b791c589", "pid": 66803}
+{"time": "2026-12-15T11:35:19.512007+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/R1/live-observation \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 66803}
+_______________ test_committed_switch_timeline[rolled_back_auto] _______________
+tests/release/test_observation.py:148: in test_committed_switch_timeline
+    assert [(datetime.fromisoformat(e["activated_at"]), e["snapshot_id"]) for e in events] == (
+E   AssertionError: assert [] == [(datetime.da...e.utc), 'K1')]
+E     
+E     Right contains 2 more items, first extra item: (datetime.datetime(2026, 11, 25, 0, 0, tzinfo=datetime.timezone.utc), 'K2')
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     + []
+E     - [
+E     -     (...
+E     
+E     ...Full output truncated, use '-vv' to show
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T11:35:19.690203+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/R1/live-observation 200", "request_id": "83d3c28f9526444e8406b0b955240d65", "pid": 66803}
+{"time": "2026-12-15T11:35:19.690333+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/R1/live-observation \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 66803}
+______________ test_committed_switch_timeline[rolled_back_manual] ______________
+tests/release/test_observation.py:148: in test_committed_switch_timeline
+    assert [(datetime.fromisoformat(e["activated_at"]), e["snapshot_id"]) for e in events] == (
+E   AssertionError: assert [] == [(datetime.da...e.utc), 'K1')]
+E     
+E     Right contains 2 more items, first extra item: (datetime.datetime(2026, 11, 25, 0, 0, tzinfo=datetime.timezone.utc), 'K2')
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     + []
+E     - [
+E     -     (...
+E     
+E     ...Full output truncated, use '-vv' to show
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T11:35:19.813243+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/R1/live-observation 200", "request_id": "df4fc6cd764148118cc9ef077fdad9ab", "pid": 66803}
+{"time": "2026-12-15T11:35:19.813391+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/R1/live-observation \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 66803}
+__________________ test_committed_switch_timeline[same-skill] __________________
+tests/release/test_observation.py:148: in test_committed_switch_timeline
+    assert [(datetime.fromisoformat(e["activated_at"]), e["snapshot_id"]) for e in events] == (
+E   AssertionError: assert [] == [(datetime.da...e.utc), 'K2')]
+E     
+E     Right contains one more item: (datetime.datetime(2026, 11, 25, 0, 0, tzinfo=datetime.timezone.utc), 'K2')
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     + []
+E     - [
+E     -     (...
+E     
+E     ...Full output truncated, use '-vv' to show
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T11:35:19.932772+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases/R1/live-observation 200", "request_id": "135fb75209ea476f91b3795ab8e21f9a", "pid": 66803}
+{"time": "2026-12-15T11:35:19.932944+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases/R1/live-observation \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 66803}
+=========================== short test summary info ============================
+FAILED tests/release/test_release_admission.py::test_repository_drift_after_activation[enterprise]
+FAILED tests/release/test_release_admission.py::test_repository_drift_after_activation[standalone]
+FAILED tests/release/test_release_admission.py::test_repository_drift_after_activation[source]
+FAILED tests/release/test_release_admission.py::test_repository_drift_after_activation[directory]
+FAILED tests/release/test_release_admission.py::test_rollback_repository_drift[before-rollback]
+FAILED tests/release/test_release_admission.py::test_rollback_repository_drift[after-platform]
+FAILED tests/release/test_recovery.py::test_busy_before_platform_call[pending]
+FAILED tests/release/test_recovery.py::test_busy_before_platform_call[resume]
+FAILED tests/release/test_recovery.py::test_busy_before_platform_call[skill_only]
+FAILED tests/release/test_observation.py::test_committed_switch_timeline[kb_switched]
+FAILED tests/release/test_observation.py::test_committed_switch_timeline[PENDING_MANUAL_CONFIRM]
+FAILED tests/release/test_observation.py::test_committed_switch_timeline[completed]
+FAILED tests/release/test_observation.py::test_committed_switch_timeline[rolled_back_auto]
+FAILED tests/release/test_observation.py::test_committed_switch_timeline[rolled_back_manual]
+FAILED tests/release/test_observation.py::test_committed_switch_timeline[same-skill]
+============ 15 failed, 1 passed, 30 deselected in 63.36s (0:01:03) ============
+make: *** [test] Error 1

@@ -1,0 +1,27 @@
+cd backend && uv run --locked pytest -q -vv --tb=short tests/release/test_release_admission.py tests/release/test_recovery.py tests/release/test_observation.py -k 'repository_drift or busy_before_platform_call or committed_switch_timeline'
+============================= test session starts ==============================
+platform darwin -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 46 items / 30 deselected / 16 selected
+
+tests/release/test_release_admission.py::test_repository_drift_after_activation[enterprise] PASSED [  6%]
+tests/release/test_release_admission.py::test_repository_drift_after_activation[standalone] PASSED [ 12%]
+tests/release/test_release_admission.py::test_repository_drift_after_activation[source] PASSED [ 18%]
+tests/release/test_release_admission.py::test_repository_drift_after_activation[directory] PASSED [ 25%]
+tests/release/test_release_admission.py::test_rollback_repository_drift[before-rollback] PASSED [ 31%]
+tests/release/test_release_admission.py::test_rollback_repository_drift[after-platform] PASSED [ 37%]
+tests/release/test_recovery.py::test_busy_before_platform_call[pending] PASSED [ 43%]
+tests/release/test_recovery.py::test_busy_before_platform_call[resume] PASSED [ 50%]
+tests/release/test_recovery.py::test_busy_before_platform_call[kb_switched] PASSED [ 56%]
+tests/release/test_recovery.py::test_busy_before_platform_call[skill_only] PASSED [ 62%]
+tests/release/test_observation.py::test_committed_switch_timeline[kb_switched] PASSED [ 68%]
+tests/release/test_observation.py::test_committed_switch_timeline[PENDING_MANUAL_CONFIRM] PASSED [ 75%]
+tests/release/test_observation.py::test_committed_switch_timeline[completed] PASSED [ 81%]
+tests/release/test_observation.py::test_committed_switch_timeline[rolled_back_auto] PASSED [ 87%]
+tests/release/test_observation.py::test_committed_switch_timeline[rolled_back_manual] PASSED [ 93%]
+tests/release/test_observation.py::test_committed_switch_timeline[same-skill] PASSED [100%]
+
+================= 16 passed, 30 deselected in 70.14s (0:01:10) =================

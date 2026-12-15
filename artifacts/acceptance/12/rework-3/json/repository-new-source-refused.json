@@ -1,0 +1,9 @@
+{
+  "status": 409,
+  "response": {
+    "code": "CONFLICT",
+    "message": "Restore the Skill registration first",
+    "detail": {},
+    "request_id": "3528bcdbe5a34ce8a7275bd5a2e91abb"
+  }
+}

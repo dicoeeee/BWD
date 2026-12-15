@@ -10,16 +10,17 @@ from release_support import (
     PROPOSAL,
     active,
     checked,
+    evidence,
     fault,
     refs,
     release_template,
     standard,
 )
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from bwd.adapters.mock.platform_a import PlatformAMock
-from bwd.kernel.models import ImprovementProposal, Release
+from bwd.kernel.models import ImprovementProposal, KbSnapshot, Release
 
 __all__ = ["standard", "release_template"]
 
@@ -227,3 +228,79 @@ def test_confirm_cannot_override_a_live_query(standard):
     assert client.post(url + "/manual-confirm", json=payload).status_code == 409
     assert checked(client.get(url))["status"] == PAUSED
     assert active(engine) == body["target_snapshot_id"]
+
+
+def skill_only(engine, body):
+    with Session(engine) as db, db.begin():
+        target = body["target_snapshot_id"]
+        db.execute(update(KbSnapshot).values(is_active_release=False))
+        db.get_one(KbSnapshot, target).is_active_release = True
+    body.update(batch_run_id="demo-gate-11b", kb_changed=False, expected_old_snapshot_id=target)
+
+
+def test_skill_only_interrupted_upload_holds_lock(standard):
+    from bwd.kernel.errors import PlatformATimeoutError
+
+    engine, client, body = standard
+    skill_only(engine, body)
+    fault(client, "timeout_and_in_flight_old")
+    upload = PlatformAMock.upload_and_activate
+
+    def crash_after_upload(*args):
+        with pytest.raises(PlatformATimeoutError):
+            upload(*args)
+        raise Crash()
+
+    with (
+        patch.object(PlatformAMock, "upload_and_activate", crash_after_upload),
+        pytest.raises(Crash),
+    ):
+        client.post(API, json=body)
+    with Session(engine) as db:
+        key = db.scalars(select(Release.release_id).filter_by(status="pending")).one()
+    with patch.object(PlatformAMock, "upload_and_activate", side_effect=AssertionError):
+        paused = checked(client.post(f"{API}/{key}/resume"), "busy-interrupted-upload")
+    assert paused["status"] == PAUSED and paused["pending_operation"] == "activate"
+    assert client.post(API, json=body).status_code == 409
+
+
+@pytest.mark.parametrize("stage", ["pending", "resume", "kb_switched", "skill_only"])
+def test_busy_before_platform_call(standard, stage):
+    from bwd.domains.release.facade import Releases
+
+    engine, client, body = standard
+    url = API
+    if stage == "skill_only":
+        skill_only(engine, body)
+    old = active(engine)
+    if stage == "resume":
+        with patch.object(Releases, "_drive", side_effect=Crash), pytest.raises(Crash):
+            client.post(API, json=body)
+        with Session(engine) as db:
+            key = db.scalars(select(Release.release_id).filter_by(status="pending")).one()
+        url, body = f"{API}/{key}/resume", None
+    query = PlatformAMock.get_active_version
+    calls = []
+    busy_at = {"resume": 1, "pending": 2, "skill_only": 2, "kb_switched": 3}[stage]
+
+    def busy(self, name):
+        calls.append(name)
+        return query(self, name).model_copy(update={"in_flight": len(calls) == busy_at})
+
+    with (
+        patch.object(PlatformAMock, "get_active_version", busy),
+        patch.object(PlatformAMock, "upload_and_activate", side_effect=AssertionError),
+    ):
+        response = client.post(url, json=body)
+    assert len(calls) == busy_at
+    evidence("busy-" + stage, status=response.status_code, response=response.json(), calls=calls)
+    if stage == "kb_switched":
+        assert checked(response)["status"] == PAUSED and active(engine) != old
+        assert client.post(API, json=body).status_code == 409
+        return
+    assert response.status_code == 409 and active(engine) == old
+    row = checked(client.get(API + "/" + response.json()["detail"]["release_id"]), stage + "-busy")
+    assert row["status"] == "failed" and row["pending_operation"] is None
+    assert not row["kb_switch_receipt"] and not row["platform_a_receipt"]
+    assert [event["event_type"] for event in row["audit_events"]] == ["lock_acquired", "failed"]
+    assert checked(client.post(API, json=standard[2]))["status"] == "completed"

@@ -1,0 +1,7 @@
+Base e1f263a10d05871457f91593f98d8d29fc556c75
+git diff --exit-code e1f263a -- contracts/db backend/src/bwd/kernel/models backend/alembic backend/src/bwd/ports/platform_a.py
+exit=0, empty diff and zero untracked files in protected paths
+Base 5a1df2dc8635bdd166a24a44d04142224630edf8
+git diff --exit-code 5a1df2d -- contracts/db backend/src/bwd/kernel/models backend/alembic backend/src/bwd/ports/platform_a.py
+exit=0, empty diff and zero untracked files in protected paths
+contracts, web, scripts unchanged from e1f263a

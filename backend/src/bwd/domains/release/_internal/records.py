@@ -21,6 +21,10 @@ PAUSED = "PENDING_MANUAL_CONFIRM"
 log = logging.getLogger(__name__)
 
 
+class RegistrationDrift(ConflictError):
+    """The activated package no longer belongs to the registered Skill."""
+
+
 def registry_lock(db: Session) -> None:
     db.execute(select(func.pg_advisory_xact_lock_shared(func.hashtext(SKILL_REGISTRY_LOCK))))
 
@@ -91,6 +95,29 @@ def receipt(r: Release) -> dict[str, Any]:
     return r.precondition_receipt_json
 
 
+def repository(owner: Skill) -> dict[str, str | bool | None]:
+    return dict(
+        source_repo_id=owner.git_repo_id,
+        skill_dir=owner.skill_dir,
+        enterprise_repo_id=owner.enterprise_repo_id,
+        layered=owner.enterprise_repo_id is not None,
+    )
+
+
+def refs(s: Skill) -> dict[str, str | None]:
+    return dict(verified_ref=s.verified_ref, verified_enterprise_ref=s.verified_enterprise_ref)
+
+
+def registration_matches(owner: Skill, r: Release) -> bool:
+    proof = receipt(r)
+    return (
+        owner.status == "active"
+        and owner.platform_a_name == proof["platform_a_name"]
+        and repository(owner) == proof.get("skill_repository")
+        and refs(owner) == proof["previous_refs"]
+    )
+
+
 def freeze(r: Release, old_digest: str | None = None, **more: Any) -> None:
     pre = dict(
         skill_version=r.expected_old_skill_version,
@@ -156,6 +183,10 @@ def finish(db: Session, r: Release, svc: Services) -> None:
     try:
         with db.begin_nested():
             _complete(db, r, svc)
+    except RegistrationDrift as error:
+        if r.manual_decision_action:
+            raise
+        pause(db, r, error.message)
     except BwdError as error:
         if r.manual_decision_action:
             raise ConflictError("Repair Workbench before confirming the release") from error
@@ -181,10 +212,12 @@ def _complete(db: Session, r: Release, svc: Services) -> None:
         db.execute(select(func.pg_advisory_xact_lock(func.hashtext("bwd:kb:compose"))))
         db.merge(SyncCursor(job_name="kb.compose", cursor=r.target_snapshot_id, updated_at=now))
     if r.skill_id is not None:
-        owner = db.get_one(Skill, r.skill_id, with_for_update=True)
-        refs = proof["target_refs"]
-        owner.verified_ref = refs["verified_ref"]
-        owner.verified_enterprise_ref = refs["verified_enterprise_ref"]
+        owner = db.get_one(Skill, r.skill_id, with_for_update=True, populate_existing=True)
+        if not registration_matches(owner, r):
+            raise RegistrationDrift("Skill registration drift after activation")
+        target_refs = proof["target_refs"]
+        owner.verified_ref = target_refs["verified_ref"]
+        owner.verified_enterprise_ref = target_refs["verified_enterprise_ref"]
         owner.updated_at = now
 
 

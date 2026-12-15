@@ -153,7 +153,7 @@ class Releases:
                 records.fail(db, r, reason)
         if failure:
             raise failure
-        return self._drive(who, r.release_id)
+        return self._drive(who, r.release_id, publishing=True)
 
     def rollback(self, who: TrustedCallerIdentity, key: str, q: Rollback) -> ReleaseView:
         reviewer(who)
@@ -179,7 +179,9 @@ class Releases:
         reviewer(who)
         return self._drive(who, key)
 
-    def _drive(self, who: TrustedCallerIdentity, key: str) -> ReleaseView:
+    def _drive(
+        self, who: TrustedCallerIdentity, key: str, *, publishing: bool = False
+    ) -> ReleaseView:
         # A changed KB must be committed before contacting Platform A. Re-lock and
         # re-query after that commit, including on concurrent process recovery.
         for step in range(2):
@@ -190,7 +192,7 @@ class Releases:
                     if step:
                         return records.view(db, self.svc, who, r)
                     raise ConflictError("Only interrupted switches can be resumed")
-                activation.dispatch(db, self.svc, r, who)
+                activation.dispatch(db, self.svc, r, who, publishing=publishing)
                 if r.status not in ("kb_switched", "failed"):
                     db.flush()
                     return records.view(db, self.svc, who, r)

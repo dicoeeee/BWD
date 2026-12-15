@@ -7,10 +7,10 @@ from bwd.domains.evaluation.facade import BatchManifest, release_coverage
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.digests import compute_tree_digest
 from bwd.kernel.errors import ConflictError, NotFoundError
-from bwd.kernel.models import EvalBatchManifest, Release, Skill
+from bwd.kernel.models import EvalBatchManifest, Release
 from bwd.kernel.skills import check_tree_path
 
-from .records import active, freeze, new, receipt, skill, snapshot
+from .records import active, freeze, new, receipt, refs, repository, skill, snapshot
 from .types import Publish, Services
 
 
@@ -81,10 +81,6 @@ def plan(db: Session, who: TrustedCallerIdentity, q: Publish) -> Release:
     return row
 
 
-def refs(s: Skill) -> dict[str, str | None]:
-    return dict(verified_ref=s.verified_ref, verified_enterprise_ref=s.verified_enterprise_ref)
-
-
 def verify(
     db: Session,
     svc: Services,
@@ -118,6 +114,7 @@ def verify(
     config = ref.get("skill_download_config", {})
     if (
         c.skill_id != b.skill_id
+        or c.candidate_repo != owner.git_repo_id
         or c.candidate_snapshot_id != target.snapshot_id
         or any(
             config.get(k) != getattr(c, k)
@@ -205,6 +202,7 @@ def verify(
             row,
             digest,
             platform_a_name=owner.platform_a_name,
+            skill_repository=repository(owner),
             previous_refs=refs(owner),
             target_refs=target_refs,
             s8b_receipt_id=b.s8b_receipt_id,
@@ -255,6 +253,11 @@ def rollback_plan(
     else:
         pre = proof.get("pre", {})
         post = proof["post"]
+        # The source froze the refs on both sides. A legacy predecessor may
+        # only have refs, but must never contradict a recorded repository.
+        identity = proof.get("skill_repository")
+        if not identity or receipt(prior).get("skill_repository", identity) != identity:
+            raise ConflictError("Missing or inconsistent Skill repository history")
         if (
             not source.target_skill_version
             or not source.target_enterprise_bundle_sha256
@@ -306,5 +309,6 @@ def rollback_plan(
         platform_a_name=proof.get("platform_a_name"),
         previous_refs=proof.get("target_refs"),
         target_refs=proof.get("previous_refs"),
+        **({} if pure else {"skill_repository": proof["skill_repository"]}),
     )
     return row
