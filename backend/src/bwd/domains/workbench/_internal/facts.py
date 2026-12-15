@@ -10,8 +10,10 @@ from sqlalchemy import Select, event, func, select
 from sqlalchemy.orm import Session, SessionTransaction
 
 from bwd.domains.collector.facade import (
+    UNKNOWN_CATEGORY,
     classification_categories,
     classification_name,
+    resolved_primary_category,
     visible_task_ids,
 )
 from bwd.domains.evaluation.facade import confirmed_production_findings
@@ -27,7 +29,7 @@ from bwd.kernel.settings import Settings
 from bwd.kernel.skills import DEFAULT_SKILL
 
 WORKBENCH_LOCK = "bwd:workbench"
-UNKNOWN = "分类待定"
+UNKNOWN = UNKNOWN_CATEGORY
 ForceMajeure = Literal["infra", "permission", "flaky"]
 # Exact classified causes, never a substring search of unconfirmed report prose.
 _EXCLUSIONS: dict[str, ForceMajeure] = {
@@ -53,6 +55,7 @@ class Facts:
     task: HealingTask
     card: AttributionCard | None
     mr: MrBackfillEvent | None
+    category: str
     rounds: list[HealingRound] = field(default_factory=list)
     classifications: list[RoundClassification] = field(default_factory=list)
     confirmed: bool = False
@@ -60,18 +63,6 @@ class Facts:
     @property
     def key(self) -> str:
         return self.task.healing_task_id
-
-    @property
-    def category(self) -> str:
-        # Classifications arrive in latest round, then lowest failure-object index order.
-        return next(
-            (
-                row.primary_category.strip()
-                for row in self.classifications
-                if row.primary_category.strip() not in ("", UNKNOWN)
-            ),
-            UNKNOWN,
-        )
 
     @property
     def categories(self) -> list[str]:
@@ -147,9 +138,9 @@ def task_ids(
 
 def load(db: Session, ids: Select[str]) -> list[Facts]:
     facts = {
-        task.healing_task_id: Facts(task, card, mr)
-        for task, card, mr in db.execute(
-            select(HealingTask, AttributionCard, MrBackfillEvent)
+        task.healing_task_id: Facts(task, card, mr, category)
+        for task, card, mr, category in db.execute(
+            select(HealingTask, AttributionCard, MrBackfillEvent, resolved_primary_category())
             .outerjoin(
                 AttributionCard, AttributionCard.healing_task_id == HealingTask.healing_task_id
             )

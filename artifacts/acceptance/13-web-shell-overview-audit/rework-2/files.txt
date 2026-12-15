@@ -1,0 +1,25 @@
+工单 13 第 2 轮相对第 1 轮待验收工作区的增量（main@81004ca）
+
+修改  web/src/components/diff/patch.ts
+修改  web/src/components/diff/GitDiffPanel.tsx
+新增  web/e2e/13-quoted-paths.spec.ts
+更新  tasks/13-web-shell-design-system-and-overview.md
+更新  tasks/STATUS.md
+
+本轮证据目录 artifacts/acceptance/13-web-shell-overview-audit/rework-2/
+README.md
+files.txt
+red.log
+arch-check.log
+web-verify.log
+mixed-git.diff
+before-mode.png
+after-mode.png
+before-yaml.png
+after-yaml.png
+01-main-light.png
+02-main-dark.png
+03-interactive-overview-filtered.png
+04-interactive-audit-drawer.png
+05-empty-state.png
+06-embed-mode.png

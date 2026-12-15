@@ -1,0 +1,3 @@
+cd backend && uv run --locked pytest -q tests/collector/test_entries.py tests/workbench/test_weekly.py tests/workbench/test_attribution.py
+............................                                             [100%]
+28 passed in 5.76s

@@ -1,0 +1,28 @@
+run: .local_runtime/parallel/run-ykib3ris
+collected: 1330
+collected sha256 (sorted UTF-8 node IDs, LF): 1aa12d2edadbb52c5e811dfedeffa2727f13a62ec64c2f1313c3cd3af908807d
+stage	assigned	passed	skipped	warnings	errors	cleanup	exit
+collect	-	-	-	0	0	verified	0
+w1	233	233	0	0	0	verified	0
+w2	254	253	1	0	0	verified	0
+w3	174	174	0	0	0	verified	0
+w4	176	176	0	0	0	verified	0
+w5	202	202	0	0	0	verified	0
+w6	291	291	0	0	0	verified	0
+selected = 1330 executed = 1330 missing = 0 duplicates = 0 unexpected = 0
+verified phases: 3989
+passed = 1329 skipped = 1 warnings = 0 errors = 0
+passed tests/collector/test_entries.py::test_drilldown_only_latest_valid_primary[\u5206\u7c7b\u5f85\u5b9a-expected2]
+passed tests/collector/test_entries.py::test_drilldown_only_latest_valid_primary[old-expected0]
+passed tests/collector/test_entries.py::test_drilldown_only_latest_valid_primary[secondary-expected1]
+passed tests/collector/test_entries.py::test_drilldown_only_latest_valid_primary[winner-expected3]
+passed tests/collector/test_entries.py::test_drilldown_unknown_before_paging
+skip: tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data requires BWD_RUN_LIVE_ICODE_SMOKE=1
+collection + 6 workers cleanup verified
+.local_runtime/parallel/run-ykib3ris/collect/pytest.log:Exact-name check: verified 0 DBs, 0 buckets
+.local_runtime/parallel/run-ykib3ris/w1/pytest.log:Exact-name check: verified 87 DBs, 57 buckets
+.local_runtime/parallel/run-ykib3ris/w2/pytest.log:Exact-name check: verified 58 DBs, 39 buckets
+.local_runtime/parallel/run-ykib3ris/w3/pytest.log:Exact-name check: verified 111 DBs, 62 buckets
+.local_runtime/parallel/run-ykib3ris/w4/pytest.log:Exact-name check: verified 128 DBs, 56 buckets
+.local_runtime/parallel/run-ykib3ris/w5/pytest.log:Exact-name check: verified 101 DBs, 51 buckets
+.local_runtime/parallel/run-ykib3ris/w6/pytest.log:Exact-name check: verified 82 DBs, 45 buckets

@@ -1,0 +1,46 @@
+ M Makefile
+ M tasks/13-web-shell-design-system-and-overview.md
+ M tasks/STATUS.md
+ M web/package.json
+ M web/playwright.config.ts
+ M web/pnpm-lock.yaml
+ M web/src/app/main.tsx
+ M web/src/lib/base.css
+ M web/tsconfig.json
+ M web/vite.config.ts
+?? artifacts/acceptance/13-web-shell-overview-audit/01-main-light.png
+?? artifacts/acceptance/13-web-shell-overview-audit/02-main-dark.png
+?? artifacts/acceptance/13-web-shell-overview-audit/03-interactive-overview-filtered.png
+?? artifacts/acceptance/13-web-shell-overview-audit/04-interactive-audit-drawer.png
+?? artifacts/acceptance/13-web-shell-overview-audit/05-empty-state.png
+?? artifacts/acceptance/13-web-shell-overview-audit/06-embed-mode.png
+?? artifacts/acceptance/13-web-shell-overview-audit/README.md
+?? artifacts/acceptance/13-web-shell-overview-audit/arch-check.log
+?? artifacts/acceptance/13-web-shell-overview-audit/files.txt
+?? artifacts/acceptance/13-web-shell-overview-audit/red.log
+?? artifacts/acceptance/13-web-shell-overview-audit/web-verify.log
+?? web/e2e/13-web-shell-overview-audit.spec.ts
+?? web/e2e/access.tsx
+?? web/e2e/runtime.ts
+?? web/e2e/samples.py
+?? web/e2e/verify.py
+?? web/src/api/client.ts
+?? web/src/app/Shell.tsx
+?? web/src/app/Toolbar.tsx
+?? web/src/components/charts/EChartBox.tsx
+?? web/src/components/diff/GitDiffPanel.tsx
+?? web/src/components/diff/highlight.ts
+?? web/src/components/markdown/MarkdownViewer.tsx
+?? web/src/components/skill/SkillSelector.tsx
+?? web/src/components/table/DataTable.tsx
+?? web/src/components/ui/controls.tsx
+?? web/src/features/audit/Audit.tsx
+?? web/src/features/audit/Evidence.tsx
+?? web/src/features/audit/Filters.tsx
+?? web/src/features/audit/TaskDrawer.tsx
+?? web/src/features/overview/Overview.tsx
+?? web/src/features/overview/Report.tsx
+?? web/src/features/overview/Signals.tsx
+?? web/src/features/overview/weekly.ts
+?? web/src/lib/scope.ts
+?? web/src/lib/tokens.css

@@ -1,0 +1,17 @@
+diff --git a/notes.txt b/notes.txt
+index 0478e16..76c9980 100644
+--- a/notes.txt
++++ b/notes.txt
+@@ -1 +1 @@
+-ordinary old
++ordinary new
+diff --git "a/\346\236\204\345\273\272.sh" "b/\346\236\204\345\273\272.sh"
+old mode 100644
+new mode 100755
+diff --git "a/\351\205\215\347\275\256.yaml" "b/\351\205\215\347\275\256.yaml"
+index 81ef828..1cae4fd 100644
+--- "a/\351\205\215\347\275\256.yaml"
++++ "b/\351\205\215\347\275\256.yaml"
+@@ -1 +1 @@
+-service: original
++service: updated

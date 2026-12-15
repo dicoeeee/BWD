@@ -107,6 +107,11 @@ openapi: web-deps
 web-verify: web-deps
 	$(WEB) typecheck
 	$(WEB) build
+	$(MAKE) web-e2e
+
+.PHONY: web-e2e
+web-e2e: node-ready
+	cd backend && PYTHONPATH=tests:../scripts $(UV) run --locked python -u ../web/e2e/verify.py
 
 .PHONY: kb-benchmark
 kb-benchmark:

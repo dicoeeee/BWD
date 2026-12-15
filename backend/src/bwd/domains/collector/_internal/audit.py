@@ -1,6 +1,6 @@
 """Read through the authorized task. Artifact selectors are names, never storage URIs."""
 
-from sqlalchemy import Select, func, select
+from sqlalchemy import ColumnElement, Select, func, select
 from sqlalchemy.orm import Session
 
 from bwd.kernel.auth import TrustedCallerIdentity
@@ -32,6 +32,29 @@ from .views import (
 )
 
 _PREVIEW_BYTES = 16 * 1024
+UNKNOWN_CATEGORY = "分类待定"
+# Match Python str.strip() on archived categories, including non-ASCII separators.
+_WHITESPACE = (
+    " \t\n\r\v\f\x1c\x1d\x1e\x1f\x85\xa0\u1680\u2000\u2001\u2002\u2003\u2004"
+    "\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000"
+)
+
+
+def resolved_primary_category() -> ColumnElement[str]:
+    """One category per HealingTask for both weekly reporting and audit drilldown."""
+    label = func.btrim(RoundClassification.primary_category, _WHITESPACE)
+    first = (
+        select(label)
+        .where(
+            RoundClassification.healing_task_id == HealingTask.healing_task_id,
+            label.not_in(("", UNKNOWN_CATEGORY)),
+        )
+        .order_by(RoundClassification.round_no.desc(), RoundClassification.failure_object_idx)
+        .limit(1)
+        .correlate(HealingTask)
+        .scalar_subquery()
+    )
+    return func.coalesce(first, UNKNOWN_CATEGORY)
 
 
 def _scope(caller: TrustedCallerIdentity, query: ScopeFilter) -> Select[HealingTask]:
@@ -69,11 +92,7 @@ def list_tasks(db: Session, caller: TrustedCallerIdentity, query: TaskFilter) ->
     if query.signal_tag is not None:
         stmt = stmt.where(HealingTask.signal_tags.contains([query.signal_tag]))
     if query.primary_category is not None:
-        matches = select(RoundClassification.id).where(
-            RoundClassification.healing_task_id == HealingTask.healing_task_id,
-            RoundClassification.primary_category == query.primary_category,
-        )
-        stmt = stmt.where(matches.exists())
+        stmt = stmt.where(resolved_primary_category() == query.primary_category)
     if query.start:
         stmt = stmt.where(HealingTask.task_started_at >= query.start)
     if query.end:

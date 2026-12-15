@@ -1,6 +1,97 @@
 @import "tailwindcss";
+@import "./tokens.css";
 
-:root {
-  font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC",
-    "Microsoft YaHei", system-ui, sans-serif;
+@layer base {
+  body { @apply bg-canvas font-sans text-primary text-[13px] antialiased tabular-nums; }
+  * { @apply border-line; }
+  h1 { @apply text-[24px] leading-8 font-semibold tracking-tight; }
+  h2 { @apply flex items-center gap-2 text-[15px] font-semibold; }
+  h2 > svg { @apply size-[17px] text-secondary; }
+  button, select { cursor: pointer; }
+  :disabled { cursor: default; opacity: .48; }
+  :focus-visible { outline: 2px solid var(--accent-brand); outline-offset: 2px; }
+  code, pre { @apply font-mono; overflow-wrap: anywhere; }
+  pre { white-space: pre-wrap; }
+  svg { flex-shrink: 0; }
+  th { @apply bg-subtle font-medium text-secondary; }
+  th, td { @apply border-t px-5 py-3 text-left; }
+}
+
+@layer components {
+  .card { @apply min-w-0 rounded-xl border bg-surface; }
+  .btn, .select select, .field {
+    @apply inline-flex h-8 min-w-0 items-center justify-center gap-2 rounded-md border border-strong bg-surface px-3 font-medium whitespace-nowrap text-secondary;
+  }
+  .btn:not(:disabled):hover, .select select:hover { @apply bg-subtle text-primary; }
+  .btn.primary { @apply border-brand bg-brand text-white; }
+  .btn.primary:hover:not(:disabled) { @apply bg-brand text-white brightness-95; }
+  .btn.icon { @apply size-8 border-transparent bg-transparent p-0; }
+  .btn.icon svg { @apply size-[17px]; }
+  .select { @apply relative inline-flex min-w-0 items-center; }
+  .select svg { @apply pointer-events-none absolute text-secondary; }
+  .select > svg:first-child { @apply left-2.5; }
+  .select > svg:last-child { @apply right-2; }
+  .select select { @apply w-full appearance-none truncate pr-7; }
+  .select svg + select { @apply pl-8; }
+  .field:focus, .select select:focus { @apply border-brand; }
+  .badge { @apply inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap; }
+  .pass { @apply bg-pass-bg text-pass; }
+  .danger { @apply bg-danger-bg text-danger; }
+  .warn { @apply bg-warn-bg text-warn; }
+  .neutral { @apply bg-neutral-bg text-neutral; }
+  .info { @apply bg-info-bg text-info; }
+  .shell { @apply flex min-h-dvh; }
+  aside { @apply sticky top-0 flex h-dvh w-[228px] shrink-0 flex-col border-r bg-surface; }
+  .brand { @apply flex h-16 items-center gap-2.5 px-5 text-[20px] font-bold tracking-tight; }
+  .brand span { @apply grid size-8 place-items-center rounded-[9px] bg-brand text-white; }
+  nav { @apply px-3; }
+  nav p { @apply mx-3 mt-5 mb-3 text-xs text-muted; }
+  nav a { @apply mb-1 flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-secondary; }
+  nav a:hover { @apply bg-subtle; }
+  nav a[aria-current] { @apply bg-brand/10 font-semibold text-brand; }
+  .account { @apply mt-auto flex items-center gap-2 border-t p-4; }
+  .account b { @apply grid size-8 place-items-center rounded-full bg-brand/10 text-brand; }
+  .account .select { @apply flex-1; }
+  .account select { @apply border-transparent pl-0.5; }
+  .collapsed aside { width: 60px; }
+  .collapsed .brand, .collapsed .account { @apply justify-center px-0; }
+  .collapsed .brand button { margin: 0; }
+  .collapsed nav { @apply px-2; }
+  .collapsed nav a { @apply justify-center px-0; }
+  header { @apply sticky top-0 z-10 flex h-12 items-center gap-4 border-b bg-surface px-6; }
+  .crumb { @apply flex items-center gap-2.5 whitespace-nowrap text-muted; }
+  .crumb strong { @apply font-medium text-secondary; }
+  .skill-select select { @apply h-[30px] max-w-56 text-xs text-primary; }
+  .versions, .versions a, .versions span { @apply flex min-w-0 items-center gap-2 text-xs text-secondary; }
+  .versions a { @apply max-w-36 rounded-full border px-2.5 py-1 font-mono whitespace-nowrap text-primary; }
+  .versions a code { @apply min-w-0 truncate; }
+  .versions details a { @apply w-80 max-w-none; }
+  .versions a:hover { @apply border-brand text-brand; }
+  .versions i { @apply size-1.5 shrink-0 rounded-full bg-pass; }
+  .versions span { @apply shrink-0 font-mono whitespace-nowrap; }
+  header .warn { @apply border border-warn/30 px-2.5 py-1 text-[10px] tracking-wider; }
+  main { @apply mx-auto max-w-[1680px] space-y-4 p-6; }
+  .embed main { @apply max-w-none p-4; }
+  .page-head { @apply flex flex-wrap items-center justify-between gap-3; }
+  .page-head p { @apply mt-1 text-secondary; }
+  .panel-head { @apply flex min-h-14 items-center justify-between gap-2 px-5; }
+  .seg { @apply flex rounded-md bg-subtle p-0.5; }
+  .seg button { @apply rounded px-2 py-1 text-xs font-medium text-secondary; }
+  .seg button[aria-pressed="true"] { @apply bg-surface text-primary ring-1 ring-line; }
+  @media (max-width: 1160px) {
+    .crumb, .versions span { display: none; }
+  }
+  @media (max-width: 920px) {
+    header { @apply h-auto min-h-12 flex-wrap gap-2 px-3 py-2; }
+    main { @apply p-4; }
+    aside { @apply w-[180px]; }
+  }
+  @media (max-width: 700px) {
+    aside { width: 60px; }
+    nav a, .brand, .account { @apply justify-center gap-0 px-0 text-[0px]; }
+    .brand span, nav p, .account .select, .brand button { display: none; }
+    .brand { height: 16px; }
+    .account b { font-size: 13px; }
+    .skill-select select { max-width: 185px; }
+  }
 }

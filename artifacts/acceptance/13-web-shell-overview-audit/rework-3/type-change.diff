@@ -1,0 +1,16 @@
+diff --git a/gradlew a/gradlew
+deleted file mode 120000
+index 633f387..0000000
+--- a/gradlew
++++ /dev/null
+@@ -1 +0,0 @@
+-scripts/gradle-wrapper
+\ No newline at end of file
+diff --git b/gradlew b/gradlew
+new file mode 100755
+index 0000000..3937f6e
+--- /dev/null
++++ b/gradlew
+@@ -0,0 +1,2 @@
++#!/bin/sh
++echo local-wrapper

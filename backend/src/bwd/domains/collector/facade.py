@@ -16,6 +16,7 @@ from bwd.ports.code_host import CodeHostMrPort
 from bwd.ports.storage import ObjectStoragePort
 
 from ._internal import audit, backfill, sync
+from ._internal.audit import UNKNOWN_CATEGORY, resolved_primary_category
 from ._internal.ingest import save_bundle
 from ._internal.report import classification_name
 from ._internal.signals import refresh_archived_tags
@@ -34,6 +35,7 @@ SYNC_MR_JOB = backfill.SYNC_MR_JOB
 __all__ = [
     "SYNC_BA_JOB",
     "SYNC_MR_JOB",
+    "UNKNOWN_CATEGORY",
     "AttributionView",
     "Collector",
     "DetailFilter",
@@ -42,6 +44,7 @@ __all__ = [
     "TaskPage",
     "classification_categories",
     "classification_name",
+    "resolved_primary_category",
 ]
 
 

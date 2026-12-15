@@ -1,0 +1,54 @@
+工单 13 第 1 轮返工 · 相对于本轮开始时的待验收工作区
+M 为本轮修改，A 为本轮新增。数字为当前行数。
+
+实现、测试及交接记录（18 个文件）
+M 173 backend/src/bwd/domains/collector/_internal/audit.py
+M 220 backend/src/bwd/domains/collector/facade.py
+M 184 backend/src/bwd/domains/workbench/_internal/facts.py
+M 278 backend/tests/collector/test_entries.py
+M  56 tasks/13-web-shell-design-system-and-overview.md
+M 107 tasks/STATUS.md
+A 120 web/e2e/13-rework.spec.ts
+A  57 web/e2e/controls.ts
+M  63 web/e2e/runtime.ts
+M 124 web/e2e/samples.py
+M  95 web/src/app/Toolbar.tsx
+M  54 web/src/components/diff/GitDiffPanel.tsx
+A  70 web/src/components/diff/patch.ts
+M  50 web/src/features/audit/Evidence.tsx
+M  64 web/src/features/audit/Filters.tsx
+M  94 web/src/features/audit/TaskDrawer.tsx
+A  17 web/src/features/audit/repositories.ts
+M  97 web/src/lib/base.css
+
+本轮验收产物
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/01-main-light.png
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/02-main-dark.png
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/03-interactive-overview-filtered.png
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/04-interactive-audit-drawer.png
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/05-empty-state.png
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/06-embed-mode.png
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/README.md
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/after-dates.png
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/after-history.png
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/after-releases.png
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/after-sibling.png
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/after-unknown.png
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/after-web-grouped.png
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/after-web-plain.png
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/arch-check.log
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/before-dates.png
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/before-history.png
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/before-releases.png
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/before-sibling.png
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/before-unknown.png
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/before-web-grouped.png
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/before-web-plain.png
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/files.txt
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/focused.log
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/openapi.log
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/parallel-summary.log
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/red.log
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/screenshots.log
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/test-parallel.log
+A     artifacts/acceptance/13-web-shell-overview-audit/rework-1/web-verify.log

@@ -1,0 +1,113 @@
+"""Disposable mock services for make web-verify. Reuse the repository's test isolation."""
+import os
+import signal
+import socket
+import subprocess
+import sys
+import time
+from contextlib import ExitStack, contextmanager
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.error import URLError
+from urllib.request import ProxyHandler, build_opener
+from uuid import uuid4
+
+from runtime_resources import created, disposable_database, local_bucket, upgrade
+from seed_demo import check_config, seed
+
+from bwd.apps.bootstrap import build_storage
+from bwd.kernel.settings import ROOT, Settings
+from samples import add_samples
+
+WEB = ROOT / "web"
+HOST = "127.0.0.1"
+
+
+@contextmanager
+def child(*command, **kwargs):
+    process = subprocess.Popen(command, start_new_session=True, **kwargs)
+    try:
+        yield process
+    finally:
+        if process.poll() is None:
+            os.killpg(process.pid, signal.SIGTERM)
+            try:
+                process.wait(timeout=8)
+            except subprocess.TimeoutExpired:
+                os.killpg(process.pid, signal.SIGKILL)
+                process.wait()
+
+
+def wait_for(process, url):
+    http = build_opener(ProxyHandler({}))
+    for _ in range(300):
+        if process.poll() is not None:
+            raise RuntimeError(f"Server exited before {url} was ready")
+        try:
+            with http.open(url, timeout=2) as response:
+                if response.status == 200:
+                    return
+        except (URLError, TimeoutError):
+            time.sleep(0.1)
+    raise RuntimeError(f"Server unavailable: {url}")
+
+
+def verify(settings, work):
+    with ExitStack() as stack:
+        ports = {}
+        for name in ("API", "WEB"):
+            sock = stack.enter_context(socket.socket())
+            sock.bind((HOST, int(os.environ.get(f"BWD_{name}_PORT") or 0)))
+            ports[name] = sock.getsockname()[1]
+        print(f"Isolated {settings.pg_database} / {settings.storage_bucket} / {ports}")
+        env = dict(os.environ, BWD_DATABASE_URL=settings.postgres_dsn,
+                   BWD_API_PORT=str(ports["API"]), BWD_WEB_PORT=str(ports["WEB"]),
+                   BWD_API_HOST=HOST, BWD_WEB_HOST=HOST,
+                   BWD_STORAGE_BUCKET=settings.storage_bucket,
+                   BWD_DEMO_GIT_DIR=str(settings.demo_git_dir),
+                   BWD_PLATFORM_A_STATE_FILE=str(settings.platform_state_path),
+                   BWD_EVAL_BUNDLE_DIR=str(settings.eval_bundle_dir),
+                   BWD_SEED_PROFILE="multi", BWD_LOG_LEVEL="WARNING")
+    with child(sys.executable, "-m", "bwd.apps.api.main", cwd=ROOT / "backend", env=env) as api:
+        wait_for(api, f"http://{HOST}:{ports['API']}/readyz")
+        with child(WEB / "node_modules/.bin/vite", "preview", cwd=WEB, env=env) as preview:
+            wait_for(preview, f"http://{HOST}:{ports['WEB']}/readyz")
+            with child(WEB / "node_modules/.bin/playwright", "test", "--output",
+                       work / "results", cwd=WEB, env=env) as tests:
+                if tests.wait():
+                    raise SystemExit(tests.returncode)
+
+
+def stop(signum, _frame):
+    raise SystemExit(128 + signum)
+
+
+def main():
+    signal.signal(signal.SIGTERM, stop)
+    try:
+        with TemporaryDirectory(dir=ROOT / ".local_runtime", prefix="web-") as tmp, \
+                disposable_database(prefix="bwd_web") as engine:
+            work = Path(tmp)
+            settings = Settings(
+                pg_database=engine.url.database,
+                database_url=engine.url.render_as_string(hide_password=False),
+                storage_bucket=f"bwd-web-{uuid4().hex}", demo_git_dir=work / "git",
+                eval_bundle_dir=work / "bundles", platform_a_state_file=work / "platform.json",
+                seed_profile="multi",
+            )
+            check_config(settings)
+            if settings.adapter_modes["auth"] != "mock_header":
+                raise ValueError("Web verification requires local mock authentication")
+            storage = build_storage(settings)
+            with local_bucket(storage.client, settings):
+                upgrade(engine)
+                seed(settings, False)
+                add_samples(engine, storage, settings)
+                verify(settings, work)
+    finally:
+        created.verify_cleanup()
+        print("Temporary services stopped. Database and bucket cleanup verified.")
+
+
+if __name__ == "__main__":
+    main()

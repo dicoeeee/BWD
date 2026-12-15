@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light;
+  --bg-canvas: #F8F9FB;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F3F7;
+  --border-subtle: #E4E7EE;
+  --border-strong: #CFD5E2;
+  --text-primary: #111827;
+  --text-secondary: #4B5565;
+  --text-muted: #7A8599;
+  --accent-brand: #2563EB;
+  --status-pass: #059669;
+  --status-pass-bg: #ECFDF5;
+  --status-warn: #D97706;
+  --status-warn-bg: #FFFBEB;
+  --status-danger: #DC2626;
+  --status-danger-bg: #FEF2F2;
+  --status-neutral: #475569;
+  --status-neutral-bg: #F1F5F9;
+  --status-info: #0284C7;
+  --status-info-bg: #F0F9FF;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #0B0D12;
+  --bg-surface: #12151D;
+  --bg-subtle: #1A1F2B;
+  --border-subtle: #232938;
+  --border-strong: #333C52;
+  --text-primary: #F3F5F9;
+  --text-secondary: #9BA3B4;
+  --text-muted: #697389;
+  --accent-brand: #3B82F6;
+  --status-pass: #34D399;
+  --status-pass-bg: #064E3B59;
+  --status-warn: #FBBF24;
+  --status-warn-bg: #78350F59;
+  --status-danger: #F87171;
+  --status-danger-bg: #7F1D1D59;
+  --status-neutral: #94A3B8;
+  --status-neutral-bg: #1E293B;
+  --status-info: #38BDF8;
+  --status-info-bg: #0C4A6E59;
+}
+@theme inline {
+  --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-line: var(--border-subtle);
+  --color-strong: var(--border-strong);
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-brand: var(--accent-brand);
+  --color-pass: var(--status-pass);
+  --color-pass-bg: var(--status-pass-bg);
+  --color-warn: var(--status-warn);
+  --color-warn-bg: var(--status-warn-bg);
+  --color-danger: var(--status-danger);
+  --color-danger-bg: var(--status-danger-bg);
+  --color-neutral: var(--status-neutral);
+  --color-neutral-bg: var(--status-neutral-bg);
+  --color-info: var(--status-info);
+  --color-info-bg: var(--status-info-bg);
+}

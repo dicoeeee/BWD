@@ -3,8 +3,10 @@ from threading import Event
 
 import httpx
 import pytest
+from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
+from workbench_fixtures import classification, task
 
 from bwd.apps import bootstrap
 from bwd.apps.api.main import create_app
@@ -209,3 +211,68 @@ async def test_reviewer_mr_backfill_queues_job_and_serves_archived_diff(
     response = await client.get(AUDIT + "/demo-alpha?artifact=human_net_diff", headers=ALPHA)
     assert response.status_code == 200
     assert "testRelease" in response.json()["artifact_preview"]["text"]
+
+
+@pytest.fixture
+def drilldown(engine, monkeypatch):
+    # Both real routes must read the same isolated database.
+    monkeypatch.setenv("BWD_DATABASE_URL", engine.url.render_as_string(hide_password=False))
+    with TestClient(create_app(), headers=ALPHA) as http:
+
+        def read(category, *, limit=10, offset=0):
+            filters = {"primary_category": category, "release_id": "rel-002"}
+            weekly = http.get(
+                "/api/v1/workbench/overview/weekly", params={**filters, "week_key": "2026-W46"}
+            )
+            page = http.get(
+                AUDIT,
+                params={
+                    **filters,
+                    "skill_id": "ci-self-healing",
+                    "date_from": "2026-11-09",
+                    "date_to": "2026-11-15",
+                    "limit": limit,
+                    "offset": offset,
+                },
+            )
+            assert weekly.status_code == page.status_code == 200
+            count = weekly.json()["task_count"]
+            assert page.json()["total"] == count
+            return count, [row["healing_task_id"] for row in page.json()["items"]]
+
+        yield read
+
+
+def test_drilldown_unknown_before_paging(engine, drilldown):
+    with Session(engine) as db, db.begin():
+        for i, label in enumerate([None, "", "分类待定", " \t　", " 分类待定 ", None]):
+            key = f"pending-{i}"
+            task(db, key, category=None, days=-14 + i, release="rel-002")
+            if label is not None:
+                classification(db, key, 1, 1, label)
+        task(db, "newer", category="known", days=-8, release="rel-002")
+        task(db, "other-week", category=None, days=-7, release="rel-002")
+        task(db, "other-release", category=None, days=-12)
+        task(db, "invisible", category=None, days=-13, release="rel-002", project="secret")
+    for offset in (0, 2, 4, 6):
+        assert drilldown("分类待定", limit=2, offset=offset) == (
+            6,
+            [f"pending-{i}" for i in reversed(range(6))][offset : offset + 2],
+        )
+
+
+@pytest.mark.parametrize(
+    ("category", "expected"),
+    [("old", []), ("secondary", []), ("分类待定", []), ("winner", ["changed", "fallback"])],
+)
+def test_drilldown_only_latest_valid_primary(engine, drilldown, category, expected):
+    with Session(engine) as db, db.begin():
+        for key in ("changed", "fallback"):
+            task(db, key, category=None, rounds=3, days=-12, release="rel-002")
+            classification(db, key, 1, 1, "old")
+            classification(db, key, 3, 1, "分类待定")
+            classification(db, key, 3, 2, " ")
+            n = 3 if key == "changed" else 2
+            classification(db, key, n, 4, "secondary")
+            classification(db, key, n, 3, "\u00a0winner\t")
+    assert drilldown(category) == (len(expected), expected)
