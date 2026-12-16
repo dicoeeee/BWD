@@ -126,6 +126,8 @@ PUT:/items/{repo_id}/{node_id} POST:/items/{repo_id}/{node_id}/promote
 GET:/items/{repo_id}/{node_id}/diff
 """,
     "tests/kb/test_http.py",
+    "tests/kb/test_web.py",
+    KB_RELEASE,
     "tests/contracts/test_kb_git.py",
     ANTI_03,
     AUTH,
@@ -135,9 +137,10 @@ routes(
     "/api/v1/kb",
     """
 POST:/tools/ls POST:/tools/grep POST:/tools/read POST:/tools/search POST:/tools/wiki_search
-POST:/search
+POST:/search POST:/graph
 """,
     "tests/kb/test_tool_budget.py",
+    "tests/kb/test_web.py",
     "tests/kb/test_lifecycle_search.py",
     "tests/kb/test_seeded_tool_smoke.py",
     ANTI_03,
@@ -148,9 +151,10 @@ routes(
     "/api/v1/kb",
     """
 POST:/wiki-migrations/batches GET:/wiki-migrations/batches/{batch_id} GET:/wiki-migrations
-POST:/wiki-migrations/{migration_id}/decision
+GET:/wiki-migrations/{migration_id} POST:/wiki-migrations/{migration_id}/decision
 """,
     "tests/kb/test_wiki_migrations.py",
+    "tests/kb/test_web.py",
     "tests/contracts/test_corp_wiki.py",
     AUTH,
 )

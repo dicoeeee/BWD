@@ -169,7 +169,12 @@ class LocalBareGit:
             previous = commit_sha(repo, ref)
         except subprocess.CalledProcessError:
             previous = ""
-        if base_repo_id is not None:
+        if base_repo_id == repo_id:
+            # Create once from the exact same-repository pin, even ahead of main.
+            if previous or expected_base_commit is None:
+                raise GitConflictError("Expected a new branch and a pinned repository base")
+            base = _resolve(repo, expected_base_commit)
+        elif base_repo_id is not None:
             # A product promotion branch imports only the shared base and the public edit.
             if previous or expected_base_commit is None:
                 raise GitConflictError("Promotion requires a new branch and a pinned public base")

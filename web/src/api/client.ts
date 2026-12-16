@@ -23,9 +23,35 @@ async function read<T>(request: Promise<{ data?: T; response: Response; error?: 
 
 export const readiness = () => read(createClient<paths>().GET("/readyz"));
 
+type ItemKey = Pick<Schema["Item"], "repo_id" | "node_id">;
+
 export function client(caller: string | null, baseUrl?: string) {
   const http = createClient<paths>({ baseUrl, headers: caller ? { "X-BWD-User": caller } : {} });
   return {
+    snapshots: () => read(http.GET("/api/v1/kb/snapshots")),
+    buildSnapshot: (body: Schema["SnapshotBuild"]) => read(http.POST("/api/v1/kb/snapshots/build", { body })),
+    search: (body: Schema["HumanSearch"], signal: AbortSignal) =>
+      read(http.POST("/api/v1/kb/search", { body, signal })),
+    graph: (body: Schema["HumanGraph"], signal: AbortSignal) =>
+      read(http.POST("/api/v1/kb/graph", { body, signal })),
+    item: (path: ItemKey, snapshot_id: string, signal: AbortSignal, product?: string) =>
+      read(http.GET("/api/v1/kb/items/{repo_id}/{node_id}", { params: { path, query: { snapshot_id, product } }, signal })),
+    edit: (path: ItemKey, body: Schema["Edit"]) =>
+      read(http.PUT("/api/v1/kb/items/{repo_id}/{node_id}", { params: { path }, body })),
+    promote: (path: ItemKey, body: Schema["Promotion"]) =>
+      read(http.POST("/api/v1/kb/items/{repo_id}/{node_id}/promote", { params: { path }, body })),
+    diff: (path: ItemKey, query: Query<"/api/v1/kb/items/{repo_id}/{node_id}/diff">) =>
+      read(http.GET("/api/v1/kb/items/{repo_id}/{node_id}/diff", { params: { path, query } })),
+    migrations: (product: string, signal: AbortSignal) =>
+      read(http.GET("/api/v1/kb/wiki-migrations", { params: { query: { product } }, signal })),
+    migration: (migration_id: string, signal: AbortSignal) =>
+      read(http.GET("/api/v1/kb/wiki-migrations/{migration_id}", { params: { path: { migration_id } }, signal })),
+    importWiki: (body: Schema["BatchRequest"]) =>
+      read(http.POST("/api/v1/kb/wiki-migrations/batches", { body })),
+    batch: (batch_id: string) =>
+      read(http.GET("/api/v1/kb/wiki-migrations/batches/{batch_id}", { params: { path: { batch_id } } })),
+    decide: (migration_id: string, body: Schema["Decision"]) =>
+      read(http.POST("/api/v1/kb/wiki-migrations/{migration_id}/decision", { params: { path: { migration_id } }, body })),
     skills: () => read(http.GET("/api/v1/skills")),
     active: (skill: string) => read(http.GET("/api/v1/releases/active", {
       params: { query: skill === "all" ? {} : { skill_id: skill } },

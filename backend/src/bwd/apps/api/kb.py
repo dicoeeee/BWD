@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
 
 from bwd.apps import bootstrap
-from bwd.apps.api.kb_tools import tools_router
+from bwd.apps.api.kb_tools import enrich, tools_router
 from bwd.domains.kb.facade import Item, KnowledgeBase, Snapshot, narrow
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.settings import Settings
@@ -43,7 +43,10 @@ class Promotion(Inputs):
 
 class Edit(Promotion):
     expected_blob_sha: str = Field(pattern=r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
-    branch: str = "candidate/kb"
+    branch: str = Field(
+        default="candidate/kb",
+        description="Edit branch, or new candidate/disable-* from the active snapshot pin.",
+    )
 
 
 class ItemDiff(BaseModel):
@@ -85,9 +88,11 @@ def kb_routes(settings: Settings) -> APIRouter:
         query: Annotated[ItemQuery, Query()],
         who: Annotated[TrustedCallerIdentity, Depends(caller)],
     ) -> Item:
-        return kb().item(
-            narrow(who, query.product, query.project), repo_id, node_id, query.snapshot_id
+        item = kb().item(
+            who, repo_id, node_id, query.snapshot_id, product=query.product, project=query.project
         )
+        enrich(item.graph, kb(), narrow(who, query.product, query.project))
+        return item
 
     @router.put("/items/{repo_id}/{node_id}")
     def edit(

@@ -1,0 +1,31 @@
+$ make test PYTEST_ARGS='../.local_runtime/t14-r2/review/test_round1.py -s --tb=short'
+cd backend && uv run --locked pytest -q ../.local_runtime/t14-r2/review/test_round1.py -s --tb=short
+  ➜  Local:   http://127.0.0.1:58571/
+
+Running 2 tests using 1 worker
+
+(node:53369) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+One concurrent change to unrelated.txt after the vote, before Git write
+Native fetch POST /api/v1/kb/wiki-migrations/95d3466e891a422ab6c7cb62e59550e3/decision 409
+Beta summary retry sent same null SHA, HTTP 200 writes 3
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw console events [{"url":"http://127.0.0.1:58571/api/v1/kb/wiki-migrations/95d3466e891a422ab6c7cb62e59550e3/decision","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  1 e2e/review.spec.ts:5:1 › Independent: first-time Wiki file, use the summary retry after a concurrent unrelated commit (4.2s)
+control bounds · violations=0
+Shared item bwd-kb-shared:PIT-0005 on active kb-6404a4a8842f7d5742e3c47e36f5cd5f8c3fd3be41afad8f215ecc5ada8536f6 status published AI true access_scope product:alpha shared-only preview null? true Alpha Agent HTTP 200 Alpha preview matches; emergency buttons 1
+Control count in structured card 1
+Release kb_emergency_disable 200 kb-6404a4a8842f7d5742e3c47e36f5cd5f8c3fd3be41afad8f215ecc5ada8536f6 → kb-54a8592b34915aed468a33f95ac39c0ea9f3b03fc1c9b0ec511440cee1a14237
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  2 e2e/review.spec.ts:37:1 › Independent: online shared pitfall readable in Alpha, multi-product reviewer retains emergency control (3.3s)
+
+  2 passed (8.3s)
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-6404a4a8842f7d5742e3c47e36f5cd5f8c3fd3be41afad8f215ecc5ada8536f6, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-e40e6e6c56504c469232ec307b85a7db candidate-s8-e40e6e6c56504c469232ec307b85a7db; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+Isolated bwd_web_968089001da04c31bd4c228582f419b5 / bwd-web-10a65620df2648e3bdbab0cc4f7457c0 / {'API': 58570, 'WEB': 58571}
+Temporary services stopped. Database and bucket cleanup verified.
+.
+1 passed in 68.21s (0:01:08)
+exit=0

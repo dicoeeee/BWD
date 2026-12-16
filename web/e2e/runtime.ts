@@ -3,14 +3,30 @@ import { controls } from "./controls";
 
 export const bundle = "../artifacts/acceptance/13-web-shell-overview-audit/rework-1";
 
+const negative = new WeakMap<Page, { url: string; status: 404 | 409; method: string }>();
+
+// Opt in for exactly one observed network failure. Never suppress a console event.
+export async function nativeError(page: Page, method: "PUT" | "POST", path: string, status: 404 | 409) {
+  const response = await page.waitForResponse(r => {
+    const url = new URL(r.url());
+    return url.pathname + url.search === path && r.request().method() === method && r.status() === status;
+  });
+  expect(response.request().resourceType()).toBe("fetch");
+  expect(negative.has(page)).toBe(false);
+  negative.set(page, { url: response.url(), method, status });
+  console.log("Native fetch", method, path, status);
+  return response;
+}
+
 export const test = base.extend({
   page: async ({ page, baseURL }, use) => {
     const failures: string[] = [];
-    let consoleErrors = 0, pageErrors = 0, serverErrors = 0, overflow = 0;
+    const consoleErrors: { url: string; text: string; args: number }[] = [];
+    const clientErrors: { url: string; method: string; status: number }[] = [];
+    let pageErrors = 0, serverErrors = 0, overflow = 0;
     page.on("console", message => {
       if (message.type() === "error") {
-        consoleErrors++;
-        failures.push(message.text());
+        consoleErrors.push({ url: message.location().url, text: message.text(), args: message.args().length });
       }
     });
     page.on("pageerror", error => { pageErrors++; failures.push(error.stack ?? error.message); });
@@ -18,6 +34,8 @@ export const test = base.extend({
       if (response.status() >= 500) {
         serverErrors++;
         failures.push(`${response.status()} ${response.url()}`);
+      } else if (response.status() >= 400) {
+        clientErrors.push({ url: response.url(), method: response.request().method(), status: response.status() });
       }
     });
     page.on("request", request => {
@@ -29,7 +47,19 @@ export const test = base.extend({
       overflow = await page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - innerWidth));
       await layout(page);
     }
-    console.log(`raw console.error=${consoleErrors} / pageerror=${pageErrors} / 5xx=${serverErrors} / overflow=${overflow}`);
+    console.log(`raw console.error=${consoleErrors.length} / pageerror=${pageErrors} / 5xx=${serverErrors} / overflow=${overflow}`);
+    const expected = negative.get(page);
+    if (expected) {
+      console.log("raw console events", JSON.stringify(consoleErrors));
+      expect(clientErrors).toEqual([expected]);
+      const status = expected.status === 404 ? "404 (Not Found)" : "409 (Conflict)";
+      expect(consoleErrors).toEqual([{
+        url: expected.url, args: 0, text: "Failed to load resource: the server responded with a status of " + status,
+      }]);
+      console.log("expected native resource errors=1 / unexpected console.error=0");
+    } else {
+      expect(consoleErrors).toEqual([]);
+    }
     expect(failures).toEqual([]);
     expect(overflow).toBe(0);
   },

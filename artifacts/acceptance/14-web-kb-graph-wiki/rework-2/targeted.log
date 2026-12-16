@@ -1,0 +1,5 @@
+$ make test PYTEST_ARGS='tests/kb/test_web.py tests/kb/test_http.py tests/kb/test_snapshots.py tests/kb/test_lifecycle_search.py tests/kb/test_wiki_migrations.py tests/contracts/test_kb_git.py tests/release/test_kb_release.py tests/ticket11c/test_graph.py tests/integration/test_anti_03.py tests/workbench/test_anti_03_replay.py -rs --tb=short'
+cd backend && uv run --locked pytest -q tests/kb/test_web.py tests/kb/test_http.py tests/kb/test_snapshots.py tests/kb/test_lifecycle_search.py tests/kb/test_wiki_migrations.py tests/contracts/test_kb_git.py tests/release/test_kb_release.py tests/ticket11c/test_graph.py tests/integration/test_anti_03.py tests/workbench/test_anti_03_replay.py -rs --tb=short
+..................................................                       [100%]
+50 passed in 67.24s (0:01:07)
+exit=0

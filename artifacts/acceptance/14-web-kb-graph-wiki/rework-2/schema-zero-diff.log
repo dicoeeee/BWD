@@ -1,0 +1,8 @@
+$ git rev-parse HEAD
+b01f6ef893614e9c29969eca07ce7429d6a45119
+$ git diff --exit-code HEAD -- contracts/db backend/src/bwd/kernel/models backend/alembic
+$ git status --porcelain -uall -- contracts/db backend/src/bwd/kernel/models backend/alembic
+DDL / ORM / Alembic: 0 tracked and 0 untracked changes
+$ shasum -a 256 -c .local_runtime/t14-r2/openapi.sha256
+contracts/api/openapi.json: OK
+web/src/api/schema.d.ts: OK

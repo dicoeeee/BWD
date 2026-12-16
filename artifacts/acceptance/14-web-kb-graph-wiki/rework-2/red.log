@@ -1,0 +1,341 @@
+$ make test PYTEST_ARGS='tests/kb/test_web.py::test_emergency_disable_eligibility_is_independent_of_preview --tb=short'
+cd backend && uv run --locked pytest -q tests/kb/test_web.py::test_emergency_disable_eligibility_is_independent_of_preview --tb=short
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________ test_emergency_disable_eligibility_is_independent_of_preview _________
+tests/kb/test_web.py:167: in test_emergency_disable_eligibility_is_independent_of_preview
+    assert item["can_prepare_emergency_disable"] is True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'can_prepare_emergency_disable'
+=========================== short test summary info ============================
+FAILED tests/kb/test_web.py::test_emergency_disable_eligibility_is_independent_of_preview
+1 failed in 1.76s
+make: *** [test] Error 1
+exit=2
+$ make web-e2e
+cd backend && PYTHONPATH=tests:../scripts uv run --locked python -u ../web/e2e/verify.py
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-6404a4a8842f7d5742e3c47e36f5cd5f8c3fd3be41afad8f215ecc5ada8536f6, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-82203175a9514e2d9d87dca9e03971fb candidate-s8-82203175a9514e2d9d87dca9e03971fb; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+Isolated bwd_web_09b45df0e34344e6a9118918143eef6a / bwd-web-a9c970a31a4b4c11bfc98bbcc928a978 / {'API': 54466, 'WEB': 54467}
+  ➜  Local:   http://127.0.0.1:54467/
+
+Running 39 tests using 1 worker
+
+(node:11783) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+5:32:35 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+  ✓   1 e2e/13-quoted-paths.spec.ts:38:1 › Git C quoting · mixed UTF-8 octets, escaped quotes, backslashes, tabs and deletion (106ms)
+diff --git a/notes.txt b/notes.txt
+index 0478e16..76c9980 100644
+--- a/notes.txt
++++ b/notes.txt
+@@ -1 +1 @@
+-ordinary old
++ordinary new
+diff --git "a/\346\236\204\345\273\272.sh" "b/\346\236\204\345\273\272.sh"
+old mode 100644
+new mode 100755
+diff --git "a/\351\205\215\347\275\256.yaml" "b/\351\205\215\347\275\256.yaml"
+index 81ef828..1cae4fd 100644
+--- "a/\351\205\215\347\275\256.yaml"
++++ "b/\351\205\215\347\275\256.yaml"
+@@ -1 +1 @@
+-service: original
++service: updated
+
+file selector [
+  'alpha-core / notes.txt',
+  'alpha-core / 构建.sh',
+  'alpha-core / 配置.yaml'
+]
+control bounds · violations=0
+control bounds · violations=0
+clipboard verified notes.txt
+clipboard verified 构建.sh
+clipboard verified 配置.yaml
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   2 e2e/13-quoted-paths.spec.ts:97:1 › real Git mixed patch · retain mode-only file, decoded clipboard and YAML highlighting (909ms)
+diff --git a/gradlew a/gradlew
+deleted file mode 120000
+index 633f387..0000000
+--- a/gradlew
++++ /dev/null
+@@ -1 +0,0 @@
+-scripts/gradle-wrapper
+\ No newline at end of file
+diff --git b/gradlew b/gradlew
+new file mode 100755
+index 0000000..3937f6e
+--- /dev/null
++++ b/gradlew
+@@ -0,0 +1,2 @@
++#!/bin/sh
++echo local-wrapper
+
+gradlew options [ 'alpha-core / gradlew' ]
+control bounds · violations=0
+gradlew 单栏 old target and new script visible
+gradlew 分栏 old target and new script visible
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   3 e2e/13-quoted-paths.spec.ts:132:1 › P1-1 · real Git symlink replacement shows both sections under one path (326ms)
+diff --git a/module b/build.sh b/module b/build.sh
+old mode 100644
+new mode 100755
+
+control bounds · violations=0
+mode-only options [ 'alpha-core / module b/build.sh' ] clipboard module b/build.sh
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   4 e2e/13-quoted-paths.spec.ts:160:1 › P1-2 · real Git mode-only path with internal b/ displays and copies exactly (264ms)
+W46 分类待定 rel-002 weekly 6 audit 6
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   5 e2e/13-rework.spec.ts:12:3 › P1-1 · week 46 drilldown 分类待定 (499ms)
+W46 history web-r1 weekly 1 audit 1
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   6 e2e/13-rework.spec.ts:12:3 › P1-1 · week 46 drilldown history (470ms)
+web-plain files [
+  'alpha-utils / notes.txt',
+  'alpha-utils / added.txt',
+  'alpha-utils / gone.txt'
+]
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   7 e2e/13-rework.spec.ts:50:3 › P1-2 · full file boundaries and content web-plain (571ms)
+web-grouped files [
+  'alpha-utils / notes.txt',
+  'alpha-utils / added.txt',
+  'alpha-utils / gone.txt',
+  'alpha-core / notes.txt'
+]
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   8 e2e/13-rework.spec.ts:50:3 › P1-2 · full file boundaries and content web-grouped (678ms)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   9 e2e/13-rework.spec.ts:74:1 › P1-3 · MR in alpha-core with changes only in alpha-utils (524ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  10 e2e/13-rework.spec.ts:88:1 › P1-4 · date filter stays inside audit workspace (181ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  11 e2e/13-rework.spec.ts:99:1 › P1-4 · concurrent UUID releases preserve KB and deep links (995ms)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  12 e2e/13-web-shell-overview-audit.spec.ts:22:1 › weekly overview and visible Skill selector · theme, navigation and release (1.7s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  13 e2e/13-web-shell-overview-audit.spec.ts:59:1 › Skill, category and release filter · latest visible week and zero denominator (571ms)
+UTC W46 · all outer_success 54 / 82 individual rates [ 0, 0.675, 0 ]
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  14 e2e/13-web-shell-overview-audit.spec.ts:80:1 › all uses the same UTC week, sums counts before division and includes archived history (368ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  15 e2e/13-web-shell-overview-audit.spec.ts:106:1 › server paginated task audit · reset, tagged filters, real empty (340ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  16 e2e/13-web-shell-overview-audit.spec.ts:139:1 › demo-alpha · four layers, round-specific Markdown and human diff (1.9s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  17 e2e/13-web-shell-overview-audit.spec.ts:168:1 › cold browser · local Shiki, same path across repositories, Split/Unified, dark theme (1.6s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  18 e2e/13-web-shell-overview-audit.spec.ts:194:1 › embed overview and audit · query, drawer, scroll continuity and actual attempts (1.1s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  19 e2e/13-web-shell-overview-audit.spec.ts:227:1 › audit switches Skill, version_pipeline without MR, server truncates long report at 16 KiB (323ms)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  20 e2e/13-web-shell-overview-audit.spec.ts:246:1 › aggregate audit and combined server filters (162ms)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  21 e2e/13-web-shell-overview-audit.spec.ts:266:1 › changing caller removes private Skills and invalidates private results (189ms)
+5:32:49 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  22 e2e/13-web-shell-overview-audit.spec.ts:276:1 › live HTTP 403 · server-rendered Audit shows access error, never empty (255ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  23 e2e/13-web-shell-overview-audit.spec.ts:290:1 › mock mode reads on demand and modifies only platform_a_mode (990ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  24 e2e/13-web-shell-overview-audit.spec.ts:309:1 › disabled mock switch never probes dev routes or supplies a demo identity (887ms)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  25 e2e/14-web-kb-graph-wiki.spec.ts:15:1 › G6 · stable canonical nodes, parallel declarations, themes and Skill isolation (1.2s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  26 e2e/14-web-kb-graph-wiki.spec.ts:55:1 › Renamed vocabulary, merged original pattern anchor, next hop and embed (2.8s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  27 e2e/14-web-kb-graph-wiki.spec.ts:90:1 › Human search · no budget, server filters, managed items and real empty state (1.4s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  28 e2e/14-web-kb-graph-wiki.spec.ts:125:1 › Git Markdown and filtered Agent preview stay separate across history and edits (3.5s)
+Release kb_cold_start 200 kb-6404a4a8842f7d5742e3c47e36f5cd5f8c3fd3be41afad8f215ecc5ada8536f6 → kb-4210bee8228c531a328243457be431049b65942cd408d6d1681eddabba63d933
+control bounds · violations=0
+Release kb_emergency_disable 200 kb-4210bee8228c531a328243457be431049b65942cd408d6d1681eddabba63d933 → kb-c50a9a03470620ee9efef1d6ddd8aa48722009799d58a758b5040ccba6b7d6f3
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  29 e2e/14-web-kb-graph-wiki.spec.ts:171:1 › Wiki cold start → emergency disable → real release validation (3.6s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  30 e2e/14-web-kb-graph-wiki.spec.ts:197:1 › Alpha · real candidate/wiki conflict, frozen source, read-only comparison and reject (1.9s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  31 e2e/14-web-kb-graph-wiki.spec.ts:219:1 › Beta · approved batch, sequential review and Git receipts, start next product import (3.9s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  32 e2e/14-web-kb-graph-wiki.spec.ts:248:1 › A delayed request for the previous snapshot cannot replace the current graph (603ms)
+control bounds · violations=0
+Native fetch PUT /api/v1/kb/items/bwd-kb-alpha/KNW-0001 409
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw console events [{"url":"http://127.0.0.1:54467/api/v1/kb/items/bwd-kb-alpha/KNW-0001","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  33 e2e/14-web-kb-graph-wiki.spec.ts:272:1 › Optimistic Git 409 from a competing write preserves draft through refresh (1.9s)
+Native fetch POST /api/v1/kb/graph 404
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw console events [{"url":"http://127.0.0.1:54467/api/v1/kb/graph","text":"Failed to load resource: the server responded with a status of 404 (Not Found)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  34 e2e/14-web-kb-graph-wiki.spec.ts:295:1 › Unlinked PAT anchor keeps its ID without implying a visible case (892ms)
+control bounds · violations=0
+Native fetch PUT /api/v1/kb/items/bwd-kb-beta/CASE-0001 409
+Release kb_emergency_disable 200 kb-c50a9a03470620ee9efef1d6ddd8aa48722009799d58a758b5040ccba6b7d6f3 → kb-17b73f5c04313161cc1a859da862d0888e3e7d3de5488828b08b27a2ea858ed1
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw console events [{"url":"http://127.0.0.1:54467/api/v1/kb/items/bwd-kb-beta/CASE-0001","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  35 e2e/14-web-kb-rework.spec.ts:14:1 › 409 · default online snapshot changes during refresh, only explicit adoption changes the draft base (3.6s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  36 e2e/14-web-kb-rework.spec.ts:75:1 › Shared Agent preview · one product at a time, global card and editor (1.4s)
+Wiki peer advanced candidate/wiki 265551b396db4d0f6013a759c2b02ed8576dcbed before c341fd7ee7ab4895ad317c5a0cffc76f
+Native fetch POST /api/v1/kb/wiki-migrations/c341fd7ee7ab4895ad317c5a0cffc76f/decision 409
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw console events [{"url":"http://127.0.0.1:54467/api/v1/kb/wiki-migrations/c341fd7ee7ab4895ad317c5a0cffc76f/decision","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  37 e2e/14-web-kb-rework.spec.ts:115:1 › Wiki 409 · approved but unwritten row offers independent retry with the frozen SHA (2.8s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✘  38 e2e/14-web-kb-rework.spec.ts:149:1 › Scoped shared pitfall · readable by Alpha does not grant a non-reviewer emergency access (6.3s)
+(node:12594) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+bwd-kb-shared:PIT-0005 Alpha Agent read 200 emergency controls { card: 0, publicOnly: 0, alpha: 0 }
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✘  39 e2e/14-web-kb-rework.spec.ts:159:1 › Scoped shared pitfall · empty public preview still permits reviewer disable and release (2.6s)
+
+
+  1) e2e/14-web-kb-rework.spec.ts:149:1 › Scoped shared pitfall · readable by Alpha does not grant a non-reviewer emergency access 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('button', { name: '紧急停用', exact: true })
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 5000ms
+      - waiting for getByRole('button', { name: '紧急停用', exact: true })
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      154 |   await button(page, "Agent 原文").click();
+      155 |   await expect(drawer(page).locator("pre:visible")).toContainText("access_scope: product:alpha");
+    > 156 |   await expect(button(page, "紧急停用")).toHaveCount(0);
+          |                                      ^
+      157 | });
+      158 |
+      159 | test("Scoped shared pitfall · empty public preview still permits reviewer disable and release", async ({ page }) => {
+        at /Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/14-web-kb-rework.spec.ts:156:38
+
+    Error Context: ../.local_runtime/web-pg0bzzhx/results/14-web-kb-rework-Scoped-sh-54cf7-n-reviewer-emergency-access/error-context.md
+
+  2) e2e/14-web-kb-rework.spec.ts:159:1 › Scoped shared pitfall · empty public preview still permits reviewer disable and release 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 3
+
+      Object {
+    -   "alpha": 1,
+    -   "card": 1,
+    -   "publicOnly": 1,
+    +   "alpha": 0,
+    +   "card": 0,
+    +   "publicOnly": 0,
+      }
+
+      191 |   const counts = { card, publicOnly, alpha: await disable.count() };
+      192 |   console.log(ref, "Alpha Agent read", reference.status(), "emergency controls", counts);
+    > 193 |   expect(counts).toEqual({ card: 1, publicOnly: 1, alpha: 1 });
+          |                  ^
+      194 |   await disable.click();
+      195 |   await page.getByLabel("停用方式").selectOption("status");
+      196 |   const edited = page.waitForResponse(r => r.request().method() === "PUT");
+        at /Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/14-web-kb-rework.spec.ts:193:18
+
+    Error Context: ../.local_runtime/web-pg0bzzhx/results/14-web-kb-rework-Scoped-sh-a7f72-eviewer-disable-and-release/error-context.md
+
+  2 failed
+    e2e/14-web-kb-rework.spec.ts:149:1 › Scoped shared pitfall · readable by Alpha does not grant a non-reviewer emergency access 
+    e2e/14-web-kb-rework.spec.ts:159:1 › Scoped shared pitfall · empty public preview still permits reviewer disable and release 
+  37 passed (55.1s)
+Temporary services stopped. Database and bucket cleanup verified.
+make: *** [web-e2e] Error 1
+exit=2

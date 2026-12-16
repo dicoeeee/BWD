@@ -319,6 +319,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/kb/graph": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Human Graph */
+        post: operations["human_graph_api_v1_kb_graph_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/kb/items/{repo_id}/{node_id}": {
         parameters: {
             query?: never;
@@ -567,6 +584,23 @@ export interface paths {
         };
         /** Batch */
         get: operations["batch_api_v1_kb_wiki_migrations_batches__batch_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/kb/wiki-migrations/{migration_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Migration */
+        get: operations["migration_api_v1_kb_wiki_migrations__migration_id__get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1756,6 +1790,7 @@ export interface components {
         Edit: {
             /**
              * Branch
+             * @description Edit branch, or new candidate/disable-* from the active snapshot pin.
              * @default candidate/kb
              */
             branch: string;
@@ -2265,13 +2300,21 @@ export interface components {
         };
         /** GraphEdge */
         GraphEdge: {
+            /** Blob Sha */
+            blob_sha: string;
             /** Dst Ref */
             dst_ref: string;
+            /** Edge Id */
+            edge_id: string;
             edge_type: components["schemas"]["KbEdgeType"];
+            /** File Path */
+            file_path: string;
             /** Properties */
             properties: {
                 [key: string]: unknown;
             };
+            /** Repo Id */
+            repo_id: string;
             /** Src Ref */
             src_ref: string;
             /** Weight */
@@ -2279,9 +2322,28 @@ export interface components {
         };
         /** GraphNode */
         GraphNode: {
+            /**
+             * Aliases
+             * @default []
+             */
+            aliases: string[];
+            /**
+             * Meta
+             * @default {}
+             */
+            meta: {
+                [key: string]: unknown;
+            };
             /** Node Ref */
             node_ref: string;
             node_type: components["schemas"]["KbGraphNodeType"];
+            /** Occurrences 4W */
+            occurrences_4w?: number | null;
+            /** Parent Id */
+            parent_id?: string | null;
+            /** Skill Id */
+            skill_id?: string | null;
+            status?: components["schemas"]["PatternStatus"] | null;
             /** Title */
             title: string;
         };
@@ -2363,6 +2425,23 @@ export interface components {
             /** Unit Test Passed */
             unit_test_passed?: boolean | null;
         };
+        /** HumanGraph */
+        HumanGraph: {
+            /**
+             * Hops
+             * @default 1
+             * @enum {integer}
+             */
+            hops: 1 | 2;
+            /** Node Ref */
+            node_ref: string;
+            /** Product */
+            product?: string | null;
+            /** Project */
+            project?: string | null;
+            /** Snapshot Id */
+            snapshot_id?: string | null;
+        };
         /** HumanSearch */
         HumanSearch: {
             /** Ai Access */
@@ -2387,6 +2466,9 @@ export interface components {
             project?: string | null;
             /** Query */
             query: string;
+            /** Repo Id */
+            repo_id?: string | null;
+            scope?: components["schemas"]["KbScopeLevel"] | null;
             /** Snapshot Id */
             snapshot_id?: string | null;
             status?: components["schemas"]["KbItemStatus"] | null;
@@ -2400,8 +2482,23 @@ export interface components {
         ImprovementLayer: "generic_skill" | "enterprise_profile" | "enterprise_policy" | "enterprise_output" | "case_source_config" | "bwd_knowledge";
         /** Item */
         Item: {
+            /**
+             * Agent Markdown
+             * @description Agent preview for agent_product with scoped warnings. Null if hidden.
+             */
+            agent_markdown: string | null;
+            /**
+             * Agent Product
+             * @description Single product for the Agent preview. Null means shared repositories only.
+             */
+            agent_product: string | null;
             /** Blob Sha */
             blob_sha: string;
+            /**
+             * Can Prepare Emergency Disable
+             * @description Reviewer can prepare a disable snapshot for this live AI-readable item.
+             */
+            can_prepare_emergency_disable: boolean;
             /** File Path */
             file_path: string;
             /** Frontmatter */
@@ -2605,6 +2702,62 @@ export interface components {
             old_expected_route: components["schemas"]["ExpectedRoute"];
             /** Sample Id */
             sample_id: string;
+        };
+        /** MigrationDetail */
+        MigrationDetail: {
+            /** Batch Id */
+            batch_id: string;
+            /** Confidence */
+            confidence: number;
+            /** Current Blob Sha */
+            current_blob_sha: string | null;
+            /** Current Commit */
+            current_commit: string;
+            /** Current Markdown */
+            current_markdown: string | null;
+            /** Diff */
+            diff: string;
+            /** Draft Markdown */
+            draft_markdown: string;
+            /** Expected Blob Sha */
+            expected_blob_sha: string | null;
+            /** Extracted Edges */
+            extracted_edges: {
+                [key: string]: unknown;
+            }[];
+            /** Last Applied Blob Sha */
+            last_applied_blob_sha: string | null;
+            /** Last Applied Commit */
+            last_applied_commit: string | null;
+            /** Migration Id */
+            migration_id: string;
+            /** Product Id */
+            product_id: string;
+            review_status: components["schemas"]["WikiMigrationReviewStatus"];
+            /** Sampled */
+            sampled: boolean;
+            /** Source Anchor */
+            source_anchor: string | null;
+            /** Source Content */
+            source_content: string;
+            /** Source Content Sha256 */
+            source_content_sha256: string;
+            /** Source Content Uri */
+            source_content_uri: string | null;
+            /** Source Url */
+            source_url: string;
+            /** Target Branch */
+            target_branch: string | null;
+            /** Target File Path */
+            target_file_path: string;
+            /** Target Node Id */
+            target_node_id: string;
+            /** Target Repo Id */
+            target_repo_id: string;
+            /** Wiki Page Id */
+            wiki_page_id: string;
+            /** Wiki Revision */
+            wiki_revision: string | null;
         };
         /** MigrationView */
         MigrationView: {
@@ -5750,6 +5903,110 @@ export interface operations {
             };
         };
     };
+    human_graph_api_v1_kb_graph_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HumanGraph"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Graph"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
     detail_api_v1_kb_items__repo_id___node_id__get: {
         parameters: {
             query?: {
@@ -7339,6 +7596,108 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BatchView"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    migration_api_v1_kb_wiki_migrations__migration_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                migration_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MigrationDetail"];
                 };
             };
             /** @description Forbidden */

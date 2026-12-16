@@ -209,3 +209,41 @@ def test_pure_rollback_uses_standard_predecessor(cold, kb, engine):
     back = checked(client.post(f"{API}/{second['release_id']}/rollback"), "kb-predecessor")
     assert back["rolled_back_to_release_id"] == "kb-via-standard"
     assert back["skill_id"] is None and active(engine) == standard
+
+
+def test_web_disable_after_wiki_cold_start(cold, kb, engine, repos, monkeypatch):
+    client, body, wiki = cold
+    live = checked(client.post(API, json=body))["target_snapshot_id"]
+    # The human KB routes must use the disposable release database too.
+    monkeypatch.setattr(bootstrap, "build_kb", lambda settings, **kwargs: kb)
+    snapshots = "/api/v1/kb/snapshots"
+    online = next(s for s in checked(client.get(snapshots)) if s["is_active_release"])
+    pins = {repo: pin["commit_sha"] for repo, pin in online["repo_commits"].items()}
+    assert pins[ALPHA] == wiki.last_applied_commit != repos.heads[ALPHA]
+    path = f"/api/v1/kb/items/{ALPHA}/PIT-0001"
+    item = checked(client.get(path, params={"snapshot_id": live}))
+    edit = dict(
+        snapshot_id=live,
+        branch="candidate/disable-web",
+        expected_blob_sha=item["blob_sha"],
+        markdown=item["markdown"].replace("ai_access: true", "ai_access: false"),
+    )
+    sha = checked(client.put(path, json=edit))["commit_sha"]
+    target = checked(client.post(snapshots + "/build", json={"repo_commits": pins | {ALPHA: sha}}))
+    request = dict(
+        release_kind="kb_emergency_disable",
+        expected_old_snapshot_id=live,
+        target_snapshot_id=target["snapshot_id"],
+        disabled_nodes=[ALPHA + ":PIT-0001"],
+    )
+    before = kb.git.read_tree(ALPHA, pins[ALPHA])
+    after = kb.git.read_tree(ALPHA, sha)
+    delta = {p for p in before.keys() | after.keys() if before.get(p) != after.get(p)}
+    response = client.post(API, json=request)
+    assert delta == {item["file_path"]}, (delta, response.status_code, response.text)
+    assert kb.git.resolve_commit(ALPHA, sha + "^") == pins[ALPHA]
+    assert after[wiki.target_file_path] == before[wiki.target_file_path]
+    assert after[item["file_path"]].content.decode() == edit["markdown"]
+    assert checked(response)["status"] == "completed" and active(engine) == target["snapshot_id"]
+    stale = client.put(path, json=edit | {"branch": "candidate/disable-stale"})
+    assert stale.status_code == 409

@@ -13,7 +13,7 @@ from bwd.kernel.errors import ForbiddenError, GitConflictError, NotFoundError
 from bwd.kernel.models.kb import KbBlob, KbSnapshot, KbSnapshotBlob
 from bwd.ports.kb_git import GitBlob, GitCommitReceipt, KbGitPort, PromotionPrReceipt
 
-from . import graph_query
+from . import files, graph_query
 from .ci_validator import admit, check_commits, load_trees
 from .documents import (
     FOLDERS,
@@ -56,9 +56,25 @@ def detail(
     snap: KbSnapshot,
     repo: str,
     node: str,
+    *,
+    can_build: bool,
 ) -> Item:
     member, blob = item_row(db, who, snap, repo, node)
     ref = f"{repo}:{node}"
+    graph = graph_query.expand(db, snap, who, [ref], 1)
+    # Keep the human card global. Only a single product (or shared alone) can
+    # contribute declarations, related documents and warnings to an Agent read.
+    agent = who
+    if len(who.allowed_products) > 1:
+        if repo == SHARED:
+            agent = who.model_copy(update={"allowed_products": frozenset()})
+        else:
+            agent = graph_query.narrow(who, repo.removeprefix("bwd-kb-"), None)
+    preview = None
+    if graph.nodes and agent.can_read(member.access_scope):
+        preview = files.read(
+            db, snap, agent, ref, graph=graph if agent is who else None
+        ).rendered_markdown
     return Item(
         snapshot_id=snap.snapshot_id,
         repo_id=repo,
@@ -71,7 +87,15 @@ def detail(
         summary=blob.summary,
         frontmatter=blob.frontmatter_json,
         markdown=blob.rendered_markdown,
-        graph=graph_query.expand(db, snap, who, [ref], 1),
+        can_prepare_emergency_disable=(
+            can_build
+            and snap.is_active_release
+            and member.ai_access
+            and member.status in graph_query.READABLE_STATES
+        ),
+        agent_product=next(iter(agent.allowed_products), None),
+        agent_markdown=preview,
+        graph=graph,
     )
 
 
@@ -119,10 +143,16 @@ def edit(
         raise ForbiddenError("Shared repository is maintained by BWD reviewers")
     if not re.fullmatch(r"candidate/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+", branch):
         raise AdmissionError("Expected a candidate branch")
-    try:
-        base = git.resolve_commit(repo, f"refs/heads/{branch}")
-    except NotFoundError:
-        base = git.resolve_commit(repo, "refs/heads/main")
+    disable = branch.startswith("candidate/disable-")
+    if disable:
+        if not snap.is_active_release:
+            raise GitConflictError("The online snapshot changed. Refresh before disabling.")
+        base = snap.repo_commits[repo]["commit_sha"]
+    else:
+        try:
+            base = git.resolve_commit(repo, f"refs/heads/{branch}")
+        except NotFoundError:
+            base = git.resolve_commit(repo, "refs/heads/main")
     # A product change can reference only its own tree and the pinned shared tree.
     # A shared edit must also preserve references from all product repositories.
     commits = _snapshot_commits(snap) if repo == SHARED else {SHARED: snap.shared_commit_sha}
@@ -139,7 +169,14 @@ def edit(
     if not who.can_read(checked.fields.access_scope):
         raise ForbiddenError("New access scope is outside caller grants")
     return git.commit_candidate_edit(
-        repo, branch, path, markdown, expected_blob_sha, f"Edit {node}", expected_base_commit=base
+        repo,
+        branch,
+        path,
+        markdown,
+        expected_blob_sha,
+        f"Edit {node}",
+        expected_base_commit=base,
+        base_repo_id=repo if disable else None,
     )
 
 

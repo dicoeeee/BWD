@@ -18,6 +18,7 @@ from . import graph_query
 from .documents import SHARED, AdmissionError
 from .frontmatter import readable_markdown
 from .tool_types import DirectoryEntry, FileEntry, GrepQuery, Listing, Match, Matches, ReadResult
+from .views import Graph
 
 
 def source_url(member: Member) -> str:
@@ -163,7 +164,14 @@ def grep(
     return result, [ref for ref, n in sizes.items() if n >= 512]
 
 
-def read(db: Session, snap: KbSnapshot, who: TrustedCallerIdentity, ref: str) -> ReadResult:
+def read(
+    db: Session,
+    snap: KbSnapshot,
+    who: TrustedCallerIdentity,
+    ref: str,
+    *,
+    graph: Graph | None = None,
+) -> ReadResult:
     try:
         repo, node = parse_node_ref(ref)
     except ValueError as exc:
@@ -184,7 +192,7 @@ def read(db: Session, snap: KbSnapshot, who: TrustedCallerIdentity, ref: str) ->
     if row is None:
         raise NotFoundError("KB document not found")
     member, markdown, fields = row[0], row[1], row[2]
-    graph = graph_query.expand(db, snap, who, [ref], 1)
+    graph = graph or graph_query.expand(db, snap, who, [ref], 1)
     markdown = readable_markdown(repo, markdown, fields, {n.node_ref for n in graph.nodes})
     related = {
         e.dst_ref if e.src_ref == ref else e.src_ref: e.edge_type

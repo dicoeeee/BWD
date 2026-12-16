@@ -3,7 +3,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from bwd.kernel.enums import KbDocType, KbEdgeType, KbItemStatus
+from bwd.kernel.enums import KbDocType, KbEdgeType, KbItemStatus, KbScopeLevel
 from bwd.ports.corp_wiki import WikiSearchHit
 
 from .documents import Scope
@@ -37,7 +37,14 @@ class SearchQuery(AgentQuery, SearchFields):
     pass
 
 
+class HumanGraph(Query):
+    node_ref: Text
+    hops: Literal[1, 2] = 1
+
+
 class HumanSearch(Query, SearchFields):
+    repo_id: Text | None = None
+    scope: KbScopeLevel | None = None
     status: KbItemStatus | None = None
     ai_access: bool | None = None
 

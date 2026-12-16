@@ -1,0 +1,35 @@
+$ make openapi
+pnpm --dir web install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 286ms using pnpm v10.33.0
+cd backend && uv run --locked python ../scripts/export_openapi.py
+contracts/api/openapi.json
+pnpm --dir web openapi
+
+> bwd-web@0.1.0 openapi /Users/zhujiayi/personal/01_program/02_innersource/BWD/web
+> openapi-typescript ../contracts/api/openapi.json -o src/api/schema.d.ts
+
+✨ openapi-typescript 7.10.1
+🚀 ../contracts/api/openapi.json → src/api/schema.d.ts [133.3ms]
+9af8b87ceaf09da52a3f04acd8795f1191b262bc5d017e7bd8f5293f6e6f1dca  contracts/api/openapi.json
+66546a5c0c1246df44d792e2e12037a0d5f90ebde770e3e63f957986ec9a44e2  web/src/api/schema.d.ts
+$ make openapi
+pnpm --dir web install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 256ms using pnpm v10.33.0
+cd backend && uv run --locked python ../scripts/export_openapi.py
+contracts/api/openapi.json
+pnpm --dir web openapi
+
+> bwd-web@0.1.0 openapi /Users/zhujiayi/personal/01_program/02_innersource/BWD/web
+> openapi-typescript ../contracts/api/openapi.json -o src/api/schema.d.ts
+
+✨ openapi-typescript 7.10.1
+🚀 ../contracts/api/openapi.json → src/api/schema.d.ts [128.6ms]
+$ shasum -a 256 -c .local_runtime/t14-r2/openapi.sha256
+contracts/api/openapi.json: OK
+web/src/api/schema.d.ts: OK

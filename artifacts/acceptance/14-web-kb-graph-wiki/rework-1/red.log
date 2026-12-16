@@ -1,0 +1,639 @@
+$ make test PYTEST_ARGS='tests/release/test_kb_release.py::test_web_disable_after_wiki_cold_start tests/kb/test_web.py::test_shared_preview_is_one_agent_read_while_human_graph_stays_global tests/contracts/test_kb_git.py::test_new_same_repo_branch_pins_non_main_commit_without_weakening_cas -rs --tb=short'
+cd backend && uv run --locked pytest -q tests/release/test_kb_release.py::test_web_disable_after_wiki_cold_start tests/kb/test_web.py::test_shared_preview_is_one_agent_read_while_human_graph_stays_global tests/contracts/test_kb_git.py::test_new_same_repo_branch_pins_non_main_commit_without_weakening_cas -rs --tb=short
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+____________________ test_web_disable_after_wiki_cold_start ____________________
+tests/release/test_kb_release.py:243: in test_web_disable_after_wiki_cold_start
+    assert delta == {item["file_path"]}, (delta, response.status_code, response.text)
+E   AssertionError: ({'knowledge/wiki/KNW-WIKI-6ac83dea0e7752346f52.md', 'pitfalls/PIT-0001.md'}, 409, '{"code":"CONFLICT","message":"Emer...lary","detail":{"release_id":"rel-d4d55f78e70a4c95aba5e17606b9082c"},"request_id":"5bce87cfd19b41ea9197722a8afc5c1c"}')
+E   assert {'knowledge/w.../PIT-0001.md'} == {'pitfalls/PIT-0001.md'}
+E     
+E     Extra items in the left set:
+E     'knowledge/wiki/KNW-WIKI-6ac83dea0e7752346f52.md'
+E     Use -v to get more diff
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T15:54:02.006335+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "dfd125ea6e9f40d19e3576570682911b", "pid": 3783}
+{"time": "2026-12-15T15:54:02.006611+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 3783}
+{"time": "2026-12-15T15:54:02.023714+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/kb/snapshots 200", "request_id": "3a77b5607aa14e26ae83d4664ef87714", "pid": 3783}
+{"time": "2026-12-15T15:54:02.023823+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/kb/snapshots \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 3783}
+{"time": "2026-12-15T15:54:02.045025+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/kb/items/bwd-kb-alpha/PIT-0001 200", "request_id": "eefbc3bb31e048e2bff064bf98ab5a3b", "pid": 3783}
+{"time": "2026-12-15T15:54:02.045134+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/kb/items/bwd-kb-alpha/PIT-0001?snapshot_id=kb-bf374a2e83d0f3a164f9606bd57e96d83ed689c3890730aa11aacaafa77e8cd1 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 3783}
+{"time": "2026-12-15T15:54:02.289185+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PUT /api/v1/kb/items/bwd-kb-alpha/PIT-0001 200", "request_id": "2e55b9ef9e3c411e9a76a15c92168192", "pid": 3783}
+{"time": "2026-12-15T15:54:02.289406+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PUT http://testserver/api/v1/kb/items/bwd-kb-alpha/PIT-0001 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 3783}
+{"time": "2026-12-15T15:54:02.497229+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/kb/snapshots/build 200", "request_id": "59ceff7ac0e54cd2a47f1baa73aa047d", "pid": 3783}
+{"time": "2026-12-15T15:54:02.497450+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/kb/snapshots/build \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 3783}
+{"time": "2026-12-15T15:54:02.878467+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 409", "request_id": "5bce87cfd19b41ea9197722a8afc5c1c", "pid": 3783}
+{"time": "2026-12-15T15:54:02.878661+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 3783}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/kb/snapshots 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/kb/snapshots "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/kb/items/bwd-kb-alpha/PIT-0001 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/kb/items/bwd-kb-alpha/PIT-0001?snapshot_id=kb-bf374a2e83d0f3a164f9606bd57e96d83ed689c3890730aa11aacaafa77e8cd1 "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 PUT /api/v1/kb/items/bwd-kb-alpha/PIT-0001 200
+INFO     httpx2:_client.py:1085 HTTP Request: PUT http://testserver/api/v1/kb/items/bwd-kb-alpha/PIT-0001 "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/kb/snapshots/build 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/kb/snapshots/build "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 409 Conflict"
+_____ test_shared_preview_is_one_agent_read_while_human_graph_stays_global _____
+tests/kb/test_web.py:126: in test_shared_preview_is_one_agent_read_while_human_graph_stays_global
+    assert not any(ref in item["agent_markdown"] for ref in refs)
+E   assert not True
+E    +  where True = any(<generator object test_shared_preview_is_one_agent_read_while_human_graph_stays_global.<locals>.<genexpr> at 0x10e4d8c80>)
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-15T15:54:03.781811+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/kb/items/bwd-kb-shared/CASE-0001 200", "request_id": "306c7bb628cb47ec9b4e72d636064895", "pid": 3783}
+{"time": "2026-12-15T15:54:03.782176+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: GET http://test/api/v1/kb/items/bwd-kb-shared/CASE-0001?snapshot_id=kb-d45a8fd1954075a8cef995d3d35a59b3ea950971611d8661ce24958d46f19a8e \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 3783}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/kb/items/bwd-kb-shared/CASE-0001 200
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/api/v1/kb/items/bwd-kb-shared/CASE-0001?snapshot_id=kb-d45a8fd1954075a8cef995d3d35a59b3ea950971611d8661ce24958d46f19a8e "HTTP/1.1 200 OK"
+_____ test_new_same_repo_branch_pins_non_main_commit_without_weakening_cas _____
+tests/contracts/test_kb_git.py:133: in test_new_same_repo_branch_pins_non_main_commit_without_weakening_cas
+    edit = api.commit_candidate_edit(
+src/bwd/adapters/mock/kb_git.py:183: in commit_candidate_edit
+    raise GitConflictError("Candidate base changed after validation")
+E   bwd.kernel.errors.GitConflictError: Candidate base changed after validation
+---------------------------- Captured stderr setup -----------------------------
+Cloning into bare repository '/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-269/test_new_same_repo_branch_pins0/one.git'...
+done.
+Cloning into bare repository '/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-269/test_new_same_repo_branch_pins0/two.git'...
+done.
+3 failed in 5.53s
+make: *** [test] Error 1
+exit=2
+
+$ make web-e2e
+cd backend && PYTHONPATH=tests:../scripts uv run --locked python -u ../web/e2e/verify.py
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-b4498b89b62341a296e6aa016febbf1f candidate-s8-b4498b89b62341a296e6aa016febbf1f; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+Isolated bwd_web_d8f5fb3ea60945d0bf0c2d0cd08085be / bwd-web-aeb49563d0f54e0fb522a50b994ec94a / {'API': 56570, 'WEB': 56571}
+  ➜  Local:   http://127.0.0.1:56571/
+
+Running 37 tests using 1 worker
+
+(node:5578) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+7:57:05 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+  ✓   1 e2e/13-quoted-paths.spec.ts:38:1 › Git C quoting · mixed UTF-8 octets, escaped quotes, backslashes, tabs and deletion (95ms)
+diff --git a/notes.txt b/notes.txt
+index 0478e16..76c9980 100644
+--- a/notes.txt
++++ b/notes.txt
+@@ -1 +1 @@
+-ordinary old
++ordinary new
+diff --git "a/\346\236\204\345\273\272.sh" "b/\346\236\204\345\273\272.sh"
+old mode 100644
+new mode 100755
+diff --git "a/\351\205\215\347\275\256.yaml" "b/\351\205\215\347\275\256.yaml"
+index 81ef828..1cae4fd 100644
+--- "a/\351\205\215\347\275\256.yaml"
++++ "b/\351\205\215\347\275\256.yaml"
+@@ -1 +1 @@
+-service: original
++service: updated
+
+file selector [
+  'alpha-core / notes.txt',
+  'alpha-core / 构建.sh',
+  'alpha-core / 配置.yaml'
+]
+control bounds · violations=0
+control bounds · violations=0
+clipboard verified notes.txt
+clipboard verified 构建.sh
+clipboard verified 配置.yaml
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   2 e2e/13-quoted-paths.spec.ts:97:1 › real Git mixed patch · retain mode-only file, decoded clipboard and YAML highlighting (816ms)
+diff --git a/gradlew a/gradlew
+deleted file mode 120000
+index 633f387..0000000
+--- a/gradlew
++++ /dev/null
+@@ -1 +0,0 @@
+-scripts/gradle-wrapper
+\ No newline at end of file
+diff --git b/gradlew b/gradlew
+new file mode 100755
+index 0000000..3937f6e
+--- /dev/null
++++ b/gradlew
+@@ -0,0 +1,2 @@
++#!/bin/sh
++echo local-wrapper
+
+gradlew options [ 'alpha-core / gradlew' ]
+control bounds · violations=0
+gradlew 单栏 old target and new script visible
+gradlew 分栏 old target and new script visible
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   3 e2e/13-quoted-paths.spec.ts:132:1 › P1-1 · real Git symlink replacement shows both sections under one path (290ms)
+diff --git a/module b/build.sh b/module b/build.sh
+old mode 100644
+new mode 100755
+
+control bounds · violations=0
+mode-only options [ 'alpha-core / module b/build.sh' ] clipboard module b/build.sh
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   4 e2e/13-quoted-paths.spec.ts:160:1 › P1-2 · real Git mode-only path with internal b/ displays and copies exactly (251ms)
+W46 分类待定 rel-002 weekly 6 audit 6
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   5 e2e/13-rework.spec.ts:12:3 › P1-1 · week 46 drilldown 分类待定 (485ms)
+W46 history web-r1 weekly 1 audit 1
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   6 e2e/13-rework.spec.ts:12:3 › P1-1 · week 46 drilldown history (363ms)
+web-plain files [
+  'alpha-utils / notes.txt',
+  'alpha-utils / added.txt',
+  'alpha-utils / gone.txt'
+]
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   7 e2e/13-rework.spec.ts:50:3 › P1-2 · full file boundaries and content web-plain (1.1s)
+web-grouped files [
+  'alpha-utils / notes.txt',
+  'alpha-utils / added.txt',
+  'alpha-utils / gone.txt',
+  'alpha-core / notes.txt'
+]
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   8 e2e/13-rework.spec.ts:50:3 › P1-2 · full file boundaries and content web-grouped (601ms)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   9 e2e/13-rework.spec.ts:74:1 › P1-3 · MR in alpha-core with changes only in alpha-utils (554ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  10 e2e/13-rework.spec.ts:88:1 › P1-4 · date filter stays inside audit workspace (170ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  11 e2e/13-rework.spec.ts:99:1 › P1-4 · concurrent UUID releases preserve KB and deep links (984ms)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  12 e2e/13-web-shell-overview-audit.spec.ts:22:1 › weekly overview and visible Skill selector · theme, navigation and release (1.7s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  13 e2e/13-web-shell-overview-audit.spec.ts:59:1 › Skill, category and release filter · latest visible week and zero denominator (478ms)
+UTC W46 · all outer_success 54 / 82 individual rates [ 0, 0.675, 0 ]
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  14 e2e/13-web-shell-overview-audit.spec.ts:80:1 › all uses the same UTC week, sums counts before division and includes archived history (361ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  15 e2e/13-web-shell-overview-audit.spec.ts:106:1 › server paginated task audit · reset, tagged filters, real empty (321ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  16 e2e/13-web-shell-overview-audit.spec.ts:139:1 › demo-alpha · four layers, round-specific Markdown and human diff (2.0s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  17 e2e/13-web-shell-overview-audit.spec.ts:168:1 › cold browser · local Shiki, same path across repositories, Split/Unified, dark theme (1.6s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  18 e2e/13-web-shell-overview-audit.spec.ts:194:1 › embed overview and audit · query, drawer, scroll continuity and actual attempts (1.1s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  19 e2e/13-web-shell-overview-audit.spec.ts:227:1 › audit switches Skill, version_pipeline without MR, server truncates long report at 16 KiB (311ms)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  20 e2e/13-web-shell-overview-audit.spec.ts:246:1 › aggregate audit and combined server filters (149ms)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  21 e2e/13-web-shell-overview-audit.spec.ts:266:1 › changing caller removes private Skills and invalidates private results (181ms)
+7:57:20 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  22 e2e/13-web-shell-overview-audit.spec.ts:276:1 › live HTTP 403 · server-rendered Audit shows access error, never empty (235ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  23 e2e/13-web-shell-overview-audit.spec.ts:290:1 › mock mode reads on demand and modifies only platform_a_mode (1.0s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  24 e2e/13-web-shell-overview-audit.spec.ts:309:1 › disabled mock switch never probes dev routes or supplies a demo identity (906ms)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  25 e2e/14-web-kb-graph-wiki.spec.ts:32:1 › G6 · stable canonical nodes, parallel declarations, themes and Skill isolation (1.2s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  26 e2e/14-web-kb-graph-wiki.spec.ts:72:1 › Renamed vocabulary, merged original pattern anchor, next hop and embed (2.8s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  27 e2e/14-web-kb-graph-wiki.spec.ts:107:1 › Human search · no budget, server filters, managed items and real empty state (1.4s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  28 e2e/14-web-kb-graph-wiki.spec.ts:142:1 › Git Markdown and filtered Agent preview stay separate across history and edits (2.9s)
+Release kb_cold_start 200 kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8 → kb-49a71c43dc96fd2fb7f9767123c4accba00410beffcc1e91906e7e13c95fc91e
+control bounds · violations=0
+Release kb_emergency_disable 409 kb-49a71c43dc96fd2fb7f9767123c4accba00410beffcc1e91906e7e13c95fc91e → kb-4970c529eeca9eee489aafead1c6f2f6cdc3aac461cdb484e236749e213066f2
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✘  29 e2e/14-web-kb-graph-wiki.spec.ts:188:1 › Wiki cold start → emergency disable → real release validation (3.1s)
+(node:5960) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  30 e2e/14-web-kb-graph-wiki.spec.ts:214:1 › Alpha · real candidate/wiki conflict, frozen source, read-only comparison and reject (1.9s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  31 e2e/14-web-kb-graph-wiki.spec.ts:236:1 › Beta · approved batch, sequential review and Git receipts, start next product import (2.8s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  32 e2e/14-web-kb-graph-wiki.spec.ts:265:1 › A delayed response for the previous snapshot cannot replace the current graph (642ms)
+control bounds · violations=0
+Native fetch PUT /api/v1/kb/items/bwd-kb-alpha/KNW-0001 409
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+  ✘  33 e2e/14-web-kb-graph-wiki.spec.ts:291:1 › Optimistic Git 409 from a competing write preserves draft through refresh (1.8s)
+(node:6174) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Native fetch POST /api/v1/kb/graph 404
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+  ✘  34 e2e/14-web-kb-graph-wiki.spec.ts:315:1 › Unlinked PAT anchor keeps its ID without implying a visible case (920ms)
+(node:6191) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+control bounds · violations=0
+Native fetch PUT /api/v1/kb/items/bwd-kb-beta/CASE-0001 409
+Release kb_emergency_disable 200 kb-49a71c43dc96fd2fb7f9767123c4accba00410beffcc1e91906e7e13c95fc91e → kb-53b319baf6b161c1a2a8c862351602ed1d90678f726f48767b67616b5ec4fd70
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+  ✘  35 e2e/14-web-kb-graph-wiki.spec.ts:358:1 › 409 · default online snapshot changes during refresh, only explicit adoption changes the draft base (8.0s)
+(node:6321) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✘  36 e2e/14-web-kb-graph-wiki.spec.ts:418:1 › Shared Agent preview · one product at a time, global card and editor (6.4s)
+(node:6339) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Wiki peer advanced candidate/wiki aa29d4edff251ddb6e7f10cccdc86cc689390802 before b6ef6648e039477cb680ff0ec860d26e
+Native fetch POST /api/v1/kb/wiki-migrations/b6ef6648e039477cb680ff0ec860d26e/decision 409
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+  ✘  37 e2e/14-web-kb-graph-wiki.spec.ts:458:1 › Wiki 409 · approved but unwritten row offers independent retry with the frozen SHA (6.5s)
+
+
+  1) e2e/14-web-kb-graph-wiki.spec.ts:188:1 › Wiki cold start → emergency disable → real release validation 
+
+    Error: {"code":"CONFLICT","message":"Emergency release changed membership or vocabulary","detail":{"release_id":"rel-1c1f2ac269a944ebbf4c64161ae1961e"},"request_id":"13b09b21cb784cf8a2321a068599945b"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 409
+
+      347 |     data: { expected_old_snapshot_id: from, target_snapshot_id: to, ...fields } });
+      348 |   console.log("Release", fields.release_kind, result.status(), from, "→", to);
+    > 349 |   expect(result.status(), await result.text()).toBe(200);
+          |                                                ^
+      350 |   expect((await live(page)).snapshot_id).toBe(to);
+      351 | }
+      352 |
+        at publish (/Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/14-web-kb-graph-wiki.spec.ts:349:48)
+        at /Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/14-web-kb-graph-wiki.spec.ts:209:3
+
+    Error Context: ../.local_runtime/web-rz8d51by/results/14-web-kb-graph-wiki-Wiki--d3f54-e-→-real-release-validation/error-context.md
+
+  2) e2e/14-web-kb-graph-wiki.spec.ts:291:1 › Optimistic Git 409 from a competing write preserves draft through refresh 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 409 (Conflict)",
+    + ]
+
+       at runtime.ts:33
+
+      31 |     }
+      32 |     console.log(`raw console.error=${consoleErrors} / pageerror=${pageErrors} / 5xx=${serverErrors} / overflow=${overflow}`);
+    > 33 |     expect(failures).toEqual([]);
+         |                      ^
+      34 |     expect(overflow).toBe(0);
+      35 |   },
+      36 | });
+        at Object.page (/Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/runtime.ts:33:22)
+
+    Error Context: ../.local_runtime/web-rz8d51by/results/14-web-kb-graph-wiki-Optim-d1ed6-erves-draft-through-refresh/error-context.md
+
+  3) e2e/14-web-kb-graph-wiki.spec.ts:315:1 › Unlinked PAT anchor keeps its ID without implying a visible case 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    + ]
+
+       at runtime.ts:33
+
+      31 |     }
+      32 |     console.log(`raw console.error=${consoleErrors} / pageerror=${pageErrors} / 5xx=${serverErrors} / overflow=${overflow}`);
+    > 33 |     expect(failures).toEqual([]);
+         |                      ^
+      34 |     expect(overflow).toBe(0);
+      35 |   },
+      36 | });
+        at Object.page (/Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/runtime.ts:33:22)
+
+    Error Context: ../.local_runtime/web-rz8d51by/results/14-web-kb-graph-wiki-Unlin-d8433-out-implying-a-visible-case/error-context.md
+
+  4) e2e/14-web-kb-graph-wiki.spec.ts:358:1 › 409 · default online snapshot changes during refresh, only explicit adoption changes the draft base 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog', { name: '节点详情' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('dialog', { name: '节点详情' })
+
+
+      393 |   await expect(page.getByLabel("知识快照").locator("option").filter({ hasText: "线上" })).toHaveAttribute("value", next.snapshot_id);
+      394 |   await comparison(page, "draft");
+    > 395 |   await expect(drawer(page)).toBeVisible();
+          |                              ^
+      396 |   await expect(editor).toHaveValue(draft);
+      397 |   await expect(page.getByText(/核对原文 ·/)).toBeVisible();
+      398 |   const select = page.getByLabel("核对快照");
+        at /Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/14-web-kb-graph-wiki.spec.ts:395:30
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 409 (Conflict)",
+    + ]
+
+       at runtime.ts:33
+
+      31 |     }
+      32 |     console.log(`raw console.error=${consoleErrors} / pageerror=${pageErrors} / 5xx=${serverErrors} / overflow=${overflow}`);
+    > 33 |     expect(failures).toEqual([]);
+         |                      ^
+      34 |     expect(overflow).toBe(0);
+      35 |   },
+      36 | });
+        at Object.page (/Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/runtime.ts:33:22)
+
+    Error Context: ../.local_runtime/web-rz8d51by/results/14-web-kb-graph-wiki-409-·-72a4b-tion-changes-the-draft-base/error-context.md
+
+  5) e2e/14-web-kb-graph-wiki.spec.ts:418:1 › Shared Agent preview · one product at a time, global card and editor 
+
+    Error: expect(locator).not.toContainText(expected) failed
+
+    Locator: getByRole('dialog', { name: '节点详情' }).locator('pre:visible')
+    Expected substring: not "CONFLICTS_WITH"
+    Received string: "---
+    id: CASE-0001
+    type: case
+    title: 旧仓库被 Maven 的 HTTP 镜像拦截
+    summary: 把原仓库 URL 改为经过批准的 HTTPS 地址，保留仓库 ID 以沿用已有凭据。
+    category: build/dependency-resolution
+    scope:
+      level: stack_family
+      ref: java-maven
+    status: published
+    ai_access: true
+    access_scope: internal-public
+    error_fingerprints:
+    - Blocked mirror for repositories
+    tech_entities:
+    - id: tech:maven:3.8+
+      role: env
+    owner: bwd-shared
+    updated_at: '2026-12-01'
+    related_playbooks:
+    - KNW-0001
+    pitfalls:
+    - PIT-0001
+    pattern_id: PAT-DEMO-001
+    source_lineage_id: lin_e7f197d0e62b
+    evidence_refs:
+    - task:demo-gamma
+    - mr:gamma-gateway!42
+    ---
+    
+    ## 现象与报错
+    
+    旧仓库被 Maven 的 HTTP 镜像拦截，日志出现 `Blocked mirror for repositories`。
+    
+    ## 适用条件（含已知不适用边界）
+    
+    适用于私仓已有 HTTPS 地址且客户端获准直连的工程。只允许统一代理的环境需先核对代理规则。
+    
+    ## 根因机制
+    
+    父 POM 沿用了 HTTP 地址。Maven 在下载前将这个仓库路由到了默认阻断镜像。
+    
+    ## 有效处置动作
+    
+    在 effective-pom 中按报错的仓库 ID 查找原始 URL，再用脱敏的 effective-settings 核对镜像。把原仓库 URL 改为经过批准的 HTTPS 地址，保留仓库 ID 以沿用已有凭据。
+    
+    ## 验证方法与通过标准
+    
+    使用空的本地仓库重跑 verify，检查失败构件从指定 HTTPS 端点下载并通过校验。
+    
+    
+    > CONFLICTS_WITH · bwd-kb-alpha:CASE-0001 · 兼容模块误继承 Java 17 编译目标
+    > 在兼容模块的 POM 恢复 release 11，保持新模块原有的目标版本。
+    
+    > CONFLICTS_WITH · bwd-kb-beta:CASE-0001 · 门户流水线沿用 pnpm 8 读取新版锁文件
+    > 把项目的 packageManager 固定为 pnpm@9.15.0，使用工具缓存中相同版本安装。
+    
+    > HAS_PITFALL · bwd-kb-shared:PIT-0001 · 直接删除默认 HTTP 阻断镜像
+    > 这会让其他 HTTP 仓库也能参与解析，无法保证构件来源。"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "not toContainText" with timeout 5000ms
+      - waiting for getByRole('dialog', { name: '节点详情' }).locator('pre:visible')
+        14 × locator resolved to <pre class="rounded-lg bg-subtle p-4 text-xs leading-5">---↵id: CASE-0001↵type: case↵title: 旧仓库被 Maven 的 …</pre>
+           - unexpected value "---
+    id: CASE-0001
+    type: case
+    title: 旧仓库被 Maven 的 HTTP 镜像拦截
+    summary: 把原仓库 URL 改为经过批准的 HTTPS 地址，保留仓库 ID 以沿用已有凭据。
+    category: build/dependency-resolution
+    scope:
+      level: stack_family
+      ref: java-maven
+    status: published
+    ai_access: true
+    access_scope: internal-public
+    error_fingerprints:
+    - Blocked mirror for repositories
+    tech_entities:
+    - id: tech:maven:3.8+
+      role: env
+    owner: bwd-shared
+    updated_at: '2026-12-01'
+    related_playbooks:
+    - KNW-0001
+    pitfalls:
+    - PIT-0001
+    pattern_id: PAT-DEMO-001
+    source_lineage_id: lin_e7f197d0e62b
+    evidence_refs:
+    - task:demo-gamma
+    - mr:gamma-gateway!42
+    ---
+    
+    ## 现象与报错
+    
+    旧仓库被 Maven 的 HTTP 镜像拦截，日志出现 `Blocked mirror for repositories`。
+    
+    ## 适用条件（含已知不适用边界）
+    
+    适用于私仓已有 HTTPS 地址且客户端获准直连的工程。只允许统一代理的环境需先核对代理规则。
+    
+    ## 根因机制
+    
+    父 POM 沿用了 HTTP 地址。Maven 在下载前将这个仓库路由到了默认阻断镜像。
+    
+    ## 有效处置动作
+    
+    在 effective-pom 中按报错的仓库 ID 查找原始 URL，再用脱敏的 effective-settings 核对镜像。把原仓库 URL 改为经过批准的 HTTPS 地址，保留仓库 ID 以沿用已有凭据。
+    
+    ## 验证方法与通过标准
+    
+    使用空的本地仓库重跑 verify，检查失败构件从指定 HTTPS 端点下载并通过校验。
+    
+    
+    > CONFLICTS_WITH · bwd-kb-alpha:CASE-0001 · 兼容模块误继承 Java 17 编译目标
+    > 在兼容模块的 POM 恢复 release 11，保持新模块原有的目标版本。
+    
+    > CONFLICTS_WITH · bwd-kb-beta:CASE-0001 · 门户流水线沿用 pnpm 8 读取新版锁文件
+    > 把项目的 packageManager 固定为 pnpm@9.15.0，使用工具缓存中相同版本安装。
+    
+    > HAS_PITFALL · bwd-kb-shared:PIT-0001 · 直接删除默认 HTTP 阻断镜像
+    > 这会让其他 HTTP 仓库也能参与解析，无法保证构件来源。"
+
+
+      429 |   const preview = panel.locator("pre:visible");
+      430 |   await comparison(page, "preview");
+    > 431 |   await expect(preview).not.toContainText("CONFLICTS_WITH");
+          |                             ^
+      432 |   const product = panel.getByLabel("Agent 产品视角");
+      433 |   await expect(product).toHaveValue("");
+      434 |   for (const id of ["alpha", "beta"]) {
+        at /Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/14-web-kb-graph-wiki.spec.ts:431:29
+
+    Error Context: ../.local_runtime/web-rz8d51by/results/14-web-kb-graph-wiki-Share-edd52-time-global-card-and-editor/error-context.md
+
+  6) e2e/14-web-kb-graph-wiki.spec.ts:458:1 › Wiki 409 · approved but unwritten row offers independent retry with the frozen SHA 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('status').filter({ hasText: '409' })
+    Expected substring: "已批准，待补写"
+    Received string:    "批准成功 0 · 409 冲突 1 · 其他失败 0依赖核验 · Candidate branch advanced during review; retry the decision"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByRole('status').filter({ hasText: '409' })
+        14 × locator resolved to <div role="status" class="space-y-1 rounded-lg bg-subtle p-3">…</div>
+           - unexpected value "批准成功 0 · 409 冲突 1 · 其他失败 0依赖核验 · Candidate branch advanced during review; retry the decision"
+
+
+      473 |   await comparison(page, "wiki");
+      474 |   const summary = page.getByRole("status").filter({ hasText: "409" });
+    > 475 |   await expect(summary).toContainText("已批准，待补写");
+          |                         ^
+      476 |   await expect(summary.getByRole("button", { name: /补写/ })).toBeEnabled();
+      477 |   const row = page.locator("tr").filter({ hasText: "待补写" });
+      478 |   await expect(row.getByRole("checkbox")).toBeDisabled();
+        at /Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/14-web-kb-graph-wiki.spec.ts:475:25
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 409 (Conflict)",
+    + ]
+
+       at runtime.ts:33
+
+      31 |     }
+      32 |     console.log(`raw console.error=${consoleErrors} / pageerror=${pageErrors} / 5xx=${serverErrors} / overflow=${overflow}`);
+    > 33 |     expect(failures).toEqual([]);
+         |                      ^
+      34 |     expect(overflow).toBe(0);
+      35 |   },
+      36 | });
+        at Object.page (/Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/runtime.ts:33:22)
+
+    Error Context: ../.local_runtime/web-rz8d51by/results/14-web-kb-graph-wiki-Wiki--d62f0-t-retry-with-the-frozen-SHA/error-context.md
+
+  6 failed
+    e2e/14-web-kb-graph-wiki.spec.ts:188:1 › Wiki cold start → emergency disable → real release validation 
+    e2e/14-web-kb-graph-wiki.spec.ts:291:1 › Optimistic Git 409 from a competing write preserves draft through refresh 
+    e2e/14-web-kb-graph-wiki.spec.ts:315:1 › Unlinked PAT anchor keeps its ID without implying a visible case 
+    e2e/14-web-kb-graph-wiki.spec.ts:358:1 › 409 · default online snapshot changes during refresh, only explicit adoption changes the draft base 
+    e2e/14-web-kb-graph-wiki.spec.ts:418:1 › Shared Agent preview · one product at a time, global card and editor 
+    e2e/14-web-kb-graph-wiki.spec.ts:458:1 › Wiki 409 · approved but unwritten row offers independent retry with the frozen SHA 
+  31 passed (58.3s)
+Temporary services stopped. Database and bucket cleanup verified.
+make: *** [web-e2e] Error 1
+exit=2

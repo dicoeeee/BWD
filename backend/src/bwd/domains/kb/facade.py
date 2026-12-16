@@ -18,10 +18,17 @@ from ._internal.ci_validator import validate_commits
 from ._internal.documents import SHARED, AdmissionError, parse_member
 from ._internal.embedding import Models
 from ._internal.graph_query import READABLE_STATES, allowed_repos, narrow, ready_snapshot
-from ._internal.migration_types import BatchRequest, BatchView, Decision, MigrationView
+from ._internal.migration_types import (
+    BatchRequest,
+    BatchView,
+    Decision,
+    MigrationDetail,
+    MigrationView,
+)
 from ._internal.migrations import WikiMigrations
 from ._internal.tool_types import (
     GrepQuery,
+    HumanGraph,
     HumanSearch,
     Listing,
     ListQuery,
@@ -45,6 +52,8 @@ __all__ = [
     "BatchView",
     "Decision",
     "MigrationView",
+    "MigrationDetail",
+    "HumanGraph",
     "WikiMigrations",
     "GrepQuery",
     "HumanSearch",
@@ -118,10 +127,13 @@ class KnowledgeBase:
             expected_base=expected_base,
         )
 
+    def _can_build(self, who: TrustedCallerIdentity) -> bool:
+        return who.is_bwd_reviewer and set(self.repo_ids) <= allowed_repos(who)
+
     def request_build(
         self, who: TrustedCallerIdentity, repo_commits: Mapping[str, str]
     ) -> Snapshot:
-        if not who.is_bwd_reviewer or not set(self.repo_ids) <= allowed_repos(who):
+        if not self._can_build(who):
             raise ForbiddenError(
                 "Composite builds require reviewer access to the member repositories"
             )
@@ -139,14 +151,14 @@ class KnowledgeBase:
             return result
 
     def expand_search(
-        self, who: TrustedCallerIdentity, snapshot_id: str, seeds: list[str], hops: int = 2
+        self, who: TrustedCallerIdentity, snapshot_id: str | None, seeds: list[str], hops: int = 2
     ) -> Graph:
         """Expand authorized recall seeds inside one snapshot."""
         with Session(self.engine) as db:
             return graph_query.expand(db, ready_snapshot(db, snapshot_id), who, seeds, hops)
 
     def graph(
-        self, who: TrustedCallerIdentity, snapshot_id: str, node_ref: str, hops: int = 1
+        self, who: TrustedCallerIdentity, snapshot_id: str | None, node_ref: str, hops: int = 1
     ) -> Graph:
         graph = self.expand_search(who, snapshot_id, [node_ref], hops)
         if not graph.nodes:
@@ -154,10 +166,20 @@ class KnowledgeBase:
         return graph
 
     def item(
-        self, who: TrustedCallerIdentity, repo: str, node: str, snapshot_id: str | None
+        self,
+        who: TrustedCallerIdentity,
+        repo: str,
+        node: str,
+        snapshot_id: str | None,
+        *,
+        product: str | None = None,
+        project: str | None = None,
     ) -> Item:
+        # A preview selector narrows the read, not the identity used for a composite build.
+        scoped = narrow(who, product, project)
         with Session(self.engine) as db:
-            return items.detail(db, who, ready_snapshot(db, snapshot_id), repo, node)
+            snap = ready_snapshot(db, snapshot_id)
+            return items.detail(db, scoped, snap, repo, node, can_build=self._can_build(who))
 
     def edit(
         self,

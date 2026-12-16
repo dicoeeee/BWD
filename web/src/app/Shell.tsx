@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useLayoutEffect, useMemo, useState } from "react";
 import { Link, Navigate, useLocation } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -12,6 +12,8 @@ import { SkillSelector } from "@/components/skill/SkillSelector";
 import { Overview } from "@/features/overview/Overview";
 import { Audit } from "@/features/audit/Audit";
 import { ActiveRelease, DemoControls } from "./Toolbar";
+
+const Knowledge = lazy(() => import("@/features/kb/Knowledge"));
 
 const menus = [
   ["/overview", "总览与周报", LayoutDashboard],
@@ -106,6 +108,7 @@ export function Shell() {
         </header>}
         <main key={pathname + caller}>
           {pathname === "/overview" ? <Overview /> : pathname === "/audit" ? <Audit /> :
+            pathname === "/kb" ? <Suspense fallback={<Loading />}><Knowledge /></Suspense> :
             <><h1>{menu[1]}</h1><Empty>此页面暂未开放</Empty></>}
         </main>
       </div>

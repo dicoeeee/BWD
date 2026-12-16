@@ -1,5 +1,6 @@
 """Disposable mock services for make web-verify. Reuse the repository's test isolation."""
 import os
+import shutil
 import signal
 import socket
 import subprocess
@@ -13,11 +14,12 @@ from urllib.request import ProxyHandler, build_opener
 from uuid import uuid4
 
 from runtime_resources import created, disposable_database, local_bucket, upgrade
-from seed_demo import check_config, seed
+from seed_demo import check_config, seed as seed_demo
 
 from bwd.apps.bootstrap import build_storage
 from bwd.kernel.settings import ROOT, Settings
 from samples import add_samples
+from kb_samples import add_kb_samples
 
 WEB = ROOT / "web"
 HOST = "127.0.0.1"
@@ -52,7 +54,7 @@ def wait_for(process, url):
     raise RuntimeError(f"Server unavailable: {url}")
 
 
-def verify(settings, work):
+def verify(settings, work, samples):
     with ExitStack() as stack:
         ports = {}
         for name in ("API", "WEB"):
@@ -68,18 +70,29 @@ def verify(settings, work):
                    BWD_PLATFORM_A_STATE_FILE=str(settings.platform_state_path),
                    BWD_EVAL_BUNDLE_DIR=str(settings.eval_bundle_dir),
                    BWD_SEED_PROFILE="multi", BWD_LOG_LEVEL="WARNING")
-    with child(sys.executable, "-m", "bwd.apps.api.main", cwd=ROOT / "backend", env=env) as api:
+    with child(sys.executable, "-u", WEB / "e2e/wiki_peer.py", samples["KB_TEST_RETRY"],
+               cwd=ROOT / "backend", env=env) as api:
         wait_for(api, f"http://{HOST}:{ports['API']}/readyz")
         with child(WEB / "node_modules/.bin/vite", "preview", cwd=WEB, env=env) as preview:
             wait_for(preview, f"http://{HOST}:{ports['WEB']}/readyz")
             with child(WEB / "node_modules/.bin/playwright", "test", "--output",
-                       work / "results", cwd=WEB, env=env) as tests:
+                       work / "results", cwd=WEB, env={**env, **samples}) as tests:
                 if tests.wait():
                     raise SystemExit(tests.returncode)
 
 
 def stop(signum, _frame):
     raise SystemExit(128 + signum)
+
+
+def seed(settings, reset):
+    """Seed a product-scoped shared pitfall in the disposable Git history only."""
+    fixtures = shutil.copytree(settings.fixtures_dir, settings.demo_git_dir.parent / "fixtures")
+    pitfall = fixtures / "kb_repos/bwd-kb-shared/pitfalls/PIT-0005.md"
+    pitfall.write_text(pitfall.read_text().replace(
+        "access_scope: internal-public", "access_scope: product:alpha"
+    ))
+    seed_demo(settings.model_copy(update={"fixtures_dir": fixtures}), reset)
 
 
 def main():
@@ -103,7 +116,7 @@ def main():
                 upgrade(engine)
                 seed(settings, False)
                 add_samples(engine, storage, settings)
-                verify(settings, work)
+                verify(settings, work, add_kb_samples(engine, settings))
     finally:
         created.verify_cleanup()
         print("Temporary services stopped. Database and bucket cleanup verified.")

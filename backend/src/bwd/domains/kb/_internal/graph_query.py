@@ -98,7 +98,12 @@ def _nodes(
         ):
             ref = f"vocab:{entry.node_id}"
             result[ref] = GraphNode(
-                node_ref=ref, node_type=KbGraphNodeType(entry.node_type), title=entry.name
+                node_ref=ref,
+                node_type=KbGraphNodeType(entry.node_type),
+                title=entry.name,
+                aliases=entry.aliases,
+                parent_id=entry.parent_id,
+                meta=entry.meta,
             )
     return result
 
@@ -107,6 +112,7 @@ def _nodes(
 class _Declaration:
     repo: str
     node_id: str
+    file_path: str
     pattern_id: str | None
     raw: KbBlobEdge
     src: str
@@ -128,7 +134,11 @@ def _adjacent(
             variants.add(f"shared:{local}")
     rows = db.execute(
         select(
-            Member.repo_id, Member.node_id, KbBlob.frontmatter_json["pattern_id"].astext, KbBlobEdge
+            Member.repo_id,
+            Member.node_id,
+            Member.file_path,
+            KbBlob.frontmatter_json["pattern_id"].astext,
+            KbBlobEdge,
         )
         .select_from(Member)
         .join(KbBlob, content_key())
@@ -147,10 +157,10 @@ def _adjacent(
     )
     declarations = []
     for row in rows:
-        repo, node_id, pattern, raw = row[0], row[1], row[2], row[3]
+        repo, node_id, path, pattern, raw = row[0], row[1], row[2], row[3], row[4]
         src, dst = resolve_ref(repo, raw.src_ref), resolve_ref(repo, raw.dst_ref)
         if src in frontier or dst in frontier:
-            declarations.append(_Declaration(repo, node_id, pattern, raw, src, dst))
+            declarations.append(_Declaration(repo, node_id, path, pattern, raw, src, dst))
     return declarations
 
 
@@ -204,6 +214,10 @@ def expand(
                 continue
             nodes[d.src], nodes[d.dst] = src, dst
             edges[d.repo, d.node_id, d.raw.edge_seq] = GraphEdge(
+                edge_id=f"edge:{d.repo}:{d.node_id}:{d.raw.blob_sha}:{d.raw.edge_seq}",
+                repo_id=d.repo,
+                file_path=d.file_path,
+                blob_sha=d.raw.blob_sha,
                 src_ref=d.src,
                 dst_ref=d.dst,
                 edge_type=KbEdgeType(d.raw.edge_type),

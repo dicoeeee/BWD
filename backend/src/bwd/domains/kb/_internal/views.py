@@ -3,7 +3,7 @@
 from datetime import datetime
 from typing import Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from bwd.kernel.enums import (
     KbDocType,
@@ -11,6 +11,7 @@ from bwd.kernel.enums import (
     KbGraphNodeType,
     KbSnapshotBuildStatus,
     KbSnapshotType,
+    PatternStatus,
 )
 
 
@@ -34,9 +35,19 @@ class GraphNode(BaseModel):
     node_ref: str
     node_type: KbGraphNodeType
     title: str
+    aliases: list[str] = []
+    parent_id: str | None = None
+    meta: dict[str, Any] = {}
+    status: PatternStatus | None = None
+    occurrences_4w: int | None = None
+    skill_id: str | None = None
 
 
 class GraphEdge(BaseModel):
+    edge_id: str
+    repo_id: str
+    file_path: str
+    blob_sha: str
     src_ref: str
     dst_ref: str
     edge_type: KbEdgeType
@@ -62,4 +73,13 @@ class Item(BaseModel):
     summary: str
     frontmatter: dict[str, Any]
     markdown: str
+    can_prepare_emergency_disable: bool = Field(
+        description="Reviewer can prepare a disable snapshot for this live AI-readable item."
+    )
+    agent_product: str | None = Field(
+        description="Single product for the Agent preview. Null means shared repositories only."
+    )
+    agent_markdown: str | None = Field(
+        description="Agent preview for agent_product with scoped warnings. Null if hidden."
+    )
     graph: Graph

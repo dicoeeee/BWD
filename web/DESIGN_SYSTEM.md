@@ -102,9 +102,11 @@ Encapsulate `@antv/g6` behind a single clean React component taking `{ nodes, ed
 Every frontend ticket (`13`–`16`) must include a Playwright spec under `web/e2e/<ticket-slug>.spec.ts` (matching the ticket's deliverable folder name) executed by `make web-verify`:
 
 1. **Hard Runtime Assertions (Fail the build on any violation)**:
-   - `console.error` count === `0`
+   - Raw `console.error` count === `0` for all positive flows, all six official screenshots and every case outside the exception below.
+   - **Ticket 14 only** permits one native resource error in each of four explicit negative cases. The unlinked PAT graph POST expects 404. The two competing item PUTs (explicit and default snapshot) and the concurrent Wiki decision POST each expect 409. Use browser-native fetch against the real backend. Preserve raw counts and log the event. Match exactly one failed response by method, full URL and expected status, and exactly one resource log by that URL, Chromium's exact status message and zero arguments. A missing, duplicate or unrelated event fails verification. Application console errors are never permitted. These cases cannot supply official screenshots.
    - `pageerror` (uncaught exceptions) count === `0`
    - Network responses with HTTP status `>= 500` count === `0` (preserve raw listener counts without suppressing errors)
+   - Horizontal overflow === `0` in every case, including negative interactions.
    - All visible charts / AntV G6 canvases have non-zero bounding box (`width > 100 && height > 100`); for G6 graphs, explicitly wait for layout settle & `document.fonts.ready`, assert rendered node count > 0 (including two same-ID nodes across shared & product repos), assert clicking a specific edge displays its declaration file, and assert only 1 main canvas exists after toggling Light ↔ Dark themes.
 2. **Mandatory 6 Screenshot Deliverables** (every frontend ticket `13`–`16` saves **6 PNGs** under `artifacts/acceptance/<ticket-slug>/` using the exact slot prefix `01`–`06` and descriptive filename defined in that ticket — **MUST be captured against the real local backend + seeded database; `page.route()` tampering with business responses is strictly forbidden for `01`–`06`**):
    - `01-main-light.png` (`1440×900`, Light mode, seeded realistic data)

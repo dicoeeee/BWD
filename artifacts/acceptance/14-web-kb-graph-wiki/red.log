@@ -1,0 +1,76 @@
+cd backend && uv run --locked pytest -q tests/kb/test_web.py
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_________ test_web_graph_preserves_declarations_and_narrowed_survivor __________
+
+client = <httpx.AsyncClient object at 0x10dc068d0>
+kb = <bwd.domains.kb.facade.KnowledgeBase object at 0x10db0c290>
+repos = <kb_fixtures.Repos object at 0x10db0c380>
+
+    async def test_web_graph_preserves_declarations_and_narrowed_survivor(client, kb, repos):
+        links = [
+            dict(src_ref="CASE-0001", dst_ref="shared:CASE-0001", edge_type=kind)
+            for kind in ("CONFLICTS_WITH", "SUPERSEDES")
+        ]
+        repos.links(ALPHA, links)
+        snap = kb.build({ALPHA: repos.commit(ALPHA)})
+        with Session(kb.engine) as db, db.begin():
+            survivor = pattern(db, "PAT-ROOT")
+            survivor.title, survivor.occurrences_4w = "合并后", 13
+            db.flush()
+            alias = pattern(db, "PAT-DEMO-002")
+            alias.merged_into_pattern_id = survivor.pattern_id
+            db.flush()
+            db.get_one(Skill, alias.skill_id).access_scope = "project:alpha/core"
+        url = API + "/graph"
+        body = dict(node_ref=ALPHA + ":CASE-0001", snapshot_id=snap.snapshot_id)
+        first = await client.post(url, json=body)
+>       assert first.status_code == 200, first.text
+E       AssertionError: {"code":"HTTP_404","message":"Not Found","detail":{},"request_id":"3126b4424c09416180905bb6fdab3ba4"}
+E       assert 404 == 200
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/kb/test_web.py:36: AssertionError
+___________________ test_human_filters_and_agent_projection ____________________
+
+client = <httpx.AsyncClient object at 0x10e133ef0>
+kb = <bwd.domains.kb.facade.KnowledgeBase object at 0x10dfa5340>
+repos = <kb_fixtures.Repos object at 0x10dfa5af0>
+
+    async def test_human_filters_and_agent_projection(client, kb, repos):
+        repos.change(ALPHA, "PIT-0001", ai_access=False, status="deprecated")
+        snap = kb.build({ALPHA: repos.commit(ALPHA)})
+        query = {"snapshot_id": snap.snapshot_id}
+        for repo, scope in ((ALPHA, "product"), (SHARED, "stack_family")) * 2:
+            body = dict(query, repo_id=repo, scope=scope, query="编译", limit=20)
+            response = await client.post(API + "/search", json=body, headers=REVIEW)
+>           assert response.status_code == 200, response.text
+E           AssertionError: {"code":"VALIDATION_ERROR","message":"Request validation failed","detail":{"errors":[{"loc":["body","repo_id"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"},{"loc":["body","scope"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"}]},"request_id":"dfbf4f1435e84c80b9c57ffb2c44fc1e"}
+E           assert 422 == 200
+E            +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+
+tests/kb/test_web.py:66: AssertionError
+_________________________ test_wiki_scoped_git_detail __________________________
+
+client = <httpx.AsyncClient object at 0x10e53e870>
+kb = <bwd.domains.kb.facade.KnowledgeBase object at 0x10e3c7e90>
+
+    async def test_wiki_scoped_git_detail(client, kb):
+        url = API + "/wiki-migrations"
+        batch = (await client.post(url + "/batches", json={"product": "alpha"}, headers=REVIEW)).json()
+        service = bootstrap.build_migrations(Settings(), kb)
+        service.populate(batch["batch_id"])
+        row = (await client.get(url)).json()[0]
+        path = url + "/" + row["migration_id"]
+        original = await client.get(path, headers=REVIEW)
+>       assert original.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/kb/test_web.py:90: AssertionError
+=========================== short test summary info ============================
+FAILED tests/kb/test_web.py::test_web_graph_preserves_declarations_and_narrowed_survivor
+FAILED tests/kb/test_web.py::test_human_filters_and_agent_projection - Assert...
+FAILED tests/kb/test_web.py::test_wiki_scoped_git_detail - assert 404 == 200
+3 failed in 3.05s
+make: *** [test] Error 1

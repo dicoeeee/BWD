@@ -49,6 +49,10 @@ def search(
             q.status in ("draft", "deprecated") or q.ai_access is False
         ):
             raise ForbiddenError("Lifecycle search requires a reviewer")
+        if q.repo_id is not None:
+            filters.append(Member.repo_id == q.repo_id)
+        if q.scope is not None:
+            filters.append(Blob.scope_level == q.scope)
         if q.status is not None:
             filters.append(Member.status == q.status)
         if q.ai_access is not None:

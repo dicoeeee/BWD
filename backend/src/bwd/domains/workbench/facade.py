@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.db import create_db_engine, session_factory
 from bwd.kernel.enums import ProposalStatus
-from bwd.kernel.errors import ConflictError, ForbiddenError, NotFoundError
+from bwd.kernel.errors import ForbiddenError
 from bwd.kernel.models import AttributionCard, HealingTask, ProblemPattern, SyncCursor
 from bwd.kernel.models.skills import Skill
 from bwd.kernel.settings import Settings
@@ -36,7 +36,7 @@ from ._internal.proposal_types import (
 from ._internal.proposals import Proposals
 from ._internal.registry import SkillRegistry
 from ._internal.s8_runner import S8Runner
-from ._internal.skill_scope import authorized, visible_catalog, visible_pattern
+from ._internal.skill_scope import authorized, pattern_summaries, visible_catalog, visible_pattern
 from ._internal.views import (
     AuditSample,
     Grade,
@@ -67,6 +67,7 @@ __all__ = [
     "release_proposals",
     "proposal_view",
     "pattern_titles",
+    "pattern_summaries",
     "pattern_origin",
     "revert_released",
 ]
@@ -327,22 +328,4 @@ def revert_released(
 def pattern_titles(
     engine: Engine, ids: list[str], *, caller: TrustedCallerIdentity
 ) -> dict[str, str]:
-    titles: dict[str, str] = {}
-    requested = set(ids)
-    if not requested:
-        return titles
-    with Session(engine.execution_options(isolation_level="REPEATABLE READ")) as db:
-        owners = (
-            select(ProblemPattern.skill_id)
-            .distinct()
-            .where(ProblemPattern.pattern_id.in_(requested))
-        )
-        for skill_id in db.scalars(owners):
-            try:
-                catalog = visible_catalog(db, skill_id, caller)
-            except (NotFoundError, ConflictError):
-                # Hidden Skills or broken merge chains keep the original snapshot anchor.
-                continue
-            for key in catalog.keys() & requested:
-                titles[key] = catalog[patterns.survivor(catalog, key)].title
-    return titles
+    return {k: v.title for k, v in pattern_summaries(engine, ids, caller=caller).items()}

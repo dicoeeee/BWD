@@ -1,6 +1,6 @@
 """Resolve trusted registry ownership before accessing workbench facts or repositories."""
 
-from sqlalchemy import func, select
+from sqlalchemy import Engine, func, select
 from sqlalchemy.orm import Session
 
 from bwd.kernel import skill_queries
@@ -10,6 +10,7 @@ from bwd.kernel.models import AttributionCard, ProblemPattern
 from bwd.kernel.skills import SKILL_REGISTRY_LOCK, SkillView
 
 from . import facts, patterns
+from .views import PatternView
 
 
 def authorized(
@@ -57,3 +58,29 @@ def visible_pattern(
     if requested is not None and row.skill_id != requested:
         raise ConflictError("Pattern belongs to another Skill")
     return row
+
+
+def pattern_summaries(
+    engine: Engine, ids: list[str], *, caller: TrustedCallerIdentity
+) -> dict[str, PatternView]:
+    summaries: dict[str, PatternView] = {}
+    requested = set(ids)
+    if not requested:
+        return summaries
+    with Session(engine.execution_options(isolation_level="REPEATABLE READ")) as db:
+        owners = (
+            select(ProblemPattern.skill_id)
+            .distinct()
+            .where(ProblemPattern.pattern_id.in_(requested))
+        )
+        for skill_id in db.scalars(owners):
+            try:
+                catalog = visible_catalog(db, skill_id, caller)
+            except (NotFoundError, ConflictError):
+                # Hidden Skills or broken merge chains keep the original snapshot anchor.
+                continue
+            for key in catalog.keys() & requested:
+                summaries[key] = PatternView.model_validate(
+                    catalog[patterns.survivor(catalog, key)]
+                )
+    return summaries

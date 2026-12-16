@@ -1,0 +1,21 @@
+$ make test-parallel
+cd backend && exec uv run --locked python -B "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py"
+Run: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/parallel/run-cuzv_te1
+collect exit=0 wall=1.20s
+collected=1354 workers=6 history=1348
+w2 exit=0 wall=365.66s
+w6 exit=0 wall=366.00s
+w3 exit=0 wall=366.67s
+w4 exit=0 wall=367.71s
+w1 exit=0 wall=371.50s
+w5 exit=0 wall=379.77s
+1353 passed, 1 skipped, 0 warnings
+97.65s tests/release/test_release_admission.py
+90.98s tests/test_demo_seed.py::test_sync_after_seed_uses_ba_even_at_identical_timestamp
+88.46s tests/workbench/test_rework_seed.py
+87.39s tests/ticket11b/test_rework1.py
+87.36s tests/release/test_recovery.py
+71.65s tests/test_rework1_seed.py
+66.01s tests/release/test_release_lock_order.py
+65.92s tests/test_demo_seed.py::test_repeat_seed_and_reset_touch_only_managed_main
+exit=0

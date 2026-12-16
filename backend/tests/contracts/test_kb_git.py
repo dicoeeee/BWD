@@ -121,3 +121,22 @@ def test_last_file_change_uses_pinned_history_and_literal_path(repo):
     assert api.last_file_change("one", new.commit_sha, path).commit_sha == new.commit_sha
     with pytest.raises(NotFoundError):
         api.last_file_change("one", writer.branch, path)
+
+
+def test_new_same_repo_branch_pins_non_main_commit_without_weakening_cas(repo):
+    api, main = repo
+    online = api.commit_candidate_edit("one", "candidate/wiki", "wiki.md", "doc", None, "wiki")
+    blob = api.read_tree("one", main)["doc.md"].blob_sha
+    args = ("one", "candidate/disable-once", "doc.md", "off", blob, "disable")
+    with pytest.raises(GitConflictError):
+        api.commit_candidate_edit(*args, expected_base_commit=online.commit_sha)
+    edit = api.commit_candidate_edit(
+        *args, expected_base_commit=online.commit_sha, base_repo_id="one"
+    )
+    assert api.resolve_commit("one", edit.commit_sha + "^") == online.commit_sha
+    with pytest.raises(GitConflictError):
+        api.commit_candidate_edit(
+            "one", edit.branch, "another.md", "extra", None, "collision",
+            expected_base_commit=edit.commit_sha, base_repo_id="one",
+        )
+    assert api.resolve_commit("one", edit.branch) == edit.commit_sha

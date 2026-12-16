@@ -1,0 +1,53 @@
+$ unset PYTEST_ARGS PYTEST_ADDOPTS PYTEST_PLUGINS PYTHONWARNINGS
+$ make test-affected
+cd backend && exec uv run --locked python -B tests/run_affected.py
+test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/affected/run-05qg9lqi/report.json
+baseline=b01f6ef893614e9c29969eca07ce7429d6a45119 changed=223
+collect exit=0 wall=1.28s
+FULL_FALLBACK GLOBAL_CHANGE backend/tests/affected/rules.py
+FULL_FALLBACK GLOBAL_CHANGE contracts/api.md
+FULL_FALLBACK GLOBAL_CHANGE contracts/api/openapi.json
+FULL_FALLBACK GLOBAL_CHANGE contracts/ports.md
+test-affected full selected=1355/1355 {'P0': 19, 'P1': 249, 'P2': 644, 'P3': 443} history=loaded estimate=737.81s budget=90s over=P0/P1 mandatory retry=0
+collected=1355 workers=6 history=1354
+w2 exit=0 wall=436.38s
+w4 exit=0 wall=442.18s
+w6 exit=0 wall=445.62s
+w5 exit=0 wall=446.21s
+w3 exit=0 wall=450.74s
+w1 exit=0 wall=451.41s
+test-affected: 1354 passed, 1 skipped, 0 warnings
+122.91s tests/release/test_release_admission.py
+107.88s tests/release/test_recovery.py
+103.09s tests/workbench/test_rework_seed.py
+102.48s tests/test_demo_seed.py::test_sync_after_seed_uses_ba_even_at_identical_timestamp
+97.76s tests/ticket11b/test_rework1.py
+84.17s tests/release/test_release_lock_order.py
+79.37s tests/test_rework1_seed.py
+78.15s tests/test_demo_seed.py::test_repeat_seed_and_reset_touch_only_managed_main
+PASSED wall=467.72s
+exit=0
+Per-worker verification against original collection, assignment, phases.jsonl, report.json and exit codes
+Evidence: .local_runtime/affected/run-05qg9lqi
+Collected: 1355 unique nodes. SHA-256 of sorted IDs with LF: 1cd00a31ae94ddd10eeac5c5888e1c6459c7abdb420fe6c748a013d8b449cad0
+{'baseline': 'b01f6ef893614e9c29969eca07ce7429d6a45119', 'mode': 'full', 'status': 'PASSED', 'selected': 1355, 'executed': 1355, 'total': 1355, 'wall_seconds': 467.7161669159832, 'evidence_errors': [], 'fallback': ['GLOBAL_CHANGE backend/tests/affected/rules.py', 'GLOBAL_CHANGE contracts/api.md', 'GLOBAL_CHANGE contracts/api/openapi.json', 'GLOBAL_CHANGE contracts/ports.md']}
+Selection diagnostics: {'ROOT_FIXTURES': 1, 'UNKNOWN_IMPACT': 198}
+collect exit=0 warnings=0 errors=0 cleanup=verified
+w1 selected=326 passed=326 skipped=0 phases=978 wall=451.41s exit=0 warnings=0 errors=0 cleanup=verified
+  Exact-name check: verified 105 DBs, 31 buckets
+w2 selected=207 passed=206 skipped=1 phases=620 wall=436.38s exit=0 warnings=0 errors=0 cleanup=verified
+  Exact-name check: verified 89 DBs, 32 buckets
+w3 selected=237 passed=237 skipped=0 phases=711 wall=450.74s exit=0 warnings=0 errors=0 cleanup=verified
+  Exact-name check: verified 113 DBs, 34 buckets
+w4 selected=162 passed=162 skipped=0 phases=486 wall=442.18s exit=0 warnings=0 errors=0 cleanup=verified
+  Exact-name check: verified 85 DBs, 86 buckets
+w5 selected=266 passed=266 skipped=0 phases=798 wall=446.21s exit=0 warnings=0 errors=0 cleanup=verified
+  Exact-name check: verified 104 DBs, 55 buckets
+w6 selected=157 passed=157 skipped=0 phases=471 wall=445.62s exit=0 warnings=0 errors=0 cleanup=verified
+  Exact-name check: verified 94 DBs, 73 buckets
+All assignments, discoveries and ordered phase journals verified. Missing=0 extra=0 duplicate=0
+Worker outcomes: {'passed': 1354, 'skipped': 1}
+Only skip: tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data at setup: BWD_RUN_LIVE_ICODE_SMOKE=1
+  w6 passed tests/kb/test_web.py::test_emergency_disable_eligibility_is_independent_of_preview
+  w6 passed tests/kb/test_web.py::test_shared_preview_is_one_agent_read_while_human_graph_stays_global
+  w3 passed tests/release/test_kb_release.py::test_web_disable_after_wiki_cold_start

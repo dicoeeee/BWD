@@ -56,5 +56,12 @@ class MigrationView(BaseModel):
     review_status: WikiMigrationReviewStatus
 
 
+class MigrationDetail(MigrationView):
+    current_commit: str
+    current_blob_sha: str | None
+    current_markdown: str | None
+    diff: str
+
+
 class Draft(BaseModel):
     body: str = Field(min_length=1)

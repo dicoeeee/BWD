@@ -1,0 +1,89 @@
+$ unset PYTEST_ARGS PYTEST_ADDOPTS PYTEST_PLUGINS PYTHONWARNINGS
+$ make test-affected
+w6 exit=0 wall=378.42s
+w2 exit=0 wall=380.78s
+w3 exit=0 wall=381.49s
+w4 exit=0 wall=382.41s
+w1 exit=0 wall=385.22s
+w5 exit=0 wall=395.67s
+test-affected: 1353 passed, 1 skipped, 0 warnings
+100.84s tests/test_demo_seed.py::test_sync_after_seed_uses_ba_even_at_identical_timestamp
+99.57s tests/release/test_release_admission.py
+97.62s tests/workbench/test_rework_seed.py
+95.16s tests/release/test_recovery.py
+92.84s tests/ticket11b/test_rework1.py
+80.46s tests/test_rework1_seed.py
+71.87s tests/release/test_release_lock_order.py
+70.67s tests/test_demo_seed.py::test_repeat_seed_and_reset_touch_only_managed_main
+PASSED wall=410.89s
+exit=0
+
+$ make test-parallel
+cd backend && exec uv run --locked python -B "/Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/tests/run_parallel.py"
+Run: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/parallel/run-cuzv_te1
+collect exit=0 wall=1.20s
+collected=1354 workers=6 history=1348
+w2 exit=0 wall=365.66s
+w6 exit=0 wall=366.00s
+w3 exit=0 wall=366.67s
+w4 exit=0 wall=367.71s
+w1 exit=0 wall=371.50s
+w5 exit=0 wall=379.77s
+1353 passed, 1 skipped, 0 warnings
+97.65s tests/release/test_release_admission.py
+90.98s tests/test_demo_seed.py::test_sync_after_seed_uses_ba_even_at_identical_timestamp
+88.46s tests/workbench/test_rework_seed.py
+87.39s tests/ticket11b/test_rework1.py
+87.36s tests/release/test_recovery.py
+71.65s tests/test_rework1_seed.py
+66.01s tests/release/test_release_lock_order.py
+65.92s tests/test_demo_seed.py::test_repeat_seed_and_reset_touch_only_managed_main
+exit=0
+
+Independent comparison of collect/report.json, worker assignment, process.json, phases.jsonl, report.json, pytest.log and timing keys
+Evidence: .local_runtime/affected/run-n1wy7j5l
+Collected: 1354 unique nodes. SHA-256 of sorted IDs with LF: c5335dd8ff471cb2a636ce5c3b8e360e05aa089c8e1d3c4c1d96e6781616549c
+{'baseline': 'b01f6ef893614e9c29969eca07ce7429d6a45119', 'mode': 'full', 'status': 'PASSED', 'selected': 1354, 'executed': 1354, 'total': 1354, 'wall_seconds': 410.8899602499732, 'evidence_errors': [], 'fallback': ['GLOBAL_CHANGE backend/tests/affected/rules.py', 'GLOBAL_CHANGE contracts/api.md', 'GLOBAL_CHANGE contracts/api/openapi.json', 'GLOBAL_CHANGE contracts/ports.md']}
+Selection diagnostics: {'ROOT_FIXTURES': 1, 'UNKNOWN_IMPACT': 176}
+collect exit=0 warnings=0 errors=0 cleanup=verified
+w1 selected=221 passed=220 skipped=1 phases=662 wall=385.22s exit=0 warnings=0 errors=0 cleanup=verified
+  Exact-name check: verified 144 DBs, 81 buckets
+w2 selected=190 passed=190 skipped=0 phases=570 wall=380.78s exit=0 warnings=0 errors=0 cleanup=verified
+  Exact-name check: verified 73 DBs, 38 buckets
+w3 selected=330 passed=330 skipped=0 phases=990 wall=381.49s exit=0 warnings=0 errors=0 cleanup=verified
+  Exact-name check: verified 88 DBs, 32 buckets
+w4 selected=156 passed=156 skipped=0 phases=468 wall=382.41s exit=0 warnings=0 errors=0 cleanup=verified
+  Exact-name check: verified 103 DBs, 63 buckets
+w5 selected=196 passed=196 skipped=0 phases=588 wall=395.67s exit=0 warnings=0 errors=0 cleanup=verified
+  Exact-name check: verified 89 DBs, 40 buckets
+w6 selected=261 passed=261 skipped=0 phases=783 wall=378.42s exit=0 warnings=0 errors=0 cleanup=verified
+  Exact-name check: verified 93 DBs, 57 buckets
+All assignments, discoveries and ordered phase journals verified. Missing=0 extra=0 duplicate=0
+Worker outcomes: {'passed': 1353, 'skipped': 1}
+Only skip: tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data at setup: BWD_RUN_LIVE_ICODE_SMOKE=1
+  w4 passed tests/contracts/test_kb_git.py::test_new_same_repo_branch_pins_non_main_commit_without_weakening_cas
+  w4 passed tests/kb/test_web.py::test_shared_preview_is_one_agent_read_while_human_graph_stays_global
+  w5 passed tests/release/test_kb_release.py::test_web_disable_after_wiki_cold_start
+Evidence: .local_runtime/parallel/run-cuzv_te1
+Collected: 1354 unique nodes. SHA-256 of sorted IDs with LF: c5335dd8ff471cb2a636ce5c3b8e360e05aa089c8e1d3c4c1d96e6781616549c
+collect exit=0 warnings=0 errors=0 cleanup=verified
+w1 selected=221 passed=220 skipped=1 phases=662 wall=371.50s exit=0 warnings=0 errors=0 cleanup=verified
+  Exact-name check: verified 144 DBs, 81 buckets
+w2 selected=190 passed=190 skipped=0 phases=570 wall=365.66s exit=0 warnings=0 errors=0 cleanup=verified
+  Exact-name check: verified 73 DBs, 38 buckets
+w3 selected=330 passed=330 skipped=0 phases=990 wall=366.67s exit=0 warnings=0 errors=0 cleanup=verified
+  Exact-name check: verified 88 DBs, 32 buckets
+w4 selected=156 passed=156 skipped=0 phases=468 wall=367.71s exit=0 warnings=0 errors=0 cleanup=verified
+  Exact-name check: verified 103 DBs, 63 buckets
+w5 selected=196 passed=196 skipped=0 phases=588 wall=379.77s exit=0 warnings=0 errors=0 cleanup=verified
+  Exact-name check: verified 89 DBs, 40 buckets
+w6 selected=261 passed=261 skipped=0 phases=783 wall=366.00s exit=0 warnings=0 errors=0 cleanup=verified
+  Exact-name check: verified 93 DBs, 57 buckets
+All assignments, discoveries and ordered phase journals verified. Missing=0 extra=0 duplicate=0
+Worker outcomes: {'passed': 1353, 'skipped': 1}
+Only skip: tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data at setup: BWD_RUN_LIVE_ICODE_SMOKE=1
+  w4 passed tests/contracts/test_kb_git.py::test_new_same_repo_branch_pins_non_main_commit_without_weakening_cas
+  w4 passed tests/kb/test_web.py::test_shared_preview_is_one_agent_read_while_human_graph_stays_global
+  w5 passed tests/release/test_kb_release.py::test_web_disable_after_wiki_cold_start
+Published timing keys match the complete inventory.
+Both commands have identical node IDs, outcomes and skip reason.

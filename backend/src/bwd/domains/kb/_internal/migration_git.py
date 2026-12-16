@@ -1,14 +1,18 @@
 """Apply an approved Wiki draft and recover its path-specific Git receipt on retry."""
 
+import difflib
+
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.errors import GitConflictError, NotFoundError
 from bwd.kernel.models.kb import KbWikiMigration as Row
 from bwd.ports.kb_git import GitBlob, KbGitPort
 
 from .ci_validator import admit
-from .documents import SHARED
+from .documents import SHARED, parse_member
+from .migration_types import MigrationDetail, MigrationView
 
 BRANCH = "candidate/wiki"
 
@@ -19,6 +23,39 @@ def target(git: KbGitPort, row: Row) -> tuple[str, dict[str, GitBlob]]:
     except NotFoundError:
         head = git.resolve_commit(row.target_repo_id, "refs/heads/main")
     return head, git.read_tree(row.target_repo_id, head)
+
+
+def detail(
+    git: KbGitPort, row: Row, who: TrustedCallerIdentity, view: MigrationView
+) -> MigrationDetail:
+    commit, tree = target(git, row)
+    path = row.target_file_path
+    current = tree.get(path)
+    if current:
+        member = parse_member(path, current)
+        if (
+            not member
+            or member.node_id != row.target_node_id
+            or not who.can_read(member.fields.access_scope)
+        ):
+            raise NotFoundError("Migration target not found")
+    text = current.content.decode() if current else None
+    lines = difflib.unified_diff(
+        (text or "").splitlines(keepends=True),
+        row.draft_markdown.splitlines(keepends=True),
+        fromfile="a/" + path if current else "/dev/null",
+        tofile="b/" + path,
+    )
+    return MigrationDetail(
+        **view.model_dump(),
+        current_commit=commit,
+        current_blob_sha=current.blob_sha if current else None,
+        current_markdown=text,
+        diff="".join(
+            line if line.endswith("\n") else line + "\n\\ No newline at end of file\n"
+            for line in lines
+        ),
+    )
 
 
 def validate_draft(git: KbGitPort, row: Row, tree: dict[str, GitBlob]) -> None:

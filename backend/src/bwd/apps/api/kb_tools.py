@@ -6,9 +6,21 @@ from fastapi import APIRouter, Depends, Request
 
 from bwd.apps import bootstrap
 from bwd.domains.kb import facade as kb
-from bwd.domains.workbench.facade import pattern_titles
+from bwd.domains.workbench.facade import pattern_summaries, pattern_titles
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.settings import Settings
+
+
+def enrich(graph: kb.Graph, service: kb.KnowledgeBase, who: TrustedCallerIdentity) -> None:
+    anchors = {
+        n.node_ref.split(":", 1)[1]: n for n in graph.nodes if n.node_type == "problem_pattern"
+    }
+    for key, summary in pattern_summaries(service.engine, list(anchors), caller=who).items():
+        node = anchors[key]
+        node.title = summary.title
+        node.status = summary.status
+        node.occurrences_4w = summary.occurrences_4w
+        node.skill_id = summary.skill_id
 
 
 def tools_router(
@@ -60,6 +72,13 @@ def tools_router(
     def wiki_search(body: kb.WikiQuery, who: Identity) -> kb.WikiResults:
         return tools().wiki_search(who, body)
 
+    @router.post("/graph")
+    def human_graph(body: kb.HumanGraph, who: Identity) -> kb.Graph:
+        scoped = kb.narrow(who, body.product, body.project)
+        result = service().graph(scoped, body.snapshot_id, body.node_ref, body.hops)
+        enrich(result, service(), scoped)
+        return result
+
     @router.post("/search")
     def human_search(body: kb.HumanSearch, who: Identity) -> kb.SearchResults:
         return tools().human_search(who, body)
@@ -77,6 +96,10 @@ def tools_router(
         who: Identity, batch_id: str | None = None, product: str | None = None
     ) -> list[kb.MigrationView]:
         return wiki().list_rows(kb.narrow(who, product, None), batch_id)
+
+    @router.get("/wiki-migrations/{migration_id}")
+    def migration(migration_id: str, who: Identity) -> kb.MigrationDetail:
+        return wiki().detail(who, migration_id)
 
     @router.post("/wiki-migrations/{migration_id}/decision")
     def decide(migration_id: str, body: kb.Decision, who: Identity) -> kb.MigrationView:

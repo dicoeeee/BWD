@@ -20,7 +20,14 @@ from bwd.ports.storage import ObjectStoragePort
 
 from . import migration_git
 from .documents import AdmissionError
-from .migration_types import BatchRequest, BatchView, Decision, Draft, MigrationView
+from .migration_types import (
+    BatchRequest,
+    BatchView,
+    Decision,
+    Draft,
+    MigrationDetail,
+    MigrationView,
+)
 
 
 def reviewer(who: TrustedCallerIdentity) -> None:
@@ -218,6 +225,19 @@ class WikiMigrations:
                     samples[batch.batch_id] = sample_ids(db, batch)
                 views.append(self.view(row, row.migration_id in samples[batch.batch_id]))
             return views
+
+    def detail(self, who: TrustedCallerIdentity, migration_id: str) -> MigrationDetail:
+        with Session(self.engine) as db:
+            row = db.scalar(
+                select(Row).where(
+                    Row.migration_id == migration_id, Row.product_id.in_(who.allowed_products)
+                )
+            )
+            if not row or row.target_repo_id != f"bwd-kb-{row.product_id}":
+                raise NotFoundError("Migration not found")
+            batch = db.get_one(Batch, row.batch_id)
+            view = self.view(row, row.migration_id in sample_ids(db, batch))
+            return migration_git.detail(self.git, row, who, view)
 
     def decide(self, who: TrustedCallerIdentity, migration_id: str, q: Decision) -> MigrationView:
         reviewer(who)

@@ -2157,6 +2157,7 @@
         "properties": {
           "branch": {
             "default": "candidate/kb",
+            "description": "Edit branch, or new candidate/disable-* from the active snapshot pin.",
             "title": "Branch",
             "type": "string"
           },
@@ -3921,17 +3922,33 @@
       },
       "GraphEdge": {
         "properties": {
+          "blob_sha": {
+            "title": "Blob Sha",
+            "type": "string"
+          },
           "dst_ref": {
             "title": "Dst Ref",
+            "type": "string"
+          },
+          "edge_id": {
+            "title": "Edge Id",
             "type": "string"
           },
           "edge_type": {
             "$ref": "#/components/schemas/KbEdgeType"
           },
+          "file_path": {
+            "title": "File Path",
+            "type": "string"
+          },
           "properties": {
             "additionalProperties": true,
             "title": "Properties",
             "type": "object"
+          },
+          "repo_id": {
+            "title": "Repo Id",
+            "type": "string"
           },
           "src_ref": {
             "title": "Src Ref",
@@ -3943,6 +3960,10 @@
           }
         },
         "required": [
+          "edge_id",
+          "repo_id",
+          "file_path",
+          "blob_sha",
           "src_ref",
           "dst_ref",
           "edge_type",
@@ -3954,12 +3975,69 @@
       },
       "GraphNode": {
         "properties": {
+          "aliases": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Aliases",
+            "type": "array"
+          },
+          "meta": {
+            "additionalProperties": true,
+            "default": {},
+            "title": "Meta",
+            "type": "object"
+          },
           "node_ref": {
             "title": "Node Ref",
             "type": "string"
           },
           "node_type": {
             "$ref": "#/components/schemas/KbGraphNodeType"
+          },
+          "occurrences_4w": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Occurrences 4W"
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Id"
+          },
+          "skill_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Skill Id"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PatternStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "title": {
             "title": "Title",
@@ -4237,6 +4315,70 @@
         "title": "HostVerificationReceipt",
         "type": "object"
       },
+      "HumanGraph": {
+        "additionalProperties": false,
+        "properties": {
+          "hops": {
+            "default": 1,
+            "enum": [
+              1,
+              2
+            ],
+            "title": "Hops",
+            "type": "integer"
+          },
+          "node_ref": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "title": "Node Ref",
+            "type": "string"
+          },
+          "product": {
+            "anyOf": [
+              {
+                "maxLength": 1024,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product"
+          },
+          "project": {
+            "anyOf": [
+              {
+                "maxLength": 1024,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project"
+          },
+          "snapshot_id": {
+            "anyOf": [
+              {
+                "maxLength": 1024,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot Id"
+          }
+        },
+        "required": [
+          "node_ref"
+        ],
+        "title": "HumanGraph",
+        "type": "object"
+      },
       "HumanSearch": {
         "additionalProperties": false,
         "properties": {
@@ -4320,6 +4462,29 @@
             "title": "Query",
             "type": "string"
           },
+          "repo_id": {
+            "anyOf": [
+              {
+                "maxLength": 1024,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repo Id"
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/KbScopeLevel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "snapshot_id": {
             "anyOf": [
               {
@@ -4375,9 +4540,38 @@
       },
       "Item": {
         "properties": {
+          "agent_markdown": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Agent preview for agent_product with scoped warnings. Null if hidden.",
+            "title": "Agent Markdown"
+          },
+          "agent_product": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Single product for the Agent preview. Null means shared repositories only.",
+            "title": "Agent Product"
+          },
           "blob_sha": {
             "title": "Blob Sha",
             "type": "string"
+          },
+          "can_prepare_emergency_disable": {
+            "description": "Reviewer can prepare a disable snapshot for this live AI-readable item.",
+            "title": "Can Prepare Emergency Disable",
+            "type": "boolean"
           },
           "file_path": {
             "title": "File Path",
@@ -4435,6 +4629,9 @@
           "summary",
           "frontmatter",
           "markdown",
+          "can_prepare_emergency_disable",
+          "agent_product",
+          "agent_markdown",
           "graph"
         ],
         "title": "Item",
@@ -4947,6 +5144,210 @@
           "new_expected_route"
         ],
         "title": "Migration",
+        "type": "object"
+      },
+      "MigrationDetail": {
+        "properties": {
+          "batch_id": {
+            "title": "Batch Id",
+            "type": "string"
+          },
+          "confidence": {
+            "title": "Confidence",
+            "type": "number"
+          },
+          "current_blob_sha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Blob Sha"
+          },
+          "current_commit": {
+            "title": "Current Commit",
+            "type": "string"
+          },
+          "current_markdown": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Markdown"
+          },
+          "diff": {
+            "title": "Diff",
+            "type": "string"
+          },
+          "draft_markdown": {
+            "title": "Draft Markdown",
+            "type": "string"
+          },
+          "expected_blob_sha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Blob Sha"
+          },
+          "extracted_edges": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Extracted Edges",
+            "type": "array"
+          },
+          "last_applied_blob_sha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Applied Blob Sha"
+          },
+          "last_applied_commit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Applied Commit"
+          },
+          "migration_id": {
+            "title": "Migration Id",
+            "type": "string"
+          },
+          "product_id": {
+            "title": "Product Id",
+            "type": "string"
+          },
+          "review_status": {
+            "$ref": "#/components/schemas/WikiMigrationReviewStatus"
+          },
+          "sampled": {
+            "title": "Sampled",
+            "type": "boolean"
+          },
+          "source_anchor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Anchor"
+          },
+          "source_content": {
+            "title": "Source Content",
+            "type": "string"
+          },
+          "source_content_sha256": {
+            "title": "Source Content Sha256",
+            "type": "string"
+          },
+          "source_content_uri": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Content Uri"
+          },
+          "source_url": {
+            "title": "Source Url",
+            "type": "string"
+          },
+          "target_branch": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Branch"
+          },
+          "target_file_path": {
+            "title": "Target File Path",
+            "type": "string"
+          },
+          "target_node_id": {
+            "title": "Target Node Id",
+            "type": "string"
+          },
+          "target_repo_id": {
+            "title": "Target Repo Id",
+            "type": "string"
+          },
+          "wiki_page_id": {
+            "title": "Wiki Page Id",
+            "type": "string"
+          },
+          "wiki_revision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wiki Revision"
+          }
+        },
+        "required": [
+          "migration_id",
+          "batch_id",
+          "product_id",
+          "wiki_page_id",
+          "wiki_revision",
+          "source_url",
+          "source_content_uri",
+          "source_content_sha256",
+          "source_content",
+          "source_anchor",
+          "extracted_edges",
+          "confidence",
+          "draft_markdown",
+          "target_repo_id",
+          "target_node_id",
+          "target_file_path",
+          "target_branch",
+          "expected_blob_sha",
+          "last_applied_blob_sha",
+          "last_applied_commit",
+          "sampled",
+          "review_status",
+          "current_commit",
+          "current_blob_sha",
+          "current_markdown",
+          "diff"
+        ],
+        "title": "MigrationDetail",
         "type": "object"
       },
       "MigrationView": {
@@ -12637,6 +13038,178 @@
         "summary": "Verify Repro"
       }
     },
+    "/api/v1/kb/graph": {
+      "post": {
+        "operationId": "human_graph_api_v1_kb_graph_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HumanGraph"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Graph"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "408": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Request Timeout",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Too Many Requests",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Human Graph"
+      }
+    },
     "/api/v1/kb/items/{repo_id}/{node_id}": {
       "get": {
         "operationId": "detail_api_v1_kb_items__repo_id___node_id__get",
@@ -15608,6 +16181,179 @@
           }
         },
         "summary": "Batch"
+      }
+    },
+    "/api/v1/kb/wiki-migrations/{migration_id}": {
+      "get": {
+        "operationId": "migration_api_v1_kb_wiki_migrations__migration_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "migration_id",
+            "required": true,
+            "schema": {
+              "title": "Migration Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrationDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "408": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Request Timeout",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Too Many Requests",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Migration"
       }
     },
     "/api/v1/kb/wiki-migrations/{migration_id}/decision": {

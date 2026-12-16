@@ -1,0 +1,11 @@
+git rev-parse HEAD
+b01f6ef893614e9c29969eca07ce7429d6a45119
+git diff --exit-code HEAD -- contracts/db backend/alembic backend/src/bwd/kernel/models
+git status --porcelain -- contracts/db backend/alembic backend/src/bwd/kernel/models
+No DDL, Alembic or ORM changes.
+shasum -a 256 -c (hashes taken before repeat make openapi)
+fbb0cd0f65b0e9c27dc13c733d20f222bbffa15c785e7d9ca790c3b2a521a396  contracts/api/openapi.json
+658b59caaa509d61d6f07a1eb7ecaad86ca336b441c4a2f62a8a887cdfd8fef7  web/src/api/schema.d.ts
+contracts/api/openapi.json: OK
+web/src/api/schema.d.ts: OK
+OpenAPI JSON and generated TypeScript declarations are reproducible.
