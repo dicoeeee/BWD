@@ -20,6 +20,7 @@ from bwd.apps.bootstrap import build_storage
 from bwd.kernel.settings import ROOT, Settings
 from samples import add_samples
 from kb_samples import add_kb_samples
+from workbench_samples import add_trends
 
 WEB = ROOT / "web"
 HOST = "127.0.0.1"
@@ -116,6 +117,7 @@ def main():
                 upgrade(engine)
                 seed(settings, False)
                 add_samples(engine, storage, settings)
+                add_trends(engine, settings)
                 verify(settings, work, add_kb_samples(engine, settings))
     finally:
         created.verify_cleanup()

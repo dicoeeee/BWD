@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 from bwd.kernel.digests import compute_tree_digest
 from bwd.kernel.errors import ConflictError, NotFoundError
 from bwd.kernel.models import S8CheckReceipt
-from bwd.kernel.skills import SkillView, check_tree_path
+from bwd.kernel.skills import SkillView, check_tree_path, runtime_environment
 from bwd.ports.kb_git import KbGitPort
 from bwd.ports.skill_harness import SkillEvalHarnessPort
 
@@ -39,19 +39,10 @@ class OfflineSuite:
     def for_skill(cls, skill: SkillView) -> "OfflineSuite":
         if skill.eval_dir is None or skill.sealed_evidence_path is None:
             raise ValueError("S8 requires a registered offline suite")
-        runtime: dict[str, str] = {}
-        for name, value in skill.runtime_config_json.items():
-            if (
-                not name
-                or "=" in name
-                or "\0" in name
-                or not isinstance(value, str)
-                or "\0" in value
-            ):
-                raise ValueError(
-                    "Skill runtime configuration requires environment variable strings"
-                )
-            runtime[name] = value
+        try:
+            runtime = runtime_environment(skill.runtime_config_json)
+        except ValueError as exc:
+            raise ConflictError(f"{exc}. Correct the Skill configuration before S8.") from exc
         return cls(
             skill.skill_dir,
             skill.eval_dir,

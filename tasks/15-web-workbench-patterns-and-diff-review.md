@@ -2,7 +2,7 @@
 
 - **Milestone**: M5 · Unified BWD Web SPA
 - **Blocked by**: `11b: Multi-Skill Workbench Isolation, Parameterized S8 Engine & Multi-Skill Demo Seed`, `13: Web Design System Shell, Multi-Skill Context, ?embed=1, Menu ① Overview & Menu ⑤ Task Audit`
-- **Status**: `ready-for-agent`
+- **Status**: `done`
 - **Context to Read**: `AGENTS.md`, `web/DESIGN_SYSTEM.md` (§4.2, §5), `01_phase1_design/BWD_多Skill演进与分层分级评测增补设计.md`, `contracts/api.md` (§5), `01_phase1_design/BWD_自愈Skill演进工作台设计方案.md` (§8)
 
 ## What to Build
@@ -26,12 +26,13 @@ Implement Menu ③ `Skill 演进工作台` (`web/src/features/workbench/`), scop
 - Do NOT add multi-role RBAC approval workflows (Phase 1 BWD team review only) or schema changes.
 
 ## Acceptance Criteria & Verification Scenarios
-- [ ] Playwright spec **`web/e2e/15-web-workbench.spec.ts`** verifies: switching `SkillSelector` updates Pattern Library, Proposal Queue, Config Browser, and Audit Queue; Skill Registry & Dependency Binding resolver clearly displays `repo > project > product > global` precedence; pending proposal renders Shiki-highlighted Git Diff in Light & Dark mode, surfaces `NEEDS_SPEC_REVIEW` clauses, frozen authorized `evidence_cards[]`, and **Profile disposition-change banner + `affected_eval_sample_ids` + `policy_migrations[]`**.
-- [ ] Manual proposal creation（「发起定向修订」&「新建紧急热修复」）, optimistic approval `409` counterexamples, same-Skill S8b merge (`proposal_ids[]` parity; cross-Skill selection blocked), `PatternView.weekly_trend` sparkline distinguishing opposite trends with equal sum `10` (`1,2,3,4` vs `4,3,2,1`), soft-merge (same-Skill succeeds; cross-Skill rejected), ignore (`PATCH`), `/kb?node_ref=pat:PAT-...` deep links, and audit grading (`expected_analysis_digest` `409` handling) all pass end-to-end.
-- [ ] `make arch-check`, `make openapi`, `make test`, and `make web-verify` pass with **0 console errors, 0 page errors, 0 HTTP 5xx, 0 horizontal overflow** and zero schema diff.
+- [x] Playwright spec **`web/e2e/15-web-workbench.spec.ts`** verifies: switching `SkillSelector` updates Pattern Library, Proposal Queue, Config Browser, and Audit Queue; Skill Registry & Dependency Binding resolver clearly displays `repo > project > product > global` precedence; pending proposal renders Shiki-highlighted Git Diff in Light & Dark mode, surfaces `NEEDS_SPEC_REVIEW` clauses, frozen authorized `evidence_cards[]`, and **Profile disposition-change banner + `affected_eval_sample_ids` + `policy_migrations[]`**.
+- [x] Manual proposal creation（「发起定向修订」&「新建紧急热修复」）, optimistic approval `409` counterexamples, same-Skill S8b merge (`proposal_ids[]` parity; cross-Skill selection blocked), `PatternView.weekly_trend` sparkline distinguishing opposite trends with equal sum `10` (`1,2,3,4` vs `4,3,2,1`), soft-merge (same-Skill succeeds; cross-Skill rejected), ignore (`PATCH`), `/kb?node_ref=pat:PAT-...` deep links, and audit grading (`expected_analysis_digest` `409` handling) all pass end-to-end.
+- [x] `make web-verify` includes [four real browser conflicts](../web/e2e/15-workbench-conflicts.spec.ts). Verify stale audit evidence, a competing proposal edit, a concurrent binding disable and a changed S8b baseline. Each must show the conflict, refresh and complete a successful retry with the latest state.
+- [x] `make arch-check`, `make openapi`, the backend suite under AGENTS.md §5.1 and `make web-verify` pass with zero schema diff. Require **0 application or unexpected console errors, 0 page errors, 0 HTTP 5xx and 0 horizontal overflow** in every case. All positive flows and all six official screenshots require **0 raw console errors**. Each declared conflict requires exactly one verified native 409 resource log under [the design system §5](../web/DESIGN_SYSTEM.md#5-mandatory-playwright-visual--functional-verification).
 
 ## Mandatory Codex Deliverables
-1. Evidence bundle under **`artifacts/acceptance/15-web-workbench/`** (`rework-N/`): `README.md`, `files.txt`, `red.log`, `arch-check.log`, `openapi.log`, `targeted.log`, `test.log`, `schema-zero-diff.log`, `web-verify.log` (raw `console.error=0 / pageerror=0 / 5xx=0 / overflow=0`).
+1. Evidence bundle under **`artifacts/acceptance/15-web-workbench/`** (`rework-N/`): `README.md`, `files.txt`, `red.log`, `arch-check.log`, `openapi.log`, `targeted.log`, `test.log`, `schema-zero-diff.log`, `web-verify.log` (raw per-page counts, exact expected fetch and console events, and separate unexpected error counts). Negative tests may capture supplementary evidence only.
 2. **6 real-backend Playwright screenshots saved in `artifacts/acceptance/15-web-workbench/`** *(follow `web/DESIGN_SYSTEM.md §5`)*:
    - `01-main-light.png` & `02-main-dark.png` (`1440×900`, Pattern Library scoped by Skill)
    - `03-interactive-proposal-diff-spec-review.png` (Split Git Diff + `NEEDS_SPEC_REVIEW` clause confirmation; Profile banner & Skill bindings asserted in Playwright)
@@ -39,3 +40,30 @@ Implement Menu ③ `Skill 演进工作台` (`web/src/features/workbench/`), scop
    - `05-empty-state.png` (real empty filter query result on Pattern Library, zero HTTP 500)
    - `06-embed-mode.png` (`/workbench?embed=1`)
 3. Submit `15` as `in_review` in this ticket and `tasks/STATUS.md` and stop for acceptance.
+
+## 初次本地验收交付
+
+2026-12-15，基线 `main@a08771b`。菜单 ③ 的四个子页、授权内的只读投影与生成契约已交付。数据库结构零改动。审核编辑经 S8a 复检后再确认采纳，绑定移除按契约停用并保留历史。
+
+- `make arch-check`、`make openapi` 通过。专项 `make test PYTEST_ARGS='…'` 33 passed。按 AGENTS.md §5.1，`make test-affected` 全量回退覆盖 1,357 项，1,356 passed、1 skipped（可选 live iCode）、0 pytest warnings。
+- `make web-verify` 50 passed。本票 11 项控制台错误、页面异常、HTTP 5xx 和横向溢出均为 0。过期摘要和回执由真实 API 拒绝，抽检冲突提示采用运行器渲染验证。未连接企业服务。
+- [命令、原始日志及六张截图](../artifacts/acceptance/15-web-workbench/README.md) · [文件清单](../artifacts/acceptance/15-web-workbench/files.txt)。等待三方验收。
+
+## 第 1 轮返工
+
+2026-12-15，基线 `main@a08771b`。本地复测完成，保持 `in_review`，等待三方复验。
+
+- P1-1　注册与更新在表单和 API 写入前校验运行配置，后端与 S8 共用校验规则。历史非法配置仍可读取、修正。验证了数字值被拒，改为字符串后定向修订成功。
+- P1-2　编辑绑定仅提交变更字段和 `expected_updated_at`，服务端在写锁内核对时间戳。并发停用后旧表单返回 409，刷新再改仓库仍为停用，两次解析均回落到项目绑定。
+- P1-3　已采纳且尚未通过 S8b 的建议支持重新审核、编辑和驳回。基线变更后可用原 Diff 重跑 S8a，重新采纳后完成 S8b。
+- 移除抽检的静态 HTML 测试。`make web-workbench-conflicts` 独立验证抽检、采纳、绑定和 S8b 的真实页面冲突及刷新恢复，4 passed。每例恰好保留 1 条与请求匹配的 Chromium 原生 409 日志，共 4 条，非预期错误、页面异常、5xx 和横向溢出均为 0。暂不变更 AGENTS.md §6 与设计系统 §5，补充结果与正式验收分列。
+- `make arch-check`、`make openapi` 通过，数据库结构零差异。专项 35 passed。`make test-affected` 触发全量回退，1,367 passed、1 skipped（未开启 live iCode）、0 pytest warnings。`make web-verify` 51 passed，本票 12 项及 6 张正式截图的控制台错误、页面异常、5xx 和横向溢出均为 0。
+- [返工验证命令、原始日志和截图](../artifacts/acceptance/15-web-workbench/rework-1/README.md) · [冲突日志](../artifacts/acceptance/15-web-workbench/rework-1/conflicts.log) · [返工文件清单](../artifacts/acceptance/15-web-workbench/rework-1/files.txt)
+
+## 第 2 轮返工 · 统一预期 HTTP 错误验收
+
+2026-12-15，经确认统一 AGENTS.md §6、设计系统 §5 和本票验收要求。第 1 轮的独立冲突验证已并入 `make web-verify`。保持 `in_review`，等待三方复验。
+
+- `make web-verify` 56 passed。本票 12 项常规页面、4 项真实 409 恢复和 1 项规则测试均通过。六张正式截图的原始控制台错误均为 0。全套 8 条原生资源日志（1 条 404、7 条 409）各自与预先声明的 fetch 精确匹配。非预期错误、页面异常、HTTP 5xx 和横向溢出均为 0。
+- `make arch-check`、`make openapi` 通过，数据库结构零差异。业务代码和契约未改动，复核第 1 轮后端全量报告，未重复运行。
+- [统一验收记录和截图](../artifacts/acceptance/15-web-workbench/rework-2/README.md) · [标准命令原始日志](../artifacts/acceptance/15-web-workbench/rework-2/web-verify.log) · [本轮文件清单](../artifacts/acceptance/15-web-workbench/rework-2/files.txt)

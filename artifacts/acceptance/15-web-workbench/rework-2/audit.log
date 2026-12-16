@@ -1,0 +1,25 @@
+Standard web-verify conflict scenarios ['抽检', '采纳', '绑定', 'S8b']
+Raw console, page, 5xx, overflow, suite Counter({('0', '0', '0', '0', '13'): 23, ('0', '0', '0', '0', '15'): 12, ('0', '0', '0', '0', '14'): 11, ('1', '0', '0', '0', '14'): 4, ('1', '0', '0', '0', '15'): 4})
+PUT http://127.0.0.1:57496/api/v1/kb/items/bwd-kb-alpha/KNW-0001 409 matched 1 native resource log
+POST http://127.0.0.1:57496/api/v1/kb/graph 404 matched 1 native resource log
+PUT http://127.0.0.1:57496/api/v1/kb/items/bwd-kb-beta/CASE-0001 409 matched 1 native resource log
+POST http://127.0.0.1:57496/api/v1/kb/wiki-migrations/c7463c910b6447a29ed31fe30a495b05/decision 409 matched 1 native resource log
+POST http://127.0.0.1:57496/api/v1/workbench/audit-sample/CARD-b09edab1c6cf4379b226a6889559838d 409 matched 1 native resource log
+POST http://127.0.0.1:57496/api/v1/workbench/proposals/prop-06d51ed04c0c4dc69aebe6131db54fa3/review 409 matched 1 native resource log
+PATCH http://127.0.0.1:57496/api/v1/skills/alpha-core-version/bindings/demo-11b-version-repo 409 matched 1 native resource log
+POST http://127.0.0.1:57496/api/v1/workbench/s8b/verify 409 matched 1 native resource log
+8 native errors exactly matched. 1 x 404, 7 x 409. No unexpected errors.
+127 control bounds checks, zero violations.
+01-main-light.png 1440x900
+02-main-dark.png 1440x900
+03-interactive-proposal-diff-spec-review.png 1440x900
+04-interactive-audit-sampling.png 1440x900
+05-empty-state.png 1440x900
+06-embed-mode.png 1440x900
+after-approval.png 1440x900
+after-binding.png 1440x900
+after-grade.png 1440x900
+after-s8b.png 1440x900
+after-settings.png 1440x900
+binding-conflict.png 1440x900
+s8b-conflict.png 1440x900

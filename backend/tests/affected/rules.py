@@ -168,6 +168,7 @@ POST:/proposals/{proposal_id}/review GET:/s8b/receipts POST:/s8b/verify GET:/con
 POST:/pipeline/run
 """,
     "tests/workbench/test_weekly.py",
+    "tests/workbench/test_weekly_trend.py",
     "tests/workbench/test_patterns.py",
     "tests/workbench/test_s7_pipeline.py",
     "tests/workbench/test_s8_gate.py",
@@ -202,6 +203,7 @@ GET: POST: GET:/resolve GET:/{skill_id} PATCH:/{skill_id} GET:/{skill_id}/bindin
 POST:/{skill_id}/bindings PATCH:/{skill_id}/bindings/{binding_id}
 """,
     "tests/ticket11a/test_registry.py",
+    "tests/ticket11a/test_workbench_review.py",
     "tests/ticket11a/test_rework1_registry.py",
     "tests/ticket11a/test_rework2_registry.py",
     AUTH,
@@ -308,7 +310,9 @@ own("evaluation", "selection tiered", "ticket11a/test_tiered", "ticket11a/test_s
 own("evaluation", "output_spec_validator verifiers", "workbench/test_s8_merged_checks")
 own("workbench", "attribution facts", "workbench/test_attribution")
 own("workbench", "patterns lifecycle", "workbench/test_patterns")
+own("workbench", "patterns registry facade weekly views", "workbench/test_weekly_trend")
 own("workbench", "registry skill_scope", "ticket11a/test_registry")
+own("workbench", "registry s8_offline s8_runner proposals", "ticket11a/test_workbench_review")
 own(
     "workbench",
     "facade weekly efficiency views",

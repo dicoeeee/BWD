@@ -76,6 +76,9 @@ class EvidenceCard(BaseModel):
     healing_task_id: str
     round_numbers: list[int]
     evidence_kinds: list[str]
+    primary_category: str
+    attribution_type: str
+    root_cause: str
 
 
 class ProposalView(BaseModel):

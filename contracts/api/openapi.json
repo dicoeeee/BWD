@@ -741,6 +741,13 @@
           "accuracy": {
             "$ref": "#/components/schemas/Accuracy"
           },
+          "available_weeks": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Available Weeks",
+            "type": "array"
+          },
           "items": {
             "items": {
               "$ref": "#/components/schemas/AuditCard"
@@ -758,9 +765,24 @@
               }
             ],
             "title": "Week Key"
+          },
+          "weekly_audit_cap": {
+            "title": "Weekly Audit Cap",
+            "type": "integer"
+          },
+          "weekly_audit_cap_mode": {
+            "enum": [
+              "per_skill",
+              "global"
+            ],
+            "title": "Weekly Audit Cap Mode",
+            "type": "string"
           }
         },
         "required": [
+          "weekly_audit_cap",
+          "weekly_audit_cap_mode",
+          "available_weeks",
           "week_key",
           "items",
           "accuracy"
@@ -1531,6 +1553,18 @@
                 "type": "null"
               }
             ]
+          },
+          "expected_updated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Updated At"
           },
           "product_id": {
             "anyOf": [
@@ -3427,6 +3461,10 @@
       },
       "EvidenceCard": {
         "properties": {
+          "attribution_type": {
+            "title": "Attribution Type",
+            "type": "string"
+          },
           "card_id": {
             "title": "Card Id",
             "type": "string"
@@ -3442,6 +3480,14 @@
             "title": "Healing Task Id",
             "type": "string"
           },
+          "primary_category": {
+            "title": "Primary Category",
+            "type": "string"
+          },
+          "root_cause": {
+            "title": "Root Cause",
+            "type": "string"
+          },
           "round_numbers": {
             "items": {
               "type": "integer"
@@ -3454,7 +3500,10 @@
           "card_id",
           "healing_task_id",
           "round_numbers",
-          "evidence_kinds"
+          "evidence_kinds",
+          "primary_category",
+          "attribution_type",
+          "root_cause"
         ],
         "title": "EvidenceCard",
         "type": "object"
@@ -6193,6 +6242,13 @@
           "title": {
             "title": "Title",
             "type": "string"
+          },
+          "weekly_trend": {
+            "items": {
+              "$ref": "#/components/schemas/PatternWeek"
+            },
+            "title": "Weekly Trend",
+            "type": "array"
           }
         },
         "required": [
@@ -6211,6 +6267,42 @@
           "observation_started_at"
         ],
         "title": "PatternView",
+        "type": "object"
+      },
+      "PatternWeek": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "week_key": {
+            "pattern": "^[0-9]{4}-W[0-9]{2}$",
+            "title": "Week Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "week_key",
+          "count",
+          "total",
+          "rate"
+        ],
+        "title": "PatternWeek",
         "type": "object"
       },
       "PipelineRun": {
@@ -8367,7 +8459,9 @@
             "type": "string"
           },
           "runtime_config_json": {
-            "additionalProperties": true,
+            "additionalProperties": {
+              "type": "string"
+            },
             "title": "Runtime Config Json",
             "type": "object"
           },
@@ -8541,6 +8635,10 @@
             "title": "Git Repo Id",
             "type": "string"
           },
+          "is_bwd_reviewer": {
+            "title": "Is Bwd Reviewer",
+            "type": "boolean"
+          },
           "platform_a_name": {
             "minLength": 1,
             "pattern": "\\S",
@@ -8625,6 +8723,7 @@
           "supported_entry_scenarios",
           "skill_id",
           "platform_a_name",
+          "is_bwd_reviewer",
           "bindings"
         ],
         "title": "SkillDetail",
@@ -8745,7 +8844,9 @@
           "runtime_config_json": {
             "anyOf": [
               {
-                "additionalProperties": true,
+                "additionalProperties": {
+                  "type": "string"
+                },
                 "type": "object"
               },
               {
@@ -19696,6 +19797,16 @@
             "schema": {
               "default": "ci-self-healing",
               "title": "Skill Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Q",
               "type": "string"
             }
           }

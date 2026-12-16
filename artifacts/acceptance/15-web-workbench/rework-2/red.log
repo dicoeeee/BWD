@@ -1,0 +1,22 @@
+Prior standard suite coverage check against ../rework-1/web-verify.log (51 passed).
+Expected four actual UI test titles with successful retry, one per conflict.
+Standard web-verify conflict scenarios []
+Traceback (most recent call last):
+  File "/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/t15-r2/audit.py", line 8, in <module>
+    assert Counter(rows)==Counter(names), f'Expected each of {names} once, found {rows}'
+AssertionError: Expected each of ['抽检', '采纳', '绑定', 'S8b'] once, found []
+
+make web-verify with the new guard regression in place, before its implementation
+pnpm --dir web install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 316ms using pnpm v10.33.0
+pnpm --dir web typecheck
+
+> bwd-web@0.1.0 typecheck /Users/zhujiayi/personal/01_program/02_innersource/BWD/web
+> tsc --noEmit
+
+e2e/15-workbench-rework.spec.ts(4,31): error TS2307: Cannot find module './browser-errors' or its corresponding type declarations.
+ ELIFECYCLE  Command failed with exit code 2.
+make: *** [web-verify] Error 2

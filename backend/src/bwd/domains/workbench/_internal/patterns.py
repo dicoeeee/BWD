@@ -1,7 +1,7 @@
 """S5 matching and S6 four-week frequency, priority and soft-merge ownership."""
 
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime, timedelta
@@ -20,7 +20,7 @@ from bwd.ports.agent_runtime import AgentRuntimePort
 from .attribution import normalize
 from .efficiency import clean_pass
 from .facts import Facts
-from .views import Match, PatternView, week_of
+from .views import Match, PatternView, PatternWeek, week_of
 
 WEEK = timedelta(weeks=1)
 WINDOW = WEEK * 4
@@ -42,14 +42,8 @@ _SEVERITY = {
 
 
 def library(db: Session, skill_id: str = DEFAULT_SKILL) -> dict[str, ProblemPattern]:
-    return {
-        p.pattern_id: p
-        for p in db.scalars(
-            select(ProblemPattern)
-            .where(ProblemPattern.skill_id == skill_id)
-            .order_by(ProblemPattern.pattern_id)
-        )
-    }
+    rows = select(ProblemPattern).where(ProblemPattern.skill_id == skill_id)
+    return {p.pattern_id: p for p in db.scalars(rows.order_by(ProblemPattern.pattern_id))}
 
 
 def merge_path(patterns: dict[str, ProblemPattern], key: str) -> list[str]:
@@ -320,21 +314,33 @@ def refresh(
                 p.status = "rising"
 
 
+def project(
+    patterns: dict[str, ProblemPattern], rows: Sequence[Facts], end: datetime
+) -> list[PatternView]:
+    """One Facts per task. Count controls in the denominator even without a visible pattern."""
+    totals = Counter(week_of(f.task.task_started_at) for f in rows if not f.excluded)
+    weeks = [week_of(end - n * WEEK) for n in (4, 3, 2, 1)]
+    groups = grouped(patterns, [f for f in rows if f.card and f.card.pattern_id in patterns])
+    result = []
+    for key, p in patterns.items():
+        members = groups.get(key, [])
+        stat = frequency(p, members, end)
+        view = PatternView.model_validate(p)
+        view.occurrences_4w, view.priority_score = stat.count, stat.score
+        view.weekly_trend = PatternWeek.series(
+            weeks, Counter(week_of(f.task.task_started_at) for f in members), totals
+        )
+        result.append(view)
+    return sorted(result, key=lambda v: (-v.priority_score, v.pattern_id))
+
+
 def top(
     patterns: dict[str, ProblemPattern],
     rows: Sequence[Facts],
     end: datetime,
     exclude_statuses: tuple[str, ...] = (),
 ) -> list[PatternView]:
-    ranked = []
-    for key, members in grouped(patterns, rows).items():
-        p = patterns[key]
-        this_week = any(f.task.task_started_at >= end - WEEK for f in members)
-        if p.status in ("ignored", *exclude_statuses) or not this_week:
-            continue
-        stat = frequency(p, members, end)
-        view = PatternView.model_validate(p)
-        ranked.append(
-            view.model_copy(update={"occurrences_4w": stat.count, "priority_score": stat.score})
-        )
-    return sorted(ranked, key=lambda v: (-v.priority_score, v.pattern_id))[:8]
+    return [
+        p for p in project(patterns, rows, end)
+        if p.status not in ("ignored", *exclude_statuses) and p.weekly_trend[-1].count
+    ][:8]

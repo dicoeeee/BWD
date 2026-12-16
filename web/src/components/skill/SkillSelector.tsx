@@ -8,7 +8,7 @@ export function SkillSelector({ aggregate }: { aggregate: boolean }) {
   return <Select icon={<Layers3 size={15} />} aria-label="选择 Skill" value={skill}
     className="skill-select" onChange={e => update({
       skill_id: e.target.value, offset: null, task: null, week_key: null,
-      release_id: null, primary_category: null,
+      release_id: null, primary_category: null, proposal_id: null, pattern_id: null, q: null,
     })}>
     {aggregate && <option value="all">全部 Skill · 只读</option>}
     {visible.map(s => <option key={s.skill_id} value={s.skill_id}>

@@ -106,6 +106,9 @@ def cards(
     return [
         EvidenceCard(
             card_id=c.card_id,
+            primary_category=c.primary_category,
+            attribution_type=c.attribution_type,
+            root_cause=c.root_cause,
             healing_task_id=c.healing_task_id,
             round_numbers=sorted(
                 {i["round_no"] for i in c.evidence_refs if i.get("round_no") is not None}

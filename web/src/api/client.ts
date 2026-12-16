@@ -53,6 +53,40 @@ export function client(caller: string | null, baseUrl?: string) {
     decide: (migration_id: string, body: Schema["Decision"]) =>
       read(http.POST("/api/v1/kb/wiki-migrations/{migration_id}/decision", { params: { path: { migration_id } }, body })),
     skills: () => read(http.GET("/api/v1/skills")),
+    skill: (skill_id: string) =>
+      read(http.GET("/api/v1/skills/{skill_id}", { params: { path: { skill_id } } })),
+    bindings: (skill_id: string) =>
+      read(http.GET("/api/v1/skills/{skill_id}/bindings", { params: { path: { skill_id } } })),
+    resolve: (query: Query<"/api/v1/skills/resolve">) =>
+      read(http.GET("/api/v1/skills/resolve", { params: { query } })),
+    register: (body: Schema["SkillDefinition"]) => read(http.POST("/api/v1/skills", { body })),
+    updateSkill: (skill_id: string, body: Schema["SkillPatch"]) =>
+      read(http.PATCH("/api/v1/skills/{skill_id}", { params: { path: { skill_id } }, body })),
+    bind: (skill_id: string, body: Schema["BindingDefinition"]) =>
+      read(http.POST("/api/v1/skills/{skill_id}/bindings", { params: { path: { skill_id } }, body })),
+    updateBinding: (skill_id: string, binding_id: string, body: Schema["BindingPatch"]) =>
+      read(http.PATCH("/api/v1/skills/{skill_id}/bindings/{binding_id}", {
+        params: { path: { skill_id, binding_id } }, body,
+      })),
+    patterns: (skill_id: string, q: string) =>
+      read(http.GET("/api/v1/workbench/patterns", { params: { query: { skill_id, q } } })),
+    patchPattern: (pattern_id: string, body: Schema["Patch"]) =>
+      read(http.PATCH("/api/v1/workbench/patterns/{pattern_id}", { params: { path: { pattern_id } }, body })),
+    merge: (body: Schema["Merge"]) => read(http.POST("/api/v1/workbench/patterns/merge", { body })),
+    configs: (skill_id: string) =>
+      read(http.GET("/api/v1/workbench/configs", { params: { query: { skill_id } } })),
+    proposals: (skill_id: string) =>
+      read(http.GET("/api/v1/workbench/proposals", { params: { query: { skill_id } } })),
+    submit: (body: Schema["ManualProposal"]) => read(http.POST("/api/v1/workbench/proposals", { body })),
+    review: (proposal_id: string, body: Schema["Review"]) =>
+      read(http.POST("/api/v1/workbench/proposals/{proposal_id}/review", { params: { path: { proposal_id } }, body })),
+    verify: (body: Schema["Verify"]) => read(http.POST("/api/v1/workbench/s8b/verify", { body })),
+    receipts: (skill_id: string) =>
+      read(http.GET("/api/v1/workbench/s8b/receipts", { params: { query: { skill_id } } })),
+    samples: (skill_id: string, week_key: string | null) =>
+      read(http.GET("/api/v1/workbench/audit-sample", { params: { query: { skill_id, week_key } } })),
+    grade: (card_id: string, body: Schema["Grade"]) =>
+      read(http.POST("/api/v1/workbench/audit-sample/{card_id}", { params: { path: { card_id } }, body })),
     active: (skill: string) => read(http.GET("/api/v1/releases/active", {
       params: { query: skill === "all" ? {} : { skill_id: skill } },
     })),

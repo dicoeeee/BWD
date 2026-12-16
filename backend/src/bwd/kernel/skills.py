@@ -65,6 +65,19 @@ def check_tree_path(tree: Path, relative: str) -> None:
         raise ValueError(f"Symbolic link under Skill directory: {relative}")
 
 
+def runtime_environment(config: dict[str, Any]) -> dict[str, str]:
+    """Validate both registry input and older rows before constructing the S8 environment."""
+    for name, value in config.items():
+        if not name or "=" in name or "\0" in name:
+            raise ValueError("Skill runtime keys must be nonempty and contain neither '=' nor NUL")
+        if not isinstance(value, str) or "\0" in value:
+            raise ValueError("Skill runtime values must be strings without NUL")
+    return config
+
+
+RuntimeEnvironment = Annotated[dict[str, str], AfterValidator(runtime_environment)]
+
+
 class SkillPatch(RegistryRecord):
     display_name: Key | None = None
     git_repo_id: Key | None = None
@@ -76,7 +89,7 @@ class SkillPatch(RegistryRecord):
     enterprise_repo_id: Key | None = None
     verified_enterprise_ref: Key | None = None
     allowed_skips: tuple[Key, ...] | None = None
-    runtime_config_json: dict[str, Any] | None = None
+    runtime_config_json: RuntimeEnvironment | None = None
     supported_entry_scenarios: tuple[EntryScenario, ...] | None = None
     applicable_languages: tuple[Key, ...] | None = None
     applicable_build_tools: tuple[Key, ...] | None = None
@@ -93,6 +106,7 @@ class SkillView(SkillPatch):
     skill_dir: RelativePath
     verified_ref: Key = "refs/bwd/seed"
     allowed_skips: tuple[Key, ...] = ()
+    # Read pre-validation rows so reviewers can correct them through the registry.
     runtime_config_json: dict[str, Any] = Field(default_factory=dict)
     supported_entry_scenarios: tuple[EntryScenario, ...] = Field(min_length=1, max_length=4)
     applicable_languages: tuple[Key, ...] = ()
@@ -120,9 +134,10 @@ class SkillView(SkillPatch):
 
 class SkillDefinition(SkillView):
     skill_id: RegistryId
+    runtime_config_json: RuntimeEnvironment = Field(default_factory=dict)
 
 
-class BindingPatch(RegistryRecord):
+class BindingFields(RegistryRecord):
     entry_scenario: EntryScenario | None = None
     scope_level: BindingLevel | None = None
     product_id: Key | None = None
@@ -131,7 +146,11 @@ class BindingPatch(RegistryRecord):
     status: BindingStatus | None = None
 
 
-class BindingConfig(BindingPatch):
+class BindingPatch(BindingFields):
+    expected_updated_at: datetime | None = None
+
+
+class BindingConfig(BindingFields):
     binding_id: str
     entry_scenario: EntryScenario
     scope_level: BindingLevel
@@ -186,6 +205,7 @@ class BindingView(BindingConfig):
 
 
 class SkillDetail(SkillView):
+    is_bwd_reviewer: bool
     bindings: tuple[BindingView, ...]
 
 

@@ -55,8 +55,10 @@ def workbench_routes(settings: Settings) -> APIRouter:
         return service.overview(who, week_key, primary_category, release_id, skill_id)
 
     @router.get("/patterns")
-    def patterns(who: Identity, skill_id: str = DEFAULT_SKILL) -> list[wb.PatternView]:
-        return service.list_patterns(who, skill_id)
+    def patterns(
+        who: Identity, skill_id: str = DEFAULT_SKILL, q: str = ""
+    ) -> list[wb.PatternView]:
+        return service.list_patterns(who, skill_id, q)
 
     @router.post("/patterns/merge")
     def merge(body: wb.Merge, who: Identity, skill_id: str | None = None) -> wb.PatternView:

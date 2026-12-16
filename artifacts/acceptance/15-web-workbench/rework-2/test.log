@@ -1,0 +1,219 @@
+No new backend run. Unchanged backend from rework-1. Rechecked the full worker reports.
+.local_runtime/affected/run-f0fscvbr full PASSED selected=executed=total 1368
+fallback
+GLOBAL_CHANGE backend/tests/affected/rules.py
+GLOBAL_CHANGE contracts/api.md
+GLOBAL_CHANGE contracts/api/openapi.json
+w1 exit=0 cleanup=verified warnings=0 errors=0 assigned=245 calls=245 skips=[]
+w2 exit=0 cleanup=verified warnings=0 errors=0 assigned=260 calls=259 skips=['tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data']
+w3 exit=0 cleanup=verified warnings=0 errors=0 assigned=302 calls=302 skips=[]
+w4 exit=0 cleanup=verified warnings=0 errors=0 assigned=144 calls=144 skips=[]
+w5 exit=0 cleanup=verified warnings=0 errors=0 assigned=245 calls=245 skips=[]
+w6 exit=0 cleanup=verified warnings=0 errors=0 assigned=172 calls=172 skips=[]
+Verified exactly once per collected node Counter({'passed': 1367, 'skipped': 1})
+Rework regressions 11
+
+Original make test-affected output from ../rework-1/test.log follows.
+cd backend && exec uv run --locked python -B tests/run_affected.py
+test-affected report: /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/affected/run-f0fscvbr/report.json
+baseline=a08771b0485eb4cc49a1b36ca57547458adf40ae changed=181
+collect exit=0 wall=1.31s
+FULL_FALLBACK GLOBAL_CHANGE backend/tests/affected/rules.py
+FULL_FALLBACK GLOBAL_CHANGE contracts/api.md
+FULL_FALLBACK GLOBAL_CHANGE contracts/api/openapi.json
+WARNING ROOT_FIXTURES backend/tests/conftest.py
+WARNING UNKNOWN_IMPACT .archify/workflow-current-self-healing-20261208-043000/candidate.json
+WARNING UNKNOWN_IMPACT .archify/workflow-current-self-healing-20261208-043000/current-self-healing.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-current-self-healing-20261208-043000/current-self-healing.delivery.json
+WARNING UNKNOWN_IMPACT .archify/workflow-current-self-healing-20261208-043000/current-self-healing.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-current-self-healing-20261208-043000/current-self-healing.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-current-self-healing-20261208-043000/current-self-healing.html
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/eval-pipeline.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/eval-pipeline.candidate.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/eval-pipeline.delivery.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/eval-pipeline.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/eval-pipeline.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/eval-pipeline.html
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/knowledge-base.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/knowledge-base.candidate.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/knowledge-base.delivery.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/knowledge-base.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/knowledge-base.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/knowledge-base.html
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/mr-pipeline-healing.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/mr-pipeline-healing.candidate.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/mr-pipeline-healing.delivery.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/mr-pipeline-healing.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/mr-pipeline-healing.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/mr-pipeline-healing.html
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/overview.architecture.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/overview.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/overview.candidate.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/overview.delivery.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/overview.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/overview.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/overview.html
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-10/overview.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-10/overview.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-10/overview.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-2/eval-pipeline.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-2/eval-pipeline.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-2/eval-pipeline.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-2/knowledge-base.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-2/knowledge-base.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-2/knowledge-base.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-2/mr-pipeline-healing.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-2/mr-pipeline-healing.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-2/mr-pipeline-healing.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-2/overview.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-2/overview.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-2/overview.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-2/skill-core.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-2/skill-core.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-2/skill-core.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-2/workbench-evolution.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-2/workbench-evolution.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-2/workbench-evolution.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-3/knowledge-base.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-3/knowledge-base.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-3/knowledge-base.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-3/overview.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-3/overview.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-3/overview.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-4/eval-pipeline.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-4/eval-pipeline.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-4/eval-pipeline.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-4/knowledge-base.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-4/knowledge-base.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-4/knowledge-base.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-4/mr-pipeline-healing.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-4/mr-pipeline-healing.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-4/mr-pipeline-healing.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-4/overview.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-4/overview.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-4/overview.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-4/workbench-evolution.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-4/workbench-evolution.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-4/workbench-evolution.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-5/knowledge-base.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-5/knowledge-base.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-5/knowledge-base.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-5/mr-pipeline-healing.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-5/mr-pipeline-healing.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-5/mr-pipeline-healing.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-5/overview.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-5/overview.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-5/overview.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-5/skill-core.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-5/skill-core.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-5/skill-core.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-5/workbench-evolution.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-5/workbench-evolution.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-5/workbench-evolution.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-6/knowledge-base.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-6/knowledge-base.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-6/knowledge-base.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-6/mr-pipeline-healing.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-6/mr-pipeline-healing.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-6/mr-pipeline-healing.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-6/overview.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-6/overview.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-6/overview.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-6/workbench-evolution.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-6/workbench-evolution.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-6/workbench-evolution.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-7/overview.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-7/overview.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-7/overview.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-8/knowledge-base.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-8/knowledge-base.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-8/knowledge-base.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-8/overview.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-8/overview.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-8/overview.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-8/skill-core.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-8/skill-core.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-8/skill-core.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-8/workbench-evolution.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-8/workbench-evolution.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-8/workbench-evolution.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-9/overview.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-9/overview.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/review-9/overview.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/skill-core.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/skill-core.candidate.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/skill-core.delivery.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/skill-core.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/skill-core.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/skill-core.html
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/workbench-evolution.browser-check.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/workbench-evolution.candidate.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/workbench-evolution.delivery.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/workbench-evolution.finalize-summary.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/workbench-evolution.finalize.json
+WARNING UNKNOWN_IMPACT .archify/workflow-self-healing-panorama-20261208-052500/workbench-evolution.html
+WARNING UNKNOWN_IMPACT BWD_自愈能力全景流程图.html
+WARNING UNKNOWN_IMPACT artifacts/acceptance/15-web-workbench/01-main-light.png
+WARNING UNKNOWN_IMPACT artifacts/acceptance/15-web-workbench/02-main-dark.png
+WARNING UNKNOWN_IMPACT artifacts/acceptance/15-web-workbench/03-interactive-proposal-diff-spec-review.png
+WARNING UNKNOWN_IMPACT artifacts/acceptance/15-web-workbench/04-interactive-audit-sampling.png
+WARNING UNKNOWN_IMPACT artifacts/acceptance/15-web-workbench/05-empty-state.png
+WARNING UNKNOWN_IMPACT artifacts/acceptance/15-web-workbench/06-embed-mode.png
+WARNING UNKNOWN_IMPACT artifacts/acceptance/15-web-workbench/README.md
+WARNING UNKNOWN_IMPACT artifacts/acceptance/15-web-workbench/arch-check.log
+WARNING UNKNOWN_IMPACT artifacts/acceptance/15-web-workbench/files.txt
+WARNING UNKNOWN_IMPACT artifacts/acceptance/15-web-workbench/openapi.log
+WARNING UNKNOWN_IMPACT artifacts/acceptance/15-web-workbench/red.log
+WARNING UNKNOWN_IMPACT artifacts/acceptance/15-web-workbench/schema-zero-diff.log
+WARNING UNKNOWN_IMPACT artifacts/acceptance/15-web-workbench/targeted.log
+WARNING UNKNOWN_IMPACT artifacts/acceptance/15-web-workbench/test.log
+WARNING UNKNOWN_IMPACT artifacts/acceptance/15-web-workbench/web-verify.log
+WARNING UNKNOWN_IMPACT web/e2e/15-conflict.tsx
+WARNING UNKNOWN_IMPACT web/e2e/15-proposal-targets.spec.ts
+WARNING UNKNOWN_IMPACT web/e2e/15-web-workbench.spec.ts
+WARNING UNKNOWN_IMPACT web/e2e/verify.py
+WARNING UNKNOWN_IMPACT web/e2e/workbench_samples.py
+WARNING UNKNOWN_IMPACT web/src/api/client.ts
+WARNING UNKNOWN_IMPACT web/src/api/schema.d.ts
+WARNING UNKNOWN_IMPACT web/src/app/Shell.tsx
+WARNING UNKNOWN_IMPACT web/src/components/skill/SkillSelector.tsx
+WARNING UNKNOWN_IMPACT web/src/features/workbench/Config.tsx
+WARNING UNKNOWN_IMPACT web/src/features/workbench/Manual.tsx
+WARNING UNKNOWN_IMPACT web/src/features/workbench/Patterns.tsx
+WARNING UNKNOWN_IMPACT web/src/features/workbench/Proposals.tsx
+WARNING UNKNOWN_IMPACT web/src/features/workbench/Registry.tsx
+WARNING UNKNOWN_IMPACT web/src/features/workbench/Sampling.tsx
+WARNING UNKNOWN_IMPACT web/src/features/workbench/Workbench.tsx
+WARNING UNKNOWN_IMPACT web/src/features/workbench/shared.tsx
+WARNING UNKNOWN_IMPACT 已粘贴 2026-12-09 下午5.09.44.textClipping
+test-affected full selected=1368/1368 {'P0': 13, 'P1': 243, 'P2': 727, 'P3': 385} history=loaded estimate=738.48s budget=90s over=P0/P1 mandatory retry=0
+collected=1368 workers=6 history=1354
+w2 exit=0 wall=414.13s
+w4 exit=0 wall=425.22s
+w6 exit=0 wall=425.59s
+w3 exit=0 wall=434.53s
+w1 exit=0 wall=434.59s
+w5 exit=0 wall=436.24s
+test-affected: 1367 passed, 1 skipped, 0 warnings
+113.41s tests/workbench/test_rework_seed.py
+108.86s tests/ticket11b/test_rework1.py
+106.63s tests/release/test_release_admission.py
+93.46s tests/release/test_recovery.py
+85.59s tests/test_demo_seed.py::test_sync_after_seed_uses_ba_even_at_identical_timestamp
+81.52s tests/test_rework1_seed.py
+80.59s tests/test_demo_seed.py::test_repeat_seed_and_reset_touch_only_managed_main
+71.87s tests/release/test_release_lock_order.py
+PASSED wall=446.13s
+.local_runtime/affected/run-f0fscvbr full PASSED selected=executed=total 1368
+fallback
+GLOBAL_CHANGE backend/tests/affected/rules.py
+GLOBAL_CHANGE contracts/api.md
+GLOBAL_CHANGE contracts/api/openapi.json
+w1 exit=0 cleanup=verified warnings=0 errors=0 assigned=245 calls=245 skips=[]
+w2 exit=0 cleanup=verified warnings=0 errors=0 assigned=260 calls=259 skips=['tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data']
+w3 exit=0 cleanup=verified warnings=0 errors=0 assigned=302 calls=302 skips=[]
+w4 exit=0 cleanup=verified warnings=0 errors=0 assigned=144 calls=144 skips=[]
+w5 exit=0 cleanup=verified warnings=0 errors=0 assigned=245 calls=245 skips=[]
+w6 exit=0 cleanup=verified warnings=0 errors=0 assigned=172 calls=172 skips=[]
+Verified exactly once per collected node Counter({'passed': 1367, 'skipped': 1})
+Rework regressions 11

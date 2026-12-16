@@ -23,6 +23,7 @@ from bwd.kernel.skills import (
     SkillPatch,
     SkillView,
     match_binding,
+    runtime_environment,
 )
 from bwd.ports.skill_harness import SkillPathCheck
 
@@ -52,7 +53,11 @@ class SkillRegistry:
         if not who.can_read(config.access_scope):
             raise NotFoundError("Unknown Skill")
         rows = skill_queries.bindings(db, key, active=False)
-        return SkillDetail(**config.model_dump(), bindings=tuple(b for b in rows if b.visible(who)))
+        return SkillDetail(
+            **config.model_dump(),
+            is_bwd_reviewer=who.is_bwd_reviewer,
+            bindings=tuple(b for b in rows if b.visible(who)),
+        )
 
     def detail(self, who: TrustedCallerIdentity, key: str) -> SkillDetail:
         with self.reads() as db:
@@ -104,6 +109,7 @@ class SkillRegistry:
             existing = skill_queries.skill(db, key)
             changes = patch.model_dump(mode="json", exclude_unset=True)
             config = SkillView.model_validate(existing.model_dump() | changes)
+            runtime_environment(config.runtime_config_json)
             self.check_paths(config)
             for binding in skill_queries.bindings(db, key):
                 self.check_binding(config, binding)
@@ -130,7 +136,16 @@ class SkillRegistry:
             row = db.get(SkillBinding, binding_id)
             if row is None or row.skill_id != key:
                 raise NotFoundError("Unknown binding")
-            changes = patch.model_dump(mode="json", exclude_unset=True)
+            if (
+                "expected_updated_at" in patch.model_fields_set
+                and patch.expected_updated_at != row.updated_at
+            ):
+                raise ConflictError("Binding changed. Refresh the binding before editing.")
+            changes = patch.model_dump(
+                mode="json", exclude_unset=True, exclude={"expected_updated_at"}
+            )
+            if not changes:
+                return BindingView.model_validate(row)
             config = BindingConfig.model_validate(
                 BindingConfig.model_validate(row).model_dump() | changes
             )

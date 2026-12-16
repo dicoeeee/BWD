@@ -1,0 +1,726 @@
+cd backend && uv run --locked pytest -q tests/ticket11a/test_workbench_review.py -k "legacy or binding or invalid" --tb=short
+FFFFFFFFFF.                                                              [100%]
+=================================== FAILURES ===================================
+____________ test_invalid_environment_rejected_before_storage[bad0] ____________
+tests/ticket11a/test_workbench_review.py:28: in test_invalid_environment_rejected_before_storage
+    assert http.post(SKILLS, json=definition("bad-env") | invalid).status_code == 422
+E   AssertionError: assert 200 == 422
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = post('/api/v1/skills', json=({'skill_id': 'bad-env', 'platform_a_name': 'bad-env', 'display_name': 'bad-env', 'git_repo_id': 'mini_skill_repo', ...} | {'runtime_config_json': {'RETRIES': 3}}))
+E    +      where post = <starlette.testclient.TestClient object at 0x10e3dc290>.post
+E    +      and   {'skill_id': 'bad-env', 'platform_a_name': 'bad-env', 'display_name': 'bad-env', 'git_repo_id': 'mini_skill_repo', ...} = definition('bad-env')
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-16T06:18:31.023385+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/skills/ci-self-healing 200", "request_id": "ec8ccf9be63f4e9db3ad93dda87addc5", "pid": 35500}
+{"time": "2026-12-16T06:18:31.023590+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/skills/ci-self-healing \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35500}
+{"time": "2026-12-16T06:18:31.109699+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "34fed0c5b2584aa1b7bdb92d4ae99d1c", "pid": 35500}
+{"time": "2026-12-16T06:18:31.109910+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35500}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/skills/ci-self-healing 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/skills/ci-self-healing "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/skills 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 200 OK"
+____________ test_invalid_environment_rejected_before_storage[bad1] ____________
+tests/ticket11a/test_workbench_review.py:28: in test_invalid_environment_rejected_before_storage
+    assert http.post(SKILLS, json=definition("bad-env") | invalid).status_code == 422
+E   AssertionError: assert 200 == 422
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = post('/api/v1/skills', json=({'skill_id': 'bad-env', 'platform_a_name': 'bad-env', 'display_name': 'bad-env', 'git_repo_id': 'mini_skill_repo', ...} | {'runtime_config_json': {'FLAG': True}}))
+E    +      where post = <starlette.testclient.TestClient object at 0x10e71d700>.post
+E    +      and   {'skill_id': 'bad-env', 'platform_a_name': 'bad-env', 'display_name': 'bad-env', 'git_repo_id': 'mini_skill_repo', ...} = definition('bad-env')
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-16T06:18:31.576668+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/skills/ci-self-healing 200", "request_id": "e033341a7d6c4d63a4eead6227e6c6d2", "pid": 35500}
+{"time": "2026-12-16T06:18:31.576863+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/skills/ci-self-healing \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35500}
+{"time": "2026-12-16T06:18:31.663354+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "5478c1d85ebc44c8ab7f9ca6d79f9abd", "pid": 35500}
+{"time": "2026-12-16T06:18:31.663572+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35500}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/skills/ci-self-healing 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/skills/ci-self-healing "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/skills 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 200 OK"
+____________ test_invalid_environment_rejected_before_storage[bad2] ____________
+tests/ticket11a/test_workbench_review.py:28: in test_invalid_environment_rejected_before_storage
+    assert http.post(SKILLS, json=definition("bad-env") | invalid).status_code == 422
+E   AssertionError: assert 200 == 422
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = post('/api/v1/skills', json=({'skill_id': 'bad-env', 'platform_a_name': 'bad-env', 'display_name': 'bad-env', 'git_repo_id': 'mini_skill_repo', ...} | {'runtime_config_json': {'NESTED': {'MODE': 'a'}}}))
+E    +      where post = <starlette.testclient.TestClient object at 0x10e903c50>.post
+E    +      and   {'skill_id': 'bad-env', 'platform_a_name': 'bad-env', 'display_name': 'bad-env', 'git_repo_id': 'mini_skill_repo', ...} = definition('bad-env')
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-16T06:18:32.052973+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/skills/ci-self-healing 200", "request_id": "d876bbc08d0146afa914b44c150d74a5", "pid": 35500}
+{"time": "2026-12-16T06:18:32.053138+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/skills/ci-self-healing \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35500}
+{"time": "2026-12-16T06:18:32.149112+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "7ea3cf2b7ded452494e0bd7c80890bdb", "pid": 35500}
+{"time": "2026-12-16T06:18:32.149318+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35500}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/skills/ci-self-healing 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/skills/ci-self-healing "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/skills 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 200 OK"
+____________ test_invalid_environment_rejected_before_storage[bad3] ____________
+tests/ticket11a/test_workbench_review.py:28: in test_invalid_environment_rejected_before_storage
+    assert http.post(SKILLS, json=definition("bad-env") | invalid).status_code == 422
+E   AssertionError: assert 200 == 422
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = post('/api/v1/skills', json=({'skill_id': 'bad-env', 'platform_a_name': 'bad-env', 'display_name': 'bad-env', 'git_repo_id': 'mini_skill_repo', ...} | {'runtime_config_json': {'EMPTY': None}}))
+E    +      where post = <starlette.testclient.TestClient object at 0x10eafe690>.post
+E    +      and   {'skill_id': 'bad-env', 'platform_a_name': 'bad-env', 'display_name': 'bad-env', 'git_repo_id': 'mini_skill_repo', ...} = definition('bad-env')
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-16T06:18:32.536862+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/skills/ci-self-healing 200", "request_id": "4a49700aff3d4e439078e2ea271d40c6", "pid": 35500}
+{"time": "2026-12-16T06:18:32.537043+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/skills/ci-self-healing \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35500}
+{"time": "2026-12-16T06:18:32.624555+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "033812277f3d4cc7b857d889554b99c3", "pid": 35500}
+{"time": "2026-12-16T06:18:32.624796+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35500}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/skills/ci-self-healing 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/skills/ci-self-healing "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/skills 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 200 OK"
+____________ test_invalid_environment_rejected_before_storage[bad4] ____________
+tests/ticket11a/test_workbench_review.py:28: in test_invalid_environment_rejected_before_storage
+    assert http.post(SKILLS, json=definition("bad-env") | invalid).status_code == 422
+E   AssertionError: assert 200 == 422
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = post('/api/v1/skills', json=({'skill_id': 'bad-env', 'platform_a_name': 'bad-env', 'display_name': 'bad-env', 'git_repo_id': 'mini_skill_repo', ...} | {'runtime_config_json': {'': 'v'}}))
+E    +      where post = <starlette.testclient.TestClient object at 0x10ec00b60>.post
+E    +      and   {'skill_id': 'bad-env', 'platform_a_name': 'bad-env', 'display_name': 'bad-env', 'git_repo_id': 'mini_skill_repo', ...} = definition('bad-env')
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-16T06:18:33.012124+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/skills/ci-self-healing 200", "request_id": "56c8162ec52b44e3a74005bb5cdf2036", "pid": 35500}
+{"time": "2026-12-16T06:18:33.012304+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/skills/ci-self-healing \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35500}
+{"time": "2026-12-16T06:18:33.100240+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "4a2a6fb83dd04e4b9cbbce63f4d34f78", "pid": 35500}
+{"time": "2026-12-16T06:18:33.100452+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35500}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/skills/ci-self-healing 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/skills/ci-self-healing "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/skills 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 200 OK"
+____________ test_invalid_environment_rejected_before_storage[bad5] ____________
+tests/ticket11a/test_workbench_review.py:28: in test_invalid_environment_rejected_before_storage
+    assert http.post(SKILLS, json=definition("bad-env") | invalid).status_code == 422
+E   AssertionError: assert 200 == 422
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = post('/api/v1/skills', json=({'skill_id': 'bad-env', 'platform_a_name': 'bad-env', 'display_name': 'bad-env', 'git_repo_id': 'mini_skill_repo', ...} | {'runtime_config_json': {'KEY=': 'v'}}))
+E    +      where post = <starlette.testclient.TestClient object at 0x10ee50b60>.post
+E    +      and   {'skill_id': 'bad-env', 'platform_a_name': 'bad-env', 'display_name': 'bad-env', 'git_repo_id': 'mini_skill_repo', ...} = definition('bad-env')
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-16T06:18:33.485646+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/skills/ci-self-healing 200", "request_id": "6583d0d658944604840b0f7a253aaedf", "pid": 35500}
+{"time": "2026-12-16T06:18:33.485824+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/skills/ci-self-healing \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35500}
+{"time": "2026-12-16T06:18:33.573800+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "e5a773a2ef9041b4ab364c146e84c03b", "pid": 35500}
+{"time": "2026-12-16T06:18:33.574009+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35500}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/skills/ci-self-healing 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/skills/ci-self-healing "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/skills 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 200 OK"
+____________ test_invalid_environment_rejected_before_storage[bad6] ____________
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+.venv/lib/python3.12/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.UntranslatableCharacter: unsupported Unicode escape sequence
+E   DETAIL:  \u0000 cannot be converted to text.
+E   CONTEXT:  JSON data, line 1: {"A\u0000...
+E   unnamed portal parameter $13 = '...'
+
+The above exception was the direct cause of the following exception:
+tests/ticket11a/test_workbench_review.py:28: in test_invalid_environment_rejected_before_storage
+    assert http.post(SKILLS, json=definition("bad-env") | invalid).status_code == 422
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_client.py:1204: in post
+    return self.request(
+.venv/lib/python3.12/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+.venv/lib/python3.12/site-packages/httpx2/_client.py:794: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_client.py:991: in send
+    raise exc
+.venv/lib/python3.12/site-packages/httpx2/_client.py:985: in send
+    response.read()
+.venv/lib/python3.12/site-packages/httpx2/_models.py:891: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_models.py:907: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_models.py:962: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_client.py:138: in __iter__
+    yield from self._stream
+.venv/lib/python3.12/site-packages/starlette/testclient.py:384: in iter_body
+    exit_stack.close()
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:618: in close
+    self.__exit__(None, None, None)
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+.venv/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/applications.py:1224: in __call__
+    await super().__call__(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/base.py:203: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/apps/api/main.py:124: in identify
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/starlette/middleware/base.py:179: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+.venv/lib/python3.12/site-packages/starlette/middleware/base.py:149: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:2930: in app
+    await route.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1917: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:3016: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1946: in _handle_selected
+    await original_route.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1374: in handle
+    await effective_context.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:176: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:162: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/fastapi/routing.py:763: in app
+    raw_response = await run_endpoint_function(
+.venv/lib/python3.12/site-packages/fastapi/routing.py:384: in run_endpoint_function
+    return await run_in_threadpool(
+.venv/lib/python3.12/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+src/bwd/apps/api/skills.py:50: in create
+    return registry.create(who, body)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/registry.py:101: in create
+    with self.mutation(who) as db:
+         ^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:144: in __exit__
+    next(self.gen)
+src/bwd/domains/workbench/_internal/registry.py:41: in mutation
+    with self.sessions.begin() as db:
+         ^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:144: in __exit__
+    next(self.gen)
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:1961: in _maker_context_manager
+    with self.begin():
+         ^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/util.py:144: in __exit__
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/util.py:142: in __exit__
+    self.commit()
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>:2: in commit
+    return target(fn, self, _to_root=_to_root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:1412: in commit
+    self._prepare_impl()
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>:2: in _prepare_impl
+    return target(fn, self)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:1386: in _prepare_impl
+    self.session.flush()
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:4769: in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:4730: in _flush
+    flush_context.execute()
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/unitofwork.py:467: in execute
+    rec.execute(self)
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/unitofwork.py:643: in execute
+    util.preloaded.orm_persistence._save_obj(
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/persistence.py:92: in _save_obj
+    _emit_insert_statements(
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/persistence.py:1250: in _emit_insert_statements
+    result = connection.execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1494: in execute
+    return meth(
+.venv/lib/python3.12/site-packages/sqlalchemy/sql/elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1868: in _execute_context
+    return self._exec_single_context(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+.venv/lib/python3.12/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   sqlalchemy.exc.DataError: (psycopg.errors.UntranslatableCharacter) unsupported Unicode escape sequence
+E   DETAIL:  \u0000 cannot be converted to text.
+E   CONTEXT:  JSON data, line 1: {"A\u0000...
+E   unnamed portal parameter $13 = '...'
+E   [SQL: INSERT INTO skills (skill_id, display_name, platform_a_name, git_repo_id, skill_dir, verified_ref, eval_dir, sealed_evidence_path, verified_eval_ref, enterprise_repo_id, verified_enterprise_ref, allowed_skips, runtime_config_json, supported_entry_scenarios, applicable_languages, applicable_build_tools, access_scope, status) VALUES (%(skill_id)s::VARCHAR, %(display_name)s::VARCHAR, %(platform_a_name)s::VARCHAR, %(git_repo_id)s::VARCHAR, %(skill_dir)s::VARCHAR, %(verified_ref)s::VARCHAR, %(eval_dir)s::VARCHAR, %(sealed_evidence_path)s::VARCHAR, %(verified_eval_ref)s::VARCHAR, %(enterprise_repo_id)s::VARCHAR, %(verified_enterprise_ref)s::VARCHAR, %(allowed_skips)s::TEXT[], %(runtime_config_json)s::JSONB, %(supported_entry_scenarios)s::TEXT[], %(applicable_languages)s::TEXT[], %(applicable_build_tools)s::TEXT[], %(access_scope)s::VARCHAR, %(status)s::VARCHAR) RETURNING skills.created_at, skills.updated_at]
+E   [parameters: {'skill_id': 'bad-env', 'display_name': 'bad-env', 'platform_a_name': 'bad-env', 'git_repo_id': 'mini_skill_repo', 'skill_dir': 'skills/ci-self-healing', 'verified_ref': 'refs/bwd/seed', 'eval_dir': None, 'sealed_evidence_path': None, 'verified_eval_ref': None, 'enterprise_repo_id': None, 'verified_enterprise_ref': None, 'allowed_skips': [], 'runtime_config_json': Jsonb({'A\x00B': 'v'}), 'supported_entry_scenarios': ['mr_pipeline'], 'applicable_languages': [], 'applicable_build_tools': [], 'access_scope': 'internal-public', 'status': 'active'}]
+E   (Background on this error at: https://sqlalche.me/e/21/9h9h)
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-16T06:18:33.989176+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/skills/ci-self-healing 200", "request_id": "9390c74040584b14af2bf59906fc5d4c", "pid": 35500}
+{"time": "2026-12-16T06:18:33.989333+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/skills/ci-self-healing \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35500}
+{"time": "2026-12-16T06:18:34.069826+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 35500}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/skills/ci-self-healing 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/skills/ci-self-healing "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 500 Internal Server Error"
+____________ test_invalid_environment_rejected_before_storage[bad7] ____________
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+.venv/lib/python3.12/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.UntranslatableCharacter: unsupported Unicode escape sequence
+E   DETAIL:  \u0000 cannot be converted to text.
+E   CONTEXT:  JSON data, line 1: {"A": "b\u0000...
+E   unnamed portal parameter $13 = '...'
+
+The above exception was the direct cause of the following exception:
+tests/ticket11a/test_workbench_review.py:28: in test_invalid_environment_rejected_before_storage
+    assert http.post(SKILLS, json=definition("bad-env") | invalid).status_code == 422
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_client.py:1204: in post
+    return self.request(
+.venv/lib/python3.12/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+.venv/lib/python3.12/site-packages/httpx2/_client.py:794: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_client.py:991: in send
+    raise exc
+.venv/lib/python3.12/site-packages/httpx2/_client.py:985: in send
+    response.read()
+.venv/lib/python3.12/site-packages/httpx2/_models.py:891: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_models.py:907: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_models.py:962: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_client.py:138: in __iter__
+    yield from self._stream
+.venv/lib/python3.12/site-packages/starlette/testclient.py:384: in iter_body
+    exit_stack.close()
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:618: in close
+    self.__exit__(None, None, None)
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+.venv/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/applications.py:1224: in __call__
+    await super().__call__(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/base.py:203: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/apps/api/main.py:124: in identify
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/starlette/middleware/base.py:179: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+.venv/lib/python3.12/site-packages/starlette/middleware/base.py:149: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:2930: in app
+    await route.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1917: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:3016: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1946: in _handle_selected
+    await original_route.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1374: in handle
+    await effective_context.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:176: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:162: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/fastapi/routing.py:763: in app
+    raw_response = await run_endpoint_function(
+.venv/lib/python3.12/site-packages/fastapi/routing.py:384: in run_endpoint_function
+    return await run_in_threadpool(
+.venv/lib/python3.12/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+src/bwd/apps/api/skills.py:50: in create
+    return registry.create(who, body)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/registry.py:101: in create
+    with self.mutation(who) as db:
+         ^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:144: in __exit__
+    next(self.gen)
+src/bwd/domains/workbench/_internal/registry.py:41: in mutation
+    with self.sessions.begin() as db:
+         ^^^^^^^^^^^^^^^^^^^^^
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:144: in __exit__
+    next(self.gen)
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:1961: in _maker_context_manager
+    with self.begin():
+         ^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/util.py:144: in __exit__
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/util.py:142: in __exit__
+    self.commit()
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>:2: in commit
+    return target(fn, self, _to_root=_to_root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:1412: in commit
+    self._prepare_impl()
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>:2: in _prepare_impl
+    return target(fn, self)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:1386: in _prepare_impl
+    self.session.flush()
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/util/deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:4769: in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py:4730: in _flush
+    flush_context.execute()
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/unitofwork.py:467: in execute
+    rec.execute(self)
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/unitofwork.py:643: in execute
+    util.preloaded.orm_persistence._save_obj(
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/persistence.py:92: in _save_obj
+    _emit_insert_statements(
+.venv/lib/python3.12/site-packages/sqlalchemy/orm/persistence.py:1250: in _emit_insert_statements
+    result = connection.execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1494: in execute
+    return meth(
+.venv/lib/python3.12/site-packages/sqlalchemy/sql/elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1868: in _execute_context
+    return self._exec_single_context(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+.venv/lib/python3.12/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   sqlalchemy.exc.DataError: (psycopg.errors.UntranslatableCharacter) unsupported Unicode escape sequence
+E   DETAIL:  \u0000 cannot be converted to text.
+E   CONTEXT:  JSON data, line 1: {"A": "b\u0000...
+E   unnamed portal parameter $13 = '...'
+E   [SQL: INSERT INTO skills (skill_id, display_name, platform_a_name, git_repo_id, skill_dir, verified_ref, eval_dir, sealed_evidence_path, verified_eval_ref, enterprise_repo_id, verified_enterprise_ref, allowed_skips, runtime_config_json, supported_entry_scenarios, applicable_languages, applicable_build_tools, access_scope, status) VALUES (%(skill_id)s::VARCHAR, %(display_name)s::VARCHAR, %(platform_a_name)s::VARCHAR, %(git_repo_id)s::VARCHAR, %(skill_dir)s::VARCHAR, %(verified_ref)s::VARCHAR, %(eval_dir)s::VARCHAR, %(sealed_evidence_path)s::VARCHAR, %(verified_eval_ref)s::VARCHAR, %(enterprise_repo_id)s::VARCHAR, %(verified_enterprise_ref)s::VARCHAR, %(allowed_skips)s::TEXT[], %(runtime_config_json)s::JSONB, %(supported_entry_scenarios)s::TEXT[], %(applicable_languages)s::TEXT[], %(applicable_build_tools)s::TEXT[], %(access_scope)s::VARCHAR, %(status)s::VARCHAR) RETURNING skills.created_at, skills.updated_at]
+E   [parameters: {'skill_id': 'bad-env', 'display_name': 'bad-env', 'platform_a_name': 'bad-env', 'git_repo_id': 'mini_skill_repo', 'skill_dir': 'skills/ci-self-healing', 'verified_ref': 'refs/bwd/seed', 'eval_dir': None, 'sealed_evidence_path': None, 'verified_eval_ref': None, 'enterprise_repo_id': None, 'verified_enterprise_ref': None, 'allowed_skips': [], 'runtime_config_json': Jsonb({'A': 'b\x00c'}), 'supported_entry_scenarios': ['mr_pipeline'], 'applicable_languages': [], 'applicable_build_tools': [], 'access_scope': 'internal-public', 'status': 'active'}]
+E   (Background on this error at: https://sqlalche.me/e/21/9h9h)
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-16T06:18:34.607658+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/skills/ci-self-healing 200", "request_id": "384e1baa7be242e2a0ae1f5abfb90f20", "pid": 35500}
+{"time": "2026-12-16T06:18:34.607845+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/skills/ci-self-healing \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35500}
+{"time": "2026-12-16T06:18:34.693086+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 35500}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/skills/ci-self-healing 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/skills/ci-self-healing "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 500 Internal Server Error"
+_______ test_legacy_environment_readable_repairable_and_s8_is_controlled _______
+tests/ticket11a/test_workbench_review.py:40: in test_legacy_environment_readable_repairable_and_s8_is_controlled
+    reply = manual(http, s8_repos)
+            ^^^^^^^^^^^^^^^^^^^^^^
+tests/s8_fixtures.py:67: in manual
+    return client.post(WB + "/proposals", json=body)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_client.py:1204: in post
+    return self.request(
+.venv/lib/python3.12/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+.venv/lib/python3.12/site-packages/httpx2/_client.py:794: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_client.py:991: in send
+    raise exc
+.venv/lib/python3.12/site-packages/httpx2/_client.py:985: in send
+    response.read()
+.venv/lib/python3.12/site-packages/httpx2/_models.py:891: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_models.py:907: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_models.py:962: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/httpx2/_client.py:138: in __iter__
+    yield from self._stream
+.venv/lib/python3.12/site-packages/starlette/testclient.py:384: in iter_body
+    exit_stack.close()
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:618: in close
+    self.__exit__(None, None, None)
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+../../../../../.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+.venv/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/applications.py:1224: in __call__
+    await super().__call__(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/base.py:203: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/apps/api/main.py:124: in identify
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/starlette/middleware/base.py:179: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+.venv/lib/python3.12/site-packages/starlette/middleware/base.py:149: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:2930: in app
+    await route.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1917: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:3016: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1946: in _handle_selected
+    await original_route.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1374: in handle
+    await effective_context.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:176: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:162: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/fastapi/routing.py:763: in app
+    raw_response = await run_endpoint_function(
+.venv/lib/python3.12/site-packages/fastapi/routing.py:384: in run_endpoint_function
+    return await run_in_threadpool(
+.venv/lib/python3.12/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+src/bwd/apps/api/workbench.py:95: in create_proposal
+    return queue().submit(who, scoped(body, skill_id))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/proposals.py:137: in submit
+    row = self._submit(db, body, who, key=proposal_id)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/proposals.py:118: in _submit
+    self._check(db, row)
+src/bwd/domains/workbench/_internal/proposals.py:122: in _check
+    receipt = self.s8.run(db, [row])
+              ^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/s8_runner.py:102: in run
+    suite = s8_offline.OfflineSuite.for_skill(skill)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/bwd/domains/workbench/_internal/s8_offline.py:51: in for_skill
+    raise ValueError(
+E   ValueError: Skill runtime configuration requires environment variable strings
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-16T06:18:35.282085+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/skills/ci-self-healing 200", "request_id": "0f3a1cbc1090402488c3720e6c2ab0a2", "pid": 35500}
+{"time": "2026-12-16T06:18:35.282249+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/skills/ci-self-healing \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35500}
+{"time": "2026-12-16T06:18:35.314356+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/proposals 200", "request_id": "2456534a10cd4148951732b66e7def33", "pid": 35500}
+{"time": "2026-12-16T06:18:35.314494+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35500}
+{"time": "2026-12-16T06:18:35.454478+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 500 Internal Server Error\"", "request_id": "-", "pid": 35500}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/skills/ci-self-healing 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/skills/ci-self-healing "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 500 Internal Server Error"
+__________ test_binding_compare_under_lock_retains_disable_and_scope ___________
+tests/ticket11a/test_workbench_review.py:61: in test_binding_compare_under_lock_retains_disable_and_scope
+    assert stale.status_code == 409
+E   assert 422 == 409
+E    +  where 422 = <Response [422 Unprocessable Content]>.status_code
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-16T06:18:36.011506+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills 200", "request_id": "9b462750bc21418abe719064508df05e", "pid": 35500}
+{"time": "2026-12-16T06:18:36.011787+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35500}
+{"time": "2026-12-16T06:18:36.023050+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/skills/repo-skill/bindings 200", "request_id": "c958ecddc6934565a4bde9a476abac99", "pid": 35500}
+{"time": "2026-12-16T06:18:36.023187+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/skills/repo-skill/bindings \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35500}
+{"time": "2026-12-16T06:18:36.034689+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/skills/repo-skill/bindings/da3893447aa94863b2cff6ea1271c589 200", "request_id": "d36858c7709540f2ac57801118ae352e", "pid": 35500}
+{"time": "2026-12-16T06:18:36.034798+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/skills/repo-skill/bindings/da3893447aa94863b2cff6ea1271c589 \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 35500}
+{"time": "2026-12-16T06:18:36.036126+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/skills/repo-skill/bindings/da3893447aa94863b2cff6ea1271c589 422", "request_id": "bda3bffd96f54cc99e55002982e805de", "pid": 35500}
+{"time": "2026-12-16T06:18:36.036212+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/skills/repo-skill/bindings/da3893447aa94863b2cff6ea1271c589 \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 35500}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/skills 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/skills/repo-skill/bindings 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/skills/repo-skill/bindings "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 PATCH /api/v1/skills/repo-skill/bindings/da3893447aa94863b2cff6ea1271c589 200
+INFO     httpx2:_client.py:1085 HTTP Request: PATCH http://testserver/api/v1/skills/repo-skill/bindings/da3893447aa94863b2cff6ea1271c589 "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 PATCH /api/v1/skills/repo-skill/bindings/da3893447aa94863b2cff6ea1271c589 422
+INFO     httpx2:_client.py:1085 HTTP Request: PATCH http://testserver/api/v1/skills/repo-skill/bindings/da3893447aa94863b2cff6ea1271c589 "HTTP/1.1 422 Unprocessable Content"
+=========================== short test summary info ============================
+FAILED tests/ticket11a/test_workbench_review.py::test_invalid_environment_rejected_before_storage[bad0]
+FAILED tests/ticket11a/test_workbench_review.py::test_invalid_environment_rejected_before_storage[bad1]
+FAILED tests/ticket11a/test_workbench_review.py::test_invalid_environment_rejected_before_storage[bad2]
+FAILED tests/ticket11a/test_workbench_review.py::test_invalid_environment_rejected_before_storage[bad3]
+FAILED tests/ticket11a/test_workbench_review.py::test_invalid_environment_rejected_before_storage[bad4]
+FAILED tests/ticket11a/test_workbench_review.py::test_invalid_environment_rejected_before_storage[bad5]
+FAILED tests/ticket11a/test_workbench_review.py::test_invalid_environment_rejected_before_storage[bad6]
+FAILED tests/ticket11a/test_workbench_review.py::test_invalid_environment_rejected_before_storage[bad7]
+FAILED tests/ticket11a/test_workbench_review.py::test_legacy_environment_readable_repairable_and_s8_is_controlled
+FAILED tests/ticket11a/test_workbench_review.py::test_binding_compare_under_lock_retains_disable_and_scope
+10 failed, 1 passed in 11.53s
+make: *** [test] Error 1

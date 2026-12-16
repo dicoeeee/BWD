@@ -232,22 +232,24 @@ class Workbench:
     ) -> AuditSample:
         with self._read() as db:
             authorized(db, skill_id, who)
-            return weekly.audit(db, who, week_key, skill_id)
+            return weekly.audit(db, who, week_key, skill_id, self._settings)
 
     def grade(self, who: TrustedCallerIdentity, card_id: str, body: Grade) -> AuditSample:
         _reviewer(who)
         with self._write.begin() as db:
             facts.write_lock(db, self._settings)
-            return weekly.grade(db, who, card_id, body)
+            return weekly.grade(db, who, card_id, body, self._settings)
 
     def list_patterns(
-        self, who: TrustedCallerIdentity | None = None, skill_id: str = DEFAULT_SKILL
+        self, who: TrustedCallerIdentity | None = None, skill_id: str = DEFAULT_SKILL, q: str = ""
     ) -> list[PatternView]:
         with self._read() as db:
-            rows = visible_catalog(db, skill_id, who).values()
+            catalog = visible_catalog(db, skill_id, who)
+            views = _project(db, skill_id, catalog, who)
+            term = q.strip().casefold()
             return [
-                PatternView.model_validate(p)
-                for p in sorted(rows, key=lambda p: (-p.priority_score, p.pattern_id))
+                p for p in views
+                if term in f"{p.title} {p.pattern_id} {p.primary_category}".casefold()
             ]
 
     def patch(self, who: TrustedCallerIdentity, pattern_id: str, body: Patch) -> PatternView:
@@ -257,7 +259,10 @@ class Workbench:
             visible_pattern(
                 db, who, pattern_id, body.skill_id if "skill_id" in body.model_fields_set else None
             )
-            return PatternView.model_validate(lifecycle.patch(db, pattern_id, body))
+            row = lifecycle.patch(db, pattern_id, body)
+            catalog = visible_catalog(db, row.skill_id, who)
+            views = _project(db, row.skill_id, catalog, who)
+            return next(p for p in views if p.pattern_id == pattern_id)
 
     def merge(self, who: TrustedCallerIdentity, body: Merge) -> PatternView:
         _reviewer(who)
@@ -268,23 +273,37 @@ class Workbench:
             visible_pattern(db, who, body.target_pattern_id, src.skill_id)
             library = patterns.library(db, src.skill_id)
             target = lifecycle.merge(library, body.source_pattern_id, body.target_pattern_id)
-            cursor = db.get(SyncCursor, _cursor_key(src.skill_id))
-            stamp = db.scalar(
-                select(func.max(HealingTask.task_started_at))
-                .join(AttributionCard)
-                .where(HealingTask.skill_id == src.skill_id)
-            )
-            key = cursor.cursor if cursor and cursor.cursor else week_of(stamp) if stamp else None
-            if key:
-                end = monday(key) + patterns.WEEK
-                patterns.refresh(
-                    library,
-                    facts.load(
-                        db, facts.task_ids(end - patterns.WINDOW, end, skill_id=src.skill_id)
-                    ),
-                    end,
-                )
-            return PatternView.model_validate(target)
+            end = _analysis_end(db, src.skill_id)
+            if end:
+                ids = facts.task_ids(end - patterns.WINDOW, end, skill_id=src.skill_id)
+                patterns.refresh(library, facts.load(db, ids), end)
+            catalog = visible_catalog(db, src.skill_id, who)
+            views = _project(db, src.skill_id, catalog, who)
+            return next(p for p in views if p.pattern_id == target.pattern_id)
+
+
+def _analysis_end(db: Session, skill_id: str) -> datetime | None:
+    cursor = db.get(SyncCursor, _cursor_key(skill_id))
+    if cursor and cursor.cursor:
+        return monday(cursor.cursor) + patterns.WEEK
+    # Seed and archive replays can have cards before the first scheduled analysis.
+    stamp = db.scalar(
+        select(func.max(HealingTask.task_started_at))
+        .join(AttributionCard)
+        .where(HealingTask.skill_id == skill_id)
+    )
+    return monday(week_of(stamp)) + patterns.WEEK if stamp else None
+
+
+def _project(
+    db: Session, skill_id: str, catalog: dict[str, ProblemPattern],
+    who: TrustedCallerIdentity | None,
+) -> list[PatternView]:
+    end = _analysis_end(db, skill_id)
+    if not end:
+        return [PatternView.model_validate(p) for p in catalog.values()]
+    rows = facts.load(db, facts.task_ids(end - patterns.WINDOW, end, who, skill_id))
+    return patterns.project(catalog, rows, end)
 
 
 @contextmanager

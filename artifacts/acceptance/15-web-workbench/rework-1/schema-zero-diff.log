@@ -1,0 +1,5 @@
+git diff --exit-code a08771b -- contracts/db backend/alembic backend/src/bwd/kernel/models
+git ls-files --others --exclude-standard -- contracts/db backend/alembic backend/src/bwd/kernel/models
+No SQL, migration or ORM change. Exit 0.
+git diff --exit-code a08771b -- AGENTS.md web/DESIGN_SYSTEM.md
+No change to acceptance rules. Exit 0.

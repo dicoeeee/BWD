@@ -1,5 +1,5 @@
 import { expect, type Page } from "@playwright/test";
-import { test, layout, nativeError } from "./runtime";
+import { capture, test, layout, nativeError } from "./runtime";
 import type { Schema } from "../src/api/client";
 import { build, button, drawer, graph, headers, hit, live, publish, settled } from "./kb_support";
 
@@ -7,10 +7,8 @@ const candidate = process.env.KB_TEST_SNAPSHOT!;
 const alpha = "bwd-kb-alpha:CASE-0001";
 const shared = "bwd-kb-shared:CASE-0001";
 const url = `/kb?node_ref=${alpha}&snapshot_id=${candidate}`;
-const shot = async (page: Page, file: string) => {
-  await layout(page);
-  await page.screenshot({ path: `../artifacts/acceptance/14-web-kb-graph-wiki/rework-1/${file}.png`, animations: "disabled" });
-};
+const shot = (page: Page, file: string) =>
+  capture(page, file, "../artifacts/acceptance/14-web-kb-graph-wiki/rework-1");
 
 test("G6 · stable canonical nodes, parallel declarations, themes and Skill isolation", async ({ page }) => {
   const reads: string[] = [];

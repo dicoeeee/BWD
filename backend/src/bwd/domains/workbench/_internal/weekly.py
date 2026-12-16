@@ -183,14 +183,17 @@ def _analysis_digest(card: AttributionCard) -> str | None:
 
 
 def audit(
-    db: Session, caller: TrustedCallerIdentity, week: str | None, skill_id: str = DEFAULT_SKILL
+    db: Session, caller: TrustedCallerIdentity, week: str | None, skill_id: str, settings: Settings
 ) -> AuditSample:
-    if week is None:
-        week = db.scalar(
-            select(func.max(AttributionCard.sampled_for_audit_week)).where(
-                AttributionCard.healing_task_id.in_(facts.scoped_tasks(caller, skill_id))
-            )
-        )
+    sampled = AttributionCard.sampled_for_audit_week
+    weeks = list(db.scalars(
+        select(sampled).distinct().where(
+            AttributionCard.healing_task_id.in_(facts.scoped_tasks(caller, skill_id)),
+            sampled.is_not(None),
+        ).order_by(sampled.desc())
+    ))
+    if week is None and weeks:
+        week = weeks[0]
     rows = _sample_rows(db, caller, week, skill_id)
     items = []
     for f in rows:
@@ -216,10 +219,17 @@ def audit(
             signal_tags=f.task.signal_tags,
         )
         items.append(AuditCard.model_validate(card))
-    return AuditSample(week_key=week, items=items, accuracy=accuracy(rows, week))
+    return AuditSample(
+        week_key=week, items=items, accuracy=accuracy(rows, week),
+        available_weeks=[w for w in weeks if w is not None],
+        weekly_audit_cap=settings.weekly_audit_cap,
+        weekly_audit_cap_mode=settings.weekly_audit_cap_mode,
+    )
 
 
-def grade(db: Session, caller: TrustedCallerIdentity, key: str, decision: Grade) -> AuditSample:
+def grade(
+    db: Session, caller: TrustedCallerIdentity, key: str, decision: Grade, settings: Settings
+) -> AuditSample:
     query = (
         select(AttributionCard, HealingTask.skill_id)
         .join(HealingTask)
@@ -247,7 +257,7 @@ def grade(db: Session, caller: TrustedCallerIdentity, key: str, decision: Grade)
     card.human_audit_accurate = decision.human_audit_accurate
     card.human_audit_note = decision.human_audit_note
     db.flush()
-    return audit(db, caller, card.sampled_for_audit_week, skill_id)
+    return audit(db, caller, card.sampled_for_audit_week, skill_id, settings)
 
 
 def kpis(rows: Sequence[Facts]) -> WeeklyKpis:
@@ -309,8 +319,7 @@ def overview(
         filtered = _filtered(history, category, release)
         current = [f for f in filtered if f.task.task_started_at >= start]
         catalog = visible_catalog(db, skill_id, caller)
-        members = [f for f in filtered if f.card and f.card.pattern_id in catalog]
-        top = patterns.top(catalog, members, end)
+        top = patterns.top(catalog, filtered, end)
     counts = Counter((f.category, tag) for f in current for tag in set(f.task.signal_tags))
     excluded: Counter[str] = Counter(f.excluded for f in current if f.excluded is not None)
     return Overview(

@@ -1,0 +1,56 @@
+Excerpt of make web-verify, cases 50–56 (same run as web-verify.log, no separate command)
+Native fetch POST http://127.0.0.1:57496/api/v1/workbench/audit-sample/CARD-b09edab1c6cf4379b226a6889559838d 409
+control bounds · violations=0
+control bounds · violations=0
+Audit same card, changed digest, retry 200
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:57496/api/v1/workbench/audit-sample/CARD-b09edab1c6cf4379b226a6889559838d","method":"POST","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:57496/api/v1/workbench/audit-sample/CARD-b09edab1c6cf4379b226a6889559838d","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  50 e2e/15-workbench-conflicts.spec.ts:47:1 › 15 · 409 抽检 · 重新归因后按同一卡刷新并提交新摘要 (2.4s)
+Native fetch POST http://127.0.0.1:57496/api/v1/workbench/proposals/prop-06d51ed04c0c4dc69aebe6131db54fa3/review 409
+control bounds · violations=0
+control bounds · violations=0
+Approval refreshed Diff and receipt, retry 200
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:57496/api/v1/workbench/proposals/prop-06d51ed04c0c4dc69aebe6131db54fa3/review","method":"POST","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:57496/api/v1/workbench/proposals/prop-06d51ed04c0c4dc69aebe6131db54fa3/review","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  51 e2e/15-workbench-conflicts.spec.ts:89:1 › 15 · 409 采纳 · 并发编辑后刷新 Diff，用新回执采纳 (2.8s)
+Native fetch PATCH http://127.0.0.1:57496/api/v1/skills/alpha-core-version/bindings/demo-11b-version-repo 409
+control bounds · violations=0
+control bounds · violations=0
+Binding stale PATCH {
+  repo_id: 'alpha-core-2',
+  expected_updated_at: '2026-12-16T06:39:06.029647Z'
+} retry 200 inactive, both repos resolve to project
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:57496/api/v1/skills/alpha-core-version/bindings/demo-11b-version-repo","method":"PATCH","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:57496/api/v1/skills/alpha-core-version/bindings/demo-11b-version-repo","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  52 e2e/15-workbench-conflicts.spec.ts:116:1 › 15 · 409 绑定 · 并发停用后旧表单只发变更字段，刷新重审保持停用 (922ms)
+Native fetch POST http://127.0.0.1:57496/api/v1/workbench/s8b/verify 409
+control bounds · violations=0
+control bounds · violations=0
+S8b recovered via S8a recheck and reapproval [ 'prop-bb6f3e9f5afa46c89012fd9a3643a7c8' ] 200
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:57496/api/v1/workbench/s8b/verify","method":"POST","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:57496/api/v1/workbench/s8b/verify","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  53 e2e/15-workbench-conflicts.spec.ts:161:1 › 15 · 409 S8b · 基线变化后原 Diff 重跑 S8a，重新采纳再合并 (6.0s)
+  ✓  54 e2e/15-workbench-rework.spec.ts:12:1 › 15 · 409 验收只允许预先声明的 fetch 和唯一匹配的原生日志 (2ms)
+control bounds · violations=0
+Invalid config writes=0, corrected config → proposal pending_review 200
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  55 e2e/15-workbench-rework.spec.ts:38:1 › 15 · P1-1 注册和更新拒绝非法环境配置，修正后可以定向修订 (2.7s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  56 e2e/15-workbench-rework.spec.ts:86:1 › 15 · P1-3 已采纳待合并建议可驳回，终态禁止继续复审 (2.1s)
+
+  56 passed (1.5m)
+Temporary services stopped. Database and bucket cleanup verified.

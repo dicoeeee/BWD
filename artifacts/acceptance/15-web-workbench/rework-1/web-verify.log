@@ -1,0 +1,392 @@
+pnpm --dir web install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 426ms using pnpm v10.33.0
+pnpm --dir web typecheck
+
+> bwd-web@0.1.0 typecheck /Users/zhujiayi/personal/01_program/02_innersource/BWD/web
+> tsc --noEmit
+
+pnpm --dir web build
+
+> bwd-web@0.1.0 build /Users/zhujiayi/personal/01_program/02_innersource/BWD/web
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 4199 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                             0.41 kB │ gzip:   0.28 kB
+dist/assets/GitDiffPanel-CGUpAnfA.css      21.73 kB │ gzip:   3.39 kB
+dist/assets/index-Drf5Ij3s.css             37.01 kB │ gzip:   7.60 kB
+dist/assets/triangle-alert-9EkdfdNj.js      1.40 kB │ gzip:   0.55 kB
+dist/assets/diff-D97Zzqfu.js                2.57 kB │ gzip:   0.70 kB
+dist/assets/json-Cp-IABpG.js                2.82 kB │ gzip:   0.78 kB
+dist/assets/tslib.es6-DpHknlr7.js           3.02 kB │ gzip:   1.48 kB
+dist/assets/xml-sdJ4AIDG.js                 5.38 kB │ gzip:   1.21 kB
+dist/assets/yaml-Buea-lGh.js               10.51 kB │ gzip:   2.27 kB
+dist/assets/index-DR-x_x21.js              18.49 kB │ gzip:   6.24 kB
+dist/assets/java-CylS5w8V.js               27.22 kB │ gzip:   4.26 kB
+dist/assets/shellscript-Yzrsuije.js        41.48 kB │ gzip:   6.09 kB
+dist/assets/Workbench-CTpHp0Fb.js          52.73 kB │ gzip:  16.77 kB
+dist/assets/markdown-Cvjx9yec.js           59.34 kB │ gzip:   5.64 kB
+dist/assets/python-B6aJPvgy.js             69.95 kB │ gzip:   9.13 kB
+dist/assets/c-BIGW1oBm.js                  72.11 kB │ gzip:  10.51 kB
+dist/assets/MarkdownViewer-BajYIROG.js    150.09 kB │ gzip:  45.40 kB
+dist/assets/index-DSSUUqIi.js             389.25 kB │ gzip: 120.91 kB
+dist/assets/EChartBox-DEwqb-_6.js         491.06 kB │ gzip: 167.54 kB
+dist/assets/cpp-XzwM6NB3.js               660.90 kB │ gzip:  54.42 kB
+dist/assets/GitDiffPanel-isz-0BfN.js    1,300.31 kB │ gzip: 398.85 kB
+dist/assets/Knowledge-klsWrdxQ.js       1,482.74 kB │ gzip: 433.39 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 6.38s
+/Applications/Xcode.app/Contents/Developer/usr/bin/make web-e2e
+cd backend && PYTHONPATH=tests:../scripts uv run --locked python -u ../web/e2e/verify.py
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-6404a4a8842f7d5742e3c47e36f5cd5f8c3fd3be41afad8f215ecc5ada8536f6, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-302158609d2241f0a5a035d68f0dddd3 candidate-s8-302158609d2241f0a5a035d68f0dddd3; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+WorkBench Local {'PAT-local-up': [1, 2, 3, 4], 'PAT-local-down': [4, 3, 2, 1]}
+Isolated bwd_web_32267fbd991c440684acbfbdaed3a065 / bwd-web-9c1aa9b7e88b47ff9af6453b2506b8e8 / {'API': 54910, 'WEB': 54911}
+  ➜  Local:   http://127.0.0.1:54911/
+
+Running 51 tests using 1 worker
+
+(node:22552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+10:27:00 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+  ✓   1 e2e/13-quoted-paths.spec.ts:38:1 › Git C quoting · mixed UTF-8 octets, escaped quotes, backslashes, tabs and deletion (151ms)
+diff --git a/notes.txt b/notes.txt
+index 0478e16..76c9980 100644
+--- a/notes.txt
++++ b/notes.txt
+@@ -1 +1 @@
+-ordinary old
++ordinary new
+diff --git "a/\346\236\204\345\273\272.sh" "b/\346\236\204\345\273\272.sh"
+old mode 100644
+new mode 100755
+diff --git "a/\351\205\215\347\275\256.yaml" "b/\351\205\215\347\275\256.yaml"
+index 81ef828..1cae4fd 100644
+--- "a/\351\205\215\347\275\256.yaml"
++++ "b/\351\205\215\347\275\256.yaml"
+@@ -1 +1 @@
+-service: original
++service: updated
+
+file selector [
+  'alpha-core / notes.txt',
+  'alpha-core / 构建.sh',
+  'alpha-core / 配置.yaml'
+]
+control bounds · violations=0
+control bounds · violations=0
+clipboard verified notes.txt
+clipboard verified 构建.sh
+clipboard verified 配置.yaml
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   2 e2e/13-quoted-paths.spec.ts:97:1 › real Git mixed patch · retain mode-only file, decoded clipboard and YAML highlighting (1.5s)
+diff --git a/gradlew a/gradlew
+deleted file mode 120000
+index 633f387..0000000
+--- a/gradlew
++++ /dev/null
+@@ -1 +0,0 @@
+-scripts/gradle-wrapper
+\ No newline at end of file
+diff --git b/gradlew b/gradlew
+new file mode 100755
+index 0000000..3937f6e
+--- /dev/null
++++ b/gradlew
+@@ -0,0 +1,2 @@
++#!/bin/sh
++echo local-wrapper
+
+gradlew options [ 'alpha-core / gradlew' ]
+control bounds · violations=0
+gradlew 单栏 old target and new script visible
+gradlew 分栏 old target and new script visible
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   3 e2e/13-quoted-paths.spec.ts:132:1 › P1-1 · real Git symlink replacement shows both sections under one path (405ms)
+diff --git a/module b/build.sh b/module b/build.sh
+old mode 100644
+new mode 100755
+
+control bounds · violations=0
+mode-only options [ 'alpha-core / module b/build.sh' ] clipboard module b/build.sh
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   4 e2e/13-quoted-paths.spec.ts:160:1 › P1-2 · real Git mode-only path with internal b/ displays and copies exactly (433ms)
+W46 分类待定 rel-002 weekly 6 audit 6
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   5 e2e/13-rework.spec.ts:12:3 › P1-1 · week 46 drilldown 分类待定 (778ms)
+W46 history web-r1 weekly 1 audit 1
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   6 e2e/13-rework.spec.ts:12:3 › P1-1 · week 46 drilldown history (521ms)
+web-plain files [
+  'alpha-utils / notes.txt',
+  'alpha-utils / added.txt',
+  'alpha-utils / gone.txt'
+]
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   7 e2e/13-rework.spec.ts:50:3 › P1-2 · full file boundaries and content web-plain (1.1s)
+web-grouped files [
+  'alpha-utils / notes.txt',
+  'alpha-utils / added.txt',
+  'alpha-utils / gone.txt',
+  'alpha-core / notes.txt'
+]
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   8 e2e/13-rework.spec.ts:50:3 › P1-2 · full file boundaries and content web-grouped (1.1s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   9 e2e/13-rework.spec.ts:74:1 › P1-3 · MR in alpha-core with changes only in alpha-utils (1.1s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  10 e2e/13-rework.spec.ts:88:1 › P1-4 · date filter stays inside audit workspace (258ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  11 e2e/13-rework.spec.ts:99:1 › P1-4 · concurrent UUID releases preserve KB and deep links (1.1s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  12 e2e/13-web-shell-overview-audit.spec.ts:22:1 › weekly overview and visible Skill selector · theme, navigation and release (1.9s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  13 e2e/13-web-shell-overview-audit.spec.ts:59:1 › Skill, category and release filter · latest visible week and zero denominator (769ms)
+UTC W46 · all outer_success 54 / 82 individual rates [ 0, 0.675, 0 ]
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  14 e2e/13-web-shell-overview-audit.spec.ts:80:1 › all uses the same UTC week, sums counts before division and includes archived history (549ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  15 e2e/13-web-shell-overview-audit.spec.ts:106:1 › server paginated task audit · reset, tagged filters, real empty (426ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  16 e2e/13-web-shell-overview-audit.spec.ts:139:1 › demo-alpha · four layers, round-specific Markdown and human diff (2.0s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  17 e2e/13-web-shell-overview-audit.spec.ts:168:1 › cold browser · local Shiki, same path across repositories, Split/Unified, dark theme (2.1s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  18 e2e/13-web-shell-overview-audit.spec.ts:194:1 › embed overview and audit · query, drawer, scroll continuity and actual attempts (1.2s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  19 e2e/13-web-shell-overview-audit.spec.ts:227:1 › audit switches Skill, version_pipeline without MR, server truncates long report at 16 KiB (436ms)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  20 e2e/13-web-shell-overview-audit.spec.ts:246:1 › aggregate audit and combined server filters (256ms)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  21 e2e/13-web-shell-overview-audit.spec.ts:266:1 › changing caller removes private Skills and invalidates private results (273ms)
+10:27:19 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  22 e2e/13-web-shell-overview-audit.spec.ts:276:1 › live HTTP 403 · server-rendered Audit shows access error, never empty (522ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  23 e2e/13-web-shell-overview-audit.spec.ts:290:1 › mock mode reads on demand and modifies only platform_a_mode (1.0s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  24 e2e/13-web-shell-overview-audit.spec.ts:309:1 › disabled mock switch never probes dev routes or supplies a demo identity (914ms)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  25 e2e/14-web-kb-graph-wiki.spec.ts:15:1 › G6 · stable canonical nodes, parallel declarations, themes and Skill isolation (1.4s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  26 e2e/14-web-kb-graph-wiki.spec.ts:55:1 › Renamed vocabulary, merged original pattern anchor, next hop and embed (2.9s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  27 e2e/14-web-kb-graph-wiki.spec.ts:90:1 › Human search · no budget, server filters, managed items and real empty state (1.5s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  28 e2e/14-web-kb-graph-wiki.spec.ts:125:1 › Git Markdown and filtered Agent preview stay separate across history and edits (4.2s)
+Release kb_cold_start 200 kb-6404a4a8842f7d5742e3c47e36f5cd5f8c3fd3be41afad8f215ecc5ada8536f6 → kb-1c4b8a0236e430ea3c712fd40eacb0d90a6929ee4346bdc7eacc6dde3c0c579a
+control bounds · violations=0
+Release kb_emergency_disable 200 kb-1c4b8a0236e430ea3c712fd40eacb0d90a6929ee4346bdc7eacc6dde3c0c579a → kb-e83c8c7dc63964e9469f8303578fbe942deb088bde29bb40ba90c2cd3c00bcf6
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  29 e2e/14-web-kb-graph-wiki.spec.ts:171:1 › Wiki cold start → emergency disable → real release validation (4.9s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  30 e2e/14-web-kb-graph-wiki.spec.ts:197:1 › Alpha · real candidate/wiki conflict, frozen source, read-only comparison and reject (2.0s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  31 e2e/14-web-kb-graph-wiki.spec.ts:219:1 › Beta · approved batch, sequential review and Git receipts, start next product import (3.9s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  32 e2e/14-web-kb-graph-wiki.spec.ts:248:1 › A delayed request for the previous snapshot cannot replace the current graph (575ms)
+control bounds · violations=0
+Native fetch PUT /api/v1/kb/items/bwd-kb-alpha/KNW-0001 409
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw console events [{"url":"http://127.0.0.1:54911/api/v1/kb/items/bwd-kb-alpha/KNW-0001","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  33 e2e/14-web-kb-graph-wiki.spec.ts:272:1 › Optimistic Git 409 from a competing write preserves draft through refresh (1.9s)
+Native fetch POST /api/v1/kb/graph 404
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw console events [{"url":"http://127.0.0.1:54911/api/v1/kb/graph","text":"Failed to load resource: the server responded with a status of 404 (Not Found)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  34 e2e/14-web-kb-graph-wiki.spec.ts:295:1 › Unlinked PAT anchor keeps its ID without implying a visible case (909ms)
+control bounds · violations=0
+Native fetch PUT /api/v1/kb/items/bwd-kb-beta/CASE-0001 409
+Release kb_emergency_disable 200 kb-e83c8c7dc63964e9469f8303578fbe942deb088bde29bb40ba90c2cd3c00bcf6 → kb-ea53117f082d978240388adef2cf50191f5188649d5796d9bc3856d10bff1ae0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw console events [{"url":"http://127.0.0.1:54911/api/v1/kb/items/bwd-kb-beta/CASE-0001","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  35 e2e/14-web-kb-rework.spec.ts:14:1 › 409 · default online snapshot changes during refresh, only explicit adoption changes the draft base (3.5s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  36 e2e/14-web-kb-rework.spec.ts:75:1 › Shared Agent preview · one product at a time, global card and editor (1.4s)
+Wiki peer advanced candidate/wiki d5961d712b117bd784209347b88b7233e7b55e21 before c32340a980344745bb039dd1734482a2
+Native fetch POST /api/v1/kb/wiki-migrations/c32340a980344745bb039dd1734482a2/decision 409
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw console events [{"url":"http://127.0.0.1:54911/api/v1/kb/wiki-migrations/c32340a980344745bb039dd1734482a2/decision","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  37 e2e/14-web-kb-rework.spec.ts:115:1 › Wiki 409 · approved but unwritten row offers independent retry with the frozen SHA (2.8s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  38 e2e/14-web-kb-rework.spec.ts:149:1 › Scoped shared pitfall · readable by Alpha does not grant a non-reviewer emergency access (1.3s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+bwd-kb-shared:PIT-0005 Alpha Agent read 200 emergency controls { card: 1, publicOnly: 1, alpha: 1 }
+Release kb_emergency_disable 200 kb-ea53117f082d978240388adef2cf50191f5188649d5796d9bc3856d10bff1ae0 → kb-e1940a74918915210e56be0cbaedaceea5b20563eb1ce20ba03d161199de919e
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  39 e2e/14-web-kb-rework.spec.ts:159:1 › Scoped shared pitfall · empty public preview still permits reviewer disable and release (3.6s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  40 e2e/15-proposal-targets.spec.ts:9:1 › 15 · 多入口 Skill 预检阻断后只能编辑复检或驳回 (1.6s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  41 e2e/15-proposal-targets.spec.ts:29:1 › 15 · KB 热修复标注来源 Skill，按生效快照读取基线并渲染 Diff (2.7s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  42 e2e/15-web-workbench.spec.ts:22:1 › 15 · 模式库 · 分析周、主分类、状态、真实空结果及嵌入 (2.0s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  43 e2e/15-web-workbench.spec.ts:49:1 › 15 · 同为十次的相反趋势、只读汇总、图谱往返 (1.9s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  44 e2e/15-web-workbench.spec.ts:80:1 › 15 · 冻结证据、条款、Profile 样本期望、Shiki 双主题与队列切换 (3.4s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  45 e2e/15-web-workbench.spec.ts:137:1 › 15 · 周抽检、复用指纹、显式摘要评分和跨 Skill 零已评 (760ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  46 e2e/15-web-workbench.spec.ts:169:1 › 15 · 绑定优先级、配置切换、审核身份限制 (1.5s)
+Rejected stale approval [ 'expected_diff_sha256' ] 409
+Rejected stale approval [ 'expected_s8a_receipt_id' ] 409
+S8b request = receipt [
+  'prop-0d9645c0a4cb4741a664f52a9a6a26f7',
+  'prop-273d0e3987c841bc89545cf559d54c73'
+]
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  47 e2e/15-web-workbench.spec.ts:198:1 › 15 · 定向修订、编辑重跑、紧急热修复、同 Skill 双建议 S8b (5.8s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  48 e2e/15-web-workbench.spec.ts:278:1 › 15 · 跨 Skill 合并拒绝、忽略和同 Skill 软合并保留源 ID (1.6s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  49 e2e/15-web-workbench.spec.ts:299:1 › 15 · 注册、更新、启停绑定及归档 (2.5s)
+control bounds · violations=0
+Invalid config writes=0, corrected config → proposal pending_review 200
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  50 e2e/15-workbench-rework.spec.ts:10:1 › 15 · P1-1 注册和更新拒绝非法环境配置，修正后可以定向修订 (2.8s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  51 e2e/15-workbench-rework.spec.ts:58:1 › 15 · P1-3 已采纳待合并建议可驳回，终态禁止继续复审 (2.1s)
+
+  51 passed (1.5m)
+Temporary services stopped. Database and bucket cleanup verified.
+web-verify observed console/page/5xx/overflow by ticket {('0', '0', '0', '0', '13'): 23, ('0', '0', '0', '0', '14'): 11, ('1', '0', '0', '0', '14'): 4, ('0', '0', '0', '0', '15'): 12}
+web-verify 115 control bounds checks, no violations
+conflicts observed console/page/5xx/overflow by ticket {('1', '0', '0', '0', '15'): 4}
+conflicts 12 control bounds checks, no violations
+01-main-light.png 1440x900
+02-main-dark.png 1440x900
+03-interactive-proposal-diff-spec-review.png 1440x900
+04-interactive-audit-sampling.png 1440x900
+05-empty-state.png 1440x900
+06-embed-mode.png 1440x900
+after-approval.png 1440x900
+after-binding.png 1440x900
+after-grade.png 1440x900
+after-s8b.png 1440x900
+after-settings.png 1440x900
+before-approval.png 1440x900
+before-binding.png 1440x900
+before-grade.png 1440x900
+before-s8b.png 1440x900
+before-settings.png 1440x900
+binding-conflict.png 1440x900
+s8b-conflict.png 1440x900

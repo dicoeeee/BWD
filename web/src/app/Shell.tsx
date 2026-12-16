@@ -13,6 +13,7 @@ import { Overview } from "@/features/overview/Overview";
 import { Audit } from "@/features/audit/Audit";
 import { ActiveRelease, DemoControls } from "./Toolbar";
 
+const Workbench = lazy(() => import("@/features/workbench/Workbench"));
 const Knowledge = lazy(() => import("@/features/kb/Knowledge"));
 
 const menus = [
@@ -22,7 +23,7 @@ const menus = [
   ["/evaluation", "评测与发布中心", FlaskConical],
   ["/audit", "任务与证据审计", ClipboardList],
 ] as const;
-const acceptsAll = (route: string) => route === "/overview" || route === "/audit";
+const acceptsAll = (route: string) => ["/overview", "/audit", "/workbench"].includes(route);
 const identities = ["reviewer", "alpha", "beta", "gamma"];
 
 export function Shell() {
@@ -108,6 +109,7 @@ export function Shell() {
         </header>}
         <main key={pathname + caller}>
           {pathname === "/overview" ? <Overview /> : pathname === "/audit" ? <Audit /> :
+            pathname === "/workbench" ? <Suspense fallback={<Loading />}><Workbench key={skill} /></Suspense> :
             pathname === "/kb" ? <Suspense fallback={<Loading />}><Knowledge /></Suspense> :
             <><h1>{menu[1]}</h1><Empty>此页面暂未开放</Empty></>}
         </main>

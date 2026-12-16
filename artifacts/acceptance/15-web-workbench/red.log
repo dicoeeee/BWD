@@ -1,0 +1,65 @@
+cd backend && uv run --locked pytest -q tests/workbench/test_weekly_trend.py
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____________ test_opposite_trends_scoped_denominators_and_aliases _____________
+
+engine = Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_38cfac146eaf40fa9ea8c58d2688b306)
+board = <bwd.domains.workbench.facade.Workbench object at 0x10e829b50>
+http = <starlette.testclient.TestClient object at 0x10e9819d0>
+
+    def test_opposite_trends_scoped_denominators_and_aliases(engine, board, http):
+        with Session(engine) as db, db.begin():
+            for name, counts in [("up", (1, 2, 3, 4)), ("down", (4, 3, 2, 1))]:
+                pattern(db, name, fp=name)
+                for week, count in enumerate(counts, -3):
+                    for i in range(count):
+                        task(db, f"{name}-{week}-{i}", days=7 * week, fp=name, rounds=2)
+            task(db, "excluded", scheduler="infra_error")
+            task(db, "handoff", tags=["POLICY_EXPECTED_HANDOFF"])
+            task(db, "private", product="beta", project="app", fp="private")
+            task(db, "old", days=-22, fp="up")
+        board.run_week(WEEK)
+        with Session(engine) as db, db.begin():
+            task(db, "later", days=7)
+        path = API + "/patterns"
+        rows = {p["pattern_id"]: p for p in http.get(path).json()}
+        for name, counts in [("up", [1, 2, 3, 4]), ("down", [4, 3, 2, 1])]:
+>           points = rows[name]["weekly_trend"]
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'weekly_trend'
+
+tests/workbench/test_weekly_trend.py:24: KeyError
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-16T03:16:33.798905+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/patterns 200", "request_id": "4ff994ee7cec4e81a907f80e5964c5d8", "pid": 20365}
+{"time": "2026-12-16T03:16:33.799080+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/patterns \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 20365}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/workbench/patterns 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/patterns "HTTP/1.1 200 OK"
+_____________________ test_empty_weeks_and_review_context ______________________
+
+engine = Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_9a254070263748e7960c6932ebe4bfaa)
+board = <bwd.domains.workbench.facade.Workbench object at 0x10e983ad0>
+http = <starlette.testclient.TestClient object at 0x10ee26330>
+
+    def test_empty_weeks_and_review_context(engine, board, http):
+        with Session(engine) as db, db.begin():
+            pattern(db, "PAT-1")
+            task(db, "only")
+        board.run_week(WEEK)
+        rows = http.get(API + "/patterns").json()
+>       assert [v["rate"] for v in rows[0]["weekly_trend"]] == [None, None, None, 1]
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'weekly_trend'
+
+tests/workbench/test_weekly_trend.py:47: KeyError
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-16T03:16:33.978591+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/workbench/patterns 200", "request_id": "eda24ced2c2e472d854b5a7f1c1ff94b", "pid": 20365}
+{"time": "2026-12-16T03:16:33.978757+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/workbench/patterns \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 20365}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/workbench/patterns 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/workbench/patterns "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED tests/workbench/test_weekly_trend.py::test_opposite_trends_scoped_denominators_and_aliases
+FAILED tests/workbench/test_weekly_trend.py::test_empty_weeks_and_review_context
+2 failed in 0.68s
+make: *** [test] Error 1

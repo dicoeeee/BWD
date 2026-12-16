@@ -1,0 +1,3 @@
+Current changes to backend, contracts, web/src match the start of round 2 (git diff and all untracked file hashes).
+git diff --exit-code a08771b -- contracts/db backend/alembic backend/src/bwd/kernel/models
+No tracked or untracked SQL, migration or ORM changes. Exit 0.

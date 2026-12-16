@@ -1,0 +1,3 @@
+cd backend && uv run --locked pytest -q tests/ticket11a/test_workbench_review.py tests/ticket11a/test_registry.py tests/workbench/test_s8_registry_engine.py tests/workbench/test_s8_review.py tests/workbench/test_weekly_trend.py
+...................................                                      [100%]
+35 passed in 57.89s

@@ -1315,10 +1315,19 @@ export interface components {
         /** AuditSample */
         AuditSample: {
             accuracy: components["schemas"]["Accuracy"];
+            /** Available Weeks */
+            available_weeks: string[];
             /** Items */
             items: components["schemas"]["AuditCard"][];
             /** Week Key */
             week_key: string | null;
+            /** Weekly Audit Cap */
+            weekly_audit_cap: number;
+            /**
+             * Weekly Audit Cap Mode
+             * @enum {string}
+             */
+            weekly_audit_cap_mode: "per_skill" | "global";
         };
         /** BatchDetail */
         BatchDetail: {
@@ -1566,6 +1575,8 @@ export interface components {
         /** BindingPatch */
         BindingPatch: {
             entry_scenario?: components["schemas"]["EntryScenario"] | null;
+            /** Expected Updated At */
+            expected_updated_at?: string | null;
             /** Product Id */
             product_id?: string | null;
             /** Project Id */
@@ -2135,12 +2146,18 @@ export interface components {
         };
         /** EvidenceCard */
         EvidenceCard: {
+            /** Attribution Type */
+            attribution_type: string;
             /** Card Id */
             card_id: string;
             /** Evidence Kinds */
             evidence_kinds: string[];
             /** Healing Task Id */
             healing_task_id: string;
+            /** Primary Category */
+            primary_category: string;
+            /** Root Cause */
+            root_cause: string;
             /** Round Numbers */
             round_numbers: number[];
         };
@@ -3015,6 +3032,19 @@ export interface components {
             status: components["schemas"]["PatternStatus"];
             /** Title */
             title: string;
+            /** Weekly Trend */
+            weekly_trend?: components["schemas"]["PatternWeek"][];
+        };
+        /** PatternWeek */
+        PatternWeek: {
+            /** Count */
+            count: number;
+            /** Rate */
+            rate: number | null;
+            /** Total */
+            total: number;
+            /** Week Key */
+            week_key: string;
         };
         /** PipelineRun */
         PipelineRun: {
@@ -3705,7 +3735,7 @@ export interface components {
             platform_a_name: string;
             /** Runtime Config Json */
             runtime_config_json?: {
-                [key: string]: unknown;
+                [key: string]: string;
             };
             /** Sealed Evidence Path */
             sealed_evidence_path?: string | null;
@@ -3762,6 +3792,8 @@ export interface components {
             eval_dir?: string | null;
             /** Git Repo Id */
             git_repo_id: string;
+            /** Is Bwd Reviewer */
+            is_bwd_reviewer: boolean;
             /** Platform A Name */
             platform_a_name: string;
             /** Runtime Config Json */
@@ -3808,7 +3840,7 @@ export interface components {
             git_repo_id?: string | null;
             /** Runtime Config Json */
             runtime_config_json?: {
-                [key: string]: unknown;
+                [key: string]: string;
             } | null;
             /** Sealed Evidence Path */
             sealed_evidence_path?: string | null;
@@ -9654,6 +9686,7 @@ export interface operations {
         parameters: {
             query?: {
                 skill_id?: string;
+                q?: string;
             };
             header?: never;
             path?: never;

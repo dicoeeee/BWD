@@ -1,28 +1,28 @@
 import { test as base, expect, type Page } from "@playwright/test";
+import { BrowserErrors, type ConsoleError, type HttpError } from "./browser-errors";
 import { controls } from "./controls";
 
 export const bundle = "../artifacts/acceptance/13-web-shell-overview-audit/rework-1";
 
-const negative = new WeakMap<Page, { url: string; status: 404 | 409; method: string }>();
+const errors = new WeakMap<Page, BrowserErrors>();
 
 // Opt in for exactly one observed network failure. Never suppress a console event.
-export async function nativeError(page: Page, method: "PUT" | "POST", path: string, status: 404 | 409) {
-  const response = await page.waitForResponse(r => {
-    const url = new URL(r.url());
-    return url.pathname + url.search === path && r.request().method() === method && r.status() === status;
-  });
+export async function nativeError(page: Page, method: "PUT" | "POST" | "PATCH", path: string, status: 404 | 409) {
+  const url = errors.get(page)!.declare(method, path, status);
+  const response = await page.waitForResponse(r =>
+    r.url() === url && r.request().method() === method && r.status() === status);
   expect(response.request().resourceType()).toBe("fetch");
-  expect(negative.has(page)).toBe(false);
-  negative.set(page, { url: response.url(), method, status });
-  console.log("Native fetch", method, path, status);
+  console.log("Native fetch", method, url, status);
   return response;
 }
 
 export const test = base.extend({
   page: async ({ page, baseURL }, use) => {
+    const guard = new BrowserErrors(baseURL!);
+    errors.set(page, guard);
     const failures: string[] = [];
-    const consoleErrors: { url: string; text: string; args: number }[] = [];
-    const clientErrors: { url: string; method: string; status: number }[] = [];
+    const consoleErrors: ConsoleError[] = [];
+    const clientErrors: HttpError[] = [];
     let pageErrors = 0, serverErrors = 0, overflow = 0;
     page.on("console", message => {
       if (message.type() === "error") {
@@ -35,7 +35,8 @@ export const test = base.extend({
         serverErrors++;
         failures.push(`${response.status()} ${response.url()}`);
       } else if (response.status() >= 400) {
-        clientErrors.push({ url: response.url(), method: response.request().method(), status: response.status() });
+        clientErrors.push({ url: response.url(), method: response.request().method(),
+          status: response.status(), resource: response.request().resourceType() });
       }
     });
     page.on("request", request => {
@@ -48,18 +49,10 @@ export const test = base.extend({
       await layout(page);
     }
     console.log(`raw console.error=${consoleErrors.length} / pageerror=${pageErrors} / 5xx=${serverErrors} / overflow=${overflow}`);
-    const expected = negative.get(page);
-    if (expected) {
-      console.log("raw console events", JSON.stringify(consoleErrors));
-      expect(clientErrors).toEqual([expected]);
-      const status = expected.status === 404 ? "404 (Not Found)" : "409 (Conflict)";
-      expect(consoleErrors).toEqual([{
-        url: expected.url, args: 0, text: "Failed to load resource: the server responded with a status of " + status,
-      }]);
-      console.log("expected native resource errors=1 / unexpected console.error=0");
-    } else {
-      expect(consoleErrors).toEqual([]);
-    }
+    if (clientErrors.length) console.log("raw HTTP 4xx", JSON.stringify(clientErrors));
+    if (consoleErrors.length) console.log("raw console events", JSON.stringify(consoleErrors));
+    guard.verify(clientErrors, consoleErrors);
+    if (clientErrors.length) console.log("expected native resource errors=1 / unexpected console.error=0");
     expect(failures).toEqual([]);
     expect(overflow).toBe(0);
   },
@@ -87,7 +80,9 @@ export async function layout(page: Page) {
   }
 }
 
-export async function capture(page: Page, slot: string) {
+export async function capture(page: Page, slot: string, folder = bundle) {
+  errors.get(page)!.officialScreenshot();
   await layout(page);
-  await page.screenshot({ path: `${bundle}/${slot}.png`, animations: "disabled" });
+  expect(page.viewportSize()).toEqual({ width: 1440, height: 900 });
+  await page.screenshot({ path: `${folder}/${slot}.png`, animations: "disabled" });
 }

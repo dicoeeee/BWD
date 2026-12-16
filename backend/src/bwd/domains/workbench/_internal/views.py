@@ -1,5 +1,6 @@
 """HTTP projections and the agent's structured output contracts."""
 
+from collections import Counter
 from datetime import UTC, date, datetime, time
 from typing import Annotated, Literal, Self
 
@@ -127,9 +128,31 @@ class AuditCard(AttributionView):
 
 
 class AuditSample(BaseModel):
+    weekly_audit_cap: int
+    weekly_audit_cap_mode: Literal["per_skill", "global"]
+    available_weeks: list[str]
     week_key: str | None
     items: list[AuditCard]
     accuracy: Accuracy
+
+
+class PatternWeek(BaseModel):
+    week_key: WeekKey
+    count: int
+    total: int
+    rate: float | None
+
+    @classmethod
+    def series(
+        cls, weeks: list[str], counts: Counter[str], totals: Counter[str]
+    ) -> list[Self]:
+        return [
+            cls(
+                week_key=w, count=counts[w], total=totals[w],
+                rate=counts[w] / totals[w] if totals[w] else None,
+            )
+            for w in weeks
+        ]
 
 
 class PatternView(BaseModel):
@@ -145,6 +168,7 @@ class PatternView(BaseModel):
     merged_into_pattern_id: str | None
     priority_score: float
     occurrences_4w: int
+    weekly_trend: list[PatternWeek] = Field(default_factory=list)
     linked_release_id: str | None
     observation_started_at: datetime | None
 
