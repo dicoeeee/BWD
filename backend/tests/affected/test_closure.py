@@ -27,8 +27,18 @@ def test_closure_case_rename(mini: Path) -> None:
     put(str(HISTORY), json.dumps(dict.fromkeys(expected, 100)))
     report = probe(1)
     assert report["mode"] == "subset" and report["over_budget"]
-    assert report["selected_ids"] == expected and report["executed"] == 2
-    assert report["outcomes"] == dict.fromkeys(expected, "failed")
+    # On a case-sensitive volume the old file is actually gone. Git cannot pair
+    # that deletion with an untracked replacement, so core smoke is mandatory.
+    deleted = not Path(SECOND).exists()
+    assert report["warnings"] == ([f"UNRESOLVED_DELETION backend/{SECOND}"] if deleted else [])
+    selected = [SMOKE, *expected] if deleted else expected
+    assert report["selected_ids"] == selected and report["executed"] == len(selected)
+    outcomes = dict.fromkeys(expected, "failed")
+    if deleted:
+        assert report["priority"][SMOKE] == 1
+        assert report["reasons"][SMOKE] == ["CORE_SMOKE"]
+        outcomes[SMOKE] = "passed"
+    assert report["outcomes"] == outcomes
     assert all(report["priority"][n] == 0 for n in expected)
     assert sorted(pending()) == sorted(expected)
 
