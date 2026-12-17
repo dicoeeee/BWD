@@ -56,7 +56,9 @@
 
 **现场复现**　从 `/overview?skill_id=all` 点击评测中心，地址变成 `/evaluation?skill_id=ci-self-healing&batch_run_id=demo-gate-09`。当前默认项有报告，看起来像延续了刚才的汇总范围。
 
-**现在怎么做**　进入评测后先确认顶栏 Skill 和批次。
+**现在怎么做**　进入评测后先确认顶栏 Skill 和批次。切换 Skill 后，等报告选定批次或显示无批次提示，再点「新建对比评测」。
+
+**补充观察**　[一次 Linux 浏览器回归](https://github.com/dicoeeee/BWD/actions/runs/49952188988/job/153966568732) 在切换 Skill 后立即新建，未等到「主优化目标」出现。页面在[数据加载时已展示新建按钮](../web/src/features/evaluation/Evaluation.tsx#L30-L57)，[默认报告还会改写地址](../web/src/features/evaluation/Report.tsx#L139-L150)。两次导航竞争是一种可能原因，尚未证明是唯一原因。测试已改成等待目标 Skill、地址与批次一致，并在失败时恢复临时样本。建议产品侧保证用户已发起的新建操作优先，慢速加载时连续操作也要停在正确 Skill 的新建页。
 
 **建议与验收**　只读汇总进入单 Skill 工作区时，保留最近一次明确选择并显示范围变化，首次进入且有多个可选项时让用户选定。用两个可见 Skill 和一个已归档 Skill 验证，未明确选择前不能提交写操作。已有合法深链仍直达指定对象。
 

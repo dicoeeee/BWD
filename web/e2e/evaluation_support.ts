@@ -17,8 +17,15 @@ export const active = async (p: Page): Promise<Schema["Active"]> =>
   (await p.request.get(releases + "/active", { headers })).json();
 export async function picker(page: Page, version = "ds-v2.0", standard = true, tag = "demo_tiered") {
   await page.goto("/evaluation");
+  // Report binds its default batch by replacing the URL. Let both navigations
+  // finish before sending the next action, including after the Skill change.
+  await expect(field(page, "评测批次")).toBeVisible();
   await field(page, "选择 Skill").selectOption(local);
+  await expect(page).toHaveURL(url => url.searchParams.get("skill_id") === local &&
+    !!url.searchParams.get("batch_run_id"));
+  await expect(field(page, "评测批次")).toHaveValue(new URL(page.url()).searchParams.get("batch_run_id")!);
   await button(page, "新建对比评测").click();
+  await expect(field(page, "目标 Skill")).toHaveValue(local);
   await expect(field(page, "主优化目标").locator("option[value=delivery_reliability]")).toHaveJSProperty("disabled", true);
   if (!standard) await page.getByLabel("标准发布").uncheck();
   await field(page, "冻结评测集").selectOption(version);

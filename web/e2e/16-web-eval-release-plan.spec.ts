@@ -24,14 +24,22 @@ const workload = (p: Schema["PreviewResponse"]) => [
 for (const swap of [false, true]) test("提交前 P0 " + (swap ? "等时换题" : "减少") + "，409 后核对新计划再提交", async ({ page }) => {
   test.setTimeout(60000);
   const id = swap ? first : removed;
-  if (swap) await setActive(page, second, false);
-  const original = await picker(page);
-  const before = original.result;
-  expect(before.planned_samples.some(s => s.sample_id === id)).toBe(true);
-  if (swap) expect(before.planned_samples.some(s => s.sample_id === second)).toBe(false);
-  await setActive(page, id, false);
+  const disabled = new Set<string>();
   try {
-    if (swap) await setActive(page, second, true);
+    if (swap) {
+      await setActive(page, second, false);
+      disabled.add(second);
+    }
+    const original = await picker(page);
+    const before = original.result;
+    expect(before.planned_samples.some(s => s.sample_id === id)).toBe(true);
+    if (swap) expect(before.planned_samples.some(s => s.sample_id === second)).toBe(false);
+    await setActive(page, id, false);
+    disabled.add(id);
+    if (swap) {
+      await setActive(page, second, true);
+      disabled.delete(second);
+    }
     const conflict = nativeError(page, "POST", batches, 409);
     const refresh = post(page, api + "/samples/query");
     await button(page, "提交评测").click();
@@ -80,7 +88,7 @@ for (const swap of [false, true]) test("提交前 P0 " + (swap ? "等时换题" 
     expect(executed.sort()).toEqual(planned.sort());
     console.log("Confirmed and matched both arms", b.batch_run_id, executed.length);
   } finally {
-    await setActive(page, id, true);
+    for (const sample of disabled) await setActive(page, sample, true);
   }
 });
 
