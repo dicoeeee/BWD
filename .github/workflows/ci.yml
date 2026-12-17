@@ -1,0 +1,100 @@
+name: BWD CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bwd-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: ${{ matrix.check }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [contracts, backend, web]
+    env:
+      BWD_ADAPTER_MODE: mock
+      BWD_RUN_LIVE_ICODE_SMOKE: "0"
+      UV_CACHE_DIR: ${{ github.workspace }}/.local_runtime/uv-cache
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # test_adopt_preclaim_patterns replays the seed from commit 5a1df2d.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.13.0"
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - name: Install locked Python environment
+        working-directory: backend
+        run: uv sync --locked
+      - uses: actions/setup-node@v6
+        if: matrix.check != 'backend'
+        with:
+          node-version-file: web/.node-version
+          package-manager-cache: false
+      - name: Install pinned pnpm and web dependencies
+        if: matrix.check != 'backend'
+        run: |
+          npm install --global "$(node -p "require('./web/package.json').packageManager")"
+          make web-deps
+      - name: Check architecture, lint, types and API drift
+        if: matrix.check == 'contracts'
+        run: |
+          make arch-check
+          make openapi
+          git diff --exit-code -- contracts/api/openapi.json web/src/api/schema.d.ts
+      - name: Start PostgreSQL, Redis and MinIO
+        if: matrix.check != 'contracts'
+        run: make up
+      - name: Check migrations and run the full backend suite
+        if: matrix.check == 'backend'
+        run: |
+          make db-migrate
+          make test-parallel TEST_WORKERS=2
+      - name: Install Chromium and Chinese fonts
+        if: matrix.check == 'web'
+        run: |
+          pnpm --dir web exec playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Typecheck, build and run browser scenarios
+        if: matrix.check == 'web'
+        run: |
+          touch "$RUNNER_TEMP/web-start"
+          make web-verify
+      - name: Collect only fresh browser screenshots
+        if: always() && matrix.check == 'web'
+        run: |
+          if test -f "$RUNNER_TEMP/web-start"; then
+            find artifacts/acceptance -name '*.png' -newer "$RUNNER_TEMP/web-start" \
+              -exec cp --parents -t "$RUNNER_TEMP" {} +
+          fi
+      - name: Upload test evidence
+        if: always() && matrix.check != 'contracts'
+        uses: actions/upload-artifact@v6
+        with:
+          name: ${{ matrix.check }}-evidence
+          retention-days: 7
+          if-no-files-found: warn
+          include-hidden-files: true
+          path: |
+            .local_runtime/parallel/run-*/*/report.json
+            .local_runtime/parallel/run-*/*/pytest.log
+            .local_runtime/parallel/run-*/*/process.json
+            ${{ runner.temp }}/artifacts/acceptance/**/*.png
+      - name: Shut down local services
+        if: always() && matrix.check != 'contracts'
+        run: make down
