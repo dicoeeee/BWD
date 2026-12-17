@@ -57,6 +57,18 @@ jobs:
           make arch-check
           make openapi
           git diff --exit-code -- contracts/api/openapi.json web/src/api/schema.d.ts
+      - name: Check guide links, screenshots and HTTP coverage
+        if: matrix.check == 'contracts'
+        run: make guide
+      - name: Publish offline guide as a workflow artifact
+        if: matrix.check == 'contracts'
+        uses: actions/upload-artifact@v6
+        with:
+          name: BWD-Guide
+          path: .local_runtime/guide/BWD-Guide.html
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 30
       - name: Start PostgreSQL, Redis and MinIO
         if: matrix.check != 'contracts'
         run: make up

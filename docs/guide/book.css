@@ -1,0 +1,61 @@
+:root { --ink: #111827; --blue: #2159cf; --muted: #4b5565; --line: #e4e7ee; --pale: #f1f3f7; }
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); font: 16px/1.85 "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif; font-variant-numeric: tabular-nums }
+aside { position: fixed; inset: 0 auto 0 0; width: 244px; background: #f8f9fb; border-right: 1px solid var(--line); padding: 40px 20px; display: flex; flex-direction: column; overflow-y: auto }
+.brand { padding: 0 12px 30px; font: 800 25px/1.4 system-ui; letter-spacing: -.8px }
+.brand b { color: var(--blue); font-size: 14px; font-weight: 650; margin-left: 6px; letter-spacing: 0 }
+nav a { display: flex; gap: 14px; align-items: center; color: var(--muted); padding: 9px 12px; margin-bottom: 4px; font-size: 15px; border-radius: 7px }
+nav small { color: var(--blue); font: 13px ui-monospace,monospace; width: 20px }
+nav a[aria-current], nav a:hover { background: #e8efff; color: var(--blue); font-weight: 650; text-decoration: none }
+footer { color: var(--muted); margin-top: auto; padding: 36px 12px 0; font-size: 12px }
+main { margin-left: 244px; padding: 0 6vw 80px }
+article { max-width: 1030px; margin: auto; padding: 48px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere }
+h1, h2, h3 { line-height: 1.5; text-wrap: pretty; break-after: avoid }
+h1 { font-size: clamp(26px, 2.6vw, 38px); margin: 0 0 20px; letter-spacing: -.5px }
+h2 { margin: 42px 0 15px; font-size: 24px; color: var(--blue) }
+h3 { font-size: 19px; margin: 30px 0 10px }
+a { color: var(--blue); text-decoration: none }
+a:hover { text-decoration: underline }
+li { margin-bottom: 9px }
+ul, ol { padding-left: 24px }
+li::marker { color: var(--blue); font-weight: 700 }
+code, pre { font: .89em/1.6 ui-monospace,Menlo,Consolas,monospace }
+code { padding: .14em .28em; background: var(--pale); border-radius: 4px }
+pre { background: #142139; color: #f8f9fb; padding: 20px; white-space: pre-wrap; border-radius: 8px; break-inside: avoid }
+pre code { font-size: 1em; background: transparent; padding: 0 }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; margin: 18px 0 }
+table { width: 100%; border-collapse: collapse; font-size: 15px }
+th, td { padding: 11px 15px; vertical-align: top; text-align: left; line-height: 1.7 }
+th { background: var(--pale); font-weight: 650 }
+tr { break-inside: avoid }
+td { border-top: 1px solid var(--line) }
+td:first-child { min-width: 140px; color: #243658; font-weight: 550 }
+.screen { background: transparent; padding: 0; border: 0; width: 100%; cursor: zoom-in; margin: 8px 0 14px; break-inside: avoid; font: inherit; scroll-margin-top: 24px }
+.screen img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 9px }
+.screen span { display: block; text-align: left; font-size: 14px; margin-top: 10px; color: var(--muted) }
+.screen:hover img { border-color: var(--blue) }
+dialog { max-width: 97vw; max-height: 95vh; overflow: auto; border: none; padding: 0; cursor: zoom-out }
+dialog::backdrop { background: #0b0d12cf }
+dialog img { display: block; max-width: none }
+dialog button { position: fixed; top: 3vh; right: 3vw; background: #111827; color: white; border-radius: 50%; width: 40px; height: 40px; font-size: 24px; cursor: pointer }
+@media (max-width: 900px) {
+  aside { position: static; width: 100%; padding: 16px; border-bottom: 1px solid var(--line) }
+  .brand { padding-bottom: 12px }
+  nav { display: grid; grid-template-columns: 1fr 1fr }
+  nav a { margin: 0; padding: 6px; gap: 4px; font-size: 14px }
+  footer { display: none }
+  main { margin: 0; padding: 0 5vw }
+  article { padding-top: 28px }
+  table { min-width: 560px }
+}
+@media print {
+  aside, dialog { display: none }
+  main { margin: 0; padding: 0 }
+  article { padding: 0; border: 0; break-before: page }
+  article:first-child { break-before: auto }
+  body, table { font-size: 10pt }
+  .scroll { overflow: visible }
+  table { min-width: 0 }
+  .screen img { max-height: 62vh; object-fit: contain }
+  pre { color: var(--ink); border: 1px solid var(--line) }
+}

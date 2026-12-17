@@ -116,3 +116,7 @@ web-e2e: node-ready
 .PHONY: kb-benchmark
 kb-benchmark:
 	$(PY) python ../scripts/benchmark_kb.py
+
+.PHONY: guide
+guide: web-deps
+	node web/build-guide.mjs
