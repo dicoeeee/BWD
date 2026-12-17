@@ -105,6 +105,9 @@ class EvalSampleVersionDetail(EvalSampleVersionRecord):
 class EvalSamplePatchRequest(Record):
     """Only explicitly supplied fields change, under the sample writer's lock."""
 
+    expected_sample_version: int | None = Field(default=None, ge=1, strict=True)
+    expected_status: EvalSampleStatus | None = None
+    append_tags: tuple[Identifier, ...] | None = Field(default=None, min_length=1)
     sample_tier: SampleTier | None = None
     sample_grade: SampleGrade | None = None
     project_id: Identifier | None = None
@@ -131,6 +134,8 @@ class EvalSamplePatchRequest(Record):
 
     @model_validator(mode="after")
     def validate_supplied_fields(self) -> Self:
+        if self.append_tags is not None and self.custom_tags is not None:
+            raise ValueError("Choose append_tags or custom_tags, not both")
         for name in self.model_fields_set - {
             "repro_env_meta",
             "source_task_id",

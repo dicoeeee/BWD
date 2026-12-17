@@ -131,6 +131,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/eval/datasets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Datasets */
+        get: operations["list_datasets_api_v1_eval_datasets_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/eval/datasets/freeze": {
         parameters: {
             query?: never;
@@ -1360,8 +1377,7 @@ export interface components {
             estimated_p95_minutes: number;
             /** Frozen Samples */
             frozen_samples: components["schemas"]["FrozenSample"][];
-            /** Gate Report Json */
-            gate_report_json: unknown | null;
+            gate_report_json: components["schemas"]["GateReport"] | null;
             /** Gate Rule Version */
             gate_rule_version: string;
             gate_status: components["schemas"]["GateStatus"] | null;
@@ -1430,8 +1446,7 @@ export interface components {
             estimated_p95_minutes: number;
             /** Frozen Samples */
             frozen_samples: components["schemas"]["FrozenSample"][];
-            /** Gate Report Json */
-            gate_report_json: unknown | null;
+            gate_report_json: components["schemas"]["GateReport"] | null;
             /** Gate Rule Version */
             gate_rule_version: string;
             gate_status: components["schemas"]["GateStatus"] | null;
@@ -1499,6 +1514,8 @@ export interface components {
             dataset_manifest_sha256: string;
             /** Dataset Version */
             dataset_version: string;
+            /** Expected Plan Sha256 */
+            expected_plan_sha256?: string | null;
             /** Gate Rule Version */
             gate_rule_version: string;
             /**
@@ -1919,6 +1936,8 @@ export interface components {
          * @description Only explicitly supplied fields change, under the sample writer's lock.
          */
         EvalSamplePatchRequest: {
+            /** Append Tags */
+            append_tags?: string[] | null;
             /** Avg Duration Min */
             avg_duration_min?: number | null;
             /** Build Tool */
@@ -1931,6 +1950,9 @@ export interface components {
             eval_category_code?: string | null;
             expected_disposition?: components["schemas"]["ExpectedDisposition"] | null;
             expected_route?: components["schemas"]["ExpectedRoute"] | null;
+            /** Expected Sample Version */
+            expected_sample_version?: number | null;
+            expected_status?: components["schemas"]["EvalSampleStatus"] | null;
             /** Is Must Pass */
             is_must_pass?: boolean | null;
             /** Language */
@@ -2171,6 +2193,24 @@ export interface components {
          * @enum {string}
          */
         ExpectedRoute: "standard_flow" | "case_lookup_only" | "diagnose_then_handoff" | "diagnose_then_handoff_with_cases" | "policy_ban";
+        /** ExposureDay */
+        ExposureDay: {
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /**
+             * Successful Tasks
+             * @default 0
+             */
+            successful_tasks: number;
+            /**
+             * Tasks
+             * @default 0
+             */
+            tasks: number;
+        };
         /**
          * FakeFixRuleCode
          * @enum {string}
@@ -2270,6 +2310,80 @@ export interface components {
             /** Sample Id */
             sample_id: string;
             sample_tier?: components["schemas"]["SampleTier"] | null;
+        };
+        /** GateReason */
+        GateReason: {
+            /** Code */
+            code: string;
+            /** Ref */
+            ref: string;
+            status: components["schemas"]["GateStatus"];
+        };
+        /** GateReport */
+        GateReport: {
+            /** Cost Means */
+            cost_means?: {
+                [key: string]: {
+                    [key: string]: number;
+                };
+            } | null;
+            /** Effective Pairs */
+            effective_pairs: number;
+            /** Excluded Pair Count */
+            excluded_pair_count: number;
+            /** Excluded Pairs */
+            excluded_pairs: {
+                [key: string]: number;
+            };
+            /** Gate Reasons */
+            gate_reasons: components["schemas"]["GateReason"][];
+            /** Gate Rule Version */
+            gate_rule_version: string;
+            /** Infra By Arm */
+            infra_by_arm: {
+                [key: string]: {
+                    [key: string]: number;
+                };
+            };
+            optimization_goal: components["schemas"]["EvalOptimizationGoal"];
+            /** Planned Pairs */
+            planned_pairs: number;
+            /** Policy Migrations */
+            policy_migrations: components["schemas"]["MigrationResult"][];
+            /** Replay */
+            replay: {
+                [key: string]: components["schemas"]["PairRates"];
+            };
+            /** Slices */
+            slices: {
+                [key: string]: components["schemas"]["PairRates"];
+            };
+            /**
+             * Tag Slices
+             * @default []
+             */
+            tag_slices: components["schemas"]["TagSlice"][];
+            /** Target By Disposition */
+            target_by_disposition: {
+                [key: string]: components["schemas"]["PairRates"];
+            };
+            /** Target Cost Means */
+            target_cost_means?: {
+                [key: string]: {
+                    [key: string]: number;
+                };
+            } | null;
+            /** Target Effective Pairs */
+            target_effective_pairs: number;
+            /** Target Planned Pairs */
+            target_planned_pairs: number;
+            tier_breakdown?: components["schemas"]["TierBreakdown"] | null;
+            /** Tolerances */
+            tolerances: {
+                [key: string]: number;
+            } | null;
+            /** Uncovered Slices */
+            uncovered_slices: components["schemas"]["EntryScenario"][];
         };
         /**
          * GateStatus
@@ -2776,6 +2890,29 @@ export interface components {
             /** Wiki Revision */
             wiki_revision: string | null;
         };
+        /** MigrationResult */
+        MigrationResult: {
+            /** Baseline Version */
+            baseline_version: number;
+            /**
+             * Candidate Verdicts
+             * @default []
+             */
+            candidate_verdicts: components["schemas"]["MigrationVerdict"][];
+            /** Candidate Version */
+            candidate_version: number;
+            /** Sample Id */
+            sample_id: string;
+        };
+        /** MigrationVerdict */
+        MigrationVerdict: {
+            expected_route: components["schemas"]["ExpectedRoute"];
+            /** Repeat Idx */
+            repeat_idx: number | null;
+            /** Run Uuid */
+            run_uuid: string;
+            verdict: components["schemas"]["EvalVerdict"] | null;
+        };
         /** MigrationView */
         MigrationView: {
             /** Batch Id */
@@ -2925,6 +3062,8 @@ export interface components {
              * Format: date-time
              */
             activated_at: string;
+            /** Daily */
+            daily: components["schemas"]["ExposureDay"][];
             /** Effective Lineages */
             effective_lineages: number;
             /** Excluded Mismatches */
@@ -2991,6 +3130,20 @@ export interface components {
             /** Week Key */
             week_key: string | null;
         };
+        /** PairRates */
+        PairRates: {
+            /** Baseline */
+            baseline: number | null;
+            /** Candidate */
+            candidate: number | null;
+            /** Pairs */
+            pairs: number;
+        };
+        /**
+         * PairedReplayCategory
+         * @enum {string}
+         */
+        PairedReplayCategory: "both_known" | "candidate_only_known" | "baseline_only_known" | "both_novel" | "source_unknown";
         /** Patch */
         Patch: {
             /**
@@ -3111,6 +3264,34 @@ export interface components {
             skill_id: string;
             /** @default active */
             status: components["schemas"]["EvalSampleStatus"] | null;
+        };
+        /** PreviewResponse */
+        PreviewResponse: {
+            /** Applicable Count */
+            applicable_count: number;
+            /** Available Concurrency */
+            available_concurrency: number;
+            /** Deduped Samples */
+            deduped_samples: components["schemas"]["SelectedSample"][];
+            /** Dimension Distribution */
+            dimension_distribution: unknown;
+            /** Estimated Container Hours */
+            estimated_container_hours: number;
+            /** Estimated P95 Minutes */
+            estimated_p95_minutes: number;
+            p95_estimation_basis: components["schemas"]["EvalP95EstimationBasis"];
+            /** Paired Runs */
+            paired_runs: number;
+            /** Plan Sha256 */
+            plan_sha256: string;
+            /** Planned Samples */
+            planned_samples: components["schemas"]["FrozenSample"][];
+            /** Required Generic P0 */
+            required_generic_p0: number;
+            /** Required Scoped P0 */
+            required_scoped_p0: number;
+            /** Total Executions */
+            total_executions: number;
         };
         /** Promotion */
         Promotion: {
@@ -3465,6 +3646,8 @@ export interface components {
         RiskLevel: "low" | "medium" | "high";
         /** Rollback */
         Rollback: {
+            /** Expected Snapshot Id */
+            expected_snapshot_id?: string | null;
             /** Kb Compatible */
             kb_compatible?: boolean | null;
             /** Rollback Kb */
@@ -3545,24 +3728,6 @@ export interface components {
             status: components["schemas"]["EvalSampleStatus"];
             /** Verified */
             verified: boolean;
-        };
-        /** SampleTagQueryResponse */
-        SampleTagQueryResponse: {
-            /** Available Concurrency */
-            available_concurrency: number;
-            /** Deduped Samples */
-            deduped_samples: components["schemas"]["SelectedSample"][];
-            /** Dimension Distribution */
-            dimension_distribution: unknown;
-            /** Estimated Container Hours */
-            estimated_container_hours: number;
-            /** Estimated P95 Minutes */
-            estimated_p95_minutes: number;
-            p95_estimation_basis: components["schemas"]["EvalP95EstimationBasis"];
-            /** Paired Runs */
-            paired_runs: number;
-            /** Total Executions */
-            total_executions: number;
         };
         /** SampleTagRule */
         SampleTagRule: {
@@ -3767,6 +3932,10 @@ export interface components {
              * @default internal-public
              */
             access_scope: string;
+            /** Allowed Products */
+            allowed_products: string[];
+            /** Allowed Projects */
+            allowed_projects: string[];
             /**
              * Allowed Skips
              * @default []
@@ -3992,6 +4161,26 @@ export interface components {
         };
         /** SyncRequest */
         SyncRequest: Record<string, never>;
+        /** TagSlice */
+        TagSlice: {
+            /** Baseline */
+            baseline: number | null;
+            /** Baseline Mean Sec */
+            baseline_mean_sec: number | null;
+            /** Candidate */
+            candidate: number | null;
+            /** Candidate Mean Sec */
+            candidate_mean_sec: number | null;
+            /**
+             * Dimension
+             * @enum {string}
+             */
+            dimension: "language" | "eval_category_code" | "difficulty" | "sample_tier" | "sample_grade";
+            /** Pairs */
+            pairs: number;
+            /** Value */
+            value: string;
+        };
         /** TaskDetail */
         TaskDetail: {
             artifact_preview: components["schemas"]["ArtifactPreview"] | null;
@@ -4079,6 +4268,24 @@ export interface components {
              * Format: date-time
              */
             updated_at: string;
+        };
+        /** TierBreakdown */
+        TierBreakdown: {
+            /** Entry Pass Counts */
+            entry_pass_counts: {
+                [key: string]: number;
+            };
+            generic: components["schemas"]["TierCoverage"];
+            /** Not Applicable */
+            not_applicable: components["schemas"]["EntryScenario"][];
+            scoped: components["schemas"]["TierCoverage"];
+        };
+        /** TierCoverage */
+        TierCoverage: {
+            /** Passed */
+            passed: number;
+            /** Required */
+            required: number;
         };
         /** TokenUsage */
         TokenUsage: {
@@ -4931,6 +5138,86 @@ export interface operations {
             };
         };
     };
+    list_datasets_api_v1_eval_datasets_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DatasetReleaseRecord"][];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
     freeze_dataset_api_v1_eval_datasets_freeze_post: {
         parameters: {
             query?: never;
@@ -5517,7 +5804,9 @@ export interface operations {
     };
     upsert_sample_api_v1_eval_samples_post: {
         parameters: {
-            query?: never;
+            query?: {
+                create_only?: boolean;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -5698,7 +5987,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SampleTagQueryResponse"];
+                    "application/json": components["schemas"]["PreviewResponse"];
                 };
             };
             /** @description Forbidden */

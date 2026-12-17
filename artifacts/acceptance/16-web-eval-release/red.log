@@ -1,0 +1,74 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_center.py
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+___________________________ test_gate_report_schema ____________________________
+
+    def test_gate_report_schema():
+        schemas = create_app().openapi()["components"]["schemas"]
+        for name in ("BatchDetail", "BatchManifest"):
+            field = schemas[name]["properties"]["gate_report_json"]
+>           assert {"$ref": "#/components/schemas/GateReport"} in field["anyOf"]
+E           AssertionError: assert {'$ref': '#/components/schemas/GateReport'} in [{}, {'type': 'null'}]
+
+tests/evaluation/test_center.py:16: AssertionError
+_____________________________ test_frozen_datasets _____________________________
+
+eval_client = <starlette.testclient.TestClient object at 0x110e4f410>
+
+    def test_frozen_datasets(eval_client):
+        http = eval_client
+>       assert http.get(API + "/datasets").json() == []
+E       AssertionError: assert {'code': 'HTT...06fb60b88f5a'} == []
+E         
+E         Use -v to get more diff
+
+tests/evaluation/test_center.py:22: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-16T07:46:47.025498+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/eval/datasets 404", "request_id": "e88b492a3b414fe78c2606fb60b88f5a", "pid": 44726}
+{"time": "2026-12-16T07:46:47.025714+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/eval/datasets \"HTTP/1.1 404 Not Found\"", "request_id": "-", "pid": 44726}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/eval/datasets 404
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/eval/datasets "HTTP/1.1 404 Not Found"
+__________ test_frozen_slices_follow_pairs_and_survive_legacy_refresh __________
+
+gate_batch = <gate_fixtures.GateBatch object at 0x110e57830>
+migrated = Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_267166b4304e442381c595ced45ec5d4)
+
+    def test_frozen_slices_follow_pairs_and_survive_legacy_refresh(gate_batch, migrated):
+        b = gate_batch
+        b.add(b.sample)
+        b.start(repeats=3)
+        b.change("baseline", idx=1, duration_sec=101)
+        b.change("baseline", idx=2, duration_sec=103)
+        b.change("candidate", idx=3, failure_class="ENV_INFRA_ERROR")
+        first = b.report()
+        data = first.model_dump(mode="json")["gate_report_json"]
+        assert data["effective_pairs"] == 2
+>       rows = data.pop("tag_slices")
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'tag_slices'
+
+tests/evaluation/test_center.py:44: KeyError
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-16T07:46:47.101678+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl.", "request_id": "-", "pid": 44726}
+{"time": "2026-12-16T07:46:47.101779+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL.", "request_id": "-", "pid": 44726}
+{"time": "2026-12-16T07:46:47.105577+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.", "request_id": "-", "pid": 44726}
+{"time": "2026-12-16T07:46:47.167162+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Running upgrade 0001_phase1_initial -> 0002_multi_skill_and_tiered_eval, Register the original Skill before backfilling its dependent records.", "request_id": "-", "pid": 44726}
+------------------------------ Captured log setup ------------------------------
+INFO     alembic.runtime.migration:migration.py:205 Context impl PostgresqlImpl.
+INFO     alembic.runtime.migration:migration.py:208 Will assume transactional DDL.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade  -> 0001_phase1_initial, Install the frozen Phase 1 DDL. Future revisions must leave this snapshot intact.
+INFO     alembic.runtime.migration:migration.py:611 Running upgrade 0001_phase1_initial -> 0002_multi_skill_and_tiered_eval, Register the original Skill before backfilling its dependent records.
+=============================== warnings summary ===============================
+tests/evaluation/test_center.py::test_frozen_slices_follow_pairs_and_survive_legacy_refresh
+  /Users/zhujiayi/personal/01_program/02_innersource/BWD/backend/.venv/lib/python3.12/site-packages/pydantic/main.py:520: UserWarning: Pydantic serializer warnings:
+    PydanticSerializationUnexpectedValue(Expected `enum` - serialized value may not be as expected [field_name='failure_class', input_value='ENV_INFRA_ERROR', input_type=str])
+    return self.__pydantic_serializer__.to_python(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_center.py::test_gate_report_schema - AssertionEr...
+FAILED tests/evaluation/test_center.py::test_frozen_datasets - AssertionError...
+FAILED tests/evaluation/test_center.py::test_frozen_slices_follow_pairs_and_survive_legacy_refresh
+3 failed, 1 warning in 1.43s
+make: *** [test] Error 1

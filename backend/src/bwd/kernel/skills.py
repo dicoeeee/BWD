@@ -205,6 +205,8 @@ class BindingView(BindingConfig):
 
 
 class SkillDetail(SkillView):
+    allowed_products: tuple[str, ...]
+    allowed_projects: tuple[str, ...]
     is_bwd_reviewer: bool
     bindings: tuple[BindingView, ...]
 

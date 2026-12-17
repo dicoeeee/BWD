@@ -1,0 +1,4 @@
+REPORT AFTER REFRESH peer-new-batch approval enabled true alerts 0 missing P0 visible 2
+ROLLBACK REQUEST { kb_compatible: true, rollback_kb: false } HTTP 200 status completed preserved true target kb-7d47530c41fe6b286def51da8a7d9755d85425271d469c77ea3a0d7ba589abe2 actual kb-7d47530c41fe6b286def51da8a7d9755d85425271d469c77ea3a0d7ba589abe2
+APPEND partial-a previous 2 [ 'other-reviewer' ] PATCH { custom_tags: [ 'smoke', 'newtag' ] } HTTP 200 3 [ 'smoke', 'newtag' ]
+CREATE new-review16 previous 1 p0_must_pass active other-lineage HTTP 200 2 p1_core draft_unverified lin_review

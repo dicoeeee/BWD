@@ -16,8 +16,15 @@ from bwd.kernel.skills import SKILL_REGISTRY_LOCK
 from bwd.ports.eval_service import EvalServicePort, EvalTriggerRequest, EvalTriggerResponse
 from bwd.ports.skill_harness import SkillPathCheck
 
-from .manifests import BatchManifest, BatchSubmit, FrozenSample, PreviewRequest, SkillRef
-from .selection import select_samples, verify_release
+from .manifests import (
+    BatchManifest,
+    BatchSubmit,
+    FrozenPolicy,
+    FrozenSample,
+    PreviewRequest,
+    SkillRef,
+)
+from .selection import PlanChanged, plan_sha256, select_samples, verify_release
 from .tiered import Fence, sample_ref
 
 
@@ -50,7 +57,9 @@ def list_manifests(db: Session) -> list[BatchManifest]:
 
 
 def _submission_fields(request: BatchSubmit) -> dict[str, Any]:
-    fields = request.model_dump(mode="json", exclude={"policy_migrations", "rules"})
+    fields = request.model_dump(
+        mode="json", exclude={"policy_migrations", "rules", "expected_plan_sha256"}
+    )
     fields["tag_query_rules"] = [r.model_dump(mode="json") for r in request.rules]
     return fields
 
@@ -92,6 +101,14 @@ def _check_replay(
         or len(submitted) != len(request.policy_migrations)
     ):
         raise ConflictError("Batch ID already bound to a different submission")
+    if request.expected_plan_sha256 is not None:
+        # A retry can outlive both the current P0 pool and the estimator configuration.
+        raw = manifest.selection_policy_json
+        policy = FrozenPolicy.model_validate(raw) if raw is not None else None
+        if request.expected_plan_sha256 != plan_sha256(
+            request, manifest, manifest.frozen_samples, policy
+        ):
+            raise ConflictError("Batch ID already bound to a different selection plan")
 
 
 def persist(
@@ -134,8 +151,6 @@ def persist(
             db.connection(execution_options={"isolation_level": "REPEATABLE READ"})
         fence = None if legacy_recording else Fence.load(db, request.skill_id)
         result, frozen, policy = select_samples(service, query, cross_tag, fence, release)
-    if not frozen:
-        raise ConflictError("Batch selection contains no frozen sample")
     values = fields | result.model_dump(
         mode="json", exclude={"deduped_samples", "dimension_distribution"}
     )
@@ -147,11 +162,19 @@ def persist(
         if existing:
             _check_replay(existing, request, fields, legacy_recording=legacy_recording)
             return existing
+        if request.expected_plan_sha256 is not None and request.expected_plan_sha256 != plan_sha256(
+            request, result, frozen, policy
+        ):
+            raise PlanChanged("Selection plan changed. Review the new preview before submitting.")
+        if not frozen:
+            raise ConflictError("Batch selection contains no frozen sample")
         if service.list_batch_runs(request.batch_run_id):
             raise ConflictError("Batch ID already has independent runs")
         # The live Git suite is an admission condition for the first freeze.
         if request.is_standard_release and fence is not None:
-            db.execute(select(func.pg_advisory_xact_lock_shared(func.hashtext(SKILL_REGISTRY_LOCK))))
+            db.execute(
+                select(func.pg_advisory_xact_lock_shared(func.hashtext(SKILL_REGISTRY_LOCK)))
+            )
             current = Fence.load(db, request.skill_id)
             if current != fence:
                 raise ConflictError("Skill or bindings changed during selection. Rerun S8")
@@ -167,6 +190,8 @@ def persist(
                     if row.is_must_pass and current.includes(row)
                 }
                 if active != required:
+                    if request.expected_plan_sha256 is not None:
+                        raise PlanChanged("Active P0 obligations changed during selection")
                     raise ConflictError("Active P0 obligations changed during selection")
         row = EvalBatchManifest(**values)
         db.add(row)

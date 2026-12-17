@@ -179,6 +179,17 @@ def dataset(session: Session, version: str) -> DatasetReleaseRecord:
     row = session.get(EvalDatasetRelease, version)
     if not row:
         raise NotFoundError("Unknown dataset release")
+    return _verified_dataset(row)
+
+
+def datasets(session: Session) -> list[DatasetReleaseRecord]:
+    stmt = select(EvalDatasetRelease).order_by(
+        EvalDatasetRelease.created_at.desc(), EvalDatasetRelease.dataset_version
+    )
+    return [_verified_dataset(row) for row in session.scalars(stmt)]
+
+
+def _verified_dataset(row: EvalDatasetRelease) -> DatasetReleaseRecord:
     if payload_sha(row.sample_manifest) != row.manifest_sha256:
         raise ConflictError("Dataset manifest digest mismatch")
     return DatasetReleaseRecord.model_validate(row, from_attributes=True)

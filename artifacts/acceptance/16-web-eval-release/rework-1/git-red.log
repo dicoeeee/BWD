@@ -1,0 +1,34 @@
+cd backend && uv run --locked pytest -q tests/contracts/test_kb_git.py -k each_candidate_resolution
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____ test_each_candidate_resolution_checks_repo_and_live_commit_in_one_call ____
+
+repo = (<bwd.adapters.mock.kb_git.LocalBareGit object at 0x10e6183e0>, 'a629c7a283a4ff890e6f59ab61c64bb9b3d17992')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10e619eb0>
+
+    def test_each_candidate_resolution_checks_repo_and_live_commit_in_one_call(repo, monkeypatch):
+        api, base = repo
+        bare = api.clone_or_fetch("one")
+        calls = []
+        run = subprocess.run
+    
+        def record(args, **kwargs):
+            calls.append(args)
+            return run(args, **kwargs)
+    
+        monkeypatch.setattr(subprocess, "run", record)
+        assert api.resolve_commit("one", "main") == base
+>       assert len(calls) == 1
+E       AssertionError: assert 2 == 1
+E        +  where 2 = len([['git', '-C', PosixPath('/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-288/test_...yx40000gn/T/pytest-of-zhujiayi/pytest-288/test_each_candidate_resolution0/one.git'), '-c', 'user.name=BWD', '-c', ...]])
+
+tests/contracts/test_kb_git.py:157: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+Cloning into bare repository '/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-288/test_each_candidate_resolution0/one.git'...
+done.
+Cloning into bare repository '/private/var/folders/16/kt87dmvx3tz0zmfggqwzlyx40000gn/T/pytest-of-zhujiayi/pytest-288/test_each_candidate_resolution0/two.git'...
+done.
+=========================== short test summary info ============================
+FAILED tests/contracts/test_kb_git.py::test_each_candidate_resolution_checks_repo_and_live_commit_in_one_call
+1 failed, 6 deselected in 17.48s
+make: *** [test] Error 1

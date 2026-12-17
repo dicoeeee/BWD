@@ -1,0 +1,101 @@
+cd backend && PYTHONPATH=tests:../scripts:../web/e2e uv run --locked python -u -c 'from pathlib import Path; import verify; verify.WEB=Path("/Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/16/rework-2/before"); verify.run_group(True)'
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-8a80881c0b0445948c8361cc33350a87 candidate-s8-8a80881c0b0445948c8361cc33350a87; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+Isolated bwd_web_46d541ce1986431c871700603b54ad5a / bwd-web-607330d996574cfa91dd2be40dd1e1a5 / {'API': 53918, 'WEB': 53919}
+  ➜  Local:   http://127.0.0.1:53919/
+
+Running 3 tests using 1 worker
+
+(node:77914) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+control bounds · violations=0
+reduced before 21 31 62 21.4 actual 20 30 60 21.133333333333333 PASS removed [ 'demo-tier-alpha-product' ] added []
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✘  1 e2e/16-web-eval-release-before.spec.ts:10:34 › 首次提交应拒绝过期预览 P0 减少 (5.5s)
+(node:78045) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+control bounds · violations=0
+swap before 20 30 60 20.733333333333334 actual 20 30 60 20.733333333333334 PASS removed [ 'demo-eval-012' ] added [ 'demo-eval-045' ]
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✘  2 e2e/16-web-eval-release-before.spec.ts:10:34 › 首次提交应拒绝过期预览 等量换题 (5.8s)
+(node:78163) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Native fetch PATCH http://127.0.0.1:53919/api/v1/eval/samples/partial-a 409
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:53919/api/v1/eval/samples/partial-a","method":"PATCH","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:53919/api/v1/eval/samples/partial-a","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✘  3 e2e/16-web-eval-release-before.spec.ts:36:1 › 排除冲突刷新应移除旧错误 (6.1s)
+
+
+  1) e2e/16-web-eval-release-before.spec.ts:10:34 › 首次提交应拒绝过期预览 P0 减少 ──────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 409
+    Received: 200
+
+      32 |   }
+      33 |   await status(page,swap?a:c,true);
+    > 34 |   expect(res.status()).toBe(409);
+         |                        ^
+      35 | });
+      36 | test("排除冲突刷新应移除旧错误",async ({page})=>{
+      37 |   const id="partial-a", path=api+"/samples/"+id;
+        at /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/16/rework-2/before/e2e/16-web-eval-release-before.spec.ts:34:24
+
+    Error Context: ../../../web-83u9awqn/results/16-web-eval-release-before-首次提交应拒绝过期预览-P0-减少/error-context.md
+
+  2) e2e/16-web-eval-release-before.spec.ts:10:34 › 首次提交应拒绝过期预览 等量换题 ───────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 409
+    Received: 200
+
+      32 |   }
+      33 |   await status(page,swap?a:c,true);
+    > 34 |   expect(res.status()).toBe(409);
+         |                        ^
+      35 | });
+      36 | test("排除冲突刷新应移除旧错误",async ({page})=>{
+      37 |   const id="partial-a", path=api+"/samples/"+id;
+        at /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/16/rework-2/before/e2e/16-web-eval-release-before.spec.ts:34:24
+
+    Error Context: ../../../web-83u9awqn/results/16-web-eval-release-before-首次提交应拒绝过期预览-等量换题/error-context.md
+
+  3) e2e/16-web-eval-release-before.spec.ts:36:1 › 排除冲突刷新应移除旧错误 ────────────────────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('alert')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 5000ms
+      - waiting for getByRole('alert')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      48 |   await layout(page);
+      49 |   await page.screenshot({path:"../before-exclusion.png"});
+    > 50 |   await expect(page.getByRole("alert")).toHaveCount(0);
+         |                                         ^
+      51 | });
+      52 |
+        at /Users/zhujiayi/personal/01_program/02_innersource/BWD/.local_runtime/16/rework-2/before/e2e/16-web-eval-release-before.spec.ts:50:41
+
+    Error Context: ../../../web-83u9awqn/results/16-web-eval-release-before-排除冲突刷新应移除旧错误/error-context.md
+
+  3 failed
+    e2e/16-web-eval-release-before.spec.ts:10:34 › 首次提交应拒绝过期预览 P0 减少 ───────────────────────────────
+    e2e/16-web-eval-release-before.spec.ts:10:34 › 首次提交应拒绝过期预览 等量换题 ────────────────────────────────
+    e2e/16-web-eval-release-before.spec.ts:36:1 › 排除冲突刷新应移除旧错误 ─────────────────────────────────────
+Temporary services stopped. Database and bucket cleanup verified.
+make: *** [before16] Error 1

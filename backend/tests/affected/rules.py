@@ -184,11 +184,14 @@ routes(
     """
 GET:/eval/samples GET:/eval/samples/heatmap POST:/eval/samples/query POST:/eval/samples
 PATCH:/eval/samples/{sample_id} POST:/eval/samples/{sample_id}/verify-repro
-POST:/eval/datasets/freeze POST:/eval/runs GET:/eval/runs/{run_uuid}
+GET:/eval/datasets POST:/eval/datasets/freeze POST:/eval/runs GET:/eval/runs/{run_uuid}
 POST:/eval/runs/{run_uuid}/cancel POST:/eval/batches GET:/eval/batches
 GET:/eval/batches/{batch_run_id} GET:/eval/findings POST:/eval/findings/{finding_id}/review
 """,
     "tests/evaluation/test_eval_http.py",
+    "tests/evaluation/test_center.py",
+    "tests/evaluation/test_preview_plan.py",
+    "tests/evaluation/test_sample_concurrency.py",
     "tests/evaluation/test_finding_review.py",
     "tests/contracts/test_eval_service.py",
     "tests/contracts/test_eval_runs.py",
@@ -307,6 +310,7 @@ own("evaluation", "attempts reconcile gate policy_gate replay", "ticket11c/test_
 own("evaluation", "gate policy_gate tiered", "evaluation/test_gate_matrix", "ticket11a/test_gate")
 own("evaluation", "batches manifests facade", "evaluation/test_manifests")
 own("evaluation", "selection tiered", "ticket11a/test_tiered", "ticket11a/test_selection_limits")
+own("evaluation", "selection tiered batches manifests", "evaluation/test_preview_plan")
 own("evaluation", "output_spec_validator verifiers", "workbench/test_s8_merged_checks")
 own("workbench", "attribution facts", "workbench/test_attribution")
 own("workbench", "patterns lifecycle", "workbench/test_patterns")

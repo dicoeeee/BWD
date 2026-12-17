@@ -140,3 +140,23 @@ def test_new_same_repo_branch_pins_non_main_commit_without_weakening_cas(repo):
             expected_base_commit=edit.commit_sha, base_repo_id="one",
         )
     assert api.resolve_commit("one", edit.branch) == edit.commit_sha
+
+
+def test_each_candidate_resolution_checks_repo_and_live_commit_in_one_call(repo, monkeypatch):
+    api, base = repo
+    bare = api.clone_or_fetch("one")
+    calls = []
+    run = subprocess.run
+
+    def record(args, **kwargs):
+        calls.append(args)
+        return run(args, **kwargs)
+
+    monkeypatch.setattr(subprocess, "run", record)
+    assert api.resolve_commit("one", "main") == base
+    assert len(calls) == 1
+    with pytest.raises(NotFoundError):
+        api.resolve_commit("one", "missing")
+    run(["git", "-C", bare, "config", "core.bare", "false"], check=True)
+    with pytest.raises(ValueError, match="bare"):
+        api.resolve_commit("one", "main")

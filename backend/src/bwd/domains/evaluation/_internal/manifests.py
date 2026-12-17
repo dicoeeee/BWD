@@ -18,6 +18,8 @@ from bwd.kernel.skills import DEFAULT_SKILL
 from bwd.ports.common import Identifier, JsonObject, Record
 from bwd.ports.eval_service import EvalRunStatusResponse, SampleQuery, SampleRef, SampleTagRule
 
+from .report import GateReport
+
 
 class FrozenPolicy(Record):
     policy_version: Literal["v2"]
@@ -73,6 +75,8 @@ class BatchEvidence(Record):
 
 
 class BatchInput(BatchEvidence):
+    # A first-freeze precondition, never a column in the stored manifest.
+    expected_plan_sha256: Sha256 | None = Field(default=None, exclude_if=lambda v: v is None)
     dataset_manifest_sha256: Sha256
     baseline_skill_ref: SkillRef
     candidate_skill_ref: SkillRef
@@ -126,7 +130,7 @@ class BatchManifest(BatchEvidence):
     estimated_p95_minutes: int
     p95_estimation_basis: EvalP95EstimationBasis
     gate_status: GateStatus | None
-    gate_report_json: JsonObject | None
+    gate_report_json: GateReport | None
     created_at: datetime
     completed_at: datetime | None
 

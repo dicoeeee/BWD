@@ -288,9 +288,15 @@ class EvalServicePort(Protocol):
         ...
 
     def query_samples(self, request: SampleTagQueryRequest) -> SampleTagQueryResponse: ...
+    def list_dataset_releases(self) -> list[DatasetReleaseRecord]: ...
+
     def get_dataset_release(self, dataset_version: str) -> DatasetReleaseRecord: ...
     def upsert_sample(
-        self, request: EvalSampleUpsertRequest, *, actor: SampleWriteScope | None = None
+        self,
+        request: EvalSampleUpsertRequest,
+        *,
+        actor: SampleWriteScope | None = None,
+        create_only: bool = False,
     ) -> EvalSampleVersionRecord: ...
     def patch_sample(
         self,

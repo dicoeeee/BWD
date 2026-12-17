@@ -86,10 +86,16 @@ class EvalServiceMock:
             raise
 
     def upsert_sample(
-        self, request: EvalSampleUpsertRequest, *, actor: SampleWriteScope | None = None
+        self,
+        request: EvalSampleUpsertRequest,
+        *,
+        actor: SampleWriteScope | None = None,
+        create_only: bool = False,
     ) -> EvalSampleVersionRecord:
         with self._transaction() as session:
-            return eval_sample_history.upsert(session, request, self.storage, self.fixtures, actor)
+            return eval_sample_history.upsert(
+                session, request, self.storage, self.fixtures, actor, create_only=create_only
+            )
 
     def patch_sample(
         self,
@@ -131,6 +137,10 @@ class EvalServiceMock:
     def freeze_dataset_release(self, request: DatasetFreezeRequest) -> DatasetReleaseRecord:
         with self._transaction() as session:
             return eval_samples.freeze(session, request, self.storage, self.fixtures)
+
+    def list_dataset_releases(self) -> list[DatasetReleaseRecord]:
+        with self._transaction() as session:
+            return eval_samples.datasets(session)
 
     def get_dataset_release(self, dataset_version: str) -> DatasetReleaseRecord:
         with self._transaction() as session:

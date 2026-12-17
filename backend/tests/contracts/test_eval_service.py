@@ -35,6 +35,7 @@ def test_version_freeze_heatmap_soft_delete_and_repro(eval_api, key):
     with pytest.raises(ConflictError):
         api.freeze_dataset_release(DatasetFreezeRequest(dataset_version="draft", sample_ids=[key]))
     assert api.get_dataset_release(key) == frozen
+    assert frozen in api.list_dataset_releases()
     assert (
         api.query_samples(SampleTagQueryRequest(dataset_version=key)).deduped_samples[0].language
         == "java"

@@ -26,11 +26,18 @@ class EnterpriseEvalService:
     def query_samples(self, request: SampleTagQueryRequest) -> SampleTagQueryResponse:
         raise NotImplementedError("EnterpriseEvalService is not configured")
 
+    def list_dataset_releases(self) -> list[DatasetReleaseRecord]:
+        raise NotImplementedError("EnterpriseEvalService is not configured")
+
     def get_dataset_release(self, dataset_version: str) -> DatasetReleaseRecord:
         raise NotImplementedError("EnterpriseEvalService is not configured")
 
     def upsert_sample(
-        self, request: EvalSampleUpsertRequest, *, actor: SampleWriteScope | None = None
+        self,
+        request: EvalSampleUpsertRequest,
+        *,
+        actor: SampleWriteScope | None = None,
+        create_only: bool = False,
     ) -> EvalSampleVersionRecord:
         if actor is None:
             raise ForbiddenError("An authenticated sample writer is required")

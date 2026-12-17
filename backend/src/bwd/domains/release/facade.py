@@ -159,8 +159,11 @@ class Releases:
         reviewer(who)
         with self.sessions.begin() as db:
             source = records.load(db, who, key)
-            r = policy.rollback_plan(db, who, source, q.rollback_kb, q.kb_compatible)
+            r = policy.rollback_plan(db, who, source, q)
             acquire(db, r)
+            # A newer KB switch may have committed between planning and lock acquisition.
+            if q.expected_snapshot_id is not None and records.active(db) != q.expected_snapshot_id:
+                raise ConflictError("KB snapshot changed. Confirm compatibility again.")
             records.event(
                 db,
                 r,

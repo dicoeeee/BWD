@@ -82,6 +82,7 @@ class Publish(Record):
 class Rollback(Record):
     rollback_kb: StrictBool | None = None
     kb_compatible: StrictBool | None = None
+    expected_snapshot_id: Identifier | None = None
 
 
 class VerifiedPlatform(PlatformAActiveState):

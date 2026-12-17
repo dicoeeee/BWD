@@ -1,0 +1,49 @@
+cd backend && PYTHONPATH=tests:../scripts:../web/e2e uv run --locked python -u -c 'import verify; verify.run_group("16-web-eval-release-concurrency.*默认报告")'
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-151677bc8bd248c68d81985b08e16d01 candidate-s8-151677bc8bd248c68d81985b08e16d01; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+Isolated bwd_web_fe4d2ac8200743f99c81d7a7f43f950d / bwd-web-db0cc4e69eb44995b0857e7d498ee04a / {'API': 58684, 'WEB': 58685}
+  ➜  Local:   http://127.0.0.1:58685/
+
+Running 1 test using 1 worker
+
+(node:74633) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Native fetch POST http://127.0.0.1:58685/api/v1/releases 409
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:58685/api/v1/releases","method":"POST","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:58685/api/v1/releases","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✘  1 e2e/16-web-eval-release-concurrency.spec.ts:27:1 › 默认报告遇到新 PASS 和发布 409，继续显示原批次及其拒绝原因 (10.6s)
+
+
+  1) e2e/16-web-eval-release-concurrency.spec.ts:27:1 › 默认报告遇到新 PASS 和发布 409，继续显示原批次及其拒绝原因 ─────────
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByLabel('评测批次', { exact: true })
+    Expected: "demo-gate-11b"
+    Received: "peer-pass-16"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" with timeout 5000ms
+      - waiting for getByLabel('评测批次', { exact: true })
+        14 × locator resolved to <select aria-label="评测批次">…</select>
+           - unexpected value "peer-pass-16"
+
+
+      48 |     expect((await failure).request().postDataJSON().batch_run_id).toBe(id);
+      49 |     await expect(batch.locator("option").first()).toHaveAttribute("value", newer);
+    > 50 |     await expect(batch).toHaveValue(id);
+         |                         ^
+      51 |     await expect(page.getByRole("alert")).toContainText(key);
+      52 |     await expect(page.locator("p").filter({ hasText: key })).toBeVisible();
+      53 |     await expect(approve(page)).toBeDisabled();
+        at /Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/16-web-eval-release-concurrency.spec.ts:50:25
+
+    Error Context: ../.local_runtime/web-052d4cjo/results/16-web-eval-release-concur-95ddb--PASS-和发布-409，继续显示原批次及其拒绝原因/error-context.md
+
+  1 failed
+    e2e/16-web-eval-release-concurrency.spec.ts:27:1 › 默认报告遇到新 PASS 和发布 409，继续显示原批次及其拒绝原因 ──────────
+Temporary services stopped. Database and bucket cleanup verified.
+make: *** [gate16-before] Error 1

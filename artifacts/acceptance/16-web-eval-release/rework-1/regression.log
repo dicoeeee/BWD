@@ -1,0 +1,3 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_sample_concurrency.py tests/release/test_policy.py::test_interleaved tests/contracts/test_kb_git.py
+............                                                             [100%]
+12 passed in 31.40s

@@ -5,12 +5,13 @@ from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 from fractions import Fraction
 from math import ceil
-from typing import Any
+from typing import Any, get_args
 
 from bwd.kernel.enums import EntryScenario, EvalOptimizationGoal, GateStatus, PairedReplayCategory
 from bwd.ports.eval_service import EvalRunStatusResponse, EvalSampleVersionRecord
 
 from .manifests import BatchManifest, FrozenSample
+from .report import Axis
 from .verifiers import Observation
 
 
@@ -154,6 +155,34 @@ def rates(pairs: Sequence[Pair]) -> dict[str, int | float | None]:
     )
 
 
+def tag_slices(pairs: Sequence[Pair]) -> list[dict[str, Any]]:
+    """Group both arms together by the frozen dataset member, including migrations."""
+    groups: dict[tuple[str, str], list[Pair]] = defaultdict(list)
+    for pair in pairs:
+        for axis in get_args(Axis):
+            groups[axis, str(getattr(pair.candidate.sample, axis))].append(pair)
+
+    def mean(arms: list[Arm]) -> float | None:
+        total = 0
+        for arm in arms:
+            duration = arm.run.duration_sec
+            if duration is None or duration < 0:
+                return None
+            total += duration
+        return total / len(arms)
+
+    return [
+        dict(
+            dimension=axis,
+            value=value,
+            baseline_mean_sec=mean([p.baseline for p in group]),
+            candidate_mean_sec=mean([p.candidate for p in group]),
+            **rates(group),
+        )
+        for (axis, value), group in sorted(groups.items())
+    ]
+
+
 def metrics(
     manifest: BatchManifest,
     pairs: list[Pair],
@@ -189,6 +218,7 @@ def metrics(
             )
             for disposition in ("must_fix", "must_handoff_or_ban")
         },
+        "tag_slices": tag_slices(pairs),
         "slices": {k: rates(v) for k, v in groups.items()},
         "uncovered_slices": [
             s.value

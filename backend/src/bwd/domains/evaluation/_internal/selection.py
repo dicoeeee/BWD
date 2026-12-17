@@ -1,17 +1,29 @@
 """Resolve release policy once through the existing service's tag and capacity API."""
 
+import hashlib
+import json
+
+from bwd.kernel.dtos import Sha256
 from bwd.kernel.enums import EvalSampleStatus, ExpectedDisposition
 from bwd.kernel.errors import ConflictError
 from bwd.ports.eval_service import (
     DatasetReleaseRecord,
     EvalSampleVersionRecord,
     EvalServicePort,
+    SampleRef,
     SampleTagQueryRequest,
     SampleTagQueryResponse,
     SampleTagRule,
 )
 
-from .manifests import BatchSubmit, FrozenPolicy, FrozenSample, PolicyMigration, PreviewRequest
+from .manifests import (
+    BatchManifest,
+    BatchSubmit,
+    FrozenPolicy,
+    FrozenSample,
+    PolicyMigration,
+    PreviewRequest,
+)
 from .tiered import Fence, sample_ref, selection_inputs
 
 
@@ -23,6 +35,66 @@ def verify_release(service: EvalServicePort, request: BatchSubmit) -> DatasetRel
     ):
         raise ConflictError("Submitted dataset version or manifest digest does not match release")
     return release
+
+
+class PlanChanged(ConflictError):
+    code = "EVAL_PLAN_CHANGED"
+
+
+def plan_sha256(
+    request: PreviewRequest | BatchSubmit,
+    workload: SampleTagQueryResponse | BatchManifest,
+    samples: tuple[FrozenSample, ...],
+    policy: FrozenPolicy | None,
+) -> str:
+    """Hash exactly the execution inputs that can be reconstructed from a frozen plan."""
+
+    def refs(rows: tuple[SampleRef, ...]) -> list[tuple[str, int]]:
+        return sorted((r.sample_id, r.sample_version) for r in rows)
+
+    plan = {
+        "version": 1,
+        "skill_id": request.skill_id,
+        "dataset_version": request.dataset_version,
+        "is_standard_release": request.is_standard_release,
+        "members": [
+            row.model_dump(mode="json") | {"inclusion_reasons": sorted(row.inclusion_reasons)}
+            for row in sorted(samples, key=lambda s: s.sample_id)
+        ],
+        "generic_p0": refs(policy.required_generic_p0_refs) if policy else [],
+        "scoped_p0": refs(policy.required_scoped_p0_refs) if policy else [],
+        "paired_runs": workload.paired_runs,
+        "total_executions": workload.total_executions,
+        "estimated_container_hours": workload.estimated_container_hours,
+        "available_concurrency": workload.available_concurrency,
+        "estimated_p95_minutes": workload.estimated_p95_minutes,
+        "p95_estimation_basis": workload.p95_estimation_basis,
+    }
+    encoded = json.dumps(plan, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(encoded.encode()).hexdigest()
+
+
+class PreviewResponse(SampleTagQueryResponse):
+    plan_sha256: Sha256
+    planned_samples: tuple[FrozenSample, ...]
+    applicable_count: int
+    required_generic_p0: int
+    required_scoped_p0: int
+
+
+def preview(
+    service: EvalServicePort, request: PreviewRequest, cross_tag: str, fence: Fence
+) -> PreviewResponse:
+    eligible, policy = selection_inputs(fence, service, request, submitting=False)
+    result, frozen, _ = _select(service, request, cross_tag, fence, None, eligible, policy)
+    return PreviewResponse(
+        **result.model_dump(),
+        plan_sha256=plan_sha256(request, result, frozen, policy),
+        planned_samples=frozen,
+        applicable_count=len(eligible),
+        required_generic_p0=len(policy.required_generic_p0_refs),
+        required_scoped_p0=len(policy.required_scoped_p0_refs),
+    )
 
 
 def select_samples(
@@ -37,6 +109,18 @@ def select_samples(
         if fence
         else (None, None)
     )
+    return _select(service, request, cross_scenario_tag, fence, release, eligible, policy)
+
+
+def _select(
+    service: EvalServicePort,
+    request: PreviewRequest,
+    cross_scenario_tag: str,
+    fence: Fence | None,
+    release: DatasetReleaseRecord | None,
+    eligible: tuple[SampleRef, ...] | None,
+    policy: FrozenPolicy | None,
+) -> tuple[SampleTagQueryResponse, tuple[FrozenSample, ...], FrozenPolicy | None]:
     cross_enabled = fence is None or len(fence.skill.supported_entry_scenarios) >= 2
     query = SampleTagQueryRequest(
         dataset_version=request.dataset_version,

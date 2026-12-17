@@ -52,7 +52,7 @@ test("weekly overview and visible Skill selector · theme, navigation and releas
   await page.getByTitle("展开导航").click();
   await page.locator("header a").click();
   await expect(page).toHaveURL(/\/evaluation\?tab=releases&release_id=rel-004/);
-  await expect(page.getByText("此页面暂未开放")).toBeVisible();
+  await expect(page.getByTestId("selected-release")).toHaveText("rel-004");
   await expect(skill(page).locator('option[value="all"]')).toHaveCount(0);
 });
 

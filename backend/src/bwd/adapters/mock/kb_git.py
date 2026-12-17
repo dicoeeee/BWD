@@ -74,17 +74,37 @@ class LocalBareGit:
     def __init__(self, directory: Path) -> None:
         self.directory = directory.resolve()
 
-    def clone_or_fetch(self, repo_id: str) -> Path:
+    def _repo_path(self, repo_id: str) -> Path:
         # The hosted bare repo IS the local mirror. No cached ref can go stale.
         repo = self.directory / f"{validate_repo_id(repo_id)}.git"
         if repo.is_symlink() or not (repo / "HEAD").is_file():
             raise NotFoundError("Unknown bare repository")
+        return repo
+
+    def clone_or_fetch(self, repo_id: str) -> Path:
+        repo = self._repo_path(repo_id)
         if git(repo, "rev-parse", "--is-bare-repository").strip() != "true":
             raise ValueError("Expected a bare repository")
         return repo
 
     def resolve_commit(self, repo_id: str, ref: str) -> str:
-        return _resolve(self.clone_or_fetch(repo_id), ref)
+        # Eval verifies the live candidate tag on every trial. Keep both checks
+        # in one Git process, without caching repository state or tag resolution.
+        repo = self._repo_path(repo_id)
+        try:
+            bare, sha = git(
+                repo,
+                "rev-parse",
+                "--is-bare-repository",
+                "--verify",
+                "--end-of-options",
+                f"{ref}^{{commit}}",
+            ).splitlines()
+        except subprocess.CalledProcessError as error:
+            raise NotFoundError("Unknown Git revision") from error
+        if bare != "true":
+            raise ValueError("Expected a bare repository")
+        return sha
 
     def read_tree(self, repo_id: str, commit_sha: str) -> dict[str, GitBlob]:
         """Read the pinned objects without checkout filters or per-file Git processes."""

@@ -1,0 +1,109 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_preview_plan.py -k test_api_checks
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______ test_api_checks_digest_before_freeze_and_replays_frozen_members ________
+
+verified_candidate = {'package_root': 'bundle', 'skill_id': 'ci-self-healing', 'receipt_id': 's8-4dcaaaea245f4050813836b04522899e', 'candidate_tag': 'candidate-s8-4dcaaaea245f4050813836b04522899e', ...}
+eval_client = <starlette.testclient.TestClient object at 0x10c4c6fc0>
+engine = Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_363e83b75c9045b8ac556aeadf53c44d)
+
+    def test_api_checks_digest_before_freeze_and_replays_frozen_members(
+        verified_candidate, eval_client, engine
+    ):
+        from eval_fixtures import sample as data
+        from s8_fixtures import EVAL, bind, checked
+        from sqlalchemy import select
+        from sqlalchemy.orm import Session
+    
+        from bwd.kernel.models import EvalBatchManifest, EvalRun
+    
+        http = eval_client
+        key = "preview-16"
+        for name in ("target", "required"):
+            payload = data(name, status="active", is_must_pass=name == "required")
+            checked(http.post(EVAL + "/samples", json=payload.model_dump(mode="json")))
+        dataset = checked(http.post(EVAL + "/datasets/freeze", json={"dataset_version": key}))
+        query = dict(
+            dataset_version=key,
+            is_standard_release=True,
+            optimization_goal="efficiency",
+            rules=[
+                {"filters": {"sample_id": "target"}, "repeats": 2},
+                *verified_candidate["recommended_eval_tags"],
+            ],
+        )
+        first = checked(http.post(EVAL + "/samples/query", json=query))
+        ref = {k: verified_candidate[k] for k in ("generic_skill_sha256", "enterprise_bundle_sha256")}
+        body = bind(
+            dict(
+                query,
+                batch_run_id=key,
+                gate_rule_version="v2",
+                dataset_manifest_sha256=dataset["manifest_sha256"],
+                baseline_skill_ref=ref,
+                expected_plan_sha256=first["plan_sha256"],
+            ),
+            verified_candidate,
+        )
+        path = EVAL + "/samples/required"
+        batches = EVAL + "/batches"
+        checked(http.patch(path, json={"status": "suspect_defect"}))
+        rejected = http.post(batches, json=body)
+        assert rejected.status_code == 409
+        assert rejected.json()["code"] == "EVAL_PLAN_CHANGED", rejected.text
+        with Session(engine) as db:
+            assert db.get(EvalBatchManifest, key) is None
+            assert db.scalar(select(EvalRun).where(EvalRun.batch_run_id == key)) is None
+        fresh = checked(http.post(EVAL + "/samples/query", json=query))
+        body["expected_plan_sha256"] = fresh["plan_sha256"]
+        saved = checked(http.post(batches, json=body))
+>       assert saved["frozen_samples"] == fresh["planned_samples"]
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'planned_samples'
+
+tests/evaluation/test_preview_plan.py:224: KeyError
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-16T15:01:48.370200+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "d075827621c440fa899ef257efe64f69", "pid": 78907}
+{"time": "2026-12-16T15:01:48.370442+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 78907}
+{"time": "2026-12-16T15:01:48.386177+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-6ca5e99fa1df4cb4b072f1b10285c5ab/review 200", "request_id": "abb46886d79342c1ba3ac5be7b39def4", "pid": 78907}
+{"time": "2026-12-16T15:01:48.386285+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-6ca5e99fa1df4cb4b072f1b10285c5ab/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 78907}
+{"time": "2026-12-16T15:01:49.977650+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/s8b/verify 200", "request_id": "7a01ccab86a441b991fa6813e5822f4d", "pid": 78907}
+{"time": "2026-12-16T15:01:49.977863+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 78907}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-16T15:01:50.060900+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "40228c8895d546c7a60631d527e59d25", "pid": 78907}
+{"time": "2026-12-16T15:01:50.061044+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 78907}
+{"time": "2026-12-16T15:01:50.074693+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "155fedbfd10346fbbeb0053c3a3dfda8", "pid": 78907}
+{"time": "2026-12-16T15:01:50.074817+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 78907}
+{"time": "2026-12-16T15:01:50.085555+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/datasets/freeze 200", "request_id": "81b7c4b4269b4b4a99624d461cf9ace9", "pid": 78907}
+{"time": "2026-12-16T15:01:50.085665+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 78907}
+{"time": "2026-12-16T15:01:50.124576+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples/query 200", "request_id": "7e0f771750214ec5818984bfdc1b46f5", "pid": 78907}
+{"time": "2026-12-16T15:01:50.124702+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples/query \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 78907}
+{"time": "2026-12-16T15:01:50.132738+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/eval/samples/required 200", "request_id": "f511b52611804ae388bf40d42462444e", "pid": 78907}
+{"time": "2026-12-16T15:01:50.132875+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/eval/samples/required \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 78907}
+{"time": "2026-12-16T15:01:50.178460+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 409", "request_id": "a3e16b3c174448e584f76a18f3ddf863", "pid": 78907}
+{"time": "2026-12-16T15:01:50.178724+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 78907}
+{"time": "2026-12-16T15:01:50.193241+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples/query 200", "request_id": "69c64163361c4d68a6c85cca2725c997", "pid": 78907}
+{"time": "2026-12-16T15:01:50.193378+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples/query \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 78907}
+{"time": "2026-12-16T15:01:50.824579+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "b5601ee630fa4305b4660a5de48a5131", "pid": 78907}
+{"time": "2026-12-16T15:01:50.824855+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 78907}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/eval/datasets/freeze 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/datasets/freeze "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/eval/samples/query 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples/query "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 PATCH /api/v1/eval/samples/required 200
+INFO     httpx2:_client.py:1085 HTTP Request: PATCH http://testserver/api/v1/eval/samples/required "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/eval/batches 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 409 Conflict"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/eval/samples/query 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples/query "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/eval/batches 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_preview_plan.py::test_api_checks_digest_before_freeze_and_replays_frozen_members
+1 failed, 8 deselected in 4.43s
+make: *** [test] Error 1

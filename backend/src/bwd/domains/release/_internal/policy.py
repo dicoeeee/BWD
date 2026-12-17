@@ -11,7 +11,7 @@ from bwd.kernel.models import EvalBatchManifest, Release
 from bwd.kernel.skills import check_tree_path
 
 from .records import active, freeze, new, receipt, refs, repository, skill, snapshot
-from .types import Publish, Services
+from .types import Publish, Rollback, Services
 
 
 def baseline(b: BatchManifest) -> str:
@@ -230,9 +230,9 @@ def rollback_plan(
     db: Session,
     who: TrustedCallerIdentity,
     source: Release,
-    rollback_kb: bool | None,
-    compatible: bool | None,
+    request: Rollback,
 ) -> Release:
+    rollback_kb = request.rollback_kb
     pure = source.skill_id is None
     chain = history(db, source.skill_id, kb=pure)
     if source.release_kind == "rollback" or len(chain) < 2 or chain[0] != source:
@@ -284,8 +284,11 @@ def rollback_plan(
             expected = latest.target_snapshot_id
         advanced = expected != source.target_snapshot_id
         preserve = advanced or (rollback_kb is False and old != expected)
-        if (advanced and rollback_kb is True) or (preserve and compatible is not True):
+        if (advanced and rollback_kb is True) or (preserve and request.kb_compatible is not True):
             raise ConflictError("Confirm compatibility before retaining the current KB")
+    if request.expected_snapshot_id is not None or request.kb_compatible:
+        if not request.expected_snapshot_id or request.expected_snapshot_id != expected:
+            raise ConflictError("KB snapshot changed or missing. Confirm compatibility again.")
     target = expected if preserve else old
     snapshot(db, target)
     row = new(

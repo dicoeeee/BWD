@@ -6,7 +6,7 @@ export type Query<P extends keyof paths> =
   NonNullable<NonNullable<paths[P]["get"]>["parameters"]["query"]>;
 
 export class RequestError extends Error {
-  constructor(public readonly status: number, message: string) {
+  constructor(public readonly status: number, message: string, public readonly code?: Schema["ApiError"]["code"]) {
     super(message);
   }
 }
@@ -16,7 +16,8 @@ async function read<T>(request: Promise<{ data?: T; response: Response; error?: 
   if (!response.ok || data === undefined) {
     const message = error && typeof error === "object" && "message" in error
       ? String(error.message) : response.statusText;
-    throw new RequestError(response.status, message);
+    const code = error && typeof error === "object" && "code" in error ? String(error.code) : undefined;
+    throw new RequestError(response.status, message, code);
   }
   return data;
 }
@@ -90,6 +91,43 @@ export function client(caller: string | null, baseUrl?: string) {
     active: (skill: string) => read(http.GET("/api/v1/releases/active", {
       params: { query: skill === "all" ? {} : { skill_id: skill } },
     })),
+    datasets: () => read(http.GET("/api/v1/eval/datasets")),
+    evalSamples: () => read(http.GET("/api/v1/eval/samples")),
+    heatmap: () => read(http.GET("/api/v1/eval/samples/heatmap")),
+    createSample: (body: Schema["EvalSampleUpsertRequest"]) =>
+      read(http.POST("/api/v1/eval/samples", { params: { query: { create_only: true } }, body })),
+    editSample: (sample_id: string, body: Schema["EvalSamplePatchRequest"]) =>
+      read(http.PATCH("/api/v1/eval/samples/{sample_id}", { params: { path: { sample_id } }, body })),
+    repro: (sample_id: string, sample_version: number) =>
+      read(http.POST("/api/v1/eval/samples/{sample_id}/verify-repro", {
+        params: { path: { sample_id } }, body: { sample_version },
+      })),
+    freeze: (body: Schema["DatasetFreezeRequest"]) => read(http.POST("/api/v1/eval/datasets/freeze", { body })),
+    preview: (body: Schema["PreviewRequest"], signal: AbortSignal) =>
+      read(http.POST("/api/v1/eval/samples/query", { body, signal })),
+    batches: () => read(http.GET("/api/v1/eval/batches")),
+    submitBatch: (body: Schema["BatchSubmit"], signal: AbortSignal) =>
+      read(http.POST("/api/v1/eval/batches", { body, signal })),
+    report: (batch_run_id: string) =>
+      read(http.GET("/api/v1/eval/batches/{batch_run_id}", { params: { path: { batch_run_id } } })),
+    findings: (batch_run_id: string) => read(http.GET("/api/v1/eval/findings", {
+      params: { query: { batch_run_id, source_type: "eval_run", state: "rule_triggered" } },
+    })),
+    reviewFinding: (finding_id: string, body: Schema["FindingReview"]) =>
+      read(http.POST("/api/v1/eval/findings/{finding_id}/review", { params: { path: { finding_id } }, body })),
+    eligibility: (batch_run_id: string) => read(http.GET("/api/v1/releases/eligibility", {
+      params: { query: { batch_run_id } },
+    })),
+    releases: () => read(http.GET("/api/v1/releases")),
+    publish: (body: Schema["Publish"]) => read(http.POST("/api/v1/releases", { body })),
+    rollback: (release_id: string, body: Schema["Rollback"]) =>
+      read(http.POST("/api/v1/releases/{release_id}/rollback", { params: { path: { release_id } }, body })),
+    resume: (release_id: string) =>
+      read(http.POST("/api/v1/releases/{release_id}/resume", { params: { path: { release_id } } })),
+    confirm: (release_id: string, body: Schema["ManualConfirmation"]) =>
+      read(http.POST("/api/v1/releases/{release_id}/manual-confirm", { params: { path: { release_id } }, body })),
+    observe: (release_id: string) =>
+      read(http.GET("/api/v1/releases/{release_id}/live-observation", { params: { path: { release_id } } })),
     faults: () => read(http.GET("/api/v1/dev/mock-faults")),
     setPlatform: (platform_a_mode: NonNullable<Schema["EvalDemoMode"]["platform_a_mode"]>) =>
       read(http.POST("/api/v1/dev/mock-faults", { body: { platform_a_mode } })),

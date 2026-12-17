@@ -56,6 +56,8 @@ class SkillRegistry:
         return SkillDetail(
             **config.model_dump(),
             is_bwd_reviewer=who.is_bwd_reviewer,
+            allowed_products=tuple(sorted(who.allowed_products)),
+            allowed_projects=tuple(sorted(who.allowed_projects)),
             bindings=tuple(b for b in rows if b.visible(who)),
         )
 

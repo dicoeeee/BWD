@@ -10,13 +10,15 @@ from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.error import URLError
+from urllib.parse import urlsplit
 from urllib.request import ProxyHandler, build_opener
 from uuid import uuid4
 
+from eval_fixtures import REVIEWER, sample
 from runtime_resources import created, disposable_database, local_bucket, upgrade
 from seed_demo import check_config, seed as seed_demo
 
-from bwd.apps.bootstrap import build_storage
+from bwd.apps.bootstrap import build_eval_service, build_storage
 from bwd.kernel.settings import ROOT, Settings
 from samples import add_samples
 from kb_samples import add_kb_samples
@@ -55,7 +57,7 @@ def wait_for(process, url):
     raise RuntimeError(f"Server unavailable: {url}")
 
 
-def verify(settings, work, samples):
+def verify(settings, work, samples, center, pattern="16-web-eval-release"):
     with ExitStack() as stack:
         ports = {}
         for name in ("API", "WEB"):
@@ -71,13 +73,16 @@ def verify(settings, work, samples):
                    BWD_PLATFORM_A_STATE_FILE=str(settings.platform_state_path),
                    BWD_EVAL_BUNDLE_DIR=str(settings.eval_bundle_dir),
                    BWD_SEED_PROFILE="multi", BWD_LOG_LEVEL="WARNING")
-    with child(sys.executable, "-u", WEB / "e2e/wiki_peer.py", samples["KB_TEST_RETRY"],
+    # Release tests intentionally change authoritative live baselines and need fresh history.
+    entry = ["-m", "bwd.apps.api.main"] if center else [WEB / "e2e/wiki_peer.py", samples["KB_TEST_RETRY"]]
+    selector = ("--grep", pattern) if center else ("--grep-invert", "16-web-eval-release")
+    with child(sys.executable, "-u", *entry,
                cwd=ROOT / "backend", env=env) as api:
         wait_for(api, f"http://{HOST}:{ports['API']}/readyz")
         with child(WEB / "node_modules/.bin/vite", "preview", cwd=WEB, env=env) as preview:
             wait_for(preview, f"http://{HOST}:{ports['WEB']}/readyz")
             with child(WEB / "node_modules/.bin/playwright", "test", "--output",
-                       work / "results", cwd=WEB, env={**env, **samples}) as tests:
+                       work / "results", *selector, cwd=WEB, env={**env, **samples}) as tests:
                 if tests.wait():
                     raise SystemExit(tests.returncode)
 
@@ -96,8 +101,19 @@ def seed(settings, reset):
     seed_demo(settings.model_copy(update={"fixtures_dir": fixtures}), reset)
 
 
-def main():
-    signal.signal(signal.SIGTERM, stop)
+def partial_edit_fixture(engine, storage, settings):
+    """Model a missing input only in this verification run's disposable bucket."""
+    if not settings.storage_bucket.startswith("bwd-web-") or not engine.url.database.startswith("bwd_web_"):
+        raise ValueError("Expected isolated resources")
+    service = build_eval_service(settings, engine, storage)
+    uri = storage.put_bytes("web/missing-input", uuid4().bytes)
+    draft = sample("partial-b", is_must_pass=False, problem_input_uri=uri)
+    saved = service.upsert_sample(draft, actor=REVIEWER)
+    storage.client.remove_object(settings.storage_bucket, urlsplit(saved.problem_input_uri).path.lstrip("/"))
+    service.upsert_sample(sample("partial-a", is_must_pass=False), actor=REVIEWER)
+
+
+def run_group(center, pattern="16-web-eval-release"):
     try:
         with TemporaryDirectory(dir=ROOT / ".local_runtime", prefix="web-") as tmp, \
                 disposable_database(prefix="bwd_web") as engine:
@@ -115,14 +131,23 @@ def main():
             storage = build_storage(settings)
             with local_bucket(storage.client, settings):
                 upgrade(engine)
+                if center:
+                    seed_demo(settings, False)
+                    partial_edit_fixture(engine, storage, settings)
+                    verify(settings, work, {}, True, pattern)
+                    return
                 seed(settings, False)
                 add_samples(engine, storage, settings)
                 add_trends(engine, settings)
-                verify(settings, work, add_kb_samples(engine, settings))
+                verify(settings, work, add_kb_samples(engine, settings), False)
     finally:
         created.verify_cleanup()
         print("Temporary services stopped. Database and bucket cleanup verified.")
 
 
 if __name__ == "__main__":
-    main()
+    signal.signal(signal.SIGTERM, stop)
+    run_group(True, "16-web-eval-release-plan")
+    run_group(True, "16-web-eval-release-concurrency")
+    run_group(True, "16-web-eval-release(?!-concurrency|-plan)")
+    run_group(False)

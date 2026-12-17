@@ -1,0 +1,251 @@
+Disposable bwd_demo16_a52af59af9ee428abeb4fb4f905c5227 bwd-demo16-eebd696919db49c8bb9bfeb2855da90d 58841 58842
+$ make demo
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py --check-config
+/Applications/Xcode.app/Contents/Developer/usr/bin/make up
+sh scripts/prepare_minio.sh docker compose
+docker compose up -d --wait pg redis minio
+ Container bwd-redis-1 Running 
+ Container bwd-minio-1 Running 
+ Container bwd-pg-1 Running 
+ Container bwd-pg-1 Waiting 
+ Container bwd-redis-1 Waiting 
+ Container bwd-minio-1 Waiting 
+ Container bwd-redis-1 Healthy 
+ Container bwd-pg-1 Healthy 
+ Container bwd-minio-1 Healthy 
+docker compose run --rm --no-deps minio-init
+ Container bwd-minio-init-run-cd7d1eac0aaa Creating 
+ Container bwd-minio-init-run-cd7d1eac0aaa Created 
+Added `bwd` successfully.
+Bucket created successfully `bwd/bwd-demo16-eebd696919db49c8bb9bfeb2855da90d`.
+/Applications/Xcode.app/Contents/Developer/usr/bin/make db-upgrade
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked alembic upgrade head
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked alembic current
+0002_multi_skill_and_tiered_eval (head)
+/Applications/Xcode.app/Contents/Developer/usr/bin/make seed
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-d43de13bdfa7461ca3f01112970a5af6 candidate-s8-d43de13bdfa7461ca3f01112970a5af6; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+/Applications/Xcode.app/Contents/Developer/usr/bin/make web-deps
+pnpm --dir web install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 348ms using pnpm v10.33.0
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/demo.py
+{"time": "2026-12-16T13:59:01.907011+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Started server process [75817]", "request_id": "-", "pid": 75817}
+{"time": "2026-12-16T13:59:01.907072+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Waiting for application startup.", "request_id": "-", "pid": 75817}
+{"time": "2026-12-16T13:59:01.907493+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Application startup complete.", "request_id": "-", "pid": 75817}
+{"time": "2026-12-16T13:59:01.907653+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Uvicorn running on http://127.0.0.1:58842 (Press CTRL+C to quit)", "request_id": "-", "pid": 75817}
+{"time": "2026-12-16T13:59:01.943529+00:00", "level": "INFO", "logger": "multiprocessing", "message": "allocating a new mmap of length 16384", "request_id": "-", "pid": 75818}
+{"time": "2026-12-16T13:59:01.991247+00:00", "level": "INFO", "logger": "celery.worker.consumer.connection", "message": "Connected to redis://:**@127.0.0.1:6379/15", "request_id": "-", "pid": 75818}
+{"time": "2026-12-16T13:59:01.995883+00:00", "level": "INFO", "logger": "celery.worker.consumer.mingle", "message": "mingle: searching for neighbors", "request_id": "-", "pid": 75818}
+{"time": "2026-12-16T13:59:02.011432+00:00", "level": "INFO", "logger": "__main__", "message": "GET /readyz 200", "request_id": "d65adf6e7fac4b418cbf42cb016de542", "pid": 75817}
+{"time": "2026-12-16T13:59:02.335432+00:00", "level": "INFO", "logger": "multiprocessing", "message": "child process 75821 calling self.run()", "request_id": "-", "pid": 75821}
+{"time": "2026-12-16T13:59:02.335551+00:00", "level": "INFO", "logger": "celery.beat", "message": "beat: Starting...", "request_id": "-", "pid": 75821}
+{"time": "2026-12-16T13:59:02.371456+00:00", "level": "INFO", "logger": "multiprocessing", "message": "child process 75822 calling self.run()", "request_id": "-", "pid": 75822}
+{"time": "2026-12-16T13:59:02.373774+00:00", "level": "INFO", "logger": "bwd.apps.worker.main", "message": "SpawnPoolWorker-2 initialized", "request_id": "-", "pid": 75822}
+{"time": "2026-12-16T13:59:02.391699+00:00", "level": "INFO", "logger": "multiprocessing", "message": "child process 75824 calling self.run()", "request_id": "-", "pid": 75824}
+{"time": "2026-12-16T13:59:02.393756+00:00", "level": "INFO", "logger": "bwd.apps.worker.main", "message": "SpawnPoolWorker-3 initialized", "request_id": "-", "pid": 75824}
+{"time": "2026-12-16T13:59:03.018513+00:00", "level": "INFO", "logger": "celery.worker.consumer.mingle", "message": "mingle: all alone", "request_id": "-", "pid": 75818}
+{"time": "2026-12-16T13:59:03.048572+00:00", "level": "INFO", "logger": "celery.apps.worker", "message": "celery@zhujiayideMacBook-Pro.local ready.", "request_id": "-", "pid": 75818}
+
+  VITE v6.4.6  ready in 231 ms
+
+  ➜  Local:   http://127.0.0.1:58841/
+{"time": "2026-12-16T13:59:04.936444+00:00", "level": "INFO", "logger": "__main__", "message": "GET /readyz 200", "request_id": "39493951416c4615968f9cd535fc1309", "pid": 75817}
+{"time": "2026-12-16T13:59:04.987132+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "631c80fac748449687b19a0e5ac176a5", "pid": 75817}
+{"time": "2026-12-16T13:59:04.998834+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases 200", "request_id": "0403ad938f4b4a04a5fee9f8e1cea789", "pid": 75817}
+{"time": "2026-12-16T13:59:05.298938+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/eligibility 200", "request_id": "94386a0c39f9419daed7415ec8d5ae22", "pid": 75817}
+{"time": "2026-12-16T13:59:05.300757+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/dev/mock-faults 200", "request_id": "c13429e898e1481c8b595699b13be3e9", "pid": 75817}
+Seed history 5 completed, no open lock, demo-gate-11b eligible {'snapshot_id': 'kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8', 'skills': [{'skill_id': 'alpha-core-version', 'release_id': None, 'platform_a_name': 'alpha-core-version', 'live': {'active_version': 'demo-1', 'active_enterprise_bundle_sha256': '06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db', 'in_flight': False}}, {'skill_id': 'ci-self-healing', 'release_id': 'rel-004', 'platform_a_name': 'ci-self-healing', 'live': {'active_version': 'demo-1', 'active_enterprise_bundle_sha256': '06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db', 'in_flight': False}}, {'skill_id': 'ci-self-healing-local', 'release_id': 'rel-005', 'platform_a_name': 'ci-self-healing-local', 'live': {'active_version': 'candidate-demo-11b-local-baseline', 'active_enterprise_bundle_sha256': '025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5', 'in_flight': False}}]}
+
+Running 1 test using 1 worker
+
+(node:75860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"time": "2026-12-16T13:59:06.505522+00:00", "level": "INFO", "logger": "__main__", "message": "POST /api/v1/dev/mock-faults 200", "request_id": "4483859c3eb34dd2a951446b0532920f", "pid": 75817}
+{"time": "2026-12-16T13:59:06.518888+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "52e00dc17c8c4e01bc260bbba82b186a", "pid": 75817}
+5:59:07 AM [vite] (client) ✨ new dependencies optimized: react-dom/client, react-router, @tanstack/react-query, lucide-react, openapi-fetch, @tanstack/react-table
+5:59:07 AM [vite] (client) ✨ optimized dependencies changed. reloading
+{"time": "2026-12-16T13:59:07.397420+00:00", "level": "INFO", "logger": "__main__", "message": "GET /readyz 200", "request_id": "b3aa4aa5bf214d1e8171222b4841ec90", "pid": 75817}
+{"time": "2026-12-16T13:59:07.421914+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/skills 200", "request_id": "2bbd0e3450604f42abc06cc2ce1be3cf", "pid": 75817}
+{"time": "2026-12-16T13:59:07.443697+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "a5c2f5f844784e35b177ee4a5305eee7", "pid": 75817}
+{"time": "2026-12-16T13:59:07.496031+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "9f4251ff90e44fe196a1a6f9ff6172db", "pid": 75817}
+5:59:07 AM [vite] (client) ✨ new dependencies optimized: echarts/core, echarts/charts, echarts/components, echarts/renderers
+5:59:07 AM [vite] (client) ✨ optimized dependencies changed. reloading
+{"time": "2026-12-16T13:59:07.908144+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/skills/ci-self-healing-local 200", "request_id": "67de94aadd66499784a3ff3c27e12479", "pid": 75817}
+{"time": "2026-12-16T13:59:07.925395+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/eval/batches 200", "request_id": "b932e9ec0dc2449893de776978d5bff5", "pid": 75817}
+{"time": "2026-12-16T13:59:07.955513+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/workbench/s8b/receipts 200", "request_id": "e6b79b6342684e8db9c4cded7bfb52da", "pid": 75817}
+{"time": "2026-12-16T13:59:08.037099+00:00", "level": "INFO", "logger": "__main__", "message": "GET /readyz 200", "request_id": "2f05b59fda524cfe8a40d4360efe38ba", "pid": 75817}
+{"time": "2026-12-16T13:59:08.044380+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/skills 200", "request_id": "c344c368c7914467b83d9df7af742af9", "pid": 75817}
+{"time": "2026-12-16T13:59:08.059229+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "56b4eee4b2e54720b5a39b13864a44a5", "pid": 75817}
+{"time": "2026-12-16T13:59:08.369293+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/eval/batches 200", "request_id": "3eb542a7300c44c5a6085ab9b6fb62b4", "pid": 75817}
+{"time": "2026-12-16T13:59:08.376983+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/skills/ci-self-healing-local 200", "request_id": "008e30e65ab04d0db4b44222217c6338", "pid": 75817}
+{"time": "2026-12-16T13:59:08.402547+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/workbench/s8b/receipts 200", "request_id": "910dce3576fc48af8a3565b5959b3e63", "pid": 75817}
+{"time": "2026-12-16T13:59:08.696853+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/eval/batches/demo-gate-11b 200", "request_id": "48ee8029222c4286a11f0cc5e2e8009f", "pid": 75817}
+{"time": "2026-12-16T13:59:08.850351+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/eval/datasets 200", "request_id": "a53b01d1a3744ccc8ad01b263e824331", "pid": 75817}
+{"time": "2026-12-16T13:59:08.865432+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "624ea80c3ceb4f1e8965674456cf653a", "pid": 75817}
+{"time": "2026-12-16T13:59:08.866786+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases 200", "request_id": "ffc725d1b04d4f76a64a38bf52aeab08", "pid": 75817}
+{"time": "2026-12-16T13:59:09.049376+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/eligibility 200", "request_id": "dcf917b80d99485db1124297c64b6767", "pid": 75817}
+{"time": "2026-12-16T13:59:09.291286+00:00", "level": "INFO", "logger": "__main__", "message": "POST /api/v1/eval/samples/query 200", "request_id": "81dfc8459445477fb481cccbf2800733", "pid": 75817}
+{"time": "2026-12-16T13:59:11.771092+00:00", "level": "INFO", "logger": "__main__", "message": "POST /api/v1/eval/batches 200", "request_id": "2f4b0aecfca34a9b9c63aad8a1f72f5d", "pid": 75817}
+Batch 7064d43e-85c7-429c-939e-14bb749e0beb PASS 2457 ms 31 62 21.4 heuristic_from_avg {
+  generic: { required: 2, passed: 2 },
+  scoped: { required: 21, passed: 21 },
+  entry_pass_counts: { local_compile: 16, local_log_download: 15 },
+  not_applicable: [ 'mr_pipeline', 'version_pipeline' ]
+}
+Fast demo completed 7064d43e-85c7-429c-939e-14bb749e0beb 62 2457 ms
+{"time": "2026-12-16T13:59:11.846300+00:00", "level": "INFO", "logger": "__main__", "message": "GET /readyz 200", "request_id": "5d0ef739a6e74e8092f0d3562b28ff9d", "pid": 75817}
+{"time": "2026-12-16T13:59:11.853539+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/skills 200", "request_id": "aefaf458f61f43e6beaccf472ba77e8c", "pid": 75817}
+{"time": "2026-12-16T13:59:11.869902+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "9403ca32983b41998a0f57b723ffe9f6", "pid": 75817}
+{"time": "2026-12-16T13:59:11.925280+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/skills/ci-self-healing-local 200", "request_id": "5f2088b592ba4358938240e96156be71", "pid": 75817}
+{"time": "2026-12-16T13:59:11.935624+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "0669504844564e66a177067fa485bd09", "pid": 75817}
+{"time": "2026-12-16T13:59:11.941593+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/eval/batches 200", "request_id": "645bb1ee12e8415e8d52fcdfc42a022d", "pid": 75817}
+{"time": "2026-12-16T13:59:11.949905+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/workbench/s8b/receipts 200", "request_id": "488d7de1dc1f404cb1d7ad36bb48656c", "pid": 75817}
+{"time": "2026-12-16T13:59:11.962800+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/eval/datasets 200", "request_id": "6e510f277cad463a9af98b22783533ec", "pid": 75817}
+{"time": "2026-12-16T13:59:11.964383+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "54fe81fc12ca4fa68fee01c49a91eb97", "pid": 75817}
+{"time": "2026-12-16T13:59:11.965562+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases 200", "request_id": "e6b598fec48f4e0e8cf1f5376d252bbd", "pid": 75817}
+{"time": "2026-12-16T13:59:11.992469+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/eval/batches/7064d43e-85c7-429c-939e-14bb749e0beb 200", "request_id": "05a31e86d4104378a8a49af6695985f7", "pid": 75817}
+{"time": "2026-12-16T13:59:12.356919+00:00", "level": "INFO", "logger": "celery.beat", "message": "Scheduler: Sending due task kb.wiki.scan (kb.wiki.scan)", "request_id": "-", "pid": 75821}
+{"time": "2026-12-16T13:59:12.367145+00:00", "level": "INFO", "logger": "celery.worker.strategy", "message": "Task kb.wiki.scan[0ca3f41e-011d-47b9-9643-6df1d3b6baa8] received", "request_id": "-", "pid": 75818}
+{"time": "2026-12-16T13:59:12.404365+00:00", "level": "INFO", "logger": "celery.app.trace", "message": "Task kb.wiki.scan[0ca3f41e-011d-47b9-9643-6df1d3b6baa8] succeeded in 0.03671862499322742s: None", "request_id": "-", "pid": 75824}
+{"time": "2026-12-16T13:59:12.414634+00:00", "level": "INFO", "logger": "__main__", "message": "POST /api/v1/eval/samples/query 200", "request_id": "ae743197af944eeaab844248c5d9b7ed", "pid": 75817}
+{"time": "2026-12-16T13:59:14.480240+00:00", "level": "INFO", "logger": "__main__", "message": "POST /api/v1/eval/batches 200", "request_id": "b2a6ea03a50b4236bc6dd4f904b8a75a", "pid": 75817}
+Batch 871ded81-0ff7-411b-a0d1-bcbc06b19d8b PASS 2050 ms 31 62 21.4 heuristic_from_avg {
+  generic: { required: 2, passed: 2 },
+  scoped: { required: 21, passed: 21 },
+  entry_pass_counts: { local_compile: 16, local_log_download: 15 },
+  not_applicable: [ 'mr_pipeline', 'version_pipeline' ]
+}
+Fast demo completed 871ded81-0ff7-411b-a0d1-bcbc06b19d8b 62 2050 ms
+{"time": "2026-12-16T13:59:14.531755+00:00", "level": "INFO", "logger": "__main__", "message": "GET /readyz 200", "request_id": "9d74fa0e22354bd1aae6d44dd2c339f4", "pid": 75817}
+{"time": "2026-12-16T13:59:14.537702+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/skills 200", "request_id": "cadffda458ea49958dcd67b019422cab", "pid": 75817}
+{"time": "2026-12-16T13:59:14.553648+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "274b3a8913894071a93d4dc8ec0066c7", "pid": 75817}
+{"time": "2026-12-16T13:59:14.576047+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/skills/ci-self-healing-local 200", "request_id": "24be3fd1abcf426a8fa12c5edaf3e9a9", "pid": 75817}
+{"time": "2026-12-16T13:59:14.576887+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "fa02235863de4c449c466c40b705ffda", "pid": 75817}
+{"time": "2026-12-16T13:59:14.577793+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/eval/batches 200", "request_id": "97d85622669c4e80b2aa20f500435b6e", "pid": 75817}
+{"time": "2026-12-16T13:59:14.590123+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/workbench/s8b/receipts 200", "request_id": "3e48c05606f94bf586133aabd50d6935", "pid": 75817}
+{"time": "2026-12-16T13:59:14.604558+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/eval/datasets 200", "request_id": "eb7d0857e36148ed9671ec378c689639", "pid": 75817}
+{"time": "2026-12-16T13:59:14.606675+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "f447bf8f01134ef58e1522c8a9a018b2", "pid": 75817}
+{"time": "2026-12-16T13:59:14.608053+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases 200", "request_id": "aa86f3180d524d2988e010898ff83fc0", "pid": 75817}
+{"time": "2026-12-16T13:59:14.684873+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/eval/batches/871ded81-0ff7-411b-a0d1-bcbc06b19d8b 200", "request_id": "3563deacdc4242fc8c37e998df98f8bc", "pid": 75817}
+{"time": "2026-12-16T13:59:15.042807+00:00", "level": "INFO", "logger": "__main__", "message": "POST /api/v1/eval/samples/query 200", "request_id": "b95668593c5e4587a4dcce403836a8a0", "pid": 75817}
+{"time": "2026-12-16T13:59:17.301013+00:00", "level": "INFO", "logger": "__main__", "message": "POST /api/v1/eval/batches 200", "request_id": "8651d67bdf8c4f61816fe59a9f7fb0ea", "pid": 75817}
+Batch d1fd5b94-c3fb-4bd0-9a4e-eaaa0292a6a1 PASS 2239 ms 31 62 21.4 heuristic_from_avg {
+  generic: { required: 2, passed: 2 },
+  scoped: { required: 21, passed: 21 },
+  entry_pass_counts: { local_compile: 16, local_log_download: 15 },
+  not_applicable: [ 'mr_pipeline', 'version_pipeline' ]
+}
+Fast demo completed d1fd5b94-c3fb-4bd0-9a4e-eaaa0292a6a1 62 2239 ms
+{"time": "2026-12-16T13:59:17.358295+00:00", "level": "INFO", "logger": "__main__", "message": "GET /readyz 200", "request_id": "9726b0a51db943298627dfbedbf1a654", "pid": 75817}
+{"time": "2026-12-16T13:59:17.365802+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/skills 200", "request_id": "8bde19f9899d43e2a11cbf5199ba1e3f", "pid": 75817}
+{"time": "2026-12-16T13:59:17.379976+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "8debbb6fdf6c4629bd333a6bd54511bf", "pid": 75817}
+{"time": "2026-12-16T13:59:17.516344+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/eval/batches/d1fd5b94-c3fb-4bd0-9a4e-eaaa0292a6a1 200", "request_id": "c321598987ab4238ba9ceb406997e7b2", "pid": 75817}
+{"time": "2026-12-16T13:59:17.690180+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/skills/ci-self-healing-local 200", "request_id": "015f8a93ee0b42cfb8facd16498e7087", "pid": 75817}
+{"time": "2026-12-16T13:59:17.697911+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/eval/batches 200", "request_id": "ef74a18318364323a827d91c55c8bbe2", "pid": 75817}
+{"time": "2026-12-16T13:59:17.721141+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/workbench/s8b/receipts 200", "request_id": "369c86172ac046408d004dd517e791f5", "pid": 75817}
+{"time": "2026-12-16T13:59:17.945685+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/eval/batches/demo-gate-11b 200", "request_id": "145274d17b4549fa9726406ba2169747", "pid": 75817}
+{"time": "2026-12-16T13:59:18.245725+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/eligibility 200", "request_id": "8314f2dbf2ed4bcfa72862d4336c3a8a", "pid": 75817}
+{"time": "2026-12-16T13:59:18.695213+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/dev/mock-faults 200", "request_id": "69cbe5a08bda46e2a49a399d783790c0", "pid": 75817}
+{"time": "2026-12-16T13:59:18.712584+00:00", "level": "INFO", "logger": "__main__", "message": "POST /api/v1/dev/mock-faults 200", "request_id": "ccc9b6fdc7824ced96887873f01716e4", "pid": 75817}
+Top bar {
+  eval_fast_demo_mode: true,
+  platform_a_mode: 'timeout_and_query_fails'
+}
+{"time": "2026-12-16T13:59:18.725586+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "daf1bb3bd0b447a0ac0f16324ed46e77", "pid": 75817}
+{"time": "2026-12-16T13:59:20.332053+00:00", "level": "ERROR", "logger": "bwd.domains.release._internal.records", "message": "manual_confirm_paused: Platform A response lost and activation unresolved (activate)", "request_id": "60d74069e5ee46938d161f28fdfb05a1", "pid": 75817, "snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8", "release_id": "rel-e5b88495380d406da4eac0023ea98d01"}
+{"time": "2026-12-16T13:59:20.348109+00:00", "level": "INFO", "logger": "__main__", "message": "POST /api/v1/releases 200", "request_id": "60d74069e5ee46938d161f28fdfb05a1", "pid": 75817}
+{"time": "2026-12-16T13:59:20.367214+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/skills/ci-self-healing-local 200", "request_id": "4c8926fc3773444e88abfdb60e0d2c5d", "pid": 75817}
+{"time": "2026-12-16T13:59:20.368240+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/eligibility 200", "request_id": "df74cea01da647518ba842dfedb48350", "pid": 75817}
+{"time": "2026-12-16T13:59:20.372045+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/eval/batches 200", "request_id": "f5f9439b5f994f70adc2cf99eacbfdc1", "pid": 75817}
+{"time": "2026-12-16T13:59:20.373314+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "99cf9a8933754ba4af80563dbc901b56", "pid": 75817}
+{"time": "2026-12-16T13:59:20.388648+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/workbench/s8b/receipts 200", "request_id": "c2ff7fb69139412cae0a3213e4afcfc6", "pid": 75817}
+{"time": "2026-12-16T13:59:20.474492+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/eval/batches/demo-gate-11b 200", "request_id": "06df377f47c3499a9124d849fa1eab0f", "pid": 75817}
+{"time": "2026-12-16T13:59:20.485983+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/eligibility 200", "request_id": "7a221438e54f40aababf1b0975632691", "pid": 75817}
+{"time": "2026-12-16T13:59:20.494526+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "c70f54ef83a04c27a619aee33ec25cd0", "pid": 75817}
+{"time": "2026-12-16T13:59:20.497918+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases 200", "request_id": "e5e0219195ce4f0582db5951bd9dd0d4", "pid": 75817}
+Release rel-e5b88495380d406da4eac0023ea98d01 ci-self-healing-local demo-gate-11b PENDING_MANUAL_CONFIRM
+{"time": "2026-12-16T13:59:20.569707+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "0fd7554465cc4b1c899c1bce140ef276", "pid": 75817}
+activate rollback_compensate {
+  snapshot_id: 'kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8',
+  skill_version: 'candidate-demo-11b-local-baseline',
+  enterprise_bundle_sha256: '025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5'
+}
+activate complete_release {
+  snapshot_id: 'kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8',
+  skill_version: 'candidate-s8-bcf557b895004b268e1ff7c4dec7f9dd',
+  enterprise_bundle_sha256: '1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248'
+}
+{"time": "2026-12-16T13:59:20.672711+00:00", "level": "INFO", "logger": "__main__", "message": "POST /api/v1/releases/rel-e5b88495380d406da4eac0023ea98d01/manual-confirm 200", "request_id": "fecd2a7b49964c0a8f0b3e8c274bb647", "pid": 75817}
+{"time": "2026-12-16T13:59:20.681213+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/skills/ci-self-healing-local 200", "request_id": "0af7acaaaae145699bdc45ef6fed9061", "pid": 75817}
+{"time": "2026-12-16T13:59:20.682393+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "49f4393a331546e785e0764662e75445", "pid": 75817}
+{"time": "2026-12-16T13:59:20.683883+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "4f861ca96ac24fe6a3dbf3bcff294e74", "pid": 75817}
+{"time": "2026-12-16T13:59:20.692257+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases 200", "request_id": "1baa21e21ad14de398345da6f6c18229", "pid": 75817}
+{"time": "2026-12-16T13:59:20.723110+00:00", "level": "INFO", "logger": "__main__", "message": "POST /api/v1/releases/rel-e5b88495380d406da4eac0023ea98d01/manual-confirm 200", "request_id": "bdc3ca09d258400aba85bf670cd374f8", "pid": 75817}
+Manual decision and replay rel-e5b88495380d406da4eac0023ea98d01 rolled_back_manual rollback_compensate
+{"time": "2026-12-16T13:59:20.731630+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/dev/mock-faults 200", "request_id": "2bc058a1c19947cfb9ff29d13e7c9811", "pid": 75817}
+{"time": "2026-12-16T13:59:20.757211+00:00", "level": "INFO", "logger": "__main__", "message": "POST /api/v1/dev/mock-faults 200", "request_id": "54cbcfd65ecd42a482272f04a12bc5d8", "pid": 75817}
+Top bar { eval_fast_demo_mode: true, platform_a_mode: 'normal' }
+{"time": "2026-12-16T13:59:20.768836+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "9a2005ef066c484db0919dc547823065", "pid": 75817}
+{"time": "2026-12-16T13:59:20.770297+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "0f06b28749a74218bb5f631413c6d51c", "pid": 75817}
+{"time": "2026-12-16T13:59:20.772553+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "ba5afe669ffc440382d2bf58a4477e7b", "pid": 75817}
+{"time": "2026-12-16T13:59:20.775212+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/dev/mock-faults 200", "request_id": "665829c803d84deea43cb417c40057ae", "pid": 75817}
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  1 e2e/16-web-eval-release.spec.ts:318:44 › 全栈演示专用 · 快速批次与锁恢复 (14.4s)
+
+  1 passed (14.9s)
+{"time": "2026-12-16T13:59:20.836945+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases 200", "request_id": "4bb70f9d1d374a0b92113762a4f1f321", "pid": 75817}
+$ make demo-reset
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py --check-config
+/Applications/Xcode.app/Contents/Developer/usr/bin/make up
+sh scripts/prepare_minio.sh docker compose
+docker compose up -d --wait pg redis minio
+ Container bwd-minio-1 Running 
+ Container bwd-pg-1 Running 
+ Container bwd-redis-1 Running 
+ Container bwd-redis-1 Waiting 
+ Container bwd-minio-1 Waiting 
+ Container bwd-pg-1 Waiting 
+{"time": "2026-12-16T13:59:22.366848+00:00", "level": "INFO", "logger": "celery.beat", "message": "Scheduler: Sending due task kb.wiki.scan (kb.wiki.scan)", "request_id": "-", "pid": 75821}
+{"time": "2026-12-16T13:59:22.373004+00:00", "level": "INFO", "logger": "celery.worker.strategy", "message": "Task kb.wiki.scan[e442bdbb-e786-4ddc-9c41-ee1164b136ed] received", "request_id": "-", "pid": 75818}
+{"time": "2026-12-16T13:59:22.381926+00:00", "level": "INFO", "logger": "celery.app.trace", "message": "Task kb.wiki.scan[e442bdbb-e786-4ddc-9c41-ee1164b136ed] succeeded in 0.007812208001269028s: None", "request_id": "-", "pid": 75824}
+ Container bwd-redis-1 Healthy 
+ Container bwd-pg-1 Healthy 
+ Container bwd-minio-1 Healthy 
+docker compose run --rm --no-deps minio-init
+ Container bwd-minio-init-run-bc5194518bd5 Creating 
+ Container bwd-minio-init-run-bc5194518bd5 Created 
+Added `bwd` successfully.
+Bucket created successfully `bwd/bwd-demo16-eebd696919db49c8bb9bfeb2855da90d`.
+/Applications/Xcode.app/Contents/Developer/usr/bin/make db-upgrade
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked alembic upgrade head
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked alembic current
+0002_multi_skill_and_tiered_eval (head)
+cd backend && /Users/zhujiayi/.local/bin/uv run --locked python ../scripts/seed_demo.py --reset
+{"time": "2026-12-16T13:59:32.366808+00:00", "level": "INFO", "logger": "celery.beat", "message": "Scheduler: Sending due task kb.wiki.scan (kb.wiki.scan)", "request_id": "-", "pid": 75821}
+{"time": "2026-12-16T13:59:32.368784+00:00", "level": "INFO", "logger": "celery.worker.strategy", "message": "Task kb.wiki.scan[48ea8138-f3c2-408f-9904-9fb3de06ab78] received", "request_id": "-", "pid": 75818}
+{"time": "2026-12-16T13:59:32.372105+00:00", "level": "INFO", "logger": "celery.app.trace", "message": "Task kb.wiki.scan[48ea8138-f3c2-408f-9904-9fb3de06ab78] succeeded in 0.002702541009057313s: None", "request_id": "-", "pid": 75824}
+{"time": "2026-12-16T13:59:42.366785+00:00", "level": "INFO", "logger": "celery.beat", "message": "Scheduler: Sending due task kb.wiki.scan (kb.wiki.scan)", "request_id": "-", "pid": 75821}
+{"time": "2026-12-16T13:59:42.370213+00:00", "level": "INFO", "logger": "celery.worker.strategy", "message": "Task kb.wiki.scan[c04b217e-ca38-4007-bbb6-cd48e6a22a84] received", "request_id": "-", "pid": 75818}
+{"time": "2026-12-16T13:59:42.375198+00:00", "level": "INFO", "logger": "celery.app.trace", "message": "Task kb.wiki.scan[c04b217e-ca38-4007-bbb6-cd48e6a22a84] succeeded in 0.0046344999864231795s: None", "request_id": "-", "pid": 75824}
+Reset OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-d43de13bdfa7461ca3f01112970a5af6 candidate-s8-d43de13bdfa7461ca3f01112970a5af6; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+{"time": "2026-12-16T13:59:45.506710+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/active 200", "request_id": "7250514c60164b4b85d6b86593912950", "pid": 75817}
+{"time": "2026-12-16T13:59:45.513042+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases 200", "request_id": "dc906f94d6a14d3f9f1697ae10382ba4", "pid": 75817}
+{"time": "2026-12-16T13:59:45.830901+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/releases/eligibility 200", "request_id": "1b9eb5c79da0402a939adc34cf7fa8bf", "pid": 75817}
+{"time": "2026-12-16T13:59:45.833063+00:00", "level": "INFO", "logger": "__main__", "message": "GET /api/v1/dev/mock-faults 200", "request_id": "35853ad33b24469ea34f6a78d68e787d", "pid": 75817}
+Seed history 5 completed, no open lock, demo-gate-11b eligible {'snapshot_id': 'kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8', 'skills': [{'skill_id': 'alpha-core-version', 'release_id': None, 'platform_a_name': 'alpha-core-version', 'live': {'active_version': 'demo-1', 'active_enterprise_bundle_sha256': '06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db', 'in_flight': False}}, {'skill_id': 'ci-self-healing', 'release_id': 'rel-004', 'platform_a_name': 'ci-self-healing', 'live': {'active_version': 'demo-1', 'active_enterprise_bundle_sha256': '06290fefb101a52d3eccb3637e22492cef23f8caff2aeda4b9ca586e88a9c7db', 'in_flight': False}}, {'skill_id': 'ci-self-healing-local', 'release_id': 'rel-005', 'platform_a_name': 'ci-self-healing-local', 'live': {'active_version': 'candidate-demo-11b-local-baseline', 'active_enterprise_bundle_sha256': '025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5', 'in_flight': False}}]}
+Verified reset of all seeded Skill versions, digests, KB, timeline and eligibility.
+Stopping this demo via its supervisor [75816]
+{"time": "2026-12-16T13:59:45.857678+00:00", "level": "INFO", "logger": "celery.worker", "message": "worker: Warm shutdown (MainProcess)", "request_id": "-", "pid": 75818}
+{"time": "2026-12-16T13:59:45.859031+00:00", "level": "INFO", "logger": "multiprocessing", "message": "process 75821 exiting with exitcode 0", "request_id": "-", "pid": 75821}
+{"time": "2026-12-16T13:59:45.918670+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Shutting down", "request_id": "-", "pid": 75817}
+{"time": "2026-12-16T13:59:46.020881+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Waiting for application shutdown.", "request_id": "-", "pid": 75817}
+{"time": "2026-12-16T13:59:46.021727+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Application shutdown complete.", "request_id": "-", "pid": 75817}
+{"time": "2026-12-16T13:59:46.021761+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Finished server process [75817]", "request_id": "-", "pid": 75817}
+{"time": "2026-12-16T13:59:46.891112+00:00", "level": "INFO", "logger": "celery.beat", "message": "beat: Shutting down...", "request_id": "-", "pid": 75818}
+make: *** [demo] Error 130
+Supervisor stopped 2
+Demo stopped. Disposable database and bucket cleanup verified.

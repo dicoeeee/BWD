@@ -1,0 +1,4 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_center.py tests/evaluation/test_gate_matrix.py tests/contracts/test_eval_service.py tests/release/test_observation.py tests/ticket11a/test_tiered.py tests/evaluation/test_eval_http.py tests/integration/test_anti_01.py tests/integration/test_anti_04.py
+........................................................................ [ 77%]
+.....................                                                    [100%]
+93 passed in 73.96s (0:01:13)

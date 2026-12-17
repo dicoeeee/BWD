@@ -1,0 +1,17 @@
+backend/src/bwd/domains/evaluation/_internal/batches.py
+backend/src/bwd/domains/evaluation/_internal/manifests.py
+backend/src/bwd/domains/evaluation/_internal/selection.py
+backend/tests/affected/rules.py
+backend/tests/evaluation/test_preview_plan.py
+contracts/api.md
+contracts/api/openapi.json
+tasks/16-web-eval-and-release-center.md
+tasks/STATUS.md
+web/e2e/16-web-eval-release-concurrency.spec.ts
+web/e2e/16-web-eval-release-plan.spec.ts
+web/e2e/evaluation_support.ts
+web/e2e/verify.py
+web/src/api/client.ts
+web/src/api/schema.d.ts
+web/src/features/evaluation/Datasets.tsx
+web/src/features/evaluation/Picker.tsx

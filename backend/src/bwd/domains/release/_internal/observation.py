@@ -19,7 +19,14 @@ class Switch(BaseModel):
     snapshot_id: str
 
 
+class ExposureDay(BaseModel):
+    started_at: datetime
+    tasks: int = 0
+    successful_tasks: int = 0
+
+
 class Observation(BaseModel):
+    daily: list[ExposureDay]
     release_id: str
     activated_at: datetime
     observation_end: datetime
@@ -121,6 +128,11 @@ def observe(db: Session, who: TrustedCallerIdentity, r: Release, minimum: int) -
         )
         .order_by(HealingTask.task_started_at)
     )
+    daily = [
+        ExposureDay(started_at=start + timedelta(days=i))
+        for i in range(14)
+        if start + timedelta(days=i) < end
+    ]
     snapshot = r.target_snapshot_id
     index = total = excluded = mismatches = unqueried = 0
     families: set[str] = set()
@@ -144,6 +156,9 @@ def observe(db: Session, who: TrustedCallerIdentity, r: Release, minimum: int) -
                 excluded += 1
                 continue
             mismatches += 1
+        day = daily[(at - start).days]
+        day.tasks += 1
+        day.successful_tasks += int(task.outer_final_status == "success")
         total += 1
         families.add(task.lineage_id)
         products[task.product_id].add(task.lineage_id)
@@ -152,6 +167,7 @@ def observe(db: Session, who: TrustedCallerIdentity, r: Release, minimum: int) -
             success.add(task.lineage_id)
         unqueried += int(task.case_source_type == "unqueried")
     return Observation(
+        daily=daily,
         release_id=r.release_id,
         activated_at=start,
         observation_end=end,

@@ -1,0 +1,15 @@
+First run alongside serial tests, default macOS Git launcher
+Batch ed15d0bf-84a1-412b-bffe-94ec77aa870a PASS 3238 ms 31 62 21.4 heuristic_from_avg {
+    Expected: <= 3000
+    Received:    3238
+Isolated run, default macOS Git launcher
+Batch 8406c10d-286f-4b3c-8247-1dc884aac120 PASS 3170 ms 31 62 21.4 heuristic_from_avg {
+    Expected: <= 3000
+    Received:    3170
+Isolated run with same Git binary on PATH (see demo-smoke.log)
+/usr/bin/git --version
+git version 2.50.1 (Apple Git-155)
+/Applications/Xcode.app/Contents/Developer/usr/bin/git
+git version 2.50.1 (Apple Git-155)
+Batch e9d52200-0cce-49e6-8dbd-3722225fdaa8 PASS 2141 ms 31 62 21.4 heuristic_from_avg {
+Fast demo completed e9d52200-0cce-49e6-8dbd-3722225fdaa8 62 2141 ms

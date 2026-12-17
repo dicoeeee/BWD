@@ -1,0 +1,6 @@
+make test PYTEST_ARGS='--collect-only'
+1371 distinct nodes
+Skipped node by serial result order, 1-based position 264
+tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data
+backend/tests/contracts/test_agent_runtime.py:243
+@pytest.mark.skipif(not Settings().run_live_icode_smoke, reason="BWD_RUN_LIVE_ICODE_SMOKE=1")

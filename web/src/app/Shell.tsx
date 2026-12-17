@@ -13,6 +13,7 @@ import { Overview } from "@/features/overview/Overview";
 import { Audit } from "@/features/audit/Audit";
 import { ActiveRelease, DemoControls } from "./Toolbar";
 
+const Evaluation = lazy(() => import("@/features/evaluation/Evaluation"));
 const Workbench = lazy(() => import("@/features/workbench/Workbench"));
 const Knowledge = lazy(() => import("@/features/kb/Knowledge"));
 
@@ -111,7 +112,7 @@ export function Shell() {
           {pathname === "/overview" ? <Overview /> : pathname === "/audit" ? <Audit /> :
             pathname === "/workbench" ? <Suspense fallback={<Loading />}><Workbench key={skill} /></Suspense> :
             pathname === "/kb" ? <Suspense fallback={<Loading />}><Knowledge /></Suspense> :
-            <><h1>{menu[1]}</h1><Empty>此页面暂未开放</Empty></>}
+            <Suspense fallback={<Loading />}><Evaluation key={skill} /></Suspense>}
         </main>
       </div>
     </div>

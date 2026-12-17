@@ -1,0 +1,58 @@
+cd backend && PYTHONPATH=tests:../scripts:../web/e2e uv run --locked python -u -c 'import verify; [verify.run_group(True, "16-web-eval-release-concurrency.*单项修改") for _ in range(3)]'
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-0d8693b306294d4baeffdee101890bfb candidate-s8-0d8693b306294d4baeffdee101890bfb; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+Isolated bwd_web_4965b5eda6b34c7ca5c173e7a69df4ac / bwd-web-1b97b1ac9fcc4d31bd43148e21d8d1cc / {'API': 61028, 'WEB': 61029}
+  ➜  Local:   http://127.0.0.1:61029/
+
+Running 1 test using 1 worker
+
+(node:27711) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Native fetch PATCH http://127.0.0.1:61029/api/v1/eval/samples/edit-16 409
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:61029/api/v1/eval/samples/edit-16","method":"PATCH","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:61029/api/v1/eval/samples/edit-16","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  1 e2e/16-web-eval-release-concurrency.spec.ts:144:1 › 单项修改遇到版本冲突时保留编辑内容，回读后可重新编辑 (1.4s)
+
+  1 passed (1.8s)
+Temporary services stopped. Database and bucket cleanup verified.
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-16e1f5d30a754274a097745b4808a042 candidate-s8-16e1f5d30a754274a097745b4808a042; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+Isolated bwd_web_7ddebe7037984196948bf6d6dcbc32b1 / bwd-web-4d850680d6f94f35be6e7304928bb5dc / {'API': 61211, 'WEB': 61212}
+  ➜  Local:   http://127.0.0.1:61212/
+
+Running 1 test using 1 worker
+
+(node:30173) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Native fetch PATCH http://127.0.0.1:61212/api/v1/eval/samples/edit-16 409
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:61212/api/v1/eval/samples/edit-16","method":"PATCH","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:61212/api/v1/eval/samples/edit-16","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  1 e2e/16-web-eval-release-concurrency.spec.ts:144:1 › 单项修改遇到版本冲突时保留编辑内容，回读后可重新编辑 (1.4s)
+
+  1 passed (1.8s)
+Temporary services stopped. Database and bucket cleanup verified.
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-0b6c52c50b5b4414b448b20dfbe78a94 candidate-s8-0b6c52c50b5b4414b448b20dfbe78a94; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+Isolated bwd_web_ee776dd6010443aa8394a52e88224e16 / bwd-web-4d9664bfb6d34e0a9dc423435c568159 / {'API': 61343, 'WEB': 61344}
+  ➜  Local:   http://127.0.0.1:61344/
+
+Running 1 test using 1 worker
+
+(node:32962) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Native fetch PATCH http://127.0.0.1:61344/api/v1/eval/samples/edit-16 409
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:61344/api/v1/eval/samples/edit-16","method":"PATCH","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:61344/api/v1/eval/samples/edit-16","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  1 e2e/16-web-eval-release-concurrency.spec.ts:144:1 › 单项修改遇到版本冲突时保留编辑内容，回读后可重新编辑 (1.4s)
+
+  1 passed (1.8s)
+Temporary services stopped. Database and bucket cleanup verified.

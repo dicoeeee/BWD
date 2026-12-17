@@ -1,0 +1,8 @@
+Baseline 6400fab feat(tasks/15): build Web Menu 3 multi-skill workbench, diff review, registry, and audit sampling
+git diff --exit-code HEAD -- contracts/db backend/src/bwd/kernel/models backend/alembic backend/src/bwd/ports/platform_a.py
+No changes to database schema, ORM models, Alembic or PlatformAPort, including untracked files.
+git diff --check HEAD -- backend contracts tasks web passed
+Added routes {('/api/v1/eval/datasets', 'get')}
+BatchManifest {'anyOf': [{'$ref': '#/components/schemas/GateReport'}, {'type': 'null'}]}
+BatchDetail {'anyOf': [{'$ref': '#/components/schemas/GateReport'}, {'type': 'null'}]}
+TagSlice ['pairs', 'baseline', 'candidate', 'dimension', 'value', 'baseline_mean_sec', 'candidate_mean_sec']

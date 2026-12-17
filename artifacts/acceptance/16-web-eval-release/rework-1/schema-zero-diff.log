@@ -1,0 +1,4 @@
+main@6400fab
+git diff --exit-code HEAD -- contracts/db backend/src/bwd/kernel/models backend/alembic backend/src/bwd/ports/platform_a.py
+No schema, ORM, migration or PlatformAPort changes including untracked files.
+OpenAPI checked: POST samples?create_only, PATCH expected_sample_version, expected_status and append_tags, rollback expected_snapshot_id. Preconditions do not appear on frozen sample versions.

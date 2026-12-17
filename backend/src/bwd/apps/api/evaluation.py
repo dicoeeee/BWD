@@ -15,6 +15,7 @@ from bwd.domains.evaluation.facade import (
     Finding,
     FindingReview,
     PreviewRequest,
+    PreviewResponse,
 )
 from bwd.domains.evaluation.facade import (
     BatchSubmit as CheckedBatch,
@@ -37,7 +38,6 @@ from bwd.ports.eval_service import (
     EvalTriggerResponse,
     SampleReproResult,
     SampleTagQueryRequest,
-    SampleTagQueryResponse,
     SampleWriteScope,
 )
 
@@ -105,8 +105,8 @@ def eval_routes(settings: Settings) -> APIRouter:
         return evaluation.service.get_sample_heatmap()
 
     @api.post("/samples/query")
-    def preview_samples(body: PreviewRequest) -> SampleTagQueryResponse:
-        return evaluation.preview(body)
+    def preview_samples(body: PreviewRequest) -> PreviewResponse:
+        return evaluation.preview_plan(body)
 
     def sample_actor(request: Request, source: str | None) -> SampleWriteScope:
         caller = auth.resolve_caller(request.headers)
@@ -119,9 +119,11 @@ def eval_routes(settings: Settings) -> APIRouter:
         )
 
     @api.post("/samples")
-    def upsert_sample(body: EvalSampleUpsertRequest, request: Request) -> EvalSampleVersionRecord:
+    def upsert_sample(
+        body: EvalSampleUpsertRequest, request: Request, create_only: bool = False
+    ) -> EvalSampleVersionRecord:
         return evaluation.service.upsert_sample(
-            body, actor=sample_actor(request, body.source_task_id)
+            body, actor=sample_actor(request, body.source_task_id), create_only=create_only
         )
 
     @api.patch("/samples/{sample_id}")
@@ -135,6 +137,10 @@ def eval_routes(settings: Settings) -> APIRouter:
     @api.post("/samples/{sample_id}/verify-repro", dependencies=[Depends(reviewer)])
     def verify_repro(sample_id: str, body: VerifyRepro) -> SampleReproResult:
         return evaluation.service.verify_sample_repro(sample_id, body.sample_version)
+
+    @api.get("/datasets")
+    def list_datasets() -> list[DatasetReleaseRecord]:
+        return evaluation.service.list_dataset_releases()
 
     @api.post("/datasets/freeze", dependencies=[Depends(reviewer)])
     def freeze_dataset(body: DatasetFreezeRequest) -> DatasetReleaseRecord:

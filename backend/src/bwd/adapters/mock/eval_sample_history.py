@@ -72,14 +72,24 @@ def patch(
     who = _authorized(actor, owner)
     if owner is None or previous is None:
         raise NotFoundError("Unknown sample")
+    if (
+        changes.expected_sample_version is not None
+        and changes.expected_sample_version != owner.current_version
+    ) or (changes.expected_status is not None and changes.expected_status != owner.status):
+        raise ConflictError("Sample version or status changed. Reload before editing.")
     source = source_task_id(session, owner)
-    if changes.model_fields_set == {"status"} and changes.status in _INACTIVE:
+    updates = changes.model_dump(
+        mode="json", exclude_unset=True, exclude={"expected_sample_version", "expected_status"}
+    )
+    if updates.keys() == {"status"} and changes.status in _INACTIVE:
         return _set_status(owner, previous, changes.status, source)
 
     payload = eval_samples.record(previous, owner.status).model_dump(
         mode="json", exclude={"content_sha256", "sample_version", "status"}
     )
-    updates = changes.model_dump(mode="json", exclude_unset=True)
+    # Merge only after locking and authorizing the current immutable head.
+    if added := updates.pop("append_tags", None):
+        updates["custom_tags"] = list(dict.fromkeys([*payload["custom_tags"], *added]))
     for name in ("expected_disposition", "expected_route"):
         if name in updates and "scoring_spec_json" not in updates:
             payload["scoring_spec_json"][name] = updates[name]
@@ -120,6 +130,8 @@ def upsert(
     storage: ObjectStoragePort,
     fixtures: Path,
     actor: SampleWriteScope | None,
+    *,
+    create_only: bool,
 ) -> EvalSampleVersionRecord:
     owner, previous = _locked_head(session, request.sample_id)
     who = _authorized(actor, owner)
@@ -130,6 +142,10 @@ def upsert(
         request.is_must_pass
         and (owner is not None or request.status != EvalSampleStatus.DRAFT_UNVERIFIED),
     )
+    if create_only and owner is not None:
+        raise ConflictError(
+            "Sample ID already exists. Choose another ID or edit the latest version."
+        )
     source = source_task_id(session, owner) if owner else None
     return _write(
         session,

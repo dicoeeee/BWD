@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
 import { init, use, type EChartsCoreOption } from "echarts/core";
-import { BarChart } from "echarts/charts";
-import { GridComponent, TooltipComponent } from "echarts/components";
+import { BarChart, HeatmapChart, LineChart } from "echarts/charts";
+import { GridComponent, TooltipComponent, VisualMapComponent } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 import { useWorkspace } from "@/lib/scope";
 
-use([GridComponent, TooltipComponent, BarChart, CanvasRenderer]);
+use([GridComponent, TooltipComponent, VisualMapComponent, HeatmapChart, LineChart, BarChart, CanvasRenderer]);
 
 export function EChartBox({ label, options, height }: {
   label: string;

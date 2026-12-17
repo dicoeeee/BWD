@@ -30,7 +30,7 @@ from ._internal import archive, attempts, batches, findings, reconcile
 from ._internal.findings import Finding, FindingReview
 from ._internal.manifests import BatchDetail, BatchInput, BatchManifest, BatchSubmit, PreviewRequest
 from ._internal.output_spec_validator import check_output_spec
-from ._internal.selection import select_samples
+from ._internal.selection import PreviewResponse, preview
 from ._internal.tiered import Fence, sample_ref
 
 __all__ = [
@@ -44,6 +44,7 @@ __all__ = [
     "skill_sample_eligibility",
     "skill_sample_pool",
     "PreviewRequest",
+    "PreviewResponse",
     "Finding",
     "FindingReview",
 ]
@@ -71,12 +72,18 @@ class Evaluation:
                 raise ForbiddenError("Source task is outside caller grants")
 
     def preview(self, request: PreviewRequest) -> SampleTagQueryResponse:
+        """Preserve the original service workload for domain callers."""
+        plan = self.preview_plan(request)
+        return SampleTagQueryResponse(
+            **{k: getattr(plan, k) for k in SampleTagQueryResponse.model_fields}
+        )
+
+    def preview_plan(self, request: PreviewRequest) -> PreviewResponse:
         with self._sessions() as db:
             db.connection(execution_options={"isolation_level": "REPEATABLE READ"})
-            result, _, _ = select_samples(
+            return preview(
                 self.service, request, self._cross_tag, Fence.load(db, request.skill_id)
             )
-        return result
 
     def create_batch(
         self, request: BatchSubmit, *, admit: Callable[[Session], None] | None = None

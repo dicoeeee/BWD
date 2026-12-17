@@ -1,0 +1,692 @@
+pnpm --dir web install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 298ms using pnpm v10.33.0
+pnpm --dir web typecheck
+
+> bwd-web@0.1.0 typecheck /Users/zhujiayi/personal/01_program/02_innersource/BWD/web
+> tsc --noEmit
+
+pnpm --dir web build
+
+> bwd-web@0.1.0 build /Users/zhujiayi/personal/01_program/02_innersource/BWD/web
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 4207 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                              0.41 kB │ gzip:   0.28 kB
+dist/assets/GitDiffPanel-CGUpAnfA.css       21.73 kB │ gzip:   3.39 kB
+dist/assets/index-YZhF4QaD.css              38.94 kB │ gzip:   7.85 kB
+dist/assets/triangle-alert-By3quZXd.js       0.44 kB │ gzip:   0.32 kB
+dist/assets/refresh-cw-kDFwiTms.js           0.77 kB │ gzip:   0.38 kB
+dist/assets/clipboard-check-KtwDdP8T.js      0.84 kB │ gzip:   0.44 kB
+dist/assets/network-BrCR2_wv.js              1.01 kB │ gzip:   0.46 kB
+dist/assets/diff-D97Zzqfu.js                 2.57 kB │ gzip:   0.70 kB
+dist/assets/json-Cp-IABpG.js                 2.82 kB │ gzip:   0.78 kB
+dist/assets/tslib.es6-DpHknlr7.js            3.02 kB │ gzip:   1.48 kB
+dist/assets/xml-sdJ4AIDG.js                  5.38 kB │ gzip:   1.21 kB
+dist/assets/yaml-Buea-lGh.js                10.51 kB │ gzip:   2.27 kB
+dist/assets/index-DR-x_x21.js               18.49 kB │ gzip:   6.24 kB
+dist/assets/java-CylS5w8V.js                27.22 kB │ gzip:   4.26 kB
+dist/assets/shellscript-Yzrsuije.js         41.48 kB │ gzip:   6.09 kB
+dist/assets/Workbench-BvoXqTy5.js           52.04 kB │ gzip:  16.63 kB
+dist/assets/markdown-Cvjx9yec.js            59.34 kB │ gzip:   5.64 kB
+dist/assets/Evaluation-DO27zLFm.js          63.79 kB │ gzip:  20.66 kB
+dist/assets/python-B6aJPvgy.js              69.95 kB │ gzip:   9.13 kB
+dist/assets/c-BIGW1oBm.js                   72.11 kB │ gzip:  10.51 kB
+dist/assets/MarkdownViewer-BzbzsJRw.js     150.09 kB │ gzip:  45.40 kB
+dist/assets/index-eHEPYPx7.js              391.31 kB │ gzip: 121.42 kB
+dist/assets/EChartBox-CdggUHJk.js          564.41 kB │ gzip: 191.88 kB
+dist/assets/cpp-XzwM6NB3.js                660.90 kB │ gzip:  54.42 kB
+dist/assets/GitDiffPanel-DDvZ9gAv.js     1,300.31 kB │ gzip: 398.86 kB
+dist/assets/Knowledge-rAK4KEPg.js        1,482.10 kB │ gzip: 433.25 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.95s
+/Applications/Xcode.app/Contents/Developer/usr/bin/make web-e2e
+cd backend && PYTHONPATH=tests:../scripts uv run --locked python -u ../web/e2e/verify.py
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-e93929141b6c403882c22696f8274295 candidate-s8-e93929141b6c403882c22696f8274295; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+Isolated bwd_web_10f53e59793843c3888d037d80bf2dc8 / bwd-web-2fcb5847fc424fad937bfb298142b93a / {'API': 56836, 'WEB': 56837}
+  ➜  Local:   http://127.0.0.1:56837/
+
+Running 3 tests using 1 worker
+
+(node:2894) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Native fetch POST http://127.0.0.1:56837/api/v1/eval/batches 409
+Rejected before freeze 52e6873a-da7c-4e03-a206-dbb4a59b6794 [ 2, 21, 31, 62, 21.4, 4, 386, 'heuristic_from_avg' ] → [ 2, 20, 30, 60, 21.133333333333333, 4, 381, 'heuristic_from_avg' ] removed demo-tier-alpha-product added none
+control bounds · violations=0
+Batch 7eb63fbc-1f7b-49e9-9c07-dafec4f4eb15 PASS 2880 ms 30 60 21.133333333333333 heuristic_from_avg {
+  generic: { required: 2, passed: 2 },
+  scoped: { required: 20, passed: 20 },
+  entry_pass_counts: { local_compile: 15, local_log_download: 15 },
+  not_applicable: [ 'mr_pipeline', 'version_pipeline' ]
+}
+Confirmed and matched both arms 7eb63fbc-1f7b-49e9-9c07-dafec4f4eb15 60
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:56837/api/v1/eval/batches","method":"POST","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:56837/api/v1/eval/batches","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  1 e2e/16-web-eval-release-plan.spec.ts:24:35 › 提交前 P0 减少，409 后核对新计划再提交 (4.5s)
+Native fetch POST http://127.0.0.1:56837/api/v1/eval/batches 409
+Rejected before freeze 44fbe24f-2fd1-48f5-92aa-0d4579f69f34 [ 2, 20, 30, 60, 20.733333333333334, 4, 374, 'heuristic_from_avg' ] → [ 2, 20, 30, 60, 20.733333333333334, 4, 374, 'heuristic_from_avg' ] removed demo-eval-012 added demo-eval-045
+control bounds · violations=0
+Batch 28b8dcc3-9836-410f-baf1-aaf4335811f6 PASS 2612 ms 30 60 20.733333333333334 heuristic_from_avg {
+  generic: { required: 2, passed: 2 },
+  scoped: { required: 20, passed: 20 },
+  entry_pass_counts: { local_compile: 16, local_log_download: 14 },
+  not_applicable: [ 'mr_pipeline', 'version_pipeline' ]
+}
+Confirmed and matched both arms 28b8dcc3-9836-410f-baf1-aaf4335811f6 60
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:56837/api/v1/eval/batches","method":"POST","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:56837/api/v1/eval/batches","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  2 e2e/16-web-eval-release-plan.spec.ts:24:35 › 提交前 P0 等时换题，409 后核对新计划再提交 (4.6s)
+Batch 7ab58f13-4433-41b3-a66d-c789ed14175a PASS 2735 ms 31 62 21.4 heuristic_from_avg {
+  generic: { required: 2, passed: 2 },
+  scoped: { required: 21, passed: 21 },
+  entry_pass_counts: { local_compile: 16, local_log_download: 15 },
+  not_applicable: [ 'mr_pipeline', 'version_pipeline' ]
+}
+Replayed frozen batch 7ab58f13-4433-41b3-a66d-c789ed14175a 62 identical UUIDs
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  3 e2e/16-web-eval-release-plan.spec.ts:87:1 › 冻结后 P0 改变，原请求重试使用存档计划与原运行 UUID (4.2s)
+
+  3 passed (13.8s)
+Temporary services stopped. Database and bucket cleanup verified.
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-d73f0fdffe284f32b5fb726ce875a795 candidate-s8-d73f0fdffe284f32b5fb726ce875a795; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+Isolated bwd_web_b0b966c5bb0649a29077e34bd617cd71 / bwd-web-ef23673a675948cea462b9e702af4b52 / {'API': 57290, 'WEB': 57291}
+  ➜  Local:   http://127.0.0.1:57291/
+
+Running 7 tests using 1 worker
+
+(node:6190) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Native fetch POST http://127.0.0.1:57291/api/v1/releases 409
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:57291/api/v1/releases","method":"POST","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:57291/api/v1/releases","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  1 e2e/16-web-eval-release-concurrency.spec.ts:27:1 › 默认报告遇到新 PASS 和发布 409，继续显示原批次及其拒绝原因 (5.0s)
+Release rel-d6cf5e3c055b4936b1d4fec08a6bf25a ci-self-healing-local demo-gate-11b completed
+Release kb_emergency_disable 200 kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8 → kb-13baf23d09411c0263bd895845a32d5ba780d2edf408d191ba58436620f7eec9
+Release kb_emergency_disable 200 kb-13baf23d09411c0263bd895845a32d5ba780d2edf408d191ba58436620f7eec9 → kb-0f3e6e91a24641a20c3a875ae64e3713423a1f52c8248bb712ee1131a0e18968
+Native fetch POST http://127.0.0.1:57291/api/v1/releases/rel-d6cf5e3c055b4936b1d4fec08a6bf25a/rollback 409
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:57291/api/v1/releases/rel-d6cf5e3c055b4936b1d4fec08a6bf25a/rollback","method":"POST","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:57291/api/v1/releases/rel-d6cf5e3c055b4936b1d4fec08a6bf25a/rollback","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  2 e2e/16-web-eval-release-concurrency.spec.ts:78:1 › 仅回滚 Skill 时 KB 被推进，拒绝旧确认并按新快照重新确认 (5.8s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  3 e2e/16-web-eval-release-concurrency.spec.ts:111:1 › 仅追加标签与并发替换合并，不复活已删除的标签 (1.0s)
+Native fetch POST http://127.0.0.1:57291/api/v1/eval/samples?create_only=true 409
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:57291/api/v1/eval/samples?create_only=true","method":"POST","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:57291/api/v1/eval/samples?create_only=true","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  4 e2e/16-web-eval-release-concurrency.spec.ts:126:1 › 同名 P0 抢先创建，409 后保留草稿，换 ID 可保存 (1.1s)
+Native fetch PATCH http://127.0.0.1:57291/api/v1/eval/samples/edit-16 409
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:57291/api/v1/eval/samples/edit-16","method":"PATCH","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:57291/api/v1/eval/samples/edit-16","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  5 e2e/16-web-eval-release-concurrency.spec.ts:144:1 › 单项修改遇到版本冲突时保留编辑内容，回读后可重新编辑 (1.2s)
+Native fetch PATCH http://127.0.0.1:57291/api/v1/eval/samples/mixed-16 409
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:57291/api/v1/eval/samples/mixed-16","method":"PATCH","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:57291/api/v1/eval/samples/mixed-16","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  6 e2e/16-web-eval-release-concurrency.spec.ts:181:1 › 批量改难度和追加标签遇到版本冲突，整项保留，重审后合并 (1.1s)
+Native fetch PATCH http://127.0.0.1:57291/api/v1/eval/samples/partial-a 409
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:57291/api/v1/eval/samples/partial-a","method":"PATCH","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:57291/api/v1/eval/samples/partial-a","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  7 e2e/16-web-eval-release-concurrency.spec.ts:210:1 › 同版本状态变化，排除冲突后刷新列表清除旧告警 (1.1s)
+
+  7 passed (16.9s)
+Temporary services stopped. Database and bucket cleanup verified.
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-41607d58ad1a4c0d947616dafa2262d7 candidate-s8-41607d58ad1a4c0d947616dafa2262d7; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+Isolated bwd_web_e2733060784e4cfaace315c9cd410fdc / bwd-web-ff8535daf4c1482eb0368bcfccb25252 / {'API': 57853, 'WEB': 57854}
+  ➜  Local:   http://127.0.0.1:57854/
+
+Running 12 tests using 1 worker
+
+(node:10248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   1 e2e/16-web-eval-release.spec.ts:9:1 › 冻结报告 · 两档 P0、入口、五态回放、策略迁移及嵌入模式 (2.4s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   2 e2e/16-web-eval-release.spec.ts:41:1 › 产品作者仅可编辑授权专属非 P0，热力图切换主题，真实空筛选 (1.3s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   3 e2e/16-web-eval-release.spec.ts:82:1 › 批量修改只更新选中样本，复现失败后冻结不纳入 (1.4s)
+Batch 5e63bee0-b6f4-47a3-88e1-22e98e6e2b73 PASS 805 ms 5 10 1.5333333333333334 heuristic_from_avg {
+  generic: { required: 0, passed: 0 },
+  scoped: { required: 0, passed: 0 },
+  entry_pass_counts: { local_compile: 2, local_log_download: 3 },
+  not_applicable: [ 'mr_pipeline', 'version_pipeline' ]
+}
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   4 e2e/16-web-eval-release.spec.ts:117:1 › 配对预览与提交一致，非标准 PASS 不能发布 (2.2s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   5 e2e/16-web-eval-release.spec.ts:125:1 › 套件缺失阻止标准发布并禁用新建标准批次 (1.1s)
+Native fetch POST http://127.0.0.1:57854/api/v1/releases 409
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:57854/api/v1/releases","method":"POST","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:57854/api/v1/releases","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓   6 e2e/16-web-eval-release.spec.ts:142:1 › 新 P0 使 PASS 过期，锁内 409 重新读取资格并在恢复后解禁 (2.8s)
+Batch f64e8384-4065-4d02-80d3-797b4c1baff4 PENDING_REVIEW 2582 ms 29 58 20.666666666666668 heuristic_from_avg {
+  generic: { required: 2, passed: 2 },
+  scoped: { required: 21, passed: 21 },
+  entry_pass_counts: { local_compile: 14, local_log_download: 13 },
+  not_applicable: [ 'mr_pipeline', 'version_pipeline' ]
+}
+Pending findings [
+  {
+    status: 'PENDING_REVIEW',
+    code: 'RULE_TRIGGERED',
+    ref: '339efbbc-9cd7-45fc-83f1-c58dc9f02f28'
+  },
+  {
+    status: 'PENDING_REVIEW',
+    code: 'RULE_TRIGGERED',
+    ref: '63281dc8-2cc7-4909-8be8-9c272e4700d2'
+  }
+]
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   7 e2e/16-web-eval-release.spec.ts:162:1 › 仅豁免两个候选发现中的一个仍不能发布 (4.0s)
+Top bar {
+  eval_fast_demo_mode: false,
+  platform_a_mode: 'timeout_and_query_fails'
+}
+{"time": "2026-12-16T15:11:36.463316+00:00", "level": "ERROR", "logger": "bwd.domains.release._internal.records", "message": "manual_confirm_paused: Platform A response lost and activation unresolved (activate)", "request_id": "ca741a5efbe045d7b1088061d60a0371", "pid": 10012, "snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8", "release_id": "rel-b01ba0bfec9242409f073907ad525b43"}
+Release rel-b01ba0bfec9242409f073907ad525b43 ci-self-healing-local demo-gate-11b PENDING_MANUAL_CONFIRM
+activate rollback_compensate {
+  snapshot_id: 'kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8',
+  skill_version: 'candidate-demo-11b-local-baseline',
+  enterprise_bundle_sha256: '025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5'
+}
+activate complete_release {
+  snapshot_id: 'kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8',
+  skill_version: 'candidate-s8-142a92a9fa7c4197966eafb6a39518c7',
+  enterprise_bundle_sha256: '1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248'
+}
+control bounds · violations=0
+Manual decision and replay rel-b01ba0bfec9242409f073907ad525b43 rolled_back_manual rollback_compensate
+Top bar { eval_fast_demo_mode: false, platform_a_mode: 'normal' }
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   8 e2e/16-web-eval-release.spec.ts:189:1 › 平台 A 超时 · 从历史 rel-002 处理正向发布，核实原版本并幂等补偿 (4.1s)
+Top bar {
+  eval_fast_demo_mode: false,
+  platform_a_mode: 'timeout_and_query_fails'
+}
+{"time": "2026-12-16T15:11:40.933695+00:00", "level": "ERROR", "logger": "bwd.domains.release._internal.records", "message": "manual_confirm_paused: Platform A response lost and activation unresolved (activate)", "request_id": "c9eeecafcb0d4e10942f46b8467d3765", "pid": 10012, "snapshot_id": "kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8", "release_id": "rel-db931b4fecda4e09ae9418deebba7094"}
+Release rel-db931b4fecda4e09ae9418deebba7094 ci-self-healing-local demo-gate-11b PENDING_MANUAL_CONFIRM
+activate rollback_compensate {
+  snapshot_id: 'kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8',
+  skill_version: 'candidate-demo-11b-local-baseline',
+  enterprise_bundle_sha256: '025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5'
+}
+activate complete_release {
+  snapshot_id: 'kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8',
+  skill_version: 'candidate-s8-142a92a9fa7c4197966eafb6a39518c7',
+  enterprise_bundle_sha256: '1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248'
+}
+Native fetch POST http://127.0.0.1:57854/api/v1/releases/rel-db931b4fecda4e09ae9418deebba7094/manual-confirm 409
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:57854/api/v1/releases/rel-db931b4fecda4e09ae9418deebba7094/manual-confirm","method":"POST","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:57854/api/v1/releases/rel-db931b4fecda4e09ae9418deebba7094/manual-confirm","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓   9 e2e/16-web-eval-release.spec.ts:203:1 › 另一审核人已补偿，旧窗口相反决策 409 后恢复已记录状态 (3.5s)
+Batch 53dcf98f-a10d-40dd-a7d1-16de69447eee PASS 349 ms 31 62 21.4 heuristic_from_avg {
+  generic: { required: 2, passed: 2 },
+  scoped: { required: 21, passed: 21 },
+  entry_pass_counts: { local_compile: 16, local_log_download: 15 },
+  not_applicable: [ 'mr_pipeline', 'version_pipeline' ]
+}
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  10 e2e/16-web-eval-release.spec.ts:229:1 › 浏览器超时复用原批次和请求，真实派发只执行一次 (5.2s)
+control bounds · violations=0
+Batch 26619467-12ab-4fea-a850-ed34b78d704a PASS 3044 ms 31 62 21.4 heuristic_from_avg {
+  generic: { required: 2, passed: 2 },
+  scoped: { required: 21, passed: 21 },
+  entry_pass_counts: { local_compile: 16, local_log_download: 15 },
+  not_applicable: [ 'mr_pipeline', 'version_pipeline' ]
+}
+Release rel-3eae73f8b00d41e7b316f975d53194ec ci-self-healing-local 26619467-12ab-4fea-a850-ed34b78d704a completed
+control bounds · violations=0
+Top bar {
+  eval_fast_demo_mode: false,
+  platform_a_mode: 'timeout_and_query_fails'
+}
+{"time": "2026-12-16T15:11:58.387200+00:00", "level": "ERROR", "logger": "bwd.domains.release._internal.records", "message": "manual_confirm_paused: Platform A response lost and activation unresolved (rollback)", "request_id": "029c051542054732aeaccf2839c6cbf1", "pid": 10012, "snapshot_id": "kb-9c628ca296724bbaeef9580fa9f11225278446a76dd8728bf28878603261e1c1", "release_id": "rel-75671746778a44c9a4cbe2253aa0d613"}
+rollback rollback_compensate {
+  snapshot_id: 'kb-9c628ca296724bbaeef9580fa9f11225278446a76dd8728bf28878603261e1c1',
+  skill_version: 'candidate-s8-142a92a9fa7c4197966eafb6a39518c7',
+  enterprise_bundle_sha256: '1fb5d9af02351268744b9219b27857bbabb1284a4391e617026810593fb4f248'
+}
+rollback complete_release {
+  snapshot_id: 'kb-9c628ca296724bbaeef9580fa9f11225278446a76dd8728bf28878603261e1c1',
+  skill_version: 'candidate-demo-11b-local-baseline',
+  enterprise_bundle_sha256: '025d67ea906c7b1d54cf96ebf77e249fe84aa7088f76df4b4afbf728201dd6b5'
+}
+Manual decision and replay rel-75671746778a44c9a4cbe2253aa0d613 rolled_back_manual rollback_compensate
+Top bar { eval_fast_demo_mode: false, platform_a_mode: 'normal' }
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  11 e2e/16-web-eval-release.spec.ts:252:1 › Skill → 对比评测 → 冻结报告 → 批准发布 → 全局 KB 停用 → 保留 KB 回滚 (13.1s)
+Native fetch PATCH http://127.0.0.1:57854/api/v1/eval/samples/partial-b 404
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:57854/api/v1/eval/samples/partial-b","method":"PATCH","status":404,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:57854/api/v1/eval/samples/partial-b","text":"Failed to load resource: the server responded with a status of 404 (Not Found)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  12 e2e/16-web-eval-release.spec.ts:320:1 › 逐项批量维护 · 真实缺失输入 404 只保留失败项，修正输入后重试 (1.2s)
+
+  12 passed (42.9s)
+Temporary services stopped. Database and bucket cleanup verified.
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-6404a4a8842f7d5742e3c47e36f5cd5f8c3fd3be41afad8f215ecc5ada8536f6, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-0fb7cd8ed1f9450ab8d2ba8e9355c9b6 candidate-s8-0fb7cd8ed1f9450ab8d2ba8e9355c9b6; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+WorkBench Local {'PAT-local-up': [1, 2, 3, 4], 'PAT-local-down': [4, 3, 2, 1]}
+Isolated bwd_web_0168c100cd064ed18a65aaeb1f55951c / bwd-web-b7841effbebe41ef807d8ee7cd8454ba / {'API': 58933, 'WEB': 58934}
+  ➜  Local:   http://127.0.0.1:58934/
+
+Running 56 tests using 1 worker
+
+(node:16676) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+7:12:31 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+  ✓   1 e2e/13-quoted-paths.spec.ts:38:1 › Git C quoting · mixed UTF-8 octets, escaped quotes, backslashes, tabs and deletion (116ms)
+diff --git a/notes.txt b/notes.txt
+index 0478e16..76c9980 100644
+--- a/notes.txt
++++ b/notes.txt
+@@ -1 +1 @@
+-ordinary old
++ordinary new
+diff --git "a/\346\236\204\345\273\272.sh" "b/\346\236\204\345\273\272.sh"
+old mode 100644
+new mode 100755
+diff --git "a/\351\205\215\347\275\256.yaml" "b/\351\205\215\347\275\256.yaml"
+index 81ef828..1cae4fd 100644
+--- "a/\351\205\215\347\275\256.yaml"
++++ "b/\351\205\215\347\275\256.yaml"
+@@ -1 +1 @@
+-service: original
++service: updated
+
+file selector [
+  'alpha-core / notes.txt',
+  'alpha-core / 构建.sh',
+  'alpha-core / 配置.yaml'
+]
+control bounds · violations=0
+control bounds · violations=0
+clipboard verified notes.txt
+clipboard verified 构建.sh
+clipboard verified 配置.yaml
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   2 e2e/13-quoted-paths.spec.ts:97:1 › real Git mixed patch · retain mode-only file, decoded clipboard and YAML highlighting (932ms)
+diff --git a/gradlew a/gradlew
+deleted file mode 120000
+index 633f387..0000000
+--- a/gradlew
++++ /dev/null
+@@ -1 +0,0 @@
+-scripts/gradle-wrapper
+\ No newline at end of file
+diff --git b/gradlew b/gradlew
+new file mode 100755
+index 0000000..3937f6e
+--- /dev/null
++++ b/gradlew
+@@ -0,0 +1,2 @@
++#!/bin/sh
++echo local-wrapper
+
+gradlew options [ 'alpha-core / gradlew' ]
+control bounds · violations=0
+gradlew 单栏 old target and new script visible
+gradlew 分栏 old target and new script visible
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   3 e2e/13-quoted-paths.spec.ts:132:1 › P1-1 · real Git symlink replacement shows both sections under one path (328ms)
+diff --git a/module b/build.sh b/module b/build.sh
+old mode 100644
+new mode 100755
+
+control bounds · violations=0
+mode-only options [ 'alpha-core / module b/build.sh' ] clipboard module b/build.sh
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   4 e2e/13-quoted-paths.spec.ts:160:1 › P1-2 · real Git mode-only path with internal b/ displays and copies exactly (271ms)
+W46 分类待定 rel-002 weekly 6 audit 6
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   5 e2e/13-rework.spec.ts:12:3 › P1-1 · week 46 drilldown 分类待定 (520ms)
+W46 history web-r1 weekly 1 audit 1
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   6 e2e/13-rework.spec.ts:12:3 › P1-1 · week 46 drilldown history (375ms)
+web-plain files [
+  'alpha-utils / notes.txt',
+  'alpha-utils / added.txt',
+  'alpha-utils / gone.txt'
+]
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   7 e2e/13-rework.spec.ts:50:3 › P1-2 · full file boundaries and content web-plain (580ms)
+web-grouped files [
+  'alpha-utils / notes.txt',
+  'alpha-utils / added.txt',
+  'alpha-utils / gone.txt',
+  'alpha-core / notes.txt'
+]
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   8 e2e/13-rework.spec.ts:50:3 › P1-2 · full file boundaries and content web-grouped (1.1s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓   9 e2e/13-rework.spec.ts:74:1 › P1-3 · MR in alpha-core with changes only in alpha-utils (550ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  10 e2e/13-rework.spec.ts:88:1 › P1-4 · date filter stays inside audit workspace (184ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  11 e2e/13-rework.spec.ts:99:1 › P1-4 · concurrent UUID releases preserve KB and deep links (1.8s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  12 e2e/13-web-shell-overview-audit.spec.ts:22:1 › weekly overview and visible Skill selector · theme, navigation and release (2.5s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  13 e2e/13-web-shell-overview-audit.spec.ts:59:1 › Skill, category and release filter · latest visible week and zero denominator (512ms)
+UTC W46 · all outer_success 54 / 82 individual rates [ 0, 0.675, 0 ]
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  14 e2e/13-web-shell-overview-audit.spec.ts:80:1 › all uses the same UTC week, sums counts before division and includes archived history (377ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  15 e2e/13-web-shell-overview-audit.spec.ts:106:1 › server paginated task audit · reset, tagged filters, real empty (338ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  16 e2e/13-web-shell-overview-audit.spec.ts:139:1 › demo-alpha · four layers, round-specific Markdown and human diff (1.9s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  17 e2e/13-web-shell-overview-audit.spec.ts:168:1 › cold browser · local Shiki, same path across repositories, Split/Unified, dark theme (1.6s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  18 e2e/13-web-shell-overview-audit.spec.ts:194:1 › embed overview and audit · query, drawer, scroll continuity and actual attempts (1.1s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  19 e2e/13-web-shell-overview-audit.spec.ts:227:1 › audit switches Skill, version_pipeline without MR, server truncates long report at 16 KiB (276ms)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  20 e2e/13-web-shell-overview-audit.spec.ts:246:1 › aggregate audit and combined server filters (168ms)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  21 e2e/13-web-shell-overview-audit.spec.ts:266:1 › changing caller removes private Skills and invalidates private results (185ms)
+7:12:46 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  22 e2e/13-web-shell-overview-audit.spec.ts:276:1 › live HTTP 403 · server-rendered Audit shows access error, never empty (261ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  23 e2e/13-web-shell-overview-audit.spec.ts:290:1 › mock mode reads on demand and modifies only platform_a_mode (1.0s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  24 e2e/13-web-shell-overview-audit.spec.ts:309:1 › disabled mock switch never probes dev routes or supplies a demo identity (893ms)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  25 e2e/14-web-kb-graph-wiki.spec.ts:13:1 › G6 · stable canonical nodes, parallel declarations, themes and Skill isolation (1.2s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  26 e2e/14-web-kb-graph-wiki.spec.ts:53:1 › Renamed vocabulary, merged original pattern anchor, next hop and embed (2.7s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  27 e2e/14-web-kb-graph-wiki.spec.ts:88:1 › Human search · no budget, server filters, managed items and real empty state (1.4s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  28 e2e/14-web-kb-graph-wiki.spec.ts:123:1 › Git Markdown and filtered Agent preview stay separate across history and edits (3.4s)
+Release kb_cold_start 200 kb-6404a4a8842f7d5742e3c47e36f5cd5f8c3fd3be41afad8f215ecc5ada8536f6 → kb-02caf3ddd393372db4e52414ee69788ee251d2a7253d78120b6b2f614f4f0e88
+control bounds · violations=0
+Release kb_emergency_disable 200 kb-02caf3ddd393372db4e52414ee69788ee251d2a7253d78120b6b2f614f4f0e88 → kb-fd095044e6001b19415033ba8945c9173f414dafc1da5a3d9eea50ac106340c7
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  29 e2e/14-web-kb-graph-wiki.spec.ts:169:1 › Wiki cold start → emergency disable → real release validation (3.7s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  30 e2e/14-web-kb-graph-wiki.spec.ts:195:1 › Alpha · real candidate/wiki conflict, frozen source, read-only comparison and reject (1.9s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  31 e2e/14-web-kb-graph-wiki.spec.ts:217:1 › Beta · approved batch, sequential review and Git receipts, start next product import (3.3s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  32 e2e/14-web-kb-graph-wiki.spec.ts:246:1 › A delayed request for the previous snapshot cannot replace the current graph (569ms)
+control bounds · violations=0
+Native fetch PUT http://127.0.0.1:58934/api/v1/kb/items/bwd-kb-alpha/KNW-0001 409
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:58934/api/v1/kb/items/bwd-kb-alpha/KNW-0001","method":"PUT","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:58934/api/v1/kb/items/bwd-kb-alpha/KNW-0001","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  33 e2e/14-web-kb-graph-wiki.spec.ts:270:1 › Optimistic Git 409 from a competing write preserves draft through refresh (1.8s)
+Native fetch POST http://127.0.0.1:58934/api/v1/kb/graph 404
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:58934/api/v1/kb/graph","method":"POST","status":404,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:58934/api/v1/kb/graph","text":"Failed to load resource: the server responded with a status of 404 (Not Found)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  34 e2e/14-web-kb-graph-wiki.spec.ts:293:1 › Unlinked PAT anchor keeps its ID without implying a visible case (888ms)
+control bounds · violations=0
+Native fetch PUT http://127.0.0.1:58934/api/v1/kb/items/bwd-kb-beta/CASE-0001 409
+Release kb_emergency_disable 200 kb-fd095044e6001b19415033ba8945c9173f414dafc1da5a3d9eea50ac106340c7 → kb-fa887f451e29b642072a5c2c2f0b7a3dd857725594a13af3aa6d1274176d847c
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:58934/api/v1/kb/items/bwd-kb-beta/CASE-0001","method":"PUT","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:58934/api/v1/kb/items/bwd-kb-beta/CASE-0001","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  35 e2e/14-web-kb-rework.spec.ts:14:1 › 409 · default online snapshot changes during refresh, only explicit adoption changes the draft base (3.5s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  36 e2e/14-web-kb-rework.spec.ts:75:1 › Shared Agent preview · one product at a time, global card and editor (1.4s)
+Wiki peer advanced candidate/wiki 69a0d318951adb82ba62ffc05daa31587535a389 before b4b0449f02cd4cba927ceaa5d6de1ce8
+Native fetch POST http://127.0.0.1:58934/api/v1/kb/wiki-migrations/b4b0449f02cd4cba927ceaa5d6de1ce8/decision 409
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:58934/api/v1/kb/wiki-migrations/b4b0449f02cd4cba927ceaa5d6de1ce8/decision","method":"POST","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:58934/api/v1/kb/wiki-migrations/b4b0449f02cd4cba927ceaa5d6de1ce8/decision","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  37 e2e/14-web-kb-rework.spec.ts:115:1 › Wiki 409 · approved but unwritten row offers independent retry with the frozen SHA (2.7s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  38 e2e/14-web-kb-rework.spec.ts:149:1 › Scoped shared pitfall · readable by Alpha does not grant a non-reviewer emergency access (1.2s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+bwd-kb-shared:PIT-0005 Alpha Agent read 200 emergency controls { card: 1, publicOnly: 1, alpha: 1 }
+Release kb_emergency_disable 200 kb-fa887f451e29b642072a5c2c2f0b7a3dd857725594a13af3aa6d1274176d847c → kb-34fa46735d71c5fdb2bf556c439b16ff1f5de2565d432db21d99e90aaac4a986
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  39 e2e/14-web-kb-rework.spec.ts:159:1 › Scoped shared pitfall · empty public preview still permits reviewer disable and release (3.7s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  40 e2e/15-proposal-targets.spec.ts:9:1 › 15 · 多入口 Skill 预检阻断后只能编辑复检或驳回 (1.7s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  41 e2e/15-proposal-targets.spec.ts:29:1 › 15 · KB 热修复标注来源 Skill，按生效快照读取基线并渲染 Diff (2.6s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  42 e2e/15-web-workbench.spec.ts:19:1 › 15 · 模式库 · 分析周、主分类、状态、真实空结果及嵌入 (2.1s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  43 e2e/15-web-workbench.spec.ts:46:1 › 15 · 同为十次的相反趋势、只读汇总、图谱往返 (1.9s)
+control bounds · violations=0
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  44 e2e/15-web-workbench.spec.ts:77:1 › 15 · 冻结证据、条款、Profile 样本期望、Shiki 双主题与队列切换 (3.3s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  45 e2e/15-web-workbench.spec.ts:134:1 › 15 · 周抽检、复用指纹、显式摘要评分和跨 Skill 零已评 (677ms)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  46 e2e/15-web-workbench.spec.ts:166:1 › 15 · 绑定优先级、配置切换、审核身份限制 (1.6s)
+Rejected stale approval [ 'expected_diff_sha256' ] 409
+Rejected stale approval [ 'expected_s8a_receipt_id' ] 409
+S8b request = receipt [
+  'prop-0e336238d184413e8a1b823f05cef928',
+  'prop-262db63902d54615b4b33d527b359dc7'
+]
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  47 e2e/15-web-workbench.spec.ts:195:1 › 15 · 定向修订、编辑重跑、紧急热修复、同 Skill 双建议 S8b (5.4s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  48 e2e/15-web-workbench.spec.ts:275:1 › 15 · 跨 Skill 合并拒绝、忽略和同 Skill 软合并保留源 ID (1.5s)
+control bounds · violations=0
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  49 e2e/15-web-workbench.spec.ts:296:1 › 15 · 注册、更新、启停绑定及归档 (1.9s)
+Native fetch POST http://127.0.0.1:58934/api/v1/workbench/audit-sample/CARD-1811b67463bb4ef3baa87f0c8297ce4e 409
+control bounds · violations=0
+control bounds · violations=0
+Audit same card, changed digest, retry 200
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:58934/api/v1/workbench/audit-sample/CARD-1811b67463bb4ef3baa87f0c8297ce4e","method":"POST","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:58934/api/v1/workbench/audit-sample/CARD-1811b67463bb4ef3baa87f0c8297ce4e","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  50 e2e/15-workbench-conflicts.spec.ts:47:1 › 15 · 409 抽检 · 重新归因后按同一卡刷新并提交新摘要 (2.3s)
+Native fetch POST http://127.0.0.1:58934/api/v1/workbench/proposals/prop-e8c24e30c14841c7842f078fc61519d3/review 409
+control bounds · violations=0
+control bounds · violations=0
+Approval refreshed Diff and receipt, retry 200
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:58934/api/v1/workbench/proposals/prop-e8c24e30c14841c7842f078fc61519d3/review","method":"POST","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:58934/api/v1/workbench/proposals/prop-e8c24e30c14841c7842f078fc61519d3/review","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  51 e2e/15-workbench-conflicts.spec.ts:89:1 › 15 · 409 采纳 · 并发编辑后刷新 Diff，用新回执采纳 (2.9s)
+Native fetch PATCH http://127.0.0.1:58934/api/v1/skills/alpha-core-version/bindings/demo-11b-version-repo 409
+control bounds · violations=0
+control bounds · violations=0
+Binding stale PATCH {
+  repo_id: 'alpha-core-2',
+  expected_updated_at: '2026-12-16T15:12:01.862385Z'
+} retry 200 inactive, both repos resolve to project
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:58934/api/v1/skills/alpha-core-version/bindings/demo-11b-version-repo","method":"PATCH","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:58934/api/v1/skills/alpha-core-version/bindings/demo-11b-version-repo","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  52 e2e/15-workbench-conflicts.spec.ts:116:1 › 15 · 409 绑定 · 并发停用后旧表单只发变更字段，刷新重审保持停用 (802ms)
+Native fetch POST http://127.0.0.1:58934/api/v1/workbench/s8b/verify 409
+control bounds · violations=0
+control bounds · violations=0
+S8b recovered via S8a recheck and reapproval [ 'prop-94999f81fce74ad3966876848cbed019' ] 200
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:58934/api/v1/workbench/s8b/verify","method":"POST","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:58934/api/v1/workbench/s8b/verify","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✓  53 e2e/15-workbench-conflicts.spec.ts:161:1 › 15 · 409 S8b · 基线变化后原 Diff 重跑 S8a，重新采纳再合并 (6.1s)
+  ✓  54 e2e/15-workbench-rework.spec.ts:12:1 › 15 · 409 验收只允许预先声明的 fetch 和唯一匹配的原生日志 (2ms)
+control bounds · violations=0
+Invalid config writes=0, corrected config → proposal pending_review 200
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  55 e2e/15-workbench-rework.spec.ts:38:1 › 15 · P1-1 注册和更新拒绝非法环境配置，修正后可以定向修订 (2.8s)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✓  56 e2e/15-workbench-rework.spec.ts:86:1 › 15 · P1-3 已采纳待合并建议可驳回，终态禁止继续复审 (2.2s)
+
+  56 passed (1.5m)
+Temporary services stopped. Database and bucket cleanup verified.

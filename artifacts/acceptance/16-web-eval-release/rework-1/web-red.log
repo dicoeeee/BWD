@@ -1,0 +1,236 @@
+cd backend && PYTHONPATH=tests:../scripts uv run --locked python -u ../web/e2e/verify.py
+Seed OK: 5 bare repos, 363 collector tasks, 409 rounds, 363 MRs, 5 UTC weeks [48, 62, 77, 80, 96], 8 patterns, 27 original fixture objects plus archived collector evidence; ready KB snapshot kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8, 3 repositories, 49 members {'case': 15, 'knowledge': 16, 'meta_cross_links': 3, 'pitfall': 15}; ds-v1.0: 96 frozen eval samples; S8b s8-5ceeced153014ad08548666d1a674db3 candidate-s8-5ceeced153014ad08548666d1a674db3; demo-gate-09 PENDING_REVIEW; ds-v2.0: 105 samples; demo-gate-11b PASS (54 trials)
+Isolated bwd_web_6ad6f308a22d4ab6a7a075f9672257c5 / bwd-web-360d3d4d9a984140bea54895d5ee6728 / {'API': 58062, 'WEB': 58063}
+  ➜  Local:   http://127.0.0.1:58063/
+
+Running 5 tests using 1 worker
+
+(node:69583) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Native fetch POST http://127.0.0.1:58063/api/v1/releases 409
+control bounds · violations=0
+raw console.error=1 / pageerror=0 / 5xx=0 / overflow=0
+raw HTTP 4xx [{"url":"http://127.0.0.1:58063/api/v1/releases","method":"POST","status":409,"resource":"fetch"}]
+raw console events [{"url":"http://127.0.0.1:58063/api/v1/releases","text":"Failed to load resource: the server responded with a status of 409 (Conflict)","args":0}]
+expected native resource errors=1 / unexpected console.error=0
+  ✘  1 e2e/16-web-eval-release-concurrency.spec.ts:27:1 › 默认报告遇到新 PASS 和发布 409，继续显示原批次及其拒绝原因 (5.0s)
+(node:70093) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Release rel-1488fcedeb794f5291d94bad8cff4405 ci-self-healing-local demo-gate-11b completed
+Release kb_emergency_disable 200 kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8 → kb-c521b14bcd573ec67f551e8075c3e8e3f4521460aab487aa9295dc77c979eba2
+Release kb_emergency_disable 200 kb-c521b14bcd573ec67f551e8075c3e8e3f4521460aab487aa9295dc77c979eba2 → kb-55f11116e574c0a7b466e737ee85c3c72ed6d69416c9bf1dc469aec092357722
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✘  2 e2e/16-web-eval-release-concurrency.spec.ts:78:1 › 仅回滚 Skill 时 KB 被推进，拒绝旧确认并按新快照重新确认 (30.1s)
+(node:71790) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✘  3 e2e/16-web-eval-release-concurrency.spec.ts:111:1 › 仅追加标签与并发替换合并，不复活已删除的标签 (1.1s)
+(node:71812) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✘  4 e2e/16-web-eval-release-concurrency.spec.ts:126:1 › 同名 P0 抢先创建，409 后保留草稿，换 ID 可保存 (30.1s)
+(node:71892) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+control bounds · violations=0
+raw console.error=0 / pageerror=0 / 5xx=0 / overflow=0
+  ✘  5 e2e/16-web-eval-release-concurrency.spec.ts:144:1 › 单项修改遇到版本冲突时保留编辑内容，回读后可重新编辑 (30.1s)
+
+
+  1) e2e/16-web-eval-release-concurrency.spec.ts:27:1 › 默认报告遇到新 PASS 和发布 409，继续显示原批次及其拒绝原因 ─────────
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: getByLabel('评测批次', { exact: true }).locator('option').first()
+    Expected: "peer-pass-16"
+    Error: Not an input element
+
+    Call log:
+      - Expect "toHaveValue" with timeout 5000ms
+      - waiting for getByLabel('评测批次', { exact: true }).locator('option').first()
+
+
+      47 |     await approve(page).click();
+      48 |     expect((await failure).request().postDataJSON().batch_run_id).toBe(id);
+    > 49 |     await expect(batch.locator("option").first()).toHaveValue(newer);
+         |                                                   ^
+      50 |     await expect(batch).toHaveValue(id);
+      51 |     await expect(page.getByRole("alert")).toContainText(key);
+      52 |     await expect(page.locator("p").filter({ hasText: key })).toBeVisible();
+        at /Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/16-web-eval-release-concurrency.spec.ts:49:51
+
+    Error Context: ../.local_runtime/web-p8rwm_eq/results/16-web-eval-release-concur-95ddb--PASS-和发布-409，继续显示原批次及其拒绝原因/error-context.md
+
+  2) e2e/16-web-eval-release-concurrency.spec.ts:78:1 › 仅回滚 Skill 时 KB 被推进，拒绝旧确认并按新快照重新确认 ──────────
+
+    Test timeout of 30000ms exceeded.
+
+    AssertionError: Expected values to be strictly deep-equal:
+    + actual - expected
+
+    + []
+    - [
+    -   {
+    -     method: 'POST',
+    -     resource: 'fetch',
+    -     status: 409,
+    -     url: 'http://127.0.0.1:58063/api/v1/releases/rel-1488fcedeb794f5291d94bad8cff4405/rollback'
+    -   }
+    - ]
+
+
+       at browser-errors.ts:34
+
+      32 |   verify(responses: HttpError[] = [], events: ConsoleError[] = []) {
+      33 |     const expected = this.expected;
+    > 34 |     assert.deepEqual(responses, expected ? [expected] : []);
+         |            ^
+      35 |     assert.deepEqual(events, expected ? [{
+      36 |       url: expected.url, args: 0,
+      37 |       text: "Failed to load resource: the server responded with a status of " + statuses[expected.status],
+        at BrowserErrors.verify (/Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/browser-errors.ts:34:12)
+        at Object.page (/Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/runtime.ts:54:11)
+
+    Error: page.waitForResponse: Test timeout of 30000ms exceeded.
+
+       at runtime.ts:12
+
+      10 | export async function nativeError(page: Page, method: "PUT" | "POST" | "PATCH", path: string, status: 404 | 409) {
+      11 |   const url = errors.get(page)!.declare(method, path, status);
+    > 12 |   const response = await page.waitForResponse(r =>
+         |                               ^
+      13 |     r.url() === url && r.request().method() === method && r.status() === status);
+      14 |   expect(response.request().resourceType()).toBe("fetch");
+      15 |   console.log("Native fetch", method, url, status);
+        at nativeError (/Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/runtime.ts:12:31)
+        at /Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/16-web-eval-release-concurrency.spec.ts:91:20
+
+    Error Context: ../.local_runtime/web-p8rwm_eq/results/16-web-eval-release-concur-97e75-ill-时-KB-被推进，拒绝旧确认并按新快照重新确认/error-context.md
+
+  3) e2e/16-web-eval-release-concurrency.spec.ts:111:1 › 仅追加标签与并发替换合并，不复活已删除的标签 ────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 2
+
+      Array [
+    +   "smoke",
+    +   "newtag",
+        "other-reviewer",
+    -   "newtag",
+      ]
+
+      120 |   await button(page, "确认批量变更").click();
+      121 |   await expect(page.getByRole("status")).toContainText("已保存 1 项");
+    > 122 |   expect((await (await saved).json()).custom_tags).toEqual(["other-reviewer", "newtag"]);
+          |                                                    ^
+      123 |   await expect(page.getByRole("row").filter({ hasText: id })).toContainText("other-reviewer · newtag");
+      124 | });
+      125 |
+        at /Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/16-web-eval-release-concurrency.spec.ts:122:52
+
+    Error Context: ../.local_runtime/web-p8rwm_eq/results/16-web-eval-release-concurrency-仅追加标签与并发替换合并，不复活已删除的标签/error-context.md
+
+  4) e2e/16-web-eval-release-concurrency.spec.ts:126:1 › 同名 P0 抢先创建，409 后保留草稿，换 ID 可保存 ─────────────
+
+    Test timeout of 30000ms exceeded.
+
+    AssertionError: Expected values to be strictly deep-equal:
+    + actual - expected
+
+    + []
+    - [
+    -   {
+    -     method: 'POST',
+    -     resource: 'fetch',
+    -     status: 409,
+    -     url: 'http://127.0.0.1:58063/api/v1/eval/samples?create_only=true'
+    -   }
+    - ]
+
+
+       at browser-errors.ts:34
+
+      32 |   verify(responses: HttpError[] = [], events: ConsoleError[] = []) {
+      33 |     const expected = this.expected;
+    > 34 |     assert.deepEqual(responses, expected ? [expected] : []);
+         |            ^
+      35 |     assert.deepEqual(events, expected ? [{
+      36 |       url: expected.url, args: 0,
+      37 |       text: "Failed to load resource: the server responded with a status of " + statuses[expected.status],
+        at BrowserErrors.verify (/Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/browser-errors.ts:34:12)
+        at Object.page (/Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/runtime.ts:54:11)
+
+    Error: page.waitForResponse: Test timeout of 30000ms exceeded.
+
+       at runtime.ts:12
+
+      10 | export async function nativeError(page: Page, method: "PUT" | "POST" | "PATCH", path: string, status: 404 | 409) {
+      11 |   const url = errors.get(page)!.declare(method, path, status);
+    > 12 |   const response = await page.waitForResponse(r =>
+         |                               ^
+      13 |     r.url() === url && r.request().method() === method && r.status() === status);
+      14 |   expect(response.request().resourceType()).toBe("fetch");
+      15 |   console.log("Native fetch", method, url, status);
+        at nativeError (/Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/runtime.ts:12:31)
+        at /Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/16-web-eval-release-concurrency.spec.ts:133:19
+
+    Error Context: ../.local_runtime/web-p8rwm_eq/results/16-web-eval-release-concur-e7afc--P0-抢先创建，409-后保留草稿，换-ID-可保存/error-context.md
+
+  5) e2e/16-web-eval-release-concurrency.spec.ts:144:1 › 单项修改遇到版本冲突时保留编辑内容，回读后可重新编辑 ────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    AssertionError: Expected values to be strictly deep-equal:
+    + actual - expected
+
+    + []
+    - [
+    -   {
+    -     method: 'PATCH',
+    -     resource: 'fetch',
+    -     status: 409,
+    -     url: 'http://127.0.0.1:58063/api/v1/eval/samples/edit-16'
+    -   }
+    - ]
+
+
+       at browser-errors.ts:34
+
+      32 |   verify(responses: HttpError[] = [], events: ConsoleError[] = []) {
+      33 |     const expected = this.expected;
+    > 34 |     assert.deepEqual(responses, expected ? [expected] : []);
+         |            ^
+      35 |     assert.deepEqual(events, expected ? [{
+      36 |       url: expected.url, args: 0,
+      37 |       text: "Failed to load resource: the server responded with a status of " + statuses[expected.status],
+        at BrowserErrors.verify (/Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/browser-errors.ts:34:12)
+        at Object.page (/Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/runtime.ts:54:11)
+
+    Error: page.waitForResponse: Test timeout of 30000ms exceeded.
+
+       at runtime.ts:12
+
+      10 | export async function nativeError(page: Page, method: "PUT" | "POST" | "PATCH", path: string, status: 404 | 409) {
+      11 |   const url = errors.get(page)!.declare(method, path, status);
+    > 12 |   const response = await page.waitForResponse(r =>
+         |                               ^
+      13 |     r.url() === url && r.request().method() === method && r.status() === status);
+      14 |   expect(response.request().resourceType()).toBe("fetch");
+      15 |   console.log("Native fetch", method, url, status);
+        at nativeError (/Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/runtime.ts:12:31)
+        at /Users/zhujiayi/personal/01_program/02_innersource/BWD/web/e2e/16-web-eval-release-concurrency.spec.ts:153:19
+
+    Error Context: ../.local_runtime/web-p8rwm_eq/results/16-web-eval-release-concurrency-单项修改遇到版本冲突时保留编辑内容，回读后可重新编辑/error-context.md
+
+  5 failed
+    e2e/16-web-eval-release-concurrency.spec.ts:27:1 › 默认报告遇到新 PASS 和发布 409，继续显示原批次及其拒绝原因 ──────────
+    e2e/16-web-eval-release-concurrency.spec.ts:78:1 › 仅回滚 Skill 时 KB 被推进，拒绝旧确认并按新快照重新确认 ───────────
+    e2e/16-web-eval-release-concurrency.spec.ts:111:1 › 仅追加标签与并发替换合并，不复活已删除的标签 ─────────────────────
+    e2e/16-web-eval-release-concurrency.spec.ts:126:1 › 同名 P0 抢先创建，409 后保留草稿，换 ID 可保存 ──────────────
+    e2e/16-web-eval-release-concurrency.spec.ts:144:1 › 单项修改遇到版本冲突时保留编辑内容，回读后可重新编辑 ─────────────────
+Temporary services stopped. Database and bucket cleanup verified.
+make: *** [web-e2e] Error 1

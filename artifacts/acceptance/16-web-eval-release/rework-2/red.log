@@ -1,0 +1,499 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_preview_plan.py
+FFFFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+_____________ test_stale_plan_has_no_manifest_or_dispatch[remove] ______________
+
+setup = (<bwd.domains.evaluation.facade.Evaluation object at 0x10bc5b710>, <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10bc5ad80>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10bc6c1a0>
+change = 'remove'
+
+    @pytest.mark.parametrize("change", ["remove", "swap", "same-members", "tier", "empty"])
+    def test_stale_plan_has_no_manifest_or_dispatch(setup, monkeypatch, change):
+        domain, service = setup
+        first, second, target = [uuid4().hex for _ in range(3)]
+        sample(service, first, is_must_pass=True)
+        options = {"product_id": "shared", "sample_tier": "generic"} if change == "tier" else {}
+        sample(service, second, is_must_pass=True, **options)
+        sample(service, target)
+        rules = [{"filters": {"sample_id": target}}]
+        if change == "same-members":
+            rules = [{"repeats": 1}]
+        if change == "empty":
+            rules = [{"filters": {"language": "cpp"}}]
+        req = submission(service, [first, second, target], rules=rules)
+        status(service, second, False)
+        original = preview(domain, req)
+>       assert original.plan_sha256 == preview(domain, req).plan_sha256
+               ^^^^^^^^^^^^^^^^^^^^
+
+tests/evaluation/test_preview_plan.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PreviewResponse(deduped_samples=(SelectedSample(sample_tier=<SampleTier.PRODUCT: 'product'>, sample_grade=<SampleGrade...mationBasis.HEURISTIC_FROM_AVG: 'heuristic_from_avg'>, applicable_count=3, required_generic_p0=0, required_scoped_p0=1)
+item = 'plan_sha256'
+
+    def __getattr__(self, item: str) -> Any:
+        private_attributes = object.__getattribute__(self, '__private_attributes__')
+        if item in private_attributes:
+            attribute = private_attributes[item]
+            if hasattr(attribute, '__get__'):
+                return attribute.__get__(self, type(self))  # type: ignore
+    
+            try:
+                # Note: self.__pydantic_private__ cannot be None if self.__private_attributes__ has items
+                return self.__pydantic_private__[item]  # type: ignore
+            except KeyError as exc:
+                raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+        else:
+            # `__pydantic_extra__` can fail to be set if the model is not yet fully initialized.
+            # See `BaseModel.__repr_args__` for more details
+            try:
+                pydantic_extra = object.__getattribute__(self, '__pydantic_extra__')
+            except AttributeError:
+                pydantic_extra = None
+    
+            if pydantic_extra and item in pydantic_extra:
+                return pydantic_extra[item]
+            else:
+                if hasattr(self.__class__, item):
+                    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+                else:
+                    # this is the current error
+>                   raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E                   AttributeError: 'PreviewResponse' object has no attribute 'plan_sha256'
+
+.venv/lib/python3.12/site-packages/pydantic/main.py:1110: AttributeError
+______________ test_stale_plan_has_no_manifest_or_dispatch[swap] _______________
+
+setup = (<bwd.domains.evaluation.facade.Evaluation object at 0x10be7d610>, <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10be7d010>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10be7dfd0>
+change = 'swap'
+
+    @pytest.mark.parametrize("change", ["remove", "swap", "same-members", "tier", "empty"])
+    def test_stale_plan_has_no_manifest_or_dispatch(setup, monkeypatch, change):
+        domain, service = setup
+        first, second, target = [uuid4().hex for _ in range(3)]
+        sample(service, first, is_must_pass=True)
+        options = {"product_id": "shared", "sample_tier": "generic"} if change == "tier" else {}
+        sample(service, second, is_must_pass=True, **options)
+        sample(service, target)
+        rules = [{"filters": {"sample_id": target}}]
+        if change == "same-members":
+            rules = [{"repeats": 1}]
+        if change == "empty":
+            rules = [{"filters": {"language": "cpp"}}]
+        req = submission(service, [first, second, target], rules=rules)
+        status(service, second, False)
+        original = preview(domain, req)
+>       assert original.plan_sha256 == preview(domain, req).plan_sha256
+               ^^^^^^^^^^^^^^^^^^^^
+
+tests/evaluation/test_preview_plan.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PreviewResponse(deduped_samples=(SelectedSample(sample_tier=<SampleTier.PRODUCT: 'product'>, sample_grade=<SampleGrade...mationBasis.HEURISTIC_FROM_AVG: 'heuristic_from_avg'>, applicable_count=3, required_generic_p0=0, required_scoped_p0=1)
+item = 'plan_sha256'
+
+    def __getattr__(self, item: str) -> Any:
+        private_attributes = object.__getattribute__(self, '__private_attributes__')
+        if item in private_attributes:
+            attribute = private_attributes[item]
+            if hasattr(attribute, '__get__'):
+                return attribute.__get__(self, type(self))  # type: ignore
+    
+            try:
+                # Note: self.__pydantic_private__ cannot be None if self.__private_attributes__ has items
+                return self.__pydantic_private__[item]  # type: ignore
+            except KeyError as exc:
+                raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+        else:
+            # `__pydantic_extra__` can fail to be set if the model is not yet fully initialized.
+            # See `BaseModel.__repr_args__` for more details
+            try:
+                pydantic_extra = object.__getattribute__(self, '__pydantic_extra__')
+            except AttributeError:
+                pydantic_extra = None
+    
+            if pydantic_extra and item in pydantic_extra:
+                return pydantic_extra[item]
+            else:
+                if hasattr(self.__class__, item):
+                    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+                else:
+                    # this is the current error
+>                   raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E                   AttributeError: 'PreviewResponse' object has no attribute 'plan_sha256'
+
+.venv/lib/python3.12/site-packages/pydantic/main.py:1110: AttributeError
+__________ test_stale_plan_has_no_manifest_or_dispatch[same-members] ___________
+
+setup = (<bwd.domains.evaluation.facade.Evaluation object at 0x10be39670>, <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10be3a3f0>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10be3a4e0>
+change = 'same-members'
+
+    @pytest.mark.parametrize("change", ["remove", "swap", "same-members", "tier", "empty"])
+    def test_stale_plan_has_no_manifest_or_dispatch(setup, monkeypatch, change):
+        domain, service = setup
+        first, second, target = [uuid4().hex for _ in range(3)]
+        sample(service, first, is_must_pass=True)
+        options = {"product_id": "shared", "sample_tier": "generic"} if change == "tier" else {}
+        sample(service, second, is_must_pass=True, **options)
+        sample(service, target)
+        rules = [{"filters": {"sample_id": target}}]
+        if change == "same-members":
+            rules = [{"repeats": 1}]
+        if change == "empty":
+            rules = [{"filters": {"language": "cpp"}}]
+        req = submission(service, [first, second, target], rules=rules)
+        status(service, second, False)
+        original = preview(domain, req)
+>       assert original.plan_sha256 == preview(domain, req).plan_sha256
+               ^^^^^^^^^^^^^^^^^^^^
+
+tests/evaluation/test_preview_plan.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PreviewResponse(deduped_samples=(SelectedSample(sample_tier=<SampleTier.PRODUCT: 'product'>, sample_grade=<SampleGrade...mationBasis.HEURISTIC_FROM_AVG: 'heuristic_from_avg'>, applicable_count=3, required_generic_p0=0, required_scoped_p0=1)
+item = 'plan_sha256'
+
+    def __getattr__(self, item: str) -> Any:
+        private_attributes = object.__getattribute__(self, '__private_attributes__')
+        if item in private_attributes:
+            attribute = private_attributes[item]
+            if hasattr(attribute, '__get__'):
+                return attribute.__get__(self, type(self))  # type: ignore
+    
+            try:
+                # Note: self.__pydantic_private__ cannot be None if self.__private_attributes__ has items
+                return self.__pydantic_private__[item]  # type: ignore
+            except KeyError as exc:
+                raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+        else:
+            # `__pydantic_extra__` can fail to be set if the model is not yet fully initialized.
+            # See `BaseModel.__repr_args__` for more details
+            try:
+                pydantic_extra = object.__getattribute__(self, '__pydantic_extra__')
+            except AttributeError:
+                pydantic_extra = None
+    
+            if pydantic_extra and item in pydantic_extra:
+                return pydantic_extra[item]
+            else:
+                if hasattr(self.__class__, item):
+                    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+                else:
+                    # this is the current error
+>                   raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E                   AttributeError: 'PreviewResponse' object has no attribute 'plan_sha256'
+
+.venv/lib/python3.12/site-packages/pydantic/main.py:1110: AttributeError
+______________ test_stale_plan_has_no_manifest_or_dispatch[tier] _______________
+
+setup = (<bwd.domains.evaluation.facade.Evaluation object at 0x10bf386b0>, <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10bf39fa0>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10bf38f20>
+change = 'tier'
+
+    @pytest.mark.parametrize("change", ["remove", "swap", "same-members", "tier", "empty"])
+    def test_stale_plan_has_no_manifest_or_dispatch(setup, monkeypatch, change):
+        domain, service = setup
+        first, second, target = [uuid4().hex for _ in range(3)]
+        sample(service, first, is_must_pass=True)
+        options = {"product_id": "shared", "sample_tier": "generic"} if change == "tier" else {}
+        sample(service, second, is_must_pass=True, **options)
+        sample(service, target)
+        rules = [{"filters": {"sample_id": target}}]
+        if change == "same-members":
+            rules = [{"repeats": 1}]
+        if change == "empty":
+            rules = [{"filters": {"language": "cpp"}}]
+        req = submission(service, [first, second, target], rules=rules)
+        status(service, second, False)
+        original = preview(domain, req)
+>       assert original.plan_sha256 == preview(domain, req).plan_sha256
+               ^^^^^^^^^^^^^^^^^^^^
+
+tests/evaluation/test_preview_plan.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PreviewResponse(deduped_samples=(SelectedSample(sample_tier=<SampleTier.PRODUCT: 'product'>, sample_grade=<SampleGrade...mationBasis.HEURISTIC_FROM_AVG: 'heuristic_from_avg'>, applicable_count=3, required_generic_p0=0, required_scoped_p0=1)
+item = 'plan_sha256'
+
+    def __getattr__(self, item: str) -> Any:
+        private_attributes = object.__getattribute__(self, '__private_attributes__')
+        if item in private_attributes:
+            attribute = private_attributes[item]
+            if hasattr(attribute, '__get__'):
+                return attribute.__get__(self, type(self))  # type: ignore
+    
+            try:
+                # Note: self.__pydantic_private__ cannot be None if self.__private_attributes__ has items
+                return self.__pydantic_private__[item]  # type: ignore
+            except KeyError as exc:
+                raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+        else:
+            # `__pydantic_extra__` can fail to be set if the model is not yet fully initialized.
+            # See `BaseModel.__repr_args__` for more details
+            try:
+                pydantic_extra = object.__getattribute__(self, '__pydantic_extra__')
+            except AttributeError:
+                pydantic_extra = None
+    
+            if pydantic_extra and item in pydantic_extra:
+                return pydantic_extra[item]
+            else:
+                if hasattr(self.__class__, item):
+                    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+                else:
+                    # this is the current error
+>                   raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E                   AttributeError: 'PreviewResponse' object has no attribute 'plan_sha256'
+
+.venv/lib/python3.12/site-packages/pydantic/main.py:1110: AttributeError
+______________ test_stale_plan_has_no_manifest_or_dispatch[empty] ______________
+
+setup = (<bwd.domains.evaluation.facade.Evaluation object at 0x10c00a060>, <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10c00bc20>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10c0ec350>
+change = 'empty'
+
+    @pytest.mark.parametrize("change", ["remove", "swap", "same-members", "tier", "empty"])
+    def test_stale_plan_has_no_manifest_or_dispatch(setup, monkeypatch, change):
+        domain, service = setup
+        first, second, target = [uuid4().hex for _ in range(3)]
+        sample(service, first, is_must_pass=True)
+        options = {"product_id": "shared", "sample_tier": "generic"} if change == "tier" else {}
+        sample(service, second, is_must_pass=True, **options)
+        sample(service, target)
+        rules = [{"filters": {"sample_id": target}}]
+        if change == "same-members":
+            rules = [{"repeats": 1}]
+        if change == "empty":
+            rules = [{"filters": {"language": "cpp"}}]
+        req = submission(service, [first, second, target], rules=rules)
+        status(service, second, False)
+        original = preview(domain, req)
+>       assert original.plan_sha256 == preview(domain, req).plan_sha256
+               ^^^^^^^^^^^^^^^^^^^^
+
+tests/evaluation/test_preview_plan.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PreviewResponse(deduped_samples=(SelectedSample(sample_tier=<SampleTier.PRODUCT: 'product'>, sample_grade=<SampleGrade...mationBasis.HEURISTIC_FROM_AVG: 'heuristic_from_avg'>, applicable_count=3, required_generic_p0=0, required_scoped_p0=1)
+item = 'plan_sha256'
+
+    def __getattr__(self, item: str) -> Any:
+        private_attributes = object.__getattribute__(self, '__private_attributes__')
+        if item in private_attributes:
+            attribute = private_attributes[item]
+            if hasattr(attribute, '__get__'):
+                return attribute.__get__(self, type(self))  # type: ignore
+    
+            try:
+                # Note: self.__pydantic_private__ cannot be None if self.__private_attributes__ has items
+                return self.__pydantic_private__[item]  # type: ignore
+            except KeyError as exc:
+                raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+        else:
+            # `__pydantic_extra__` can fail to be set if the model is not yet fully initialized.
+            # See `BaseModel.__repr_args__` for more details
+            try:
+                pydantic_extra = object.__getattribute__(self, '__pydantic_extra__')
+            except AttributeError:
+                pydantic_extra = None
+    
+            if pydantic_extra and item in pydantic_extra:
+                return pydantic_extra[item]
+            else:
+                if hasattr(self.__class__, item):
+                    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+                else:
+                    # this is the current error
+>                   raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E                   AttributeError: 'PreviewResponse' object has no attribute 'plan_sha256'
+
+.venv/lib/python3.12/site-packages/pydantic/main.py:1110: AttributeError
+_______________ test_retry_uses_frozen_plan_after_live_p0_change _______________
+
+setup = (<bwd.domains.evaluation.facade.Evaluation object at 0x10c0bad80>, <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10c0ba810>)
+
+    def test_retry_uses_frozen_plan_after_live_p0_change(setup):
+        domain, service = setup
+        key = uuid4().hex
+        sample(service, key, is_must_pass=True)
+        req = submission(service, [key], rules=[{"repeats": 2}])
+>       checked = reviewed(req, preview(domain, req))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/evaluation/test_preview_plan.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/evaluation/test_preview_plan.py:33: in reviewed
+    body.model_dump(mode="json") | {"expected_plan_sha256": plan.plan_sha256}
+                                                            ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PreviewResponse(deduped_samples=(SelectedSample(sample_tier=<SampleTier.PRODUCT: 'product'>, sample_grade=<SampleGrade...mationBasis.HEURISTIC_FROM_AVG: 'heuristic_from_avg'>, applicable_count=1, required_generic_p0=0, required_scoped_p0=1)
+item = 'plan_sha256'
+
+    def __getattr__(self, item: str) -> Any:
+        private_attributes = object.__getattribute__(self, '__private_attributes__')
+        if item in private_attributes:
+            attribute = private_attributes[item]
+            if hasattr(attribute, '__get__'):
+                return attribute.__get__(self, type(self))  # type: ignore
+    
+            try:
+                # Note: self.__pydantic_private__ cannot be None if self.__private_attributes__ has items
+                return self.__pydantic_private__[item]  # type: ignore
+            except KeyError as exc:
+                raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+        else:
+            # `__pydantic_extra__` can fail to be set if the model is not yet fully initialized.
+            # See `BaseModel.__repr_args__` for more details
+            try:
+                pydantic_extra = object.__getattribute__(self, '__pydantic_extra__')
+            except AttributeError:
+                pydantic_extra = None
+    
+            if pydantic_extra and item in pydantic_extra:
+                return pydantic_extra[item]
+            else:
+                if hasattr(self.__class__, item):
+                    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+                else:
+                    # this is the current error
+>                   raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E                   AttributeError: 'PreviewResponse' object has no attribute 'plan_sha256'
+
+.venv/lib/python3.12/site-packages/pydantic/main.py:1110: AttributeError
+_ test_equal_workload_with_different_migration_baseline_requires_reconfirmation _
+
+setup = (<bwd.domains.evaluation.facade.Evaluation object at 0x10c28c650>, <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10c25bb30>)
+
+    def test_equal_workload_with_different_migration_baseline_requires_reconfirmation(setup):
+        domain, service = setup
+        key = uuid4().hex
+        for language in ("java", "cpp"):
+            sample(service, key, language=language, expected_disposition="must_handoff_or_ban",
+                   expected_route="policy_ban")
+        sample(service, key)
+        req = submission(service, [key], policy_migrations=[{
+            "sample_id": key, "baseline_sample_version": 1, "candidate_sample_version": 3,
+            "confirmed": True,
+        }])
+        old = preview(domain, req)
+        migration = req.policy_migrations[0].model_copy(update={"baseline_sample_version": 2})
+        changed = req.model_copy(update={"policy_migrations": (migration,)})
+        new = preview(domain, changed)
+        assert old.deduped_samples == new.deduped_samples
+        assert old.estimated_container_hours == new.estimated_container_hours
+>       assert old.plan_sha256 != new.plan_sha256
+               ^^^^^^^^^^^^^^^
+
+tests/evaluation/test_preview_plan.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PreviewResponse(deduped_samples=(SelectedSample(sample_tier=<SampleTier.PRODUCT: 'product'>, sample_grade=<SampleGrade...mationBasis.HEURISTIC_FROM_AVG: 'heuristic_from_avg'>, applicable_count=1, required_generic_p0=0, required_scoped_p0=0)
+item = 'plan_sha256'
+
+    def __getattr__(self, item: str) -> Any:
+        private_attributes = object.__getattribute__(self, '__private_attributes__')
+        if item in private_attributes:
+            attribute = private_attributes[item]
+            if hasattr(attribute, '__get__'):
+                return attribute.__get__(self, type(self))  # type: ignore
+    
+            try:
+                # Note: self.__pydantic_private__ cannot be None if self.__private_attributes__ has items
+                return self.__pydantic_private__[item]  # type: ignore
+            except KeyError as exc:
+                raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+        else:
+            # `__pydantic_extra__` can fail to be set if the model is not yet fully initialized.
+            # See `BaseModel.__repr_args__` for more details
+            try:
+                pydantic_extra = object.__getattribute__(self, '__pydantic_extra__')
+            except AttributeError:
+                pydantic_extra = None
+    
+            if pydantic_extra and item in pydantic_extra:
+                return pydantic_extra[item]
+            else:
+                if hasattr(self.__class__, item):
+                    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+                else:
+                    # this is the current error
+>                   raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E                   AttributeError: 'PreviewResponse' object has no attribute 'plan_sha256'
+
+.venv/lib/python3.12/site-packages/pydantic/main.py:1110: AttributeError
+____ test_preview_digest_is_order_independent_but_covers_per_sample_repeats ____
+
+setup = (<bwd.domains.evaluation.facade.Evaluation object at 0x10c229040>, <bwd.adapters.mock.eval_service_mock.EvalServiceMock object at 0x10c307b60>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10c229e50>
+
+    def test_preview_digest_is_order_independent_but_covers_per_sample_repeats(setup, monkeypatch):
+        domain, service = setup
+        a, b = uuid4().hex, uuid4().hex
+        for key in (a, b):
+            sample(service, key, is_must_pass=True)
+        req = submission(service, [a,b], rules=[
+            {"filters":{"sample_id": a}, "repeats": 2}, {"filters":{"sample_id": b}, "repeats": 1},
+        ])
+        original = preview(domain, req)
+        query = service.query_samples
+    
+        def reverse(request):
+            result = query(request)
+            return result.model_copy(update={"deduped_samples": tuple(reversed(result.deduped_samples))})
+    
+        monkeypatch.setattr(service, "query_samples", reverse)
+>       assert preview(domain, req).plan_sha256 == original.plan_sha256
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/evaluation/test_preview_plan.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PreviewResponse(deduped_samples=(SelectedSample(sample_tier=<SampleTier.PRODUCT: 'product'>, sample_grade=<SampleGrade...mationBasis.HEURISTIC_FROM_AVG: 'heuristic_from_avg'>, applicable_count=2, required_generic_p0=0, required_scoped_p0=2)
+item = 'plan_sha256'
+
+    def __getattr__(self, item: str) -> Any:
+        private_attributes = object.__getattribute__(self, '__private_attributes__')
+        if item in private_attributes:
+            attribute = private_attributes[item]
+            if hasattr(attribute, '__get__'):
+                return attribute.__get__(self, type(self))  # type: ignore
+    
+            try:
+                # Note: self.__pydantic_private__ cannot be None if self.__private_attributes__ has items
+                return self.__pydantic_private__[item]  # type: ignore
+            except KeyError as exc:
+                raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}') from exc
+        else:
+            # `__pydantic_extra__` can fail to be set if the model is not yet fully initialized.
+            # See `BaseModel.__repr_args__` for more details
+            try:
+                pydantic_extra = object.__getattribute__(self, '__pydantic_extra__')
+            except AttributeError:
+                pydantic_extra = None
+    
+            if pydantic_extra and item in pydantic_extra:
+                return pydantic_extra[item]
+            else:
+                if hasattr(self.__class__, item):
+                    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+                else:
+                    # this is the current error
+>                   raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+E                   AttributeError: 'PreviewResponse' object has no attribute 'plan_sha256'
+
+.venv/lib/python3.12/site-packages/pydantic/main.py:1110: AttributeError
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_preview_plan.py::test_stale_plan_has_no_manifest_or_dispatch[remove]
+FAILED tests/evaluation/test_preview_plan.py::test_stale_plan_has_no_manifest_or_dispatch[swap]
+FAILED tests/evaluation/test_preview_plan.py::test_stale_plan_has_no_manifest_or_dispatch[same-members]
+FAILED tests/evaluation/test_preview_plan.py::test_stale_plan_has_no_manifest_or_dispatch[tier]
+FAILED tests/evaluation/test_preview_plan.py::test_stale_plan_has_no_manifest_or_dispatch[empty]
+FAILED tests/evaluation/test_preview_plan.py::test_retry_uses_frozen_plan_after_live_p0_change
+FAILED tests/evaluation/test_preview_plan.py::test_equal_workload_with_different_migration_baseline_requires_reconfirmation
+FAILED tests/evaluation/test_preview_plan.py::test_preview_digest_is_order_independent_but_covers_per_sample_repeats
+8 failed in 2.23s
+make: *** [test] Error 1

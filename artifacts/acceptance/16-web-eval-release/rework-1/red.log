@@ -1,0 +1,193 @@
+cd backend && uv run --locked pytest -q tests/evaluation/test_sample_concurrency.py tests/release/test_policy.py::test_interleaved
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+____ test_create_conflict_preserves_live_p0_and_checks_authorization_first _____
+
+eval_client = <starlette.testclient.TestClient object at 0x10c5f9490>
+
+    def test_create_conflict_preserves_live_p0_and_checks_authorization_first(eval_client):
+        http = eval_client
+        current = http.post(SAMPLES, json=payload(status="active")).json()
+        draft = payload(is_must_pass=False, lineage_id="another")
+        assert http.post(CREATE, json=draft, headers={"X-BWD-User": "alpha"}).status_code == 403
+>       assert http.post(CREATE, json=draft).status_code == 409
+E       AssertionError: assert 200 == 409
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +    where <Response [200 OK]> = post('/api/v1/eval/samples?create_only=true', json={'sample_tier': 'product', 'sample_grade': 'p1_core', 'project_id': None, 'repo_id': None, ...})
+E        +      where post = <starlette.testclient.TestClient object at 0x10c5f9490>.post
+
+tests/evaluation/test_sample_concurrency.py:26: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-16T13:53:48.708192+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "f29bd06414aa43baa3cfc3e33bf41250", "pid": 69562}
+{"time": "2026-12-16T13:53:48.708356+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69562}
+{"time": "2026-12-16T13:53:48.713712+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 403", "request_id": "441d9678b7804ad2af03033e2280a446", "pid": 69562}
+{"time": "2026-12-16T13:53:48.713826+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples?create_only=true \"HTTP/1.1 403 Forbidden\"", "request_id": "-", "pid": 69562}
+{"time": "2026-12-16T13:53:48.723791+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "217dae23606f498b95fa37a5dada1427", "pid": 69562}
+{"time": "2026-12-16T13:53:48.723918+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples?create_only=true \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69562}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/eval/samples 403
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples?create_only=true "HTTP/1.1 403 Forbidden"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples?create_only=true "HTTP/1.1 200 OK"
+________ test_concurrent_creates_then_versioned_patches_have_one_winner ________
+
+eval_client = <starlette.testclient.TestClient object at 0x10ca41100>
+
+    def test_concurrent_creates_then_versioned_patches_have_one_winner(eval_client):
+        http = eval_client
+        with ThreadPoolExecutor(2) as pool:
+            creates = list(pool.map(lambda lang: http.post(CREATE, json=payload(language=lang)), ["go", "java"]))
+>           assert sorted(r.status_code for r in creates) == [200, 409]
+E           assert [200, 200] == [200, 409]
+E             
+E             At index 1 diff: 200 != 409
+E             Use -v to get more diff
+
+tests/evaluation/test_sample_concurrency.py:35: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-16T13:53:48.943252+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "8306b6508cbf4a56a34da6a31333cbd0", "pid": 69562}
+{"time": "2026-12-16T13:53:48.943409+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples?create_only=true \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69562}
+{"time": "2026-12-16T13:53:48.950058+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "88c1ab12530740439be94adb6b1742b3", "pid": 69562}
+{"time": "2026-12-16T13:53:48.950168+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples?create_only=true \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69562}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples?create_only=true "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples?create_only=true "HTTP/1.1 200 OK"
+___ test_status_only_does_not_invalidate_digest_but_blocks_stale_transition ____
+
+eval_client = <starlette.testclient.TestClient object at 0x10cd83500>
+
+    def test_status_only_does_not_invalidate_digest_but_blocks_stale_transition(eval_client):
+        http = eval_client
+        current = http.post(CREATE, json=payload(status="active")).json()
+        change = {"expected_sample_version": 1, "expected_status": "active", "status": "suspect_defect"}
+        result = http.patch(HEAD, json=change)
+>       assert result.status_code == 200
+E       assert 422 == 200
+E        +  where 422 = <Response [422 Unprocessable Content]>.status_code
+
+tests/evaluation/test_sample_concurrency.py:50: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-16T13:53:49.077107+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "3d0902c623b940c088beaa9d1ea07638", "pid": 69562}
+{"time": "2026-12-16T13:53:49.077302+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples?create_only=true \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69562}
+{"time": "2026-12-16T13:53:49.079185+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/eval/samples/same 422", "request_id": "7e5a85e5b3b149a08b7430c64ca2780c", "pid": 69562}
+{"time": "2026-12-16T13:53:49.079354+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/eval/samples/same \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 69562}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples?create_only=true "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 PATCH /api/v1/eval/samples/same 422
+INFO     httpx2:_client.py:1085 HTTP Request: PATCH http://testserver/api/v1/eval/samples/same "HTTP/1.1 422 Unprocessable Content"
+_____ test_append_tags_merges_current_head_and_mixed_stale_write_is_atomic _____
+
+eval_client = <starlette.testclient.TestClient object at 0x10c93e900>
+
+    def test_append_tags_merges_current_head_and_mixed_stale_write_is_atomic(eval_client):
+        http = eval_client
+        http.post(CREATE, json=payload(custom_tags=["deleted"]))
+        current = http.patch(HEAD, json={"custom_tags": ["peer"]}).json()
+        assert current["sample_version"] == 2
+        changes = {"append_tags": ["mine", "peer", "mine"]}
+        stale = changes | {"expected_sample_version": 1, "difficulty": "hard"}
+>       assert http.patch(HEAD, json=stale).status_code == 409
+E       AssertionError: assert 422 == 409
+E        +  where 422 = <Response [422 Unprocessable Content]>.status_code
+E        +    where <Response [422 Unprocessable Content]> = patch('/api/v1/eval/samples/same', json={'append_tags': ['mine', 'peer', 'mine'], 'expected_sample_version': 1, 'difficulty': 'hard'})
+E        +      where patch = <starlette.testclient.TestClient object at 0x10c93e900>.patch
+
+tests/evaluation/test_sample_concurrency.py:63: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-16T13:53:49.245958+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/samples 200", "request_id": "82398a5108554b65a1f7b59b73c15b14", "pid": 69562}
+{"time": "2026-12-16T13:53:49.246151+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/samples?create_only=true \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69562}
+{"time": "2026-12-16T13:53:49.255154+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/eval/samples/same 200", "request_id": "8ddba443b54347a997245f3c5b55e8d2", "pid": 69562}
+{"time": "2026-12-16T13:53:49.255253+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/eval/samples/same \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69562}
+{"time": "2026-12-16T13:53:49.256633+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "PATCH /api/v1/eval/samples/same 422", "request_id": "bae27b948c074dd5bcb43ff49b0efb4c", "pid": 69562}
+{"time": "2026-12-16T13:53:49.256704+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: PATCH http://testserver/api/v1/eval/samples/same \"HTTP/1.1 422 Unprocessable Content\"", "request_id": "-", "pid": 69562}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/eval/samples 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/samples?create_only=true "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 PATCH /api/v1/eval/samples/same 200
+INFO     httpx2:_client.py:1085 HTTP Request: PATCH http://testserver/api/v1/eval/samples/same "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 PATCH /api/v1/eval/samples/same 422
+INFO     httpx2:_client.py:1085 HTTP Request: PATCH http://testserver/api/v1/eval/samples/same "HTTP/1.1 422 Unprocessable Content"
+_______________________________ test_interleaved _______________________________
+
+standard = (Engine(postgresql+psycopg://bwd:***@127.0.0.1:5432/bwd_test_44c727458cde4232a5387977271b2c47), <starlette.testclient....n_id': 'release-12', 'target_snapshot_id': 'kb-4bdf0ed58266127bafea73083e0737bd605340a68a534b9469fa84b5bcfd3ed8', ...})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10ca578f0>
+
+    def test_interleaved(standard, monkeypatch):
+        engine, client, body = standard
+        old = refs(engine)
+        first = checked(client.post(API, json=body), "publish-A")
+        k1 = active(engine)
+        assert k1 == body["target_snapshot_id"] and refs(engine) != old
+        second = publish_second(engine, client, k1, monkeypatch)
+        k2 = active(engine)
+        assert k2 == second["target_snapshot_id"] and k2 not in {k1, body["expected_old_snapshot_id"]}
+        untouched = refs(engine, DEFAULT_SKILL)
+        url = f"{API}/{first['release_id']}/rollback"
+        assert client.post(url, json={"rollback_kb": True}).status_code == 409
+        assert client.post(url, json={"kb_compatible": False}).status_code == 409
+        before = checked(client.get(API))
+>       assert client.post(url, json={"kb_compatible": True}).status_code == 409
+E       AssertionError: assert 200 == 409
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +    where <Response [200 OK]> = post('/api/v1/releases/rel-e634e36225034228921bd0b545094edd/rollback', json={'kb_compatible': True})
+E        +      where post = <starlette.testclient.TestClient object at 0x10d343b00>.post
+
+tests/release/test_policy.py:74: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+{"time": "2026-12-16T13:54:09.154127+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "988cba4e3fe440118893518d338a369d", "pid": 69562}
+{"time": "2026-12-16T13:54:09.154673+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69562}
+----------------------------- Captured stderr call -----------------------------
+{"time": "2026-12-16T13:54:11.727328+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "9f6fb926884348c0a9afdc58a6ab1c40", "pid": 69562}
+{"time": "2026-12-16T13:54:11.727632+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69562}
+{"time": "2026-12-16T13:54:12.969796+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals 200", "request_id": "0be50763b57f4bfaa24afcaabd7c2f57", "pid": 69562}
+{"time": "2026-12-16T13:54:12.970074+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69562}
+{"time": "2026-12-16T13:54:12.988343+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/proposals/prop-1a560dc14d6142bda3b15cad39f0b5cc/review 200", "request_id": "25ea91b2075940faa483c2e4fb82ccb6", "pid": 69562}
+{"time": "2026-12-16T13:54:12.988462+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-1a560dc14d6142bda3b15cad39f0b5cc/review \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69562}
+{"time": "2026-12-16T13:54:14.620626+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/workbench/s8b/verify 200", "request_id": "63d1c31386fe4efd80620a1cc638c899", "pid": 69562}
+{"time": "2026-12-16T13:54:14.620880+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69562}
+{"time": "2026-12-16T13:54:16.503643+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/eval/batches 200", "request_id": "41929e1e160c4fc49aa273403a1ce39b", "pid": 69562}
+{"time": "2026-12-16T13:54:16.503925+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/eval/batches \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69562}
+{"time": "2026-12-16T13:54:18.620691+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases 200", "request_id": "0c5774ef17cf4c59bb734a4fefc9bd9f", "pid": 69562}
+{"time": "2026-12-16T13:54:18.620921+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69562}
+{"time": "2026-12-16T13:54:18.634224+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-e634e36225034228921bd0b545094edd/rollback 409", "request_id": "947cb5aa1b3e4798acdb6be75e80c870", "pid": 69562}
+{"time": "2026-12-16T13:54:18.634342+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-e634e36225034228921bd0b545094edd/rollback \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 69562}
+{"time": "2026-12-16T13:54:18.642403+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-e634e36225034228921bd0b545094edd/rollback 409", "request_id": "4780597d4e054020a0adc38798b354e9", "pid": 69562}
+{"time": "2026-12-16T13:54:18.642505+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-e634e36225034228921bd0b545094edd/rollback \"HTTP/1.1 409 Conflict\"", "request_id": "-", "pid": 69562}
+{"time": "2026-12-16T13:54:18.663953+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "GET /api/v1/releases 200", "request_id": "0f9ffdfc703148a0a44aadf2c8d3837b", "pid": 69562}
+{"time": "2026-12-16T13:54:18.664082+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: GET http://testserver/api/v1/releases \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69562}
+{"time": "2026-12-16T13:54:18.725284+00:00", "level": "INFO", "logger": "bwd.apps.api.main", "message": "POST /api/v1/releases/rel-e634e36225034228921bd0b545094edd/rollback 200", "request_id": "0a628f11bc8642c9a1092f7ed828f5fd", "pid": 69562}
+{"time": "2026-12-16T13:54:18.725479+00:00", "level": "INFO", "logger": "httpx2", "message": "HTTP Request: POST http://testserver/api/v1/releases/rel-e634e36225034228921bd0b545094edd/rollback \"HTTP/1.1 200 OK\"", "request_id": "-", "pid": 69562}
+------------------------------ Captured log call -------------------------------
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/workbench/proposals 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/workbench/proposals/prop-1a560dc14d6142bda3b15cad39f0b5cc/review 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/proposals/prop-1a560dc14d6142bda3b15cad39f0b5cc/review "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/workbench/s8b/verify 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/workbench/s8b/verify "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/eval/batches 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/eval/batches "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-e634e36225034228921bd0b545094edd/rollback 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-e634e36225034228921bd0b545094edd/rollback "HTTP/1.1 409 Conflict"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-e634e36225034228921bd0b545094edd/rollback 409
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-e634e36225034228921bd0b545094edd/rollback "HTTP/1.1 409 Conflict"
+INFO     bwd.apps.api.main:main.py:126 GET /api/v1/releases 200
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/v1/releases "HTTP/1.1 200 OK"
+INFO     bwd.apps.api.main:main.py:126 POST /api/v1/releases/rel-e634e36225034228921bd0b545094edd/rollback 200
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/v1/releases/rel-e634e36225034228921bd0b545094edd/rollback "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED tests/evaluation/test_sample_concurrency.py::test_create_conflict_preserves_live_p0_and_checks_authorization_first
+FAILED tests/evaluation/test_sample_concurrency.py::test_concurrent_creates_then_versioned_patches_have_one_winner
+FAILED tests/evaluation/test_sample_concurrency.py::test_status_only_does_not_invalidate_digest_but_blocks_stale_transition
+FAILED tests/evaluation/test_sample_concurrency.py::test_append_tags_merges_current_head_and_mixed_stale_write_is_atomic
+FAILED tests/release/test_policy.py::test_interleaved - AssertionError: asser...
+5 failed in 30.67s
+make: *** [test] Error 1

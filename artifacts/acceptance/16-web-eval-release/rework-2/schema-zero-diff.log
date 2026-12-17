@@ -1,0 +1,5 @@
+main@6400fab
+git diff --exit-code HEAD -- contracts/db backend/src/bwd/kernel/models backend/alembic backend/src/bwd/ports/platform_a.py
+No changes to DDL, ORM, migrations or PlatformAPort including untracked files.
+PreviewResponse requires plan_sha256 and planned_samples[] using the same FrozenSample as BatchManifest.
+Expected plan SHA-256 is optional on BatchSubmit, absent from BatchManifest and BatchDetail.

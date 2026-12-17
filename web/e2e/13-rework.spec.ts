@@ -114,7 +114,7 @@ test("P1-4 · concurrent UUID releases preserve KB and deep links", async ({ pag
       `/evaluation?tab=releases&release_id=${s.release_id}&skill_id=${s.skill_id}`);
   }
   await page.locator(`.versions a[href*="${ids[0].release_id}"]`).click();
-  await expect(page.getByText("此页面暂未开放")).toBeVisible();
+  await expect(page.getByTestId("selected-release")).toHaveText(ids[0].release_id!);
   expect(new URL(page.url()).searchParams.get("release_id")).toBe(ids[0].release_id);
   expect(new URL(page.url()).searchParams.get("skill_id")).toBe(ids[0].skill_id);
 });

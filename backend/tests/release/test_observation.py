@@ -75,6 +75,10 @@ def test_live_window(engine, monkeypatch):
         url = API + "/R1/live-observation"
         result = checked(client.get(url), "observation")
         assert result["net_exposure_days"] == 14
+        assert len(result["daily"]) == 14
+        assert sum(d["tasks"] for d in result["daily"]) == result["task_count"]
+        assert result["daily"][0]["tasks"] == 0
+        assert result["daily"][2]["tasks"] == 2
         assert result["effective_lineages"] == 3 and result["low_sample_warning"]
         assert result["unqueried_ratio"] == 0.5 and result["task_count"] == 4
         assert result["excluded_mismatches"] == 1 and result["mismatch_alert"]
@@ -83,7 +87,8 @@ def test_live_window(engine, monkeypatch):
         assert client.get(API + "/B2", headers={"x-bwd-user": "alpha"}).status_code == 404
         with Session(engine) as db, db.begin():
             release(db, "R2", DEFAULT_SKILL, 6, "K2")
-        assert checked(client.get(url))["net_exposure_days"] == 6
+        truncated = checked(client.get(url))
+        assert truncated["net_exposure_days"] == len(truncated["daily"]) == 6
 
 
 @pytest.mark.parametrize(

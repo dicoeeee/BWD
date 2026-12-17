@@ -1,5 +1,6 @@
 import difflib
 
+import pytest
 from release_support import API, LOCAL, active, checked, refs, release_template, standard
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -70,7 +71,13 @@ def test_interleaved(standard, monkeypatch):
     url = f"{API}/{first['release_id']}/rollback"
     assert client.post(url, json={"rollback_kb": True}).status_code == 409
     assert client.post(url, json={"kb_compatible": False}).status_code == 409
-    row = checked(client.post(url, json={"kb_compatible": True}), "interleaved")
+    before = checked(client.get(API))
+    assert client.post(url, json={"kb_compatible": True}).status_code == 409
+    confirm = {"kb_compatible": True, "rollback_kb": False}
+    stale = client.post(url, json=confirm | {"expected_snapshot_id": k1})
+    assert stale.status_code == 409
+    assert checked(client.get(API)) == before and active(engine) == k2
+    row = checked(client.post(url, json=confirm | {"expected_snapshot_id": k2}), "interleaved")
     assert row["status"] == "completed" and row["precondition_receipt_json"]["kb_preserved"]
     assert row["precondition_receipt_json"]["reverted_release_id"] == first["release_id"]
     assert active(engine) == k2 and refs(engine) == old and refs(engine, DEFAULT_SKILL) == untouched
@@ -271,7 +278,8 @@ def test_forward_and_rollback_in_flight(standard, monkeypatch):
     assert active(engine) == body["target_snapshot_id"]
 
 
-def test_rollback_detects_drift_after_lock(standard, monkeypatch):
+@pytest.mark.parametrize("preserve", [False, True])
+def test_rollback_detects_drift_after_lock(standard, monkeypatch, preserve):
     from sqlalchemy import update
 
     from bwd.domains.release import facade
@@ -288,6 +296,17 @@ def test_rollback_detects_drift_after_lock(standard, monkeypatch):
             peer.get_one(KbSnapshot, body["expected_old_snapshot_id"]).is_active_release = True
 
     monkeypatch.setattr(facade, "acquire", drift)
+    if preserve:
+        # A confirmed KB cannot be replaced even after the plan has been frozen.
+        before = checked(client.get(API))
+        request = dict(
+            rollback_kb=False, kb_compatible=True, expected_snapshot_id=first["target_snapshot_id"]
+        )
+        stale = client.post(f"{API}/{first['release_id']}/rollback", json=request)
+        assert stale.status_code == 409 and "snapshot" in stale.json()["message"]
+        assert checked(client.get(API)) == before
+        assert active(engine) == body["expected_old_snapshot_id"]
+        return
     row = checked(
         client.post(f"{API}/{first['release_id']}/rollback", json={"rollback_kb": True}),
         "rollback-drift",
