@@ -83,7 +83,7 @@ flowchart LR
 
 | 工单 | 前置 | 状态 |
 | --- | --- | --- |
-| [17 改进清单与证据](17-workbench-improvements.md) | 10、11b、15、16 | `in_review` · 架构与业务独立复验均通过，返工 1 轮，余项 0，待人工签收。实现 `cd3d839`，验收版本 `7cf0746`。清单与证据核实、原问题历史、抽检和候选深链。`make arch-check`、`make db-migrate`、`make openapi` 通过，定向 100 项通过。`make test-affected` 全量 1392 通过、1 项真实 iCode 冒烟按配置跳过、0 警告。`make web-verify` 86 项通过。六张正式截图及四组返工对照。[完整命令、证据与独立审核](../artifacts/acceptance/17-workbench-improvements/README.md) |
+| [17 改进清单与证据](17-workbench-improvements.md) | 10、11b、15、16 | `in_review` · 第 3 轮独立业务与架构复验通过，待人工签收。评审页可核对现场轮次、拟议改动、理由缺口、查库记录与固定快照案例。实现 `5725bb9`，验收版本 `a325e29`。 `make openapi`、`make arch-check` 通过，定向 17 项通过。 `make test-affected` 因 HTTP 契约变更执行全部 1395 项，1394 通过，1 项真实 iCode 冒烟按配置跳过，0 警告。 `make web-verify` 90 项通过，六张正式截图和评审前后对照齐备。 [命令、文件和独立复核记录](../artifacts/acceptance/17-workbench-improvements/README.md) · [本轮验收数据](../artifacts/acceptance/17-workbench-improvements/rework-2/verification.json) |
 | 18 可续接的总工研判 | 17 | 待前置验收 |
 | 19 草案进入正式评审 | 18 | 待前置验收 |
 | 20 评测失败后返工 | 19 | 待前置验收 |

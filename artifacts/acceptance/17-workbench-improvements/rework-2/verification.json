@@ -1,0 +1,135 @@
+{
+  "implementation": "5725bb9",
+  "verification_revision": "a325e29",
+  "previous_workbench_revision": "34b2759",
+  "code_baseline": "72bf62d",
+  "final_backend": {
+    "report_directory": ".local_runtime/affected/run-e32cvz1b",
+    "executed_once": 1395,
+    "passed": 1394,
+    "skips": [
+      [
+        "tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data",
+        "BWD_RUN_LIVE_ICODE_SMOKE=1"
+      ]
+    ],
+    "warnings": 0,
+    "workers": [
+      {
+        "worker": "w1",
+        "executed": 213,
+        "cleanup": "verified"
+      },
+      {
+        "worker": "w2",
+        "executed": 221,
+        "cleanup": "verified"
+      },
+      {
+        "worker": "w3",
+        "executed": 249,
+        "cleanup": "verified"
+      },
+      {
+        "worker": "w4",
+        "executed": 296,
+        "cleanup": "verified"
+      },
+      {
+        "worker": "w5",
+        "executed": 188,
+        "cleanup": "verified"
+      },
+      {
+        "worker": "w6",
+        "executed": 228,
+        "cleanup": "verified"
+      }
+    ]
+  },
+  "affected": {
+    "mode": "full",
+    "status": "PASSED",
+    "fallback": [
+      "GLOBAL_CHANGE contracts/api.md",
+      "GLOBAL_CHANGE contracts/api/openapi.json"
+    ],
+    "selected": 1395,
+    "executed": 1395,
+    "total": 1395
+  },
+  "browser": {
+    "groups": [
+      3,
+      7,
+      12,
+      68
+    ],
+    "passed": 90,
+    "instrumented_pages": 87,
+    "expected_errors": {
+      "409": 18,
+      "404": 2
+    },
+    "positive_console_errors": 0,
+    "unexpected_console_errors": 0,
+    "application_console_errors": 0,
+    "uncaught_page_errors": 0,
+    "http_5xx": 0,
+    "horizontal_overflow": 0
+  },
+  "live_28418": {
+    "groups": [
+      2
+    ],
+    "passed": 2,
+    "instrumented_pages": 2,
+    "expected_errors": {},
+    "positive_console_errors": 0,
+    "unexpected_console_errors": 0,
+    "application_console_errors": 0,
+    "uncaught_page_errors": 0,
+    "http_5xx": 0,
+    "horizontal_overflow": 0
+  },
+  "focused_proposals": {
+    "groups": [
+      4
+    ],
+    "passed": 4,
+    "instrumented_pages": 3,
+    "expected_errors": {},
+    "positive_console_errors": 0,
+    "unexpected_console_errors": 0,
+    "application_console_errors": 0,
+    "uncaught_page_errors": 0,
+    "http_5xx": 0,
+    "horizontal_overflow": 0
+  },
+  "combined_fixture_check": {
+    "groups": [
+      6
+    ],
+    "passed": 6,
+    "instrumented_pages": 5,
+    "expected_errors": {},
+    "positive_console_errors": 0,
+    "unexpected_console_errors": 0,
+    "application_console_errors": 0,
+    "uncaught_page_errors": 0,
+    "http_5xx": 0,
+    "horizontal_overflow": 0
+  },
+  "official_screenshots": [
+    "01-main-light.png",
+    "02-main-dark.png",
+    "03-interactive-evidence.png",
+    "04-interactive-review.png",
+    "05-empty-state.png",
+    "06-embed-mode.png"
+  ],
+  "comparison": [
+    "after-proposal-review.png",
+    "before-proposal-review.png"
+  ]
+}
