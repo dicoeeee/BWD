@@ -77,6 +77,18 @@ flowchart LR
 
 ---
 
+## Skill 演进工作台改造
+
+按[修改方案与验收计划](../docs/workbench-delivery-plan.md)逐票执行，每票独立审核后进入下一票。
+
+| 工单 | 前置 | 状态 |
+| --- | --- | --- |
+| [17 改进清单与证据](17-workbench-improvements.md) | 10、11b、15、16 | `in_progress` |
+| 18 可续接的总工研判 | 17 | 待前置验收 |
+| 19 草案进入正式评审 | 18 | 待前置验收 |
+| 20 评测失败后返工 | 19 | 待前置验收 |
+| 21 上线观察与业务试用 | 20 | 待前置验收 |
+
 ## Enterprise Rollout & Absorption Sign-Off Checklist (After Ticket `16` Local Mock Sign-Off)
 
 Completing Tickets `01`–`16` finishes the full local/mock Phase 1 platform. Before flipping production traffic, record the 3 enterprise rollout checkpoints below:
