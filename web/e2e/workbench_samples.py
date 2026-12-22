@@ -1,18 +1,32 @@
 """Supplement the disposable multi-Skill profile with equal-volume trend histories."""
 
 from seed_registry import LOCAL
+from sqlalchemy import select
 from sqlalchemy.orm import Session
-from workbench_fixtures import card, pattern, task
+from workbench_fixtures import card, classification, pattern, task
 
 from bwd.apps.bootstrap import build_auth, build_workbench
 from bwd.domains.workbench.facade import EvidenceDecision
 from bwd.kernel.enums import EvidenceVerdict
-from bwd.kernel.models import AttributionCard, HealingRound, HealingTask, ProblemPattern
+from bwd.kernel.models import AttributionCard, HealingRound, HealingTask, ProblemPattern, RoundClassification
 
 
 def add_evidence_week(engine, settings):
     week, owner, skill = "2026-W30", "PAT-WB17", "ci-self-healing"
     with Session(engine) as db, db.begin():
+        # A round may retain lookup records even when its report is missing.
+        second = db.get_one(HealingRound, ("demo-alpha", 2))
+        second.case_access_records = [
+            *second.case_access_records,
+            {"case_source_id": "bwd-kb", "hit_count": 0, "snapshot_id": "kb-empty"},
+            {"case_source_id": "corp-wiki"},
+            {"case_source_id": "corp-wiki", "hit_count": 2},
+            {"case_source_id": "corp-wiki", "page_id": "wiki-build-policy", "revision": "r3"},
+        ]
+        classification(db, "demo-alpha", 2, 17, "build/dependency-resolution")
+        second_class = db.scalars(select(RoundClassification).filter_by(
+            healing_task_id="demo-alpha", round_no=2, failure_object_idx=17)).one()
+        second_class.all_categories = ["build/dependency-resolution", "build/toolchain"]
         pattern(db, owner).title = "本地验证通过，合并流水线仍然编译失败"
         db.flush()
         for i in range(50):

@@ -4,19 +4,10 @@ import type { Schema } from "@/api/client";
 import { Failure, Loading } from "@/components/ui/controls";
 import { useFilters, useWorkspace } from "@/lib/scope";
 
+import { roundCases } from "./reviewEvidence";
+
 type Task = Schema["TaskView"];
 type Round = Schema["RoundView"];
-
-function recordLabel(record: Round["case_access_records"][number]) {
-  const text = (key: string) => typeof record[key] === "string" ? record[key] : "";
-  if (record.case_source_id === "corp-wiki") {
-    return ["企业 Wiki", text("page_id") || text("wiki_page_id"), text("revision") || text("version")].filter(Boolean).join(" · ");
-  }
-  if (record.case_source_id === "bwd-kb") {
-    return ["BWD 案例库", text("node_ref"), text("snapshot_id")].filter(Boolean).join(" · ");
-  }
-  return text("case_source_id") || "来源未标明";
-}
 
 function Matches({ nodeType, snapshot, task, category, query }: {
   nodeType: "case" | "pitfall"; snapshot: string; task: Task; category: string; query: string;
@@ -50,12 +41,12 @@ export function ReviewCases({ task, round, category, query }: {
   const enabled = !!(task && category && query);
   const snapshots = useQuery({ queryKey: ["snapshots", caller], queryFn: api.snapshots, enabled });
   const snapshot = snapshots.data?.find(s => s.build_status === "ready" && s.is_active_release);
-  const records = round?.case_access_records ?? [];
+  const { cited, lookups } = roundCases(round?.case_access_records ?? []);
   return <section aria-label="案例参考" className="card min-w-0 space-y-2 p-4">
     <h2>案例参考</h2>
-    <div className="text-xs leading-5"><strong>现场引用　</strong>{records.length ?
-      <span>{records.map(recordLabel).join("；")}</span> : round && task?.case_source_type === "unqueried" ?
-      "本轮未查询案例库。" : "没有可核对的本轮案例引用。"}</div>
+    <div className="text-xs leading-5"><strong>现场引用　</strong>{cited.length ? cited.join("、") :
+      !lookups.length && round && task?.case_source_type === "unqueried" ? "本轮未查询案例库。" : "本轮没有可核对的具体案例。"}</div>
+    {lookups.length > 0 && <div className="text-xs text-secondary"><strong>其他查询记录　</strong>{lookups.join("；")}</div>}
     <div className="border-t pt-2 text-xs text-secondary">
       <strong className="text-primary">评审时检索　</strong>{enabled ? <>{task.product_id}/{task.project_id} · <code>{category}</code> · 已发布知识</> :
         "缺少项目或可核对的分类，无法定位同类案例。"}

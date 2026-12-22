@@ -15,7 +15,9 @@ from bwd.kernel.models.collector import (
 from bwd.kernel.models.workbench import AttributionCard
 from bwd.ports.storage import ObjectStoragePort
 
+from .report import parse_report
 from .views import (
+    ArchivedReport,
     ArtifactPreview,
     AttemptView,
     AttributionView,
@@ -115,10 +117,12 @@ def _preview(
     if name is None:
         return None
     uri = None
+    invocation = None
     if query.round_no is not None:
         for row in detail.rounds:
             if row.round_no == query.round_no:
                 uri = row.artifacts_uris.get(name)
+                invocation = row.invocation_id
                 break
     elif name == "candidate_diff":
         uri = detail.task.candidate_diff_uri
@@ -127,10 +131,22 @@ def _preview(
     if not uri:
         raise NotFoundError("Artifact not found")
     content = storage.get_bytes(uri)
+    archived = None
+    if name == "report" and invocation and len(content) <= _PREVIEW_BYTES:
+        parsed = parse_report(content)
+        if parsed.invocation_id == invocation:
+            archived = ArchivedReport(
+                sections=parsed.sections,
+                primary_categories=sorted({c.primary_category for c in parsed.classifications}),
+                all_categories=sorted(
+                    {cat for c in parsed.classifications for cat in c.all_categories}
+                ),
+            )
     return ArtifactPreview(
         uri=uri,
         text=content[:_PREVIEW_BYTES].decode("utf-8", errors="replace"),
         truncated=len(content) > _PREVIEW_BYTES,
+        report=archived,
     )
 
 

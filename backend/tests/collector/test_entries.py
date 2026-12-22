@@ -25,6 +25,28 @@ ALPHA = {"x-bwd-user": "alpha"}
 REVIEWER = {"x-bwd-user": "reviewer"}
 
 
+@pytest.mark.anyio
+async def test_report_preview_can_read_legacy_evidence_only_for_its_own_round(
+    client, collector, engine
+):
+    collector.sync_ba()
+    with Session(engine) as db, db.begin():
+        row = db.get_one(HealingRound, ("demo-beta", 1))
+        row.parsed_report_sections = None
+        other = db.get_one(HealingRound, ("demo-alpha", 1)).artifacts_uris["report"]
+    url = AUDIT + "/demo-beta?round_no=1&artifact=report"
+    body = (await client.get(url, headers=REVIEWER)).json()
+    report = body["artifact_preview"]["report"]
+    assert "ERR_PNPM_LOCKFILE_BREAKING_CHANGE" in report["sections"]["2"]
+    assert "package.json" in report["sections"]["4"]
+    assert "build/dependency-resolution" in report["primary_categories"]
+    with Session(engine) as db, db.begin():
+        row = db.get_one(HealingRound, ("demo-beta", 1))
+        assert row.parsed_report_sections is None
+        row.artifacts_uris = row.artifacts_uris | {"report": other}
+    assert (await client.get(url, headers=REVIEWER)).json()["artifact_preview"]["report"] is None
+
+
 @pytest.fixture
 def anyio_backend():
     return "asyncio"

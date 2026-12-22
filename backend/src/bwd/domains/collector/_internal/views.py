@@ -228,10 +228,17 @@ class TaskPage(BaseModel):
     offset: int
 
 
+class ArchivedReport(BaseModel):
+    sections: dict[str, str]
+    primary_categories: list[str]
+    all_categories: list[str]
+
+
 class ArtifactPreview(BaseModel):
     uri: str
     text: str
     truncated: bool
+    report: ArchivedReport | None = None
 
 
 class TaskDetail(BaseModel):

@@ -1255,8 +1255,20 @@ export interface components {
             task_id: string;
             verdict: components["schemas"]["EvidenceVerdict"];
         };
+        /** ArchivedReport */
+        ArchivedReport: {
+            /** All Categories */
+            all_categories: string[];
+            /** Primary Categories */
+            primary_categories: string[];
+            /** Sections */
+            sections: {
+                [key: string]: string;
+            };
+        };
         /** ArtifactPreview */
         ArtifactPreview: {
+            report?: components["schemas"]["ArchivedReport"] | null;
             /** Text */
             text: string;
             /** Truncated */

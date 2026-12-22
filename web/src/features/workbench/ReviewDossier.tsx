@@ -7,6 +7,7 @@ import { Failure, Loading, Select } from "@/components/ui/controls";
 import { scopedUrl, useFilters, useWorkspace } from "@/lib/scope";
 import { causes } from "./shared";
 import { ReviewCases } from "./ReviewCases";
+import { citedRound, type EvidenceChoice } from "./reviewEvidence";
 import { reviewFiles, ruleLabel } from "./reviewChange";
 
 type Proposal = Schema["ProposalView"];
@@ -43,22 +44,31 @@ function Change({ p, files }: { p: Proposal; files: Files }) {
 export function ReviewDossier({ p }: { p: Proposal }) {
   const { api, caller, skill } = useWorkspace();
   const { params } = useFilters();
-  const [selection, choose] = useState(0);
-  const [roundIndex, chooseRound] = useState(0);
-  const card = p.evidence_cards[selection];
+  const [selection, choose] = useState<EvidenceChoice>();
+  const { card, roundNo } = citedRound(p.evidence_cards, selection);
   const taskId = card?.healing_task_id;
-  const roundNo = card?.round_numbers[roundIndex];
   const source = useQuery({ queryKey: ["task", caller, skill, taskId], enabled: !!taskId, queryFn: () => api.task(taskId!) });
   const detail = !source.error && source.data?.task.skill_id === p.skill_id ? source.data : undefined;
   const round = detail?.rounds.find(r => r.round_no === roundNo);
-  const sections = !round?.report_missing ? round?.parsed_report_sections : null;
-  const categories = [...new Set(detail?.classifications.filter(c => c.round_no === roundNo).map(c => c.primary_category) ?? [])];
+  const stored = !round?.report_missing ? round?.parsed_report_sections : null;
+  const classes = detail?.classifications.filter(c => c.round_no === roundNo) ?? [];
+  const needsArchive = !!round && !round.report_missing && !!round.artifacts_uris.report &&
+    (!stored?.["2"] || !stored?.["4"] || !classes.length);
+  const request = { artifact: "report", round_no: roundNo };
+  const archive = useQuery({ queryKey: ["evidence", caller, skill, taskId, request], enabled: needsArchive,
+    queryFn: () => api.task(taskId!, request) });
+  const preview = needsArchive && !archive.error && archive.data?.task.skill_id === p.skill_id ?
+    archive.data.artifact_preview : undefined;
+  const sections = { ...preview?.report?.sections, ...stored };
+  const primary = [...new Set(classes.length ? classes.map(c => c.primary_category) : preview?.report?.primary_categories ?? [])];
+  const categories = [...new Set([...primary, ...(classes.length ? classes.flatMap(c => c.all_categories) : preview?.report?.all_categories ?? [])])];
+  const concurrent = categories.filter(c => !primary.includes(c));
   const files = reviewFiles(p);
   const targets = files.flatMap(file => file.deltas.map(d => d.after));
   const targetCodes = [...new Set(targets.map(t => t.code))];
   const outside = categories.length > 0 && targetCodes.length > 0 &&
     !categories.some(c => targetCodes.some(t => c === t || c.startsWith(t + "/")));
-  const category = targetCodes.length === 1 ? targetCodes[0] : categories.length === 1 ? categories[0] : undefined;
+  const category = targetCodes.length === 1 ? targetCodes[0] : primary.length === 1 ? primary[0] : undefined;
   const query = targets.find(t => t.code === category)?.description || category;
   const audit = scopedUrl("/audit", params, skill) + "&task=" + encodeURIComponent(taskId ?? "") +
     (roundNo === undefined ? "" : "&focus_round=" + roundNo);
@@ -68,20 +78,24 @@ export function ReviewDossier({ p }: { p: Proposal }) {
       <h2>问题现象</h2>
       {!card ? <p className="text-secondary">这张提案没有可核对的现场任务。</p> : <>
         <div className="flex flex-wrap items-center gap-2 text-xs text-secondary">
-          {p.evidence_cards.length > 1 && <Select aria-label="选择现场证据" value={selection} onChange={e => {
-            choose(Number(e.target.value)); chooseRound(0);
-          }}>{p.evidence_cards.map((c, i) => <option key={c.card_id} value={i}>{c.healing_task_id} · {c.card_id}</option>)}</Select>}
+          {p.evidence_cards.length > 1 && <Select aria-label="选择现场证据" value={card.card_id}
+            onChange={e => choose({ cardId: e.target.value })}>
+            {p.evidence_cards.map(c => <option key={c.card_id} value={c.card_id}>{c.healing_task_id} · {c.card_id}</option>)}</Select>}
           <Link className="inline-flex items-center gap-1 text-brand hover:underline" to={audit}>
             <code>{taskId}</code><span>{roundNo === undefined ? "任务审计" : "第 " + roundNo + " 轮原文"}</span><ArrowUpRight size={13}/></Link>
-          {card.round_numbers.length > 1 && <Select aria-label="选择引用轮次" value={roundIndex}
-            onChange={e => chooseRound(Number(e.target.value))}>{card.round_numbers.map((n, i) => <option key={n} value={i}>第 {n} 轮</option>)}</Select>}
+          {card.round_numbers.length > 1 && <Select aria-label="选择引用轮次" value={roundNo}
+            onChange={e => choose({ cardId: card.card_id, roundNo: Number(e.target.value) })}>
+            {card.round_numbers.map(n => <option key={n} value={n}>第 {n} 轮</option>)}</Select>}
           {round && <span>外层验证{({success:"通过", failed:"失败", skip:"跳过", no_receipt:"无回执", not_applicable:"不适用"} as Record<string,string>)[round.outer_verify_status ?? ""] ?? "无明确结论"}</span>}
         </div>
-        {source.error ? <Failure error={source.error} retry={source.refetch}/> : source.isPending ? <Loading/> : <>
+        {source.error ? <Failure error={source.error} retry={source.refetch}/> : source.isPending || (needsArchive && archive.isPending) ? <Loading/> : <>
           <p className="leading-relaxed">{excerpt(sections?.["2"]) || excerpt(sections?.["1"]) ||
-            (roundNo === undefined ? "证据卡没有标明引用轮次。" : "该轮没有可读取的问题描述。")}</p>
-          {excerpt(sections?.["3"]) && <details className="text-xs text-secondary"><summary className="cursor-pointer">查看现场实际修复</summary>
-            <p className="mt-1 leading-5">{excerpt(sections?.["3"])}</p></details>}
+            (roundNo === undefined ? "证据卡没有标明引用轮次。" : preview ? "请打开本轮原文核对问题描述。" : "该轮没有可读取的问题描述。")}</p>
+          {archive.error && needsArchive && <Failure error={archive.error} retry={archive.refetch}/>}
+          {(sections["3"] || sections["4"] || sections["5"]) && <details className="text-xs text-secondary">
+            <summary className="cursor-pointer">查看现场处理记录</summary>
+            {([["实际改动","4"], ["处置依据","3"], ["验证结果","5"]] as const).map(([label, n]) => <p key={n} className="mt-1 leading-5">
+              <strong>{label}</strong>　{excerpt(sections[n]) || "本轮报告未记录。"}</p>)}</details>}
         </>}
         <details className="text-xs text-secondary">
           <summary className="cursor-pointer">冻结证据卡 · {p.evidence_cards.length} 张　{control ? "成功对照" : causes[card.attribution_type] ?? card.attribution_type}</summary>
@@ -95,7 +109,8 @@ export function ReviewDossier({ p }: { p: Proposal }) {
       <h2>修改理由与依据</h2>
       <p className="leading-relaxed"><strong>提交人说明　</strong>{p.change_rationale || "当前可见材料里没有说明为什么要改。"}</p>
       {card && <p className="text-secondary"><strong>归因记录　</strong>{card.root_cause || "未记录"}{control && "（成功对照）"}。</p>}
-      {categories.length > 0 && <p className="text-xs text-secondary">本轮故障分类　<code>{categories.join("、")}</code></p>}
+      {primary.length > 0 && <p className="text-xs text-secondary">本轮主分类　<code>{primary.join("、")}</code></p>}
+      {concurrent.length > 0 && <p className="text-xs text-secondary">本轮并存分类　<code>{concurrent.join("、")}</code></p>}
       {outside ? <p className="warn rounded-md p-2 leading-relaxed">本轮分类与拟改规则不符。仅凭这条记录，无法判断是否应调整
         <code> {targetCodes.join("、")} </code>的处置方式。</p> :
         control ? <p className="warn rounded-md p-2">这是成功对照。仍需核实当前规则导致了什么问题。</p> :

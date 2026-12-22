@@ -151,6 +151,8 @@ An outer verification status belongs to its `outer_verify_run_id`. Changing that
 
 ## 5. Evolution Workbench & Unified Release (`/api/v1/workbench`, `/api/v1/releases`)
 
+The existing task audit request with `round_no` and `artifact=report` also returns `artifact_preview.report` when the complete preview fits the 16 KiB limit and its invocation matches the requested round. It contains the numbered sections and the reported primary and concurrent categories. This read-only projection supports older archives without extracted database fields.
+
 Manual proposals accept an optional `change_rationale` (1–1600 trimmed characters) separately from the proposal title in `revision_reason`. The list and review responses return the submitted rationale only when the caller can read the target, every cited card and all original evidence projects. Existing proposals without a recorded rationale return `null`.
 
 - `GET /api/v1/workbench/improvements` groups visible proposals by surviving pattern within a Skill, and returns manual proposals independently. Optional UTC `week_key` selects counted evidence. `skill_id=all` compares visible Skills on one common week.

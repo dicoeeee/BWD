@@ -206,8 +206,50 @@
         "title": "ArchivedEvidence",
         "type": "object"
       },
+      "ArchivedReport": {
+        "properties": {
+          "all_categories": {
+            "items": {
+              "type": "string"
+            },
+            "title": "All Categories",
+            "type": "array"
+          },
+          "primary_categories": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Primary Categories",
+            "type": "array"
+          },
+          "sections": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Sections",
+            "type": "object"
+          }
+        },
+        "required": [
+          "sections",
+          "primary_categories",
+          "all_categories"
+        ],
+        "title": "ArchivedReport",
+        "type": "object"
+      },
       "ArtifactPreview": {
         "properties": {
+          "report": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ArchivedReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "text": {
             "title": "Text",
             "type": "string"
