@@ -105,7 +105,9 @@
     "rework_rounds": 2,
     "architecture": "passed",
     "business": "passed",
-    "human": "pending"
+    "human": "passed",
+    "human_signed_on": "2026-12-22",
+    "accepted_revision": "5566e0a"
   },
   "demo": {
     "synthetic": true,
