@@ -987,6 +987,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/workbench/drafts/{turn_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preview Draft */
+        get: operations["preview_draft_api_v1_workbench_drafts__turn_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workbench/drafts/{turn_id}/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Apply Draft */
+        post: operations["apply_draft_api_v1_workbench_drafts__turn_id__apply_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/workbench/improvements": {
         parameters: {
             query?: never;
@@ -1158,6 +1192,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/workbench/proposals/{proposal_id}/drafts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Proposal Drafts */
+        get: operations["proposal_drafts_api_v1_workbench_proposals__proposal_id__drafts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/workbench/proposals/{proposal_id}/review": {
         parameters: {
             query?: never;
@@ -1169,6 +1220,23 @@ export interface paths {
         put?: never;
         /** Review */
         post: operations["review_api_v1_workbench_proposals__proposal_id__review_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workbench/proposals/{proposal_id}/revisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Revision History */
+        get: operations["revision_history_api_v1_workbench_proposals__proposal_id__revisions_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1296,6 +1364,35 @@ export interface components {
             message: string;
             /** Request Id */
             request_id: string;
+        };
+        /** AppliedRevision */
+        AppliedRevision: {
+            /** Actor */
+            actor: string | null;
+            /** Base */
+            base: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Diff */
+            diff: string;
+            /** Diff Sha256 */
+            diff_sha256: string;
+            initial_status: components["schemas"]["ProposalStatus"];
+            /** Paths */
+            paths: string[];
+            /** Proposal Id */
+            proposal_id: string;
+            /** Repo */
+            repo: string;
+            /** Revision */
+            revision: number;
+            /** S8A Receipt Id */
+            s8a_receipt_id: string | null;
+            /** Turn Id */
+            turn_id: string | null;
         };
         /** ArchivedEvidence */
         ArchivedEvidence: {
@@ -1853,12 +1950,31 @@ export interface components {
             policy_migrations: components["schemas"]["Migration"][];
             /** Proposal Ids */
             proposal_ids: string[];
+            /** Proposal Revisions */
+            proposal_revisions?: components["schemas"]["CandidateRevision"][];
             /** Receipt Id */
             receipt_id: string;
             /** Recommended Eval Tags */
             recommended_eval_tags: components["schemas"]["SampleTagRule"][];
             /** Skill Id */
             skill_id: string;
+        };
+        /** CandidateRevision */
+        CandidateRevision: {
+            /** Approval Id */
+            approval_id: string | null;
+            /** Approved By */
+            approved_by: string | null;
+            /** Base Version */
+            base_version: string;
+            /** Diff Sha256 */
+            diff_sha256: string;
+            /** Proposal Id */
+            proposal_id: string;
+            /** Revision */
+            revision: number | null;
+            /** S8A Receipt Id */
+            s8a_receipt_id: string;
         };
         /** Card */
         Card: {
@@ -2113,6 +2229,68 @@ export interface components {
             title: string;
             /** Turns */
             turns: components["schemas"]["TurnView"][];
+            /** Week Key */
+            week_key: string;
+        };
+        /** DraftExpectation */
+        DraftExpectation: {
+            /** Base Version */
+            base_version: string;
+            /** Draft Sha256 */
+            draft_sha256: string;
+            /** Proposal Id */
+            proposal_id: string | null;
+            /** Proposal Sha256 */
+            proposal_sha256: string | null;
+            proposal_status: components["schemas"]["ProposalStatus"] | null;
+            /** Revision */
+            revision: number;
+            /** S8A Receipt Id */
+            s8a_receipt_id: string | null;
+        };
+        /** DraftOrigin */
+        DraftOrigin: {
+            /** Answer */
+            answer: string;
+            /** Citations */
+            citations: components["schemas"]["DiscussionRef"][];
+            /** Constraints */
+            constraints: string[];
+            /** Question */
+            question: string;
+            /** Turn Id */
+            turn_id: string;
+        };
+        /** DraftPreview */
+        DraftPreview: {
+            applied: components["schemas"]["AppliedRevision"] | null;
+            /** Applied Current Revision */
+            applied_current_revision?: number | null;
+            applied_current_status?: components["schemas"]["ProposalStatus"] | null;
+            /** Can Apply */
+            can_apply: boolean;
+            /** Changed Paths */
+            changed_paths: string[];
+            /** Conflicts */
+            conflicts: string[];
+            /** Current Base */
+            current_base: string;
+            /** Current Diff */
+            current_diff: string | null;
+            /** Current Proposal Id */
+            current_proposal_id: string | null;
+            /** Current Revision */
+            current_revision: number;
+            expected: components["schemas"]["DraftExpectation"] | null;
+            /** Origin Id */
+            origin_id: string;
+            /** Origin Kind */
+            origin_kind: string;
+            /** Replacement Diff */
+            replacement_diff?: string | null;
+            /** Title */
+            title: string;
+            turn: components["schemas"]["TurnView"];
             /** Week Key */
             week_key: string;
         };
@@ -3833,10 +4011,16 @@ export interface components {
             change_rationale?: string | null;
             /** Diff Sha256 */
             diff_sha256: string;
+            draft_origin?: components["schemas"]["DraftOrigin"] | null;
             /** Evidence Cards */
             evidence_cards: components["schemas"]["EvidenceCard"][];
             /** Git Diff Text */
             git_diff_text: string;
+            /**
+             * Historical Rationale
+             * @default false
+             */
+            historical_rationale: boolean;
             /** Improvement Layer */
             improvement_layer: string;
             /** Modifies Profile Disposition */
@@ -3851,6 +4035,11 @@ export interface components {
             recommended_eval_tags: components["schemas"]["SampleTagRule"][];
             /** Reviewer Note */
             reviewer_note: string | null;
+            /**
+             * Revision
+             * @default 0
+             */
+            revision: number;
             risk_level: components["schemas"]["RiskLevel"];
             /** S8A Receipt Id */
             s8a_receipt_id: string | null;
@@ -4121,6 +4310,8 @@ export interface components {
             confirmed_migration_ids: string[];
             /** Expected Diff Sha256 */
             expected_diff_sha256?: string | null;
+            /** Expected Revision */
+            expected_revision?: number | null;
             /** Expected S8A Receipt Id */
             expected_s8a_receipt_id?: string | null;
             /** Git Diff Text */
@@ -4834,6 +5025,8 @@ export interface components {
             created_at: string;
             /** Diff */
             diff: string | null;
+            /** Draft Proposal Id */
+            draft_proposal_id?: string | null;
             /** Error */
             error: string | null;
             /** Evidence Version */
@@ -10798,6 +10991,178 @@ export interface operations {
             };
         };
     };
+    preview_draft_api_v1_workbench_drafts__turn_id__get: {
+        parameters: {
+            query: {
+                skill_id: string;
+            };
+            header?: never;
+            path: {
+                turn_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DraftPreview"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    apply_draft_api_v1_workbench_drafts__turn_id__apply_post: {
+        parameters: {
+            query: {
+                skill_id: string;
+            };
+            header?: never;
+            path: {
+                turn_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DraftExpectation"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppliedRevision"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
     improvements_api_v1_workbench_improvements_get: {
         parameters: {
             query?: {
@@ -11741,6 +12106,90 @@ export interface operations {
             };
         };
     };
+    proposal_drafts_api_v1_workbench_proposals__proposal_id__drafts_get: {
+        parameters: {
+            query: {
+                skill_id: string;
+            };
+            header?: never;
+            path: {
+                proposal_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TurnView"][];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
     review_api_v1_workbench_proposals__proposal_id__review_post: {
         parameters: {
             query?: {
@@ -11765,6 +12214,90 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProposalView"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    revision_history_api_v1_workbench_proposals__proposal_id__revisions_get: {
+        parameters: {
+            query: {
+                skill_id: string;
+            };
+            header?: never;
+            path: {
+                proposal_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppliedRevision"][];
                 };
             };
             /** @description Forbidden */

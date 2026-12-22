@@ -272,6 +272,15 @@ POST:/discussions/{subject_kind}/{subject_id}/decisions
 )
 for job in ("workbench.discussions.run", "workbench.discussions.scan"):
     RULES[WORKER, "TASK " + job] = ("tests/workbench/test_discussions.py",)
+routes(
+    "workbench",
+    "/api/v1/workbench",
+    "GET:/drafts/{turn_id} POST:/drafts/{turn_id}/apply GET:/proposals/{proposal_id}/revisions "
+    "GET:/proposals/{proposal_id}/drafts",
+    "tests/workbench/test_draft_review.py",
+    "tests/workbench/test_draft_permissions.py",
+    AUTH,
+)
 for job in ("SYNC_BA_JOB", "SYNC_MR_JOB"):
     RULES[WORKER, "TASK " + job] = ("tests/collector/test_entries.py", ANTI_02)
 for job in ("kb.wiki.scan", "kb.wiki.import"):
@@ -381,7 +390,24 @@ own(
     "workbench/test_discussions",
 )
 own("workbench", "s7_reservation s7_submission", "workbench/test_s7_pipeline")
+own(
+    "workbench",
+    "draft_anchor draft_review draft_comparison revision_store "
+    "revision_types source_grants proposals",
+    "workbench/test_draft_review",
+)
 own("kb", "items facade", "workbench/test_discussions", "workbench/test_discussion_sources")
+own("kb", "items facade", "workbench/test_draft_permissions")
+own(
+    "workbench",
+    "source_grants draft_review proposal_scope discussion_history",
+    "workbench/test_draft_permissions",
+)
+own(
+    "workbench",
+    "draft_anchor draft_review revision_store s7_submission discussions",
+    "workbench/test_draft_binding",
+)
 own(
     "workbench",
     "discussion_material discussions discussion_runner",

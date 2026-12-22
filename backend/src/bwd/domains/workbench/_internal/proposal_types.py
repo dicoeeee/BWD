@@ -10,6 +10,7 @@ from bwd.kernel.skills import RelativePath
 from bwd.ports.common import Identifier, Record
 from bwd.ports.eval_service import SampleTagRule
 
+from .revision_types import CandidateRevision, DraftOrigin
 from .views import WeekKey, WorkbenchWrite
 
 
@@ -48,6 +49,7 @@ class VersionPair(Record):
 
 
 class Review(WorkbenchWrite):
+    expected_revision: int | None = Field(default=None, ge=0)
     action: Literal["approve", "edit", "reject"]
     expected_diff_sha256: Sha256 | None = None
     expected_s8a_receipt_id: str | None = None
@@ -86,6 +88,9 @@ class EvidenceCard(BaseModel):
 
 
 class ProposalView(BaseModel):
+    revision: int = 0
+    draft_origin: DraftOrigin | None = None
+    historical_rationale: bool = False
     skill_id: str
     proposal_id: str
     pattern_id: str | None
@@ -112,6 +117,7 @@ class ProposalView(BaseModel):
 
 
 class Candidate(BaseModel):
+    proposal_revisions: list[CandidateRevision] = Field(default_factory=list)
     package_root: RelativePath
     skill_id: str
     receipt_id: str

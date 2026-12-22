@@ -1,4 +1,4 @@
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useMutation,useQuery,useQueryClient } from "@tanstack/react-query";
 import { GitDiffPanel } from "@/components/diff/GitDiffPanel";
 import { Button, Empty, Failure, Loading, Select } from "@/components/ui/controls";
@@ -14,7 +14,8 @@ type Ask = Schema["Ask"];
 type Decide = Schema["Decide"];
 
 function Turn({ t, skill, embed, retry }: {t:Schema["TurnView"];skill:string;embed:boolean;retry?:()=>void}) {
-  return <article className="space-y-2 border-t py-3">
+  const {update}=useFilters();
+  return <article id={"turn-"+t.turn_id} className="space-y-2 border-t py-3">
     <div className="flex flex-wrap items-center gap-2 text-xs text-secondary"><strong>{t.actor} · {kinds[t.kind]}</strong>
       <time dateTime={t.created_at}>{new Date(t.created_at).toLocaleString()}</time>
       <span className={"badge "+(t.state==="interrupted"?"warn":"neutral")}>{states[t.state]}</span></div>
@@ -31,7 +32,8 @@ function Turn({ t, skill, embed, retry }: {t:Schema["TurnView"];skill:string;emb
       {t.constraints.length>0 && <div className="mb-2 rounded-md bg-subtle p-2 text-sm"><strong>起草时的人工约束</strong>
         <ul className="list-inside list-disc">{t.constraints.map((c,i)=><li key={i}>{c}</li>)}</ul></div>}
       {t.citations.length>0 && <p className="mb-2 text-xs text-secondary">本轮依据　{t.references.filter(r=>t.citations.includes(r.ref)).map(r=>r.label).join("、")}</p>}
-      <Suspense fallback={<Loading/>}><GitDiffPanel text={t.diff} repoId={t.repo}/></Suspense></details>}
+      <Suspense fallback={<Loading/>}><GitDiffPanel text={t.diff} repoId={t.repo}/></Suspense>
+      <Button className="mt-2" onClick={()=>update({tab:"draft-review",turn_id:t.turn_id,owner_skill:skill})}>核对草案与现有方案</Button></details>}
     {t.error && <div className="warn space-y-2 rounded-md p-2"><p>{t.error}</p>{t.kind==="constraint" && <p>人工约束已保存，后续草案会沿用。</p>}{retry && <Button onClick={retry}>重试本轮</Button>}</div>}
   </article>;
 }
@@ -58,6 +60,9 @@ export function Discussion({owner,writable}:{owner:string; writable:boolean}) {
     cache.setQueryData(key,d);setDecisionId(crypto.randomUUID());setReason("");await refresh();
   }});
   const retry=useMutation({mutationFn:(id:string)=>api.retryDiscussion(path,query,id),onSuccess:refresh});
+  const focus=params.get("turn_id");
+  const loaded=data.isSuccess;
+  useEffect(()=>{if(focus && loaded)document.getElementById("turn-"+focus)?.scrollIntoView({block:"center"});},[focus,loaded]);
   if(!path.subject_id)return <Empty>请先从问题或方案进入研判。</Empty>;
   if(data.error)return <Failure error={data.error} retry={data.refetch}/>;
   const d=data.data;

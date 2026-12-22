@@ -72,6 +72,7 @@ __all__ = [
     "AdmissionError",
     "Graph",
     "Item",
+    "cited_item_in",
     "KnowledgeBase",
     "Snapshot",
     "narrow",
@@ -191,14 +192,8 @@ class KnowledgeBase:
         product: str,
         project: str,
     ) -> Item:
-        scoped = narrow(who, product, project)
         with Session(self.engine) as db:
-            active = ready_snapshot(db, None)
-            item = items.detail(
-                db, scoped, ready_snapshot(db, snapshot), repo, node, can_build=False
-            )
-            items.require_agent_citation(db, scoped, item, active.snapshot_id)
-            return item
+            return cited_item_in(db, who, repo, node, snapshot, product, project)
 
     def edit(
         self,
@@ -242,6 +237,22 @@ class KnowledgeBase:
         if repo not in self.repo_ids:
             raise NotFoundError("KB repository not found")
         return items.historical_diff(self.git, who, repo, node, from_sha, to_sha)
+
+
+def cited_item_in(
+    db: Session,
+    who: TrustedCallerIdentity,
+    repo: str,
+    node: str,
+    snapshot: str,
+    product: str,
+    project: str,
+) -> Item:
+    scoped = narrow(who, product, project)
+    active = ready_snapshot(db, None)
+    item = items.detail(db, scoped, ready_snapshot(db, snapshot), repo, node, can_build=False)
+    items.require_agent_citation(db, scoped, item, active.snapshot_id)
+    return item
 
 
 def visible_lineage_case(

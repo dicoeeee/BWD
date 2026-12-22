@@ -26,6 +26,7 @@ from . import (
     lifecycle,
     patterns,
     proposal_scope,
+    revision_store,
     s7,
     s7_reservation,
 )
@@ -49,7 +50,7 @@ class S7Submission:
         self.sessions = sessionmaker(bind=engine, expire_on_commit=False)
         self.agent, self.s8, self.cfg = agent, runner, runner.config
 
-    def _submit(
+    def prepare(
         self,
         db: Session,
         body: ManualProposal,
@@ -225,8 +226,9 @@ class S7Submission:
                         )
                     ):
                         return None
-                row = self._submit(db, body, who, key=key, reserve=external)
+                row = self.prepare(db, body, who, key=key, reserve=external)
                 if not external:
+                    revision_store.record(db, row, who.user_id if who else None)
                     return row.proposal_id
                 original = s7.prompt(db, row)
                 base = row.recommended_eval_tags["base_version"]
@@ -302,6 +304,7 @@ class S7Submission:
                     if generated.modified_files:
                         row.target_files = list(generated.modified_files)
                     self.check(db, row)
+                    revision_store.record(db, row, who.user_id if who else None)
                 return key
             except Exception:
                 with self.sessions.begin() as db:

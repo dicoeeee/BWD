@@ -205,6 +205,26 @@ def workbench_routes(settings: Settings) -> APIRouter:
     ) -> wb.ProposalView:
         return queue().review(who, proposal_id, scoped(body, skill_id))
 
+    @router.get("/drafts/{turn_id}")
+    def preview_draft(turn_id: str, who: Identity, skill_id: str) -> wb.DraftPreview:
+        return queue().drafts.preview(who, skill_id, turn_id)
+
+    @router.post("/drafts/{turn_id}/apply")
+    def apply_draft(
+        turn_id: str, who: Identity, skill_id: str, body: wb.DraftExpectation
+    ) -> wb.AppliedRevision:
+        return queue().drafts.apply(who, skill_id, turn_id, body)
+
+    @router.get("/proposals/{proposal_id}/drafts")
+    def proposal_drafts(proposal_id: str, who: Identity, skill_id: str) -> list[wb.TurnView]:
+        return queue().drafts.choices(who, skill_id, proposal_id)
+
+    @router.get("/proposals/{proposal_id}/revisions")
+    def revision_history(
+        proposal_id: str, who: Identity, skill_id: str
+    ) -> list[wb.AppliedRevision]:
+        return queue().drafts.history(who, skill_id, proposal_id)
+
     @router.get("/s8b/receipts")
     def receipts(who: Identity, skill_id: str = DEFAULT_SKILL) -> list[wb.Candidate]:
         return queue().receipts(who, skill_id)

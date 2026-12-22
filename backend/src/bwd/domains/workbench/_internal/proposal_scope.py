@@ -1,6 +1,7 @@
 """Trusted repository grants and projections of the exact evidence adopted at creation."""
 
 from pathlib import PurePosixPath
+from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -10,15 +11,22 @@ from bwd.kernel.digests import compute_tree_digest
 from bwd.kernel.dtos import RepoFileRef
 from bwd.kernel.enums import ProposalStatus, RiskLevel
 from bwd.kernel.errors import ForbiddenError, NotFoundError
-from bwd.kernel.models import AttributionCard, HealingTask, ImprovementProposal, S8CheckReceipt
+from bwd.kernel.models import (
+    AttributionCard,
+    HealingTask,
+    ImprovementProposal,
+    S8CheckReceipt,
+    WorkbenchDiscussionTurn,
+)
 from bwd.kernel.settings import Settings
 from bwd.kernel.skills import DEFAULT_SKILL, SkillView, check_tree_path
 from bwd.ports.kb_git import KbGitPort
 
 from . import s8_checks as sc
+from . import source_grants
 from .facts import scoped_tasks
 from .proposal_types import Candidate, ConfigFile, EvidenceCard, ProposalView
-from .skill_scope import authorized
+from .skill_scope import authorized, visible_pattern
 
 
 def _enterprise_config(parts: tuple[str, ...]) -> bool:
@@ -126,10 +134,13 @@ def view(
     who: TrustedCallerIdentity,
     *,
     write: bool = False,
+    checked: frozenset[str] = frozenset(),
 ) -> ProposalView | None:
     skill = authorized(db, row.skill_id, who)
     meta = row.recommended_eval_tags
     if meta.get("pending_s7_generation"):
+        return None
+    if row.proposal_id not in checked and not sources_visible(db, settings, who, row, checked):
         return None
     repo = meta.get("target_repo")
     receipt = db.get(S8CheckReceipt, row.s8a_receipt_id) if row.s8a_receipt_id else None
@@ -173,7 +184,29 @@ def view(
             for s in rationale_scopes
         )
     )
+    source = (
+        db.get(WorkbenchDiscussionTurn, meta["current_draft_turn"])
+        if meta.get("current_draft_turn")
+        else None
+    )
+    origin = None
+    if source and source.result:
+        from .revision_types import DraftOrigin
+
+        used = set(source.result.get("citations", []))
+        origin = DraftOrigin.model_validate(
+            dict(
+                turn_id=source.turn_id,
+                question=source.text,
+                answer=source.result["answer"],
+                constraints=source.context.get("constraints", []),
+                citations=[ref for ref in source.context["refs"] if ref["ref"] in used],
+            )
+        )
     return ProposalView(
+        draft_origin=origin,
+        historical_rationale=bool(meta.get("draft_source_turns")),
+        revision=meta.get("revision", 0),
         skill_id=row.skill_id,
         proposal_id=row.proposal_id,
         pattern_id=row.pattern_id,
@@ -324,6 +357,7 @@ def candidate(r: S8CheckReceipt, *, package_root: str | None = None) -> Candidat
             enterprise_bundle_sha256=r.enterprise_bundle_sha256,
             candidate_snapshot_id=s["candidate_snapshot_id"],
             proposal_ids=s["proposal_ids"],
+            proposal_revisions=s.get("proposal_revisions", []),
             recommended_eval_tags=s["rules"],
             policy_migrations=s["policy_migrations"],
         )
@@ -342,3 +376,48 @@ def require_view(
     if projected is None:
         raise NotFoundError("Unknown proposal")
     return projected
+
+
+def context_visible(
+    db: Session,
+    settings: Settings,
+    who: TrustedCallerIdentity,
+    skill: str,
+    context: dict[str, Any],
+    checked: frozenset[str] = frozenset(),
+) -> bool:
+    owner = authorized(db, skill, who)
+
+    def targets(repo: str, paths: list[str]) -> bool:
+        return who.can_read(settings.s8_repo_scopes.get(repo, "internal-public")) and all(
+            who.can_read(scope(settings, repo, path, owner)) for path in paths
+        )
+
+    def proposal(key: str) -> bool:
+        row = db.get(ImprovementProposal, key)
+        if not row or row.skill_id != skill:
+            return False
+        p = view(db, settings, row, who, checked=checked)
+        if not p or not targets(p.target_repo, p.target_files):
+            return False
+        if p.pattern_id:
+            visible_pattern(db, who, p.pattern_id, skill)
+        return True
+
+    return source_grants.readable(db, who, skill, context, targets, proposal)
+
+
+def sources_visible(
+    db: Session,
+    settings: Settings,
+    who: TrustedCallerIdentity,
+    row: ImprovementProposal,
+    checked: frozenset[str] = frozenset(),
+) -> bool:
+    for key in row.recommended_eval_tags.get("draft_source_turns", []):
+        turn = db.get(WorkbenchDiscussionTurn, key)
+        if not turn or not context_visible(
+            db, settings, who, row.skill_id, turn.context, checked | {row.proposal_id}
+        ):
+            return False
+    return True

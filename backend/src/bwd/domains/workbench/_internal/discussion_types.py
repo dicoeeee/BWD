@@ -39,6 +39,7 @@ class Decide(Record):
 
 
 class TurnView(BaseModel):
+    draft_proposal_id: str | None = None
     model_name: str | None = None
     turn_id: str
     actor: str

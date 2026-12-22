@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import CheckConstraint, ForeignKey, Index, UniqueConstraint
+from sqlalchemy import ARRAY, CheckConstraint, ForeignKey, Index, Text, UniqueConstraint
 from sqlalchemy import text as sql_text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
@@ -52,4 +52,28 @@ class WorkbenchDiscussionTurn(Base):
     result: Mapped[dict[str, Any] | None] = mapped_column(JSONB(none_as_null=True))
     attempt: Mapped[int] = mapped_column(server_default=sql_text("0"))
     error: Mapped[str | None]
+    created_at: Mapped[datetime] = mapped_column(server_default=sql_text("now()"))
+
+
+class ProposalRevision(Base):
+    __tablename__ = "workbench_proposal_revisions"
+    __table_args__ = (CheckConstraint("revision > 0"),)
+
+    proposal_id: Mapped[str] = mapped_column(
+        ForeignKey("improvement_proposals.proposal_id", ondelete="CASCADE"), primary_key=True
+    )
+    revision: Mapped[int] = mapped_column(primary_key=True)
+    turn_id: Mapped[str | None] = mapped_column(
+        ForeignKey("workbench_discussion_turns.turn_id", ondelete="RESTRICT"), unique=True
+    )
+    request_digest: Mapped[str | None]
+    actor: Mapped[str | None]
+    diff: Mapped[str]
+    diff_sha256: Mapped[str]
+    target_repo: Mapped[str]
+    base_version: Mapped[str]
+    target_files: Mapped[list[str]] = mapped_column(ARRAY(Text))
+    s8a_receipt_id: Mapped[str | None]
+    initial_status: Mapped[str]
+    guard: Mapped[dict[str, Any]] = mapped_column(JSONB)
     created_at: Mapped[datetime] = mapped_column(server_default=sql_text("now()"))

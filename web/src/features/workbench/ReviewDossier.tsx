@@ -7,6 +7,7 @@ import { Failure, Loading, Select } from "@/components/ui/controls";
 import { scopedUrl, useFilters, useWorkspace } from "@/lib/scope";
 import { causes } from "./shared";
 import { ReviewCases } from "./ReviewCases";
+import { Source } from "./DiscussionSources";
 import { citedRound, type EvidenceChoice } from "./reviewEvidence";
 import { reviewFiles, ruleLabel } from "./reviewChange";
 
@@ -107,7 +108,15 @@ export function ReviewDossier({ p }: { p: Proposal }) {
     <Change p={p} files={files}/>
     <section aria-label="修改理由与依据" className="card min-w-0 space-y-2 p-4">
       <h2>修改理由与依据</h2>
-      <p className="leading-relaxed"><strong>提交人说明　</strong>{p.change_rationale || "当前可见材料里没有说明为什么要改。"}</p>
+      {p.draft_origin && <div className="space-y-2" aria-label="当前修订的草案依据">
+        <p><strong>所选草案的 Agent 研判　</strong>{p.draft_origin.answer}</p>
+        <p><strong>总工的起草要求　</strong>{p.draft_origin.question}</p>
+        {p.draft_origin.constraints.length>0 && <div><strong>人工约束</strong><ul className="list-inside list-disc">
+          {p.draft_origin.constraints.map((text,i)=><li key={i}>{text}</li>)}</ul></div>}
+        {p.draft_origin.citations.map(ref=><Source key={ref.ref} source={ref} skill={p.skill_id} embed={params.get("embed")==="1"}/>)}
+      </div>}
+      {(!p.historical_rationale || p.change_rationale) && <p className="leading-relaxed">
+        <strong>{p.historical_rationale?"原方案提交时的说明":"提交人说明"}　</strong>{p.change_rationale || "当前可见材料里没有说明为什么要改。"}</p>}
       {card && <p className="text-secondary"><strong>归因记录　</strong>{card.root_cause || "未记录"}{control && "（成功对照）"}。</p>}
       {primary.length > 0 && <p className="text-xs text-secondary">本轮主分类　<code>{primary.join("、")}</code></p>}
       {concurrent.length > 0 && <p className="text-xs text-secondary">本轮并存分类　<code>{concurrent.join("、")}</code></p>}

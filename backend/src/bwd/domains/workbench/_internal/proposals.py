@@ -1,6 +1,7 @@
 """S7 reservation and reviewer decisions serialized with the analysis/release writer."""
 
 from contextlib import nullcontext
+from uuid import uuid4
 
 from sqlalchemy import Connection, Engine, select
 from sqlalchemy.orm import Session
@@ -20,9 +21,12 @@ from . import (
     lifecycle,
     policy_migrations,
     proposal_scope,
+    revision_store,
     s8_offline,
 )
+from .discussion_material import digest
 from .discussions import Discussions
+from .draft_review import DraftReviews
 from .proposal_types import Candidate, ConfigFile, ManualProposal, ProposalView, Review
 from .s7_submission import S7Submission
 from .s8_runner import S8Runner, binding
@@ -40,6 +44,13 @@ class Proposals:
     ):
         self.submissions = S7Submission(engine, agent, runner, identities, discussions)
         self.sessions, self.s8, self.cfg = self.submissions.sessions, runner, runner.config
+        self._drafts = DraftReviews(self.submissions, discussions) if discussions else None
+
+    @property
+    def drafts(self) -> DraftReviews:
+        if self._drafts is None:
+            raise RuntimeError("Interactive proposal review requires discussion services")
+        return self._drafts
 
     def submit(
         self, who: TrustedCallerIdentity, body: ManualProposal, *, proposal_id: str | None = None
@@ -80,6 +91,21 @@ class Proposals:
             )
             if "skill_id" in body.model_fields_set and body.skill_id != row.skill_id:
                 raise ConflictError("Proposal belongs to another Skill")
+            fingerprint = digest([who.user_id, body.model_dump(mode="json")])
+            approved = row.recommended_eval_tags.get("approval_record", {})
+            if (
+                row.status in ("approved", "s8b_verified", "released")
+                and body.action == "approve"
+                and approved.get("request") == fingerprint
+            ):
+                return previous
+            if row.status == "approved" and body.action == "approve" and approved:
+                raise ConflictError("本修订已采纳，请核对原采纳记录。")
+            if (
+                body.expected_revision is not None
+                and body.expected_revision != revision_store.number(row)
+            ):
+                raise ConflictError("正式修订号已更新，请刷新后审核。")
             if row.status in ("released", "s8b_verified", "rejected") or (
                 body.expected_diff_sha256,
                 body.expected_s8a_receipt_id,
@@ -92,10 +118,21 @@ class Proposals:
                 row.status = "rejected"
                 lifecycle.reflect_status(db, row)
             else:
+                if self._drafts and body.action == "approve":
+                    self._drafts.validate_approval(db, who, row)
                 if body.git_diff_text is not None:
+                    revision_store.remember_existing(db, row)
+                    changed = row.git_diff_text != body.git_diff_text
+                    row.recommended_eval_tags = {
+                        k: v
+                        for k, v in row.recommended_eval_tags.items()
+                        if k not in ("approved_s8a_receipt_id", "approval_record")
+                        and not (changed and k in ("draft_approval_guard", "current_draft_turn"))
+                    }
                     row.git_diff_text = body.git_diff_text
                     row.spec_review_items = None
                     self.submissions.check(db, row)
+                    revision_store.record(db, row, who.user_id)
                 if body.action == "approve" and row.status == "NEEDS_SPEC_REVIEW":
                     items = row.spec_review_items or []
                     if not items or set(body.confirmed_clause_ids) != {
@@ -106,6 +143,7 @@ class Proposals:
                     self.submissions.check(db, row)
                 if body.action == "approve" and row.status == "pending_review":
                     self.check_receipt(db, row)
+                    revision_store.remember_existing(db, row)
                     policy_migrations.confirm(
                         db,
                         row,
@@ -114,7 +152,17 @@ class Proposals:
                         body.migration_versions,
                     )
                     row.recommended_eval_tags = row.recommended_eval_tags | {
-                        "approved_s8a_receipt_id": row.s8a_receipt_id
+                        "approved_s8a_receipt_id": row.s8a_receipt_id,
+                        "approval_record": {
+                            "request": fingerprint,
+                            "approval_id": uuid4().hex,
+                            "approved_by": who.user_id,
+                            "revision": revision_store.number(row),
+                            "diff_sha256": binding(row)["diff_sha256"],
+                            "proposal_id": row.proposal_id,
+                            "s8a_receipt_id": row.s8a_receipt_id,
+                            "base_version": row.recommended_eval_tags["base_version"],
+                        },
                     }
                     row.status = "approved"
                     lifecycle.reflect_status(db, row)
@@ -167,8 +215,25 @@ class Proposals:
                 ):
                     raise ConflictError("S8b requires currently approved content")
                 self.check_receipt(db, p)
+                if self._drafts:
+                    self._drafts.validate_approval(db, who, p)
             r = self.s8.run(db, rows, merged=True)
             if not r.blocking_error:
+                frozen = []
+                for p in rows:
+                    approval = p.recommended_eval_tags.get("approval_record", {})
+                    frozen.append(
+                        {
+                            "proposal_id": p.proposal_id,
+                            "revision": approval.get("revision"),
+                            "diff_sha256": binding(p)["diff_sha256"],
+                            "base_version": p.recommended_eval_tags["base_version"],
+                            "s8a_receipt_id": p.s8a_receipt_id,
+                            "approved_by": approval.get("approved_by"),
+                            "approval_id": approval.get("approval_id"),
+                        }
+                    )
+                r.check_summary_json = r.check_summary_json | {"proposal_revisions": frozen}
                 for p in rows:
                     p.status = "s8b_verified"
                     lifecycle.reflect_status(db, p)

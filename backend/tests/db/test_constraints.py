@@ -30,6 +30,11 @@ def conn(migrated: Engine) -> Iterator[Connection]:
             VALUES ('T','D',1,'action','reviewer','question','queued','check','2026-W48',
                     'v','d','{}')
         """)
+        connection.exec_driver_sql("""
+            INSERT INTO workbench_proposal_revisions
+              (proposal_id,revision,turn_id,diff,diff_sha256,target_repo,base_version,target_files,initial_status,guard)
+            VALUES ('a',1,'T','diff','v','repo','base',ARRAY['path'],'draft','{}')
+        """)
         yield connection
 
 
@@ -64,6 +69,7 @@ FIELDS = {
     "pattern_evidence_reviews": "revision verdict",
     "workbench_discussions": "subject_kind",
     "workbench_discussion_turns": "ordinal kind state",
+    "workbench_proposal_revisions": "revision",
     "improvement_proposals": "risk_level status",
     "s8_check_receipts": "stage",
     "releases": "release_kind status pending_operation manual_decision_action",
@@ -108,6 +114,7 @@ for table, fields in FIELDS.items():
 CHECKS["workbench_discussion_turns_ordinal_check"] = "workbench_discussion_turns SET ordinal=0"
 
 RESTRICT = {
+    "workbench_proposal_revisions_turn_id_fkey": "workbench_discussion_turns WHERE turn_id='T'",
     "kb_snapshots_parent_snapshot_id_fkey": "kb_snapshots WHERE snapshot_id='parent'",
     "kb_snapshot_blobs_blob_sha_indexer_version_fkey": "kb_blobs",
     "kb_wiki_migrations_batch_id_fkey": "kb_wiki_migration_batches",

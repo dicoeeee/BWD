@@ -103,6 +103,14 @@ export function client(caller: string | null, baseUrl?: string) {
       read(http.GET("/api/v1/workbench/configs", { params: { query: { skill_id } } })),
     proposals: (skill_id: string) =>
       read(http.GET("/api/v1/workbench/proposals", { params: { query: { skill_id } } })),
+    draftPreview: (skill_id: string, turn_id: string) =>
+      read(http.GET("/api/v1/workbench/drafts/{turn_id}", { params: { path: { turn_id }, query: { skill_id } } })),
+    applyDraft: (skill_id: string, turn_id: string, body: Schema["DraftExpectation"]) =>
+      read(http.POST("/api/v1/workbench/drafts/{turn_id}/apply", { params: { path: { turn_id }, query: { skill_id } }, body })),
+    revisions: (skill_id: string, proposal_id: string) =>
+      read(http.GET("/api/v1/workbench/proposals/{proposal_id}/revisions", { params: { path: { proposal_id }, query: { skill_id } } })),
+    proposalDrafts: (skill_id: string, proposal_id: string) =>
+      read(http.GET("/api/v1/workbench/proposals/{proposal_id}/drafts", { params: { path: { proposal_id }, query: { skill_id } } })),
     submit: (body: Schema["ManualProposal"]) => read(http.POST("/api/v1/workbench/proposals", { body })),
     review: (proposal_id: string, body: Schema["Review"]) =>
       read(http.POST("/api/v1/workbench/proposals/{proposal_id}/review", { params: { path: { proposal_id } }, body })),

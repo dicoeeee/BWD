@@ -79,6 +79,7 @@
 - **`PatternStatus`**: `emerging`（新出现）| `persistent`（持续）| `rising`（上升）| `proposed`（已出建议）| `released_observing`（已发布待观察）| `resolved`（已解决）| `not_improved`（未见改善）| `regressed`（复发）| `ignored`（已忽略）
 - **`ProposalStatus`**: `draft` | `s8a_blocked` | `NEEDS_SPEC_REVIEW` | `pending_review` | `approved` | `rejected` | `s8b_verified` | `released`
 - **`RiskLevel`**: `low` | `medium` | `high`
+- `workbench_proposal_revisions.initial_status` records the proposal status at creation of that content revision.
 - **`S8Stage`**: `s8a` | `s8b`
 
 ---

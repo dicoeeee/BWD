@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 from bwd.domains.collector.facade import Collector, DetailFilter
 from bwd.domains.kb.facade import KnowledgeBase
 from bwd.kernel.auth import TrustedCallerIdentity
-from bwd.kernel.errors import ConflictError, ForbiddenError, NotFoundError
+from bwd.kernel.errors import NotFoundError
 from bwd.kernel.models import (
     AttributionCard,
     HealingRound,
@@ -26,7 +26,7 @@ from bwd.kernel.settings import Settings
 from bwd.ports.discussion_agent import DiscussionRef
 from bwd.ports.kb_git import KbGitPort
 
-from . import facts, patterns, proposal_scope, s7
+from . import facts, patterns, proposal_scope, s7, s8_offline
 from .discussion_reviews import current_reviews
 from .discussion_types import KbCitation
 from .s8_runner import binding
@@ -55,6 +55,8 @@ class Subject:
     scopes: set[str] = field(default_factory=set)
     family: list[str] = field(default_factory=list)
     version: str = ""
+    evidence: str = ""
+    survivor: str | None = None
     origin: tuple[str, str] = ("", "")
     raw_rounds: set[str] = field(default_factory=set)
     review_patterns: set[str] = field(default_factory=set)
@@ -83,6 +85,8 @@ class Materials:
         proposal_version: list[str] = []
         family: list[str] = []
         p = None
+        parent_evidence = ""
+        survivor = None
         if kind == "proposal":
             row = db.get(ImprovementProposal, key)
             if (
@@ -97,7 +101,15 @@ class Materials:
                 )
                 kind, key, family = parent.kind, parent.key, parent.family
                 proposal_version.append(parent.version)
+                parent_evidence = parent.evidence
+                survivor = parent.survivor
             repo, base, paths = p.target_repo, p.base_version, p.target_files
+            if repo == owner.git_repo_id:
+                base = self.git.resolve_commit(repo, owner.verified_ref)
+            elif repo == owner.enterprise_repo_id:
+                base = s8_offline.enterprise_pin(
+                    self.git, self.git.resolve_commit(owner.git_repo_id, owner.verified_ref), owner
+                )
             ids = {c.card_id: set(c.round_numbers) for c in p.evidence_cards}
             week = week or p.week_key
             title = p.title
@@ -111,6 +123,7 @@ class Materials:
             ptn = visible_pattern(db, who, key, skill)
             catalog = visible_catalog(db, skill, who)
             root = patterns.survivor(catalog, ptn.pattern_id)
+            survivor = root
             family = s7.family(catalog, root)
             original = key != root and any(
                 self.readable(db, who, skill, turn.context)
@@ -147,6 +160,7 @@ class Materials:
         material = Subject(skill, kind, key, week, repo, base, title)
         material.origin = origin
         material.family = family
+        material.survivor = survivor
         material.scopes.add(owner.access_scope)
         material.scopes.add(self.settings.s8_repo_scopes.get(repo, "internal-public"))
         # Knowledge document bytes are supplied only by the KB's filtered Agent view.
@@ -236,6 +250,7 @@ class Materials:
             material.review_patterns.add(pattern)
             versions.append([reference.ref, reference.version, reference.text])
         material.refs = {**reviews, **material.refs}
+        material.evidence = digest([skill, kind, key, title, parent_evidence, versions])
         if p and row and repo not in self.settings.kb_repo_ids:
             meta = row.recommended_eval_tags
             all_sources = len(ids or {}) == len(set(meta.get("evidence_card_ids", [])))
@@ -256,7 +271,9 @@ class Materials:
                     label="当前方案 · " + p.title,
                     version=p.diff_sha256,
                     text=(
-                        p.change_rationale + "\n\n" if can_quote_plan and p.change_rationale else ""
+                        p.change_rationale + "\n\n"
+                        if can_quote_plan and p.change_rationale and not p.historical_rationale
+                        else ""
                     )
                     + p.git_diff_text,
                     proposal_id=p.proposal_id,
@@ -292,51 +309,4 @@ class Materials:
     def readable(
         self, db: Session, who: TrustedCallerIdentity, skill: str, context: dict[str, Any]
     ) -> bool:
-        if not all(who.can_read(s) for s in context["scopes"]):
-            return False
-        for task_id, scope in context["tasks"].items():
-            task = db.get(HealingTask, task_id)
-            if (
-                not who.can_read(scope)
-                or not task
-                or task.skill_id != skill
-                or not who.can_read(f"project:{task.product_id}/{task.project_id}")
-            ):
-                return False
-        try:
-            owner = authorized(db, skill, who)
-            for repo, paths in context.get("targets", [[context["repo"], context["paths"]]]):
-                if not who.can_read(self.settings.s8_repo_scopes.get(repo, "internal-public")):
-                    return False
-                if not all(
-                    who.can_read(proposal_scope.scope(self.settings, repo, path, owner))
-                    for path in paths
-                ):
-                    return False
-            for ident in context.get("review_patterns", []):
-                visible_pattern(db, who, ident, skill)
-            for ident in context.get("proposals", []):
-                row = db.get(ImprovementProposal, ident)
-                if not row or row.skill_id != skill:
-                    return False
-                p = proposal_scope.view(db, self.settings, row, who)
-                if not p or not all(
-                    who.can_read(proposal_scope.scope(self.settings, p.target_repo, path, owner))
-                    for path in p.target_files
-                ):
-                    return False
-                if p.pattern_id:
-                    visible_pattern(db, who, p.pattern_id, skill)
-            for ident in context.get("raw_rounds", []):
-                r = db.scalar(select(HealingRound).where(HealingRound.invocation_id == ident))
-                if (
-                    not r
-                    or r.case_access_records
-                    or (db.get_one(HealingTask, r.healing_task_id).case_source_type != "unqueried")
-                ):
-                    return False
-            for source in context["knowledge"]:
-                self.knowledge(db, who, KbCitation.model_validate(source))
-        except (ForbiddenError, NotFoundError, ConflictError):
-            return False
-        return True
+        return proposal_scope.context_visible(db, self.settings, who, skill, context)

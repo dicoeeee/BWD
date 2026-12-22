@@ -9,6 +9,7 @@ import { Conflict, layers } from "./shared";
 import { ReviewDossier } from "./ReviewDossier";
 import { Manual } from "./Manual";
 import { CandidateHistory } from "./CandidateHistory";
+import { DraftChooser, RevisionHistory } from "./DraftReview";
 
 type Proposal = Schema["ProposalView"];
 type Info = Schema["SkillDetail"];
@@ -43,7 +44,7 @@ export function Proposals({ info }: { info: Info }) {
     <div className="flex flex-wrap items-center gap-3">
       <h2>建议队列 <span className="badge neutral">{rows.filter(open).length} 待审</span></h2>
       {!!rows.length && <Select aria-label="选择建议" className="max-w-full flex-1" value={proposal?.proposal_id ?? ""}
-        onChange={e => update({ proposal_id: e.target.value, pattern_id: null, section: null })}>
+        onChange={e => update({ proposal_id: e.target.value, pattern_id: null, section: null,review_revision:null })}>
         {!proposal && <option value="" disabled>此建议不在当前范围内</option>}
         {rows.map(p => <option value={p.proposal_id} key={p.proposal_id}>
           {state[p.status]}　{p.title} · {p.proposal_id}
@@ -55,7 +56,10 @@ export function Proposals({ info }: { info: Info }) {
     {issue && <Button onClick={() => update({tab:"item",owner_skill:skill,pattern_id:issue.pattern_id,
       proposal_id:null,offset:null,section:null})}>查看原问题与证据 · {issue.title}</Button>}
     {creating && <Manual close={() => create(false)} />}
-    {proposal ? <Review key={JSON.stringify([proposal.proposal_id, proposal.diff_sha256, proposal.s8a_receipt_id, proposal.status])}
+    {proposal && params.has("review_revision") && Number(params.get("review_revision"))!==proposal.revision ?
+      <section role="alert" className="warn rounded-lg p-4"><p>打开时指定的是 v{params.get("review_revision")}，当前正式修订已是 v{proposal.revision}。</p>
+        <Button onClick={()=>update({review_revision:String(proposal.revision)})}>核对当前修订 v{proposal.revision}</Button></section> :
+      proposal ? <Review key={JSON.stringify([proposal.proposal_id, proposal.revision, proposal.diff_sha256, proposal.s8a_receipt_id, proposal.status])}
       p={proposal} reviewer={info.is_bwd_reviewer} ready={ready} refresh={refetch} /> :
       <Empty>{id ? "此建议不在当前范围内" : "当前 Skill 暂无建议"}</Empty>}
     {proposal && <CandidateHistory key={proposal.proposal_id} owner={skill} proposals={[proposal.proposal_id]}/>}
@@ -78,7 +82,7 @@ function Review({ p, reviewer, ready, refresh }: {
   const [pairs, setPairs] = useState<Schema["VersionPair"][]>([]);
   const decision = useMutation({
     mutationFn: (action: Schema["Review"]["action"]) => api.review(p.proposal_id, {
-      action, skill_id: skill, expected_diff_sha256: p.diff_sha256,
+      action, skill_id: skill, expected_revision:p.revision, expected_diff_sha256: p.diff_sha256,
       expected_s8a_receipt_id: p.s8a_receipt_id, reviewer_note: note || null,
       git_diff_text: action === "edit" ? diff : undefined,
       confirmed_clause_ids: action === "approve" ? confirmed : [],
@@ -86,7 +90,7 @@ function Review({ p, reviewer, ready, refresh }: {
       migration_versions: action === "approve" ? pairs : [],
     }),
     onSuccess: async () => {
-      await Promise.all(["wb", "patterns", "weekly", "improvements"].map(key => cache.invalidateQueries({ queryKey: [key] })));
+      await Promise.all(["wb", "patterns", "weekly", "improvements", "revisions", "draft-preview"].map(key => cache.invalidateQueries({ queryKey: [key] })));
     },
   });
   const spec = p.status === "NEEDS_SPEC_REVIEW";
@@ -104,6 +108,7 @@ function Review({ p, reviewer, ready, refresh }: {
   return <div className="space-y-3 wrap-anywhere">
     <div className="space-y-2 border-b pb-3">
         <div className="flex flex-wrap items-center gap-2">
+          <span className="badge neutral">{p.revision?`当前修订 v${p.revision}`:"早期版本"}</span>
           <span className={"badge " + riskTone[p.risk_level]}>{risk[p.risk_level]}风险</span>
           <span className={"badge " + (blocked ? "danger" : spec ? "warn" : approved ? "pass" : "info")}>
             {spec || blocked ? "S8a · " + p.status : p.status === "pending_review" ? "S8a 通过" : state[p.status]}
@@ -121,7 +126,9 @@ function Review({ p, reviewer, ready, refresh }: {
           <pre className="mt-2 rounded-md bg-subtle p-2">{p.blocking_error}</pre>
         </details>}
     </div>
+    <DraftChooser key={p.proposal_id} proposal={p.proposal_id} owner={skill} week={p.week_key}/>
     <ReviewDossier p={p}/>
+    <RevisionHistory key={p.s8a_receipt_id} proposal={p.proposal_id} owner={skill}/>
       {(spec || !!p.spec_review_items.length) && <details className="warn rounded-lg p-3" open={spec}>
         <summary className="cursor-pointer font-semibold">受影响条款 · {p.spec_review_items.length}</summary>
         {p.spec_review_items.map(item => {

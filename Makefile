@@ -124,3 +124,7 @@ guide: web-deps
 .PHONY: discussion-live-verify
 discussion-live-verify: web-deps
 	cd backend && PYTHONPATH=tests:../scripts $(UV) run --locked python -u ../web/e2e/discussion_live.py
+
+.PHONY: draft-live-verify
+draft-live-verify:
+	$(PY) pytest -q -s tests/workbench/live_draft_review.py

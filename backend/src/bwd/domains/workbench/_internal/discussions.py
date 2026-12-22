@@ -9,16 +9,23 @@ from sqlalchemy.orm import Session
 
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.db import session_factory
-from bwd.kernel.enums import DiscussionKind, DiscussionState
 from bwd.kernel.errors import ConflictError, ForbiddenError, NotFoundError
 from bwd.kernel.models import WorkbenchDiscussion as Thread
 from bwd.kernel.models import WorkbenchDiscussionTurn as Turn
 from bwd.ports.auth import AuthIdentityPort
 from bwd.ports.discussion_agent import DiscussionRef
 
-from . import facts
+from . import discussion_history, draft_anchor, facts
 from .discussion_material import Materials, Subject, digest
-from .discussion_types import DECISIONS, Ask, Decide, DecisionSummary, DiscussionView, TurnView
+from .discussion_types import (
+    DECISIONS,
+    Ask,
+    Decide,
+    DecisionSummary,
+    DiscussionView,
+    KbCitation,
+    TurnView,
+)
 from .evidence_types import ImprovementList
 
 
@@ -32,31 +39,6 @@ def history(db: Session, thread: Thread) -> Sequence[Turn]:
     return db.scalars(
         select(Turn).filter_by(discussion_id=thread.discussion_id).order_by(Turn.ordinal)
     ).all()
-
-
-def view_turn(row: Turn) -> TurnView:
-    result = row.result or {}
-    return TurnView(
-        model_name=result.get("model_name"),
-        turn_id=row.turn_id,
-        actor=row.actor,
-        text=row.text,
-        kind=DiscussionKind(row.kind),
-        state=DiscussionState(row.state),
-        created_at=row.created_at,
-        owner=row.owner,
-        references=row.context["refs"],
-        constraints=row.context.get("constraints", []),
-        answer=result.get("answer"),
-        citations=result.get("citations", []),
-        diff=result.get("diff"),
-        repo=row.context["repo"],
-        base=row.context["base"],
-        paths=row.context["paths"],
-        continuity=result.get("continuity"),
-        evidence_version=row.evidence_version,
-        error=row.error,
-    )
 
 
 class Discussions:
@@ -132,7 +114,7 @@ class Discussions:
                 repo=s.repo,
                 base=s.base,
                 paths=list(s.files),
-                turns=[view_turn(t) for t in rows],
+                turns=[discussion_history.view_turn(t) for t in rows],
                 decision=self._decision(db, who, s, rows),
             )
 
@@ -166,10 +148,29 @@ class Discussions:
                     raise NotFoundError("Unknown discussion action")
                 if prior.request_digest != fingerprint:
                     raise ConflictError("此消息标识已用于其他内容。")
-                return view_turn(prior)
+                return discussion_history.view_turn(prior)
             if body.expected_version != s.version:
                 raise ConflictError("证据或目标基线已更新，请刷新后核对。")
             rows = self.allowed(db, who, thread)
+            target = (
+                draft_anchor.target(db, self.materials.settings, who, s)
+                if body.kind == "draft"
+                else None
+            )
+            foreign = []
+            if body.kind == "draft":
+                for condition in discussion_history.conditions(
+                    db,
+                    skill,
+                    thread.discussion_id,
+                    s.family,
+                    target.proposal_id if target else None,
+                ):
+                    if condition.discussion_id != thread.discussion_id and self.materials.readable(
+                        db, who, skill, condition.context
+                    ):
+                        foreign.append(condition)
+                rows = sorted([*rows, *foreign], key=lambda t: (t.created_at, t.ordinal, t.turn_id))
             selected: list[DiscussionRef] = []
             knowledge: list[dict[str, Any]] = []
             if isinstance(body, Ask):
@@ -185,11 +186,11 @@ class Discussions:
             elif body.kind in ("awaiting_evidence", "external") and not (body.owner or "").strip():
                 raise ConflictError("请填写补证负责人或外部跟踪对象。")
             # Inferences can use earlier turns. Preserve their original grants on every descendant.
-            parents = [
-                r
-                for r in rows
-                if r.kind == "constraint" or (r.kind not in DECISIONS and r.state != "interrupted")
-            ]
+            selected_knowledge = list(knowledge)
+            parents, human_only, prompt_knowledge = discussion_history.select_history(
+                rows, selected_knowledge
+            )
+            human_only = sorted(set(human_only) | {t.turn_id for t in foreign})
             guards = [r.context for r in parents]
             tasks = dict(s.tasks)
             scopes = set(s.scopes)
@@ -209,7 +210,10 @@ class Discussions:
                 for k in guard["knowledge"]:
                     if k not in knowledge:
                         knowledge.append(k)
-            context = dict(
+            context: dict[str, Any] = dict(
+                selected_knowledge=selected_knowledge,
+                human_only=human_only,
+                prompt_knowledge=prompt_knowledge,
                 targets=[[repo, sorted(paths)] for repo, paths in sorted(targets.items())],
                 review_patterns=sorted(review_patterns),
                 origin=s.origin,
@@ -233,6 +237,13 @@ class Discussions:
                 )
                 or 0
             )
+            if body.kind == "draft":
+                context["formal_anchor"] = draft_anchor.anchor(target)
+                if target and target.proposal_id not in context["proposals"]:
+                    context["proposals"] = [*context["proposals"], target.proposal_id]
+                context["knowledge_versions"] = draft_anchor.knowledge_versions(
+                    db, who, [KbCitation.model_validate(k) for k in prompt_knowledge], current=False
+                )
             row = Turn(
                 turn_id=uuid4().hex,
                 discussion_id=thread.discussion_id,
@@ -252,7 +263,7 @@ class Discussions:
             )
             db.add(row)
             db.flush()
-            return view_turn(row)
+            return discussion_history.view_turn(row)
 
     def retry(
         self,
@@ -288,7 +299,7 @@ class Discussions:
                 ):
                     raise ConflictError("材料或后续对话已更新，请提交新的追问。")
                 row.state, row.error = "queued", None
-            return view_turn(row)
+            return discussion_history.view_turn(row)
 
     def suppressed(
         self, db: Session, auth: AuthIdentityPort, skill: str, key: str, week: str | None

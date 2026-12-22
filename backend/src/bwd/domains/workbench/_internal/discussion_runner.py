@@ -23,7 +23,7 @@ from .discussion_material import Subject, digest
 from .discussions import Discussions, history
 
 
-def draft_diff(files: dict[str, str], result: DiscussionAnswer) -> str | None:
+def draft_patch(files: dict[str, str], result: DiscussionAnswer) -> tuple[str | None, list[str]]:
     changed = files.copy()
     for edit in result.edits:
         content = changed.get(edit.path)
@@ -41,7 +41,7 @@ def draft_diff(files: dict[str, str], result: DiscussionAnswer) -> str | None:
             before.splitlines(True), changed[path].splitlines(True), "a/" + path, "b/" + path
         ):
             parts.append(line if line.endswith("\n") else line + "\n\\ No newline at end of file\n")
-    return "".join(parts) or None
+    return "".join(parts) or None, [p for p in files if files[p] != changed[p]]
 
 
 class DiscussionRunner:
@@ -107,21 +107,26 @@ class DiscussionRunner:
             for t in history(db, thread)
             if t.ordinal < row.ordinal and t.kind in ("question", "constraint", "draft")
         ]
+        parent_ids = row.context["parents"]
+        parent_rows = {
+            p.turn_id: p for p in db.scalars(select(Turn).where(Turn.turn_id.in_(parent_ids)))
+        }
         included = [
-            t
-            for t in earlier
-            if t.turn_id in row.context["parents"]
-            and (t.state == "completed" or t.kind == "constraint")
-            and self.service.materials.readable(db, who, s.skill, t.context)
+            parent_rows[key]
+            for key in parent_ids
+            if key in parent_rows
+            and (parent_rows[key].state == "completed" or parent_rows[key].kind == "constraint")
+            and self.service.materials.readable(db, who, s.skill, parent_rows[key].context)
         ]
+        human_only = set(row.context.get("human_only", []))
         records = tuple(
             DiscussionExchange(
                 kind=t.kind,
                 message=t.text,
-                answer=(t.result or {}).get("answer"),
-                citations=(t.result or {}).get("citations", ()),
-                evidence=tuple(t.context["refs"]),
-                draft=(t.result or {}).get("diff"),
+                answer=None if t.turn_id in human_only else (t.result or {}).get("answer"),
+                citations=() if t.turn_id in human_only else (t.result or {}).get("citations", ()),
+                evidence=() if t.turn_id in human_only else tuple(t.context["refs"]),
+                draft=None if t.turn_id in human_only else (t.result or {}).get("diff"),
             )
             for t in included
         )
@@ -129,6 +134,8 @@ class DiscussionRunner:
         last = included[-1] if included else None
         reuse = (
             last
+            and not human_only
+            and earlier
             and last is earlier[-1]
             and last.result
             and row.attempt == 0
@@ -137,7 +144,7 @@ class DiscussionRunner:
         )
         # Only reuse an external session whose entire transcript is still allowed.
         if reuse and last and last.result:
-            reuse = set(last.result["lineage"]).issubset(t.turn_id for t in included)
+            reuse = last.result["lineage"] == [t.turn_id for t in included]
         work = (
             last.result["workspace"]
             if reuse and last and last.result
@@ -203,7 +210,7 @@ class DiscussionRunner:
             answer = receipt.answer
             if set(answer.citations) - {r["ref"] for r in row.context["refs"]}:
                 raise ValueError("Unverified citation")
-            patch = draft_diff(s.files, answer)
+            patch, changed_paths = draft_patch(s.files, answer)
             if (row.kind == "draft" and not patch) or (row.kind != "draft" and patch):
                 raise ValueError("Inconsistent draft")
             result = dict(
@@ -211,6 +218,7 @@ class DiscussionRunner:
                 answer=answer.answer,
                 citations=answer.citations,
                 diff=patch,
+                changed_paths=changed_paths,
                 continuity=receipt.continuity,
                 workspace=workspace,
                 external=receipt.external_id,
