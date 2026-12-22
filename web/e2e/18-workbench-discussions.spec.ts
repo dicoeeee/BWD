@@ -44,6 +44,8 @@ test("18 · 逐轮核实、追加约束、查看草案并人工处置", async ({
   await disposition.getByLabel("跟进人或对象").fill("构建组");
   await disposition.getByRole("button",{name:"保存处置"}).click();
   await expect(disposition).toContainText("还需对照旧模块的外验日志");
+  await disposition.getByRole("heading",{name:"人工处置"}).evaluate(node=>node.scrollIntoView({block:"center",behavior:"instant"}));
+  await expect(disposition.getByText(/跟进\s+构建组/)).toBeInViewport();
   await capture(page,"04-interactive-decision",folder);
   await page.goto(`/workbench?skill_id=${skill}&tab=list&week_key=${week}`);
   const listed=page.locator("article").filter({hasText:"还需对照旧模块的外验日志"});

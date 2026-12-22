@@ -1,0 +1,124 @@
+{
+  "implementation": "6088153",
+  "baseline": "2e922a9",
+  "backend": {
+    "command": "make test-parallel",
+    "report": ".local_runtime/parallel/run-zch0zpog",
+    "workers": [
+      {
+        "id": "w1",
+        "executed": 195,
+        "cleanup": "verified"
+      },
+      {
+        "id": "w2",
+        "executed": 196,
+        "cleanup": "verified"
+      },
+      {
+        "id": "w3",
+        "executed": 187,
+        "cleanup": "verified"
+      },
+      {
+        "id": "w4",
+        "executed": 350,
+        "cleanup": "verified"
+      },
+      {
+        "id": "w5",
+        "executed": 250,
+        "cleanup": "verified"
+      },
+      {
+        "id": "w6",
+        "executed": 234,
+        "cleanup": "verified"
+      }
+    ],
+    "executed_exactly_once": 1412,
+    "passed": 1411,
+    "skips": [
+      [
+        "tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data",
+        "BWD_RUN_LIVE_ICODE_SMOKE=1"
+      ]
+    ],
+    "warnings": 0
+  },
+  "web": {
+    "command": "make web-verify",
+    "groups": [
+      3,
+      7,
+      12,
+      70
+    ],
+    "passed": 92,
+    "instrumented_pages": 89,
+    "expected_resource_errors": {
+      "409": 19,
+      "404": 2
+    },
+    "positive_console_errors": 0,
+    "unexpected_console_errors": 0,
+    "application_console_errors": 0,
+    "uncaught_page_errors": 0,
+    "http_5xx": 0,
+    "horizontal_overflow": 0,
+    "screenshots": [
+      "01-main-light.png",
+      "02-main-dark.png",
+      "03-interactive-draft.png",
+      "04-interactive-decision.png",
+      "05-empty-state.png",
+      "06-embed-mode.png"
+    ],
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "focused": {
+    "passed": 14
+  },
+  "architecture": {
+    "import_contracts": 7,
+    "architecture_tests": 7,
+    "mypy_files": 237
+  },
+  "migrations": {
+    "head": "0004_workbench_discussions",
+    "public_tables": [
+      28,
+      0,
+      28
+    ],
+    "legacy_tables": [
+      4,
+      0,
+      4
+    ]
+  },
+  "demo": {
+    "proposal_id": "demo-11-spec",
+    "formal_status": "NEEDS_SPEC_REVIEW",
+    "diff_sha256": "79e8c066639c5101da8255f6fbad350bf5c594f102e807bbe60dfccf1d4c1fa6",
+    "target_files": [
+      "skills/ci-self-healing/SKILL.md"
+    ],
+    "adapter": "icode",
+    "available_materials": [
+      "proposal:demo-11-spec",
+      "round:demo-alpha-1",
+      "round:demo-alpha-2"
+    ]
+  },
+  "live": "live-acceptance.json",
+  "reviews": {
+    "rework_rounds": 2,
+    "architecture": "passed",
+    "business": "passed",
+    "human": "pending"
+  }
+}
