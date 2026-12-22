@@ -1,0 +1,48 @@
+{
+  "synthetic": true,
+  "model": "huoshan-ds-v4.1-flash-volc",
+  "worker_pid": 40762,
+  "turns": [
+    {
+      "turn_id": "d9699efdff804c829bc40ac7b618f4d6",
+      "kind": "question",
+      "citations": [
+        "round:synthetic-draft-review/1"
+      ],
+      "continuity": "new",
+      "model_name": "huoshan-ds-v4.1-flash-volc"
+    },
+    {
+      "turn_id": "1684a40292be4df096b7e660c614559d",
+      "kind": "constraint",
+      "citations": [
+        "round:synthetic-draft-review/1"
+      ],
+      "continuity": "resumed",
+      "model_name": "huoshan-ds-v4.1-flash-volc"
+    },
+    {
+      "turn_id": "5ddac65f428249e581368cfa53f2f05a",
+      "kind": "draft",
+      "citations": [
+        "round:synthetic-draft-review/1"
+      ],
+      "continuity": "resumed",
+      "model_name": "huoshan-ds-v4.1-flash-volc"
+    }
+  ],
+  "constraint": "只有标记 legacy-compat 的旧模块需要保留 Java 11，其他模块段落原样保留。",
+  "source_turn": "5ddac65f428249e581368cfa53f2f05a",
+  "proposal": "prop-6794c758ed154fc0809e025661ddbb96",
+  "revision": 2,
+  "s8a_receipt_id": "s8-465cca398dce4ebda84dec64541ceecc",
+  "s8a_passed": true,
+  "base": "d30a8eaccd5ea6a0e5a2bc4fe9da1c16ef38b71d",
+  "draft_sha256": "c8b22ac82ccd10aa5c57084521d77a3b8e20494bfd8a3457edce3687c7a88c21",
+  "draft": "--- a/skills/ci-self-healing/references/notes.md\n+++ b/skills/ci-self-healing/references/notes.md\n@@ -1,7 +1,7 @@\n # Build notes\n \n ## Legacy modules\n-Run the regular build.\n+For modules marked legacy-compat, keep the Java 11 toolchain and run the regular build.\n \n ## Other modules\n Use the standard build image.\n",
+  "changed_files": [
+    "skills/ci-self-healing/references/notes.md"
+  ],
+  "other_modules_unchanged": true,
+  "idempotent_retry": true
+}

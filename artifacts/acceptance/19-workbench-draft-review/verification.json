@@ -1,0 +1,139 @@
+{
+  "implementation": "870bad6",
+  "baseline": "b870d24",
+  "backend": {
+    "command": "make test-parallel",
+    "report": ".local_runtime/parallel/run-6t71rzy1",
+    "workers": [
+      {
+        "id": "w1",
+        "executed": 385,
+        "cleanup": "verified"
+      },
+      {
+        "id": "w2",
+        "executed": 189,
+        "cleanup": "verified"
+      },
+      {
+        "id": "w3",
+        "executed": 241,
+        "cleanup": "verified"
+      },
+      {
+        "id": "w4",
+        "executed": 203,
+        "cleanup": "verified"
+      },
+      {
+        "id": "w5",
+        "executed": 250,
+        "cleanup": "verified"
+      },
+      {
+        "id": "w6",
+        "executed": 155,
+        "cleanup": "verified"
+      }
+    ],
+    "executed_exactly_once": 1423,
+    "passed": 1422,
+    "skips": [
+      [
+        "tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data",
+        "BWD_RUN_LIVE_ICODE_SMOKE=1"
+      ]
+    ],
+    "warnings": 0
+  },
+  "web": {
+    "command": "make web-verify",
+    "groups": [
+      3,
+      7,
+      12,
+      72
+    ],
+    "passed": 94,
+    "instrumented_pages": 91,
+    "expected_resource_errors": {
+      "409": 20,
+      "404": 2
+    },
+    "positive_console_errors": 0,
+    "unexpected_console_errors": 0,
+    "application_console_errors": 0,
+    "uncaught_page_errors": 0,
+    "http_5xx": 0,
+    "horizontal_overflow": 0,
+    "screenshots": [
+      "01-main-light.png",
+      "02-main-dark.png",
+      "03-interactive-comparison.png",
+      "04-interactive-receipt.png",
+      "05-empty-state.png",
+      "06-embed-mode.png"
+    ],
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "focused": {
+    "passed": 23
+  },
+  "architecture": {
+    "import_contracts": 7,
+    "architecture_tests": 7,
+    "mypy_files": 245
+  },
+  "migrations": {
+    "head": "0005_proposal_revisions",
+    "public_tables": [
+      29,
+      0,
+      29
+    ],
+    "legacy_tables": [
+      4,
+      0,
+      4
+    ]
+  },
+  "live": "live-review.json",
+  "reviews": {
+    "rework_rounds": 2,
+    "architecture": "passed",
+    "business": "passed",
+    "human": "pending"
+  },
+  "demo": {
+    "synthetic": true,
+    "model": "huoshan-ds-v4.1-flash-volc",
+    "proposal": "prop-6c505752b84e40a8af89542bbe19c13e",
+    "first_draft": "8ab0bc6b102b4c3d9a7a6083a5745a1c",
+    "current_draft": "1cbedfc4d4a146fe9c5a8ab9e2a1a283",
+    "source": "round:ticket19-synthetic-java11/1",
+    "base": "a89c24d6c698b6fd9dd28811ce87e09bd2562a65",
+    "current_revision": 1,
+    "can_apply": true,
+    "compare_url": "http://127.0.0.1:28418/workbench?skill_id=ci-self-healing&week_key=2026-W48&tab=draft-review&owner_skill=ci-self-healing&turn_id=1cbedfc4d4a146fe9c5a8ab9e2a1a283",
+    "chooser_url": "http://127.0.0.1:28418/workbench?skill_id=ci-self-healing&week_key=2026-W48&tab=proposals&owner_skill=ci-self-healing&proposal_id=prop-6c505752b84e40a8af89542bbe19c13e&section=drafts",
+    "browser": {
+      "browser": "Chrome",
+      "viewport": [
+        1440,
+        900
+      ],
+      "draft_count": 2,
+      "current_draft_submittable": true,
+      "old_draft_blocked": true,
+      "errors": {
+        "console": 0,
+        "page": 0,
+        "http": 0,
+        "overflow": 0
+      }
+    }
+  }
+}
