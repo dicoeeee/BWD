@@ -1,11 +1,12 @@
 import { Suspense, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ClipboardList, FileDiff, GitMerge, Zap } from "lucide-react";
+import { FileDiff, GitMerge, Zap } from "lucide-react";
 import type { Schema } from "@/api/client";
 import { GitDiffPanel } from "@/components/diff/GitDiffPanel";
 import { Button, Empty, Failure, Loading, Select } from "@/components/ui/controls";
 import { useFilters, useWorkspace } from "@/lib/scope";
-import { causes, Conflict, layers, TaskLink } from "./shared";
+import { Conflict, layers } from "./shared";
+import { ReviewDossier } from "./ReviewDossier";
 import { Manual } from "./Manual";
 import { CandidateHistory } from "./CandidateHistory";
 
@@ -72,6 +73,8 @@ function Review({ p, reviewer, ready, refresh }: {
   const [diff, write] = useState(p.git_diff_text);
   const [note, annotate] = useState(p.reviewer_note ?? "");
   const [confirmed, confirm] = useState<string[]>([]);
+  const [showSamples, expandSamples] = useState(false);
+  const [samplesOpened, mountSamples] = useState(false);
   const [pairs, setPairs] = useState<Schema["VersionPair"][]>([]);
   const decision = useMutation({
     mutationFn: (action: Schema["Review"]["action"]) => api.review(p.proposal_id, {
@@ -98,9 +101,8 @@ function Review({ p, reviewer, ready, refresh }: {
     update({ proposal_id: p.proposal_id }, true);
     decision.mutate(action);
   }
-  return <div className="grid items-start gap-4 wrap-anywhere xl:grid-cols-[350px_minmax(0,1fr)]">
-    <section className="card space-y-4 p-4">
-      <div className="space-y-2">
+  return <div className="space-y-3 wrap-anywhere">
+    <div className="space-y-2 border-b pb-3">
         <div className="flex flex-wrap items-center gap-2">
           <span className={"badge " + riskTone[p.risk_level]}>{risk[p.risk_level]}风险</span>
           <span className={"badge " + (blocked ? "danger" : spec ? "warn" : approved ? "pass" : "info")}>
@@ -108,14 +110,17 @@ function Review({ p, reviewer, ready, refresh }: {
           </span>
         </div>
         <h2>{p.title}</h2>
-        <code className="block text-xs text-secondary">{p.proposal_id} · {p.week_key}</code>
-        <p>{p.improvement_layer === "bwd_knowledge" ? "来源 Skill" : "目标 Skill"}　<code>{p.skill_id}</code></p>
-        <p>{layers[p.improvement_layer] ?? p.improvement_layer}　<code>{p.target_repo}</code></p>
+        <div className="flex flex-wrap gap-x-4 text-xs text-secondary">
+          <code>{p.proposal_id} · {p.week_key}</code>
+          <p>{p.improvement_layer === "bwd_knowledge" ? "来源 Skill" : "目标 Skill"}　<code>{p.skill_id}</code></p>
+          <p>{layers[p.improvement_layer] ?? p.improvement_layer}　<code>{p.target_repo}</code></p>
+        </div>
         {p.blocking_error && <details open={blocked} className="text-xs">
           <summary className="cursor-pointer text-secondary">{spec ? "条款来源已变更，查看预检日志" : "预检阻断原因"}</summary>
           <pre className="mt-2 rounded-md bg-subtle p-2">{p.blocking_error}</pre>
         </details>}
-      </div>
+    </div>
+    <ReviewDossier p={p}/>
       {(spec || !!p.spec_review_items.length) && <details className="warn rounded-lg p-3" open={spec}>
         <summary className="cursor-pointer font-semibold">受影响条款 · {p.spec_review_items.length}</summary>
         {p.spec_review_items.map(item => {
@@ -136,26 +141,20 @@ function Review({ p, reviewer, ready, refresh }: {
           </div>;
         })}
       </details>}
-      {p.modifies_profile_disposition && <div className="warn space-y-2 rounded-lg p-3">
-        <strong>Profile 处置方式变更 · 需同步题库</strong>
-        <p className="text-xs text-primary">受影响样本　<code>{p.affected_eval_sample_ids.join("、") || "无"}</code></p>
-        {p.policy_migrations.map(m => <Migration key={m.sample_id} item={m} disabled={disabled || awaitingMerge}
-          onChange={pair => setPairs(prev => [...prev.filter(x => x.sample_id !== m.sample_id), ...pair])} />)}
-      </div>}
-      <div className="space-y-2 border-t pt-3">
-        <h2><ClipboardList />冻结证据卡 <span className="badge neutral">{p.evidence_cards.length}</span></h2>
-        {!p.evidence_cards.length && <p className="text-secondary">无关联证据</p>}
-        <div className="max-h-72 space-y-3 overflow-y-auto">
-          {p.evidence_cards.map(c => <div key={c.card_id} className="space-y-1 rounded-md bg-subtle p-3 text-xs leading-5">
-            <TaskLink id={c.healing_task_id} />
-            <div>{c.primary_category} · {causes[c.attribution_type] ?? c.attribution_type}</div>
-            <p>{c.root_cause}</p>
-            <details className="text-secondary"><summary className="cursor-pointer">轮次 {c.round_numbers.join("、") || "—"} · 证据引用</summary>
-              <code>{c.card_id}</code><p>{c.evidence_kinds.join(" · ")}</p></details>
-          </div>)}
+      {p.modifies_profile_disposition && <section aria-label="评测样本确认" className="card space-y-2 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div><h2>评测样本确认</h2>
+            <p className="text-xs text-secondary">Profile 处置方式变更 · 这些样本用于验证新规则。已确认 {reviewing && !approved ? pairs.length : p.policy_migrations.filter(m => m.confirmed).length} / {p.policy_migrations.length} 项</p>
+          </div>
+          <Button aria-expanded={showSamples} onClick={() => { mountSamples(true); expandSamples(!showSamples); }}>{showSamples ? "收起样本" : "查看受影响的评测样本"}</Button>
         </div>
-      </div>
-    </section>
+        {samplesOpened && <div className="space-y-2" hidden={!showSamples}>
+          <p className="text-xs text-secondary">受影响样本　<code>{p.affected_eval_sample_ids.join("、") || "无"}</code></p>
+          {p.policy_migrations.map(m => <Migration key={m.sample_id} item={m} disabled={disabled || awaitingMerge}
+            pair={pairs.find(pair => pair.sample_id === m.sample_id)}
+            onChange={pair => setPairs(prev => [...prev.filter(x => x.sample_id !== m.sample_id), ...pair])}/>)}
+        </div>}
+      </section>}
     <section className="card space-y-3 p-4">
       <h2><FileDiff />变更对比 <code title={p.base_version} className="ml-auto text-xs font-normal text-secondary">
         {p.target_repo} @ {p.base_version.slice(0, 10)}</code></h2>
@@ -189,12 +188,12 @@ function Review({ p, reviewer, ready, refresh }: {
   </div>;
 }
 
-function Migration({ item: m, disabled, onChange }: {
-  item: Schema["Migration"]; disabled: boolean; onChange: (p: Schema["VersionPair"][]) => void;
+function Migration({ item: m, pair, disabled, onChange }: {
+  item: Schema["Migration"]; pair?: Schema["VersionPair"]; disabled: boolean; onChange: (p: Schema["VersionPair"][]) => void;
 }) {
-  const [base, baseline] = useState(m.baseline_sample_version);
-  const [next, candidate] = useState(m.candidate_sample_version);
-  const [checked, check] = useState(m.confirmed);
+  const [base, baseline] = useState(pair?.baseline_sample_version ?? m.baseline_sample_version);
+  const [next, candidate] = useState(pair?.candidate_sample_version ?? m.candidate_sample_version);
+  const [checked, check] = useState(!!pair || (disabled && m.confirmed));
   const fields = [["基线", base, baseline], ["候选", next, candidate]] as const;
   return <div className="space-y-2 border-t pt-2 text-xs text-primary">
     <code>{m.sample_id}</code>

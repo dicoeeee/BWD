@@ -7,6 +7,7 @@ import { palette } from "@/components/graph/presentation";
 import { useFilters, useWorkspace } from "@/lib/scope";
 import { Explorer } from "./Explorer";
 import { Wiki } from "./Wiki";
+import { PinnedSource } from "./Document";
 
 const levels = { global: "全局", stack_family: "技术栈", product: "产品", project: "项目" };
 const states = { published: "已发布", needs_review: "待复核", draft: "草稿", deprecated: "已弃用" };
@@ -27,7 +28,7 @@ export default function Knowledge() {
         <p>{wiki ? "按产品导入 Wiki，抽检通过后逐条确认写入候选分支。" : "跨 Skill 共享知识快照，按当前身份展示可访问的仓库与关联案例。"}</p>
       </div>
       <div className="seg">
-        <button aria-pressed={!wiki} onClick={() => update({ tab: null })}><BookOpen className="mr-1.5 inline" size={14} />检索与图谱</button>
+        <button aria-pressed={!wiki && params.get("view") !== "source"} onClick={() => update({ tab: null, view: null })}><BookOpen className="mr-1.5 inline" size={14} />检索与图谱</button>
         <button aria-pressed={wiki} onClick={() => update({ tab: "wiki" })}><FileText className="mr-1.5 inline" size={14} />Wiki 迁移审校</button>
       </div>
     </div>
@@ -36,7 +37,9 @@ export default function Knowledge() {
         .filter(r => r !== "bwd-kb-shared").map(r => r.replace(/^bwd-kb-/, ""))} /> :
         !snapshot ? <Empty>{selected ? "该快照不可用或尚未就绪" : "暂无可读取的知识快照"}
           {selected && <Button onClick={() => update({ snapshot_id: null })}>返回默认快照</Button>}</Empty> :
-          <SearchPage snapshot={snapshot} snapshots={ready} />}
+          params.get("view") === "source" && selected && params.get("node_ref") ?
+            <PinnedSource snapshot={snapshot} nodeRef={params.get("node_ref")!}/> :
+            <SearchPage snapshot={snapshot} snapshots={ready} />}
   </>;
 }
 

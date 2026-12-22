@@ -161,6 +161,16 @@ def view(
     visible = cards(db, ids, who, skill.skill_id, lock=write)
     if ids and (not visible or (write and len(visible) != len(ids))):
         return None
+    rationale_scopes = meta.get("rationale_scopes")
+    readable_rationale = (
+        len(visible) == len(ids)
+        and isinstance(rationale_scopes, list)
+        and bool(rationale_scopes) == bool(ids)
+        and all(
+            isinstance(s, str) and s.startswith("project:") and who.can_read(s)
+            for s in rationale_scopes
+        )
+    )
     return ProposalView(
         skill_id=row.skill_id,
         proposal_id=row.proposal_id,
@@ -168,6 +178,7 @@ def view(
         week_key=row.week_key,
         status=ProposalStatus(row.status),
         title=row.title,
+        change_rationale=meta.get("change_rationale") if readable_rationale else None,
         improvement_layer=row.improvement_layer,
         target_repo=repo,
         base_version=meta["base_version"],

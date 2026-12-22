@@ -1,5 +1,6 @@
 """S7 reservation and reviewer decisions serialized with the analysis/release writer."""
 
+from collections.abc import Iterable, Sequence
 from contextlib import nullcontext
 from datetime import UTC, datetime
 from uuid import uuid4
@@ -10,7 +11,13 @@ from sqlalchemy.orm import Session, sessionmaker
 from bwd.domains.kb.facade import file_access_scopes
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.errors import ConflictError, NotFoundError
-from bwd.kernel.models import AttributionCard, ImprovementProposal, ProblemPattern, S8CheckReceipt
+from bwd.kernel.models import (
+    AttributionCard,
+    HealingTask,
+    ImprovementProposal,
+    ProblemPattern,
+    S8CheckReceipt,
+)
 from bwd.kernel.skills import DEFAULT_SKILL
 from bwd.ports.agent_runtime import AgentRuntimePort
 
@@ -105,6 +112,26 @@ class Proposals:
                 rules=[r.model_dump(mode="json") for r in body.recommended_eval_tags],
             ),
         )
+        if body.change_rationale:
+            evidence_projects: Iterable[Sequence[str]] = (
+                db.execute(
+                    select(HealingTask.product_id, HealingTask.project_id)
+                    .join(
+                        AttributionCard,
+                        AttributionCard.healing_task_id == HealingTask.healing_task_id,
+                    )
+                    .where(AttributionCard.card_id.in_(ids))
+                    .distinct()
+                )
+                if ids
+                else []
+            )
+            row.recommended_eval_tags.update(
+                change_rationale=body.change_rationale,
+                rationale_scopes=sorted(
+                    f"project:{product}/{project}" for product, project in evidence_projects
+                ),
+            )
         db.add(row)
         db.flush()  # Reserve before the first external effect, under WORKBENCH_LOCK.
         if body.git_diff_text is None:
@@ -138,8 +165,12 @@ class Proposals:
             return self._visible(db, row, who)
 
     def _visible(
-        self, db: Session, row: ImprovementProposal, who: TrustedCallerIdentity,
-        *, write: bool = False,
+        self,
+        db: Session,
+        row: ImprovementProposal,
+        who: TrustedCallerIdentity,
+        *,
+        write: bool = False,
     ) -> ProposalView:
         view = proposal_scope.view(db, self.cfg, row, who, write=write)
         if view is None:

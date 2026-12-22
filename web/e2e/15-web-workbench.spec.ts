@@ -106,10 +106,11 @@ test("15 · 冻结证据、条款、Profile 样本期望、Shiki 双主题与队
   const profile = rows.find(p => p.proposal_id === "demo-11-profile")!;
   await expect(page.getByText(/Profile 处置方式变更/)).toBeVisible();
   expect(profile.policy_migrations.length).toBeGreaterThan(0);
+  await page.getByRole("button", { name: "查看受影响的评测样本" }).click();
   for (const id of profile.affected_eval_sample_ids) await expect(page.getByText(/受影响样本/)).toContainText(id);
   for (const [i, m] of profile.policy_migrations.entries()) {
     for (const value of [m.old_expected_disposition, m.new_expected_disposition, m.old_expected_route, m.new_expected_route])
-      await expect(page.locator("section").first()).toContainText(value);
+      await expect(page.getByRole("region", { name: "评测样本确认" })).toContainText(value);
     await expect(page.getByLabel("基线版本").nth(i)).toHaveValue(String(m.baseline_sample_version));
     await expect(page.getByLabel("候选版本").nth(i)).toHaveValue(String(m.candidate_sample_version));
     await page.getByLabel("确认引用这两个样本版本").nth(i).check();

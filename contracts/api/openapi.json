@@ -5708,6 +5708,19 @@
             "title": "Base Version",
             "type": "string"
           },
+          "change_rationale": {
+            "anyOf": [
+              {
+                "maxLength": 1600,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Rationale"
+          },
           "evidence_card_ids": {
             "default": [],
             "items": {
@@ -7579,6 +7592,17 @@
               }
             ],
             "title": "Blocking Error"
+          },
+          "change_rationale": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Rationale"
           },
           "diff_sha256": {
             "title": "Diff Sha256",

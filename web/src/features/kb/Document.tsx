@@ -19,6 +19,27 @@ type Props = {
   inspect: (edge: Relation) => void;
 };
 
+const stripMetadata = (markdown: string) => markdown.replace(/^---[ \t]*\r?\n[\s\S]*?\n---[ \t]*(?:\r?\n|$)/, "");
+
+export function PinnedSource({ snapshot, nodeRef }: { snapshot: Schema["Snapshot"]; nodeRef: string }) {
+  const { api, caller } = useWorkspace();
+  const [repo, id] = nodeRef.split(":");
+  const valid = !!id && nodeRef === repo + ":" + id && Object.hasOwn(snapshot.repo_commits, repo);
+  const result = useQuery({ queryKey: ["kb-item", caller, snapshot.snapshot_id, nodeRef], enabled: valid,
+    queryFn: ({ signal }) => api.item({ repo_id: repo, node_id: id }, snapshot.snapshot_id, signal) });
+  if (!valid) return <p>该快照中没有可读取的案例引用。</p>;
+  if (result.error) return <Failure error={result.error} retry={result.refetch}/>;
+  if (!result.data) return <Loading/>;
+  const item = result.data;
+  const lines = stripMetadata(item.markdown).trimStart().split("\n");
+  if (lines[0].replace(/^#\s+/, "").trim() === item.title) lines.shift();
+  return <section aria-label="案例原文" className="card space-y-3 p-5">
+    <h2>{item.title}</h2>
+    <p className="text-xs text-secondary"><code>{item.node_ref}</code>　知识快照 <code>{item.snapshot_id}</code></p>
+    <MarkdownViewer text={lines.join("\n") || item.summary}/>
+  </section>;
+}
+
 export function Document({ node, snapshot, snapshots, open, expand, inspect }: Props) {
   const { api, caller, theme } = useWorkspace();
   const sep = node.node_ref.indexOf(":");
@@ -34,7 +55,7 @@ export function Document({ node, snapshot, snapshots, open, expand, inspect }: P
   const { graph } = item;
   const pitfalls = graph.edges.filter(e => e.src_ref === node.node_ref && e.edge_type === "HAS_PITFALL")
     .map(e => graph.nodes.find(n => n.node_ref === e.dst_ref)!);
-  const body = item.markdown.replace(/^---[ \t]*\r?\n[\s\S]*?\n---[ \t]*(?:\r?\n|$)/, "");
+  const body = stripMetadata(item.markdown);
   const pins = [...new Set(snapshots.map(s => s.repo_commits[item.repo_id]?.commit_sha).filter(Boolean))];
   return <>
     <div className="space-y-1 text-xs text-secondary">

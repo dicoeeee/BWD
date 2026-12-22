@@ -1,8 +1,8 @@
 """Public S7–S9 payloads and the data bound to a review."""
 
-from typing import Any, Literal, Self
+from typing import Annotated, Any, Literal, Self
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, StringConstraints, model_validator
 
 from bwd.kernel.dtos import RepoFileRef, Sha256
 from bwd.kernel.enums import ExpectedDisposition, ExpectedRoute, ProposalStatus, RiskLevel
@@ -18,6 +18,10 @@ class ManualProposal(WorkbenchWrite):
     target_files: tuple[Identifier, ...] = Field(min_length=1)
     base_version: Identifier
     revision_reason: Identifier | None = None
+    change_rationale: (
+        Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1600)]
+        | None
+    ) = None
     git_diff_text: str | None = None
     week_key: WeekKey | None = None
     pattern_id: str | None = None
@@ -88,6 +92,7 @@ class ProposalView(BaseModel):
     week_key: WeekKey
     status: ProposalStatus
     title: str
+    change_rationale: str | None = None
     improvement_layer: str
     target_repo: str
     base_version: str

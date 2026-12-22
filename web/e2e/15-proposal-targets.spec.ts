@@ -37,6 +37,8 @@ test("15 · KB 热修复标注来源 Skill，按生效快照读取基线并渲�
   await modal.getByLabel("目标文件").fill("cases/build/dependency-resolution/CASE-0001.md");
   await modal.getByLabel("基线版本").fill(pin);
   await modal.getByLabel("修订原因").fill("核实仓库协议");
+  const rationale = "该案例缺少使用前提，值班人员无法判断是否适用于当前版本。";
+  await modal.getByLabel("修改理由").fill(rationale);
   const saved = page.waitForResponse(r => r.url().endsWith(path) && r.request().method() === "POST");
   await button(page, "创建建议并运行 S8a").click();
   const result = await saved;
@@ -45,5 +47,8 @@ test("15 · KB 热修复标注来源 Skill，按生效快照读取基线并渲�
   expect(p).toMatchObject({ skill_id, target_repo: repo, base_version: pin, improvement_layer: "bwd_knowledge" });
   await expect(page.getByLabel("选择建议")).toHaveValue(p.proposal_id);
   await expect(page.getByText("来源 Skill", { exact: false })).toContainText(skill_id);
+  await expect(page.getByRole("region", { name: "修改理由与依据" })).toContainText(rationale);
+  await expect(page.getByRole("region", { name: "问题现象" })).toContainText("没有可核对的现场任务");
+  await expect(page.getByRole("region", { name: "拟议改动" })).toContainText("核实仓库协议");
   await expect(page.locator('[data-component="git-diff-view"]')).toContainText("核实仓库协议");
 });

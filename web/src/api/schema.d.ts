@@ -3014,6 +3014,8 @@ export interface components {
         ManualProposal: {
             /** Base Version */
             base_version: string;
+            /** Change Rationale */
+            change_rationale?: string | null;
             /**
              * Evidence Card Ids
              * @default []
@@ -3607,6 +3609,8 @@ export interface components {
             base_version: string;
             /** Blocking Error */
             blocking_error: string | null;
+            /** Change Rationale */
+            change_rationale?: string | null;
             /** Diff Sha256 */
             diff_sha256: string;
             /** Evidence Cards */

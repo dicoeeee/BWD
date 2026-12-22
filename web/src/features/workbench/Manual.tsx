@@ -42,6 +42,7 @@ export function Manual({ file, close }: { file?: Schema["ConfigFile"]; close: ()
           target_files: target ? [target.path] : field("files").split("\n").map(s => s.trim()).filter(Boolean),
           base_version: target?.base_version ?? field("base").trim(),
           revision_reason: field("reason").trim() || null,
+          change_rationale: field("rationale").trim() || null,
           git_diff_text: field("diff").trim() ? field("diff") : null,
           evidence_card_ids: [], recommended_eval_tags: [],
         }, { onSuccess: p => {
@@ -56,7 +57,10 @@ export function Manual({ file, close }: { file?: Schema["ConfigFile"]; close: ()
           <input className="field" name="base" required aria-label="基线版本" placeholder="基线版本" />
           <textarea className="rounded-md border p-2 font-mono" name="files" aria-label="目标文件" required placeholder="目标文件，每行一个路径" />
         </>}
-        <label className="grid gap-1">修订原因<input name="reason" className="field" required pattern=".*\S.*" /></label>
+        <label className="grid gap-1">修订原因（提案标题）<input name="reason" className="field" required pattern=".*\S.*" /></label>
+        <label className="grid gap-1">修改理由（选填）
+          <textarea name="rationale" maxLength={1600} className="rounded-md border p-2" placeholder="哪些现场记录支持这项改动？它适用于哪些情况？" />
+        </label>
         <label className="grid gap-1">Git Diff（可选，留空时由 Agent 生成）
           <textarea className="min-h-28 rounded-md border p-3 font-mono text-xs" name="diff" spellCheck={false} />
         </label>

@@ -151,6 +151,8 @@ An outer verification status belongs to its `outer_verify_run_id`. Changing that
 
 ## 5. Evolution Workbench & Unified Release (`/api/v1/workbench`, `/api/v1/releases`)
 
+Manual proposals accept an optional `change_rationale` (1–1600 trimmed characters) separately from the proposal title in `revision_reason`. The list and review responses return the submitted rationale only when the caller can read the target, every cited card and all original evidence projects. Existing proposals without a recorded rationale return `null`.
+
 - `GET /api/v1/workbench/improvements` groups visible proposals by surviving pattern within a Skill, and returns manual proposals independently. Optional UTC `week_key` selects counted evidence. `skill_id=all` compares visible Skills on one common week.
 - `GET /api/v1/workbench/patterns/{pattern_id}/evidence` resolves accessible aliases and returns ordered unique task hits, eligible task denominator, supports/refutes/pending totals, paged task rounds, and archived judgements visible to the current caller.
 - `GET /api/v1/workbench/patterns/{pattern_id}/evidence/history` pages the original problem family's frozen judgements for the selected source week. It also returns judgements whose task later moved to another problem or left the pattern library. The original scope and the current task permissions both apply before pagination and counts.
