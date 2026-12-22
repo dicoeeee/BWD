@@ -72,14 +72,22 @@ def verify(settings, work, samples, center, pattern="16-web-eval-release"):
                    BWD_DEMO_GIT_DIR=str(settings.demo_git_dir),
                    BWD_PLATFORM_A_STATE_FILE=str(settings.platform_state_path),
                    BWD_EVAL_BUNDLE_DIR=str(settings.eval_bundle_dir),
-                   BWD_SEED_PROFILE="multi", BWD_LOG_LEVEL="WARNING")
+                   BWD_SEED_PROFILE="multi", BWD_LOG_LEVEL="WARNING", BWD_DISCUSSION_MODE="stub",
+                   BWD_DISCUSSION_QUEUE=settings.pg_database, BWD_DISCUSSION_DIR=str(work / "discussions"))
     # Release tests intentionally change authoritative live baselines and need fresh history.
     entry = ["-m", "bwd.apps.api.main"] if center else [WEB / "e2e/wiki_peer.py", samples["KB_TEST_RETRY"]]
     selector = ("--grep", pattern) if center else ("--grep-invert", "16-web-eval-release")
     with child(sys.executable, "-u", *entry,
                cwd=ROOT / "backend", env=env) as api:
         wait_for(api, f"http://{HOST}:{ports['API']}/readyz")
-        with child(WEB / "node_modules/.bin/vite", "preview", cwd=WEB, env=env) as preview:
+        with ExitStack() as background:
+            if not center:
+                worker_log = background.enter_context((work / "discussion-worker.log").open("w"))
+                background.enter_context(child(sys.executable,"-m","celery","-A","bwd.apps.worker.main:app",
+                    "worker","--pool=solo","--concurrency=1","--without-gossip","--without-mingle",
+                    "--hostname",settings.pg_database+"@%h","-Q",settings.pg_database,
+                    cwd=ROOT / "backend",env=env,stdout=worker_log,stderr=subprocess.STDOUT))
+            preview = background.enter_context(child(WEB / "node_modules/.bin/vite", "preview", cwd=WEB, env=env))
             wait_for(preview, f"http://{HOST}:{ports['WEB']}/readyz")
             with child(WEB / "node_modules/.bin/playwright", "test", "--output",
                        work / "results", *selector, cwd=WEB, env={**env, **samples}) as tests:

@@ -919,6 +919,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/workbench/discussions/{subject_kind}/{subject_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Discussion */
+        get: operations["discussion_api_v1_workbench_discussions__subject_kind___subject_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workbench/discussions/{subject_kind}/{subject_id}/decisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Disposition */
+        post: operations["disposition_api_v1_workbench_discussions__subject_kind___subject_id__decisions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workbench/discussions/{subject_kind}/{subject_id}/turns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ask */
+        post: operations["ask_api_v1_workbench_discussions__subject_kind___subject_id__turns_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workbench/discussions/{subject_kind}/{subject_id}/turns/{turn_id}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Retry Turn */
+        post: operations["retry_turn_api_v1_workbench_discussions__subject_kind___subject_id__turns__turn_id__retry_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/workbench/improvements": {
         parameters: {
             query?: never;
@@ -1275,6 +1343,30 @@ export interface components {
             truncated: boolean;
             /** Uri */
             uri: string;
+        };
+        /** Ask */
+        Ask: {
+            /** Client Id */
+            client_id: string;
+            /** Expected Version */
+            expected_version: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "question" | "constraint" | "draft";
+            /**
+             * Knowledge
+             * @default []
+             */
+            knowledge: components["schemas"]["KbCitation"][];
+            /**
+             * References
+             * @default []
+             */
+            references: string[];
+            /** Text */
+            text: string;
         };
         /** AttemptView */
         AttemptView: {
@@ -1894,6 +1986,22 @@ export interface components {
             /** Sample Manifest */
             sample_manifest: components["schemas"]["SampleRef"][];
         };
+        /** Decide */
+        Decide: {
+            /** Client Id */
+            client_id: string;
+            /** Expected Version */
+            expected_version: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "awaiting_evidence" | "no_change" | "external" | "reopen";
+            /** Owner */
+            owner?: string | null;
+            /** Text */
+            text: string;
+        };
         /** Decision */
         Decision: {
             /**
@@ -1903,6 +2011,20 @@ export interface components {
             decision: "approve" | "reject";
             /** Expected Blob Sha */
             expected_blob_sha: string | null;
+        };
+        /** DecisionSummary */
+        DecisionSummary: {
+            /** Current */
+            current: boolean;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "awaiting_evidence" | "no_change" | "external" | "reopen";
+            /** Owner */
+            owner: string | null;
+            /** Text */
+            text: string;
         };
         /**
          * DiffExtractStatus
@@ -1919,6 +2041,80 @@ export interface components {
              * @constant
              */
             kind: "directory";
+        };
+        /**
+         * DiscussionKind
+         * @enum {string}
+         */
+        DiscussionKind: "question" | "constraint" | "draft" | "awaiting_evidence" | "no_change" | "external" | "reopen";
+        /** DiscussionRef */
+        DiscussionRef: {
+            /** Card Id */
+            card_id?: string | null;
+            /** Label */
+            label: string;
+            /** Node Ref */
+            node_ref?: string | null;
+            /** Pattern Id */
+            pattern_id?: string | null;
+            /** Proposal Id */
+            proposal_id?: string | null;
+            /** Ref */
+            ref: string;
+            /** Round No */
+            round_no?: number | null;
+            /** Snapshot Id */
+            snapshot_id?: string | null;
+            /** Task Id */
+            task_id?: string | null;
+            /** Text */
+            text: string;
+            /** Version */
+            version: string;
+        };
+        /**
+         * DiscussionState
+         * @enum {string}
+         */
+        DiscussionState: "queued" | "running" | "completed" | "interrupted";
+        /**
+         * DiscussionSubject
+         * @enum {string}
+         */
+        DiscussionSubject: "pattern" | "proposal";
+        /** DiscussionView */
+        DiscussionView: {
+            /** Adapter */
+            adapter: string;
+            /** Base */
+            base: string;
+            decision: components["schemas"]["DecisionSummary"] | null;
+            /** Discussion Id */
+            discussion_id: string | null;
+            /** Evidence Version */
+            evidence_version: string;
+            /** Paths */
+            paths: string[];
+            /** Projects */
+            projects: string[];
+            /** References */
+            references: components["schemas"]["DiscussionRef"][];
+            /** Related Patterns */
+            related_patterns: string[];
+            /** Repo */
+            repo: string;
+            /** Skill Id */
+            skill_id: string;
+            /** Subject Id */
+            subject_id: string;
+            /** Subject Kind */
+            subject_kind: string;
+            /** Title */
+            title: string;
+            /** Turns */
+            turns: components["schemas"]["TurnView"][];
+            /** Week Key */
+            week_key: string;
         };
         /** Edit */
         Edit: {
@@ -2836,6 +3032,7 @@ export interface components {
         ImprovementItem: {
             /** Affected Projects */
             affected_projects?: string[];
+            discussion_decision?: components["schemas"]["DecisionSummary"] | null;
             /**
              * Eligible Tasks
              * @default 0
@@ -2942,6 +3139,17 @@ export interface components {
             repo_id: string;
             /** To Sha */
             to_sha: string;
+        };
+        /** KbCitation */
+        KbCitation: {
+            /** Node Ref */
+            node_ref: string;
+            /** Product */
+            product: string;
+            /** Project */
+            project: string;
+            /** Snapshot Id */
+            snapshot_id: string;
         };
         /**
          * KbDocType
@@ -4604,6 +4812,48 @@ export interface components {
             input_tokens: number;
             /** Output Tokens */
             output_tokens: number;
+        };
+        /** TurnView */
+        TurnView: {
+            /** Actor */
+            actor: string;
+            /** Answer */
+            answer: string | null;
+            /** Base */
+            base: string;
+            /** Citations */
+            citations: string[];
+            /** Constraints */
+            constraints: string[];
+            /** Continuity */
+            continuity: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Diff */
+            diff: string | null;
+            /** Error */
+            error: string | null;
+            /** Evidence Version */
+            evidence_version: string;
+            kind: components["schemas"]["DiscussionKind"];
+            /** Model Name */
+            model_name?: string | null;
+            /** Owner */
+            owner: string | null;
+            /** Paths */
+            paths: string[];
+            /** References */
+            references: components["schemas"]["DiscussionRef"][];
+            /** Repo */
+            repo: string;
+            state: components["schemas"]["DiscussionState"];
+            /** Text */
+            text: string;
+            /** Turn Id */
+            turn_id: string;
         };
         /** VerifiedPlatform */
         VerifiedPlatform: {
@@ -10131,6 +10381,359 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ConfigFile"][];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    discussion_api_v1_workbench_discussions__subject_kind___subject_id__get: {
+        parameters: {
+            query: {
+                skill_id: string;
+                week_key?: string | null;
+            };
+            header?: never;
+            path: {
+                subject_kind: components["schemas"]["DiscussionSubject"];
+                subject_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DiscussionView"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    disposition_api_v1_workbench_discussions__subject_kind___subject_id__decisions_post: {
+        parameters: {
+            query: {
+                skill_id: string;
+                week_key?: string | null;
+            };
+            header?: never;
+            path: {
+                subject_kind: components["schemas"]["DiscussionSubject"];
+                subject_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Decide"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DiscussionView"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    ask_api_v1_workbench_discussions__subject_kind___subject_id__turns_post: {
+        parameters: {
+            query: {
+                skill_id: string;
+                week_key?: string | null;
+            };
+            header?: never;
+            path: {
+                subject_kind: components["schemas"]["DiscussionSubject"];
+                subject_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Ask"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TurnView"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    retry_turn_api_v1_workbench_discussions__subject_kind___subject_id__turns__turn_id__retry_post: {
+        parameters: {
+            query: {
+                skill_id: string;
+                week_key?: string | null;
+            };
+            header?: never;
+            path: {
+                subject_kind: components["schemas"]["DiscussionSubject"];
+                subject_id: string;
+                turn_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TurnView"];
                 };
             };
             /** @description Forbidden */

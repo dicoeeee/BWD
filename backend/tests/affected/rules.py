@@ -179,10 +179,13 @@ POST:/pipeline/run
     AUTH,
 )
 routes(
-    "workbench", "/api/v1/workbench",
+    "workbench",
+    "/api/v1/workbench",
     "GET:/improvements GET:/patterns/{pattern_id}/evidence "
     "GET:/patterns/{pattern_id}/evidence/history POST:/patterns/{pattern_id}/evidence/{card_id}",
-    "tests/workbench/test_improvements.py", ANTI_03, AUTH,
+    "tests/workbench/test_improvements.py",
+    ANTI_03,
+    AUTH,
 )
 routes(
     "evaluation",
@@ -256,6 +259,19 @@ GET:/{release_id}/live-observation
     "tests/contracts/test_kb_git.py",
 )
 
+routes(
+    "workbench",
+    "/api/v1/workbench",
+    """
+GET:/discussions/{subject_kind}/{subject_id} POST:/discussions/{subject_kind}/{subject_id}/turns
+POST:/discussions/{subject_kind}/{subject_id}/turns/{turn_id}/retry
+POST:/discussions/{subject_kind}/{subject_id}/decisions
+""",
+    "tests/workbench/test_discussions.py",
+    AUTH,
+)
+for job in ("workbench.discussions.run", "workbench.discussions.scan"):
+    RULES[WORKER, "TASK " + job] = ("tests/workbench/test_discussions.py",)
 for job in ("SYNC_BA_JOB", "SYNC_MR_JOB"):
     RULES[WORKER, "TASK " + job] = ("tests/collector/test_entries.py", ANTI_02)
 for job in ("kb.wiki.scan", "kb.wiki.import"):
@@ -358,3 +374,16 @@ own("kb", "facade graph_query migrations migration_git", "release/test_release_s
 own("release", "facade activation records policy", "release/test_release_lock_order")
 own("workbench", "facade facts lifecycle proposals s8_runner", "release/test_release_lock_order")
 own("kb", "facade indexer", "release/test_release_lock_order")
+
+own(
+    "workbench",
+    "discussion_material discussion_reviews discussion_runner discussion_types discussions",
+    "workbench/test_discussions",
+)
+own("workbench", "s7_reservation s7_submission", "workbench/test_s7_pipeline")
+own("kb", "items facade", "workbench/test_discussions", "workbench/test_discussion_sources")
+own(
+    "workbench",
+    "discussion_material discussions discussion_runner",
+    "workbench/test_discussion_sources",
+)

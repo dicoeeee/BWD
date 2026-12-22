@@ -29,8 +29,9 @@ def members(db):
     return p
 
 
+@pytest.mark.parametrize("during_generation", ["keep", "pause", "move"])
 def test_reserve_before_agent_cross_week_statuses_and_frozen_evidence(
-    s8_repos, demo_targets, monkeypatch
+    s8_repos, demo_targets, monkeypatch, during_generation
 ):
     engine, _, _ = demo_targets
     with Session(engine) as db, db.begin():
@@ -46,7 +47,7 @@ def test_reserve_before_agent_cross_week_statuses_and_frozen_evidence(
         assert (tree / ".git").exists()
         calls.append(tuple(allowed_paths))
         started.set()
-        assert proceed.wait(8)
+        assert proceed.wait(25)
         return generate(tree, prompt, allowed_paths, *args)
 
     monkeypatch.setattr(agent, "generate_git_diff", observed)
@@ -70,22 +71,43 @@ def test_reserve_before_agent_cross_week_statuses_and_frozen_evidence(
         with ThreadPoolExecutor(2) as workers:
             first = workers.submit(run)
             assert started.wait(8)
-            other = workers.submit(run, "2026-W49")
             try:
                 with Session(engine) as db:
                     assert (
                         db.scalar(
                             select(func.pg_try_advisory_xact_lock(func.hashtext(WORKBENCH_LOCK)))
                         )
-                        is False
+                        is True
                     )
-                with pytest.raises(TimeoutError):
-                    other.result(timeout=0.15)
+                other = workers.submit(run, "2026-W49")
+                assert other.result(timeout=15)["week_key"] == "2026-W49"
+                if during_generation == "pause":
+                    url = WB + "/discussions/pattern/PAT-S7"
+                    scope = {"skill_id": "ci-self-healing", "week_key": WEEK}
+                    version = checked(http.get(url, params=scope))["evidence_version"]
+                    checked(
+                        http.post(
+                            url + "/decisions",
+                            params=scope,
+                            json={
+                                "kind": "no_change",
+                                "client_id": "pause",
+                                "text": "现有证据不足",
+                                "expected_version": version,
+                            },
+                        )
+                    )
+                elif during_generation == "move":
+                    with Session(engine) as db, db.begin():
+                        card(db, "source0").pattern_id = None
             finally:
                 proceed.set()
             assert first.result()["week_key"] == WEEK
             assert other.result()["week_key"] == "2026-W49"
         assert len(calls) == 1
+        if during_generation != "keep":
+            assert checked(http.get(WB + "/proposals")) == []
+            return
         (p,) = checked(http.get(WB + "/proposals"))
         assert p["pattern_id"] == "PAT-S7" and p["status"] == "NEEDS_SPEC_REVIEW"
         assert p["target_files"] == [SKILL]

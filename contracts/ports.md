@@ -283,3 +283,7 @@ class SkillEvalHarnessPort(Protocol):
   - `create_promotion_pr(source_repo_id, target_repo_id, branch, title, body, *, expected_head_sha=None) -> PromotionPrReceipt` (when provided, the PR must reference that exact sanitized head).
   - `diff_between_commits(repo_id, file_path, from_sha, to_sha) -> str`
 - **`AuthIdentityPort`**: `resolve_caller(headers_or_ctx) -> TrustedCallerIdentity(user_id, allowed_products, allowed_projects, is_bwd_reviewer)`.
+
+### Ticket 18 · DiscussionAgentPort
+
+The worker calls `run(workspace, external_id, prompt)` with server-selected, versioned evidence and permitted target files. The adapter returns visible answer text, citation IDs, proposed replacements and a session receipt. The host constructs and checks the actual Diff. The local iCode adapter uses ACP over stdio, a dedicated tool-free profile, and a private work directory. Restoring a session is separate from sending a prompt. The stub is explicitly identified as an offline demo. Worker identities are refreshed via the auth provider's trusted `resolve_user` lookup before execution and publication.

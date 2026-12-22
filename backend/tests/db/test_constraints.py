@@ -22,6 +22,14 @@ def conn(migrated: Engine) -> Iterator[Connection]:
                     "invocation_id":"H/1","sections":{},"artifacts":{},"outer_status":null,
                     "outer_run":null}}')
         """)
+        connection.exec_driver_sql("""
+            INSERT INTO workbench_discussions VALUES ('D','ci-self-healing','pattern','old');
+            INSERT INTO workbench_discussion_turns
+                (turn_id,discussion_id,ordinal,client_id,actor,kind,state,text,week_key,
+                 evidence_version,request_digest,context)
+            VALUES ('T','D',1,'action','reviewer','question','queued','check','2026-W48',
+                    'v','d','{}')
+        """)
         yield connection
 
 
@@ -54,6 +62,8 @@ FIELDS = {
     "problem_patterns": "status",
     "attribution_cards": "confidence",
     "pattern_evidence_reviews": "revision verdict",
+    "workbench_discussions": "subject_kind",
+    "workbench_discussion_turns": "ordinal kind state",
     "improvement_proposals": "risk_level status",
     "s8_check_receipts": "stage",
     "releases": "release_kind status pending_operation manual_decision_action",
@@ -95,6 +105,8 @@ for table, fields in FIELDS.items():
         }.get(table, "")
         CHECKS[f"{table.split('.')[-1]}_{column}_check"] = f"{table} SET {column}={value}{suffix}"
 
+CHECKS["workbench_discussion_turns_ordinal_check"] = "workbench_discussion_turns SET ordinal=0"
+
 RESTRICT = {
     "kb_snapshots_parent_snapshot_id_fkey": "kb_snapshots WHERE snapshot_id='parent'",
     "kb_snapshot_blobs_blob_sha_indexer_version_fkey": "kb_blobs",
@@ -110,6 +122,7 @@ RESTRICT = {
     "release_audit_events_release_id_fkey": "releases WHERE release_id='open'",
 }
 SKILL_CHILDREN = (
+    "workbench_discussions",
     "skill_bindings",
     "healing_tasks",
     "problem_patterns",

@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { SkillSelector } from "@/components/skill/SkillSelector";
 import { Button, Empty, Failure, Loading } from "@/components/ui/controls";
 import { Workspace, useFilters, useWorkspace } from "@/lib/scope";
+import { Discussion } from "./Discussion";
 import { Config } from "./Config";
 import { Improvements } from "./Improvements";
 import { Patterns } from "./Patterns";
@@ -11,7 +12,7 @@ import { ProblemEvidence } from "./ProblemEvidence";
 import { Proposals } from "./Proposals";
 import { Sampling } from "./Sampling";
 
-const titles: Record<string,string> = {list:"改进清单",item:"问题与证据",patterns:"模式管理",proposals:"方案评审",config:"Skill 管理",sampling:"抽查分析"};
+const titles: Record<string,string> = {discussion:"总工研判",list:"改进清单",item:"问题与证据",patterns:"模式管理",proposals:"方案评审",config:"Skill 管理",sampling:"抽查分析"};
 
 export default function Workbench() {
   const workspace = useWorkspace();
@@ -23,7 +24,7 @@ export default function Workbench() {
     Object.hasOwn(titles, selected) ? selected : "list";
   const all = skill === "all";
   const owner = all ? params.get("owner_skill") || "" : skill;
-  const aggregateProposal=all && tab==="proposals" && visible.some(s=>s.skill_id===owner);
+  const aggregateProposal=all && (tab==="proposals" || tab==="discussion") && visible.some(s=>s.skill_id===owner);
   const detail = useQuery({
     queryKey: ["wb", caller, owner, "detail"], queryFn: () => api.skill(owner), enabled: !all||aggregateProposal,
   });
@@ -59,6 +60,9 @@ export default function Workbench() {
       tab==="item" && params.get("pattern_id") && visible.some(s=>s.skill_id===owner) ?
         <ProblemEvidence key={owner+":"+params.get("pattern_id")} owner={owner} pattern={params.get("pattern_id")!} writable={canWrite}
           audit={hasQueue ? sample.data : undefined}/> :
+      tab==="discussion" && info && (!all || aggregateProposal) ? <Discussion
+        key={JSON.stringify([owner,caller,params.get("pattern_id"),params.get("proposal_id"),week])}
+        owner={owner} writable={canWrite}/> :
       aggregateProposal && info ? <Workspace.Provider value={{...workspace,skill:owner}}><Proposals info={{...info,is_bwd_reviewer:false}}/></Workspace.Provider> :
       all || !info ? readOnly :
       tab==="proposals" ? <Proposals info={info}/> :

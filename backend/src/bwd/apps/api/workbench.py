@@ -9,6 +9,7 @@ from bwd.apps import bootstrap
 from bwd.domains.workbench import facade as wb
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.db import create_db_engine
+from bwd.kernel.enums import DiscussionSubject
 from bwd.kernel.errors import ConflictError
 from bwd.kernel.settings import Settings
 from bwd.kernel.skills import DEFAULT_SKILL
@@ -62,7 +63,75 @@ def workbench_routes(settings: Settings) -> APIRouter:
     def improvements(
         who: Identity, skill_id: str = DEFAULT_SKILL, week_key: wb.WeekKey | None = None
     ) -> wb.ImprovementList:
-        return service.improvements.listing(who, skill_id, week_key)
+        result = service.improvements.listing(who, skill_id, week_key)
+        discussions().annotate_list(who, result)
+        return result
+
+    @cache
+    def discussions() -> wb.Discussions:
+        return bootstrap.build_discussions(settings, engine=engine)
+
+    def dispatch(turn: wb.TurnView, thread_id: str | None) -> None:
+        if turn.state in ("queued", "running") and thread_id:
+            from kombu.exceptions import OperationalError
+
+            from bwd.apps.worker.main import run_discussion
+
+            try:
+                run_discussion.apply_async(
+                    args=(thread_id,), queue=settings.discussion_queue, retry=False
+                )
+            except OperationalError:
+                # The committed row is the outbox. Beat and worker startup rediscover it.
+                pass
+
+    @router.get("/discussions/{subject_kind}/{subject_id}")
+    def discussion(
+        subject_kind: DiscussionSubject,
+        subject_id: str,
+        who: Identity,
+        skill_id: str,
+        week_key: wb.WeekKey | None = None,
+    ) -> wb.DiscussionView:
+        return discussions().get(who, skill_id, subject_kind, subject_id, week_key)
+
+    @router.post("/discussions/{subject_kind}/{subject_id}/turns")
+    def ask(
+        subject_kind: DiscussionSubject,
+        subject_id: str,
+        who: Identity,
+        body: wb.Ask,
+        skill_id: str,
+        week_key: wb.WeekKey | None = None,
+    ) -> wb.TurnView:
+        item = discussions().append(who, skill_id, subject_kind, subject_id, week_key, body)
+        dispatch(item, discussions().thread_id(item.turn_id))
+        return item
+
+    @router.post("/discussions/{subject_kind}/{subject_id}/turns/{turn_id}/retry")
+    def retry_turn(
+        subject_kind: DiscussionSubject,
+        subject_id: str,
+        turn_id: str,
+        who: Identity,
+        skill_id: str,
+        week_key: wb.WeekKey | None = None,
+    ) -> wb.TurnView:
+        item = discussions().retry(who, skill_id, subject_kind, subject_id, week_key, turn_id)
+        dispatch(item, discussions().thread_id(item.turn_id))
+        return item
+
+    @router.post("/discussions/{subject_kind}/{subject_id}/decisions")
+    def disposition(
+        subject_kind: DiscussionSubject,
+        subject_id: str,
+        who: Identity,
+        body: wb.Decide,
+        skill_id: str,
+        week_key: wb.WeekKey | None = None,
+    ) -> wb.DiscussionView:
+        discussions().append(who, skill_id, subject_kind, subject_id, week_key, body)
+        return discussions().get(who, skill_id, subject_kind, subject_id, week_key)
 
     @router.get("/patterns/{pattern_id}/evidence")
     def evidence(

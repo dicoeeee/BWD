@@ -9,6 +9,7 @@ from bwd.kernel.models.collector import (
     RoundClassification,
     SyncCursor,
 )
+from bwd.kernel.models.discussions import WorkbenchDiscussion, WorkbenchDiscussionTurn
 from bwd.kernel.models.evaluation import EvalBatchManifest, EvalFakeFixFinding
 from bwd.kernel.models.kb import (
     KbBlob,
@@ -33,6 +34,7 @@ from bwd.kernel.models.workbench import (
 )
 
 __all__ = [
+    "WorkbenchDiscussion", "WorkbenchDiscussionTurn",
     "AttributionCard",
     "Base",
     "EvalBatchManifest",

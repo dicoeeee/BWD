@@ -13,6 +13,7 @@ from celery.utils.log import get_multiprocessing_logger
 
 from bwd.apps.bootstrap import (
     build_collector,
+    build_discussion_runner,
     build_evaluation,
     build_kb,
     build_migrations,
@@ -22,6 +23,7 @@ from bwd.apps.bootstrap import (
 from bwd.domains.collector.facade import SYNC_BA_JOB, SYNC_MR_JOB, Collector
 from bwd.domains.evaluation.facade import Evaluation
 from bwd.domains.kb.facade import WikiMigrations
+from bwd.domains.workbench.facade import DiscussionRunner
 from bwd.kernel.db import create_db_engine
 from bwd.kernel.logging import JsonFormatter, configure_logging, json_handler, request_id
 from bwd.kernel.settings import Settings
@@ -48,12 +50,48 @@ app.conf.beat_schedule = {
         "task": "workbench.run_weekly_pipeline",
         "schedule": crontab(day_of_week="monday", hour=2, minute=0),
     },
+    "workbench.discussions.scan": {
+        "task": "workbench.discussions.scan",
+        "schedule": 15.0,
+        "options": {"queue": settings.discussion_queue},
+    },
     "evaluation.refresh_pending": {"task": "evaluation.refresh_pending", "schedule": 60.0},
     "evaluation.scan_archived": {"task": "evaluation.scan_archived", "schedule": 300.0},
     "kb.wiki.scan": {"task": "kb.wiki.scan", "schedule": 10.0},
     SYNC_BA_JOB: {"task": SYNC_BA_JOB, "schedule": 300.0},
     SYNC_MR_JOB: {"task": SYNC_MR_JOB, "schedule": 86400.0},
 }
+
+
+@cache
+def discussion_runner() -> DiscussionRunner:
+    return build_discussion_runner(settings)
+
+
+def _run_discussion(thread_id: str) -> None:
+    discussion_runner().run(thread_id)
+
+
+run_discussion = app.task(
+    name="workbench.discussions.run", ignore_result=True, acks_late=True, reject_on_worker_lost=True
+)(_run_discussion)
+
+
+def _scan_discussions() -> None:
+    for thread_id in discussion_runner().pending():
+        run_discussion.apply_async(args=(thread_id,), queue=settings.discussion_queue)
+
+
+scan_discussions = app.task(name="workbench.discussions.scan", ignore_result=True)(
+    _scan_discussions
+)
+
+
+def resume_discussions(**kwargs: Any) -> None:
+    scan_discussions.apply_async(queue=settings.discussion_queue)
+
+
+signals.worker_ready.connect(resume_discussions)
 
 
 def _run_weekly_pipeline(week_key: str | None = None) -> None:

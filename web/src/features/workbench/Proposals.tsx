@@ -109,7 +109,8 @@ function Review({ p, reviewer, ready, refresh }: {
             {spec || blocked ? "S8a · " + p.status : p.status === "pending_review" ? "S8a 通过" : state[p.status]}
           </span>
         </div>
-        <h2>{p.title}</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2"><h2>{p.title}</h2>
+          <Button onClick={() => update({ tab:"discussion", owner_skill:skill, proposal_id:p.proposal_id, pattern_id:null })}>与 Agent 研判</Button></div>
         <div className="flex flex-wrap gap-x-4 text-xs text-secondary">
           <code>{p.proposal_id} · {p.week_key}</code>
           <p>{p.improvement_layer === "bwd_knowledge" ? "来源 Skill" : "目标 Skill"}　<code>{p.skill_id}</code></p>

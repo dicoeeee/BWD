@@ -4,6 +4,7 @@ from pydantic import BaseModel, Field
 
 from bwd.kernel.enums import EvidenceVerdict, ImprovementLayer, PatternStatus, ProposalStatus
 
+from .discussion_types import DecisionSummary
 from .views import WorkbenchWrite
 
 
@@ -87,6 +88,7 @@ class ProposalLink(BaseModel):
 
 
 class ImprovementItem(EvidenceCounts):
+    discussion_decision: DecisionSummary | None = None
     skill_id: str
     pattern_id: str | None
     title: str

@@ -1,181 +1,55 @@
 """S7 reservation and reviewer decisions serialized with the analysis/release writer."""
 
-from collections.abc import Iterable, Sequence
 from contextlib import nullcontext
-from datetime import UTC, datetime
-from uuid import uuid4
 
 from sqlalchemy import Connection, Engine, select
-from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.orm import Session
 
-from bwd.domains.kb.facade import file_access_scopes
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.errors import ConflictError, NotFoundError
 from bwd.kernel.models import (
-    AttributionCard,
-    HealingTask,
     ImprovementProposal,
-    ProblemPattern,
     S8CheckReceipt,
 )
 from bwd.kernel.skills import DEFAULT_SKILL
 from bwd.ports.agent_runtime import AgentRuntimePort
+from bwd.ports.auth import AuthIdentityPort
 
-from . import facts, lifecycle, patterns, policy_migrations, proposal_scope, s7, s8_offline
+from . import (
+    facts,
+    lifecycle,
+    policy_migrations,
+    proposal_scope,
+    s8_offline,
+)
+from .discussions import Discussions
 from .proposal_types import Candidate, ConfigFile, ManualProposal, ProposalView, Review
+from .s7_submission import S7Submission
 from .s8_runner import S8Runner, binding
-from .skill_scope import authorized, visible_pattern
-from .views import week_of
+from .skill_scope import authorized
 
 
 class Proposals:
-    def __init__(self, engine: Engine | Connection, agent: AgentRuntimePort, runner: S8Runner):
-        self.sessions = sessionmaker(bind=engine, expire_on_commit=False)
-        self.agent, self.s8, self.cfg = agent, runner, runner.config
-
-    def _submit(
+    def __init__(
         self,
-        db: Session,
-        body: ManualProposal,
-        who: TrustedCallerIdentity | None,
-        *,
-        key: str | None = None,
-    ) -> ImprovementProposal:
-        skill = authorized(db, body.skill_id, who, active=True)
-        repo, files = body.target_repo, list(body.target_files)
-        grants = [proposal_scope.scope(self.cfg, repo, p, skill) for p in files]
-        if who and not all(who.can_read(g) for g in grants):
-            raise NotFoundError("Unknown target repository or project")
-        ids = list(dict.fromkeys(body.evidence_card_ids))
-        related_patterns: list[str] = []
-        pattern = None
-        if body.pattern_id:
-            pattern = (
-                visible_pattern(db, who, body.pattern_id, skill.skill_id)
-                if who is not None
-                else db.get(ProblemPattern, body.pattern_id)
-            )
-            if pattern and pattern.skill_id != skill.skill_id:
-                raise ConflictError("Pattern belongs to a different Skill")
-            if not pattern or pattern.merged_into_pattern_id:
-                raise NotFoundError("Unknown active pattern")
-            related_patterns = s7.family(patterns.library(db, skill.skill_id), body.pattern_id)
-            related = set(
-                db.scalars(
-                    select(AttributionCard.card_id).where(
-                        AttributionCard.healing_task_id.in_(
-                            facts.scoped_tasks(skill_id=skill.skill_id)
-                        ),
-                        AttributionCard.pattern_id.in_(related_patterns),
-                    )
-                )
-            )
-            if who and not ids:
-                ids = [
-                    c.card_id
-                    for c in proposal_scope.cards(db, sorted(related), who, skill.skill_id)
-                ]
-            if who and (not ids or not set(ids) <= related):
-                raise NotFoundError("No visible evidence for this pattern")
-        if len(proposal_scope.cards(db, ids, who, skill.skill_id, lock=True)) != len(ids):
-            raise NotFoundError("Unknown source evidence")
-        week = body.week_key or week_of(datetime.now(UTC))
-        if pattern and pattern.status in lifecycle.OBSERVATION:
-            raise ConflictError("Pattern is in release observation")
-        if related_patterns and s7.occupied(
-            db, related_patterns, week, manual=who is not None, skill_id=skill.skill_id
-        ):
-            raise ConflictError("Pattern already has a proposal")
-        base = self.s8.git.resolve_commit(repo, body.base_version)
-        file_scopes = []
-        if repo in self.s8.kb.repo_ids:
-            file_scopes = file_access_scopes(self.s8.git.read_tree(repo, base), files)
-            if who and not all(who.can_read(s) for s in file_scopes):
-                raise NotFoundError("Unknown source file")
-        row = ImprovementProposal(
-            skill_id=skill.skill_id,
-            proposal_id=key or "prop-" + uuid4().hex,
-            week_key=week,
-            pattern_id=body.pattern_id,
-            title=body.revision_reason or f"Review {repo}/{files[0]}",
-            improvement_layer=proposal_scope.layer(skill, repo, files[0]),
-            status="draft",
-            risk_level="medium",
-            target_files=files,
-            git_diff_text=body.git_diff_text or "",
-            recommended_eval_tags=dict(
-                target_repo=repo,
-                base_version=base,
-                target_scopes=dict(zip(files, grants, strict=True)),
-                file_scopes=file_scopes,
-                evidence_card_ids=ids,
-                rules=[r.model_dump(mode="json") for r in body.recommended_eval_tags],
-            ),
-        )
-        if body.change_rationale:
-            evidence_projects: Iterable[Sequence[str]] = (
-                db.execute(
-                    select(HealingTask.product_id, HealingTask.project_id)
-                    .join(
-                        AttributionCard,
-                        AttributionCard.healing_task_id == HealingTask.healing_task_id,
-                    )
-                    .where(AttributionCard.card_id.in_(ids))
-                    .distinct()
-                )
-                if ids
-                else []
-            )
-            row.recommended_eval_tags.update(
-                change_rationale=body.change_rationale,
-                rationale_scopes=sorted(
-                    f"project:{product}/{project}" for product, project in evidence_projects
-                ),
-            )
-        db.add(row)
-        db.flush()  # Reserve before the first external effect, under WORKBENCH_LOCK.
-        if body.git_diff_text is None:
-            with self.s8.git.open_worktree(repo, base) as tree:
-                generated = self.agent.generate_git_diff(tree, s7.prompt(db, row), files)
-            row.git_diff_text = generated.diff_text
-            if generated.modified_files:
-                if not set(generated.modified_files) <= set(files):
-                    raise ConflictError("Generated Diff escaped its target")
-                row.target_files = list(generated.modified_files)
-        self._check(db, row)
-        return row
-
-    def _check(self, db: Session, row: ImprovementProposal) -> None:
-        receipt = self.s8.run(db, [row])
-        row.s8a_receipt_id = receipt.receipt_id
-        row.status = (
-            "NEEDS_SPEC_REVIEW"
-            if receipt.drift_detected
-            else ("s8a_blocked" if receipt.blocking_error else "pending_review")
-        )
-        lifecycle.reflect_status(db, row)
+        engine: Engine | Connection,
+        agent: AgentRuntimePort,
+        runner: S8Runner,
+        identities: AuthIdentityPort | None = None,
+        discussions: Discussions | None = None,
+    ):
+        self.submissions = S7Submission(engine, agent, runner, identities, discussions)
+        self.sessions, self.s8, self.cfg = self.submissions.sessions, runner, runner.config
 
     def submit(
         self, who: TrustedCallerIdentity, body: ManualProposal, *, proposal_id: str | None = None
     ) -> ProposalView:
-        proposal_scope.reviewer(who)
-        with self.sessions.begin() as db:
-            facts.write_lock(db, self.cfg)
-            row = self._submit(db, body, who, key=proposal_id)
-            return self._visible(db, row, who)
+        return self.submissions.submit(who, body, proposal_id=proposal_id)
 
-    def _visible(
-        self,
-        db: Session,
-        row: ImprovementProposal,
-        who: TrustedCallerIdentity,
-        *,
-        write: bool = False,
-    ) -> ProposalView:
-        view = proposal_scope.view(db, self.cfg, row, who, write=write)
-        if view is None:
-            raise NotFoundError("Unknown proposal")
-        return view
+    def generate(
+        self, week: str, who: TrustedCallerIdentity | None = None, skill_id: str = DEFAULT_SKILL
+    ) -> None:
+        self.submissions.generate(week, who, skill_id)
 
     def listing(
         self, who: TrustedCallerIdentity, week: str | None = None, skill_id: str = DEFAULT_SKILL
@@ -193,19 +67,6 @@ class Proposals:
                 v for p in db.scalars(query) if (v := proposal_scope.view(db, self.cfg, p, who))
             ]
 
-    def generate(
-        self, week: str, who: TrustedCallerIdentity | None = None, skill_id: str = DEFAULT_SKILL
-    ) -> None:
-        if who:
-            proposal_scope.reviewer(who)
-        with self.sessions.begin() as db:
-            facts.write_lock(db, self.cfg)
-            skill = authorized(db, skill_id, who, active=True)
-            if skill.eval_dir is None:  # Exploration-only Skills have no S8a proof to review.
-                return
-            for body in s7.weekly(db, self.s8, week, who, skill):
-                self._submit(db, body, who)
-
     def review(self, who: TrustedCallerIdentity, key: str, body: Review) -> ProposalView:
         proposal_scope.reviewer(who)
         with self.sessions.begin() as db:
@@ -214,7 +75,9 @@ class Proposals:
             if row is None:
                 raise NotFoundError("Unknown proposal")
             authorized(db, row.skill_id, who, active=body.action != "reject")
-            previous = self._visible(db, row, who, write=body.action != "reject")
+            previous = proposal_scope.require_view(
+                db, self.cfg, row, who, write=body.action != "reject"
+            )
             if "skill_id" in body.model_fields_set and body.skill_id != row.skill_id:
                 raise ConflictError("Proposal belongs to another Skill")
             if row.status in ("released", "s8b_verified", "rejected") or (
@@ -232,7 +95,7 @@ class Proposals:
                 if body.git_diff_text is not None:
                     row.git_diff_text = body.git_diff_text
                     row.spec_review_items = None
-                    self._check(db, row)
+                    self.submissions.check(db, row)
                 if body.action == "approve" and row.status == "NEEDS_SPEC_REVIEW":
                     items = row.spec_review_items or []
                     if not items or set(body.confirmed_clause_ids) != {
@@ -240,7 +103,7 @@ class Proposals:
                     }:
                         raise ConflictError("Confirm all impacted specification clauses")
                     row.spec_review_items = [i | {"confirmed_by": who.user_id} for i in items]
-                    self._check(db, row)
+                    self.submissions.check(db, row)
                 if body.action == "approve" and row.status == "pending_review":
                     self.check_receipt(db, row)
                     policy_migrations.confirm(
@@ -257,7 +120,7 @@ class Proposals:
                     lifecycle.reflect_status(db, row)
             if body.action == "approve" and row.status != "approved":
                 raise ConflictError("Approval requires a passed S8a receipt")
-            return self._visible(db, row, who)
+            return proposal_scope.require_view(db, self.cfg, row, who)
 
     @staticmethod
     def check_receipt(db: Session, row: ImprovementProposal) -> None:
@@ -291,7 +154,7 @@ class Proposals:
                 if p is None:
                     raise NotFoundError("Unknown proposal")
                 authorized(db, p.skill_id, who, active=True)
-                self._visible(db, p, who, write=True)
+                proposal_scope.require_view(db, self.cfg, p, who, write=True)
                 rows.append(p)
             if {p.skill_id for p in rows} != {skill_id or rows[0].skill_id}:
                 raise ConflictError("S8b cannot mix Skills")

@@ -52,3 +52,5 @@ export const causes: Record<string, string> = {
   tool_script_defect: "工具脚本缺陷", cost_redundancy: "成本冗余", clean_pass_control: "干净通过对照",
   profile_misconfig: "分类配置不当", enterprise_policy_misconfig: "策略配置不当", enterprise_output_spec_defect: "输出规范缺陷",
 };
+
+export const decisionLabels = { awaiting_evidence:"待补证",no_change:"暂不修改",external:"外部跟踪",reopen:"重新研判" };

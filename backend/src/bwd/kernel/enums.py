@@ -27,6 +27,28 @@ from bwd.kernel._skill_enums import SkillResolutionSource as SkillResolutionSour
 from bwd.kernel._skill_enums import SkillStatus as SkillStatus
 
 
+class DiscussionSubject(StrEnum):
+    PATTERN = "pattern"
+    PROPOSAL = "proposal"
+
+
+class DiscussionKind(StrEnum):
+    QUESTION = "question"
+    CONSTRAINT = "constraint"
+    DRAFT = "draft"
+    AWAITING_EVIDENCE = "awaiting_evidence"
+    NO_CHANGE = "no_change"
+    EXTERNAL = "external"
+    REOPEN = "reopen"
+
+
+class DiscussionState(StrEnum):
+    QUEUED = "queued"
+    RUNNING = "running"
+    COMPLETED = "completed"
+    INTERRUPTED = "interrupted"
+
+
 class EvidenceVerdict(StrEnum):
     SUPPORTS = "supports"
     REFUTES = "refutes"

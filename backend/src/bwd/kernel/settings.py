@@ -114,6 +114,12 @@ class Settings(BaseSettings):
     eval_fast_demo_mode: bool = False
     icode_bin: str = "icode"
     icode_agent: str = Field(default="default", min_length=1)
+    discussion_mode: Literal["stub", "icode"] = "stub"
+    discussion_agent: str = Field(default="BWD-Review", min_length=1)
+    discussion_model: str | None = None
+    discussion_queue: str = Field(default="celery", min_length=1)
+    discussion_dir: Path = ROOT / ".local_runtime" / "discussions"
+    discussion_timeout_sec: int = Field(default=180, ge=1, le=900)
     run_live_icode_smoke: bool = False
 
     @classmethod

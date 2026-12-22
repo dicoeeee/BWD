@@ -72,6 +72,10 @@
   - `enterprise_output_spec_defect`（企业输出规范缺陷）
 - **`ImprovementLayer`**: `generic_skill` | `enterprise_profile` | `enterprise_policy` | `enterprise_output` | `case_source_config` | `bwd_knowledge`
 - **`ConfidenceLevel`**: `high` | `medium` | `low`
+- **`DiscussionSubject`**: `pattern` | `proposal`
+- **`DiscussionKind`**: `question` | `constraint` | `draft` | `awaiting_evidence` | `no_change` | `external` | `reopen`
+- **`DiscussionState`**: `queued` | `running` | `completed` | `interrupted`
+
 - **`PatternStatus`**: `emerging`（新出现）| `persistent`（持续）| `rising`（上升）| `proposed`（已出建议）| `released_observing`（已发布待观察）| `resolved`（已解决）| `not_improved`（未见改善）| `regressed`（复发）| `ignored`（已忽略）
 - **`ProposalStatus`**: `draft` | `s8a_blocked` | `NEEDS_SPEC_REVIEW` | `pending_review` | `approved` | `rejected` | `s8b_verified` | `released`
 - **`RiskLevel`**: `low` | `medium` | `high`

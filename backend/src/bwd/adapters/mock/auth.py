@@ -22,3 +22,6 @@ class MockHeaderAuth:
             allowed_projects=frozenset(_PRODUCTS[k] for k in products),
             is_bwd_reviewer=reviewer,
         )
+
+    def resolve_user(self, user_id: str) -> TrustedCallerIdentity:
+        return self.resolve_caller({"x-bwd-user": user_id})

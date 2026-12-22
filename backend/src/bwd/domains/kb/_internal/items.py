@@ -4,7 +4,7 @@ import difflib
 import re
 from uuid import uuid4
 
-from sqlalchemy import select
+from sqlalchemy import select, tuple_
 from sqlalchemy.orm import Session
 
 from bwd.kernel.auth import TrustedCallerIdentity
@@ -22,9 +22,56 @@ from .documents import (
     Member,
     parse_document,
     parse_member,
+    resolve_ref,
     scan_secrets,
 )
 from .views import Item
+
+
+def require_agent_citation(
+    db: Session, who: TrustedCallerIdentity, item: Item, current: str
+) -> None:
+    refs = {item.node_ref}
+    visible = {n.node_ref for n in item.graph.nodes}
+    for key in ("related_playbooks", "pitfalls"):
+        refs.update(
+            visible.intersection(
+                resolve_ref(item.repo_id, ref) for ref in item.frontmatter.get(key, [])
+            )
+        )
+    for edge in item.graph.edges:
+        if edge.edge_type == "CONFLICTS_WITH" and item.node_ref in (edge.src_ref, edge.dst_ref):
+            refs.update((edge.src_ref, edge.dst_ref))
+        elif edge.edge_type == "HAS_PITFALL" and edge.src_ref == item.node_ref:
+            refs.add(edge.dst_ref)
+    wanted = {tuple(ref.split(":", 1)) for ref in refs}
+    declarations = {
+        (edge.repo_id, edge.file_path)
+        for edge in item.graph.edges
+        if item.node_ref in (edge.src_ref, edge.dst_ref) and {edge.src_ref, edge.dst_ref} <= refs
+    }
+    for snapshot in {current, item.snapshot_id}:
+        seen = db.execute(
+            select(KbSnapshotBlob.repo_id, KbSnapshotBlob.node_id).where(
+                KbSnapshotBlob.snapshot_id == snapshot,
+                graph_query.visible(who),
+                KbSnapshotBlob.status == "published",
+                tuple_(KbSnapshotBlob.repo_id, KbSnapshotBlob.node_id).in_(wanted),
+            )
+        ).all()
+        if set(seen) != wanted:
+            raise NotFoundError("Unknown Agent-readable source")
+        if declarations:
+            files_seen = db.execute(
+                select(KbSnapshotBlob.repo_id, KbSnapshotBlob.file_path).where(
+                    KbSnapshotBlob.snapshot_id == snapshot,
+                    graph_query.visible(who),
+                    KbSnapshotBlob.status == "published",
+                    tuple_(KbSnapshotBlob.repo_id, KbSnapshotBlob.file_path).in_(declarations),
+                )
+            ).all()
+            if set(files_seen) != declarations:
+                raise NotFoundError("Unknown Agent-readable relation")
 
 
 def item_row(

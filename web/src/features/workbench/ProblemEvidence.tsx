@@ -123,7 +123,8 @@ export function ProblemEvidence({owner, pattern, writable, audit}: {
   const d=evidence.data,row=list.data?.items.find(i=>i.pattern_id===d.pattern_id);
   return <div className="space-y-4">
     <section className="card space-y-2 p-4">
-      <h2>{d.title}</h2><p className="text-secondary">{d.week_key||"暂无统计周"} · {owner} · {d.hits} / {d.eligible_tasks} 个有效任务命中</p>
+      <div className="flex flex-wrap items-center justify-between gap-2"><h2>{d.title}</h2><Button
+        onClick={()=>update({tab:"discussion",owner_skill:owner,pattern_id:d.pattern_id,proposal_id:null,week_key:d.week_key})}>与 Agent 研判</Button></div><p className="text-secondary">{d.week_key||"暂无统计周"} · {owner} · {d.hits} / {d.eligible_tasks} 个有效任务命中</p>
       <p>{d.supports} 条支持 · {d.refutes} 条反驳 · {d.pending} 条待查</p>
       <div className="flex flex-wrap gap-2">
         {row?.proposals.map(p=><Button key={p.proposal_id} onClick={()=>update({tab:"proposals",proposal_id:p.proposal_id})}>查看方案 · {p.title}</Button>)}

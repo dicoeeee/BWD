@@ -20,6 +20,10 @@ from bwd.ports.agent_runtime import AgentRuntimePort
 from bwd.ports.storage import ObjectStoragePort
 
 from ._internal import attribution, facts, lifecycle, patterns, weekly
+from ._internal.discussion_material import Materials
+from ._internal.discussion_runner import DiscussionRunner
+from ._internal.discussion_types import Ask, Decide, DiscussionView, TurnView
+from ._internal.discussions import Discussions
 from ._internal.evidence_types import (
     EvidenceDecision,
     EvidenceHistory,
@@ -59,6 +63,7 @@ from ._internal.views import (
 )
 
 __all__ = [
+    "Ask","Decide","DiscussionView","TurnView","Discussions","DiscussionRunner","Materials",
     "EvidenceDecision", "EvidenceHistory", "EvidencePage", "ImprovementList", "TaskEvidence",
     "WorkbenchWrite", "SkillRegistry", "Proposals", "S8Runner", "Candidate",
     "ConfigFile", "ManualProposal", "PipelineRun", "ProposalView", "Review", "Verify",

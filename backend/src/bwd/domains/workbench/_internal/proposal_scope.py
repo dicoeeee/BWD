@@ -129,6 +129,8 @@ def view(
 ) -> ProposalView | None:
     skill = authorized(db, row.skill_id, who)
     meta = row.recommended_eval_tags
+    if meta.get("pending_s7_generation"):
+        return None
     repo = meta.get("target_repo")
     receipt = db.get(S8CheckReceipt, row.s8a_receipt_id) if row.s8a_receipt_id else None
     if not repo:
@@ -326,3 +328,17 @@ def candidate(r: S8CheckReceipt, *, package_root: str | None = None) -> Candidat
             policy_migrations=s["policy_migrations"],
         )
     )
+
+
+def require_view(
+    db: Session,
+    settings: Settings,
+    row: ImprovementProposal,
+    who: TrustedCallerIdentity,
+    *,
+    write: bool = False,
+) -> ProposalView:
+    projected = view(db, settings, row, who, write=write)
+    if projected is None:
+        raise NotFoundError("Unknown proposal")
+    return projected

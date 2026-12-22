@@ -26,6 +26,9 @@ export const readiness = () => read(createClient<paths>().GET("/readyz"));
 
 type ItemKey = Pick<Schema["Item"], "repo_id" | "node_id">;
 
+type DiscussionPath = { subject_kind: Schema["DiscussionSubject"]; subject_id: string };
+type DiscussionQuery = Query<"/api/v1/workbench/discussions/{subject_kind}/{subject_id}">;
+
 export function client(caller: string | null, baseUrl?: string) {
   const http = createClient<paths>({ baseUrl, headers: caller ? { "X-BWD-User": caller } : {} });
   return {
@@ -71,6 +74,14 @@ export function client(caller: string | null, baseUrl?: string) {
       })),
     patterns: (skill_id: string, q: string) =>
       read(http.GET("/api/v1/workbench/patterns", { params: { query: { skill_id, q } } })),
+    discussion: (path: DiscussionPath, query: DiscussionQuery) =>
+      read(http.GET("/api/v1/workbench/discussions/{subject_kind}/{subject_id}", { params: { path, query } })),
+    ask: (path: DiscussionPath, query: DiscussionQuery, body: Schema["Ask"]) =>
+      read(http.POST("/api/v1/workbench/discussions/{subject_kind}/{subject_id}/turns", { params: { path, query }, body })),
+    retryDiscussion: (path: DiscussionPath, query: DiscussionQuery, turn_id: string) =>
+      read(http.POST("/api/v1/workbench/discussions/{subject_kind}/{subject_id}/turns/{turn_id}/retry", { params: { path: {...path, turn_id}, query } })),
+    decideDiscussion: (path: DiscussionPath, query: DiscussionQuery, body: Schema["Decide"]) =>
+      read(http.POST("/api/v1/workbench/discussions/{subject_kind}/{subject_id}/decisions", { params: { path, query }, body })),
     improvements: (skill_id: string, week_key?: string) =>
       read(http.GET("/api/v1/workbench/improvements", { params: { query: { skill_id, week_key } } })),
     workbenchEvidence: (pattern_id: string, skill_id: string, week_key?: string, offset = 0) =>

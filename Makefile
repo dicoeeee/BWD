@@ -120,3 +120,7 @@ kb-benchmark:
 .PHONY: guide
 guide: web-deps
 	node web/build-guide.mjs
+
+.PHONY: discussion-live-verify
+discussion-live-verify: web-deps
+	cd backend && PYTHONPATH=tests:../scripts $(UV) run --locked python -u ../web/e2e/discussion_live.py

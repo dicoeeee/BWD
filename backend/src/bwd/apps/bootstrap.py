@@ -13,6 +13,8 @@ from bwd.adapters.enterprise.kb_git import EnterpriseGit
 from bwd.adapters.enterprise.platform_a import EnterprisePlatformA
 from bwd.adapters.enterprise.s3 import S3Storage
 from bwd.adapters.enterprise.skill_harness import RealRepoHarness
+from bwd.adapters.local_agent.discussion_acp import IcodeDiscussion
+from bwd.adapters.local_agent.discussion_journal import DiscussionJournal
 from bwd.adapters.local_agent.icode_adapter import IcodeAdapter
 from bwd.adapters.mock.agent_stub import AgentStub
 from bwd.adapters.mock.auth import MockHeaderAuth
@@ -20,6 +22,7 @@ from bwd.adapters.mock.ba import BaPlatformMock
 from bwd.adapters.mock.code_host import CodeHostMrMock
 from bwd.adapters.mock.collector_history import load_history
 from bwd.adapters.mock.corp_wiki import CorpWikiMock
+from bwd.adapters.mock.discussion_agent import DemoDiscussionAgent
 from bwd.adapters.mock.eval_service_mock import EvalServiceMock
 from bwd.adapters.mock.kb_git import LocalBareGit
 from bwd.adapters.mock.platform_a import PlatformAMock
@@ -33,7 +36,14 @@ from bwd.domains.collector.facade import Collector
 from bwd.domains.evaluation.facade import Evaluation
 from bwd.domains.kb.facade import KnowledgeBase, Retrieval, WikiMigrations
 from bwd.domains.release.facade import Releases, Services
-from bwd.domains.workbench.facade import Proposals, S8Runner, Workbench
+from bwd.domains.workbench.facade import (
+    DiscussionRunner,
+    Discussions,
+    Materials,
+    Proposals,
+    S8Runner,
+    Workbench,
+)
 from bwd.kernel.db import create_db_engine
 from bwd.kernel.settings import Settings
 from bwd.ports.agent_runtime import AgentRuntimePort
@@ -132,6 +142,39 @@ def build_agent(settings: Settings) -> AgentRuntimePort:
     return AgentStub() if mode == "stub" else EnterpriseAgentAdapter()
 
 
+def build_discussions(settings: Settings, *, engine: Engine | None = None) -> Discussions:
+    engine = engine or create_db_engine(settings)
+    return Discussions(
+        engine,
+        Materials(
+            settings,
+            build_kb_git(settings),
+            build_kb(settings, engine=engine),
+            build_collector(settings, engine=engine),
+        ),
+    )
+
+
+def build_discussion_runner(
+    settings: Settings, *, engine: Engine | None = None
+) -> DiscussionRunner:
+    peer = (
+        IcodeDiscussion(
+            settings.icode_bin,
+            settings.discussion_agent,
+            settings.discussion_timeout_sec,
+            settings.discussion_model,
+        )
+        if settings.discussion_mode == "icode"
+        else DemoDiscussionAgent()
+    )
+    return DiscussionRunner(
+        build_discussions(settings, engine=engine),
+        DiscussionJournal(settings.discussion_dir, peer),
+        build_auth(settings),
+    )
+
+
 def build_workbench(settings: Settings, *, engine: Engine | None = None) -> Workbench:
     return Workbench(
         engine or create_db_engine(settings),
@@ -170,6 +213,10 @@ def build_proposals(
         build_agent(settings),
         S8Runner(
             settings, kb, build_harness(settings), samples, build_skill_path_check(settings, kb.git)
+        ),
+        build_auth(settings),
+        Discussions(
+            engine, Materials(settings, kb.git, kb, build_collector(settings, engine=engine))
         ),
     )
 

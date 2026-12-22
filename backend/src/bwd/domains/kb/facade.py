@@ -181,6 +181,25 @@ class KnowledgeBase:
             snap = ready_snapshot(db, snapshot_id)
             return items.detail(db, scoped, snap, repo, node, can_build=self._can_build(who))
 
+    def cited_item(
+        self,
+        who: TrustedCallerIdentity,
+        repo: str,
+        node: str,
+        snapshot: str,
+        *,
+        product: str,
+        project: str,
+    ) -> Item:
+        scoped = narrow(who, product, project)
+        with Session(self.engine) as db:
+            active = ready_snapshot(db, None)
+            item = items.detail(
+                db, scoped, ready_snapshot(db, snapshot), repo, node, can_build=False
+            )
+            items.require_agent_citation(db, scoped, item, active.snapshot_id)
+            return item
+
     def edit(
         self,
         who: TrustedCallerIdentity,

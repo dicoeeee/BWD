@@ -6,7 +6,7 @@ import type { Schema } from "@/api/client";
 import { Button, Empty, Failure, Loading, Select } from "@/components/ui/controls";
 import { useFilters, useWorkspace } from "@/lib/scope";
 import { Manual } from "./Manual";
-import { layers } from "./shared";
+import { decisionLabels, layers } from "./shared";
 
 type Item = Schema["ImprovementItem"];
 type Proposal = Schema["ProposalLink"];
@@ -15,6 +15,9 @@ function nextStep(item: Item) {
   const active = item.proposals.find(p => ["pending_review", "NEEDS_SPEC_REVIEW", "s8a_blocked", "draft"].includes(p.status));
   const candidate = item.proposals.find(p => ["approved", "s8b_verified"].includes(p.status));
   if (active) return { rank: 0, label: "待评审", action: "评审方案", proposal: active };
+  const decision = item.discussion_decision;
+  if (decision && decision.current && decision.kind !== "reopen")
+    return { rank: 3, label: decisionLabels[decision.kind], action: "查看研判" };
   if (item.status === "regressed" || item.status === "not_improved")
     return { rank: 1, label: item.status === "regressed" ? "问题复发" : "未见改善", action: "核对证据" };
   if (candidate) return { rank: 2, label: candidate.status === "approved" ? "待合并验证" : "待评测", action: "查看候选", proposal: candidate };
@@ -47,6 +50,8 @@ export function Improvements({ canCreate }: { canCreate: boolean }) {
       pattern_id: item.pattern_id, proposal_id: selected?.proposal_id ?? null,
       offset: null, section: section || null, evidence_card:null, evidence_round:null, week_key: data.week_key || null });
   };
+  const discuss = (item:Item) => update({tab:"discussion",owner_skill:item.skill_id,pattern_id:item.pattern_id,
+    proposal_id:item.pattern_id?null:item.proposals[0]?.proposal_id || null,week_key:data.week_key});
   return <>
     <div className="flex flex-wrap items-center gap-2">
       <label className="field"><Search size={15} /><input aria-label="搜索改进" value={search} placeholder="搜索问题标题"
@@ -74,11 +79,15 @@ export function Improvements({ canCreate }: { canCreate: boolean }) {
             ...projects.slice(0,3),projects.length>3 ? `共 ${projects.length} 个项目` : "",
             !item.pattern_id && item.proposals[0]?.target_repo,skill==="all" && item.skill_id].filter(Boolean).join(" · ")}</p>
         </div>
+        {item.discussion_decision && <span className="text-xs text-secondary">{item.discussion_decision.current ?
+          decisionLabels[item.discussion_decision.kind] : "有新证据，待研判"} · {item.discussion_decision.text}
+          {item.discussion_decision.owner && <> · 跟进　{item.discussion_decision.owner}</>}</span>}
+        {next.action!=="查看研判" && <Button onClick={()=>discuss(item)}>研判问题</Button>}
         <span className={`badge ${next.rank === 0 ? "info" : next.rank === 1 ? "warn" : "neutral"}`}>{next.label}</span>
         {next.action==="查看上线记录" && item.release_id ? <Link className="btn" to={"/evaluation?"+new URLSearchParams({
           skill_id:item.skill_id,tab:"releases",release_id:item.release_id,...(params.get("embed")==="1"?{embed:"1"}:{})
         })}>{next.action}<ArrowRight size={14}/></Link> :
-          <Button onClick={() => open(item, next.proposal, next.action === "查看候选" ? "candidate" : undefined)}>{next.action}<ArrowRight size={14} /></Button>}
+          <Button onClick={() => next.action==="查看研判" ? discuss(item) : open(item, next.proposal, next.action === "查看候选" ? "candidate" : undefined)}>{next.action}<ArrowRight size={14} /></Button>}
       </article>)}
     </section>
   </>;

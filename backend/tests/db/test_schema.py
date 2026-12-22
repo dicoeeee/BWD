@@ -18,7 +18,7 @@ def catalog(conn: Connection) -> dict:
         for table in inspector.get_table_names(schema=schema)
         if table != "alembic_version"
     }
-    assert Counter(schema for schema, _ in tables) == {"public": 26, "legacy_eval": 4}
+    assert Counter(schema for schema, _ in tables) == {"public": 28, "legacy_eval": 4}
     result = {key: {"columns": [], "constraints": [], "indexes": []} for key in tables}
     for key, query in {
         "columns": """
