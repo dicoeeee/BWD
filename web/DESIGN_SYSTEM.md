@@ -46,7 +46,7 @@ Every route renders inside `web/src/app/Shell.tsx`:
 - **Left collapsible sidebar (`228px` expanded / `60px` icon-only)** with exact 5 menus:
   1. `总览与周报` (`/overview`)
   2. `知识与案例库` (`/kb`, sub-tabs: 检索与图谱 / Wiki 迁移审校)
-  3. `Skill 演进工作台` (`/workbench`, sub-tabs: 问题模式库 / 待审建议 / 企业配置浏览 / 归因抽检)
+  3. `Skill 演进工作台` (`/workbench`, 改进清单与事项详情，抽查分析和 Skill 管理为独立入口)
   4. `评测与发布中心` (`/evaluation`, sub-tabs: 对比评测与门禁 / 评测集管理 / 发布与回滚记录)
   5. `任务与证据审计` (`/audit`)
 - **Slim top bar (`48px`)**: current breadcrumb, shared `SkillSelector` (using explicit read-only `"all"` aggregate mode on overview/audit/pattern statistics — `"all"` is a reserved Skill ID that never collides with a real Skill, and any `"all"` aggregate KPI MUST sum raw numerators and raw denominators across visible Skills on the same UTC week before dividing once, never averaging percentages; Skill-scoped write actions require an explicit `skill_id` while pure-KB releases always send `skill_id=null`), active `release_id` pill (clickable jump to release detail / Menu ④ route), theme toggle (`Light/Dark`), and global environment badge (`MOCK MODE` amber pill shown strictly when `/readyz` reports `mock_faults_enabled: true` — clicking it opens a compact **Demo Scenario Popover** bound to `/api/v1/dev/mock-faults` so presenters can toggle Platform A fault modes live for `PENDING_MANUAL_CONFIRM` demos without clobbering `eval_fast_demo_mode`; hidden completely when `mock_faults_enabled` is false).

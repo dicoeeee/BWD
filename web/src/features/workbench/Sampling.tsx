@@ -12,7 +12,8 @@ const rule = "归因与分类均准确才点准确，任一有误点有误并填
 export function Sampling({ reviewer }: { reviewer: boolean }) {
   const { caller, api, skill } = useWorkspace();
   const { params, update } = useFilters();
-  const [id, select] = useState("");
+  const id = params.get("audit_card");
+  const select = (card: string) => update({audit_card:card}, true);
   const week = params.get("week_key");
   const key = ["wb", caller, skill, "audit", week];
   const sample = useQuery({ queryKey: key, queryFn: () => api.samples(skill, week) });
@@ -21,12 +22,12 @@ export function Sampling({ reviewer }: { reviewer: boolean }) {
   if (sample.error) return <Failure error={sample.error} retry={sample.refetch} />;
   if (!data) return <Loading />;
   const { items, accuracy } = data;
-  const card = items.find(c => c.card_id === id) ?? items.find(c => c.human_audit_accurate === null) ?? items[0];
+  const card = id ? items.find(c => c.card_id === id) : items.find(c => c.human_audit_accurate === null) ?? items[0];
   const percent = accuracy.rate === null ? null : (100 * accuracy.rate).toFixed(1);
   return <>
     <div className="card flex flex-wrap items-center gap-3 px-4 py-4">
       <Select aria-label="抽检周" icon={<CalendarDays size={15} />} value={data.week_key ?? ""}
-        onChange={e => { select(""); update({ week_key: e.target.value }); }}>
+        onChange={e => update({week_key:e.target.value,audit_card:null})}>
         {week && !data.available_weeks.includes(week) && <option>{week}</option>}
         {data.available_weeks.map(w => <option key={w}>{w}</option>)}
         {!data.week_key && <option value="">暂无抽检周</option>}
@@ -43,7 +44,7 @@ export function Sampling({ reviewer }: { reviewer: boolean }) {
         <span>准确 {accuracy.numerator} / 已评 {accuracy.denominator}</span>
       </div>
     </div>
-    {!card ? <Empty>本周没有可见的抽检任务</Empty> :
+    {!card ? <Empty>{id ? <>这张抽检卡不在当前范围内。<Button onClick={()=>select("")}>返回本周队列</Button></> : "本周没有可见的抽检任务"}</Empty> :
       <div className="grid items-start gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
         <section className="card overflow-hidden">
           <div className="panel-head">

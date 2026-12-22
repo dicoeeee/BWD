@@ -1,5 +1,7 @@
 import { CircleCheck, CircleX, GitCompareArrows, ListOrdered, Repeat2, ShieldAlert, Zap } from "lucide-react";
 import type { Schema } from "@/api/client";
+import { Link } from "react-router";
+import { useFilters, useWorkspace } from "@/lib/scope";
 import { Empty } from "@/components/ui/controls";
 import { percent } from "./weekly";
 import { Signals } from "./Signals";
@@ -19,7 +21,12 @@ function Measure({ value }: { value: Schema["Ratio"] }) {
   </span>;
 }
 
-function Patterns({ rows }: { rows: Schema["PatternView"][] }) {
+function Patterns({ rows, week }: { rows: Schema["PatternView"][]; week: string | null }) {
+  const {params}=useFilters();
+  const {skill}=useWorkspace();
+  const source=new URLSearchParams(params);
+  source.set("skill_id",skill);
+  if(week)source.set("week_key",week);
   return <section className="card">
     <div className="panel-head"><h2><ListOrdered />优先问题模式</h2><span className="text-xs text-muted">近 4 周次数</span></div>
     {!rows.length && <Empty>本周暂无优先问题模式</Empty>}
@@ -29,7 +36,10 @@ function Patterns({ rows }: { rows: Schema["PatternView"][] }) {
         <span className={`grid size-6 shrink-0 place-items-center rounded-md text-xs font-semibold
           ${i < 3 ? "bg-brand/10 text-brand" : "bg-subtle text-secondary"}`}>{i + 1}</span>
         <div className="min-w-0 flex-1">
-          <div className="truncate font-medium" title={row.title}>{row.title}</div>
+          <Link className="block truncate font-medium hover:text-brand" title={row.title} to={"/workbench?"+new URLSearchParams({
+            tab:"item", skill_id:skill, owner_skill:row.skill_id, pattern_id:row.pattern_id, from:"weekly", weekly_query:source.toString(),
+            ...(week?{week_key:week}:{}), ...(params.get("embed")==="1"?{embed:"1"}:{})
+          })}>{row.title}</Link>
           <div className="mt-1 truncate text-[11px] text-muted" title={row.skill_id}>
             <code>{row.pattern_id}</code> · {row.primary_category} · 优先级 {row.priority_score.toFixed(1)}
           </div>
@@ -54,7 +64,7 @@ export function Report({ data, release }: { data: Schema["Overview"]; release?: 
     </div>
     {data.task_count === 0 ? <div className="card"><Empty>本周没有符合条件的任务</Empty></div> :
       <div className="grid gap-4 lg:grid-cols-[1.22fr_1fr]">
-        <Signals data={data.signal_distribution} /><Patterns rows={data.top_patterns} />
+        <Signals data={data.signal_distribution} /><Patterns rows={data.top_patterns} week={data.week_key} />
       </div>}
     <section className="card overflow-hidden">
       <div className="panel-head">

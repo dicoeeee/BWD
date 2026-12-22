@@ -71,6 +71,16 @@ export function client(caller: string | null, baseUrl?: string) {
       })),
     patterns: (skill_id: string, q: string) =>
       read(http.GET("/api/v1/workbench/patterns", { params: { query: { skill_id, q } } })),
+    improvements: (skill_id: string, week_key?: string) =>
+      read(http.GET("/api/v1/workbench/improvements", { params: { query: { skill_id, week_key } } })),
+    workbenchEvidence: (pattern_id: string, skill_id: string, week_key?: string, offset = 0) =>
+      read(http.GET("/api/v1/workbench/patterns/{pattern_id}/evidence", {
+        params: { path: { pattern_id }, query: { skill_id, week_key, offset, limit: 10 } },
+      })),
+    decideEvidence: (pattern_id: string, card_id: string, body: Schema["EvidenceDecision"]) =>
+      read(http.POST("/api/v1/workbench/patterns/{pattern_id}/evidence/{card_id}", {
+        params: { path: { pattern_id, card_id } }, body,
+      })),
     patchPattern: (pattern_id: string, body: Schema["Patch"]) =>
       read(http.PATCH("/api/v1/workbench/patterns/{pattern_id}", { params: { path: { pattern_id } }, body })),
     merge: (body: Schema["Merge"]) => read(http.POST("/api/v1/workbench/patterns/merge", { body })),

@@ -919,6 +919,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/workbench/improvements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Improvements */
+        get: operations["improvements_api_v1_workbench_improvements_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/workbench/overview/weekly": {
         parameters: {
             query?: never;
@@ -985,6 +1002,40 @@ export interface paths {
         head?: never;
         /** Patch */
         patch: operations["patch_api_v1_workbench_patterns__pattern_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/workbench/patterns/{pattern_id}/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Evidence */
+        get: operations["evidence_api_v1_workbench_patterns__pattern_id__evidence_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workbench/patterns/{pattern_id}/evidence/{card_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decide Evidence */
+        post: operations["decide_evidence_api_v1_workbench_patterns__pattern_id__evidence__card_id__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/workbench/pipeline/run": {
@@ -2183,6 +2234,111 @@ export interface components {
             /** Round Numbers */
             round_numbers: number[];
         };
+        /** EvidenceDecision */
+        EvidenceDecision: {
+            /** Expected Revision */
+            expected_revision: number;
+            /** Expected Source */
+            expected_source: string;
+            /** Note */
+            note: string;
+            /** Round No */
+            round_no: number;
+            /**
+             * Skill Id
+             * @default ci-self-healing
+             */
+            skill_id: string;
+            verdict: components["schemas"]["EvidenceVerdict"];
+        };
+        /** EvidencePage */
+        EvidencePage: {
+            /** Available Weeks */
+            available_weeks: string[];
+            /**
+             * Eligible Tasks
+             * @default 0
+             */
+            eligible_tasks: number;
+            /**
+             * Hits
+             * @default 0
+             */
+            hits: number;
+            /** Items */
+            items: components["schemas"]["TaskEvidence"][];
+            /** Offset */
+            offset: number;
+            /** Pattern Id */
+            pattern_id: string;
+            /**
+             * Pending
+             * @default 0
+             */
+            pending: number;
+            /**
+             * Refutes
+             * @default 0
+             */
+            refutes: number;
+            /** Skill Id */
+            skill_id: string;
+            /**
+             * Supports
+             * @default 0
+             */
+            supports: number;
+            /** Title */
+            title: string;
+            /** Week Key */
+            week_key: string | null;
+        };
+        /** EvidenceRecord */
+        EvidenceRecord: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Judgement */
+            judgement: string;
+            /** Note */
+            note: string;
+            /** Pattern Id */
+            pattern_id: string;
+            /** Reviewed By */
+            reviewed_by: string;
+            /** Revision */
+            revision: number;
+            round: components["schemas"]["EvidenceRound"];
+            /** Source Version */
+            source_version: string;
+            verdict: components["schemas"]["EvidenceVerdict"];
+        };
+        /** EvidenceRound */
+        EvidenceRound: {
+            /** Artifacts */
+            artifacts: {
+                [key: string]: string;
+            };
+            /** Invocation Id */
+            invocation_id: string;
+            /** Outer Run */
+            outer_run: string | null;
+            /** Outer Status */
+            outer_status: string | null;
+            /** Round No */
+            round_no: number;
+            /** Sections */
+            sections: {
+                [key: string]: string;
+            };
+        };
+        /**
+         * EvidenceVerdict
+         * @enum {string}
+         */
+        EvidenceVerdict: "supports" | "refutes" | "pending";
         /**
          * ExpectedDisposition
          * @enum {string}
@@ -2606,11 +2762,62 @@ export interface components {
             /** Tech */
             tech?: string | null;
         };
+        /** ImprovementItem */
+        ImprovementItem: {
+            /** Affected Projects */
+            affected_projects?: string[];
+            /**
+             * Eligible Tasks
+             * @default 0
+             */
+            eligible_tasks: number;
+            /**
+             * Hits
+             * @default 0
+             */
+            hits: number;
+            layer: components["schemas"]["ImprovementLayer"];
+            /** Pattern Id */
+            pattern_id: string | null;
+            /**
+             * Pending
+             * @default 0
+             */
+            pending: number;
+            /** Proposals */
+            proposals: components["schemas"]["ProposalLink"][];
+            /**
+             * Refutes
+             * @default 0
+             */
+            refutes: number;
+            /** Release Id */
+            release_id: string | null;
+            /** Skill Id */
+            skill_id: string;
+            status: components["schemas"]["PatternStatus"] | null;
+            /**
+             * Supports
+             * @default 0
+             */
+            supports: number;
+            /** Title */
+            title: string;
+        };
         /**
          * ImprovementLayer
          * @enum {string}
          */
         ImprovementLayer: "generic_skill" | "enterprise_profile" | "enterprise_policy" | "enterprise_output" | "case_source_config" | "bwd_knowledge";
+        /** ImprovementList */
+        ImprovementList: {
+            /** Available Weeks */
+            available_weeks: string[];
+            /** Items */
+            items: components["schemas"]["ImprovementItem"][];
+            /** Week Key */
+            week_key: string | null;
+        };
         /** Item */
         Item: {
             /**
@@ -3318,6 +3525,16 @@ export interface components {
             title: string;
             /** Url */
             url: string;
+        };
+        /** ProposalLink */
+        ProposalLink: {
+            /** Proposal Id */
+            proposal_id: string;
+            status: components["schemas"]["ProposalStatus"];
+            /** Target Repo */
+            target_repo: string;
+            /** Title */
+            title: string;
         };
         /**
          * ProposalStatus
@@ -4193,6 +4410,24 @@ export interface components {
             /** Rounds */
             rounds: components["schemas"]["RoundView"][];
             task: components["schemas"]["TaskView"];
+        };
+        /** TaskEvidence */
+        TaskEvidence: {
+            /** Card Id */
+            card_id: string;
+            /** History */
+            history: components["schemas"]["EvidenceRecord"][];
+            /** Revision */
+            revision: number;
+            /** Root Cause */
+            root_cause: string;
+            /** Rounds */
+            rounds: components["schemas"]["EvidenceRound"][];
+            /** Source Version */
+            source_version: string;
+            /** Task Id */
+            task_id: string;
+            verdict: components["schemas"]["EvidenceVerdict"];
         };
         /** TaskPage */
         TaskPage: {
@@ -9886,6 +10121,89 @@ export interface operations {
             };
         };
     };
+    improvements_api_v1_workbench_improvements_get: {
+        parameters: {
+            query?: {
+                skill_id?: string;
+                week_key?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImprovementList"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
     weekly_api_v1_workbench_overview_weekly_get: {
         parameters: {
             query?: {
@@ -10164,6 +10482,182 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PatternView"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    evidence_api_v1_workbench_patterns__pattern_id__evidence_get: {
+        parameters: {
+            query?: {
+                skill_id?: string;
+                week_key?: string | null;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                pattern_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidencePage"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    decide_evidence_api_v1_workbench_patterns__pattern_id__evidence__card_id__post: {
+        parameters: {
+            query?: {
+                skill_id?: string | null;
+            };
+            header?: never;
+            path: {
+                pattern_id: string;
+                card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EvidenceDecision"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskEvidence"];
                 };
             };
             /** @description Forbidden */

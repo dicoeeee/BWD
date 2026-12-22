@@ -20,7 +20,9 @@ from bwd.ports.agent_runtime import AgentRuntimePort
 from bwd.ports.storage import ObjectStoragePort
 
 from ._internal import attribution, facts, lifecycle, patterns, weekly
+from ._internal.evidence_types import EvidenceDecision, EvidencePage, ImprovementList, TaskEvidence
 from ._internal.facts import WORKBENCH_LOCK
+from ._internal.improvements import Improvements
 from ._internal.lifecycle import release_proposals
 from ._internal.patterns import pattern_origin
 from ._internal.proposal_scope import view as proposal_view
@@ -51,6 +53,7 @@ from ._internal.views import (
 )
 
 __all__ = [
+    "EvidenceDecision", "EvidencePage", "ImprovementList", "TaskEvidence",
     "WorkbenchWrite", "SkillRegistry", "Proposals", "S8Runner", "Candidate",
     "ConfigFile", "ManualProposal", "PipelineRun", "ProposalView", "Review", "Verify",
     "ANALYSIS_WEEK_JOB",
@@ -97,6 +100,7 @@ class Workbench:
         rebound_ratio: float = 0.8,
     ):
         self._settings = settings or Settings()
+        self.improvements = Improvements(engine, self._settings)
         self._write = session_factory(engine)
         self._read = session_factory(engine.execution_options(isolation_level="REPEATABLE READ"))
         self._agent = agent

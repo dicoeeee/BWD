@@ -4,13 +4,44 @@ from seed_registry import LOCAL
 from sqlalchemy.orm import Session
 from workbench_fixtures import card, pattern, task
 
-from bwd.apps.bootstrap import build_workbench
-from bwd.kernel.models import HealingTask, ProblemPattern
+from bwd.apps.bootstrap import build_auth, build_workbench
+from bwd.domains.workbench.facade import EvidenceDecision
+from bwd.kernel.enums import EvidenceVerdict
+from bwd.kernel.models import AttributionCard, HealingRound, HealingTask, ProblemPattern
+
+
+def add_evidence_week(engine, settings):
+    week, owner, skill = "2026-W30", "PAT-WB17", "ci-self-healing"
+    with Session(engine) as db, db.begin():
+        pattern(db, owner).title = "本地验证通过，合并流水线仍然编译失败"
+        db.flush()
+        for i in range(50):
+            key = f"WB17-{i:02}"
+            task(db, key, days=-126, rounds=2 if i < 6 else 1)
+            if i >= 6:
+                continue
+            evidence = "本地 JDK 17，目标镜像 JDK 11。" if i < 2 else (
+                "两侧均为 JDK 17，外验缺少所需构件。" if i == 2 else "等待外验报告。")
+            db.get_one(HealingRound, (key, 2)).parsed_report_sections = {"5": evidence}
+            db.add(AttributionCard(card_id=key, healing_task_id=key, pattern_id=owner,
+                primary_category="build", disposition_verdict="repair_failed", attribution_type="rule_defect",
+                root_cause="内外层 JDK 差异", correct_approach="核对目标镜像", improvement_target={"layer":"generic_skill"},
+                error_fingerprint="jdk", confidence="medium", sampled_for_audit_week=week if i == 2 else None))
+    actor = build_auth(settings).resolve_caller({"X-BWD-User": "reviewer"})
+    board = build_workbench(settings, engine=engine).improvements
+    page = board.evidence(actor, skill, owner, week, 0, 6)
+    assert (page.hits, page.eligible_tasks) == (6, 50)
+    for member in page.items[:2]:
+        board.decide(actor, owner, member.card_id, EvidenceDecision(
+            skill_id=skill, expected_revision=0, expected_source=member.source_version, round_no=2,
+            verdict=EvidenceVerdict.SUPPORTS, note="已对照本地与目标镜像的 JDK 记录",
+        ))
 
 
 def add_trends(engine, settings):
     if not engine.url.database.startswith("bwd_web_"):
         raise ValueError("Expected disposable web resources")
+    add_evidence_week(engine, settings)
     with Session(engine) as db, db.begin():
         for name, title, counts in [
             ("up", "本地编译未对齐 JDK 版本", [1, 2, 3, 4]),

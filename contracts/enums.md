@@ -42,6 +42,8 @@
 
 ## 2. Signals & Attribution (Workbench S2 / S4 / S5)
 
+- **`EvidenceVerdict`** (human judgement against a pinned problem and task round): `supports` | `refutes` | `pending`
+
 - **`SignalTagBase`** (round-scoped tags append `@round{k}`, e.g. `LOCAL_PASS_OUTER_FAIL@round1`):
   - `FAKE_FIX_RULE_TRIGGERED`
   - `MANIFEST_ERROR`

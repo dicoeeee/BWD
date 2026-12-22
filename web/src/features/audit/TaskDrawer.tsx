@@ -1,18 +1,23 @@
 import { useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { GitPullRequest, Layers3, X } from "lucide-react";
-import { useWorkspace } from "@/lib/scope";
+import { useFilters, useWorkspace } from "@/lib/scope";
 import { Button, Failure, Loading, Status } from "@/components/ui/controls";
 import type { Schema } from "@/api/client";
 import { Evidence } from "./Evidence";
 
 function Rounds({ data }: { data: Schema["TaskDetail"] }) {
+  const {params}=useFilters();
+  const focus=Number(params.get("focus_round"));
+  const selected=useRef<HTMLDivElement>(null);
+  useEffect(()=>{selected.current?.scrollIntoView({block:"nearest"});},[focus,data.task.healing_task_id]);
   return <section className="space-y-3">
     <h2><Layers3 />执行轮次 <span className="text-muted">{data.rounds.length}</span></h2>
     {data.rounds.map(r => {
       const attempts = data.attempts.filter(a => a.invocation_id === r.invocation_id);
       const classes = data.classifications.filter(c => c.round_no === r.round_no);
-      return <div key={r.invocation_id} className="card space-y-2 p-3 text-xs" data-testid={"round-" + r.round_no}>
+      return <div key={r.invocation_id} ref={r.round_no===focus?selected:undefined}
+        className={"card space-y-2 p-3 text-xs"+(r.round_no===focus?" ring-1 ring-brand":"")} data-testid={"round-" + r.round_no}>
         <div className="flex flex-wrap items-center gap-2">
           <strong className="text-[13px]">第 {r.round_no} 轮</strong>
           <code className="text-secondary">{r.invocation_id}</code>

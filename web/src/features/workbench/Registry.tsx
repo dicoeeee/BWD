@@ -111,7 +111,7 @@ function Resolver({ entry }: { entry: Entry }) {
       {coords.map(([key, label]) => <input key={key} className="field w-32 flex-1" name={key} aria-label={label} placeholder={label + " ID"} />)}
       <Button type="submit" disabled={result.isPending}>解析测试</Button>
     </form>
-    {b && <p role="status" className="pass rounded-lg p-2">命中 <code>{b.skill_id}</code> · {b.scope_level} · <code>{b.binding_id}</code></p>}
+    {b && <p role="status" aria-label="绑定解析结果" className="pass rounded-lg p-2">命中 <code>{b.skill_id}</code> · {b.scope_level} · <code>{b.binding_id}</code></p>}
     {result.error && (result.error instanceof RequestError && result.error.status === 404 ?
       <p role="alert">没有匹配的可见绑定</p> : <Failure error={result.error} />)}
   </>;

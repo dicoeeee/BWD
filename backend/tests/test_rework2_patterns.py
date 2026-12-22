@@ -7,7 +7,7 @@ import pytest
 from seed_fixtures import configure_seed_copy, run_seed
 from sqlalchemy import text
 
-from bwd.kernel.settings import ROOT
+from bwd.kernel.settings import ROOT, Settings
 
 
 def snapshot(engine):
@@ -71,7 +71,13 @@ def test_adopt_preclaim_patterns(demo_targets, tmp_path, monkeypatch):
         [sys.executable, old / "scripts/seed_demo.py"],
         check=True,
         cwd=old,
-        env={**os.environ, "PYTHONPATH": str(old / "backend/src"), "BWD_DEMO_GIT_DIR": str(repos)},
+        env={
+            **os.environ,
+            "PYTHONPATH": str(old / "backend/src"),
+            "BWD_DEMO_GIT_DIR": str(repos),
+            # The archived checkout reads its own .env. Reuse the fixture bucket's endpoint.
+            "BWD_STORAGE_ENDPOINT": Settings().storage_url,
+        },
     )
     for args in [(), (), ("--reset",)]:
         result = run_seed(repos, *args)

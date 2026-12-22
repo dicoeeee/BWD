@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from functools import cache
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, FastAPI, Request
+from fastapi import APIRouter, Depends, FastAPI, Query, Request
 
 from bwd.apps import bootstrap
 from bwd.domains.workbench import facade as wb
@@ -55,10 +55,35 @@ def workbench_routes(settings: Settings) -> APIRouter:
         return service.overview(who, week_key, primary_category, release_id, skill_id)
 
     @router.get("/patterns")
-    def patterns(
-        who: Identity, skill_id: str = DEFAULT_SKILL, q: str = ""
-    ) -> list[wb.PatternView]:
+    def patterns(who: Identity, skill_id: str = DEFAULT_SKILL, q: str = "") -> list[wb.PatternView]:
         return service.list_patterns(who, skill_id, q)
+
+    @router.get("/improvements")
+    def improvements(
+        who: Identity, skill_id: str = DEFAULT_SKILL, week_key: wb.WeekKey | None = None
+    ) -> wb.ImprovementList:
+        return service.improvements.listing(who, skill_id, week_key)
+
+    @router.get("/patterns/{pattern_id}/evidence")
+    def evidence(
+        pattern_id: str,
+        who: Identity,
+        skill_id: str = DEFAULT_SKILL,
+        week_key: wb.WeekKey | None = None,
+        offset: int = Query(0, ge=0),
+        limit: int = Query(20, ge=1, le=100),
+    ) -> wb.EvidencePage:
+        return service.improvements.evidence(who, skill_id, pattern_id, week_key, offset, limit)
+
+    @router.post("/patterns/{pattern_id}/evidence/{card_id}")
+    def decide_evidence(
+        pattern_id: str,
+        card_id: str,
+        body: wb.EvidenceDecision,
+        who: Identity,
+        skill_id: str | None = None,
+    ) -> wb.TaskEvidence:
+        return service.improvements.decide(who, pattern_id, card_id, scoped(body, skill_id))
 
     @router.post("/patterns/merge")
     def merge(body: wb.Merge, who: Identity, skill_id: str | None = None) -> wb.PatternView:

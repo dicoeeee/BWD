@@ -27,6 +27,12 @@ from bwd.kernel._skill_enums import SkillResolutionSource as SkillResolutionSour
 from bwd.kernel._skill_enums import SkillStatus as SkillStatus
 
 
+class EvidenceVerdict(StrEnum):
+    SUPPORTS = "supports"
+    REFUTES = "refutes"
+    PENDING = "pending"
+
+
 class EntryScenario(StrEnum):
     MR_PIPELINE = "mr_pipeline"
     LOCAL_COMPILE = "local_compile"

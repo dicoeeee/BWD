@@ -36,7 +36,7 @@ def test_cloned_database_is_empty_at_head_and_isolated(
             for table in inspect(conn).get_table_names(schema=schema)
             if table != "alembic_version"
         ]
-        assert Counter(schema for schema, _ in tables) == {"public": 25, "legacy_eval": 4}
+        assert Counter(schema for schema, _ in tables) == {"public": 26, "legacy_eval": 4}
         for table in Base.metadata.sorted_tables:
             if table.name == "skills":
                 assert conn.execute(select(table.c.skill_id)).scalars().all() == ["ci-self-healing"]

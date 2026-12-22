@@ -136,7 +136,7 @@ export function Explorer({ center, snapshot, snapshots, results, card }: Props) 
 
 function Pattern({ node }: { node: Vertex }) {
   const { params } = useFilters();
-  const query = new URLSearchParams({ tab: "patterns", pattern_id: node.node_ref.slice(4) });
+  const query = new URLSearchParams({ tab: "item", pattern_id: node.node_ref.slice(4) });
   if (node.skill_id) query.set("skill_id", node.skill_id);
   if (params.get("embed") === "1") query.set("embed", "1");
   return <>
@@ -145,6 +145,6 @@ function Pattern({ node }: { node: Vertex }) {
       <p>所属 Skill　<code>{node.skill_id}</code></p>
       <p>当前状态　{node.status}　·　近四周出现 {node.occurrences_4w} 次</p>
     </> : <p className="text-secondary">当前仅可查看快照锚点</p>}
-    <Link className="btn" to={"/workbench?" + query}>在工作台查看<ArrowUpRight size={15} /></Link>
+    {node.skill_id && <Link className="btn" to={"/workbench?" + query}>在工作台查看<ArrowUpRight size={15} /></Link>}
   </>;
 }

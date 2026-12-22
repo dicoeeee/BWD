@@ -17,7 +17,7 @@ const response = (page: Page, path: string) => page.waitForResponse(r =>
   new URL(r.url()).pathname === wb + path && r.request().method() === "POST");
 
 test("15 · 模式库 · 分析周、主分类、状态、真实空结果及嵌入", async ({ page }) => {
-  await page.goto("/workbench");
+  await page.goto("/workbench?tab=patterns");
   await expect(row(page, "PAT-DEMO-004")).toContainText("持续");
   for (const label of ["复发", "已解决", "未见改善"]) await expect(page.locator("tbody")).toContainText(label);
   await expect(page.getByTitle("知识图谱").first()).toBeVisible();
@@ -37,14 +37,14 @@ test("15 · 模式库 · 分析周、主分类、状态、真实空结果及嵌�
   expect(await (await empty).json()).toEqual([]);
   await expect(page.getByText("没有匹配的问题模式")).toBeVisible();
   await shot(page, "05-empty-state");
-  await page.goto("/workbench?embed=1");
+  await page.goto("/workbench?tab=patterns&embed=1");
   await expect(row(page, "PAT-DEMO-001")).toBeVisible();
   await expect(page.locator("header, aside")).toHaveCount(0);
   await shot(page, "06-embed-mode");
 });
 
 test("15 · 同为十次的相反趋势、只读汇总、图谱往返", async ({ page }) => {
-  await page.goto("/workbench");
+  await page.goto("/workbench?tab=patterns");
   await skill(page).selectOption(local);
   for (const [id, counts] of [["up", [1, 2, 3, 4]], ["down", [4, 3, 2, 1]]] as const) {
     const spark = row(page, "PAT-local-" + id).getByRole("img");
@@ -61,9 +61,9 @@ test("15 · 同为十次的相反趋势、只读汇总、图谱往返", async ({
   await expect(row(page, "PAT-DEMO-002")).toContainText(main);
   await expect(page.getByTitle("软合并")).toHaveCount(0);
   await expect(page.getByTitle("忽略")).toHaveCount(0);
-  await button(page, "待审建议").click();
+  await button(page, "Skill 管理").click();
   await expect(page.getByText(/请.*单个 Skill/)).toBeVisible();
-  await button(page, "问题模式库").click();
+  await page.goto("/workbench?tab=patterns&skill_id=all");
   const snapshot = await live(page);
   await row(page, "PAT-DEMO-002").getByTitle("知识图谱").click();
   const url = new URL(page.url());
@@ -172,8 +172,9 @@ test("15 · 绑定优先级、配置切换、审核身份限制", async ({ page 
   ]) {
     if (field) await page.getByLabel(field, { exact: true }).fill(value);
     await button(page, "解析测试").click();
-    await expect(page.getByRole("status")).toContainText("demo-11b-version-" + scope);
-    await expect(page.getByRole("status")).toContainText(scope === "repo" ? "alpha-core-version" : main);
+    const result = page.getByRole("status", { name: "绑定解析结果" });
+    await expect(result).toContainText("demo-11b-version-" + scope);
+    await expect(result).toContainText(scope === "repo" ? "alpha-core-version" : main);
   }
   for (const file of ["SKILL.md", "references/verification.md", "enterprise-policy.json", "enterprise_output_spec.json", "classification-profile.json"])
     await button(page, file).click();
@@ -273,7 +274,7 @@ test("15 · 定向修订、编辑重跑、紧急热修复、同 Skill 双建议 
 });
 
 test("15 · 跨 Skill 合并拒绝、忽略和同 Skill 软合并保留源 ID", async ({ page }) => {
-  await page.goto("/workbench");
+  await page.goto("/workbench?tab=patterns");
   const source = row(page, "PAT-DEMO-004");
   await source.getByTitle("忽略").click();
   await expect(source).toContainText("已忽略");

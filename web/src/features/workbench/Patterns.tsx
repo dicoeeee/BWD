@@ -68,7 +68,7 @@ export function Patterns({ reviewer }: { reviewer: boolean }) {
       });
     },
     onSuccess: async () => {
-      await Promise.all(["patterns", "weekly", "kb-graph"].map(key => cache.invalidateQueries({ queryKey: [key] })));
+      await Promise.all(["patterns", "weekly", "kb-graph", "improvements", "problem-evidence"].map(key => cache.invalidateQueries({ queryKey: [key] })));
       merge(undefined);
     },
   });
@@ -92,7 +92,9 @@ export function Patterns({ reviewer }: { reviewer: boolean }) {
   // The table measures widths as percentages. Keep narrow columns below its default minimum.
   const columns: ColumnDef<Pattern>[] = [
     { header: "问题模式 / 主分类", size: 35, cell: ({ row: { original: p } }) => <>
-      <div className="text-[13px] font-medium">{p.title}</div>
+      <button className="text-left text-[13px] font-medium hover:text-brand" onClick={() => update({
+        tab:"item",pattern_id:p.pattern_id,owner_skill:p.skill_id,offset:null,
+      })}>{p.title}</button>
       <div className="mt-1 flex flex-wrap items-center gap-2 text-secondary">
         <code>{p.pattern_id}</code><span>{p.primary_category}</span>
         {all && <span className="badge info font-mono">{p.skill_id}</span>}

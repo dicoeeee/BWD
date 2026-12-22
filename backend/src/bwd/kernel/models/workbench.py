@@ -2,6 +2,7 @@ from datetime import datetime
 from typing import Any
 
 from sqlalchemy import (
+    CheckConstraint,
     ForeignKey,
     Index,
     text,
@@ -82,6 +83,25 @@ class AttributionCard(Base):
     sampled_for_audit_week: Mapped[str | None]
     human_audit_accurate: Mapped[bool | None]
     human_audit_note: Mapped[str | None]
+    created_at: Mapped[datetime] = mapped_column(server_default=text("now()"))
+
+
+class PatternEvidenceReview(Base):
+    __tablename__ = "pattern_evidence_reviews"
+    __table_args__ = (CheckConstraint("revision >= 1"), allowed("verdict", enums.EvidenceVerdict))
+
+    card_id: Mapped[str] = mapped_column(
+        ForeignKey("attribution_cards.card_id", ondelete="CASCADE"), primary_key=True
+    )
+    revision: Mapped[int] = mapped_column(primary_key=True)
+    pattern_id: Mapped[str] = mapped_column(
+        ForeignKey("problem_patterns.pattern_id", ondelete="RESTRICT")
+    )
+    source_version: Mapped[str]
+    verdict: Mapped[str]
+    note: Mapped[str]
+    reviewed_by: Mapped[str]
+    archive: Mapped[dict[str, Any]] = mapped_column(JSONB(none_as_null=True))
     created_at: Mapped[datetime] = mapped_column(server_default=text("now()"))
 
 

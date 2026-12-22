@@ -27,6 +27,7 @@ from bwd.kernel.models.skills import Skill, SkillBinding
 from bwd.kernel.models.workbench import (
     AttributionCard,
     ImprovementProposal,
+    PatternEvidenceReview,
     ProblemPattern,
     S8CheckReceipt,
 )
@@ -43,6 +44,7 @@ __all__ = [
     "HealingRound",
     "HealingTask",
     "ImprovementProposal",
+    "PatternEvidenceReview",
     "KbBlob",
     "KbBlobEdge",
     "KbNodeStats",

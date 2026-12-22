@@ -1,53 +1,63 @@
 import { useQuery } from "@tanstack/react-query";
-import { ClipboardCheck, GitPullRequest, Library, SlidersHorizontal } from "lucide-react";
+import { ArrowLeft, ClipboardCheck, Settings2 } from "lucide-react";
+import { Link } from "react-router";
 import { SkillSelector } from "@/components/skill/SkillSelector";
-import { Empty, Failure, Loading } from "@/components/ui/controls";
-import { useFilters, useWorkspace } from "@/lib/scope";
-import { Patterns } from "./Patterns";
-import { Proposals } from "./Proposals";
+import { Button, Empty, Failure, Loading } from "@/components/ui/controls";
+import { Workspace, useFilters, useWorkspace } from "@/lib/scope";
 import { Config } from "./Config";
+import { Improvements } from "./Improvements";
+import { Patterns } from "./Patterns";
+import { ProblemEvidence } from "./ProblemEvidence";
+import { Proposals } from "./Proposals";
 import { Sampling } from "./Sampling";
 
-const tabs = [
-  ["patterns", "问题模式库", Library, "按主分类查看近四周的发生频率，跟踪发布后的改善情况。"],
-  ["proposals", "待审建议", GitPullRequest, "核对归因证据与变更内容，将同一 Skill 已采纳的建议合并验证。"],
-  ["config", "企业配置浏览", SlidersHorizontal, "查看生效文件和依赖绑定，按入口与仓库解析实际使用的 Skill。"],
-  ["sampling", "归因抽检", ClipboardCheck, "对照任务证据核验分类和归因，跟踪每周抽检准确率。"],
-] as const;
+const titles: Record<string,string> = {list:"改进清单",item:"问题与证据",patterns:"模式管理",proposals:"方案评审",config:"Skill 管理",sampling:"抽查分析"};
 
 export default function Workbench() {
-  const { api, caller, skill } = useWorkspace();
+  const workspace = useWorkspace();
+  const { api, caller, skill, visible } = workspace;
   const { params, update } = useFilters();
-  const [tab, , , subtitle] = tabs.find(([k]) => params.get("tab") === k) ?? tabs[0];
+  const selected = params.get("tab") || (params.has("proposal_id") ? "proposals" : params.has("pattern_id") ? "item" : "list");
+  const tab = selected==="item" && !params.has("pattern_id") ? "list" :
+    selected==="patterns" && params.has("pattern_id") && !params.has("manage") && (skill!=="all"||params.has("owner_skill")) ? "item" :
+    Object.hasOwn(titles, selected) ? selected : "list";
   const all = skill === "all";
+  const owner = all ? params.get("owner_skill") || "" : skill;
+  const aggregateProposal=all && tab==="proposals" && visible.some(s=>s.skill_id===owner);
   const detail = useQuery({
-    queryKey: ["wb", caller, skill, "detail"], queryFn: () => api.skill(skill), enabled: !all,
+    queryKey: ["wb", caller, owner, "detail"], queryFn: () => api.skill(owner), enabled: !all||aggregateProposal,
   });
   const info = detail.data;
+  const canWrite = !!info?.is_bwd_reviewer && info.status === "active" && !all;
+  const week = params.get("week_key");
+  const sample = useQuery({queryKey:["wb",caller,skill,"audit",week],queryFn:()=>api.samples(skill,week),
+    enabled:!all && (tab==="list" || tab==="item" || tab==="sampling")});
+  const pending = sample.data?.items.filter(c=>c.human_audit_accurate===null).length;
+  const navigate = (next: string) => update({tab:next, pattern_id:null,proposal_id:null,owner_skill:null,offset:null,manage:null,section:null,audit_card:null,evidence_card:null,evidence_round:null,q:null,
+    ...(next==="sampling" && !week && sample.data?.week_key ? {week_key:sample.data.week_key} : {})});
+  const weekly = params.get("from") === "weekly" ? new URLSearchParams(params.get("weekly_query") || "") : null;
+  const readOnly = <Empty>此操作需要指定 Skill，请选择单个 Skill 后继续。{params.get("embed")==="1" && <SkillSelector aggregate />}</Empty>;
   return <>
-    <div className="page-head">
-      <div><h1>Skill 演进工作台</h1><p>{subtitle}</p></div>
-      <div className="flex flex-wrap items-center gap-2 text-xs text-secondary">
-        <code>{all ? "全部 Skill" : skill}</code>
-        {!all && info?.status === "archived" && <span className="badge neutral">已归档</span>}
-        {(all || info && !info.is_bwd_reviewer) && <span className="badge neutral">只读</span>}
-      </div>
-    </div>
-    <div className="flex flex-wrap gap-x-6 border-b" aria-label="工作台视图">
-      {tabs.map(([key, label, Icon]) =>
-        <button key={key} aria-pressed={tab === key} onClick={() => update({
-          tab: key, pattern_id: null, proposal_id: null, week_key: null, q: null,
-        })} className="flex items-center gap-2 border-b-2 border-transparent px-1 py-2.5 font-medium text-secondary hover:text-primary aria-pressed:border-brand aria-pressed:text-brand">
-          <Icon size={16} />{label}
-        </button>)}
-    </div>
-    {all ? tab === "patterns" ? <Patterns reviewer={false} /> :
-      <Empty>此视图需要指定 Skill，请选择单个 Skill 后继续。
-        {params.get("embed") === "1" && <SkillSelector aggregate />}</Empty>
-      : detail.error ? <Failure error={detail.error} retry={detail.refetch} /> : !info ? <Loading /> :
-        tab === "patterns" ? <Patterns reviewer={info.is_bwd_reviewer} /> :
-        tab === "proposals" ? <Proposals info={info} /> :
-        tab === "config" ? <Config info={info} /> :
-        <Sampling reviewer={info.is_bwd_reviewer} />}
+    <div className="page-head"><div><h1>{titles[tab]}</h1><p>{tab==="list" ? "跟踪构建问题、核实证据和待处理的改动。" : skill}</p></div>
+      <div className="flex flex-wrap items-center gap-2">
+        {all && <span className="badge neutral">全部 Skill · 只读</span>}
+        {all && owner && visible.some(s=>s.skill_id===owner) && <Button onClick={()=>update({skill_id:owner,owner_skill:null})}>切换到 {owner}</Button>}
+        {info?.status==="archived" && <span className="badge neutral">已归档</span>}
+        {weekly && <Link className="btn" to={"/overview?"+weekly}>返回来源周报</Link>}
+        {tab!=="list" && <Button onClick={()=>navigate("list")}><ArrowLeft size={14}/>改进清单</Button>}
+        <Button onClick={()=>navigate("sampling")}><ClipboardCheck size={14}/>抽查分析{pending!==undefined && <small>待评 {pending}</small>}</Button>
+        <Button onClick={()=>navigate("config")}><Settings2 size={14}/>Skill 管理</Button>
+      </div></div>
+    {(!all||aggregateProposal) && detail.error ? <Failure error={detail.error} retry={detail.refetch}/> : (!all||aggregateProposal) && !info ? <Loading/> :
+      tab==="list" ? <Improvements canCreate={canWrite && !!info?.eval_dir}/> :
+      tab==="patterns" ? <Patterns reviewer={canWrite}/> :
+      tab==="item" && params.get("pattern_id") && visible.some(s=>s.skill_id===owner) ?
+        <ProblemEvidence key={owner+":"+params.get("pattern_id")} owner={owner} pattern={params.get("pattern_id")!} writable={canWrite}
+          audit={all ? undefined : sample.data}/> :
+      aggregateProposal && info ? <Workspace.Provider value={{...workspace,skill:owner}}><Proposals info={{...info,is_bwd_reviewer:false}}/></Workspace.Provider> :
+      all || !info ? readOnly :
+      tab==="proposals" ? <Proposals info={info}/> :
+      tab==="config" ? <Config info={info}/> :
+      tab==="sampling" ? <Sampling reviewer={info.is_bwd_reviewer}/> : <Empty>请选择一项改进</Empty>}
   </>;
 }

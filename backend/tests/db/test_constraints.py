@@ -13,6 +13,15 @@ VALID = Path(__file__).with_name("valid_rows.sql").read_text()
 def conn(migrated: Engine) -> Iterator[Connection]:
     with migrated.connect() as connection:
         connection.exec_driver_sql(VALID)
+        # The shared seed also runs against revision 0001, before evidence reviews existed.
+        connection.exec_driver_sql("""
+            INSERT INTO pattern_evidence_reviews
+                (card_id,revision,pattern_id,source_version,verdict,note,reviewed_by,archive)
+            VALUES ('card',1,'old','archived-v1','supports','checked round 1','reviewer',
+                    '{"scope":"project:alpha/core","judgement":"mirror","round":{"round_no":1,
+                    "invocation_id":"H/1","sections":{},"artifacts":{},"outer_status":null,
+                    "outer_run":null}}')
+        """)
         yield connection
 
 
@@ -44,6 +53,7 @@ FIELDS = {
     "eval_fake_fix_findings": "source_type rule_code state",
     "problem_patterns": "status",
     "attribution_cards": "confidence",
+    "pattern_evidence_reviews": "revision verdict",
     "improvement_proposals": "risk_level status",
     "s8_check_receipts": "stage",
     "releases": "release_kind status pending_operation manual_decision_action",
@@ -75,7 +85,7 @@ CHECKS = {
 for table, fields in FIELDS.items():
     for column in fields.split():
         value = "'invalid'"
-        if column in ("round_no", "attempt_idx", "attempt_seq", "repeat_idx"):
+        if column in ("round_no", "attempt_idx", "attempt_seq", "repeat_idx", "revision"):
             value = "0"
         elif (table, column) == ("releases", "status"):
             value = "'pending_manual_confirm'"
@@ -93,6 +103,7 @@ RESTRICT = {
     "eval_runs_sample_id_sample_version_fkey": "legacy_eval.eval_sample_versions",
     "eval_runs_retry_of_uuid_fkey": "legacy_eval.eval_runs WHERE run_uuid='run1'",
     "problem_patterns_merged_into_pattern_id_fkey": "problem_patterns WHERE pattern_id='P'",
+    "pattern_evidence_reviews_pattern_id_fkey": "problem_patterns WHERE pattern_id='old'",
     "releases_batch_run_id_fkey": "eval_batch_manifests",
     "releases_target_snapshot_id_fkey": "kb_snapshots WHERE snapshot_id='target'",
     "releases_rolled_back_to_release_id_fkey": "releases WHERE release_id='old'",

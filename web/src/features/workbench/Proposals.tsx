@@ -7,6 +7,7 @@ import { Button, Empty, Failure, Loading, Select } from "@/components/ui/control
 import { useFilters, useWorkspace } from "@/lib/scope";
 import { causes, Conflict, layers, TaskLink } from "./shared";
 import { Manual } from "./Manual";
+import { CandidateHistory } from "./CandidateHistory";
 
 type Proposal = Schema["ProposalView"];
 type Info = Schema["SkillDetail"];
@@ -24,17 +25,24 @@ export function Proposals({ info }: { info: Info }) {
   const { data, error, refetch } = useQuery({
     queryKey: ["wb", caller, skill, "proposals"], queryFn: () => api.proposals(skill),
   });
+  const week = params.get("week_key") || undefined;
+  const source = useQuery({
+    queryKey: ["improvements", caller, skill, week], queryFn: () => api.improvements(skill, week),
+    enabled: !!data?.some(row => row.pattern_id),
+  });
   if (error) return <Failure error={error} retry={refetch} />;
   if (!data) return <Loading />;
   const rows = data.filter(p => p.skill_id === skill).sort((a, b) => rank(a) - rank(b));
   const id = params.get("proposal_id");
   const proposal = id ? rows.find(p => p.proposal_id === id) : rows[0];
+  const issue = proposal?.pattern_id && source.data?.items.find(item =>
+    item.pattern_id && item.proposals.some(link => link.proposal_id === proposal.proposal_id));
   const ready = info.status === "active" && !!info.eval_dir;
   return <>
     <div className="flex flex-wrap items-center gap-3">
       <h2>建议队列 <span className="badge neutral">{rows.filter(open).length} 待审</span></h2>
       {!!rows.length && <Select aria-label="选择建议" className="max-w-full flex-1" value={proposal?.proposal_id ?? ""}
-        onChange={e => update({ proposal_id: e.target.value })}>
+        onChange={e => update({ proposal_id: e.target.value, pattern_id: null, section: null })}>
         {!proposal && <option value="" disabled>此建议不在当前范围内</option>}
         {rows.map(p => <option value={p.proposal_id} key={p.proposal_id}>
           {state[p.status]}　{p.title} · {p.proposal_id}
@@ -43,10 +51,13 @@ export function Proposals({ info }: { info: Info }) {
       {info.is_bwd_reviewer && <Button className="primary ml-auto" disabled={!ready} onClick={() => create(true)}>
         <Zap size={15} />新建紧急热修复</Button>}
     </div>
+    {issue && <Button onClick={() => update({tab:"item",owner_skill:skill,pattern_id:issue.pattern_id,
+      proposal_id:null,offset:null,section:null})}>查看原问题与证据 · {issue.title}</Button>}
     {creating && <Manual close={() => create(false)} />}
     {proposal ? <Review key={JSON.stringify([proposal.proposal_id, proposal.diff_sha256, proposal.s8a_receipt_id, proposal.status])}
       p={proposal} reviewer={info.is_bwd_reviewer} ready={ready} refresh={refetch} /> :
       <Empty>{id ? "此建议不在当前范围内" : "当前 Skill 暂无建议"}</Empty>}
+    {proposal && <CandidateHistory key={proposal.proposal_id} owner={skill} proposals={[proposal.proposal_id]}/>}
     <Verification info={info} approved={rows.filter(p => p.status === "approved")} />
   </>;
 }
@@ -72,7 +83,7 @@ function Review({ p, reviewer, ready, refresh }: {
       migration_versions: action === "approve" ? pairs : [],
     }),
     onSuccess: async () => {
-      await Promise.all(["wb", "patterns", "weekly"].map(key => cache.invalidateQueries({ queryKey: [key] })));
+      await Promise.all(["wb", "patterns", "weekly", "improvements"].map(key => cache.invalidateQueries({ queryKey: [key] })));
     },
   });
   const spec = p.status === "NEEDS_SPEC_REVIEW";
@@ -214,6 +225,7 @@ function Verification({ info, approved }: { info: Info; approved: Proposal[] }) 
     onSuccess: async () => {
       select([]);
       await cache.invalidateQueries({ queryKey: ["wb", caller, skill] });
+      await cache.invalidateQueries({ queryKey: ["improvements", caller] });
     },
   });
   const canVerify = info.is_bwd_reviewer && info.status === "active" && !!info.eval_dir;

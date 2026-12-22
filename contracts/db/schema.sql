@@ -1,9 +1,9 @@
 -- ============================================================================
--- BWD Phase 1 Canonical PostgreSQL 16 + pgvector Schema (v1.2 · 29 Tables)
+-- BWD Phase 1 Canonical PostgreSQL 16 + pgvector Schema (30 Tables)
 -- Source of Truth: contracts/db/schema.sql
 -- Locked Embedding Dimension: vector(512) -> BAAI/bge-small-zh-v1.5 (+ 512d stub)
 -- Ownership Split:
---   * BWD Owned (`public` schema): 25 tables
+--   * BWD Owned (`public` schema): 26 tables
 --   * Existing Eval Service Owned (`legacy_eval` schema in Dev Mock; separate DB
 --     in Enterprise Stage 1-2a; merged into BWD in Stage 2b): 4 tables
 --     (ZERO cross-boundary foreign keys between `public` and `legacy_eval`!)
@@ -539,7 +539,7 @@ CREATE TABLE eval_fake_fix_findings (
 CREATE INDEX idx_fake_fix_batch_state ON eval_fake_fix_findings (batch_run_id, state);
 
 -- ============================================================================
--- 4. WORKBENCH & RELEASE DOMAINS (6 Tables · BWD `public`)
+-- 4. WORKBENCH & RELEASE DOMAINS (7 Tables · BWD `public`)
 -- ============================================================================
 
 CREATE TABLE problem_patterns (
@@ -589,6 +589,19 @@ CREATE TABLE attribution_cards (
 
 CREATE INDEX idx_attr_cards_fp ON attribution_cards (error_fingerprint, primary_category);
 CREATE INDEX idx_attr_cards_audit_week ON attribution_cards (sampled_for_audit_week) WHERE sampled_for_audit_week IS NOT NULL;
+
+CREATE TABLE pattern_evidence_reviews (
+    card_id TEXT NOT NULL REFERENCES attribution_cards (card_id) ON DELETE CASCADE,
+    revision INTEGER NOT NULL CHECK (revision >= 1),
+    pattern_id TEXT NOT NULL REFERENCES problem_patterns (pattern_id) ON DELETE RESTRICT,
+    source_version TEXT NOT NULL,
+    verdict TEXT NOT NULL CHECK (verdict IN ('supports', 'refutes', 'pending')),
+    note TEXT NOT NULL,
+    reviewed_by TEXT NOT NULL,
+    archive JSONB NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (card_id, revision)
+);
 
 CREATE TABLE improvement_proposals (
     proposal_id                     TEXT PRIMARY KEY,

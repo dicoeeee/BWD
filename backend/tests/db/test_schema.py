@@ -18,7 +18,7 @@ def catalog(conn: Connection) -> dict:
         for table in inspector.get_table_names(schema=schema)
         if table != "alembic_version"
     }
-    assert Counter(schema for schema, _ in tables) == {"public": 25, "legacy_eval": 4}
+    assert Counter(schema for schema, _ in tables) == {"public": 26, "legacy_eval": 4}
     result = {key: {"columns": [], "constraints": [], "indexes": []} for key in tables}
     for key, query in {
         "columns": """
@@ -75,15 +75,15 @@ def compare(expected: dict, actual: dict) -> None:
         field: sum(len(table[field]) for table in actual.values())
         for field in ("columns", "constraints", "indexes")
     }
-    print(f"Catalog matches: 25 public + 4 legacy_eval, 0 cross-schema FKs, vector(512), {counts}")
+    print(f"Catalog matches: 26 public + 4 legacy_eval, 0 cross-schema FKs, vector(512), {counts}")
 
 
-def test_migration_matches_29_table_contract(reference: dict, migrated: Engine) -> None:
+def test_migration_matches_table_contract(reference: dict, migrated: Engine) -> None:
     with migrated.connect() as conn:
         compare(reference, catalog(conn))
 
 
-def test_orm_matches_29_table_contract(reference: dict, db_factory) -> None:
+def test_orm_matches_table_contract(reference: dict, db_factory) -> None:
     from bwd.kernel.db import Base
 
     assert {

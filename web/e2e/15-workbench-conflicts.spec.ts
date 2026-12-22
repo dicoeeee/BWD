@@ -164,7 +164,7 @@ test("15 · 409 S8b · 基线变化后原 Diff 重跑 S8a，重新采纳再合�
   const id = p.proposal_id;
   const select = page.getByRole("checkbox", { name: new RegExp(id) });
   await expect(select).toBeVisible();
-  await button(page, "企业配置浏览").click();
+  await button(page, "Skill 管理").click();
   await button(page, "更新配置").click();
   await page.getByText("离线套件、企业配置与适用范围").click();
   await page.getByLabel("运行配置 JSON").fill('{"MODE":"updated"}');

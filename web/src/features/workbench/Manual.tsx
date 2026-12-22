@@ -23,6 +23,7 @@ export function Manual({ file, close }: { file?: Schema["ConfigFile"]; close: ()
       cache.setQueryData<Schema["ProposalView"][]>(["wb", caller, skill, "proposals"],
         rows => rows ? [p, ...rows] : undefined);
       await cache.invalidateQueries({ queryKey: ["wb", caller, skill, "proposals"] });
+      await cache.invalidateQueries({ queryKey: ["improvements", caller] });
     },
   });
   return <Dialog title={file ? "发起定向修订" : "新建紧急热修复"} close={close} busy={submit.isPending}>

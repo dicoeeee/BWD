@@ -121,9 +121,12 @@ function PlanChange({ previous, current }: { previous: Plan; current: Plan }) {
 export function Picker({ info, batches, receipts }: { info: Info; batches: Manifest[]; receipts: Candidate[] }) {
   const { caller, skill, api } = useWorkspace();
   const cache = useQueryClient();
-  const { update } = useFilters();
+  const { params, update } = useFilters();
   const [dataset, pick] = useState("");
-  const [id, choose] = useState("");
+  const [id, choose] = useState(() => {
+    const requested = params.get("s8b_receipt_id");
+    return receipts.find(r => r.skill_id === skill && r.receipt_id === requested)?.receipt_id || "";
+  });
   const [generic, input] = useState("");
   const [standard, mode] = useState(Boolean(info.eval_dir));
   const [goal, setGoal] = useState<Schema["EvalOptimizationGoal"]>("efficiency");
