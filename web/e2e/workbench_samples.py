@@ -14,19 +14,6 @@ from bwd.kernel.models import AttributionCard, HealingRound, HealingTask, Proble
 def add_evidence_week(engine, settings):
     week, owner, skill = "2026-W30", "PAT-WB17", "ci-self-healing"
     with Session(engine) as db, db.begin():
-        # A round may retain lookup records even when its report is missing.
-        second = db.get_one(HealingRound, ("demo-alpha", 2))
-        second.case_access_records = [
-            *second.case_access_records,
-            {"case_source_id": "bwd-kb", "hit_count": 0, "snapshot_id": "kb-empty"},
-            {"case_source_id": "corp-wiki"},
-            {"case_source_id": "corp-wiki", "hit_count": 2},
-            {"case_source_id": "corp-wiki", "page_id": "wiki-build-policy", "revision": "r3"},
-        ]
-        classification(db, "demo-alpha", 2, 17, "build/dependency-resolution")
-        second_class = db.scalars(select(RoundClassification).filter_by(
-            healing_task_id="demo-alpha", round_no=2, failure_object_idx=17)).one()
-        second_class.all_categories = ["build/dependency-resolution", "build/toolchain"]
         pattern(db, owner).title = "本地验证通过，合并流水线仍然编译失败"
         db.flush()
         for i in range(50):
@@ -41,6 +28,22 @@ def add_evidence_week(engine, settings):
                 primary_category="build", disposition_verdict="repair_failed", attribution_type="rule_defect",
                 root_cause="内外层 JDK 差异", correct_approach="核对目标镜像", improvement_target={"layer":"generic_skill"},
                 error_fingerprint="jdk", confidence="medium", sampled_for_audit_week=week if i == 2 else None))
+        # Scope mixed lookup records to the ticket's own evidence week.
+        card(db, "WB17-05").evidence_refs = [
+            {"kind": "round", "round_no": 1}, {"kind": "round", "round_no": 2},
+        ]
+        second = db.get_one(HealingRound, ("WB17-05", 2))
+        second.case_access_records = [
+            *second.case_access_records,
+            {"case_source_id": "bwd-kb", "hit_count": 0, "snapshot_id": "kb-empty"},
+            {"case_source_id": "corp-wiki"},
+            {"case_source_id": "corp-wiki", "hit_count": 2},
+            {"case_source_id": "corp-wiki", "page_id": "wiki-build-policy", "revision": "r3"},
+        ]
+        classification(db, "WB17-05", 2, 17, "build/dependency-resolution")
+        second_class = db.scalars(select(RoundClassification).filter_by(
+            healing_task_id="WB17-05", round_no=2, failure_object_idx=17)).one()
+        second_class.all_categories = ["build/dependency-resolution", "build/toolchain"]
     actor = build_auth(settings).resolve_caller({"X-BWD-User": "reviewer"})
     board = build_workbench(settings, engine=engine).improvements
     page = board.evidence(actor, skill, owner, week, 0, 6)

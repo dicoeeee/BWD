@@ -69,17 +69,17 @@ test("17 · 混合查库记录只将可识别的命中条目列为现场引用",
   const path = "/api/v1/workbench/proposals";
   const rows: Schema["ProposalView"][] = await (await page.request.get(path, { headers, params: { skill_id: "ci-self-healing" } })).json();
   const profile = rows.find(row => row.proposal_id === "demo-11-profile")!;
-  const alpha = rows.find(row => row.proposal_id === "demo-11-spec")!.evidence_cards[0];
+  const mixedCard = "WB17-05";
   const beta = profile.evidence_cards[0];
   const saved = await page.request.post(path, { headers, data: {
     skill_id: profile.skill_id, target_repo: profile.target_repo, base_version: profile.base_version,
     target_files: profile.target_files, git_diff_text: profile.git_diff_text,
-    revision_reason: "两项现场记录的范围核对", evidence_card_ids: [alpha.card_id, beta.card_id],
+    revision_reason: "两项现场记录的范围核对", evidence_card_ids: [mixedCard, beta.card_id],
   } });
   expect(saved.status(), await saved.text()).toBe(200);
   const proposal: Schema["ProposalView"] = await saved.json();
   await page.goto(url.replace("demo-11-profile", proposal.proposal_id));
-  await page.getByLabel("选择现场证据").selectOption(alpha.card_id);
+  await page.getByLabel("选择现场证据").selectOption(mixedCard);
   await page.getByLabel("选择引用轮次").selectOption({ label: "第 2 轮" });
   const cases = page.getByRole("region", { name: "案例参考" });
   const cited = cases.getByText("现场引用", { exact: true }).locator("..");
@@ -94,7 +94,7 @@ test("17 · 混合查库记录只将可识别的命中条目列为现场引用",
   await page.getByLabel("选择现场证据").selectOption(beta.card_id);
   await expect(basis).toContainText("本轮分类与拟改规则不符");
   await expect(cases).toContainText("本轮未查询案例库");
-  await page.getByLabel("选择现场证据").selectOption(alpha.card_id);
+  await page.getByLabel("选择现场证据").selectOption(mixedCard);
   await expect(page.getByLabel("选择引用轮次")).toHaveValue("1");
 });
 
