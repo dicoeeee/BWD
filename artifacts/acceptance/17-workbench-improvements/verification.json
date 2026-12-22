@@ -1,10 +1,17 @@
 {
-  "implementation_commit": "af30db9",
-  "backend_report_directory": ".local_runtime/parallel/run-tl2qnug4",
+  "implementation_commit": "cd3d839",
+  "verification_commit": "7cf0746",
+  "initial_review_commit": "af30db9",
+  "backend_report_directory": ".local_runtime/affected/run-pkueqhjz",
+  "fallback_reasons": [
+    "GLOBAL_CHANGE backend/tests/affected/rules.py",
+    "GLOBAL_CHANGE contracts/api.md",
+    "GLOBAL_CHANGE contracts/api/openapi.json"
+  ],
   "backend": {
-    "collected": 1392,
-    "executed_once": 1392,
-    "passed": 1391,
+    "collected": 1393,
+    "executed_once": 1393,
+    "passed": 1392,
     "skips": [
       [
         "tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data",
@@ -15,32 +22,32 @@
     "workers": [
       {
         "worker": "w1",
-        "cases": 275,
+        "cases": 250,
         "cleanup": "verified"
       },
       {
         "worker": "w2",
-        "cases": 233,
+        "cases": 183,
         "cleanup": "verified"
       },
       {
         "worker": "w3",
-        "cases": 287,
+        "cases": 197,
         "cleanup": "verified"
       },
       {
         "worker": "w4",
-        "cases": 203,
+        "cases": 187,
         "cleanup": "verified"
       },
       {
         "worker": "w5",
-        "cases": 176,
+        "cases": 238,
         "cleanup": "verified"
       },
       {
         "worker": "w6",
-        "cases": 218,
+        "cases": 338,
         "cleanup": "verified"
       }
     ]
@@ -50,10 +57,10 @@
       3,
       7,
       12,
-      61
+      64
     ],
-    "passed": 83,
-    "instrumented_pages": 81,
+    "passed": 86,
+    "instrumented_pages": 84,
     "expected_http_resource_logs": {
       "409": 18,
       "404": 2
@@ -71,6 +78,16 @@
       "04-interactive-review.png",
       "05-empty-state.png",
       "06-embed-mode.png"
+    ],
+    "rework_comparisons": [
+      "after-candidate-receipt.png",
+      "after-concurrent-verdict.png",
+      "after-default-week.png",
+      "after-original-history.png",
+      "before-candidate-receipt.png",
+      "before-concurrent-verdict.png",
+      "before-default-week.png",
+      "before-original-history.png"
     ]
   }
 }

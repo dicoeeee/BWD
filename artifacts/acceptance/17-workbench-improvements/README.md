@@ -13,15 +13,15 @@
 
 | 检查 | 记录 |
 | --- | --- |
-| 定向回归 | `make test PYTEST_ARGS='-x --tb=short tests/kernel/test_enums.py tests/db/test_constraints.py tests/db/test_schema.py tests/workbench/test_improvements.py tests/ticket11a/test_migration.py::test_populated_0001_upgrade tests/test_rework2_patterns.py::test_adopt_preclaim_patterns'`，99 项通过，涵盖带数据的旧库升级与历史演示数据导入。 |
+| 定向回归 | `make test PYTEST_ARGS='-x --tb=short tests/kernel/test_enums.py tests/db/test_constraints.py tests/db/test_schema.py tests/workbench/test_improvements.py tests/ticket11a/test_migration.py::test_populated_0001_upgrade tests/test_rework2_patterns.py::test_adopt_preclaim_patterns'`，100 项通过，涵盖改属和权限收窄、带数据的旧库升级与历史演示数据导入。 |
 | 数据库迁移 | `make db-migrate`，专用迁移库两次升级后均为 26 张业务表和 4 张评测表，中间降级后为 0 和 0。 |
-| 代码与接口 | `make arch-check`，7 项导入契约、7 项架构测试通过，Ruff、223 个文件的 mypy 和前端 ESLint 通过。`make openapi` 重新导出接口契约及 TypeScript 类型。 |
-| 完整后端 | `env -u PYTEST_ARGS -u PYTEST_ADDOPTS -u PYTEST_PLUGINS -u PYTHONWARNINGS make test-parallel`，1391 项通过、1 项跳过、0 警告。1392 项均恰好执行一次，6 个工作进程全部核对清理。跳过项为需显式启用 `BWD_RUN_LIVE_ICODE_SMOKE=1` 的真实 iCode 冒烟。 |
-| 前端与浏览器 | `make web-verify`，类型检查、生产构建、四组共 83 项通过。81 次受监测页面运行中，正向及正式截图原始控制台错误为 0。负例实收 18 个 409 和 2 个 404，逐个匹配各自的原生资源日志。应用错误、意外控制台错误、未捕获异常、HTTP 5xx、横向溢出均为 0。 |
+| 代码与接口 | `make arch-check`，7 项导入契约、7 项架构测试通过，Ruff、224 个文件的 mypy 和前端 ESLint 通过。`make openapi` 重新导出接口契约及 TypeScript 类型。 |
+| 完整后端 | `env -u PYTEST_ARGS -u PYTEST_ADDOPTS -u PYTEST_PLUGINS -u PYTHONWARNINGS make test-affected` 因测试映射、HTTP 契约和 OpenAPI 同时变更而转入全量。报告为 `full / PASSED`，选中、执行和收集均为 1393。1392 项通过、1 项跳过、0 警告。唯一跳过项为需显式启用 `BWD_RUN_LIVE_ICODE_SMOKE=1` 的真实 iCode 冒烟。 |
+| 前端与浏览器 | `make web-verify`，类型检查、生产构建、四组共 86 项通过。84 次受监测页面运行中，正向及正式截图原始控制台错误为 0。负例实收 18 个 409 和 2 个 404，逐个匹配各自的原生资源日志。应用错误、意外控制台错误、未捕获异常、HTTP 5xx、横向溢出均为 0。 |
 
 本地运行记录位于本 worktree 的 `.local_runtime/ticket-17/`。最初的 `make test-affected` 因迁移、共享模型、接口契约和测试映射变更而选择全量，暴露了枚举描述格式与约束反例目录缺项。随后用真实旧库和旧版种子程序复核，将新表数据限定于当前版本，并把隔离 MinIO 地址显式传入历史程序。
 
-实现提交为 `af30db9`。后端逐例报告存于 `.local_runtime/parallel/run-tl2qnug4/`，浏览器原始记录为 `.local_runtime/ticket-17/web-signed.log`。核对后的统计保存在[验收数据](verification.json)。六张 1440 × 900 正式截图已逐张检查。
+首轮实现提交为 `af30db9`，第一轮返工实现为 `cd3d839`，最终验收版本为 `7cf0746`。返工前的整体验收存于提交 `7828516`。返工后的后端逐例报告存于 `.local_runtime/affected/run-pkueqhjz/`，浏览器原始记录为 `.local_runtime/ticket-17/r1-web-final.log`。已核对 6 张正式截图及 4 组返工前后画面，全部为 1440 × 900。[验收数据](verification.json)
 
 ## 浏览器画面
 
@@ -32,3 +32,15 @@
 | [人工判断](04-interactive-review.png) | 保存反例，核对新的计数及当时引用的版本。 |
 | [真实空态](05-empty-state.png) | 查看没有改进事项的已归档 Skill。 |
 | [嵌入视图](06-embed-mode.png) | 直接打开工作台内容。 |
+
+## 独立审核与返工
+
+首轮两名子代理以 `af30db9` 独立验收。架构审核在临时数据库复现了改属后原问题查不到旧判断、旧表单返回 404 的问题。业务审核发现旧下拉值可能覆盖另一名审核人的判断，已展开的候选面板在合并成功后缺少新回执，清单和抽查角标的默认统计周也可能不同。业务审核还在独立演示上复现了 Vite 开发模式加载 Shiki 返回 504。
+
+第一轮返工保留原问题的分页历史，查询同时校验当前任务与归档范围。当前仍可见的旧表单用 409 提示刷新。界面的判断草稿只保留主动选择的值，合并验证与候选面板共用回执查询，清单和抽查入口共用已选统计周。返工前后的真实浏览器画面存放在 [rework-1](rework-1/)。
+
+独立演示的 28418 端口切换为固定生产构建，API 继续使用 28417 端口和独立存储。两个全新 Chromium 会话均从旧提案 `demo-11-candidate` 打开 Diff，点击评测入口后预选了同一张 S8b 回执，又从历史问题查到了已移出的任务。两个会话的控制台错误和 HTTP 4xx/5xx 均为 0。
+
+架构审核人已在新的临时 PostgreSQL 库复验第一轮返工并通过。实际 FastAPI 路由覆盖了改属、脱离、软合并、跨周改时、旧 JSON、原报告改写和权限收窄。原问题命中与支持归零，原文仍可查。新问题增加 1 条待核实记录。旧表单在仍有权限时返回 409，失去权限后返回 404。
+
+业务审核人已复验通过，剩余返工项为 0。对照实跑的四组画面和 86 项回归，确认了并发判断保留、回执即时刷新和新周零待评。审核人另在 28418 两次从旧提案打开 Diff 并核对精确预选回执，又从零命中的原问题点回 WB17-49 第 1 轮。上述实点均为只读，HTTP 与浏览器错误为 0。本票共返工 1 轮。
