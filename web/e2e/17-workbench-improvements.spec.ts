@@ -31,6 +31,9 @@ test("17 · 从周报追到固定轮次并核实反例",async({page})=>{
   await expect(page.getByTestId("round-2")).toBeVisible();
   await page.goBack();await page.getByRole("link",{name:"返回来源周报"}).click();
   await expect(page).toHaveURL(/week_key=2026-W30.*primary_category=build/);
+  await expect(page.getByLabel("统计周")).toHaveValue("2026-W30");
+  await expect(page.getByLabel("问题分类")).toHaveValue("build");
+  await expect(page.getByRole("link",{name:"本地验证通过，合并流水线仍然编译失败"})).toBeVisible();
 });
 
 test("17 · 清单、主题、真实空态与嵌入",async({page})=>{
