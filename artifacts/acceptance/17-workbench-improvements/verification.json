@@ -1,0 +1,76 @@
+{
+  "implementation_commit": "af30db9",
+  "backend_report_directory": ".local_runtime/parallel/run-tl2qnug4",
+  "backend": {
+    "collected": 1392,
+    "executed_once": 1392,
+    "passed": 1391,
+    "skips": [
+      [
+        "tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data",
+        "BWD_RUN_LIVE_ICODE_SMOKE=1"
+      ]
+    ],
+    "warnings": 0,
+    "workers": [
+      {
+        "worker": "w1",
+        "cases": 275,
+        "cleanup": "verified"
+      },
+      {
+        "worker": "w2",
+        "cases": 233,
+        "cleanup": "verified"
+      },
+      {
+        "worker": "w3",
+        "cases": 287,
+        "cleanup": "verified"
+      },
+      {
+        "worker": "w4",
+        "cases": 203,
+        "cleanup": "verified"
+      },
+      {
+        "worker": "w5",
+        "cases": 176,
+        "cleanup": "verified"
+      },
+      {
+        "worker": "w6",
+        "cases": 218,
+        "cleanup": "verified"
+      }
+    ]
+  },
+  "browser": {
+    "groups_passed": [
+      3,
+      7,
+      12,
+      61
+    ],
+    "passed": 83,
+    "instrumented_pages": 81,
+    "expected_http_resource_logs": {
+      "409": 18,
+      "404": 2
+    },
+    "application_console_errors": 0,
+    "unexpected_console_errors": 0,
+    "page_errors": 0,
+    "http_5xx": 0,
+    "horizontal_overflow": 0,
+    "positive_raw_console_errors": 0,
+    "official_screenshots": [
+      "01-main-light.png",
+      "02-main-dark.png",
+      "03-interactive-evidence.png",
+      "04-interactive-review.png",
+      "05-empty-state.png",
+      "06-embed-mode.png"
+    ]
+  }
+}

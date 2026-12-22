@@ -83,7 +83,7 @@ flowchart LR
 
 | 工单 | 前置 | 状态 |
 | --- | --- | --- |
-| [17 改进清单与证据](17-workbench-improvements.md) | 10、11b、15、16 | `in_progress` |
+| [17 改进清单与证据](17-workbench-improvements.md) | 10、11b、15、16 | `in_review` · 实现 `af30db9`。清单归集、带版本的证据核实、抽检与旧入口联动。`make arch-check`、`make db-migrate`、`make openapi` 通过，定向 99 项通过。`make test-parallel` 1391 通过、1 项真实 iCode 冒烟按配置跳过、0 警告。`make web-verify` 83 项通过，六张截图。[完整命令、证据与审核](../artifacts/acceptance/17-workbench-improvements/README.md) |
 | 18 可续接的总工研判 | 17 | 待前置验收 |
 | 19 草案进入正式评审 | 18 | 待前置验收 |
 | 20 评测失败后返工 | 19 | 待前置验收 |
