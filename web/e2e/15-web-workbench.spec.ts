@@ -255,6 +255,10 @@ test("15 · 定向修订、编辑重跑、紧急热修复、同 Skill 双建议 
   expect(await rejected.text()).toContain("mix Skills");
   await skill(page).selectOption(main);
   await expect(verify).toBeDisabled();
+  await choose(page).selectOption(ids[0]);
+  const linked = page.locator("details").filter({has:page.getByText("候选、对比评测与发布记录",{exact:true})});
+  await linked.locator("summary").click();
+  await expect(linked.getByText("当前改动暂无可见的合并验证回执。")).toBeVisible();
   for (const id of ids) await page.getByRole("checkbox", { name: new RegExp(id) }).check();
   const receipt = response(page, "/s8b/verify");
   await verify.click();
@@ -263,7 +267,14 @@ test("15 · 定向修订、编辑重跑、紧急热修复、同 Skill 双建议 
   expect(r.request().postDataJSON().proposal_ids.sort()).toEqual(ids);
   const candidate: Schema["Candidate"] = await r.json();
   expect(candidate.proposal_ids.sort()).toEqual(ids);
-  await expect(page.getByText(candidate.candidate_tag, { exact: true })).toBeVisible();
+  const verification = page.locator("section").filter({has:page.getByRole("heading",{name:"合并验证",exact:true})});
+  await expect(verification.getByText(candidate.candidate_tag, { exact: true })).toBeVisible();
+  const plan = linked.getByRole("link",{name:"查看候选评测计划"});
+  if(process.env.BWD_WB17_REPRO !== "before") await expect(plan).toBeVisible();
+  await linked.scrollIntoViewIfNeeded();
+  await capture(page,(process.env.BWD_WB17_REPRO === "before" ? "before-" : "after-")+"candidate-receipt",
+    "../artifacts/acceptance/17-workbench-improvements/rework-1");
+  await expect(plan).toHaveAttribute("href",new RegExp("s8b_receipt_id="+candidate.receipt_id));
   await expect(page.getByText(ids.join("、"), { exact: true })).toBeVisible();
   console.log("S8b request = receipt", candidate.proposal_ids);
   await choose(page).selectOption("demo-11-guide");

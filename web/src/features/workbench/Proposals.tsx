@@ -219,13 +219,17 @@ function Verification({ info, approved }: { info: Info; approved: Proposal[] }) 
   const cache = useQueryClient();
   const [ids, select] = useState<string[]>([]);
   const selected = ids.filter(id => approved.some(p => p.skill_id === skill && p.proposal_id === id));
-  const history = useQuery({ queryKey: ["wb", caller, skill, "receipts"], queryFn: () => api.receipts(skill) });
+  const receiptKey = ["ev", caller, "proofs", skill];
+  const history = useQuery({ queryKey: receiptKey, queryFn: () => api.receipts(skill) });
   const submit = useMutation({
     mutationFn: () => api.verify({ skill_id: skill, proposal_ids: selected }),
     onSuccess: async () => {
       select([]);
-      await cache.invalidateQueries({ queryKey: ["wb", caller, skill] });
-      await cache.invalidateQueries({ queryKey: ["improvements", caller] });
+      await Promise.all([
+        cache.invalidateQueries({ queryKey: receiptKey }),
+        cache.invalidateQueries({ queryKey: ["wb", caller, skill] }),
+        cache.invalidateQueries({ queryKey: ["improvements", caller] }),
+      ]);
     },
   });
   const canVerify = info.is_bwd_reviewer && info.status === "active" && !!info.eval_dir;

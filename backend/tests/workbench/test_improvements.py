@@ -1,9 +1,11 @@
 """Real scope, task counts, pinned evidence and optimistic human judgements."""
 
+from datetime import timedelta
+
 from sqlalchemy.orm import Session
 from workbench_fixtures import API, REVIEW, WEEK, pattern, task
 
-from bwd.kernel.models import AttributionCard, HealingRound, ProblemPattern
+from bwd.kernel.models import AttributionCard, HealingRound, HealingTask, ProblemPattern
 
 
 def add_member(db, key, owner, **kwargs):
@@ -114,3 +116,71 @@ def test_premerge_judgement_keeps_its_original_source_without_counting_for_survi
     assert entry["history"][0]["source_version"] == body["expected_source"]
     assert entry["revision"] == 1
     assert http.post(path + "/history", json=body, headers=REVIEW).status_code == 409
+
+
+def test_reassigned_and_detached_judgements_are_visible_only_in_authorized_original_history(
+    http, engine
+):
+    with Session(engine) as db, db.begin():
+        pattern(db, "first")
+        pattern(db, "second")
+        db.flush()
+        add_member(db, "reassigned", "first")
+        add_member(db, "detached", "first", product="beta", project="web")
+    url = API + "/patterns/first/evidence"
+    drafts = {}
+    for entry in http.get(url, headers=REVIEW).json()["items"]:
+        payload = dict(
+            skill_id="ci-self-healing",
+            expected_source=entry["source_version"],
+            expected_revision=0,
+            round_no=2,
+            verdict="supports",
+            note="已对照构建记录",
+        )
+        response = http.post(url + "/" + entry["card_id"], headers=REVIEW, json=payload)
+        assert response.status_code == 200
+        drafts[entry["card_id"]] = payload | {"expected_revision": 1}
+    with Session(engine) as db, db.begin():
+        db.get_one(AttributionCard, "reassigned").pattern_id = "second"
+        db.get_one(AttributionCard, "detached").pattern_id = None
+        db.get_one(HealingTask, "detached").product_id = "alpha"
+        db.get_one(HealingTask, "detached").project_id = "core"
+    current = http.get(url, headers=REVIEW).json()
+    assert (current["hits"], current["supports"]) == (0, 0)
+    moved = http.get(API + "/patterns/second/evidence", headers=REVIEW).json()
+    assert (moved["hits"], moved["supports"], moved["pending"]) == (1, 0, 1)
+    for card_id, draft in drafts.items():
+        assert http.post(url + "/" + card_id, headers=REVIEW, json=draft).status_code == 409
+    past = http.get(url + "/history", params={"week_key": WEEK, "limit": 1}, headers=REVIEW)
+    assert past.status_code == 200, past.text
+    first = past.json()
+    assert first["total"] == 2 and len(first["items"]) == 1
+    second = http.get(
+        url + "/history", params={"week_key": WEEK, "limit": 1, "offset": 1}, headers=REVIEW
+    ).json()
+    assert {first["items"][0]["task_id"], second["items"][0]["task_id"]} == {
+        "reassigned",
+        "detached",
+    }
+    visible = http.get(url + "/history", params={"week_key": WEEK}).json()
+    assert [item["task_id"] for item in visible["items"]] == ["reassigned"]
+    assert visible["items"][0]["round"]["round_no"] == 2
+    assert visible["items"][0]["round"]["sections"]["5"] == "工具链核对记录"
+    assert http.get(API + "/patterns/second/evidence/history", headers=REVIEW).json()["total"] == 0
+    with Session(engine) as db, db.begin():
+        db.get_one(HealingTask, "reassigned").task_started_at += timedelta(weeks=1)
+    assert http.get(url + "/history", params={"week_key": WEEK}).json()["total"] == 1
+    with Session(engine) as db, db.begin():
+        item = db.get_one(HealingTask, "reassigned")
+        item.product_id, item.project_id = "beta", "web"
+    assert http.get(url + "/history", params={"week_key": WEEK}).json()["total"] == 0
+    with Session(engine) as db, db.begin():
+        item = db.get_one(HealingTask, "reassigned")
+        item.product_id, item.project_id = "restricted", "private"
+    assert (
+        http.get(url + "/history", params={"week_key": WEEK}, headers=REVIEW).json()["total"] == 1
+    )
+    assert (
+        http.post(url + "/reassigned", headers=REVIEW, json=drafts["reassigned"]).status_code == 404
+    )

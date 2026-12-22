@@ -7,6 +7,9 @@ const path = "/api/v1/workbench/patterns/PAT-WB17/evidence";
 const board = "/workbench?skill_id="+main+"&week_key=2026-W30";
 const task = (p: Page,id: string)=>p.locator('[data-task="'+id+'"]');
 const screenshot = (p:Page,slot:string)=>capture(p,slot,"../artifacts/acceptance/17-workbench-improvements");
+const rework = (page:Page,name:string) => capture(page,
+  (process.env.BWD_WB17_REPRO === "before" ? "before-" : "after-") + name,
+  "../artifacts/acceptance/17-workbench-improvements/rework-1");
 
 test("17 · 从周报追到固定轮次并核实反例",async({page})=>{
   await page.goto("/overview?skill_id="+main+"&week_key=2026-W30&primary_category=build");
@@ -107,4 +110,60 @@ test("17 · 证据核实和抽检分别计数，已抽中的任务可直达原�
   await expect(page.getByText("准确 0 / 已评 0")).toBeVisible();
   await page.reload();
   await expect(page.getByRole("button",{name:/WB17-02/,pressed:true})).toBeVisible();
+});
+
+test("17 · 脱离原问题的任务保留冻结判断，当前命中仍然为零",async({page})=>{
+  await page.goto(board+"&tab=item&pattern_id=PAT-WB17-PAST");
+  await expect(page.getByText(/0 \/ 50 个有效任务命中/)).toBeVisible();
+  await expect(page.getByText("这个统计周没有命中任务")).toBeVisible();
+  if(process.env.BWD_WB17_REPRO === "before") await rework(page,"original-history");
+  await page.getByText("本周历史判断",{exact:true}).click();
+  const archive=page.getByRole("link",{name:"WB17-49 · 查看第 1 轮审计"});
+  await expect(archive).toBeVisible();
+  await page.getByText("判断记录 1 · 反驳 · reviewer").click();
+  await expect(page.getByText(/归档轮次显示下载已完成/)).toBeVisible();
+  if(process.env.BWD_WB17_REPRO !== "before") await rework(page,"original-history");
+  await archive.click();
+  await expect(page.getByTestId("round-1")).toBeVisible();
+});
+
+test("17 · 同事已反驳时只补说明会沿用当前判断",async({page})=>{
+  await page.goto(board+"&tab=item&pattern_id=PAT-WB17");
+  const first=task(page,"WB17-04"), second=task(page,"WB17-05");
+  await expect(second.locator("summary").first()).toContainText("待核实");
+  const data=await (await page.request.get(path+"?week_key=2026-W30",{headers})).json();
+  const before=data.items.find((c:{card_id:string})=>c.card_id==="WB17-05");
+  const peer=await page.request.post(path+"/WB17-05",{headers,data:{skill_id:main,
+    expected_source:before.source_version,expected_revision:before.revision,round_no:2,
+    verdict:"refutes",note:"已核对另一台构建机的外验记录"}});
+  expect(peer.status()).toBe(200);
+  await first.locator("summary").first().click();
+  await first.getByLabel("判断依据").fill("第一条仍待核实");
+  await first.getByRole("button",{name:"保存判断"}).click();
+  await expect(first.getByText("已记录判断")).toBeVisible();
+  await expect(second.locator("summary").first()).toContainText("反驳");
+  await second.locator("summary").first().click();
+  await second.getByLabel("判断依据").fill("补充说明：外验记录来自同一次构建");
+  await rework(page,"concurrent-verdict");
+  await expect(second.getByLabel("证据判断")).toHaveValue("refutes");
+  const saved=page.waitForResponse(r=>new URL(r.url()).pathname===path+"/WB17-05" && r.request().method()==="POST");
+  await second.getByRole("button",{name:"保存判断"}).click();
+  expect((await (await saved).json()).verdict).toBe("refutes");
+});
+
+test("17 · 新的清单统计周没有抽样时不沿用上周待评数",async({page})=>{
+  const local=main+"-local";
+  const previous=await (await page.request.get("/api/v1/workbench/audit-sample?skill_id="+local+"&week_key=2026-W44",{headers})).json();
+  expect(previous.items.some((card:{human_audit_accurate:boolean|null})=>card.human_audit_accurate===null)).toBeTruthy();
+  await page.goto("/workbench?skill_id="+local);
+  await expect(page.getByLabel("证据统计周")).toHaveValue("2026-W45");
+  const shortcut=page.getByRole("button",{name:/抽查分析.*待评/});
+  await expect(shortcut).toBeVisible();
+  await rework(page,"default-week");
+  await expect(shortcut).toContainText("待评 0");
+  await shortcut.click();
+  await expect(page.getByLabel("抽检周")).toHaveValue("2026-W45");
+  await expect(page.getByText("本周没有可见的抽检任务")).toBeVisible();
+  await page.getByLabel("抽检周").selectOption("2026-W44");
+  await expect(page.getByRole("heading",{name:/抽检队列/})).toBeVisible();
 });

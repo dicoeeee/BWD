@@ -75,6 +75,17 @@ def workbench_routes(settings: Settings) -> APIRouter:
     ) -> wb.EvidencePage:
         return service.improvements.evidence(who, skill_id, pattern_id, week_key, offset, limit)
 
+    @router.get("/patterns/{pattern_id}/evidence/history")
+    def evidence_history(
+        pattern_id: str,
+        who: Identity,
+        skill_id: str = DEFAULT_SKILL,
+        week_key: wb.WeekKey | None = None,
+        offset: int = Query(0, ge=0),
+        limit: int = Query(20, ge=1, le=100),
+    ) -> wb.EvidenceHistory:
+        return service.improvements.archived(who, skill_id, pattern_id, week_key, offset, limit)
+
     @router.post("/patterns/{pattern_id}/evidence/{card_id}")
     def decide_evidence(
         pattern_id: str,

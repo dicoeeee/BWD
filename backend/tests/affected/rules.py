@@ -181,7 +181,7 @@ POST:/pipeline/run
 routes(
     "workbench", "/api/v1/workbench",
     "GET:/improvements GET:/patterns/{pattern_id}/evidence "
-    "POST:/patterns/{pattern_id}/evidence/{card_id}",
+    "GET:/patterns/{pattern_id}/evidence/history POST:/patterns/{pattern_id}/evidence/{card_id}",
     "tests/workbench/test_improvements.py", ANTI_03, AUTH,
 )
 routes(
@@ -319,7 +319,7 @@ own("evaluation", "selection tiered", "ticket11a/test_tiered", "ticket11a/test_s
 own("evaluation", "selection tiered batches manifests", "evaluation/test_preview_plan")
 own("evaluation", "output_spec_validator verifiers", "workbench/test_s8_merged_checks")
 own("workbench", "attribution facts", "workbench/test_attribution")
-own("workbench", "improvements evidence_types", "workbench/test_improvements")
+own("workbench", "improvements evidence_types evidence_records", "workbench/test_improvements")
 own("workbench", "patterns lifecycle", "workbench/test_patterns")
 own("workbench", "patterns registry facade weekly views", "workbench/test_weekly_trend")
 own("workbench", "registry skill_scope", "ticket11a/test_registry")

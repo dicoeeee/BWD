@@ -1,122 +1,34 @@
 """Human evidence review and an issue-centric projection over existing records."""
 
-import hashlib
-import json
-from collections import defaultdict
-
 from sqlalchemy import Engine, select
 from sqlalchemy.orm import Session
 
 from bwd.domains.collector.facade import lock_visible_task
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.db import session_factory
-from bwd.kernel.enums import EvidenceVerdict, ImprovementLayer, PatternStatus
+from bwd.kernel.enums import ImprovementLayer, PatternStatus
 from bwd.kernel.errors import ConflictError, NotFoundError
 from bwd.kernel.models import (
     AttributionCard,
     ImprovementProposal,
     PatternEvidenceReview,
-    ProblemPattern,
     Skill,
 )
 from bwd.kernel.settings import Settings
 
-from . import facts, patterns, proposal_scope
+from . import evidence_records, facts, patterns, proposal_scope
 from .evidence_types import (
     EvidenceCounts,
     EvidenceDecision,
+    EvidenceHistory,
     EvidencePage,
-    EvidenceRecord,
-    EvidenceRound,
     ImprovementItem,
     ImprovementList,
     ProposalLink,
     TaskEvidence,
 )
 from .skill_scope import authorized, visible_catalog, visible_pattern
-from .views import monday
-
-
-def _rounds(f: facts.Facts) -> list[EvidenceRound]:
-    return [
-        EvidenceRound(
-            round_no=r.round_no,
-            invocation_id=r.invocation_id,
-            sections=r.parsed_report_sections or {},
-            artifacts=r.artifacts_uris,
-            outer_status=r.outer_verify_status,
-            outer_run=r.outer_verify_run_id,
-        )
-        for r in f.rounds
-    ]
-
-
-def _source(key: str, title: str, f: facts.Facts, rounds: list[EvidenceRound]) -> str:
-    assert f.card
-    content = [
-        key,
-        title,
-        f.card.pattern_id,
-        f.card.root_cause,
-        f.card.evidence_refs,
-        f.task.product_id,
-        f.task.project_id,
-        f.task.skill_id,
-        f.task.skill_version,
-        f.task.bwd_snapshot_id,
-        [r.model_dump() for r in rounds],
-    ]
-    return hashlib.sha256(
-        json.dumps(content, sort_keys=True, ensure_ascii=False).encode()
-    ).hexdigest()
-
-
-def _history(
-    db: Session, ids: list[str], who: TrustedCallerIdentity, catalog: dict[str, ProblemPattern]
-) -> dict[tuple[str, str], list[PatternEvidenceReview]]:
-    result: dict[tuple[str, str], list[PatternEvidenceReview]] = defaultdict(list)
-    if ids:
-        for r in db.scalars(
-            select(PatternEvidenceReview)
-            .where(PatternEvidenceReview.card_id.in_(ids))
-            .order_by(PatternEvidenceReview.revision.desc())
-        ):
-            if r.pattern_id in catalog and who.can_read(r.archive["scope"]):
-                result[(r.card_id, patterns.survivor(catalog, r.pattern_id))].append(r)
-    return result
-
-
-def _entry(
-    key: str, title: str, f: facts.Facts, records: list[PatternEvidenceReview]
-) -> TaskEvidence:
-    assert f.card
-    rounds = _rounds(f)
-    version = _source(key, title, f, rounds)
-    history = [
-        EvidenceRecord(
-            revision=r.revision,
-            pattern_id=r.pattern_id,
-            verdict=EvidenceVerdict(r.verdict),
-            reviewed_by=r.reviewed_by,
-            note=r.note,
-            source_version=r.source_version,
-            created_at=r.created_at,
-            judgement=r.archive["judgement"],
-            round=EvidenceRound.model_validate(r.archive["round"]),
-        )
-        for r in records
-    ]
-    current = history[0] if history and history[0].source_version == version else None
-    return TaskEvidence(
-        card_id=f.card.card_id,
-        task_id=f.key,
-        root_cause=f.card.root_cause,
-        source_version=version,
-        revision=history[0].revision if history else 0,
-        verdict=current.verdict if current else EvidenceVerdict.PENDING,
-        rounds=rounds,
-        history=history,
-    )
+from .views import monday, week_of
 
 
 def _counts(total: int, items: list[TaskEvidence]) -> EvidenceCounts:
@@ -178,7 +90,7 @@ class Improvements:
         groups = patterns.grouped(
             catalog, [f for f in rows if f.card and f.card.pattern_id in catalog]
         )
-        history = _history(
+        history = evidence_records.history(
             db,
             [f.card.card_id for members in groups.values() for f in members if f.card],
             who,
@@ -189,7 +101,9 @@ class Improvements:
             if p.merged_into_pattern_id:
                 continue
             members = [
-                _entry(p.pattern_id, p.title, f, history.get((f.card.card_id, p.pattern_id), []))
+                evidence_records.entry(
+                    p.pattern_id, p.title, f, history.get((f.card.card_id, p.pattern_id), [])
+                )
                 for f in groups.get(p.pattern_id, [])
                 if f.card
             ]
@@ -259,9 +173,11 @@ class Improvements:
             rows = self._week_rows(db, who, skill, week)
             scoped = [f for f in rows if f.card and f.card.pattern_id in catalog]
             members = patterns.grouped(catalog, scoped).get(root.pattern_id, [])
-            records = _history(db, [f.card.card_id for f in members if f.card], who, catalog)
+            records = evidence_records.history(
+                db, [f.card.card_id for f in members if f.card], who, catalog
+            )
             entries = [
-                _entry(
+                evidence_records.entry(
                     root.pattern_id,
                     root.title,
                     f,
@@ -281,6 +197,23 @@ class Improvements:
                 items=entries[offset : offset + limit],
             )
 
+    def archived(
+        self,
+        who: TrustedCallerIdentity,
+        skill: str,
+        pattern: str,
+        week: str | None,
+        offset: int,
+        limit: int,
+    ) -> EvidenceHistory:
+        with self.read() as db:
+            visible_pattern(db, who, pattern, skill)
+            catalog = visible_catalog(db, skill, who)
+            root = patterns.survivor(catalog, pattern)
+            family = [key for key in catalog if patterns.survivor(catalog, key) == root]
+            _, week = self._week(db, who, [skill], week)
+            return evidence_records.archive_page(db, who, skill, root, family, week, offset, limit)
+
     def decide(
         self, who: TrustedCallerIdentity, pattern: str, card_id: str, body: EvidenceDecision
     ) -> TaskEvidence:
@@ -299,19 +232,23 @@ class Improvements:
             if task_id is None or not lock_visible_task(db, who, task_id):
                 raise NotFoundError("Unknown problem evidence")
             rows = facts.load(db, ids)
-            if (
-                not rows
-                or not rows[0].card
-                or rows[0].card.pattern_id not in catalog
-                or not patterns.eligible(rows[0])
-            ):
+            if not rows or not rows[0].card:
                 raise NotFoundError("Unknown problem evidence")
             f = rows[0]
-            assert f.card and f.card.pattern_id
-            if patterns.survivor(catalog, f.card.pattern_id) != root.pattern_id:
+            assert f.card
+            member = f.card.pattern_id
+            if member and member not in catalog:
                 raise NotFoundError("Unknown problem evidence")
-            records = _history(db, [card_id], who, catalog).get((card_id, root.pattern_id), [])
-            entry = _entry(root.pattern_id, root.title, f, records)
+            if (
+                not member
+                or not patterns.eligible(f)
+                or patterns.survivor(catalog, member) != root.pattern_id
+            ):
+                raise ConflictError("Task is no longer part of this problem's current evidence")
+            records = evidence_records.history(db, [card_id], who, catalog).get(
+                (card_id, root.pattern_id), []
+            )
+            entry = evidence_records.entry(root.pattern_id, root.title, f, records)
             if (body.expected_source, body.expected_revision) != (
                 entry.source_version,
                 entry.revision,
@@ -339,10 +276,11 @@ class Improvements:
                 reviewed_by=who.user_id,
                 archive={
                     "scope": f"project:{f.task.product_id}/{f.task.project_id}",
+                    "week_key": week_of(f.task.task_started_at),
                     "judgement": f.card.root_cause,
                     "round": selected.model_dump(),
                 },
             )
             db.add(row)
             db.flush()
-            return _entry(root.pattern_id, root.title, f, [row, *records])
+            return evidence_records.entry(root.pattern_id, root.title, f, [row, *records])

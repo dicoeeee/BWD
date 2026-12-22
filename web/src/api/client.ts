@@ -77,6 +77,10 @@ export function client(caller: string | null, baseUrl?: string) {
       read(http.GET("/api/v1/workbench/patterns/{pattern_id}/evidence", {
         params: { path: { pattern_id }, query: { skill_id, week_key, offset, limit: 10 } },
       })),
+    evidenceHistory: (pattern_id: string, skill_id: string, week_key?: string, offset = 0) =>
+      read(http.GET("/api/v1/workbench/patterns/{pattern_id}/evidence/history", {
+        params: { path: { pattern_id }, query: { skill_id, week_key, offset, limit: 10 } },
+      })),
     decideEvidence: (pattern_id: string, card_id: string, body: Schema["EvidenceDecision"]) =>
       read(http.POST("/api/v1/workbench/patterns/{pattern_id}/evidence/{card_id}", {
         params: { path: { pattern_id, card_id } }, body,

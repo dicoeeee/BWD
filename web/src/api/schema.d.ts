@@ -1021,6 +1021,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/workbench/patterns/{pattern_id}/evidence/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Evidence History */
+        get: operations["evidence_history_api_v1_workbench_patterns__pattern_id__evidence_history_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/workbench/patterns/{pattern_id}/evidence/{card_id}": {
         parameters: {
             query?: never;
@@ -1211,6 +1228,32 @@ export interface components {
             message: string;
             /** Request Id */
             request_id: string;
+        };
+        /** ArchivedEvidence */
+        ArchivedEvidence: {
+            /** Card Id */
+            card_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Judgement */
+            judgement: string;
+            /** Note */
+            note: string;
+            /** Pattern Id */
+            pattern_id: string;
+            /** Reviewed By */
+            reviewed_by: string;
+            /** Revision */
+            revision: number;
+            round: components["schemas"]["EvidenceRound"];
+            /** Source Version */
+            source_version: string;
+            /** Task Id */
+            task_id: string;
+            verdict: components["schemas"]["EvidenceVerdict"];
         };
         /** ArtifactPreview */
         ArtifactPreview: {
@@ -2250,6 +2293,21 @@ export interface components {
              */
             skill_id: string;
             verdict: components["schemas"]["EvidenceVerdict"];
+        };
+        /** EvidenceHistory */
+        EvidenceHistory: {
+            /** Items */
+            items: components["schemas"]["ArchivedEvidence"][];
+            /** Offset */
+            offset: number;
+            /** Pattern Id */
+            pattern_id: string;
+            /** Skill Id */
+            skill_id: string;
+            /** Total */
+            total: number;
+            /** Week Key */
+            week_key: string | null;
         };
         /** EvidencePage */
         EvidencePage: {
@@ -10569,6 +10627,93 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EvidencePage"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    evidence_history_api_v1_workbench_patterns__pattern_id__evidence_history_get: {
+        parameters: {
+            query?: {
+                skill_id?: string;
+                week_key?: string | null;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                pattern_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidenceHistory"];
                 };
             };
             /** @description Forbidden */

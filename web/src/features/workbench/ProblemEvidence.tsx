@@ -18,6 +18,46 @@ function Round({ record }: { record: Schema["EvidenceRound"] }) {
   </div>;
 }
 
+function Judgement({ record }: { record: Schema["EvidenceRecord"] }) {
+  return <details className="rounded border p-2">
+    <summary>判断记录 {record.revision} · {verdicts[record.verdict]} · {record.reviewed_by}</summary>
+    <p>{record.judgement} · {record.note}</p>
+    <p className="wrap-anywhere">原问题 <code>{record.pattern_id}</code> · 当时引用的第 {record.round.round_no} 轮　<code>{record.source_version}</code></p>
+    <Round record={record.round}/>
+  </details>;
+}
+
+function PastEvidence({ owner, pattern, week }: { owner:string; pattern:string; week?:string }) {
+  const {api,caller}=useWorkspace();
+  const {params}=useFilters();
+  const [open,setOpen]=useState(false);
+  const [offset,setOffset]=useState(0);
+  const query=useQuery({queryKey:["problem-evidence",caller,owner,pattern,week,"history",offset],
+    queryFn:()=>api.evidenceHistory(pattern,owner,week,offset),enabled:open});
+  const data=query.data;
+  return <details className="card p-4 text-sm" open={open}
+    onToggle={e=>{if(e.target===e.currentTarget)setOpen(e.currentTarget.open);}}>
+    <summary className="cursor-pointer font-medium">本周历史判断</summary>
+    {open && (query.error ? <Failure error={query.error} retry={query.refetch}/> : !data ? <Loading/> :
+      <div className="mt-3 space-y-3">
+        <p className="text-secondary">共 {data.total} 条，包含后来改属或移出本问题的任务。</p>
+        {data.items.map(record=>{
+          const target=new URLSearchParams({skill_id:owner,task:record.task_id,focus_round:String(record.round.round_no)});
+          if(params.get("embed")==="1")target.set("embed","1");
+          return <div key={JSON.stringify([record.card_id,record.revision])}>
+            <Link className="text-brand" to={"/audit?"+target}>{record.task_id} · 查看第 {record.round.round_no} 轮审计</Link>
+            <Judgement record={record}/>
+          </div>;
+        })}
+        {data.total>10 && <div className="flex items-center gap-2">
+          <Button disabled={!offset} onClick={()=>setOffset(offset-10)}>上一页历史</Button>
+          <span>{offset+1}–{Math.min(offset+10,data.total)} / {data.total}</span>
+          <Button disabled={offset+10>=data.total} onClick={()=>setOffset(offset+10)}>下一页历史</Button>
+        </div>}
+      </div>)}
+  </details>;
+}
+
 function EvidenceRow({ entry, owner, pattern, writable, auditWeek }: {
   entry: Entry; owner: string; pattern: string; writable: boolean; auditWeek?: string;
 }) {
@@ -27,7 +67,8 @@ function EvidenceRow({ entry, owner, pattern, writable, auditWeek }: {
   const expanded = params.get("evidence_card") === entry.card_id;
   const requested = expanded ? Number(params.get("evidence_round")) : 0;
   const round = entry.rounds.some(r=>r.round_no===requested) ? requested : entry.rounds[0]?.round_no ?? 0;
-  const [value, setValue] = useState<Schema["EvidenceVerdict"]>(entry.verdict);
+  const [draftVerdict, setDraftVerdict] = useState<Schema["EvidenceVerdict"] | null>(null);
+  const value = draftVerdict ?? entry.verdict;
   const [note, setNote] = useState("");
   const [basis, setBasis] = useState<Pick<Entry,"source_version"|"revision"> | null>(null);
   const startEdit=()=>{if(!basis)setBasis({source_version:entry.source_version,revision:entry.revision});setMessage("");};
@@ -39,7 +80,7 @@ function EvidenceRow({ entry, owner, pattern, writable, auditWeek }: {
   };
   const save = useMutation({ mutationFn: () => api.decideEvidence(pattern,entry.card_id,{
     skill_id:owner, round_no:round, verdict:value, note:note.trim(), expected_source:(basis??entry).source_version, expected_revision:(basis??entry).revision,
-  }), onSuccess: async () => { await refresh(); setBasis(null);setNote("");setMessage("已记录判断"); } });
+  }), onSuccess: async () => { await refresh(); setBasis(null);setDraftVerdict(null);setNote("");setMessage("已记录判断"); } });
   const task = new URLSearchParams({skill_id:owner,task:entry.task_id,focus_round:String(round)});
   if(params.get("embed")==="1")task.set("embed","1");
   return <details className="border-t p-4" data-task={entry.task_id} open={expanded}>
@@ -55,17 +96,14 @@ function EvidenceRow({ entry, owner, pattern, writable, auditWeek }: {
         {auditWeek && <Button onClick={()=>update({tab:"sampling",audit_card:entry.card_id,week_key:auditWeek})}>打开这张抽检卡</Button>}</div>
       {selected && <Round record={selected}/>}
       {writable && selected && <form className="flex flex-wrap items-center gap-2" onSubmit={e=>{e.preventDefault();save.mutate();}}>
-        <Select aria-label="证据判断" value={value} onChange={e=>{startEdit();setValue(e.target.value as Schema["EvidenceVerdict"]);}}>
+        <Select aria-label="证据判断" value={value} onChange={e=>{startEdit();setDraftVerdict(e.target.value as Schema["EvidenceVerdict"]);}}>
           {Object.entries(verdicts).map(([k,v])=><option value={k} key={k}>{v}</option>)}</Select>
         <input className="field min-w-0 flex-1" aria-label="判断依据" maxLength={1600} placeholder="这条记录支持或反驳了什么？" value={note} onChange={e=>{startEdit();setNote(e.target.value);}} />
         <Button type="submit" disabled={!note.trim()||save.isPending||save.isError}>保存判断</Button>
       </form>}
       {save.error && <Conflict error={save.error} refresh={()=>{void refresh().then(()=>{setBasis(null);save.reset();});}}/>}
       <span role="status">{message}</span>
-      {entry.history.map(h=><details key={h.revision} className="rounded border p-2">
-        <summary>判断记录 {h.revision} · {verdicts[h.verdict]} · {h.reviewed_by}</summary>
-        <p>{h.judgement} · {h.note}</p><p>原问题 <code>{h.pattern_id}</code> · 当时引用的第 {h.round.round_no} 轮　<code>{h.source_version}</code></p><Round record={h.round}/>
-      </details>)}
+      {entry.history.map(record=><Judgement key={record.revision} record={record}/>)}
     </div>}
   </details>;
 }
@@ -104,5 +142,6 @@ export function ProblemEvidence({owner, pattern, writable, audit}: {
         <Button disabled={offset+10>=d.hits} onClick={()=>update({offset:String(offset+10)})}>下一页</Button>
       </div>}
     </section>
+    <PastEvidence key={JSON.stringify([owner,d.pattern_id,d.week_key])} owner={owner} pattern={d.pattern_id} week={d.week_key ?? undefined}/>
   </div>;
 }

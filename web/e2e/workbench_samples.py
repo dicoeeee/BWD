@@ -36,6 +36,25 @@ def add_evidence_week(engine, settings):
             skill_id=skill, expected_revision=0, expected_source=member.source_version, round_no=2,
             verdict=EvidenceVerdict.SUPPORTS, note="已对照本地与目标镜像的 JDK 记录",
         ))
+    add_detached_history(engine, board, actor, skill, week)
+
+
+def add_detached_history(engine, board, actor, skill, week):
+    old = "PAT-WB17-PAST"
+    with Session(engine) as db, db.begin():
+        pattern(db, old).title = "历史构件超时"
+        db.flush()
+        db.add(AttributionCard(card_id="WB17-49", healing_task_id="WB17-49", pattern_id=old,
+            primary_category="build", disposition_verdict="repair_failed", attribution_type="rule_defect",
+            root_cause="构件下载超时", improvement_target={"layer":"generic_skill"},
+            error_fingerprint="timeout", confidence="medium"))
+    earlier = board.evidence(actor, skill, old, week, 0, 1).items[0]
+    board.decide(actor, old, earlier.card_id, EvidenceDecision(
+        skill_id=skill, expected_revision=0, expected_source=earlier.source_version, round_no=1,
+        verdict=EvidenceVerdict.REFUTES, note="归档轮次显示下载已完成",
+    ))
+    with Session(engine) as db, db.begin():
+        db.get_one(AttributionCard, "WB17-49").pattern_id = None
 
 
 def add_trends(engine, settings):
@@ -62,6 +81,10 @@ def add_trends(engine, settings):
     with Session(engine) as db, db.begin():
         card(db, "trend-up-0-0").human_audit_accurate = True
     board.run_week("2026-W44", LOCAL)
+    # A new reporting week can begin before weekly sampling has run.
+    with Session(engine) as db, db.begin():
+        unsampled = task(db, "WB17-local-new-week", days=-21, category=None)
+        unsampled.skill_id, unsampled.entry_scenario = LOCAL, "local_compile"
     trends = {p.pattern_id: [w.count for w in p.weekly_trend]
               for p in board.list_patterns(skill_id=LOCAL)}
     print("WorkBench Local", trends)

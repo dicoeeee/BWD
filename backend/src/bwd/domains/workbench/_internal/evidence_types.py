@@ -36,6 +36,20 @@ class EvidenceRecord(BaseModel):
     round: EvidenceRound
 
 
+class ArchivedEvidence(EvidenceRecord):
+    card_id: str
+    task_id: str
+
+
+class EvidenceHistory(BaseModel):
+    skill_id: str
+    pattern_id: str
+    week_key: str | None
+    offset: int
+    total: int
+    items: list[ArchivedEvidence]
+
+
 class TaskEvidence(BaseModel):
     card_id: str
     task_id: str

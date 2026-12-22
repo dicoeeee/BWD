@@ -30,11 +30,16 @@ export default function Workbench() {
   const info = detail.data;
   const canWrite = !!info?.is_bwd_reviewer && info.status === "active" && !all;
   const week = params.get("week_key");
-  const sample = useQuery({queryKey:["wb",caller,skill,"audit",week],queryFn:()=>api.samples(skill,week),
-    enabled:!all && (tab==="list" || tab==="item" || tab==="sampling")});
-  const pending = sample.data?.items.filter(c=>c.human_audit_accurate===null).length;
+  const followsEvidence = !all && (tab==="list" || tab==="item");
+  const source = useQuery({queryKey:["improvements",caller,owner,undefined],
+    queryFn:()=>api.improvements(owner),enabled:followsEvidence && !week});
+  const queueWeek = week || (followsEvidence ? source.data?.week_key : null) || null;
+  const hasQueue = !all && (tab==="sampling" || (followsEvidence && !!queueWeek));
+  const sample = useQuery({queryKey:["wb",caller,skill,"audit",queueWeek],
+    queryFn:()=>api.samples(skill,queueWeek),enabled:hasQueue});
+  const pending = hasQueue ? sample.data?.items.filter(c=>c.human_audit_accurate===null).length : undefined;
   const navigate = (next: string) => update({tab:next, pattern_id:null,proposal_id:null,owner_skill:null,offset:null,manage:null,section:null,audit_card:null,evidence_card:null,evidence_round:null,q:null,
-    ...(next==="sampling" && !week && sample.data?.week_key ? {week_key:sample.data.week_key} : {})});
+    ...(next==="sampling" && queueWeek ? {week_key:queueWeek} : {})});
   const weekly = params.get("from") === "weekly" ? new URLSearchParams(params.get("weekly_query") || "") : null;
   const readOnly = <Empty>此操作需要指定 Skill，请选择单个 Skill 后继续。{params.get("embed")==="1" && <SkillSelector aggregate />}</Empty>;
   return <>
@@ -45,7 +50,7 @@ export default function Workbench() {
         {info?.status==="archived" && <span className="badge neutral">已归档</span>}
         {weekly && <Link className="btn" to={"/overview?"+weekly}>返回来源周报</Link>}
         {tab!=="list" && <Button onClick={()=>navigate("list")}><ArrowLeft size={14}/>改进清单</Button>}
-        <Button onClick={()=>navigate("sampling")}><ClipboardCheck size={14}/>抽查分析{pending!==undefined && <small>待评 {pending}</small>}</Button>
+        <Button disabled={followsEvidence && !week && source.isPending} onClick={()=>navigate("sampling")}><ClipboardCheck size={14}/>抽查分析{pending!==undefined && <small>待评 {pending}</small>}</Button>
         <Button onClick={()=>navigate("config")}><Settings2 size={14}/>Skill 管理</Button>
       </div></div>
     {(!all||aggregateProposal) && detail.error ? <Failure error={detail.error} retry={detail.refetch}/> : (!all||aggregateProposal) && !info ? <Loading/> :
@@ -53,7 +58,7 @@ export default function Workbench() {
       tab==="patterns" ? <Patterns reviewer={canWrite}/> :
       tab==="item" && params.get("pattern_id") && visible.some(s=>s.skill_id===owner) ?
         <ProblemEvidence key={owner+":"+params.get("pattern_id")} owner={owner} pattern={params.get("pattern_id")!} writable={canWrite}
-          audit={all ? undefined : sample.data}/> :
+          audit={hasQueue ? sample.data : undefined}/> :
       aggregateProposal && info ? <Workspace.Provider value={{...workspace,skill:owner}}><Proposals info={{...info,is_bwd_reviewer:false}}/></Workspace.Provider> :
       all || !info ? readOnly :
       tab==="proposals" ? <Proposals info={info}/> :
