@@ -159,6 +159,8 @@
         "evaluating"
       ]
     },
-    "human": "pending"
+    "human": "passed",
+    "human_signed_on": "2026-12-22",
+    "accepted_revision": "56a7d1e"
   }
 }
