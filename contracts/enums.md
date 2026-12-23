@@ -155,3 +155,5 @@
   - `rolled_back_manual`
   - `failed`
 - **`ReleaseAuditEventType`**: `lock_acquired` | `kb_switched` | `platform_a_activated` | `platform_a_timeout_queried` | `manual_confirm_paused` | `manual_confirm_decided` | `rolled_back_auto` | `rollback_started` | `completed` | `failed`
+
+Work order 20 records withdrawal on the S8b receipt. A selected proposal returns to `draft`; its failed revision and approval remain in the original receipt. Unselected, still-approved inputs return to `approved`. Gate statuses retain their existing meanings.

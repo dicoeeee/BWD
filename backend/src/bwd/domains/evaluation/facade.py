@@ -10,7 +10,7 @@ from bwd.domains.collector import facade as collector
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.db import session_factory
 from bwd.kernel.enums import FakeFixState, FindingSourceType
-from bwd.kernel.errors import ForbiddenError, NotFoundError
+from bwd.kernel.errors import ConflictError, ForbiddenError, NotFoundError
 from bwd.kernel.models.evaluation import EvalBatchManifest, EvalFakeFixFinding
 from bwd.kernel.skills import DEFAULT_SKILL
 from bwd.ports.eval_service import (
@@ -26,14 +26,25 @@ from bwd.ports.eval_service import (
 from bwd.ports.skill_harness import SkillPathCheck
 from bwd.ports.storage import ObjectStoragePort
 
-from ._internal import archive, attempts, batches, findings, reconcile
+from ._internal import archive, attempts, batches, findings, reconcile, trial_admission
 from ._internal.findings import Finding, FindingReview
 from ._internal.manifests import BatchDetail, BatchInput, BatchManifest, BatchSubmit, PreviewRequest
 from ._internal.output_spec_validator import check_output_spec
+from ._internal.rework import FailureTrial, latest_standard_gates, retry_id, retry_request
+from ._internal.rework import archive as archive_outcome
+from ._internal.rework import failures as failed_trials
+from ._internal.rework import latest as latest_standard_batch
 from ._internal.selection import PreviewResponse, preview
 from ._internal.tiered import Fence, sample_ref
 
 __all__ = [
+    "FailureTrial",
+    "archive_outcome",
+    "failed_trials",
+    "latest_standard_batch",
+    "latest_standard_gates",
+    "retry_id",
+    "retry_request",
     "check_output_spec",
     "BatchInput",
     "BatchDetail",
@@ -81,12 +92,15 @@ class Evaluation:
     def preview_plan(self, request: PreviewRequest) -> PreviewResponse:
         with self._sessions() as db:
             db.connection(execution_options={"isolation_level": "REPEATABLE READ"})
-            return preview(
-                self.service, request, self._cross_tag, Fence.load(db, request.skill_id)
-            )
+            return preview(self.service, request, self._cross_tag, Fence.load(db, request.skill_id))
 
     def create_batch(
-        self, request: BatchSubmit, *, admit: Callable[[Session], None] | None = None
+        self,
+        request: BatchSubmit,
+        *,
+        admit: Callable[[Session], None] | None = None,
+        retry_of: str | None = None,
+        dispatch_admission: trial_admission.DispatchAdmission | None = None,
     ) -> BatchManifest:
         manifest = batches.persist(
             self._sessions,
@@ -95,8 +109,9 @@ class Evaluation:
             self._cross_tag,
             validate_suite=self._validate_suite,
             admit=admit,
+            retry_of=retry_of,
         )
-        return self._dispatch(manifest)
+        return self._dispatch(manifest, dispatch_admission)
 
     def restore_demo_recording(self, request: BatchSubmit) -> BatchManifest:
         manifest = batches.persist(
@@ -104,8 +119,16 @@ class Evaluation:
         )
         return self._dispatch(manifest)
 
-    def _dispatch(self, manifest: BatchManifest) -> BatchManifest:
-        batches.dispatch(self.service, manifest)
+    def _dispatch(
+        self, manifest: BatchManifest, admission: trial_admission.DispatchAdmission | None = None
+    ) -> BatchManifest:
+        batches.dispatch(
+            self.service,
+            manifest,
+            deliver=lambda req: trial_admission.trigger(
+                self._sessions, self.service, manifest, req, admission
+            ),
+        )
         detail = self.get_batch(manifest.batch_run_id)
         return BatchManifest.model_validate(detail.model_dump(exclude={"runs"}))
 
@@ -114,8 +137,11 @@ class Evaluation:
         request: EvalTriggerRequest,
         *,
         historical_download: batches.HistoricalDownload | None = None,
+        admission: trial_admission.DispatchAdmission | None = None,
     ) -> EvalTriggerResponse:
-        response = batches.trigger_run(self._sessions, self.service, request, historical_download)
+        response = batches.trigger_run(
+            self._sessions, self.service, request, historical_download, admission
+        )
         self.run_status(response.run_uuid)
         return response
 
@@ -130,7 +156,10 @@ class Evaluation:
         if run.batch_run_id:
             detail = self._refresh_if_owned(run.batch_run_id)
             if detail:
-                return next(r for r in detail.runs if r.run_uuid == run_uuid)
+                match = next((r for r in detail.runs if r.run_uuid == run_uuid), None)
+                if match is None:
+                    raise ConflictError("该执行不属于已归档的评测报告。")
+                return match
         with self._sessions.begin() as db:
             return attempts.standalone(db, self.service, self._storage, run)
 

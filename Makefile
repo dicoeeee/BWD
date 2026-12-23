@@ -128,3 +128,7 @@ discussion-live-verify: web-deps
 .PHONY: draft-live-verify
 draft-live-verify:
 	$(PY) pytest -q -s tests/workbench/live_draft_review.py
+
+.PHONY: rework-live-verify
+rework-live-verify:
+	$(PY) pytest -q -s tests/workbench/live_candidate_rework.py

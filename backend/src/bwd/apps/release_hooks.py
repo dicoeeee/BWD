@@ -17,7 +17,7 @@ def candidate(
     receipt_id: str,
     lock: bool,
 ) -> Candidate:
-    verified = proposals.lookup(who, receipt_id, admission=db)
+    verified = proposals.lookup(who, receipt_id, admission=db, serialize=lock)
     for p in workbench.release_proposals(
         db, verified.skill_id, list(verified.proposal_ids), lock=lock
     ):

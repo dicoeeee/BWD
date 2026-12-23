@@ -1173,6 +1173,17 @@
             "title": "Paired Runs",
             "type": "integer"
           },
+          "retry_of_batch_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retry Of Batch Id"
+          },
           "runs": {
             "items": {
               "$ref": "#/components/schemas/EvalRunStatusResponse"
@@ -1400,6 +1411,17 @@
           "paired_runs": {
             "title": "Paired Runs",
             "type": "integer"
+          },
+          "retry_of_batch_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retry Of Batch Id"
           },
           "s8b_enterprise_bundle_sha256": {
             "anyOf": [
@@ -2059,6 +2081,11 @@
             "title": "Recommended Eval Tags",
             "type": "array"
           },
+          "returned_for_rework": {
+            "default": false,
+            "title": "Returned For Rework",
+            "type": "boolean"
+          },
           "skill_id": {
             "title": "Skill Id",
             "type": "string"
@@ -2637,6 +2664,17 @@
       "DiscussionRef": {
         "additionalProperties": false,
         "properties": {
+          "batch_run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch Run Id"
+          },
           "card_id": {
             "anyOf": [
               {
@@ -2699,6 +2737,17 @@
               }
             ],
             "title": "Round No"
+          },
+          "run_uuid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Uuid"
           },
           "snapshot_id": {
             "anyOf": [
@@ -4822,6 +4871,85 @@
           "started_at"
         ],
         "title": "ExposureDay",
+        "type": "object"
+      },
+      "FailureTrial": {
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "must_pass": {
+            "title": "Must Pass",
+            "type": "boolean"
+          },
+          "repeat_idx": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repeat Idx"
+          },
+          "run_uuid": {
+            "title": "Run Uuid",
+            "type": "string"
+          },
+          "sample_id": {
+            "title": "Sample Id",
+            "type": "string"
+          },
+          "sample_version": {
+            "title": "Sample Version",
+            "type": "integer"
+          },
+          "scope": {
+            "title": "Scope",
+            "type": "string"
+          },
+          "source_scope": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Scope"
+          },
+          "source_task_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Task Id"
+          },
+          "verdict": {
+            "title": "Verdict",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_uuid",
+          "sample_id",
+          "sample_version",
+          "repeat_idx",
+          "verdict",
+          "must_pass",
+          "detail",
+          "scope",
+          "source_task_id",
+          "source_scope"
+        ],
+        "title": "FailureTrial",
         "type": "object"
       },
       "FakeFixRuleCode": {
@@ -8443,6 +8571,32 @@
       },
       "ProposalLink": {
         "properties": {
+          "evaluation_batch_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evaluation Batch Id"
+          },
+          "evaluation_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GateStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "needs_rework": {
+            "default": false,
+            "title": "Needs Rework",
+            "type": "boolean"
+          },
           "proposal_id": {
             "title": "Proposal Id",
             "type": "string"
@@ -8550,6 +8704,16 @@
           "improvement_layer": {
             "title": "Improvement Layer",
             "type": "string"
+          },
+          "latest_return": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReturnRecord"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "modifies_profile_disposition": {
             "title": "Modifies Profile Disposition",
@@ -9025,6 +9189,22 @@
         "title": "Readiness",
         "type": "object"
       },
+      "ReceiptRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "s8b_receipt_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "S8B Receipt Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "s8b_receipt_id"
+        ],
+        "title": "ReceiptRequest",
+        "type": "object"
+      },
       "ReleaseAuditEventType": {
         "enum": [
           "lock_acquired",
@@ -9387,6 +9567,60 @@
         "title": "ReleaseView",
         "type": "object"
       },
+      "RepairProposal": {
+        "additionalProperties": false,
+        "properties": {
+          "proposal_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Proposal Id",
+            "type": "string"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision"
+          },
+          "s8a_receipt_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "S8A Receipt Id",
+            "type": "string"
+          },
+          "target_files": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Target Files",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "week_key": {
+            "title": "Week Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "proposal_id",
+          "revision",
+          "s8a_receipt_id",
+          "title",
+          "target_files",
+          "week_key"
+        ],
+        "title": "RepairProposal",
+        "type": "object"
+      },
       "RepoBaseline": {
         "additionalProperties": false,
         "properties": {
@@ -9494,6 +9728,101 @@
         "title": "ReproEnvMeta",
         "type": "object"
       },
+      "ReturnRecord": {
+        "properties": {
+          "actor": {
+            "title": "Actor",
+            "type": "string"
+          },
+          "batch_run_id": {
+            "title": "Batch Run Id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "failures": {
+            "items": {
+              "$ref": "#/components/schemas/FailureTrial"
+            },
+            "title": "Failures",
+            "type": "array"
+          },
+          "proposals": {
+            "items": {
+              "$ref": "#/components/schemas/RevisionPick"
+            },
+            "title": "Proposals",
+            "type": "array"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "receipt_id": {
+            "title": "Receipt Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "batch_run_id",
+          "receipt_id",
+          "actor",
+          "created_at",
+          "reason",
+          "proposals",
+          "failures"
+        ],
+        "title": "ReturnRecord",
+        "type": "object"
+      },
+      "ReturnRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "proposals": {
+            "items": {
+              "$ref": "#/components/schemas/RevisionPick"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Proposals",
+            "type": "array"
+          },
+          "reason": {
+            "maxLength": 1600,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "run_ids": {
+            "items": {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Run Ids",
+            "type": "array"
+          },
+          "s8b_receipt_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "S8B Receipt Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "s8b_receipt_id",
+          "proposals",
+          "run_ids",
+          "reason"
+        ],
+        "title": "ReturnRequest",
+        "type": "object"
+      },
       "Review": {
         "additionalProperties": false,
         "properties": {
@@ -9597,6 +9926,161 @@
           "action"
         ],
         "title": "Review",
+        "type": "object"
+      },
+      "RevisionPick": {
+        "additionalProperties": false,
+        "properties": {
+          "proposal_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Proposal Id",
+            "type": "string"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision"
+          },
+          "s8a_receipt_id": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "S8A Receipt Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "proposal_id",
+          "revision",
+          "s8a_receipt_id"
+        ],
+        "title": "RevisionPick",
+        "type": "object"
+      },
+      "ReworkOptions": {
+        "properties": {
+          "batch_run_id": {
+            "title": "Batch Run Id",
+            "type": "string"
+          },
+          "can_resume": {
+            "default": false,
+            "title": "Can Resume",
+            "type": "boolean"
+          },
+          "can_retry": {
+            "default": false,
+            "title": "Can Retry",
+            "type": "boolean"
+          },
+          "can_return": {
+            "default": false,
+            "title": "Can Return",
+            "type": "boolean"
+          },
+          "failures": {
+            "items": {
+              "$ref": "#/components/schemas/FailureTrial"
+            },
+            "title": "Failures",
+            "type": "array"
+          },
+          "gate_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GateStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "latest_batch_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Batch Id"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "proposals": {
+            "items": {
+              "$ref": "#/components/schemas/RepairProposal"
+            },
+            "title": "Proposals",
+            "type": "array"
+          },
+          "release_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Id"
+          },
+          "retry_batch_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retry Batch Id"
+          },
+          "returned": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReturnRecord"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "s8b_receipt_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "S8B Receipt Id"
+          }
+        },
+        "required": [
+          "batch_run_id",
+          "s8b_receipt_id",
+          "gate_status"
+        ],
+        "title": "ReworkOptions",
         "type": "object"
       },
       "RiskLevel": {
@@ -13730,6 +14214,437 @@
           }
         },
         "summary": "Get Batch"
+      }
+    },
+    "/api/v1/eval/batches/{batch_run_id}/retry": {
+      "post": {
+        "operationId": "retry_failed_batch_api_v1_eval_batches__batch_run_id__retry_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "batch_run_id",
+            "required": true,
+            "schema": {
+              "title": "Batch Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReceiptRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchManifest"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Retry Failed Batch"
+      }
+    },
+    "/api/v1/eval/batches/{batch_run_id}/return": {
+      "post": {
+        "operationId": "return_failed_batch_api_v1_eval_batches__batch_run_id__return_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "batch_run_id",
+            "required": true,
+            "schema": {
+              "title": "Batch Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReturnRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReturnRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Return Failed Batch"
+      }
+    },
+    "/api/v1/eval/batches/{batch_run_id}/rework": {
+      "get": {
+        "operationId": "rework_options_api_v1_eval_batches__batch_run_id__rework_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "batch_run_id",
+            "required": true,
+            "schema": {
+              "title": "Batch Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReworkOptions"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Method Not Allowed",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-ID": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Rework Options"
       }
     },
     "/api/v1/eval/datasets": {
@@ -25357,6 +26272,16 @@
               "default": "ci-self-healing",
               "title": "Skill Id",
               "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "include_returned",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Include Returned",
+              "type": "boolean"
             }
           }
         ],

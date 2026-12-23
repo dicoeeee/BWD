@@ -8,7 +8,7 @@ export function CandidateHistory({ owner, proposals }: { owner: string; proposal
   const { api, caller } = useWorkspace();
   const { params } = useFilters();
   const [open, setOpen] = useState(params.get("section") === "candidate");
-  const candidates = useQuery({ queryKey: ["ev", caller, "proofs", owner], queryFn: () => api.receipts(owner), enabled: open });
+  const candidates = useQuery({ queryKey: ["ev", caller, "proofs", owner, "history"], queryFn: () => api.receipts(owner,true), enabled: open });
   const batches = useQuery({ queryKey: ["ev", caller, "batches"], queryFn: api.batches, enabled: open });
   const releases = useQuery({ queryKey: ["ev", caller, "releases"], queryFn: api.releases, enabled: open });
   const error = candidates.error || batches.error || releases.error;
@@ -25,9 +25,9 @@ export function CandidateHistory({ owner, proposals }: { owner: string; proposal
     }}/> : !receipts || !batches.data || !releases.data ? <Loading/> :
       !receipts.length ? <p className="mt-3 text-secondary">当前改动暂无可见的合并验证回执。</p> :
       receipts.map(r => <div key={r.receipt_id} className="mt-3 space-y-2 border-t pt-2">
-        <p>候选 <code>{r.candidate_tag}</code> · {r.proposal_ids.length} 项改动</p>
+        <p>候选 <code>{r.candidate_tag}</code> · {r.proposal_ids.length} 项改动 {r.returned_for_rework && <span className="badge warn">已退回修改</span>}</p>
         <div className="flex flex-wrap gap-2">
-          <Link className="btn" to={url({tab:"gate",action:"new",s8b_receipt_id:r.receipt_id})}>查看候选评测计划</Link>
+          {!r.returned_for_rework && <Link className="btn" to={url({tab:"gate",action:"new",s8b_receipt_id:r.receipt_id})}>查看候选评测计划</Link>}
           {batches.data?.filter(b => b.skill_id === owner && b.s8b_receipt_id === r.receipt_id).map(b =>
             <Link className="btn" key={b.batch_run_id} to={url({tab:"gate",batch_run_id:b.batch_run_id})}>
               评测 {b.batch_run_id} · {b.gate_status}</Link>)}

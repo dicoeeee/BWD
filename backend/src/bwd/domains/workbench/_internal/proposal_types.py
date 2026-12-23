@@ -11,6 +11,7 @@ from bwd.ports.common import Identifier, Record
 from bwd.ports.eval_service import SampleTagRule
 
 from .revision_types import CandidateRevision, DraftOrigin
+from .rework_types import ReturnRecord
 from .views import WeekKey, WorkbenchWrite
 
 
@@ -88,6 +89,7 @@ class EvidenceCard(BaseModel):
 
 
 class ProposalView(BaseModel):
+    latest_return: ReturnRecord | None = None
     revision: int = 0
     draft_origin: DraftOrigin | None = None
     historical_rationale: bool = False
@@ -117,6 +119,7 @@ class ProposalView(BaseModel):
 
 
 class Candidate(BaseModel):
+    returned_for_rework: bool = False
     proposal_revisions: list[CandidateRevision] = Field(default_factory=list)
     package_root: RelativePath
     skill_id: str

@@ -7,6 +7,7 @@ from pydantic import Field, ValidationInfo, field_validator
 from sqlalchemy.orm import Session
 
 from bwd.apps import bootstrap
+from bwd.apps.candidate_rework import CandidateRework, ReworkOptions
 from bwd.apps.s8_gate import bind_candidate, historical_coordinates
 from bwd.domains.evaluation.facade import (
     BatchDetail,
@@ -20,7 +21,7 @@ from bwd.domains.evaluation.facade import (
 from bwd.domains.evaluation.facade import (
     BatchSubmit as CheckedBatch,
 )
-from bwd.domains.workbench.facade import Proposals
+from bwd.domains.workbench.facade import Proposals, ReceiptRequest, ReturnRecord, ReturnRequest
 from bwd.kernel.db import create_db_engine
 from bwd.kernel.enums import EvalSampleStatus, FakeFixState, FindingSourceType
 from bwd.kernel.errors import ConflictError, ForbiddenError
@@ -153,7 +154,13 @@ def eval_routes(settings: Settings) -> APIRouter:
             receipt = workbench().lookup(who, manifest.s8b_receipt_id, historical_only=True)
             return historical_coordinates(manifest, receipt)
 
-        return evaluation.trigger_run(body, historical_download=historical_download)
+        return evaluation.trigger_run(
+            body,
+            historical_download=historical_download,
+            admission=lambda db, m: workbench().permits_trial(
+                db, auth.resolve_caller(request.headers), m.skill_id, m.s8b_receipt_id
+            ),
+        )
 
     @api.get("/runs/{run_uuid}")
     def get_run(run_uuid: str) -> EvalRunStatusResponse:
@@ -171,7 +178,7 @@ def eval_routes(settings: Settings) -> APIRouter:
     def submit_batch(body: BatchSubmit, request: Request) -> BatchManifest:
         if body.is_standard_release or body.s8b_receipt_id or body.s8b_passed:
             who = auth.resolve_caller(request.headers)
-            receipt = workbench().lookup(who, body.s8b_receipt_id)
+            receipt = workbench().lookup(who, body.s8b_receipt_id, inspect_returned=True)
             checked = bind_candidate(body, receipt)
 
             def admit(db: Session) -> None:
@@ -179,7 +186,13 @@ def eval_routes(settings: Settings) -> APIRouter:
                 if current != receipt:
                     raise ConflictError("S8b receipt changed during selection. Rerun S8")
 
-            return evaluation.create_batch(checked, admit=admit)
+            return evaluation.create_batch(
+                checked,
+                admit=admit,
+                dispatch_admission=lambda db, m: workbench().permits_trial(
+                    db, who, m.skill_id, m.s8b_receipt_id
+                ),
+            )
         else:
             checked = CheckedBatch.model_validate(body.model_dump(mode="json"))
         return evaluation.create_batch(checked)
@@ -191,6 +204,28 @@ def eval_routes(settings: Settings) -> APIRouter:
     @api.get("/batches/{batch_run_id}")
     def get_batch(batch_run_id: str) -> BatchDetail:
         return evaluation.get_batch(batch_run_id)
+
+    @api.get("/batches/{batch_run_id}/rework")
+    def rework_options(batch_run_id: str, request: Request) -> ReworkOptions:
+        return CandidateRework(evaluation, workbench()).options(
+            auth.resolve_caller(request.headers), batch_run_id
+        )
+
+    @api.post("/batches/{batch_run_id}/retry")
+    def retry_failed_batch(
+        batch_run_id: str, body: ReceiptRequest, request: Request
+    ) -> BatchManifest:
+        return CandidateRework(evaluation, workbench()).repeat(
+            auth.resolve_caller(request.headers), batch_run_id, body
+        )
+
+    @api.post("/batches/{batch_run_id}/return")
+    def return_failed_batch(
+        batch_run_id: str, body: ReturnRequest, request: Request
+    ) -> ReturnRecord:
+        return CandidateRework(evaluation, workbench()).withdraw(
+            auth.resolve_caller(request.headers), batch_run_id, body
+        )
 
     @api.get("/findings")
     def list_findings(

@@ -13,7 +13,7 @@ import { DraftChooser, RevisionHistory } from "./DraftReview";
 
 type Proposal = Schema["ProposalView"];
 type Info = Schema["SkillDetail"];
-const open = (p: Proposal) => ["pending_review", "NEEDS_SPEC_REVIEW", "s8a_blocked"].includes(p.status);
+const open = (p: Proposal) => (p.status==="draft" && !!p.latest_return) || ["pending_review", "NEEDS_SPEC_REVIEW", "s8a_blocked"].includes(p.status);
 const rank = (p: Proposal) => p.status === "NEEDS_SPEC_REVIEW" ? 0 : open(p) ? 1 : 2;
 const risk = { low: "低", medium: "中", high: "高" };
 const riskTone = { low: "neutral", medium: "warn", high: "danger" };
@@ -71,7 +71,7 @@ function Review({ p, reviewer, ready, refresh }: {
   p: Proposal; reviewer: boolean; ready: boolean; refresh: () => void;
 }) {
   const { api, skill } = useWorkspace();
-  const { update } = useFilters();
+  const { params, update } = useFilters();
   const cache = useQueryClient();
   const [editing, edit] = useState(false);
   const [diff, write] = useState(p.git_diff_text);
@@ -126,6 +126,11 @@ function Review({ p, reviewer, ready, refresh }: {
           <pre className="mt-2 rounded-md bg-subtle p-2">{p.blocking_error}</pre>
         </details>}
     </div>
+    {p.latest_return && <section className="card space-y-2 p-4" aria-label="评测退回依据">
+      <h2>{p.status==="draft"?"评测退回，等待修改":"本次返工依据"}</h2>
+      <p>{p.latest_return.reason}</p>{p.status==="draft" && <p className="text-sm text-secondary">先修改该提案并核对新的单项预检回执，再采纳新修订。</p>}<a className="btn" href={"/evaluation?"+new URLSearchParams({skill_id:skill,tab:"gate",batch_run_id:p.latest_return.batch_run_id,
+        ...(params.get("embed")==="1"?{embed:"1"}:{})})}>查看失败样本与原报告</a>
+    </section>}
     <DraftChooser key={p.proposal_id} proposal={p.proposal_id} owner={skill} week={p.week_key}/>
     <ReviewDossier p={p}/>
     <RevisionHistory key={p.s8a_receipt_id} proposal={p.proposal_id} owner={skill}/>
@@ -185,7 +190,7 @@ function Review({ p, reviewer, ready, refresh }: {
             <Button className="ml-auto" disabled={disabled} onClick={() => edit(true)}>编辑后采纳</Button>
             {awaitingMerge ?
               <Button disabled={disabled || !p.s8a_receipt_id} onClick={() => submit("edit")}>重新运行 S8a</Button> :
-              <Button className="primary" disabled={disabled || blocked || missing || !p.s8a_receipt_id}
+              <Button className="primary" disabled={disabled || blocked || missing || (p.status==="draft" && !!p.latest_return) || !p.s8a_receipt_id}
                 onClick={() => submit("approve")}>采纳</Button>}
           </>}
         </div>
@@ -227,7 +232,7 @@ function Verification({ info, approved }: { info: Info; approved: Proposal[] }) 
   const [ids, select] = useState<string[]>([]);
   const selected = ids.filter(id => approved.some(p => p.skill_id === skill && p.proposal_id === id));
   const receiptKey = ["ev", caller, "proofs", skill];
-  const history = useQuery({ queryKey: receiptKey, queryFn: () => api.receipts(skill) });
+  const history = useQuery({ queryKey: [...receiptKey,"eligible"], queryFn: () => api.receipts(skill) });
   const submit = useMutation({
     mutationFn: () => api.verify({ skill_id: skill, proposal_ids: selected }),
     onSuccess: async () => {

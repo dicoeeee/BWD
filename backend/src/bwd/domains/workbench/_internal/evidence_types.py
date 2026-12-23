@@ -2,7 +2,13 @@ from datetime import datetime
 
 from pydantic import BaseModel, Field
 
-from bwd.kernel.enums import EvidenceVerdict, ImprovementLayer, PatternStatus, ProposalStatus
+from bwd.kernel.enums import (
+    EvidenceVerdict,
+    GateStatus,
+    ImprovementLayer,
+    PatternStatus,
+    ProposalStatus,
+)
 
 from .discussion_types import DecisionSummary
 from .views import WorkbenchWrite
@@ -81,6 +87,9 @@ class EvidencePage(EvidenceCounts):
 
 
 class ProposalLink(BaseModel):
+    evaluation_batch_id: str | None = None
+    evaluation_status: GateStatus | None = None
+    needs_rework: bool = False
     proposal_id: str
     title: str
     status: ProposalStatus

@@ -131,6 +131,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/eval/batches/{batch_run_id}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Retry Failed Batch */
+        post: operations["retry_failed_batch_api_v1_eval_batches__batch_run_id__retry_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/eval/batches/{batch_run_id}/return": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Return Failed Batch */
+        post: operations["return_failed_batch_api_v1_eval_batches__batch_run_id__return_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/eval/batches/{batch_run_id}/rework": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Rework Options */
+        get: operations["rework_options_api_v1_eval_batches__batch_run_id__rework_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/eval/datasets": {
         parameters: {
             query?: never;
@@ -1685,6 +1736,8 @@ export interface components {
             p95_estimation_basis: components["schemas"]["EvalP95EstimationBasis"];
             /** Paired Runs */
             paired_runs: number;
+            /** Retry Of Batch Id */
+            retry_of_batch_id?: string | null;
             /** Runs */
             runs: components["schemas"]["EvalRunStatusResponse"][];
             /** S8B Enterprise Bundle Sha256 */
@@ -1754,6 +1807,8 @@ export interface components {
             p95_estimation_basis: components["schemas"]["EvalP95EstimationBasis"];
             /** Paired Runs */
             paired_runs: number;
+            /** Retry Of Batch Id */
+            retry_of_batch_id?: string | null;
             /** S8B Enterprise Bundle Sha256 */
             s8b_enterprise_bundle_sha256?: string | null;
             /** S8B Generic Skill Sha256 */
@@ -1956,6 +2011,11 @@ export interface components {
             receipt_id: string;
             /** Recommended Eval Tags */
             recommended_eval_tags: components["schemas"]["SampleTagRule"][];
+            /**
+             * Returned For Rework
+             * @default false
+             */
+            returned_for_rework: boolean;
             /** Skill Id */
             skill_id: string;
         };
@@ -2165,6 +2225,8 @@ export interface components {
         DiscussionKind: "question" | "constraint" | "draft" | "awaiting_evidence" | "no_change" | "external" | "reopen";
         /** DiscussionRef */
         DiscussionRef: {
+            /** Batch Run Id */
+            batch_run_id?: string | null;
             /** Card Id */
             card_id?: string | null;
             /** Label */
@@ -2179,6 +2241,8 @@ export interface components {
             ref: string;
             /** Round No */
             round_no?: number | null;
+            /** Run Uuid */
+            run_uuid?: string | null;
             /** Snapshot Id */
             snapshot_id?: string | null;
             /** Task Id */
@@ -2810,6 +2874,29 @@ export interface components {
              * @default 0
              */
             tasks: number;
+        };
+        /** FailureTrial */
+        FailureTrial: {
+            /** Detail */
+            detail: string;
+            /** Must Pass */
+            must_pass: boolean;
+            /** Repeat Idx */
+            repeat_idx: number | null;
+            /** Run Uuid */
+            run_uuid: string;
+            /** Sample Id */
+            sample_id: string;
+            /** Sample Version */
+            sample_version: number;
+            /** Scope */
+            scope: string;
+            /** Source Scope */
+            source_scope: string | null;
+            /** Source Task Id */
+            source_task_id: string | null;
+            /** Verdict */
+            verdict: string;
         };
         /**
          * FakeFixRuleCode
@@ -3986,6 +4073,14 @@ export interface components {
         };
         /** ProposalLink */
         ProposalLink: {
+            /** Evaluation Batch Id */
+            evaluation_batch_id?: string | null;
+            evaluation_status?: components["schemas"]["GateStatus"] | null;
+            /**
+             * Needs Rework
+             * @default false
+             */
+            needs_rework: boolean;
             /** Proposal Id */
             proposal_id: string;
             status: components["schemas"]["ProposalStatus"];
@@ -4023,6 +4118,7 @@ export interface components {
             historical_rationale: boolean;
             /** Improvement Layer */
             improvement_layer: string;
+            latest_return?: components["schemas"]["ReturnRecord"] | null;
             /** Modifies Profile Disposition */
             modifies_profile_disposition: boolean;
             /** Pattern Id */
@@ -4159,6 +4255,11 @@ export interface components {
             /** Storage */
             storage: boolean;
         };
+        /** ReceiptRequest */
+        ReceiptRequest: {
+            /** S8B Receipt Id */
+            s8b_receipt_id: string;
+        };
         /**
          * ReleaseAuditEventType
          * @enum {string}
@@ -4257,6 +4358,21 @@ export interface components {
             /** Target Snapshot Id */
             target_snapshot_id: string;
         };
+        /** RepairProposal */
+        RepairProposal: {
+            /** Proposal Id */
+            proposal_id: string;
+            /** Revision */
+            revision: number | null;
+            /** S8A Receipt Id */
+            s8a_receipt_id: string;
+            /** Target Files */
+            target_files: string[];
+            /** Title */
+            title: string;
+            /** Week Key */
+            week_key: string;
+        };
         /** RepoBaseline */
         RepoBaseline: {
             /** Baseline Sha */
@@ -4290,6 +4406,37 @@ export interface components {
             preexisting_dirty_files: (components["schemas"]["RepoFileRef"] | string)[];
             /** Repro Build Cmd */
             repro_build_cmd: string;
+        };
+        /** ReturnRecord */
+        ReturnRecord: {
+            /** Actor */
+            actor: string;
+            /** Batch Run Id */
+            batch_run_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Failures */
+            failures: components["schemas"]["FailureTrial"][];
+            /** Proposals */
+            proposals: components["schemas"]["RevisionPick"][];
+            /** Reason */
+            reason: string;
+            /** Receipt Id */
+            receipt_id: string;
+        };
+        /** ReturnRequest */
+        ReturnRequest: {
+            /** Proposals */
+            proposals: components["schemas"]["RevisionPick"][];
+            /** Reason */
+            reason: string;
+            /** Run Ids */
+            run_ids: string[];
+            /** S8B Receipt Id */
+            s8b_receipt_id: string;
         };
         /** Review */
         Review: {
@@ -4328,6 +4475,51 @@ export interface components {
              * @default ci-self-healing
              */
             skill_id: string;
+        };
+        /** RevisionPick */
+        RevisionPick: {
+            /** Proposal Id */
+            proposal_id: string;
+            /** Revision */
+            revision: number | null;
+            /** S8A Receipt Id */
+            s8a_receipt_id: string;
+        };
+        /** ReworkOptions */
+        ReworkOptions: {
+            /** Batch Run Id */
+            batch_run_id: string;
+            /**
+             * Can Resume
+             * @default false
+             */
+            can_resume: boolean;
+            /**
+             * Can Retry
+             * @default false
+             */
+            can_retry: boolean;
+            /**
+             * Can Return
+             * @default false
+             */
+            can_return: boolean;
+            /** Failures */
+            failures?: components["schemas"]["FailureTrial"][];
+            gate_status: components["schemas"]["GateStatus"] | null;
+            /** Latest Batch Id */
+            latest_batch_id?: string | null;
+            /** Message */
+            message?: string | null;
+            /** Proposals */
+            proposals?: components["schemas"]["RepairProposal"][];
+            /** Release Id */
+            release_id?: string | null;
+            /** Retry Batch Id */
+            retry_batch_id?: string | null;
+            returned?: components["schemas"]["ReturnRecord"] | null;
+            /** S8B Receipt Id */
+            s8b_receipt_id: string | null;
         };
         /**
          * RiskLevel
@@ -5826,6 +6018,260 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BatchDetail"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    retry_failed_batch_api_v1_eval_batches__batch_run_id__retry_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                batch_run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReceiptRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BatchManifest"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    return_failed_batch_api_v1_eval_batches__batch_run_id__return_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                batch_run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReturnRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReturnRecord"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Method Not Allowed */
+            405: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    "X-Request-ID": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    rework_options_api_v1_eval_batches__batch_run_id__rework_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                batch_run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReworkOptions"];
                 };
             };
             /** @description Forbidden */
@@ -12366,6 +12812,7 @@ export interface operations {
         parameters: {
             query?: {
                 skill_id?: string;
+                include_returned?: boolean;
             };
             header?: never;
             path?: never;

@@ -115,8 +115,8 @@ export function client(caller: string | null, baseUrl?: string) {
     review: (proposal_id: string, body: Schema["Review"]) =>
       read(http.POST("/api/v1/workbench/proposals/{proposal_id}/review", { params: { path: { proposal_id } }, body })),
     verify: (body: Schema["Verify"]) => read(http.POST("/api/v1/workbench/s8b/verify", { body })),
-    receipts: (skill_id: string) =>
-      read(http.GET("/api/v1/workbench/s8b/receipts", { params: { query: { skill_id } } })),
+    receipts: (skill_id: string, include_returned = false) =>
+      read(http.GET("/api/v1/workbench/s8b/receipts", { params: { query: { skill_id, ...(include_returned ? {include_returned:true} : {}) } } })),
     samples: (skill_id: string, week_key: string | null) =>
       read(http.GET("/api/v1/workbench/audit-sample", { params: { query: { skill_id, week_key } } })),
     grade: (card_id: string, body: Schema["Grade"]) =>
@@ -141,6 +141,12 @@ export function client(caller: string | null, baseUrl?: string) {
     batches: () => read(http.GET("/api/v1/eval/batches")),
     submitBatch: (body: Schema["BatchSubmit"], signal: AbortSignal) =>
       read(http.POST("/api/v1/eval/batches", { body, signal })),
+    reworkOptions: (batch_run_id:string) =>
+      read(http.GET("/api/v1/eval/batches/{batch_run_id}/rework",{params:{path:{batch_run_id}}})),
+    retryCandidate: (batch_run_id:string, body:Schema["ReceiptRequest"]) =>
+      read(http.POST("/api/v1/eval/batches/{batch_run_id}/retry",{params:{path:{batch_run_id}},body})),
+    returnCandidate: (batch_run_id:string, body:Schema["ReturnRequest"]) =>
+      read(http.POST("/api/v1/eval/batches/{batch_run_id}/return",{params:{path:{batch_run_id}},body})),
     report: (batch_run_id: string) =>
       read(http.GET("/api/v1/eval/batches/{batch_run_id}", { params: { path: { batch_run_id } } })),
     findings: (batch_run_id: string) => read(http.GET("/api/v1/eval/findings", {

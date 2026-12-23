@@ -11,7 +11,9 @@ export function Source({ source, skill, embed }: { source:Ref; skill:string; emb
   const params = new URLSearchParams({skill_id:skill});
   let page = "/kb";
   if (embed) params.set("embed","1");
-  if (source.task_id) {
+  if (source.batch_run_id) {
+    page="/evaluation"; params.set("tab","gate"); params.set("batch_run_id",source.batch_run_id); if(source.run_uuid)params.set("focus_run",source.run_uuid);
+  } else if (source.task_id) {
     page = "/audit";
     params.set("task",source.task_id);
     if (source.round_no) params.set("focus_round",String(source.round_no));
@@ -24,7 +26,7 @@ export function Source({ source, skill, embed }: { source:Ref; skill:string; emb
   return <details className="rounded-lg border p-2 text-xs">
     <summary className="cursor-pointer font-medium">{source.label}</summary>
     <p className="my-2 whitespace-pre-wrap leading-5">{source.text}</p>
-    <code title={source.version}>{source.version.slice(0,12)}</code>　<a className="text-brand underline" href={page+"?"+params}>{source.card_id?"核对引用的任务轮次":"核对原始记录"}</a>
+    <code title={source.version}>{source.version.slice(0,12)}</code>　<a className="text-brand underline" href={page+"?"+params}>{source.batch_run_id?"核对这次评测执行":source.card_id?"核对引用的任务轮次":"核对原始记录"}</a>
   </details>;
 }
 

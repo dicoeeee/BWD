@@ -512,7 +512,9 @@ CREATE TABLE eval_batch_manifests (
     created_at                      TIMESTAMPTZ NOT NULL DEFAULT now(),
     completed_at                    TIMESTAMPTZ,
     skill_id TEXT NOT NULL DEFAULT 'ci-self-healing' REFERENCES skills(skill_id) ON DELETE RESTRICT,
-    selection_policy_json JSONB
+    selection_policy_json JSONB,
+    retry_of_batch_id TEXT UNIQUE REFERENCES eval_batch_manifests(batch_run_id),
+    archived_runs_json JSONB
 );
 CREATE INDEX idx_eval_batch_manifests_skill_id ON eval_batch_manifests (skill_id);
 
@@ -673,7 +675,8 @@ CREATE TABLE s8_check_receipts (
     blocking_error                  TEXT,
     check_summary_json              JSONB NOT NULL,
     created_at                      TIMESTAMPTZ NOT NULL DEFAULT now(),
-    skill_id TEXT NOT NULL DEFAULT 'ci-self-healing' REFERENCES skills(skill_id) ON DELETE RESTRICT
+    skill_id TEXT NOT NULL DEFAULT 'ci-self-healing' REFERENCES skills(skill_id) ON DELETE RESTRICT,
+    returned_for_rework_json JSONB
 );
 CREATE INDEX idx_s8_check_receipts_skill_id ON s8_check_receipts (skill_id);
 

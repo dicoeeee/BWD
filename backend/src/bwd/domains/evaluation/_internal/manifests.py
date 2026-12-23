@@ -117,6 +117,7 @@ class FrozenSample(Record):
 
 
 class BatchManifest(BatchEvidence):
+    retry_of_batch_id: str | None = None
     selection_policy_json: JsonObject | None = None
     dataset_manifest_sha256: str
     baseline_skill_ref: JsonObject

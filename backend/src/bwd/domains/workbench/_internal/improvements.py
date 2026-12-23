@@ -4,14 +4,16 @@ from sqlalchemy import Engine, select
 from sqlalchemy.orm import Session
 
 from bwd.domains.collector.facade import lock_visible_task
+from bwd.domains.evaluation.facade import latest_standard_gates
 from bwd.kernel.auth import TrustedCallerIdentity
 from bwd.kernel.db import session_factory
-from bwd.kernel.enums import ImprovementLayer, PatternStatus
+from bwd.kernel.enums import GateStatus, ImprovementLayer, PatternStatus
 from bwd.kernel.errors import ConflictError, NotFoundError
 from bwd.kernel.models import (
     AttributionCard,
     ImprovementProposal,
     PatternEvidenceReview,
+    S8CheckReceipt,
     Skill,
 )
 from bwd.kernel.settings import Settings
@@ -124,6 +126,7 @@ class Improvements:
                 ),
             )
         manual = []
+        visible: dict[str, tuple[ProposalLink, int, str | None]] = {}
         for proposal in db.scalars(
             select(ImprovementProposal)
             .where(ImprovementProposal.skill_id == skill)
@@ -140,6 +143,8 @@ class Improvements:
                 status=view.status,
                 target_repo=view.target_repo,
             )
+            link.needs_rework = view.status == "draft" and view.latest_return is not None
+            visible[link.proposal_id] = (link, view.revision, view.s8a_receipt_id)
             if proposal.pattern_id:
                 roots[patterns.survivor(catalog, proposal.pattern_id)].proposals.append(link)
             else:
@@ -154,6 +159,47 @@ class Improvements:
                         proposals=[link],
                     )
                 )
+        receipts = list(
+            db.scalars(
+                select(S8CheckReceipt)
+                .where(
+                    S8CheckReceipt.skill_id == skill,
+                    S8CheckReceipt.stage == "s8b",
+                    S8CheckReceipt.returned_for_rework_json.is_(None),
+                    S8CheckReceipt.blocking_error.is_(None),
+                )
+                .order_by(S8CheckReceipt.created_at.desc(), S8CheckReceipt.receipt_id.desc())
+            )
+        )
+        gates = latest_standard_gates(db, [r.receipt_id for r in receipts])
+        for receipt in receipts:
+            summary = receipt.check_summary_json
+            ids = summary.get("proposal_ids", [])
+            if (
+                not ids
+                or not summary.get("passed")
+                or not all(
+                    key in visible and visible[key][0].status == "s8b_verified" for key in ids
+                )
+            ):
+                continue
+            if any(
+                visible[pin["proposal_id"]][2] != pin["s8a_receipt_id"]
+                or (
+                    pin["revision"] is not None
+                    and visible[pin["proposal_id"]][1] != pin["revision"]
+                )
+                for pin in summary.get("proposal_revisions", [])
+                if pin["proposal_id"] in visible
+            ):
+                continue
+            gate = gates.get(receipt.receipt_id)
+            if gate:
+                for key in ids:
+                    link = visible[key][0]
+                    if link.evaluation_batch_id is None:
+                        link.evaluation_batch_id = gate[0]
+                        link.evaluation_status = GateStatus(gate[1]) if gate[1] else None
         return [*roots.values(), *manual]
 
     def evidence(

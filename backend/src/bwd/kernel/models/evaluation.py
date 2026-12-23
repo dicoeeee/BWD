@@ -53,6 +53,12 @@ class EvalBatchManifest(Base):
         ForeignKey("skills.skill_id", ondelete="RESTRICT"), server_default=text("'ci-self-healing'")
     )
     selection_policy_json: Mapped[dict[str, Any] | None] = mapped_column(JSONB(none_as_null=True))
+    retry_of_batch_id: Mapped[str | None] = mapped_column(
+        ForeignKey("eval_batch_manifests.batch_run_id"), unique=True
+    )
+    archived_runs_json: Mapped[list[dict[str, Any]] | None] = mapped_column(
+        JSONB(none_as_null=True)
+    )
 
 
 class EvalFakeFixFinding(Base):

@@ -226,8 +226,10 @@ def workbench_routes(settings: Settings) -> APIRouter:
         return queue().drafts.history(who, skill_id, proposal_id)
 
     @router.get("/s8b/receipts")
-    def receipts(who: Identity, skill_id: str = DEFAULT_SKILL) -> list[wb.Candidate]:
-        return queue().receipts(who, skill_id)
+    def receipts(
+        who: Identity, skill_id: str = DEFAULT_SKILL, include_returned: bool = False
+    ) -> list[wb.Candidate]:
+        return queue().receipts(who, skill_id, include_returned=include_returned)
 
     @router.post("/s8b/verify")
     def verify(who: Identity, body: wb.Verify, skill_id: str | None = None) -> wb.Candidate:

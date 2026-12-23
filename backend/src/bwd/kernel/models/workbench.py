@@ -168,3 +168,6 @@ class S8CheckReceipt(Base):
     skill_id: Mapped[str] = mapped_column(
         ForeignKey("skills.skill_id", ondelete="RESTRICT"), server_default=text("'ci-self-healing'")
     )
+    returned_for_rework_json: Mapped[dict[str, Any] | None] = mapped_column(
+        JSONB(none_as_null=True)
+    )

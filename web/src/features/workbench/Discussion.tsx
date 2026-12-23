@@ -67,7 +67,7 @@ export function Discussion({owner,writable}:{owner:string; writable:boolean}) {
   if(data.error)return <Failure error={data.error} retry={data.refetch}/>;
   const d=data.data;
   if(!d)return <Loading/>;
-  const selected=(chosen??d.references.slice(0,3).map(r=>r.ref)).filter(id=>d.references.some(r=>r.ref===id));
+  const selected=(chosen??[...d.references].sort((a,b)=>Number(b.batch_run_id===params.get("failure_batch") && !!b.batch_run_id)-Number(a.batch_run_id===params.get("failure_batch") && !!a.batch_run_id)).slice(0,3).map(r=>r.ref)).filter(id=>d.references.some(r=>r.ref===id));
   const embed=params.get("embed")==="1";
   const current=d.decision;
   return <div className="space-y-3 wrap-anywhere">

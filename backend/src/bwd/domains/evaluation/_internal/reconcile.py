@@ -127,6 +127,8 @@ def refresh(
     row: EvalBatchManifest,
 ) -> BatchDetail:
     m = BatchManifest.model_validate(row, from_attributes=True)
+    if row.archived_runs_json is not None:
+        return BatchDetail.model_validate(m.model_dump() | {"runs": row.archived_runs_json})
     reasons = gate.Reasons()
     if not (
         m.s8b_passed

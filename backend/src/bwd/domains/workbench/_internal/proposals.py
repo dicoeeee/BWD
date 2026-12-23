@@ -17,6 +17,7 @@ from bwd.ports.agent_runtime import AgentRuntimePort
 from bwd.ports.auth import AuthIdentityPort
 
 from . import (
+    candidate_returns,
     facts,
     lifecycle,
     policy_migrations,
@@ -34,6 +35,10 @@ from .skill_scope import authorized
 
 
 class Proposals:
+    return_inputs = staticmethod(candidate_returns.inputs)
+    return_origins = staticmethod(proposal_scope.return_origins)
+    return_revisions = staticmethod(candidate_returns.apply)
+
     def __init__(
         self,
         engine: Engine | Connection,
@@ -113,6 +118,17 @@ class Proposals:
                 raise ConflictError("Review no longer matches the current Diff and S8a receipt")
             if row.status == "s8a_blocked" and body.action == "approve":
                 raise ConflictError("Edit the blocked proposal and pass S8a before approving")
+            required = row.recommended_eval_tags.get("required_rework_diff")
+            if body.action == "approve" and required:
+                if body.git_diff_text is not None and body.git_diff_text != row.git_diff_text:
+                    raise ConflictError("请先保存修改并核对新的单项预检回执，再采纳该修订。")
+                proposed = (
+                    body.git_diff_text if body.git_diff_text is not None else row.git_diff_text
+                )
+                from .s8_checks import sha
+
+                if sha(proposed.encode()) == required:
+                    raise ConflictError("请先修订被退回的改动并重新通过单项预检。")
             row.reviewer_note = body.reviewer_note
             if body.action == "reject":
                 row.status = "rejected"
@@ -242,7 +258,11 @@ class Proposals:
         raise ConflictError("Merged S8b check failed: " + error)
 
     def receipts(
-        self, who: TrustedCallerIdentity, skill_id: str = DEFAULT_SKILL
+        self,
+        who: TrustedCallerIdentity,
+        skill_id: str = DEFAULT_SKILL,
+        *,
+        include_returned: bool = False,
     ) -> list[Candidate]:
         with self.sessions() as db:
             authorized(db, skill_id, who)
@@ -256,7 +276,12 @@ class Proposals:
                 )
                 .order_by(S8CheckReceipt.created_at.desc())
             )
-            return [item for r in rows if (item := self._candidate(db, r, who))]
+            return [
+                item
+                for r in rows
+                if (include_returned or not r.returned_for_rework_json)
+                and (item := self._candidate(db, r, who))
+            ]
 
     def _candidate(
         self, db: Session, r: S8CheckReceipt | None, who: TrustedCallerIdentity
@@ -280,6 +305,20 @@ class Proposals:
                 return None
         return item
 
+    @staticmethod
+    def permits_trial(
+        db: Session, who: TrustedCallerIdentity, skill: str, receipt_id: str | None
+    ) -> bool:
+        owner = authorized(db, skill, who)
+        if not receipt_id:
+            return True
+        row = db.get(
+            S8CheckReceipt, receipt_id, with_for_update={"read": True}, populate_existing=True
+        )
+        return owner.status == "active" and (
+            not row or (row.skill_id == skill and row.returned_for_rework_json is None)
+        )
+
     def lookup(
         self,
         who: TrustedCallerIdentity,
@@ -287,14 +326,27 @@ class Proposals:
         *,
         admission: Session | None = None,
         historical_only: bool = False,
+        inspect_returned: bool = False,
+        serialize: bool = True,
     ) -> Candidate:
         with nullcontext(admission) if admission is not None else self.sessions() as db:
-            r = db.get(S8CheckReceipt, receipt_id) if receipt_id else None
+            r = (
+                db.get(
+                    S8CheckReceipt,
+                    receipt_id,
+                    with_for_update=serialize and admission is not None,
+                    populate_existing=True,
+                )
+                if receipt_id
+                else None
+            )
             if historical_only and r and "package_root" in r.check_summary_json:
                 raise ConflictError("Historical trial requires an 11a S8b receipt")
             item = self._candidate(db, r, who)
             if not item:
                 raise ConflictError("A passed S8b receipt for this candidate is required")
+            if item.returned_for_rework and not (historical_only or inspect_returned):
+                raise ConflictError("该候选已退回修改，请使用重新验证的候选。")
             if admission is not None and r:
                 skill = self.s8.require_suite(db, item.skill_id)
                 mode = self.cfg.adapter_modes["skill_harness"]

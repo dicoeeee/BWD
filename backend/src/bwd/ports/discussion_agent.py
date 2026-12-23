@@ -23,6 +23,8 @@ class DiscussionRef(Record):
     proposal_id: str | None = None
     pattern_id: str | None = None
     card_id: str | None = None
+    batch_run_id: str | None = None
+    run_uuid: str | None = None
 
 
 class DraftEdit(Record):

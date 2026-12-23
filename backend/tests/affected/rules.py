@@ -281,6 +281,15 @@ routes(
     "tests/workbench/test_draft_permissions.py",
     AUTH,
 )
+routes(
+    "evaluation",
+    "/api/v1/eval",
+    "GET:/batches/{batch_run_id}/rework POST:/batches/{batch_run_id}/retry "
+    "POST:/batches/{batch_run_id}/return",
+    "tests/workbench/test_candidate_rework.py",
+    "tests/workbench/test_candidate_return_races.py",
+    AUTH,
+)
 for job in ("SYNC_BA_JOB", "SYNC_MR_JOB"):
     RULES[WORKER, "TASK " + job] = ("tests/collector/test_entries.py", ANTI_02)
 for job in ("kb.wiki.scan", "kb.wiki.import"):
@@ -412,4 +421,11 @@ own(
     "workbench",
     "discussion_material discussions discussion_runner",
     "workbench/test_discussion_sources",
+)
+
+own("workbench", "candidate_returns rework_types proposals", "workbench/test_candidate_rework")
+own("evaluation", "rework batches reconcile", "workbench/test_candidate_rework")
+
+own(
+    "workbench", "candidate_returns rework_types proposals", "workbench/test_candidate_return_races"
 )

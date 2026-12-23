@@ -14,12 +14,19 @@ type Proposal = Schema["ProposalLink"];
 function nextStep(item: Item) {
   const active = item.proposals.find(p => ["pending_review", "NEEDS_SPEC_REVIEW", "s8a_blocked", "draft"].includes(p.status));
   const candidate = item.proposals.find(p => ["approved", "s8b_verified"].includes(p.status));
+  const failed=item.proposals.find(p=>p.evaluation_status==="BLOCK" && p.evaluation_batch_id);
+  if(failed) return {rank:0,label:"评测阻断",action:"查看失败样本",proposal:failed,batch:failed.evaluation_batch_id};
+  const returned=item.proposals.find(p=>p.needs_rework);
+  if(returned) return {rank:0,label:"待返工",action:"研判退回原因",proposal:returned};
+  const report=item.proposals.find(p=>p.evaluation_batch_id);
   if (active) return { rank: 0, label: "待评审", action: "评审方案", proposal: active };
   const decision = item.discussion_decision;
   if (decision && decision.current && decision.kind !== "reopen")
     return { rank: 3, label: decisionLabels[decision.kind], action: "查看研判" };
   if (item.status === "regressed" || item.status === "not_improved")
     return { rank: 1, label: item.status === "regressed" ? "问题复发" : "未见改善", action: "核对证据" };
+  if(report) return {rank:2,label:report.evaluation_status==="INCONCLUSIVE"?"待补评测证据":report.evaluation_status==="PENDING_REVIEW"?"评测待复核":report.evaluation_status==="PASS"?"评测通过":"评测执行中",
+    action:"查看评测报告",proposal:report,batch:report.evaluation_batch_id};
   if (candidate) return { rank: 2, label: candidate.status === "approved" ? "待合并验证" : "待评测", action: "查看候选", proposal: candidate };
   if (item.status === "released_observing" || item.status === "resolved" || item.release_id)
     return { rank: 3, label: item.status === "resolved" ? "已改善" : "上线观察中", action: "查看上线记录" };
@@ -84,7 +91,10 @@ export function Improvements({ canCreate }: { canCreate: boolean }) {
           {item.discussion_decision.owner && <> · 跟进　{item.discussion_decision.owner}</>}</span>}
         {next.action!=="查看研判" && <Button onClick={()=>discuss(item)}>研判问题</Button>}
         <span className={`badge ${next.rank === 0 ? "info" : next.rank === 1 ? "warn" : "neutral"}`}>{next.label}</span>
-        {next.action==="查看上线记录" && item.release_id ? <Link className="btn" to={"/evaluation?"+new URLSearchParams({
+        {next.batch ? <Link className="btn" to={"/evaluation?"+new URLSearchParams({skill_id:item.skill_id,tab:"gate",batch_run_id:next.batch,
+          ...(params.get("embed")==="1"?{embed:"1"}:{})})}>{next.action}<ArrowRight size={14}/></Link> :
+          next.action==="研判退回原因" && next.proposal ? <Button onClick={()=>update({tab:"discussion",owner_skill:item.skill_id,proposal_id:next.proposal.proposal_id,pattern_id:null})}>{next.action}<ArrowRight size={14}/></Button> :
+          next.action==="查看上线记录" && item.release_id ? <Link className="btn" to={"/evaluation?"+new URLSearchParams({
           skill_id:item.skill_id,tab:"releases",release_id:item.release_id,...(params.get("embed")==="1"?{embed:"1"}:{})
         })}>{next.action}<ArrowRight size={14}/></Link> :
           <Button onClick={() => next.action==="查看研判" ? discuss(item) : open(item, next.proposal, next.action === "查看候选" ? "candidate" : undefined)}>{next.action}<ArrowRight size={14} /></Button>}

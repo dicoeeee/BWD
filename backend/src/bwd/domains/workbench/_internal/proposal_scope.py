@@ -22,8 +22,8 @@ from bwd.kernel.settings import Settings
 from bwd.kernel.skills import DEFAULT_SKILL, SkillView, check_tree_path
 from bwd.ports.kb_git import KbGitPort
 
+from . import rework_types, source_grants
 from . import s8_checks as sc
-from . import source_grants
 from .facts import scoped_tasks
 from .proposal_types import Candidate, ConfigFile, EvidenceCard, ProposalView
 from .skill_scope import authorized, visible_pattern
@@ -138,6 +138,11 @@ def view(
 ) -> ProposalView | None:
     skill = authorized(db, row.skill_id, who)
     meta = row.recommended_eval_tags
+    returns = return_origins(
+        db, settings, who, row.skill_id, meta.get("rework_origins", []), checked
+    )
+    if returns is None:
+        return None
     if meta.get("pending_s7_generation"):
         return None
     if row.proposal_id not in checked and not sources_visible(db, settings, who, row, checked):
@@ -204,6 +209,7 @@ def view(
             )
         )
     return ProposalView(
+        latest_return=returns[-1] if returns else None,
         draft_origin=origin,
         historical_rationale=bool(meta.get("draft_source_turns")),
         revision=meta.get("revision", 0),
@@ -350,6 +356,7 @@ def candidate(r: S8CheckReceipt, *, package_root: str | None = None) -> Candidat
             package_root=package_root if package_root is not None else s["package_root"],
             skill_id=r.skill_id,
             receipt_id=r.receipt_id,
+            returned_for_rework=r.returned_for_rework_json is not None,
             candidate_tag=s["candidate_tag"],
             candidate_repo=s["candidate_repo"],
             candidate_commit=s["candidate_commit"],
@@ -421,3 +428,20 @@ def sources_visible(
         ):
             return False
     return True
+
+
+def return_origins(
+    db: Session,
+    settings: Settings,
+    who: TrustedCallerIdentity,
+    skill: str,
+    ids: list[str],
+    checked: frozenset[str] = frozenset(),
+) -> list[rework_types.ReturnRecord] | None:
+    return rework_types.origins(
+        db,
+        ids,
+        who,
+        checked,
+        lambda guard, seen: context_visible(db, settings, who, skill, guard, seen),
+    )

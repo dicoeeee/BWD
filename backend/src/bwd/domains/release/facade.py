@@ -24,6 +24,7 @@ from ._internal.types import (
 )
 
 __all__ = [
+    "candidate_release",
     "Active",
     "Candidate",
     "ManualConfirmation",
@@ -214,3 +215,18 @@ class Releases:
             db.flush()
             db.refresh(r)
             return records.view(db, self.svc, who, r)
+
+
+def candidate_release(db: Session, skill_id: str, tag: str) -> str | None:
+    """An in-flight or completed activation must be handled through its release record."""
+    return db.scalar(
+        select(Release.release_id)
+        .where(
+            Release.skill_id == skill_id,
+            Release.target_skill_version == tag,
+            Release.release_kind == "standard",
+            Release.status.in_(("pending", "kb_switched", "PENDING_MANUAL_CONFIRM", "completed")),
+        )
+        .order_by(Release.created_at.desc(), Release.release_id.desc())
+        .limit(1)
+    )

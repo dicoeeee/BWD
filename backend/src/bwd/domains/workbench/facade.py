@@ -48,6 +48,12 @@ from ._internal.proposal_types import (
 from ._internal.proposals import Proposals
 from ._internal.registry import SkillRegistry
 from ._internal.revision_types import AppliedRevision, DraftExpectation, DraftPreview
+from ._internal.rework_types import (
+    ReceiptRequest,
+    RepairProposal,
+    ReturnRecord,
+    ReturnRequest,
+)
 from ._internal.s8_runner import S8Runner
 from ._internal.skill_scope import authorized, pattern_summaries, visible_catalog, visible_pattern
 from ._internal.views import (
@@ -64,6 +70,7 @@ from ._internal.views import (
 )
 
 __all__ = [
+    "authorized", "ReceiptRequest", "RepairProposal", "ReturnRecord", "ReturnRequest",
     "Ask","Decide","DiscussionView","TurnView","Discussions","DiscussionRunner","Materials",
     "AppliedRevision","DraftExpectation","DraftPreview",
     "EvidenceDecision", "EvidenceHistory", "EvidencePage", "ImprovementList", "TaskEvidence",

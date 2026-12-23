@@ -17,6 +17,7 @@ from uuid import uuid4
 from eval_fixtures import REVIEWER, sample
 from runtime_resources import created, disposable_database, local_bucket, upgrade
 from seed_demo import check_config, seed as seed_demo
+from rework_fixture import prepare as seed_rework
 
 from bwd.apps.bootstrap import build_eval_service, build_storage
 from bwd.kernel.settings import ROOT, Settings
@@ -76,12 +77,12 @@ def verify(settings, work, samples, center, pattern="16-web-eval-release"):
                    BWD_DISCUSSION_QUEUE=settings.pg_database, BWD_DISCUSSION_DIR=str(work / "discussions"))
     # Release tests intentionally change authoritative live baselines and need fresh history.
     entry = ["-m", "bwd.apps.api.main"] if center else [WEB / "e2e/wiki_peer.py", samples["KB_TEST_RETRY"]]
-    selector = ("--grep", pattern) if center else ("--grep-invert", "16-web-eval-release")
+    selector = ("--grep", pattern) if center else ("--grep-invert", "16-web-eval-release|20-rework|20 ·")
     with child(sys.executable, "-u", *entry,
                cwd=ROOT / "backend", env=env) as api:
         wait_for(api, f"http://{HOST}:{ports['API']}/readyz")
         with ExitStack() as background:
-            if not center:
+            if not center or pattern=="20 ·":
                 worker_log = background.enter_context((work / "discussion-worker.log").open("w"))
                 background.enter_context(child(sys.executable,"-m","celery","-A","bwd.apps.worker.main:app",
                     "worker","--pool=solo","--concurrency=1","--without-gossip","--without-mingle",
@@ -141,7 +142,10 @@ def run_group(center, pattern="16-web-eval-release"):
                 upgrade(engine)
                 if center:
                     seed_demo(settings, False)
-                    partial_edit_fixture(engine, storage, settings)
+                    if pattern=="20 ·":
+                        seed_rework(settings)
+                    else:
+                        partial_edit_fixture(engine, storage, settings)
                     verify(settings, work, {}, True, pattern)
                     return
                 seed(settings, False)
@@ -159,3 +163,4 @@ if __name__ == "__main__":
     run_group(True, "16-web-eval-release-concurrency")
     run_group(True, "16-web-eval-release(?!-concurrency|-plan)")
     run_group(False)
+    run_group(True,"20 ·")

@@ -16,6 +16,7 @@ from bwd.kernel.skills import SKILL_REGISTRY_LOCK
 from bwd.ports.eval_service import EvalServicePort, EvalTriggerRequest, EvalTriggerResponse
 from bwd.ports.skill_harness import SkillPathCheck
 
+from . import trial_admission
 from .manifests import (
     BatchManifest,
     BatchSubmit,
@@ -120,6 +121,7 @@ def persist(
     legacy_recording: bool = False,
     validate_suite: SkillPathCheck | None = None,
     admit: Callable[[Session], None] | None = None,
+    retry_of: str | None = None,
 ) -> BatchManifest:
     with sessions() as db:
         fields = _stored_json(db, _submission_fields(request))
@@ -133,6 +135,8 @@ def persist(
     ):
         raise ConflictError("Unknown historical demo recording")
     if existing:
+        if existing.retry_of_batch_id != retry_of:
+            raise ConflictError("Batch ID is bound to a different evaluation attempt")
         _check_replay(existing, request, fields, legacy_recording=legacy_recording)
     release = verify_release(service, request)
     if existing:
@@ -160,6 +164,8 @@ def persist(
         _lock_batch_id(db, request.batch_run_id)
         existing = _find(db, request.batch_run_id)
         if existing:
+            if existing.retry_of_batch_id != retry_of:
+                raise ConflictError("Batch ID is bound to a different evaluation attempt")
             _check_replay(existing, request, fields, legacy_recording=legacy_recording)
             return existing
         if request.expected_plan_sha256 is not None and request.expected_plan_sha256 != plan_sha256(
@@ -193,7 +199,7 @@ def persist(
                     if request.expected_plan_sha256 is not None:
                         raise PlanChanged("Active P0 obligations changed during selection")
                     raise ConflictError("Active P0 obligations changed during selection")
-        row = EvalBatchManifest(**values)
+        row = EvalBatchManifest(**values, retry_of_batch_id=retry_of)
         db.add(row)
         db.flush()
         return BatchManifest.model_validate(row, from_attributes=True)
@@ -236,11 +242,17 @@ def _trial_request(
     )
 
 
-def dispatch(service: EvalServicePort, manifest: BatchManifest) -> None:
+def dispatch(
+    service: EvalServicePort,
+    manifest: BatchManifest,
+    *,
+    deliver: Callable[[EvalTriggerRequest], EvalTriggerResponse] | None = None,
+) -> None:
+    enqueue = deliver or service.trigger_run
     for sample in manifest.frozen_samples:
         for repeat_idx in range(1, sample.repeats + 1):
             for arm in EvalArm:
-                service.trigger_run(_trial_request(manifest, sample, arm, repeat_idx))
+                enqueue(_trial_request(manifest, sample, arm, repeat_idx))
 
 
 type HistoricalDownload = Callable[[BatchManifest], dict[str, str]]
@@ -251,6 +263,7 @@ def trigger_run(
     service: EvalServicePort,
     request: EvalTriggerRequest,
     historical_download: HistoricalDownload | None = None,
+    admission: trial_admission.DispatchAdmission | None = None,
 ) -> EvalTriggerResponse:
     if request.batch_run_id is None:
         return service.trigger_run(request)
@@ -261,6 +274,25 @@ def trigger_run(
             # Hold the ID until the independent writer commits. A subsequent freeze
             # checks for these runs before it can claim the ID.
             return service.trigger_run(request)
+        archived = db.get_one(EvalBatchManifest, request.batch_run_id).archived_runs_json
+        if archived is not None and not any(
+            (
+                r.get("arm"),
+                r.get("sample_id"),
+                r.get("sample_version"),
+                r.get("repeat_idx"),
+                r.get("attempt_seq"),
+            )
+            == (
+                request.arm,
+                request.sample_id,
+                request.sample_version,
+                request.repeat_idx,
+                request.attempt_seq,
+            )
+            for r in archived
+        ):
+            raise ConflictError("历史报告已归档，请从新批次开始评测。")
         fields = _stored_json(db, request.model_dump(mode="json"))
     sample = next((s for s in manifest.frozen_samples if s.sample_id == request.sample_id), None)
     if (
@@ -290,4 +322,4 @@ def trigger_run(
         expected = expected.model_copy(
             update={"skill_download_config": historical_download(manifest)}
         )
-    return service.trigger_run(expected)
+    return trial_admission.trigger(sessions, service, manifest, expected, admission)

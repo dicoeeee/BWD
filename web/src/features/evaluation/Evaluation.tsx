@@ -21,7 +21,7 @@ export default function Evaluation() {
   const picker = tab === "gate" && params.get("action") === "new";
   const info = useQuery({ queryKey: ["ev", caller, "info", skill], queryFn: () => api.skill(skill), staleTime: 0 });
   const history = useQuery({ queryKey: ["ev", caller, "batches"], queryFn: api.batches, enabled: tab === "gate" });
-  const proofs = useQuery({ queryKey: ["ev", caller, "proofs", skill], queryFn: () => api.receipts(skill),
+  const proofs = useQuery({ queryKey: ["ev", caller, "proofs", skill, "history"], queryFn: () => api.receipts(skill,true),
     enabled: tab === "gate", staleTime: 0 });
   const batches = history.data?.filter(b => b.skill_id === skill);
   const receipts = proofs.data?.filter(r => r.skill_id === skill);
@@ -52,7 +52,7 @@ export default function Evaluation() {
       tab === "datasets" ? <Datasets info={info.data} /> :
       tab === "releases" ? <Releases reviewer={info.data.is_bwd_reviewer} /> :
       !batches || !receipts ? <Loading /> :
-      picker ? <Picker info={info.data} batches={batches} receipts={receipts} /> :
+      picker ? <Picker info={info.data} batches={batches} receipts={receipts.filter(c=>!c.returned_for_rework)} /> :
       batches.length ? <Report info={info.data} batches={batches} receipts={receipts} /> :
       <Empty>当前 Skill 暂无评测批次，可新建对比评测。</Empty>}
   </>;

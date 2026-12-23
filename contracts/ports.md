@@ -287,3 +287,5 @@ class SkillEvalHarnessPort(Protocol):
 ### Ticket 18 · DiscussionAgentPort
 
 The worker calls `run(workspace, external_id, prompt)` with server-selected, versioned evidence and permitted target files. The adapter returns visible answer text, citation IDs, proposed replacements and a session receipt. The host constructs and checks the actual Diff. The local iCode adapter uses ACP over stdio, a dedicated tool-free profile, and a private work directory. Restoring a session is separate from sending a prompt. The stub is explicitly identified as an offline demo. Worker identities are refreshed via the auth provider's trusted `resolve_user` lookup before execution and publication.
+
+A workbench discussion reference may include the frozen `batch_run_id` and `run_uuid` of a failed evaluation. The host supplies authorized sample and version identifiers, effective verdict, relevant check results and the reviewer’s return reason. Raw logs, object-store locations and case content are excluded.

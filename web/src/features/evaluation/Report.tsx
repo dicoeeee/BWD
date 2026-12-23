@@ -1,3 +1,4 @@
+import { CandidateRework } from "./CandidateRework";
 import { useState } from "react";
 import { Navigate } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -176,7 +177,7 @@ function Detail({ id, info, receipts }: Omit<Props, "batches"> & { id: string })
   if (!b) return <Loading />;
   const g = b.gate_report_json;
   const blocked = !info.is_bwd_reviewer || !info.eval_dir || !b.is_standard_release || !receipt || b.gate_status !== "PASS"
-    || !admission.data?.eligible || !!admission.error || admission.isFetching || detail.isFetching || publish.isPending || publish.isError;
+    || receipt?.returned_for_rework || !admission.data?.eligible || !!admission.error || admission.isFetching || detail.isFetching || publish.isPending || publish.isError;
   const count = g?.gate_reasons.filter(r => r.code === "RULE_TRIGGERED").length ?? 0;
   const { runs, gate_report_json, ...manifest } = b;
   return <>
@@ -208,6 +209,13 @@ function Detail({ id, info, receipts }: Omit<Props, "batches"> & { id: string })
           <span key={k}>{k}　<code title={String(v ?? "")}>{String(v ?? "—").slice(0, 14)}</code></span>)}
       </div>
     </section>
+    {(receipt?.returned_for_rework || (receipt && (b.gate_status==="BLOCK" || b.gate_status==="INCONCLUSIVE"))) &&
+      <CandidateRework batch={b}/>}
+    {b.retry_of_batch_id && !receipt?.returned_for_rework && b.gate_status!=="BLOCK" && b.gate_status!=="INCONCLUSIVE" && <a className="btn" href={"?"+new URLSearchParams({skill_id:b.skill_id!,tab:"gate",batch_run_id:b.retry_of_batch_id,
+      ...(window.location.search.includes("embed=1")?{embed:"1"}:{})})}>查看上次评测</a>}
+    {b.gate_status==="PASS" && receipt && !receipt.returned_for_rework &&
+      <details className="card space-y-2 p-4"><summary className="cursor-pointer font-medium">候选返工记录</summary>
+        <Empty>此候选没有退回记录。</Empty></details>}
     {g ? <Metrics gate={g} /> : <Empty>等待首轮评测结果</Empty>}
     <section className="card space-y-3 p-5">
       <Proof title="冻结批次清单与双臂摘要" value={manifest} />

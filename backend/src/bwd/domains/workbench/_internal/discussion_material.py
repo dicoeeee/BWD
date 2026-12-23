@@ -250,6 +250,36 @@ class Materials:
             material.review_patterns.add(pattern)
             versions.append([reference.ref, reference.version, reference.text])
         material.refs = {**reviews, **material.refs}
+        if p and row:
+            for record in (
+                proposal_scope.return_origins(
+                    db,
+                    self.settings,
+                    who,
+                    skill,
+                    row.recommended_eval_tags.get("rework_origins", []),
+                )
+                or []
+            ):
+                for trial in record.failures:
+                    ref = "eval:" + record.batch_run_id + "/" + trial.run_uuid
+                    description = (
+                        f"样本 {trial.sample_id} v{trial.sample_version} · "
+                        f"第 {trial.repeat_idx} 次 · "
+                        f"{trial.verdict}。{trial.detail}。退回原因：{record.reason}"
+                    )
+                    material.refs[ref] = DiscussionRef(
+                        ref=ref,
+                        label=f"失败样本 · {trial.sample_id}",
+                        version=digest([record.receipt_id, trial.model_dump(), record.reason]),
+                        text=description,
+                        batch_run_id=record.batch_run_id,
+                        run_uuid=trial.run_uuid,
+                    )
+                    material.scopes.add(trial.scope)
+                    if trial.source_scope:
+                        material.scopes.add(trial.source_scope)
+                    versions.append([ref, material.refs[ref].version])
         material.evidence = digest([skill, kind, key, title, parent_evidence, versions])
         if p and row and repo not in self.settings.kb_repo_ids:
             meta = row.recommended_eval_tags
