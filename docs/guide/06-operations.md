@@ -137,6 +137,9 @@ curl -fsS -H 'X-BWD-User: reviewer' -H 'Content-Type: application/json' \
 | `GET /api/v1/eval/batches` | 查看批次列表 |
 | `POST /api/v1/eval/batches` | 冻结计划并派发配对评测 |
 | `GET /api/v1/eval/batches/{batch_run_id}` | 查看冻结清单、运行明细和门禁报告 |
+| `POST /api/v1/eval/batches/{batch_run_id}/retry` | 对已完成但证据不足的批次，用同一候选重新评测 |
+| `POST /api/v1/eval/batches/{batch_run_id}/return` | 选择失败样本及相关提案，记录原因并退回修改 |
+| `GET /api/v1/eval/batches/{batch_run_id}/rework` | 核对候选的失败样本、关联提案、退回记录和重评批次 |
 | `GET /api/v1/eval/datasets` | 列出已冻结的评测集版本 |
 | `POST /api/v1/eval/datasets/freeze` | 生成不可变评测集版本 |
 | `GET /api/v1/eval/findings` | 查询疑似假修复发现 |
@@ -189,14 +192,26 @@ curl -fsS -H 'X-BWD-User: reviewer' -H 'Content-Type: application/json' \
 | `GET /api/v1/workbench/audit-sample` | 查询抽检队列及准确率 |
 | `POST /api/v1/workbench/audit-sample/{card_id}` | 按分析摘要提交抽检结论 |
 | `GET /api/v1/workbench/configs` | 读取当前生效配置文件 |
+| `GET /api/v1/workbench/discussions/{subject_kind}/{subject_id}` | 查看问题或提案的研判对话、可引用的证据和最近决定 |
+| `POST /api/v1/workbench/discussions/{subject_kind}/{subject_id}/decisions` | 记录待补证、暂不修改、外部跟踪或重新研判的决定 |
+| `POST /api/v1/workbench/discussions/{subject_kind}/{subject_id}/turns` | 向 Agent 提问、补充约束或请求起草改动 |
+| `POST /api/v1/workbench/discussions/{subject_kind}/{subject_id}/turns/{turn_id}/retry` | 重试指定的中断轮次 |
+| `GET /api/v1/workbench/drafts/{turn_id}` | 对照正式方案预览该轮草案的文件差异、依据和约束 |
+| `POST /api/v1/workbench/drafts/{turn_id}/apply` | 将选中草案带入正式评审并运行单项预检 |
+| `GET /api/v1/workbench/improvements` | 按 Skill 与统计周查看改进事项、证据计数和研判决定 |
 | `GET /api/v1/workbench/overview/weekly` | 查询周报和可见周次 |
 | `GET /api/v1/workbench/patterns` | 查询问题模式和四周趋势 |
 | `POST /api/v1/workbench/patterns/merge` | 执行同 Skill 软合并 |
 | `PATCH /api/v1/workbench/patterns/{pattern_id}` | 忽略或恢复模式 |
+| `GET /api/v1/workbench/patterns/{pattern_id}/evidence` | 查看命中任务、运行轮次及支持、反驳和待查数量 |
+| `GET /api/v1/workbench/patterns/{pattern_id}/evidence/history` | 按统计周回看已存档的证据判定及引用轮次 |
+| `POST /api/v1/workbench/patterns/{pattern_id}/evidence/{card_id}` | 对指定证据版本和任务轮次提交人工判定 |
 | `POST /api/v1/workbench/pipeline/run` | 指定 Skill 和 UTC 周次运行分析 |
 | `GET /api/v1/workbench/proposals` | 查询建议及冻结证据 |
 | `POST /api/v1/workbench/proposals` | 创建建议并执行 S8a |
+| `GET /api/v1/workbench/proposals/{proposal_id}/drafts` | 列出该提案可供审核的已完成草案 |
 | `POST /api/v1/workbench/proposals/{proposal_id}/review` | 采纳、驳回或编辑重跑预检 |
+| `GET /api/v1/workbench/proposals/{proposal_id}/revisions` | 回看正式修订的差异、预检回执和草案来源 |
 | `GET /api/v1/workbench/s8b/receipts` | 读取 S8b 候选回执 |
 | `POST /api/v1/workbench/s8b/verify` | 执行同 Skill 合并验证 |
 | `GET /healthz` | 读取存活状态 |

@@ -2,10 +2,13 @@
 
 from datetime import timedelta
 
+from s8_fixtures import s8_repos
 from sqlalchemy.orm import Session
 from workbench_fixtures import API, REVIEW, WEEK, pattern, task
 
 from bwd.kernel.models import AttributionCard, HealingRound, HealingTask, ProblemPattern
+
+__all__ = ["s8_repos"]
 
 
 def add_member(db, key, owner, **kwargs):
@@ -88,6 +91,34 @@ def test_merged_family_never_leaks_through_evidence_or_list(http, engine):
     assert [(row["pattern_id"], row["hits"]) for row in rows] == [("root", 2)]
     page = http.get(API + "/patterns/alias/evidence", headers=REVIEW).json()
     assert page["pattern_id"] == "root" and page["hits"] == 2
+
+
+def test_improvement_list_shows_the_decision_for_its_pattern(s8_repos, http, engine):
+    with Session(engine) as db, db.begin():
+        pattern(db, "compiler-target")
+    scope = {"skill_id": "ci-self-healing", "week_key": WEEK}
+    path = API + "/discussions/pattern/compiler-target"
+    discussion = http.get(path, params=scope, headers=REVIEW)
+    assert discussion.status_code == 200, discussion.text
+    decision = http.post(
+        path + "/decisions",
+        params=scope,
+        headers=REVIEW,
+        json={
+            "client_id": "compiler-target-review",
+            "kind": "awaiting_evidence",
+            "text": "补充编译目标日志",
+            "owner": "构建组",
+            "expected_version": discussion.json()["evidence_version"],
+        },
+    )
+    assert decision.status_code == 200, decision.text
+    listing = http.get(API + "/improvements", params=scope, headers=REVIEW)
+    assert listing.status_code == 200, listing.text
+    [item] = listing.json()["items"]
+    assert item["pattern_id"] == "compiler-target"
+    assert item["discussion_decision"]["text"] == "补充编译目标日志"
+    assert item["discussion_decision"] == decision.json()["decision"]
 
 
 def test_premerge_judgement_keeps_its_original_source_without_counting_for_survivor(http, engine):
