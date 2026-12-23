@@ -1,0 +1,164 @@
+{
+  "implementation": "8e19105",
+  "baseline": "5c6b6de",
+  "backend": {
+    "command": "make test-parallel",
+    "report": ".local_runtime/parallel/run-7_8yjsmx",
+    "workers": [
+      {
+        "id": "w1",
+        "executed": 233,
+        "cleanup": "verified"
+      },
+      {
+        "id": "w2",
+        "executed": 219,
+        "cleanup": "verified"
+      },
+      {
+        "id": "w3",
+        "executed": 329,
+        "cleanup": "verified"
+      },
+      {
+        "id": "w4",
+        "executed": 248,
+        "cleanup": "verified"
+      },
+      {
+        "id": "w5",
+        "executed": 180,
+        "cleanup": "verified"
+      },
+      {
+        "id": "w6",
+        "executed": 224,
+        "cleanup": "verified"
+      }
+    ],
+    "executed_exactly_once": 1433,
+    "passed": 1432,
+    "skips": [
+      [
+        "tests/contracts/test_agent_runtime.py::test_live_icode_zero_business_data",
+        "BWD_RUN_LIVE_ICODE_SMOKE=1"
+      ]
+    ],
+    "warnings": 0
+  },
+  "focused": {
+    "command": "make test PYTEST_ARGS='--tb=short tests/workbench/test_candidate_rework.py tests/workbench/test_candidate_return_races.py tests/workbench/test_improvements.py tests/db/test_schema.py tests/release/test_release_lock_order.py'",
+    "passed": 22
+  },
+  "development_feedback": {
+    "command": "make test-affected BASE_REF=5c6b6de",
+    "report": ".local_runtime/affected/run-w6wqpg17/report.json",
+    "mode": "full",
+    "status": "FAILED",
+    "fallback": [
+      "GLOBAL_CHANGE backend/alembic/versions/0006_candidate_rework.py",
+      "GLOBAL_CHANGE backend/src/bwd/kernel/models/evaluation.py",
+      "GLOBAL_CHANGE backend/src/bwd/kernel/models/workbench.py",
+      "GLOBAL_CHANGE backend/tests/affected/rules.py",
+      "GLOBAL_CHANGE contracts/api.md",
+      "GLOBAL_CHANGE contracts/api/openapi.json",
+      "GLOBAL_CHANGE contracts/db/schema.sql",
+      "GLOBAL_CHANGE contracts/enums.md",
+      "GLOBAL_CHANGE contracts/ports.md"
+    ]
+  },
+  "web": {
+    "command": "make web-verify",
+    "groups": [
+      3,
+      7,
+      12,
+      72,
+      3
+    ],
+    "passed": 97,
+    "instrumented_pages": 94,
+    "expected_resource_errors": {
+      "409": 21,
+      "404": 2
+    },
+    "ticket20_negative": {
+      "method": "POST",
+      "path": "/api/v1/eval/batches/demo-20-plugin-concurrent/return",
+      "status": 409,
+      "count": 1
+    },
+    "positive_console_errors": 0,
+    "unexpected_console_errors": 0,
+    "application_console_errors": 0,
+    "uncaught_page_errors": 0,
+    "http_5xx": 0,
+    "horizontal_overflow": 0,
+    "screenshots": [
+      "01-main-light.png",
+      "02-main-dark.png",
+      "03-interactive-selection.png",
+      "04-interactive-return.png",
+      "05-empty-state.png",
+      "06-embed-mode.png"
+    ],
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "architecture": {
+    "command": "make arch-check",
+    "import_contracts": 7,
+    "architecture_tests": 7,
+    "mypy_files": 251
+  },
+  "migrations": {
+    "command": "make db-migrate",
+    "head": "0006_candidate_rework",
+    "public_tables": [
+      29,
+      0,
+      29
+    ],
+    "legacy_tables": [
+      4,
+      0,
+      4
+    ]
+  },
+  "openapi": {
+    "command": "make openapi",
+    "schema": "contracts/api/openapi.json",
+    "frontend": "web/src/api/schema.d.ts"
+  },
+  "live": {
+    "command": "BWD_DISCUSSION_MODE=icode BWD_DISCUSSION_MODEL=2f4c7416be3a make rework-live-verify",
+    "passed": 1,
+    "evidence": "live-rework.json"
+  },
+  "reviews": {
+    "rework_rounds": 1,
+    "architecture": {
+      "result": "passed",
+      "independent_cases": 4
+    },
+    "business": {
+      "result": "passed",
+      "isolated_cases": 2,
+      "real_browser_cases": [
+        "demo-20-plugin-block",
+        "demo-20-plugin-missing"
+      ],
+      "logs": [
+        ".local_runtime/ticket-20/independent-business/r1-final-probes.log",
+        ".local_runtime/ticket-20/independent-business/r1-report-navigation.log"
+      ],
+      "simulated_responses": [
+        "PENDING_REVIEW",
+        "evaluating"
+      ]
+    },
+    "human": "pending"
+  }
+}

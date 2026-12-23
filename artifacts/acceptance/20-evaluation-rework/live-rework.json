@@ -1,0 +1,34 @@
+{
+  "synthetic": true,
+  "model": "huoshan-ds-v4.1-flash-volc",
+  "continuity": [
+    "new",
+    "resumed"
+  ],
+  "old": {
+    "batch": "rework-base",
+    "gate": "BLOCK",
+    "candidate": "s8-44aa41bd352a42559b7f60b3039e5e72",
+    "run": "c85c4949-d327-41c5-b07d-1002ea368353",
+    "tests_executed": 1,
+    "s8a": "s8-8c4be52169fd4a73ba503ba4bed3d19e"
+  },
+  "new": {
+    "batch": "live-plugin-repaired",
+    "gate": "PASS",
+    "candidate": "s8-23beeb0dac694aeca0477a511c53f7de",
+    "run": "ae573159-25af-45f9-ba07-0482e8ce0503",
+    "tests_executed": 2,
+    "s8a": "s8-5782617b73bd406dad16570e545a7ebe"
+  },
+  "selected_proposal": "prop-81c01e1d78a3402cb970ed738fe0ed02",
+  "same_week": "2026-W48",
+  "revision": 2,
+  "unchanged_approval_id": "7f18e0f3fff745ab86a464c324f1302f",
+  "source_turn": "758afd45572845409808ca44c8c320c5",
+  "citations": [
+    "eval:rework-base/c85c4949-d327-41c5-b07d-1002ea368353",
+    "proposal:prop-81c01e1d78a3402cb970ed738fe0ed02"
+  ],
+  "diff": "--- a/skills/ci-self-healing/references/notes.md\n+++ b/skills/ci-self-healing/references/notes.md\n@@ -1 +1,2 @@\n # Additional notes\n+合成插件验证任务 = 单元测试、集成测试\n"
+}
