@@ -162,7 +162,8 @@ test("demo-alpha · four layers, round-specific Markdown and human diff", async 
     .toEqual([["report", "1"], ["human_net_diff", null]]);
   await capture(page, "04-interactive-audit-drawer");
   await page.keyboard.press("Escape");
-  await expect(drawer).toHaveCount(0);
+  await expect(page).not.toHaveURL(/[?&]task=/);
+  await expect(page.locator('dialog[aria-label="任务证据"]')).not.toBeAttached();
 });
 
 test("cold browser · local Shiki, same path across repositories, Split/Unified, dark theme", async ({ page }) => {

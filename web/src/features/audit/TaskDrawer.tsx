@@ -85,7 +85,7 @@ export function TaskDrawer({ id, close }: { id: string; close: () => void }) {
     style.overflow = "hidden";
     return () => { dialog.close(); style.overflow = before; };
   }, []);
-  return <dialog ref={ref} aria-label="任务证据" onCancel={close}
+  return <dialog ref={ref} aria-label="任务证据" onCancel={event => { event.preventDefault(); close(); }}
     onClick={e => { if (e.target === ref.current && e.clientX < e.currentTarget.getBoundingClientRect().left) close(); }}
     className="fixed inset-y-0 mr-0 ml-auto h-dvh max-h-dvh w-[660px] max-w-full border-l bg-surface text-primary backdrop:bg-black/25">
     <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-surface px-5 py-3">
